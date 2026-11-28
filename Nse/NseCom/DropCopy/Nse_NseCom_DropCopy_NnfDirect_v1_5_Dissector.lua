@@ -114,8 +114,8 @@ omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.strike_price = ProtoField.new("Str
 omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.symbol = ProtoField.new("Symbol", "nse.nsecom.dropcopy.nnfdirect.v1.5.symbol", ftypes.STRING, nil, nil, nil, "Symbol of the underlying")
 omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.third_reserved_1 = ProtoField.new("Third Reserved 1", "nse.nsecom.dropcopy.nnfdirect.v1.5.thirdreserved1", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.third_reserved_16 = ProtoField.new("Third Reserved 16", "nse.nsecom.dropcopy.nnfdirect.v1.5.thirdreserved16", ftypes.BYTES, nil, nil, nil, "Reserved")
-omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nsecom.dropcopy.nnfdirect.v1.5.timestamp1", ftypes.STRING, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
-omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nsecom.dropcopy.nnfdirect.v1.5.timestamp2", ftypes.STRING, nil, nil, nil, "Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host")
+omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nsecom.dropcopy.nnfdirect.v1.5.timestamp1", ftypes.UINT64, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
+omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nsecom.dropcopy.nnfdirect.v1.5.timestamp2", ftypes.UINT64, nil, nil, nil, "Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host")
 omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.token = ProtoField.new("Token", "nse.nsecom.dropcopy.nnfdirect.v1.5.token", ftypes.INT32, nil, nil, nil, "Token number of the contract")
 omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.trade_book_type = ProtoField.new("Trade Book Type", "nse.nsecom.dropcopy.nnfdirect.v1.5.tradebooktype", ftypes.STRING, nil, nil, nil, "Book the order belongs to")
 omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.traded = ProtoField.new("Traded", "nse.nsecom.dropcopy.nnfdirect.v1.5.traded", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0020, "Order has traded")
@@ -2092,7 +2092,10 @@ nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_1.size = 8
 -- Display: Time Stamp 1
 nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_1.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 1: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 1: No Value"
   end
 
@@ -2103,7 +2106,7 @@ end
 nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_1.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.time_stamp_1, range, value, display)
@@ -2120,7 +2123,10 @@ nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_2.size = 8
 -- Display: Time Stamp 2
 nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_2.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 2: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 2: No Value"
   end
 
@@ -2131,7 +2137,7 @@ end
 nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_2.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_dropcopy_nnfdirect_v1_5.fields.time_stamp_2, range, value, display)

@@ -1279,6 +1279,9 @@ aix_aixmarket_geniuminet_itch_v3_0.price_to.display = function(value)
   if value == -2147483648 then
     return "Price To: No Value"
   end
+  if value == 0 then
+    return "Price To: Infinity"
+  end
 
   return "Price To: "..value
 end

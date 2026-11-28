@@ -1044,7 +1044,7 @@ end
 -- Dissect runtime sized field: Headline Data
 b3_b3derivatives_binaryumdf_sbe_v1_8.headline_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_8.headline_data.display(value, packet, parent, size)
 
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_8.fields.headline_data, range, value, display)
@@ -3668,7 +3668,7 @@ end
 -- Dissect runtime sized field: Security Desc Data
 b3_b3derivatives_binaryumdf_sbe_v1_8.security_desc_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_8.security_desc_data.display(value, packet, parent, size)
 
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_8.fields.security_desc_data, range, value, display)
@@ -4592,7 +4592,7 @@ end
 -- Dissect runtime sized field: Text Data
 b3_b3derivatives_binaryumdf_sbe_v1_8.text_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_8.text_data.display(value, packet, parent, size)
 
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_8.fields.text_data, range, value, display)
@@ -5214,7 +5214,7 @@ end
 -- Dissect runtime sized field: Url Link Data
 b3_b3derivatives_binaryumdf_sbe_v1_8.url_link_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = b3_b3derivatives_binaryumdf_sbe_v1_8.url_link_data.display(value, packet, parent, size)
 
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_8.fields.url_link_data, range, value, display)

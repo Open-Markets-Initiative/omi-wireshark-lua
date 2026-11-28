@@ -689,7 +689,7 @@ end
 -- Dissect runtime sized field: Cancel Cl Ord Id Data
 binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cancel_cl_ord_id_data, range, value, display)
@@ -795,7 +795,7 @@ end
 -- Dissect runtime sized field: Cl List Id Data
 binance_binancespot_fixapi_sbe_v1_1.cl_list_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.cl_list_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cl_list_id_data, range, value, display)
@@ -837,7 +837,7 @@ end
 -- Dissect runtime sized field: Cl Ord Id Data
 binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cl_ord_id_data, range, value, display)
@@ -972,7 +972,7 @@ end
 -- Dissect runtime sized field: Counter Symbol Data
 binance_binancespot_fixapi_sbe_v1_1.counter_symbol_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.counter_symbol_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.counter_symbol_data, range, value, display)
@@ -1065,7 +1065,7 @@ end
 -- Dissect runtime sized field: Currency Data
 binance_binancespot_fixapi_sbe_v1_1.currency_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.currency_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.currency_data, range, value, display)
@@ -1317,7 +1317,7 @@ end
 -- Dissect runtime sized field: Error Text Data
 binance_binancespot_fixapi_sbe_v1_1.error_text_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.error_text_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.error_text_data, range, value, display)
@@ -1637,7 +1637,7 @@ end
 -- Dissect runtime sized field: Headline Data
 binance_binancespot_fixapi_sbe_v1_1.headline_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.headline_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.headline_data, range, value, display)
@@ -1731,7 +1731,7 @@ end
 -- Dissect runtime sized field: Instrument Req Id Data
 binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_req_id_data, range, value, display)
@@ -2811,7 +2811,7 @@ end
 -- Dissect runtime sized field: Md Req Id Data
 binance_binancespot_fixapi_sbe_v1_1.md_req_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.md_req_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_req_id_data, range, value, display)
@@ -3068,7 +3068,7 @@ end
 -- Dissect runtime sized field: Misc Fee Curr Data
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fee_curr_data, range, value, display)
@@ -3616,7 +3616,7 @@ end
 -- Dissect runtime sized field: Orig Cl List Id Data
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.orig_cl_list_id_data, range, value, display)
@@ -3658,7 +3658,7 @@ end
 -- Dissect runtime sized field: Orig Cl Ord Id Data
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.orig_cl_ord_id_data, range, value, display)
@@ -4090,7 +4090,7 @@ end
 -- Dissect runtime sized field: Raw Data Data
 binance_binancespot_fixapi_sbe_v1_1.raw_data_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.raw_data_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.raw_data_data, range, value, display)
@@ -4160,7 +4160,7 @@ end
 -- Dissect runtime sized field: Ref Msg Type Data
 binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.ref_msg_type_data, range, value, display)
@@ -4258,7 +4258,7 @@ end
 -- Dissect runtime sized field: Req Id Data
 binance_binancespot_fixapi_sbe_v1_1.req_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.req_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.req_id_data, range, value, display)
@@ -4480,7 +4480,7 @@ end
 -- Dissect runtime sized field: Secondary Symbol Data
 binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.secondary_symbol_data, range, value, display)
@@ -4583,7 +4583,7 @@ end
 -- Dissect runtime sized field: Sender Comp Id Data
 binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.sender_comp_id_data, range, value, display)
@@ -4922,7 +4922,7 @@ end
 -- Dissect runtime sized field: Symbol Data
 binance_binancespot_fixapi_sbe_v1_1.symbol_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.symbol_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.symbol_data, range, value, display)
@@ -4964,7 +4964,7 @@ end
 -- Dissect runtime sized field: Target Comp Id Data
 binance_binancespot_fixapi_sbe_v1_1.target_comp_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.target_comp_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.target_comp_id_data, range, value, display)
@@ -5089,7 +5089,7 @@ end
 -- Dissect runtime sized field: Test Req Id Data
 binance_binancespot_fixapi_sbe_v1_1.test_req_id_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.test_req_id_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.test_req_id_data, range, value, display)
@@ -5131,7 +5131,7 @@ end
 -- Dissect runtime sized field: Text Data
 binance_binancespot_fixapi_sbe_v1_1.text_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.text_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.text_data, range, value, display)
@@ -5661,7 +5661,7 @@ end
 -- Dissect runtime sized field: Username Data
 binance_binancespot_fixapi_sbe_v1_1.username_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.username_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.username_data, range, value, display)
@@ -5703,7 +5703,7 @@ end
 -- Dissect runtime sized field: Uuid Data
 binance_binancespot_fixapi_sbe_v1_1.uuid_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_fixapi_sbe_v1_1.uuid_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.uuid_data, range, value, display)

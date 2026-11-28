@@ -43,6 +43,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_buy_value_limit = ProtoFi
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_id = ProtoField.new("Branch Id", "nse.nsefo.orderentry.nnfdirect.v9.50.branchid", ftypes.INT16, nil, nil, nil, "Branch Id of the trading member")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_id_1 = ProtoField.new("Branch Id 1", "nse.nsefo.orderentry.nnfdirect.v9.50.branchid1", ftypes.INT16, nil, nil, nil, "Branch Id of the trading member")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_limits = ProtoField.new("Branch Limits", "nse.nsefo.orderentry.nnfdirect.v9.50.branchlimits", ftypes.STRING, nil, nil, nil, "BRANCH_LIMITS")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_number = ProtoField.new("Branch Number", "nse.nsefo.orderentry.nnfdirect.v9.50.branchnumber", ftypes.INT16, nil, nil, nil, "Branch number of the trader's branch")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_sell_value_limit = ProtoField.new("Branch Sell Value Limit", "nse.nsefo.orderentry.nnfdirect.v9.50.branchsellvaluelimit", ftypes.DOUBLE)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_used_buy_value_limit = ProtoField.new("Branch Used Buy Value Limit", "nse.nsefo.orderentry.nnfdirect.v9.50.branchusedbuyvaluelimit", ftypes.DOUBLE, nil, nil, nil, "Branch buy value limit used")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_used_sell_value_limit = ProtoField.new("Branch Used Sell Value Limit", "nse.nsefo.orderentry.nnfdirect.v9.50.branchusedsellvaluelimit", ftypes.DOUBLE, nil, nil, nil, "Branch sell value limit used")
@@ -83,6 +84,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.competitor_period_1 = ProtoField
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.contract_desc = ProtoField.new("Contract Desc", "nse.nsefo.orderentry.nnfdirect.v9.50.contractdesc", ftypes.STRING, nil, nil, nil, "CONTRACT_DESC")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.contract_desc_tr = ProtoField.new("Contract Desc Tr", "nse.nsefo.orderentry.nnfdirect.v9.50.contractdesctr", ftypes.STRING, nil, nil, nil, "CONTRACT_DESC_TR")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.contracts_details = ProtoField.new("Contracts Details", "nse.nsefo.orderentry.nnfdirect.v9.50.contractsdetails", ftypes.STRING, nil, nil, nil, "CONTRACTS_DETAILS")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.control_work_station = ProtoField.new("Control Work Station", "nse.nsefo.orderentry.nnfdirect.v9.50.controlworkstation", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x4000, "Destined for the control workstation")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.counter_broker_id = ProtoField.new("Counter Broker Id", "nse.nsefo.orderentry.nnfdirect.v9.50.counterbrokerid", ftypes.STRING, nil, nil, nil, "Trading member Id of the counter party")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.counter_party_broker_id = ProtoField.new("Counter Party Broker Id", "nse.nsefo.orderentry.nnfdirect.v9.50.counterpartybrokerid", ftypes.STRING, nil, nil, nil, "Trading member Id of the counter party")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.counter_trader_order_number = ProtoField.new("Counter Trader Order Number", "nse.nsefo.orderentry.nnfdirect.v9.50.countertraderordernumber", ftypes.DOUBLE, nil, nil, nil, "Order number on the counter party side")
@@ -105,6 +107,8 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.disclosed_volume = ProtoField.ne
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.disclosed_volume_remaining = ProtoField.new("Disclosed Volume Remaining", "nse.nsefo.orderentry.nnfdirect.v9.50.disclosedvolumeremaining", ftypes.INT32, nil, nil, nil, "Disclosed quantity still outstanding")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.download_header = ProtoField.new("Download Header", "nse.nsefo.orderentry.nnfdirect.v9.50.downloadheader", ftypes.STRING, nil, nil, nil, "MESSAGE_HEADER of the downloaded message")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.download_payload = ProtoField.new("Download Payload", "nse.nsefo.orderentry.nnfdirect.v9.50.downloadpayload", ftypes.BYTES, nil, nil, nil, "Downloaded record body, any transaction code, opaque")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.download_record_bytes = ProtoField.new("Download Record Bytes", "nse.nsefo.orderentry.nnfdirect.v9.50.downloadrecordbytes", ftypes.STRING, nil, nil, nil, "Downloaded record body no structure reads, as it stands")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.download_reference_price = ProtoField.new("Download Reference Price", "nse.nsefo.orderentry.nnfdirect.v9.50.downloadreferenceprice", ftypes.STRING, nil, nil, nil, "BCAST_CAS_REF_PRICE as a downloaded record keeps it, little endian")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.dynamic_cryptographic_iv = ProtoField.new("Dynamic Cryptographic Iv", "nse.nsefo.orderentry.nnfdirect.v9.50.dynamiccryptographiciv", ftypes.INT64, nil, nil, nil, "Varying half of the initialisation vector")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.eligible_aon = ProtoField.new("Eligible Aon", "nse.nsefo.orderentry.nnfdirect.v9.50.eligibleaon", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000, "Eligible for all or none orders")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.end_alpha_1 = ProtoField.new("End Alpha 1", "nse.nsefo.orderentry.nnfdirect.v9.50.endalpha1", ftypes.STRING, nil, nil, nil, "End of the alpha range")
@@ -176,10 +180,10 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_header = ProtoField.new("I
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_log_time_utc = ProtoField.new("Inner Log Time", "nse.nsefo.orderentry.nnfdirect.v9.50.innerlogtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message was generated by the trading system")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_log_time = ProtoField.new("Inner Log Time", "nse.nsefo.orderentry.nnfdirect.v9.50.innerlogtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message was generated by the trading system")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_message_length = ProtoField.new("Inner Message Length", "nse.nsefo.orderentry.nnfdirect.v9.50.innermessagelength", ftypes.INT16, nil, nil, nil, "Length of the record including the inner header")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_time_stamp_1 = ProtoField.new("Inner Time Stamp 1", "nse.nsefo.orderentry.nnfdirect.v9.50.innertimestamp1", ftypes.STRING, nil, nil, nil, "Reserved for the host")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_time_stamp_2 = ProtoField.new("Inner Time Stamp 2", "nse.nsefo.orderentry.nnfdirect.v9.50.innertimestamp2", ftypes.STRING, nil, nil, nil, "Time the record reached the gateway")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_time_stamp_1 = ProtoField.new("Inner Time Stamp 1", "nse.nsefo.orderentry.nnfdirect.v9.50.innertimestamp1", ftypes.UINT64, nil, nil, nil, "Reserved for the host")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_time_stamp_2 = ProtoField.new("Inner Time Stamp 2", "nse.nsefo.orderentry.nnfdirect.v9.50.innertimestamp2", ftypes.UINT64, nil, nil, nil, "Time the record reached the gateway")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_timestamp = ProtoField.new("Inner Timestamp", "nse.nsefo.orderentry.nnfdirect.v9.50.innertimestamp", ftypes.INT64, nil, nil, nil, "Time the record was generated")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_trader_id = ProtoField.new("Inner Trader Id", "nse.nsefo.orderentry.nnfdirect.v9.50.innertraderid", ftypes.INT32, nil, nil, nil, "User Id of the trader")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_trader_id = ProtoField.new("Inner Trader Id", "nse.nsefo.orderentry.nnfdirect.v9.50.innertraderid", ftypes.INT32, nil, nil, nil, "User Id of the trader, little endian as the host keeps it")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_transaction_code = ProtoField.new("Inner Transaction Code", "nse.nsefo.orderentry.nnfdirect.v9.50.innertransactioncode", ftypes.INT16, nil, nil, nil, "Type of record carried in the data region")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.instrument_name = ProtoField.new("Instrument Name", "nse.nsefo.orderentry.nnfdirect.v9.50.instrumentname", ftypes.STRING, nil, nil, nil, "Instrument the contract belongs to")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.instrument_user = ProtoField.new("Instrument User", "nse.nsefo.orderentry.nnfdirect.v9.50.instrumentuser", ftypes.STRING, nil, nil, nil, "INSTRUMENT_USER")
@@ -187,6 +191,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.instrumentname_1 = ProtoField.ne
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.instrumentname_2 = ProtoField.new("Instrumentname 2", "nse.nsefo.orderentry.nnfdirect.v9.50.instrumentname2", ftypes.STRING, nil, nil, nil, "Instrument of the second leg")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ioc = ProtoField.new("Ioc", "nse.nsefo.orderentry.nnfdirect.v9.50.ioc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0200, "Immediate or cancel order")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ip_address = ProtoField.new("Ip Address", "nse.nsefo.orderentry.nnfdirect.v9.50.ipaddress", ftypes.STRING, nil, nil, nil, "Ip address assigned by the exchange")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.journalling_required = ProtoField.new("Journalling Required", "nse.nsefo.orderentry.nnfdirect.v9.50.journallingrequired", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x1000, "Whether the message is to be journalled")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last = ProtoField.new("Last", "nse.nsefo.orderentry.nnfdirect.v9.50.last", ftypes.INT32, nil, nil, nil, "Last value")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_activity_reference = ProtoField.new("Last Activity Reference", "nse.nsefo.orderentry.nnfdirect.v9.50.lastactivityreference", ftypes.INT64, nil, nil, nil, "Reference of the last activity on the order")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.last_modified = ProtoField.new("Last Modified", "nse.nsefo.orderentry.nnfdirect.v9.50.lastmodified", ftypes.INT32, nil, nil, nil, "Time the order was last modified")
@@ -316,6 +321,19 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reason_code = ProtoField.new("Re
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reason_code_1 = ProtoField.new("Reason Code 1", "nse.nsefo.orderentry.nnfdirect.v9.50.reasoncode1", ftypes.INT16, nil, nil, nil, "Reason the request was rejected or the order changed")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference = ProtoField.new("Reference", "nse.nsefo.orderentry.nnfdirect.v9.50.reference", ftypes.STRING, nil, nil, nil, "Reference supplied with the request")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_long = ProtoField.new("Reference Long", "nse.nsefo.orderentry.nnfdirect.v9.50.referencelong", ftypes.INT32, nil, nil, nil, "Reference supplied with the request")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_amount = ProtoField.new("Reference Price Amount", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepriceamount", ftypes.DOUBLE, nil, nil, nil, "Reference price of the contract, in paise")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_ca_level = ProtoField.new("Reference Price Ca Level", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepricecalevel", ftypes.INT16, nil, nil, nil, "Corporate action level of the contract")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_contract = ProtoField.new("Reference Price Contract", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepricecontract", ftypes.STRING, nil, nil, nil, "SEC_INFO: instrument name, symbol, series, expiry date, strike price, option type and corporate action level of the contract")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_expiry_date_utc = ProtoField.new("Reference Price Expiry Date", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepriceexpirydate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Expiry date of the contract, seconds from 1980")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_expiry_date = ProtoField.new("Reference Price Expiry Date", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepriceexpirydate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Expiry date of the contract, seconds from 1980")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_instrument_name = ProtoField.new("Reference Price Instrument Name", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepriceinstrumentname", ftypes.STRING, nil, nil, nil, "Instrument name of the contract")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_option_type = ProtoField.new("Reference Price Option Type", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepriceoptiontype", ftypes.STRING, nil, nil, nil, "Option type of the contract")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_record = ProtoField.new("Reference Price Record", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepricerecord", ftypes.STRING, nil, nil, nil, "TOKEN_AND_REF_PRICE: a contract, its token and its reference price")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_records = ProtoField.new("Reference Price Records", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepricerecords", ftypes.INT16, nil, nil, nil, "Number of the structure's ten token and reference price records that hold one")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_series = ProtoField.new("Reference Price Series", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepriceseries", ftypes.STRING, nil, nil, nil, "Series of the contract")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_strike_price = ProtoField.new("Reference Price Strike Price", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepricestrikeprice", ftypes.DOUBLE, nil, nil, nil, "Strike price of the contract, in paise")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_symbol = ProtoField.new("Reference Price Symbol", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepricesymbol", ftypes.STRING, nil, nil, nil, "Symbol of the contract")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_token = ProtoField.new("Reference Price Token", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepricetoken", ftypes.INT32, nil, nil, nil, "Token number of the contract")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.registration_checksum = ProtoField.new("Registration Checksum", "nse.nsefo.orderentry.nnfdirect.v9.50.registrationchecksum", ftypes.BYTES, nil, nil, nil, "Md5 digest of the registration's message data, which is never encrypted")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.remaining_volume = ProtoField.new("Remaining Volume", "nse.nsefo.orderentry.nnfdirect.v9.50.remainingvolume", ftypes.INT32, nil, nil, nil, "Quantity still outstanding")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.report_date_utc = ProtoField.new("Report Date", "nse.nsefo.orderentry.nnfdirect.v9.50.reportdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date of the report")
@@ -327,6 +345,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.request_for_open_orders = ProtoF
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.requested_by = ProtoField.new("Requested By", "nse.nsefo.orderentry.nnfdirect.v9.50.requestedby", ftypes.STRING, nil, nil, nil, "Which side requested the change")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_1 = ProtoField.new("Reserved 1", "nse.nsefo.orderentry.nnfdirect.v9.50.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_10 = ProtoField.new("Reserved 10", "nse.nsefo.orderentry.nnfdirect.v9.50.reserved10", ftypes.BYTES, nil, nil, nil, "Reserved")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_112 = ProtoField.new("Reserved 112", "nse.nsefo.orderentry.nnfdirect.v9.50.reserved112", ftypes.UINT16, nil, base.DEC, 0x0FFF, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_113 = ProtoField.new("Reserved 113", "nse.nsefo.orderentry.nnfdirect.v9.50.reserved113", ftypes.UINT16, nil, base.DEC, 0x1FFF, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_12 = ProtoField.new("Reserved 12", "nse.nsefo.orderentry.nnfdirect.v9.50.reserved12", ftypes.UINT16, nil, base.DEC, 0x0003, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_14 = ProtoField.new("Reserved 14", "nse.nsefo.orderentry.nnfdirect.v9.50.reserved14", ftypes.BYTES, nil, nil, nil, "Reserved")
@@ -351,6 +370,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_70 = ProtoField.new("Re
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_8 = ProtoField.new("Reserved 8", "nse.nsefo.orderentry.nnfdirect.v9.50.reserved8", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.response_order_number = ProtoField.new("Response Order Number", "nse.nsefo.orderentry.nnfdirect.v9.50.responseordernumber", ftypes.DOUBLE, nil, nil, nil, "Order number the confirmation relates to")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.risk_free_interest_rate = ProtoField.new("Risk Free Interest Rate", "nse.nsefo.orderentry.nnfdirect.v9.50.riskfreeinterestrate", ftypes.INT32)
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.sec_info = ProtoField.new("Sec Info", "nse.nsefo.orderentry.nnfdirect.v9.50.secinfo", ftypes.STRING, nil, nil, nil, "SEC_INFO")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.second_reserved_1 = ProtoField.new("Second Reserved 1", "nse.nsefo.orderentry.nnfdirect.v9.50.secondreserved1", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.second_reserved_16 = ProtoField.new("Second Reserved 16", "nse.nsefo.orderentry.nnfdirect.v9.50.secondreserved16", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.second_reserved_2 = ProtoField.new("Second Reserved 2", "nse.nsefo.orderentry.nnfdirect.v9.50.secondreserved2", ftypes.BYTES, nil, nil, nil, "Reserved")
@@ -361,6 +381,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.sell_broker_id = ProtoField.new(
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.sell_open_close = ProtoField.new("Sell Open Close", "nse.nsefo.orderentry.nnfdirect.v9.50.sellopenclose", ftypes.STRING, nil, nil, nil, "Whether the sell opens or closes a position")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.sell_pan = ProtoField.new("Sell Pan", "nse.nsefo.orderentry.nnfdirect.v9.50.sellpan", ftypes.STRING, nil, nil, nil, "Permanent account number on the sell side")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.sequence_number = ProtoField.new("Sequence Number", "nse.nsefo.orderentry.nnfdirect.v9.50.sequencenumber", ftypes.DOUBLE)
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.series = ProtoField.new("Series", "nse.nsefo.orderentry.nnfdirect.v9.50.series", ftypes.STRING, nil, nil, nil, "Series of the security")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.server_full_message = ProtoField.new("Server Full Message", "nse.nsefo.orderentry.nnfdirect.v9.50.serverfullmessage", ftypes.STRING, nil, nil, nil, "A message the exchange sends with a Message Header of its own, as every interactive message has")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.server_registration_packet = ProtoField.new("Server Registration Packet", "nse.nsefo.orderentry.nnfdirect.v9.50.serverregistrationpacket", ftypes.STRING, nil, nil, nil, "Secure Box Registration Response, the exchange's first packet on the connection, never encrypted")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.server_session_packet = ProtoField.new("Server Session Packet", "nse.nsefo.orderentry.nnfdirect.v9.50.serversessionpacket", ftypes.STRING, nil, nil, nil, "Every packet the exchange sends after its registration response")
@@ -382,6 +403,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.spot_market = ProtoField.new("Sp
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.spread_order_body = ProtoField.new("Spread Order Body", "nse.nsefo.orderentry.nnfdirect.v9.50.spreadorderbody", ftypes.STRING)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.spread_report_header_body = ProtoField.new("Spread Report Header Body", "nse.nsefo.orderentry.nnfdirect.v9.50.spreadreportheaderbody", ftypes.STRING)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.spread_report_statistics_body = ProtoField.new("Spread Report Statistics Body", "nse.nsefo.orderentry.nnfdirect.v9.50.spreadreportstatisticsbody", ftypes.STRING)
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.st_bcast_destination = ProtoField.new("St Bcast Destination", "nse.nsefo.orderentry.nnfdirect.v9.50.stbcastdestination", ftypes.STRING, nil, nil, nil, "Destinations the broadcast is intended for")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.st_broker_eligibility_per_mkt = ProtoField.new("St Broker Eligibility Per Mkt", "nse.nsefo.orderentry.nnfdirect.v9.50.stbrokereligibilitypermkt", ftypes.STRING, nil, nil, nil, "Markets the trading member may place orders in")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.st_ex_market_status = ProtoField.new("St Ex Market Status", "nse.nsefo.orderentry.nnfdirect.v9.50.stexmarketstatus", ftypes.STRING, nil, nil, nil, "ST_EX_MARKET_STATUS")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.st_market_status = ProtoField.new("St Market Status", "nse.nsefo.orderentry.nnfdirect.v9.50.stmarketstatus", ftypes.STRING, nil, nil, nil, "ST_MARKET_STATUS")
@@ -400,11 +422,12 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.strikeprice_2 = ProtoField.new("
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.symbol = ProtoField.new("Symbol", "nse.nsefo.orderentry.nnfdirect.v9.50.symbol", ftypes.STRING, nil, nil, nil, "Symbol of the underlying security")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.symbol_1 = ProtoField.new("Symbol 1", "nse.nsefo.orderentry.nnfdirect.v9.50.symbol1", ftypes.STRING, nil, nil, nil, "Symbol of the first leg")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.symbol_2 = ProtoField.new("Symbol 2", "nse.nsefo.orderentry.nnfdirect.v9.50.symbol2", ftypes.STRING, nil, nil, nil, "Symbol of the second leg")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.tandem = ProtoField.new("Tandem", "nse.nsefo.orderentry.nnfdirect.v9.50.tandem", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x2000, "Destined for Tandem")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.third_reserved_1 = ProtoField.new("Third Reserved 1", "nse.nsefo.orderentry.nnfdirect.v9.50.thirdreserved1", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.third_reserved_16 = ProtoField.new("Third Reserved 16", "nse.nsefo.orderentry.nnfdirect.v9.50.thirdreserved16", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.tick_size = ProtoField.new("Tick Size", "nse.nsefo.orderentry.nnfdirect.v9.50.ticksize", ftypes.INT32)
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nsefo.orderentry.nnfdirect.v9.50.timestamp1", ftypes.STRING, nil, nil, nil, "Current time in jiffies from the host, 65536 jiffies to the second")
-omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nsefo.orderentry.nnfdirect.v9.50.timestamp2", ftypes.STRING, nil, nil, nil, "Number of the machine the packet came from")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nsefo.orderentry.nnfdirect.v9.50.timestamp1", ftypes.UINT64, nil, nil, nil, "Current time in jiffies from the host, 65536 jiffies to the second")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nsefo.orderentry.nnfdirect.v9.50.timestamp2", ftypes.UINT64, nil, nil, nil, "Number of the machine the packet came from")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.timestamp = ProtoField.new("Timestamp", "nse.nsefo.orderentry.nnfdirect.v9.50.timestamp", ftypes.INT64, nil, nil, nil, "Time the record was generated")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.timestamp_1_double = ProtoField.new("Timestamp 1 Double", "nse.nsefo.orderentry.nnfdirect.v9.50.timestamp1double", ftypes.DOUBLE, nil, nil, nil, "Time the message arrived at the host")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.timestamp_1_long_long = ProtoField.new("Timestamp 1 Long Long", "nse.nsefo.orderentry.nnfdirect.v9.50.timestamp1longlong", ftypes.INT64, nil, nil, nil, "Time the message arrived at the host")
@@ -427,12 +450,14 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trader_id = ProtoField.new("Trad
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trader_id_1 = ProtoField.new("Trader Id 1", "nse.nsefo.orderentry.nnfdirect.v9.50.traderid1", ftypes.INT32, nil, nil, nil, "User Id that entered the order")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trader_name = ProtoField.new("Trader Name", "nse.nsefo.orderentry.nnfdirect.v9.50.tradername", ftypes.STRING, nil, nil, nil, "Name of the trader")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trader_number = ProtoField.new("Trader Number", "nse.nsefo.orderentry.nnfdirect.v9.50.tradernumber", ftypes.INT32, nil, nil, nil, "User Id that entered the order")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trader_work_station = ProtoField.new("Trader Work Station", "nse.nsefo.orderentry.nnfdirect.v9.50.traderworkstation", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000, "Destined for the trader workstation")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.transaction_code = ProtoField.new("Transaction Code", "nse.nsefo.orderentry.nnfdirect.v9.50.transactioncode", ftypes.INT16, nil, nil, nil, "Transaction code of the record carried")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trd_mod_cxl_bit = ProtoField.new("Trd Mod Cxl Bit", "nse.nsefo.orderentry.nnfdirect.v9.50.trdmodcxlbit", ftypes.STRING, nil, nil, nil, "Trade modify and cancel permission")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trigger_price = ProtoField.new("Trigger Price", "nse.nsefo.orderentry.nnfdirect.v9.50.triggerprice", ftypes.DOUBLE, nil, nil, nil, "Price at which a stop loss order triggers")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trigger_price_1 = ProtoField.new("Trigger Price 1", "nse.nsefo.orderentry.nnfdirect.v9.50.triggerprice1", ftypes.DOUBLE, nil, nil, nil, "Price at which a stop loss order triggers")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trigger_price_2 = ProtoField.new("Trigger Price 2", "nse.nsefo.orderentry.nnfdirect.v9.50.triggerprice2", ftypes.DOUBLE, nil, nil, nil, "Price at which a stop loss order triggers")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trimmed_message = ProtoField.new("Trimmed Message", "nse.nsefo.orderentry.nnfdirect.v9.50.trimmedmessage", ftypes.STRING, nil, nil, nil, "A trimmed structure: its transaction code, then its fields, with no Message Header")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.turnover_vct_messages_body = ProtoField.new("Turnover Vct Messages Body", "nse.nsefo.orderentry.nnfdirect.v9.50.turnovervctmessagesbody", ftypes.STRING)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.update_portfolio = ProtoField.new("Update Portfolio", "nse.nsefo.orderentry.nnfdirect.v9.50.updateportfolio", ftypes.STRING, nil, nil, nil, "Whether the portfolio is to be updated")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.user_id = ProtoField.new("User Id", "nse.nsefo.orderentry.nnfdirect.v9.50.userid", ftypes.INT32, nil, nil, nil, "Id of the user signing on")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.user_limits = ProtoField.new("User Limits", "nse.nsefo.orderentry.nnfdirect.v9.50.userlimits", ftypes.STRING, nil, nil, nil, "USER_LIMITS")
@@ -467,6 +492,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.box_sign_off_message = ProtoFiel
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.box_sign_on_request_in_message = ProtoField.new("Box Sign On Request In Message", "nse.nsefo.orderentry.nnfdirect.v9.50.boxsignonrequestinmessage", ftypes.STRING, nil, nil, nil, "Signs the box on to the allocated gateway server")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.box_sign_on_request_out_message = ProtoField.new("Box Sign On Request Out Message", "nse.nsefo.orderentry.nnfdirect.v9.50.boxsignonrequestoutmessage", ftypes.STRING, nil, nil, nil, "Confirms the box sign on")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_order_value_limit_update_message = ProtoField.new("Branch Order Value Limit Update Message", "nse.nsefo.orderentry.nnfdirect.v9.50.branchordervaluelimitupdatemessage", ftypes.STRING, nil, nil, nil, "Sets the buy and sell value limits for a branch")
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.broadcast_journal_vct_message = ProtoField.new("Broadcast Journal Vct Message", "nse.nsefo.orderentry.nnfdirect.v9.50.broadcastjournalvctmessage", ftypes.STRING, nil, nil, nil, "Carries a general message broadcast to the trading terminals")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.collateral_user_status_change_request_message = ProtoField.new("Collateral User Status Change Request Message", "nse.nsefo.orderentry.nnfdirect.v9.50.collateraluserstatuschangerequestmessage", ftypes.STRING, nil, nil, nil, "Changes the collateral status of a user")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.collateral_user_status_change_response_message = ProtoField.new("Collateral User Status Change Response Message", "nse.nsefo.orderentry.nnfdirect.v9.50.collateraluserstatuschangeresponsemessage", ftypes.STRING, nil, nil, nil, "Confirms the collateral status change")
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.contingency_broadcast_message = ProtoField.new("Contingency Broadcast Message", "nse.nsefo.orderentry.nnfdirect.v9.50.contingencybroadcastmessage", ftypes.STRING, nil, nil, nil, "Signals the start or end of an outage on one or all matching engine streams")
@@ -537,6 +563,7 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.industry_index_index = ProtoFiel
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.instrument_user_index = ProtoField.new("Instrument User Index", "nse.nsefo.orderentry.nnfdirect.v9.50.instrumentuserindex", ftypes.UINT16)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.mkt_stats_data_index = ProtoField.new("Mkt Stats Data Index", "nse.nsefo.orderentry.nnfdirect.v9.50.mktstatsdataindex", ftypes.UINT16)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.ms_spd_leg_info_index = ProtoField.new("Ms Spd Leg Info Index", "nse.nsefo.orderentry.nnfdirect.v9.50.msspdleginfoindex", ftypes.UINT16)
+omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_record_index = ProtoField.new("Reference Price Record Index", "nse.nsefo.orderentry.nnfdirect.v9.50.referencepricerecordindex", ftypes.UINT16)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.spd_stats_data_index = ProtoField.new("Spd Stats Data Index", "nse.nsefo.orderentry.nnfdirect.v9.50.spdstatsdataindex", ftypes.UINT16)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.user_limits_index = ProtoField.new("User Limits Index", "nse.nsefo.orderentry.nnfdirect.v9.50.userlimitsindex", ftypes.UINT16)
 omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.client_message_data_encrypted = ProtoField.new("Encrypted Client Message Data", "nse.nsefo.orderentry.nnfdirect.v9.50.clientmessagedataencrypted", ftypes.BYTES, nil, nil, nil, "Client Message Data, not decrypted: the reader's Decrypt preference is off")
@@ -887,7 +914,20 @@ nse_nsefo_orderentry_nnfdirect_v9_50.action_code.size = 3
 
 -- Display: Action Code
 nse_nsefo_orderentry_nnfdirect_v9_50.action_code.display = function(value)
-  return "Action Code: "..value
+  if value == "SYS" then
+    return "Action Code: System (SYS)"
+  end
+  if value == "LIS" then
+    return "Action Code: Listing (LIS)"
+  end
+  if value == "MWL" then
+    return "Action Code: Market Wide Oi Limit Message (MWL)"
+  end
+  if value == "" then
+    return "Action Code: No Value (<whitespace>)"
+  end
+
+  return "Action Code: Unknown("..value..")"
 end
 
 -- Dissect: Action Code
@@ -1179,11 +1219,12 @@ nse_nsefo_orderentry_nnfdirect_v9_50.book_type.size = 2
 nse_nsefo_orderentry_nnfdirect_v9_50.book_type.labels = {
   [1] = "Book Type: Regular Lot Order (1)",
   [2] = "Book Type: Special Terms Order (2)",
-  [3] = "Book Type: Stop Loss Or Mit Order (3)",
+  [3] = "Book Type: Stop Loss Mit Order (3)",
   [4] = "Book Type: Negotiated Order (4)",
   [5] = "Book Type: Odd Lot Order (5)",
   [6] = "Book Type: Spot Order (6)",
   [7] = "Book Type: Auction Order (7)",
+  [3] = "Book Type: Stop Loss Or Mit Order (3)",
 }
 
 nse_nsefo_orderentry_nnfdirect_v9_50.book_type.display = function(value)
@@ -1318,6 +1359,29 @@ nse_nsefo_orderentry_nnfdirect_v9_50.branch_id_1.dissect = function(buffer, offs
   local display = nse_nsefo_orderentry_nnfdirect_v9_50.branch_id_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_id_1, range, value, display)
+
+  return offset + length, value
+end
+
+-- Branch Number
+nse_nsefo_orderentry_nnfdirect_v9_50.branch_number = {}
+
+-- Size: Branch Number
+nse_nsefo_orderentry_nnfdirect_v9_50.branch_number.size = 2
+
+-- Display: Branch Number
+nse_nsefo_orderentry_nnfdirect_v9_50.branch_number.display = function(value)
+  return "Branch Number: "..value
+end
+
+-- Dissect: Branch Number
+nse_nsefo_orderentry_nnfdirect_v9_50.branch_number.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.branch_number.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.branch_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.branch_number, range, value, display)
 
   return offset + length, value
 end
@@ -4550,6 +4614,11 @@ nse_nsefo_orderentry_nnfdirect_v9_50.inner_alpha_char.size = 2
 
 -- Display: Inner Alpha Char
 nse_nsefo_orderentry_nnfdirect_v9_50.inner_alpha_char.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Inner Alpha Char: No Value"
+  end
+
   return "Inner Alpha Char: "..value
 end
 
@@ -4652,6 +4721,14 @@ nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_1.size = 8
 
 -- Display: Inner Time Stamp 1
 nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_1.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Inner Time Stamp 1: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
+    return "Inner Time Stamp 1: No Value"
+  end
+
   return "Inner Time Stamp 1: "..value
 end
 
@@ -4659,7 +4736,7 @@ end
 nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_1.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_time_stamp_1, range, value, display)
@@ -4675,6 +4752,14 @@ nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_2.size = 8
 
 -- Display: Inner Time Stamp 2
 nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_2.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Inner Time Stamp 2: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
+    return "Inner Time Stamp 2: No Value"
+  end
+
   return "Inner Time Stamp 2: "..value
 end
 
@@ -4682,7 +4767,7 @@ end
 nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_2.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsefo_orderentry_nnfdirect_v9_50.inner_time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_time_stamp_2, range, value, display)
@@ -4728,7 +4813,7 @@ end
 nse_nsefo_orderentry_nnfdirect_v9_50.inner_trader_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.inner_trader_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:le_int()
   local display = nse_nsefo_orderentry_nnfdirect_v9_50.inner_trader_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.inner_trader_id, range, value, display)
@@ -5673,8 +5758,15 @@ nse_nsefo_orderentry_nnfdirect_v9_50.market_type = {}
 nse_nsefo_orderentry_nnfdirect_v9_50.market_type.size = 2
 
 -- Display: Market Type
+nse_nsefo_orderentry_nnfdirect_v9_50.market_type.labels = {
+  [1] = "Market Type: Normal Market (1)",
+  [2] = "Market Type: Odd Lot Market (2)",
+  [3] = "Market Type: Spot Market (3)",
+  [4] = "Market Type: Auction Market (4)",
+}
+
 nse_nsefo_orderentry_nnfdirect_v9_50.market_type.display = function(value)
-  return "Market Type: "..value
+  return nse_nsefo_orderentry_nnfdirect_v9_50.market_type.labels[value] or "Market Type: Unknown("..value..")"
 end
 
 -- Dissect: Market Type
@@ -5933,22 +6025,39 @@ nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by = {}
 nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.size = 1
 
 -- Display: Modified Cancelled By
-nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.labels = {
-  ["T"] = "Modified Cancelled By: Trader (T)",
-  ["B"] = "Modified Cancelled By: Branch Manager (B)",
-  ["M"] = "Modified Cancelled By: Corporate Manager (M)",
-  ["C"] = "Modified Cancelled By: Exchange (C)",
-}
-
 nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.display = function(value)
-  return nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.labels[value] or "Modified Cancelled By: Unknown("..value..")"
+  if value == "T" then
+    return "Modified Cancelled By: Trader (T)"
+  end
+  if value == "B" then
+    return "Modified Cancelled By: Branch Manager (B)"
+  end
+  if value == "M" then
+    return "Modified Cancelled By: Corporate Manager (M)"
+  end
+  if value == "C" then
+    return "Modified Cancelled By: Exchange (C)"
+  end
+  if value == " " then
+    return "Modified Cancelled By: No Value (<whitespace>)"
+  end
+
+  return "Modified Cancelled By: Unknown("..value..")"
 end
 
 -- Dissect: Modified Cancelled By
 nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.modified_cancelled_by, range, value, display)
@@ -6522,7 +6631,20 @@ nse_nsefo_orderentry_nnfdirect_v9_50.option_type.size = 2
 
 -- Display: Option Type
 nse_nsefo_orderentry_nnfdirect_v9_50.option_type.display = function(value)
-  return "Option Type: "..value
+  if value == "CE" then
+    return "Option Type: Call Option (CE)"
+  end
+  if value == "PE" then
+    return "Option Type: Put Option (PE)"
+  end
+  if value == "XX" then
+    return "Option Type: Futures Contract (XX)"
+  end
+  if value == "" then
+    return "Option Type: No Value (<whitespace>)"
+  end
+
+  return "Option Type: Unknown("..value..")"
 end
 
 -- Dissect: Option Type
@@ -7386,27 +7508,60 @@ nse_nsefo_orderentry_nnfdirect_v9_50.reason_code = {}
 nse_nsefo_orderentry_nnfdirect_v9_50.reason_code.size = 2
 
 -- Display: Reason Code
-nse_nsefo_orderentry_nnfdirect_v9_50.reason_code.labels = {
-  [2] = "Reason Code: Exercise (2)",
-  [3] = "Reason Code: Position Liquidation (3)",
-  [5] = "Reason Code: Security (5)",
-  [6] = "Reason Code: Broker (6)",
-  [7] = "Reason Code: Branch (7)",
-  [8] = "Reason Code: User (8)",
-  [9] = "Reason Code: Participant (9)",
-  [10] = "Reason Code: Counter Party (10)",
-  [11] = "Reason Code: Order Number (11)",
-  [12] = "Reason Code: Market Status (12)",
-  [15] = "Reason Code: Auction Number (15)",
-  [16] = "Reason Code: Order Type (16)",
-  [17] = "Reason Code: Price Freeze (17)",
-  [18] = "Reason Code: Quantity Freeze (18)",
-  [20] = "Reason Code: Contract (20)",
-  [30] = "Reason Code: Exercise Mode Mismatch (30)",
-}
-
 nse_nsefo_orderentry_nnfdirect_v9_50.reason_code.display = function(value)
-  return nse_nsefo_orderentry_nnfdirect_v9_50.reason_code.labels[value] or "Reason Code: Unknown("..value..")"
+  if value == 2 then
+    return "Reason Code: Exercise (2)"
+  end
+  if value == 3 then
+    return "Reason Code: Position Liquidation (3)"
+  end
+  if value == 5 then
+    return "Reason Code: Security (5)"
+  end
+  if value == 6 then
+    return "Reason Code: Broker (6)"
+  end
+  if value == 7 then
+    return "Reason Code: Branch (7)"
+  end
+  if value == 8 then
+    return "Reason Code: User (8)"
+  end
+  if value == 9 then
+    return "Reason Code: Participant (9)"
+  end
+  if value == 10 then
+    return "Reason Code: Counter Party (10)"
+  end
+  if value == 11 then
+    return "Reason Code: Order Number (11)"
+  end
+  if value == 12 then
+    return "Reason Code: Market Status (12)"
+  end
+  if value == 15 then
+    return "Reason Code: Auction Number (15)"
+  end
+  if value == 16 then
+    return "Reason Code: Order Type (16)"
+  end
+  if value == 17 then
+    return "Reason Code: Price Freeze (17)"
+  end
+  if value == 18 then
+    return "Reason Code: Quantity Freeze (18)"
+  end
+  if value == 20 then
+    return "Reason Code: Contract (20)"
+  end
+  if value == 30 then
+    return "Reason Code: Exercise Mode Mismatch (30)"
+  end
+  if value == 0 then
+    return "Reason Code: No Value"
+  end
+
+  return "Reason Code: Unknown("..value..")"
 end
 
 -- Dissect: Reason Code
@@ -7486,6 +7641,249 @@ nse_nsefo_orderentry_nnfdirect_v9_50.reference_long.dissect = function(buffer, o
   local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Amount
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount = {}
+
+-- Size: Reference Price Amount
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.size = 4
+
+-- Display: Reference Price Amount
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.display = function(value)
+  return "Reference Price Amount: "..value
+end
+
+-- Translate: Reference Price Amount
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Reference Price Amount
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.size
+  local range = buffer(offset, length)
+  local raw = range:le_int()
+  local value = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.translate(raw)
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_amount, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Ca Level
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_ca_level = {}
+
+-- Size: Reference Price Ca Level
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_ca_level.size = 2
+
+-- Display: Reference Price Ca Level
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_ca_level.display = function(value)
+  return "Reference Price Ca Level: "..value
+end
+
+-- Dissect: Reference Price Ca Level
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_ca_level.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_ca_level.size
+  local range = buffer(offset, length)
+  local value = range:le_int()
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_ca_level.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_ca_level, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Expiry Date
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_expiry_date = {}
+
+-- Size: Reference Price Expiry Date
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_expiry_date.size = 4
+
+-- Dissect: Reference Price Expiry Date
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_expiry_date.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_expiry_date.size
+  local range = buffer(offset, length)
+  local value = range:le_int()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_expiry_date
+  if nse_nsefo_orderentry_nnfdirect_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_expiry_date_utc end
+
+  local seconds = value + 315532800
+  local nanos = 0
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Reference Price Instrument Name
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_instrument_name = {}
+
+-- Size: Reference Price Instrument Name
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_instrument_name.size = 6
+
+-- Display: Reference Price Instrument Name
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_instrument_name.display = function(value)
+  return "Reference Price Instrument Name: "..value
+end
+
+-- Dissect: Reference Price Instrument Name
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_instrument_name.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_instrument_name.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_instrument_name.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_instrument_name, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Option Type
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_option_type = {}
+
+-- Size: Reference Price Option Type
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_option_type.size = 2
+
+-- Display: Reference Price Option Type
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_option_type.display = function(value)
+  return "Reference Price Option Type: "..value
+end
+
+-- Dissect: Reference Price Option Type
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_option_type.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_option_type.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_option_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_option_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Records
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_records = {}
+
+-- Size: Reference Price Records
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_records.size = 2
+
+-- Display: Reference Price Records
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_records.display = function(value)
+  return "Reference Price Records: "..value
+end
+
+-- Dissect: Reference Price Records
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_records.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_records.size
+  local range = buffer(offset, length)
+  local value = range:le_int()
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_records.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_records, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Series
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_series = {}
+
+-- Size: Reference Price Series
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_series.size = 2
+
+-- Display: Reference Price Series
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_series.display = function(value)
+  return "Reference Price Series: "..value
+end
+
+-- Dissect: Reference Price Series
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_series.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_series.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_series.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_series, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Strike Price
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price = {}
+
+-- Size: Reference Price Strike Price
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.size = 4
+
+-- Display: Reference Price Strike Price
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.display = function(value)
+  return "Reference Price Strike Price: "..value
+end
+
+-- Translate: Reference Price Strike Price
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Reference Price Strike Price
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.size
+  local range = buffer(offset, length)
+  local raw = range:le_int()
+  local value = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.translate(raw)
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_strike_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Symbol
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_symbol = {}
+
+-- Size: Reference Price Symbol
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_symbol.size = 10
+
+-- Display: Reference Price Symbol
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_symbol.display = function(value)
+  return "Reference Price Symbol: "..value
+end
+
+-- Dissect: Reference Price Symbol
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_symbol.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_symbol.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_symbol.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Token
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_token = {}
+
+-- Size: Reference Price Token
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_token.size = 4
+
+-- Display: Reference Price Token
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_token.display = function(value)
+  return "Reference Price Token: "..value
+end
+
+-- Dissect: Reference Price Token
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_token.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_token.size
+  local range = buffer(offset, length)
+  local value = range:le_int()
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_token.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_token, range, value, display)
 
   return offset + length, value
 end
@@ -8345,6 +8743,29 @@ nse_nsefo_orderentry_nnfdirect_v9_50.sequence_number.dissect = function(buffer, 
   return offset + length, value
 end
 
+-- Series
+nse_nsefo_orderentry_nnfdirect_v9_50.series = {}
+
+-- Size: Series
+nse_nsefo_orderentry_nnfdirect_v9_50.series.size = 2
+
+-- Display: Series
+nse_nsefo_orderentry_nnfdirect_v9_50.series.display = function(value)
+  return "Series: "..value
+end
+
+-- Dissect: Series
+nse_nsefo_orderentry_nnfdirect_v9_50.series.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnfdirect_v9_50.series.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.series.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.series, range, value, display)
+
+  return offset + length, value
+end
+
 -- Session Key
 nse_nsefo_orderentry_nnfdirect_v9_50.session_key = {}
 
@@ -8698,6 +9119,12 @@ nse_nsefo_orderentry_nnfdirect_v9_50.status.size = 2
 
 -- Display: Status
 nse_nsefo_orderentry_nnfdirect_v9_50.status.labels = {
+  [1] = "Status: Pre Open (1)",
+  [2] = "Status: Open (2)",
+  [3] = "Status: Suspended (3)",
+  [4] = "Status: Pre Open Extended (4)",
+  [5] = "Status: Stock Open With Market (5)",
+  [6] = "Status: Price Discovery (6)",
   [0] = "Status: End Of Outage (0)",
   [1] = "Status: Start Of Outage (1)",
 }
@@ -8975,7 +9402,10 @@ nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_1.size = 8
 -- Display: Time Stamp 1
 nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_1.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 1: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 1: No Value"
   end
 
@@ -8986,7 +9416,7 @@ end
 nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_1.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.time_stamp_1, range, value, display)
@@ -9003,7 +9433,10 @@ nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_2.size = 8
 -- Display: Time Stamp 2
 nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_2.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 2: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 2: No Value"
   end
 
@@ -9014,7 +9447,7 @@ end
 nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_2.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsefo_orderentry_nnfdirect_v9_50.time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.time_stamp_2, range, value, display)
@@ -9533,6 +9966,29 @@ nse_nsefo_orderentry_nnfdirect_v9_50.transaction_code.labels = {
   [20413] = "Transaction Code: Quick Acknowledgement Message (20413)",
   [20415] = "Transaction Code: Quick Acknowledgement Message (20415)",
   [20417] = "Transaction Code: Quick Acknowledgement Message (20417)",
+  [6501] = "Transaction Code: Broadcast Journal Vct Message (6501)",
+  [6013] = "Transaction Code: Security Open Price Message (6013)",
+  [7305] = "Transaction Code: Security Master Change Message (7305)",
+  [7324] = "Transaction Code: Instrument Master Change Message (7324)",
+  [7306] = "Transaction Code: Participant Master Change Message (7306)",
+  [7320] = "Transaction Code: Security Status Change Message (7320)",
+  [7200] = "Transaction Code: Market By Order And Market By Price Message (7200)",
+  [7208] = "Transaction Code: Only Market By Price Message (7208)",
+  [17208] = "Transaction Code: Enhanced Only Market By Price Message (17208)",
+  [7202] = "Transaction Code: Ticker And Market Index Message (7202)",
+  [17202] = "Transaction Code: Enhanced Ticker And Market Index Message (17202)",
+  [7201] = "Transaction Code: Market Watch Round Robin Message (7201)",
+  [17201] = "Transaction Code: Enhanced Market Watch Round Robin Message (17201)",
+  [7207] = "Transaction Code: Indices Message (7207)",
+  [7203] = "Transaction Code: Industry Index Update Message (7203)",
+  [7211] = "Transaction Code: Spread Market By Price Delta Message (7211)",
+  [17211] = "Transaction Code: Enhanced Spread Market By Price Delta Message (17211)",
+  [7130] = "Transaction Code: Asset Open Interest Message (7130)",
+  [17130] = "Transaction Code: Enhanced Asset Open Interest Message (17130)",
+  [7220] = "Transaction Code: Limit Price Protection Range Message (7220)",
+  [7338] = "Transaction Code: Cas Reference Price Message (7338)",
+  [9010] = "Transaction Code: Turnover Exceeded Message (9010)",
+  [9011] = "Transaction Code: Turnover Exceeded Message (9011)",
   [2300] = "Transaction Code: Sign On Request In Message (2300)",
   [2301] = "Transaction Code: Sign On Request Out Message (2301)",
   [2321] = "Transaction Code: Sign Off Request Out Message (2321)",
@@ -14806,6 +15262,506 @@ nse_nsefo_orderentry_nnfdirect_v9_50.trailer_record_message.dissect = function(b
   return offset
 end
 
+-- Download Record Bytes
+nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes = {}
+
+-- Size: Download Record Bytes
+nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes.size = function(buffer, offset)
+  return buffer:len() - offset
+end
+
+-- Display: Download Record Bytes
+nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Download Record Bytes
+nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Dependency for Download Payload
+  local end_of_payload = buffer:len()
+
+  -- Download Payload: 0 Byte
+  local message_index = 0
+  while index < end_of_payload do
+    message_index = message_index + 1
+    index, download_payload = nse_nsefo_orderentry_nnfdirect_v9_50.download_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+  end
+
+  return index
+end
+
+-- Dissect: Download Record Bytes
+nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.download_record_bytes, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Reference Price Contract
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract = {}
+
+-- Size: Reference Price Contract
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.size =
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_instrument_name.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_symbol.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_series.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_expiry_date.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_option_type.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_ca_level.size
+
+-- Display: Reference Price Contract
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Reference Price Contract
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Reference Price Instrument Name: CHAR
+  index, reference_price_instrument_name = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_instrument_name.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Symbol: CHAR
+  index, reference_price_symbol = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_symbol.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Series: CHAR
+  index, reference_price_series = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_series.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Expiry Date: LONG
+  index, reference_price_expiry_date = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_expiry_date.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Strike Price: LONG
+  index, reference_price_strike_price = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_strike_price.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Option Type: CHAR
+  index, reference_price_option_type = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_option_type.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Ca Level: SHORT
+  index, reference_price_ca_level = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_ca_level.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Reference Price Contract
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_contract, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Reference Price Record
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record = {}
+
+-- Size: Reference Price Record
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record.size =
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_token.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.size
+
+-- Display: Reference Price Record
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Reference Price Record
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record.fields = function(buffer, offset, packet, parent, reference_price_record_index)
+  local index = offset
+
+  -- Implicit Reference Price Record Index
+  if reference_price_record_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_record_index, reference_price_record_index)
+    iteration:set_generated()
+  end
+
+  -- Reference Price Contract: Struct of 7 fields
+  index, reference_price_contract = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_contract.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Token: LONG
+  index, reference_price_token = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_token.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Amount: LONG
+  index, reference_price_amount = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_amount.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Reference Price Record
+nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record.dissect = function(buffer, offset, packet, parent, reference_price_record_index)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reference_price_record, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record.fields(buffer, offset, packet, parent, reference_price_record_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record.fields(buffer, offset, packet, parent, reference_price_record_index)
+  end
+end
+
+-- Download Reference Price
+nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price = {}
+
+-- Calculate size of: Download Reference Price
+nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_records.size
+
+  -- Calculate field size from count
+  local reference_price_record_count = buffer(offset + index - 2, 2):le_int()
+  index = index + reference_price_record_count * 38
+
+  return index
+end
+
+-- Display: Download Reference Price
+nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Download Reference Price
+nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Reference Price Records: SHORT
+  index, reference_price_records = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_records.dissect(buffer, index, packet, parent)
+
+  -- Repeating: Reference Price Record
+  for reference_price_record_index = 1, reference_price_records do
+    index, reference_price_record = nse_nsefo_orderentry_nnfdirect_v9_50.reference_price_record.dissect(buffer, index, packet, parent, reference_price_record_index)
+  end
+
+  return index
+end
+
+-- Dissect: Download Reference Price
+nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.download_reference_price, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- St Bcast Destination
+nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination = {}
+
+-- Size: St Bcast Destination
+nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.size = 2
+
+-- Display: St Bcast Destination
+nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Journalling Required flag set?
+  if bit.band(value, 0x1000) ~= 0 then
+    flags[#flags + 1] = "Journalling Required"
+  end
+  -- Is Tandem flag set?
+  if bit.band(value, 0x2000) ~= 0 then
+    flags[#flags + 1] = "Tandem"
+  end
+  -- Is Control Work Station flag set?
+  if bit.band(value, 0x4000) ~= 0 then
+    flags[#flags + 1] = "Control Work Station"
+  end
+  -- Is Trader Work Station flag set?
+  if bit.band(value, 0x8000) ~= 0 then
+    flags[#flags + 1] = "Trader Work Station"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: St Bcast Destination
+nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.bits = function(range, value, packet, parent)
+
+  -- Reserved 112: 12 Bit
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.reserved_112, range, value)
+
+  -- Journalling Required: 1 Bit
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.journalling_required, range, value)
+
+  -- Tandem: 1 Bit
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.tandem, range, value)
+
+  -- Control Work Station: 1 Bit
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.control_work_station, range, value)
+
+  -- Trader Work Station: 1 Bit
+  parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.trader_work_station, range, value)
+end
+
+-- Dissect: St Bcast Destination
+nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.dissect = function(buffer, offset, packet, parent)
+  local size = nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.size
+  local range = buffer(offset, size)
+  local value = range:uint()
+  local display = nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.display(range, value, packet, parent)
+  local element = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.st_bcast_destination, range, display)
+
+  if show.structs then
+    nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Sec Info
+nse_nsefo_orderentry_nnfdirect_v9_50.sec_info = {}
+
+-- Size: Sec Info
+nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.size =
+  nse_nsefo_orderentry_nnfdirect_v9_50.instrument_name.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.symbol.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.series.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.expiry_date.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.strike_price.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.option_type.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.ca_level.size
+
+-- Display: Sec Info
+nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Sec Info
+nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Instrument Name: CHAR
+  index, instrument_name = nse_nsefo_orderentry_nnfdirect_v9_50.instrument_name.dissect(buffer, index, packet, parent)
+
+  -- Symbol: CHAR
+  index, symbol = nse_nsefo_orderentry_nnfdirect_v9_50.symbol.dissect(buffer, index, packet, parent)
+
+  -- Series: CHAR
+  index, series = nse_nsefo_orderentry_nnfdirect_v9_50.series.dissect(buffer, index, packet, parent)
+
+  -- Expiry Date: LONG
+  index, expiry_date = nse_nsefo_orderentry_nnfdirect_v9_50.expiry_date.dissect(buffer, index, packet, parent)
+
+  -- Strike Price: LONG
+  index, strike_price = nse_nsefo_orderentry_nnfdirect_v9_50.strike_price.dissect(buffer, index, packet, parent)
+
+  -- Option Type: CHAR
+  index, option_type = nse_nsefo_orderentry_nnfdirect_v9_50.option_type.dissect(buffer, index, packet, parent)
+
+  -- Ca Level: SHORT
+  index, ca_level = nse_nsefo_orderentry_nnfdirect_v9_50.ca_level.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Sec Info
+nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.sec_info, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Turnover Vct Messages Body
+nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body = {}
+
+-- Size: Turnover Vct Messages Body
+nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.size =
+  nse_nsefo_orderentry_nnfdirect_v9_50.token.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.market_type.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.broad_cast_message_length.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.broad_cast_message.size
+
+-- Display: Turnover Vct Messages Body
+nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Turnover Vct Messages Body
+nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Token: LONG
+  index, token = nse_nsefo_orderentry_nnfdirect_v9_50.token.dissect(buffer, index, packet, parent)
+
+  -- Sec Info: Struct of 7 fields
+  index, sec_info = nse_nsefo_orderentry_nnfdirect_v9_50.sec_info.dissect(buffer, index, packet, parent)
+
+  -- Market Type: SHORT
+  index, market_type = nse_nsefo_orderentry_nnfdirect_v9_50.market_type.dissect(buffer, index, packet, parent)
+
+  -- St Bcast Destination: Struct of 5 fields
+  index, st_bcast_destination = nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.dissect(buffer, index, packet, parent)
+
+  -- Broad Cast Message Length: SHORT
+  index, broad_cast_message_length = nse_nsefo_orderentry_nnfdirect_v9_50.broad_cast_message_length.dissect(buffer, index, packet, parent)
+
+  -- Broad Cast Message: CHAR
+  index, broad_cast_message = nse_nsefo_orderentry_nnfdirect_v9_50.broad_cast_message.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Turnover Vct Messages Body
+nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.turnover_vct_messages_body, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Broadcast Journal Vct Message
+nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message = {}
+
+-- Size: Broadcast Journal Vct Message
+nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message.size =
+  nse_nsefo_orderentry_nnfdirect_v9_50.branch_number.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.broker_number.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.action_code.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.reserved_26.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.broad_cast_message_length.size + 
+  nse_nsefo_orderentry_nnfdirect_v9_50.broad_cast_message.size
+
+-- Display: Broadcast Journal Vct Message
+nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Broadcast Journal Vct Message
+nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Branch Number: SHORT
+  index, branch_number = nse_nsefo_orderentry_nnfdirect_v9_50.branch_number.dissect(buffer, index, packet, parent)
+
+  -- Broker Number: CHAR
+  index, broker_number = nse_nsefo_orderentry_nnfdirect_v9_50.broker_number.dissect(buffer, index, packet, parent)
+
+  -- Action Code: CHAR
+  index, action_code = nse_nsefo_orderentry_nnfdirect_v9_50.action_code.dissect(buffer, index, packet, parent)
+
+  -- St Bcast Destination: Struct of 5 fields
+  index, st_bcast_destination = nse_nsefo_orderentry_nnfdirect_v9_50.st_bcast_destination.dissect(buffer, index, packet, parent)
+
+  -- Reserved 26: CHAR
+  if show.padding then
+    index, reserved_26 = nse_nsefo_orderentry_nnfdirect_v9_50.reserved_26.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsefo_orderentry_nnfdirect_v9_50.reserved_26.size
+  end
+
+  -- Broad Cast Message Length: SHORT
+  index, broad_cast_message_length = nse_nsefo_orderentry_nnfdirect_v9_50.broad_cast_message_length.dissect(buffer, index, packet, parent)
+
+  -- Broad Cast Message: CHAR
+  index, broad_cast_message = nse_nsefo_orderentry_nnfdirect_v9_50.broad_cast_message.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Broadcast Journal Vct Message
+nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_50.fields.broadcast_journal_vct_message, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Download Record
+nse_nsefo_orderentry_nnfdirect_v9_50.download_record = {}
+
+-- Dispatch: Download Record
+nse_nsefo_orderentry_nnfdirect_v9_50.download_record.dispatch = {
+  [6501] = nse_nsefo_orderentry_nnfdirect_v9_50.broadcast_journal_vct_message.dissect,
+  [6511] = nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.dissect,
+  [6521] = nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.dissect,
+  [6531] = nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.dissect,
+  [6571] = nse_nsefo_orderentry_nnfdirect_v9_50.turnover_vct_messages_body.dissect,
+  [7338] = nse_nsefo_orderentry_nnfdirect_v9_50.download_reference_price.dissect,
+}
+
+-- Dissect: Download Record
+nse_nsefo_orderentry_nnfdirect_v9_50.download_record.dissect = function(buffer, offset, packet, parent, inner_transaction_code)
+  local dissect = nse_nsefo_orderentry_nnfdirect_v9_50.download_record.dispatch[inner_transaction_code]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  -- Dissect Download Record Bytes
+  return nse_nsefo_orderentry_nnfdirect_v9_50.download_record_bytes.dissect(buffer, offset, packet, parent)
+end
+
 -- Message Download Data
 nse_nsefo_orderentry_nnfdirect_v9_50.message_download_data = {}
 
@@ -14818,15 +15774,11 @@ end
 nse_nsefo_orderentry_nnfdirect_v9_50.message_download_data.fields = function(buffer, offset, packet, parent, size_of_message_download_data)
   local index = offset
 
-  -- Dependency for Download Payload
-  local end_of_payload = offset + size_of_message_download_data
+  -- Dependency element: Inner Transaction Code
+  local inner_transaction_code = buffer(offset - 40, 2):int()
 
-  -- Download Payload: 0 Byte
-  local message_index = 0
-  while index < end_of_payload do
-    message_index = message_index + 1
-    index, download_payload = nse_nsefo_orderentry_nnfdirect_v9_50.download_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
-  end
+  -- Download Record: Runtime Type with 4 branches
+  index = nse_nsefo_orderentry_nnfdirect_v9_50.download_record.dissect(buffer, index, packet, parent, inner_transaction_code)
 
   return index
 end

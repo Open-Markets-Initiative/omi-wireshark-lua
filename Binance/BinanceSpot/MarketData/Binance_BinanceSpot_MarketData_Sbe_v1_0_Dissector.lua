@@ -635,7 +635,7 @@ end
 -- Dissect runtime sized field: Symbol Data
 binance_binancespot_marketdata_sbe_v1_0.symbol_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = binance_binancespot_marketdata_sbe_v1_0.symbol_data.display(value, packet, parent, size)
 
   parent:add(omi_binance_binancespot_marketdata_sbe_v1_0.fields.symbol_data, range, value, display)

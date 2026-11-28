@@ -1718,7 +1718,7 @@ end
 -- Dissect runtime sized field: Security Desc Data
 moex_spectra_futinforeplay_simba_v4_3_0.security_desc_data.dissect = function(buffer, offset, packet, parent, size)
   local range = buffer(offset, size)
-  local value = range:string()
+  local value = range:string(ENC_UTF_8)
   local display = moex_spectra_futinforeplay_simba_v4_3_0.security_desc_data.display(value, packet, parent, size)
 
   parent:add(omi_moex_spectra_futinforeplay_simba_v4_3_0.fields.security_desc_data, range, value, display)

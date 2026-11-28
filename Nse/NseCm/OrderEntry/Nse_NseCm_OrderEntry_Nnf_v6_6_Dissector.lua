@@ -119,8 +119,8 @@ omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_header = ProtoField.new("Inner He
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_log_time_utc = ProtoField.new("Inner Log Time", "nse.nsecm.orderentry.nnf.v6.6.innerlogtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message was logged")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_log_time = ProtoField.new("Inner Log Time", "nse.nsecm.orderentry.nnf.v6.6.innerlogtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message was logged")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_message_length = ProtoField.new("Inner Message Length", "nse.nsecm.orderentry.nnf.v6.6.innermessagelength", ftypes.INT16, nil, nil, nil, "Length of the record including this header")
-omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_time_stamp_1 = ProtoField.new("Inner Time Stamp 1", "nse.nsecm.orderentry.nnf.v6.6.innertimestamp1", ftypes.STRING, nil, nil, nil, "Time the message arrives at the trading system host")
-omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_time_stamp_2 = ProtoField.new("Inner Time Stamp 2", "nse.nsecm.orderentry.nnf.v6.6.innertimestamp2", ftypes.STRING, nil, nil, nil, "Reserved for the host")
+omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_time_stamp_1 = ProtoField.new("Inner Time Stamp 1", "nse.nsecm.orderentry.nnf.v6.6.innertimestamp1", ftypes.UINT64, nil, nil, nil, "Time the message arrives at the trading system host")
+omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_time_stamp_2 = ProtoField.new("Inner Time Stamp 2", "nse.nsecm.orderentry.nnf.v6.6.innertimestamp2", ftypes.UINT64, nil, nil, nil, "Reserved for the host")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_timestamp_utc = ProtoField.new("Inner Timestamp", "nse.nsecm.orderentry.nnf.v6.6.innertimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time stamped at the trading system")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_timestamp = ProtoField.new("Inner Timestamp", "nse.nsecm.orderentry.nnf.v6.6.innertimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time stamped at the trading system")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_trader_id = ProtoField.new("Inner Trader Id", "nse.nsecm.orderentry.nnf.v6.6.innertraderid", ftypes.INT32, nil, nil, nil, "User Id")
@@ -275,8 +275,8 @@ omi_nse_nsecm_orderentry_nnf_v6_6.fields.terminal_idle_time = ProtoField.new("Te
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.third_default_settlement_period = ProtoField.new("Third Default Settlement Period", "nse.nsecm.orderentry.nnf.v6.6.thirddefaultsettlementperiod", ftypes.INT16, nil, nil, nil, "Default Settlement Period")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.third_reserved_16 = ProtoField.new("Third Reserved 16", "nse.nsecm.orderentry.nnf.v6.6.thirdreserved16", ftypes.BYTES, nil, nil, nil, "Reserved for future use 172 173")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.tick_size = ProtoField.new("Tick Size", "nse.nsecm.orderentry.nnf.v6.6.ticksize", ftypes.INT32, nil, nil, nil, "This field contains the Tick size")
-omi_nse_nsecm_orderentry_nnf_v6_6.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nsecm.orderentry.nnf.v6.6.timestamp1", ftypes.STRING, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
-omi_nse_nsecm_orderentry_nnf_v6_6.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nsecm.orderentry.nnf.v6.6.timestamp2", ftypes.STRING, nil, nil, nil, "Number of the machine the packet comes from; zero when sent to the host")
+omi_nse_nsecm_orderentry_nnf_v6_6.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nsecm.orderentry.nnf.v6.6.timestamp1", ftypes.UINT64, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
+omi_nse_nsecm_orderentry_nnf_v6_6.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nsecm.orderentry.nnf.v6.6.timestamp2", ftypes.UINT64, nil, nil, nil, "Number of the machine the packet comes from; zero when sent to the host")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.token = ProtoField.new("Token", "nse.nsecm.orderentry.nnf.v6.6.token", ftypes.INT32, nil, nil, nil, "This field contains the token number of the security being updated")
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.token_and_eligibility = ProtoField.new("Token And Eligibility", "nse.nsecm.orderentry.nnf.v6.6.tokenandeligibility", ftypes.STRING)
 omi_nse_nsecm_orderentry_nnf_v6_6.fields.total_buy = ProtoField.new("Total Buy", "nse.nsecm.orderentry.nnf.v6.6.totalbuy", ftypes.INT32, nil, nil, nil, "Total buy quantity in the auction")
@@ -2191,6 +2191,11 @@ nse_nsecm_orderentry_nnf_v6_6.inner_alpha_char.size = 2
 
 -- Display: Inner Alpha Char
 nse_nsecm_orderentry_nnf_v6_6.inner_alpha_char.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Inner Alpha Char: No Value"
+  end
+
   return "Inner Alpha Char: "..value
 end
 
@@ -2293,6 +2298,14 @@ nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_1.size = 8
 
 -- Display: Inner Time Stamp 1
 nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_1.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Inner Time Stamp 1: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
+    return "Inner Time Stamp 1: No Value"
+  end
+
   return "Inner Time Stamp 1: "..value
 end
 
@@ -2300,7 +2313,7 @@ end
 nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_1.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_time_stamp_1, range, value, display)
@@ -2316,6 +2329,14 @@ nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_2.size = 8
 
 -- Display: Inner Time Stamp 2
 nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_2.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Inner Time Stamp 2: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
+    return "Inner Time Stamp 2: No Value"
+  end
+
   return "Inner Time Stamp 2: "..value
 end
 
@@ -2323,7 +2344,7 @@ end
 nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_2.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsecm_orderentry_nnf_v6_6.inner_time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnf_v6_6.fields.inner_time_stamp_2, range, value, display)
@@ -4969,7 +4990,10 @@ nse_nsecm_orderentry_nnf_v6_6.time_stamp_1.size = 8
 -- Display: Time Stamp 1
 nse_nsecm_orderentry_nnf_v6_6.time_stamp_1.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 1: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 1: No Value"
   end
 
@@ -4980,7 +5004,7 @@ end
 nse_nsecm_orderentry_nnf_v6_6.time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_orderentry_nnf_v6_6.time_stamp_1.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsecm_orderentry_nnf_v6_6.time_stamp_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnf_v6_6.fields.time_stamp_1, range, value, display)
@@ -4997,7 +5021,10 @@ nse_nsecm_orderentry_nnf_v6_6.time_stamp_2.size = 8
 -- Display: Time Stamp 2
 nse_nsecm_orderentry_nnf_v6_6.time_stamp_2.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 2: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 2: No Value"
   end
 
@@ -5008,7 +5035,7 @@ end
 nse_nsecm_orderentry_nnf_v6_6.time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_orderentry_nnf_v6_6.time_stamp_2.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsecm_orderentry_nnf_v6_6.time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnf_v6_6.fields.time_stamp_2, range, value, display)

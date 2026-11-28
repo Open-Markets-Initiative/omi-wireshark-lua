@@ -1132,6 +1132,19 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond = {}
 -- Size: Nanosecond
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.size = 8
 
+-- Store: Nanosecond
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.current = nil
+
+-- Generated: Nanosecond
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.generated = function(value, range, packet, parent)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond
+  if nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_format == 3 then field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond_utc end
+  local nanosecond = parent:add(field, range, NSTime.new((value / UInt64(1000000000)):tonumber(), (value % UInt64(1000000000)):tonumber()))
+  nanosecond:set_generated()
+end
+
 -- Dissect: Nanosecond
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.size
@@ -2358,9 +2371,9 @@ end
 
 -- Display: Composite Timestamp
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.composite_timestamp.display = function(timestamp, stored_nanosecond)
-  -- An offset the Field epoch leaves unbounded carries whole seconds of its own
-  local seconds = stored_nanosecond + math.floor(timestamp / 1000000000)
-  local fraction = timestamp % 1000000000
+  local nanoseconds = UInt64.new(stored_nanosecond) + timestamp
+  local seconds = (nanoseconds / 1000000000):tonumber()
+  local fraction = (nanoseconds % 1000000000):tonumber()
 
   local format = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
   return "Composite Timestamp: "..os.date(format, seconds)..string.format("%09d", fraction)

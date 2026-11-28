@@ -175,8 +175,8 @@ omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.suspended = ProtoField.new("Sus
 omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.symbol = ProtoField.new("Symbol", "nse.nseslbm.orderentry.nnfdirect.v2.7.symbol", ftypes.STRING, nil, nil, nil, "Symbol of a security")
 omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.terminal_idle_time = ProtoField.new("Terminal Idle Time", "nse.nseslbm.orderentry.nnfdirect.v2.7.terminalidletime", ftypes.INT16, nil, nil, nil, "Idle time of the trader workstation")
 omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.tick_size = ProtoField.new("Tick Size", "nse.nseslbm.orderentry.nnfdirect.v2.7.ticksize", ftypes.DOUBLE, nil, nil, nil, "Tick size; order and trigger prices must be a multiple of it")
-omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nseslbm.orderentry.nnfdirect.v2.7.timestamp1", ftypes.STRING, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
-omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nseslbm.orderentry.nnfdirect.v2.7.timestamp2", ftypes.STRING, nil, nil, nil, "Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host")
+omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nseslbm.orderentry.nnfdirect.v2.7.timestamp1", ftypes.UINT64, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
+omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nseslbm.orderentry.nnfdirect.v2.7.timestamp2", ftypes.UINT64, nil, nil, nil, "Set by the host: the number of the machine the packet comes from on an order entry connection, the stream number on a drop copy one; zero when sent to the host")
 omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.total_vol_remaining = ProtoField.new("Total Vol Remaining", "nse.nseslbm.orderentry.nnfdirect.v2.7.totalvolremaining", ftypes.INT32, nil, nil, nil, "Total quantity remaining after trades")
 omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.traded = ProtoField.new("Traded", "nse.nseslbm.orderentry.nnfdirect.v2.7.traded", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0040, "The order is traded partially or fully")
 omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.trader_id = ProtoField.new("Trader Id", "nse.nseslbm.orderentry.nnfdirect.v2.7.traderid", ftypes.INT32, nil, nil, nil, "User ID")
@@ -3505,7 +3505,10 @@ nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_1.size = 8
 -- Display: Time Stamp 1
 nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_1.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 1: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 1: No Value"
   end
 
@@ -3516,7 +3519,7 @@ end
 nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_1.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.time_stamp_1, range, value, display)
@@ -3533,7 +3536,10 @@ nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_2.size = 8
 -- Display: Time Stamp 2
 nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_2.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 2: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 2: No Value"
   end
 
@@ -3544,7 +3550,7 @@ end
 nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_2.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nseslbm_orderentry_nnfdirect_v2_7.time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseslbm_orderentry_nnfdirect_v2_7.fields.time_stamp_2, range, value, display)

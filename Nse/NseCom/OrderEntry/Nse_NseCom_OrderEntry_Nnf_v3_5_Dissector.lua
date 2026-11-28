@@ -275,8 +275,8 @@ omi_nse_nsecom_orderentry_nnf_v3_5.fields.symbol = ProtoField.new("Symbol", "nse
 omi_nse_nsecom_orderentry_nnf_v3_5.fields.third_reserved_1 = ProtoField.new("Third Reserved 1", "nse.nsecom.orderentry.nnf.v3.5.thirdreserved1", ftypes.BYTES, nil, nil, nil, "Padding to the declared packet length")
 omi_nse_nsecom_orderentry_nnf_v3_5.fields.third_reserved_16 = ProtoField.new("Third Reserved 16", "nse.nsecom.orderentry.nnf.v3.5.thirdreserved16", ftypes.BYTES, nil, nil, nil, "Reserved field")
 omi_nse_nsecom_orderentry_nnf_v3_5.fields.tick_size = ProtoField.new("Tick Size", "nse.nsecom.orderentry.nnf.v3.5.ticksize", ftypes.INT32, nil, nil, nil, "This field contains the tick size")
-omi_nse_nsecom_orderentry_nnf_v3_5.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nsecom.orderentry.nnf.v3.5.timestamp1", ftypes.STRING, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
-omi_nse_nsecom_orderentry_nnf_v3_5.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nsecom.orderentry.nnf.v3.5.timestamp2", ftypes.STRING, nil, nil, nil, "Number of the machine the packet comes from; zero when sent to the host")
+omi_nse_nsecom_orderentry_nnf_v3_5.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nsecom.orderentry.nnf.v3.5.timestamp1", ftypes.UINT64, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
+omi_nse_nsecom_orderentry_nnf_v3_5.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nsecom.orderentry.nnf.v3.5.timestamp2", ftypes.UINT64, nil, nil, nil, "Number of the machine the packet comes from; zero when sent to the host")
 omi_nse_nsecom_orderentry_nnf_v3_5.fields.token = ProtoField.new("Token", "nse.nsecom.orderentry.nnf.v3.5.token", ftypes.INT32, nil, nil, nil, "This field contains the token number of the Asset")
 omi_nse_nsecom_orderentry_nnf_v3_5.fields.token_1 = ProtoField.new("Token 1", "nse.nsecom.orderentry.nnf.v3.5.token1", ftypes.INT32, nil, nil, nil, "Token number of leg 1 contract of the spread combination")
 omi_nse_nsecom_orderentry_nnf_v3_5.fields.token_2 = ProtoField.new("Token 2", "nse.nsecom.orderentry.nnf.v3.5.token2", ftypes.INT32, nil, nil, nil, "Token number of leg 2 contract of the spread combination")
@@ -5435,7 +5435,10 @@ nse_nsecom_orderentry_nnf_v3_5.time_stamp_1.size = 8
 -- Display: Time Stamp 1
 nse_nsecom_orderentry_nnf_v3_5.time_stamp_1.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 1: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 1: No Value"
   end
 
@@ -5446,7 +5449,7 @@ end
 nse_nsecom_orderentry_nnf_v3_5.time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_5.time_stamp_1.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsecom_orderentry_nnf_v3_5.time_stamp_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_5.fields.time_stamp_1, range, value, display)
@@ -5463,7 +5466,10 @@ nse_nsecom_orderentry_nnf_v3_5.time_stamp_2.size = 8
 -- Display: Time Stamp 2
 nse_nsecom_orderentry_nnf_v3_5.time_stamp_2.display = function(value)
   -- Check if field has value
-  if value == nil or value == '' or value == "00000000" then
+  if value == UInt64(0x00000000, 0x00000000) then
+    return "Time Stamp 2: No Value"
+  end
+  if value == UInt64(0x30303030, 0x30303030) then
     return "Time Stamp 2: No Value"
   end
 
@@ -5474,7 +5480,7 @@ end
 nse_nsecom_orderentry_nnf_v3_5.time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_5.time_stamp_2.size
   local range = buffer(offset, length)
-  local value = trim_right_spaces(range:string())
+  local value = range:uint64()
   local display = nse_nsecom_orderentry_nnf_v3_5.time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_5.fields.time_stamp_2, range, value, display)

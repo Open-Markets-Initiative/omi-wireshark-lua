@@ -2338,6 +2338,19 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp = {}
 -- Size: Reference Timestamp
 box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.size = 8
 
+-- Store: Reference Timestamp
+box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.current = nil
+
+-- Generated: Reference Timestamp
+box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.generated = function(value, range, packet, parent)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp
+  if box_boxoptions_binaryretransmission_boxbinary_v1_0.timestamp_format == 3 then field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp_utc end
+  local reference_timestamp = parent:add(field, range, NSTime.new((value / UInt64(1000000000)):tonumber(), (value % UInt64(1000000000)):tonumber()))
+  reference_timestamp:set_generated()
+end
+
 -- Dissect: Reference Timestamp
 box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.size
@@ -2941,9 +2954,9 @@ end
 
 -- Display: Message Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_time.display = function(time_offset_from_reference_time, stored_reference_timestamp)
-  -- An offset the Field epoch leaves unbounded carries whole seconds of its own
-  local seconds = stored_reference_timestamp + math.floor(time_offset_from_reference_time / 1000000000)
-  local fraction = time_offset_from_reference_time % 1000000000
+  local nanoseconds = UInt64.new(stored_reference_timestamp) + time_offset_from_reference_time
+  local seconds = (nanoseconds / 1000000000):tonumber()
+  local fraction = (nanoseconds % 1000000000):tonumber()
 
   local format = box_boxoptions_binaryretransmission_boxbinary_v1_0.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
   return "Message Time: "..os.date(format, seconds)..string.format("%09d", fraction)
