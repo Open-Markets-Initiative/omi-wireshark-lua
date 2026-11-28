@@ -126,10 +126,10 @@ omi_nyse_texasequities_trades_pillar_v2_6_a.fields.trf_trade_cancel_message = Pr
 -- Nyse TexasEquities Trades Pillar 2.6.a Generated Fields
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.message_index = ProtoField.new("Message Index", "nyse.texasequities.trades.pillar.v2.6.a.messageindex", ftypes.UINT16)
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.texasequities.trades.pillar.v2.6.a.messagesequencenumber", ftypes.UINT64)
+omi_nyse_texasequities_trades_pillar_v2_6_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.trades.pillar.v2.6.a.timestamp", ftypes.UINT64)
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.texasequities.trades.pillar.v2.6.a.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.texasequities.trades.pillar.v2.6.a.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_pillar_v2_6_a.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.texasequities.trades.pillar.v2.6.a.pricecalculate", ftypes.DOUBLE)
-omi_nyse_texasequities_trades_pillar_v2_6_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.trades.pillar.v2.6.a.timestamp", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Nyse TexasEquities Trades Pillar 2.6.a Formatting

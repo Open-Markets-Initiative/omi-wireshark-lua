@@ -126,10 +126,10 @@ omi_nyse_arcaequities_trades_pillar_v2_6.fields.trf_trade_cancel_message = Proto
 -- Nyse ArcaEquities Trades Pillar 2.6 Generated Fields
 omi_nyse_arcaequities_trades_pillar_v2_6.fields.message_index = ProtoField.new("Message Index", "nyse.arcaequities.trades.pillar.v2.6.messageindex", ftypes.UINT16)
 omi_nyse_arcaequities_trades_pillar_v2_6.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.arcaequities.trades.pillar.v2.6.messagesequencenumber", ftypes.UINT64)
+omi_nyse_arcaequities_trades_pillar_v2_6.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaequities.trades.pillar.v2.6.timestamp", ftypes.UINT64)
 omi_nyse_arcaequities_trades_pillar_v2_6.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.arcaequities.trades.pillar.v2.6.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_trades_pillar_v2_6.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.arcaequities.trades.pillar.v2.6.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_trades_pillar_v2_6.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.arcaequities.trades.pillar.v2.6.pricecalculate", ftypes.DOUBLE)
-omi_nyse_arcaequities_trades_pillar_v2_6.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaequities.trades.pillar.v2.6.timestamp", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Nyse ArcaEquities Trades Pillar 2.6 Formatting

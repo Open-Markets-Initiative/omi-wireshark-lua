@@ -1615,7 +1615,7 @@ end
 
 
 -- Connection role of the frame's sender
-nyse_options_streamprotocol_pillarstream_v1_1_6.role = function(packet)
+nyse_options_streamprotocol_pillarstream_v1_1_6.role = function(packet, buffer)
   if omi_nyse_options_streamprotocol_pillarstream_v1_1_6.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -1639,6 +1639,11 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nyse_options_streamprotocol_pillarstream_v1_1_6.client_pillar_message.fingerprint(buffer) and nyse_options_streamprotocol_pillarstream_v1_1_6.server_pillar_message.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -1671,7 +1676,7 @@ function omi_nyse_options_streamprotocol_pillarstream_v1_1_6.dissector(buffer, p
   -- Set protocol name
   packet.cols.protocol = omi_nyse_options_streamprotocol_pillarstream_v1_1_6.name
 
-  local role = nyse_options_streamprotocol_pillarstream_v1_1_6.role(packet)
+  local role = nyse_options_streamprotocol_pillarstream_v1_1_6.role(packet, buffer)
   local dissect = nyse_options_streamprotocol_pillarstream_v1_1_6.server_pillar_message.dissect
   if role == "initiator" then
     dissect = nyse_options_streamprotocol_pillarstream_v1_1_6.client_pillar_message.dissect

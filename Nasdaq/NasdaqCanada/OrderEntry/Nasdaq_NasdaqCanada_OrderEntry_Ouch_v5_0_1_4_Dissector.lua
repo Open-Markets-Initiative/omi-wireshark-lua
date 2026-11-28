@@ -6545,7 +6545,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.role = function(packet)
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.role = function(packet, buffer)
   if omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -6569,6 +6569,11 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet.fingerprint(buffer) and nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -6603,7 +6608,7 @@ function omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.dissector(buffer, pack
 
   -- Dissect protocol
   local protocol = parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4, buffer(), omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.description, "("..buffer:len().." Bytes)")
-  local role = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.role(packet)
+  local role = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.role(packet, buffer)
 
   if role == "initiator" then
     return nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet.dissect(buffer, packet, protocol)

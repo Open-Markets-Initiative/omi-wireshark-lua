@@ -3353,7 +3353,7 @@ end
 
 
 -- Connection role of the frame's sender
-aix_aixmarket_geniuminet_glimpse_v1_0.role = function(packet)
+aix_aixmarket_geniuminet_glimpse_v1_0.role = function(packet, buffer)
   if omi_aix_aixmarket_geniuminet_glimpse_v1_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -3377,6 +3377,11 @@ aix_aixmarket_geniuminet_glimpse_v1_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not aix_aixmarket_geniuminet_glimpse_v1_0.client_packet.fingerprint(buffer) and aix_aixmarket_geniuminet_glimpse_v1_0.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -3411,7 +3416,7 @@ function omi_aix_aixmarket_geniuminet_glimpse_v1_0.dissector(buffer, packet, par
 
   -- Dissect protocol
   local protocol = parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0, buffer(), omi_aix_aixmarket_geniuminet_glimpse_v1_0.description, "("..buffer:len().." Bytes)")
-  local role = aix_aixmarket_geniuminet_glimpse_v1_0.role(packet)
+  local role = aix_aixmarket_geniuminet_glimpse_v1_0.role(packet, buffer)
 
   if role == "initiator" then
     return aix_aixmarket_geniuminet_glimpse_v1_0.client_packet.dissect(buffer, packet, protocol)

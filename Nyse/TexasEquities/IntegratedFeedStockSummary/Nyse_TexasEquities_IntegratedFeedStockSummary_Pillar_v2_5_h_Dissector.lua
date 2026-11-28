@@ -88,11 +88,11 @@ omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.symbol_in
 -- Nyse TexasEquities IntegratedFeedStockSummary Pillar 2.5.h Generated Fields
 omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.message_index = ProtoField.new("Message Index", "nyse.texasequities.integratedfeedstocksummary.pillar.v2.5.h.messageindex", ftypes.UINT16)
 omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.texasequities.integratedfeedstocksummary.pillar.v2.5.h.messagesequencenumber", ftypes.UINT64)
+omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.integratedfeedstocksummary.pillar.v2.5.h.timestamp", ftypes.UINT64)
 omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.close_calculate = ProtoField.new("Close Calculate", "nyse.texasequities.integratedfeedstocksummary.pillar.v2.5.h.closecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.texasequities.integratedfeedstocksummary.pillar.v2.5.h.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.texasequities.integratedfeedstocksummary.pillar.v2.5.h.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.open_calculate = ProtoField.new("Open Calculate", "nyse.texasequities.integratedfeedstocksummary.pillar.v2.5.h.opencalculate", ftypes.DOUBLE)
-omi_nyse_texasequities_integratedfeedstocksummary_pillar_v2_5_h.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.integratedfeedstocksummary.pillar.v2.5.h.timestamp", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Nyse TexasEquities IntegratedFeedStockSummary Pillar 2.5.h Formatting

@@ -3066,7 +3066,7 @@ end
 
 
 -- Connection role of the frame's sender
-jpx_osederivatives_geniuminet_ouch_v5_0.role = function(packet)
+jpx_osederivatives_geniuminet_ouch_v5_0.role = function(packet, buffer)
   if omi_jpx_osederivatives_geniuminet_ouch_v5_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -3090,6 +3090,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not jpx_osederivatives_geniuminet_ouch_v5_0.client_packet.fingerprint(buffer) and jpx_osederivatives_geniuminet_ouch_v5_0.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -3124,7 +3129,7 @@ function omi_jpx_osederivatives_geniuminet_ouch_v5_0.dissector(buffer, packet, p
 
   -- Dissect protocol
   local protocol = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0, buffer(), omi_jpx_osederivatives_geniuminet_ouch_v5_0.description, "("..buffer:len().." Bytes)")
-  local role = jpx_osederivatives_geniuminet_ouch_v5_0.role(packet)
+  local role = jpx_osederivatives_geniuminet_ouch_v5_0.role(packet, buffer)
 
   if role == "initiator" then
     return jpx_osederivatives_geniuminet_ouch_v5_0.client_packet.dissect(buffer, packet, protocol)

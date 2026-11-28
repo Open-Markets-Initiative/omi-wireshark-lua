@@ -2722,7 +2722,7 @@ end
 
 
 -- Connection role of the frame's sender
-nyse_nysebonds_depthofbook_abp_v4_01_b.role = function(packet)
+nyse_nysebonds_depthofbook_abp_v4_01_b.role = function(packet, buffer)
   if omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2746,6 +2746,11 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nyse_nysebonds_depthofbook_abp_v4_01_b.client_packet.fingerprint(buffer) and nyse_nysebonds_depthofbook_abp_v4_01_b.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -2780,7 +2785,7 @@ function omi_nyse_nysebonds_depthofbook_abp_v4_01_b.dissector(buffer, packet, pa
 
   -- Dissect protocol
   local protocol = parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b, buffer(), omi_nyse_nysebonds_depthofbook_abp_v4_01_b.description, "("..buffer:len().." Bytes)")
-  local role = nyse_nysebonds_depthofbook_abp_v4_01_b.role(packet)
+  local role = nyse_nysebonds_depthofbook_abp_v4_01_b.role(packet, buffer)
 
   if role == "initiator" then
     return nyse_nysebonds_depthofbook_abp_v4_01_b.client_packet.dissect(buffer, packet, protocol)

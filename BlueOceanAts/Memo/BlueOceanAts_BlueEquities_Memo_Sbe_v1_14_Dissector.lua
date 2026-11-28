@@ -6447,7 +6447,7 @@ end
 
 
 -- Connection role of the frame's sender
-blueoceanats_blueequities_memo_sbe_v1_14.role = function(packet)
+blueoceanats_blueequities_memo_sbe_v1_14.role = function(packet, buffer)
   if omi_blueoceanats_blueequities_memo_sbe_v1_14.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -6471,6 +6471,11 @@ blueoceanats_blueequities_memo_sbe_v1_14.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not blueoceanats_blueequities_memo_sbe_v1_14.client_packet.fingerprint(buffer) and blueoceanats_blueequities_memo_sbe_v1_14.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -6503,7 +6508,7 @@ function omi_blueoceanats_blueequities_memo_sbe_v1_14.dissector(buffer, packet, 
   -- Set protocol name
   packet.cols.protocol = omi_blueoceanats_blueequities_memo_sbe_v1_14.name
 
-  local role = blueoceanats_blueequities_memo_sbe_v1_14.role(packet)
+  local role = blueoceanats_blueequities_memo_sbe_v1_14.role(packet, buffer)
   local dissect = blueoceanats_blueequities_memo_sbe_v1_14.server_packet.dissect
   if role == "initiator" then
     dissect = blueoceanats_blueequities_memo_sbe_v1_14.client_packet.dissect

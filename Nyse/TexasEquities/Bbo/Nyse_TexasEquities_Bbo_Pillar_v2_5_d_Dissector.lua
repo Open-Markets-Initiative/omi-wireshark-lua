@@ -106,9 +106,9 @@ omi_nyse_texasequities_bbo_pillar_v2_5_d.fields.symbol_index_mapping_request_mes
 -- Nyse TexasEquities Bbo Pillar 2.5.d Generated Fields
 omi_nyse_texasequities_bbo_pillar_v2_5_d.fields.message_index = ProtoField.new("Message Index", "nyse.texasequities.bbo.pillar.v2.5.d.messageindex", ftypes.UINT16)
 omi_nyse_texasequities_bbo_pillar_v2_5_d.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.texasequities.bbo.pillar.v2.5.d.messagesequencenumber", ftypes.UINT64)
+omi_nyse_texasequities_bbo_pillar_v2_5_d.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.bbo.pillar.v2.5.d.timestamp", ftypes.UINT64)
 omi_nyse_texasequities_bbo_pillar_v2_5_d.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "nyse.texasequities.bbo.pillar.v2.5.d.askpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_bbo_pillar_v2_5_d.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "nyse.texasequities.bbo.pillar.v2.5.d.bidpricecalculate", ftypes.DOUBLE)
-omi_nyse_texasequities_bbo_pillar_v2_5_d.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.bbo.pillar.v2.5.d.timestamp", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Nyse TexasEquities Bbo Pillar 2.5.d Formatting

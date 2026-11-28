@@ -118,11 +118,11 @@ omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.symbol_index_mapping_r
 -- Nyse AmexEquities ImbalancesFeed Pillar 2.2.n Generated Fields
 omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.message_index = ProtoField.new("Message Index", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.messageindex", ftypes.UINT16)
 omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.messagesequencenumber", ftypes.UINT64)
+omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.timestamp", ftypes.UINT64)
 omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.auction_interest_clearing_price_calculate = ProtoField.new("Auction Interest Clearing Price Calculate", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.auctioninterestclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.continuous_book_clearing_price_calculate = ProtoField.new("Continuous Book Clearing Price Calculate", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.continuousbookclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.indicative_match_price_calculate = ProtoField.new("Indicative Match Price Calculate", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.indicativematchpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.reference_price_calculate = ProtoField.new("Reference Price Calculate", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.referencepricecalculate", ftypes.DOUBLE)
-omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.timestamp", ftypes.UINT64)
 omi_nyse_amexequities_imbalancesfeed_pillar_v2_2_n.fields.ssr_filing_price_calculate = ProtoField.new("SSR Filing Price Calculate", "nyse.amexequities.imbalancesfeed.pillar.v2.2.n.ssrfilingpricecalculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------

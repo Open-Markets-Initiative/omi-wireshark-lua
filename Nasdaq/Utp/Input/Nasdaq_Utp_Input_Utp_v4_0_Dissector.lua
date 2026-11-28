@@ -7542,7 +7542,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_utp_input_utp_v4_0.role = function(packet)
+nasdaq_utp_input_utp_v4_0.role = function(packet, buffer)
   if omi_nasdaq_utp_input_utp_v4_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -7566,6 +7566,11 @@ nasdaq_utp_input_utp_v4_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nasdaq_utp_input_utp_v4_0.client_packet.fingerprint(buffer) and nasdaq_utp_input_utp_v4_0.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -7598,7 +7603,7 @@ function omi_nasdaq_utp_input_utp_v4_0.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_nasdaq_utp_input_utp_v4_0.name
 
-  local role = nasdaq_utp_input_utp_v4_0.role(packet)
+  local role = nasdaq_utp_input_utp_v4_0.role(packet, buffer)
   local dissect = nasdaq_utp_input_utp_v4_0.server_packet.dissect
   if role == "initiator" then
     dissect = nasdaq_utp_input_utp_v4_0.client_packet.dissect

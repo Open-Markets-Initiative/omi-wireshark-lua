@@ -7984,7 +7984,7 @@ end
 
 
 -- Connection role of the frame's sender
-databento_marketdata_normalized_dbn_v1.role = function(packet)
+databento_marketdata_normalized_dbn_v1.role = function(packet, buffer)
   if omi_databento_marketdata_normalized_dbn_v1.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -8042,7 +8042,7 @@ function omi_databento_marketdata_normalized_dbn_v1.dissector(buffer, packet, pa
 
   -- Dissect protocol
   local protocol = parent:add(omi_databento_marketdata_normalized_dbn_v1, buffer(), omi_databento_marketdata_normalized_dbn_v1.description, "("..buffer:len().." Bytes)")
-  local role = databento_marketdata_normalized_dbn_v1.role(packet)
+  local role = databento_marketdata_normalized_dbn_v1.role(packet, buffer)
 
   if role == "initiator" then
     return databento_marketdata_normalized_dbn_v1.client_stream.dissect(buffer, packet, protocol)

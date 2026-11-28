@@ -1675,7 +1675,10 @@ eurex_t7_eobi_fbe_v11_0.maturity_date.display = function(value)
     return "Maturity Date: No Value"
   end
 
-  return "Maturity Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Maturity Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Maturity Date

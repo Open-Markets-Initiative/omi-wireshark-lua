@@ -32,7 +32,7 @@ grep "nyse.amexoptions.topfeed.pillar.v1.2.k.sourcetimens" Nyse.AmexOptions.TopF
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.seriesindex" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.OptionsStatusMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.seriesseqnum" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.OptionsStatusMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.seriesstatus" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.OptionsStatusMessage.json
-grep "nyse.amexoptions.topfeed.pillar.v1.2.k.marketstate" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.OptionsStatusMessage.json
+grep "nyse.amexoptions.topfeed.pillar.v1.2.k.optionsstatusmarketstate" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.OptionsStatusMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.optionsstatushaltcondition" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.OptionsStatusMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Nyse/AmexOptions.TopFeed.Pillar.v1.2.k/OutrightSeriesIndexMappingMessage.pcap" \
@@ -126,3 +126,7 @@ grep "nyse.amexoptions.topfeed.pillar.v1.2.k.prevcloseprice" Nyse.AmexOptions.To
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.prevclosevolume" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.priceresolution" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.topfeed.pillar.v1.2.k.roundlot" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.topfeed.pillar.v1.2.k.mpv" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.topfeed.pillar.v1.2.k.unitoftrade" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.topfeed.pillar.v1.2.k.latecloseeligible" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.topfeed.pillar.v1.2.k.etheligible" Nyse.AmexOptions.TopFeed.Pillar.v1.2.k.SymbolIndexMappingMessage.json

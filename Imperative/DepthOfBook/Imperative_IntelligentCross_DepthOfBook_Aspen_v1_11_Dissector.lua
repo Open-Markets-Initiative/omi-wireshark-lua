@@ -309,7 +309,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.labels = {
   ["N"] = "Listing Market: Nyse (N)",
   ["Q"] = "Listing Market: Nasdaq (Q)",
   ["P"] = "Listing Market: Arca (P)",
-  ["Z"] = "Listing Market: Bats (Z)",
+  ["Z"] = "Listing Market: Bats Z (Z)",
   ["A"] = "Listing Market: Amex (A)",
   ["V"] = "Listing Market: Iex (V)",
 }
@@ -643,7 +643,6 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.side.size = 1
 imperative_intelligentcross_depthofbook_aspen_v1_11.side.labels = {
   ["B"] = "Side: Buy (B)",
   ["S"] = "Side: Sell (S)",
-  ["C"] = "Side: End Of Session (C)",
 }
 
 imperative_intelligentcross_depthofbook_aspen_v1_11.side.display = function(value)
@@ -670,8 +669,8 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.state.size = 1
 
 -- Display: State
 imperative_intelligentcross_depthofbook_aspen_v1_11.state.labels = {
-  ["I"] = "State: Inactive (I)",
-  ["A"] = "State: Active (A)",
+  ["I"] = "State: Matching Inactive (I)",
+  ["A"] = "State: Matching Active (A)",
   ["D"] = "State: Disabled (D)",
   ["E"] = "State: Enabled (E)",
 }

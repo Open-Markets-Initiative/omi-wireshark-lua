@@ -122,10 +122,10 @@ omi_aix_aixmarket_geniuminet_itch_v3_0.fields.unsequenced_data_packet = ProtoFie
 
 -- Aix AixMarket GeniumInet Itch 3.0 Generated Fields
 omi_aix_aixmarket_geniuminet_itch_v3_0.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "aix.aixmarket.geniuminet.itch.v3.0.sequenceddatapacketsequencenumber", ftypes.UINT64)
+omi_aix_aixmarket_geniuminet_itch_v3_0.fields.timestamp = ProtoField.new("Timestamp", "aix.aixmarket.geniuminet.itch.v3.0.timestamp", ftypes.UINT64)
 omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_ask_price = ProtoField.new("Scaled Best Ask Price", "aix.aixmarket.geniuminet.itch.v3.0.scaledbestaskprice", ftypes.DOUBLE)
 omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_best_bid_price = ProtoField.new("Scaled Best Bid Price", "aix.aixmarket.geniuminet.itch.v3.0.scaledbestbidprice", ftypes.DOUBLE)
 omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_equilibrium_price = ProtoField.new("Scaled Equilibrium Price", "aix.aixmarket.geniuminet.itch.v3.0.scaledequilibriumprice", ftypes.DOUBLE)
-omi_aix_aixmarket_geniuminet_itch_v3_0.fields.timestamp = ProtoField.new("Timestamp", "aix.aixmarket.geniuminet.itch.v3.0.timestamp", ftypes.UINT64)
 omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_nominal_value = ProtoField.new("Scaled Nominal Value", "aix.aixmarket.geniuminet.itch.v3.0.scalednominalvalue", ftypes.DOUBLE)
 omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price = ProtoField.new("Scaled Price", "aix.aixmarket.geniuminet.itch.v3.0.scaledprice", ftypes.DOUBLE)
 omi_aix_aixmarket_geniuminet_itch_v3_0.fields.scaled_price_from = ProtoField.new("Scaled Price From", "aix.aixmarket.geniuminet.itch.v3.0.scaledpricefrom", ftypes.DOUBLE)
@@ -4524,7 +4524,7 @@ end
 
 
 -- Connection role of the frame's sender
-aix_aixmarket_geniuminet_itch_v3_0.role = function(packet)
+aix_aixmarket_geniuminet_itch_v3_0.role = function(packet, buffer)
   if omi_aix_aixmarket_geniuminet_itch_v3_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -4548,6 +4548,11 @@ aix_aixmarket_geniuminet_itch_v3_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not aix_aixmarket_geniuminet_itch_v3_0.client_packet.fingerprint(buffer) and aix_aixmarket_geniuminet_itch_v3_0.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -4582,7 +4587,7 @@ function omi_aix_aixmarket_geniuminet_itch_v3_0.dissector(buffer, packet, parent
 
   -- Dissect protocol
   local protocol = parent:add(omi_aix_aixmarket_geniuminet_itch_v3_0, buffer(), omi_aix_aixmarket_geniuminet_itch_v3_0.description, "("..buffer:len().." Bytes)")
-  local role = aix_aixmarket_geniuminet_itch_v3_0.role(packet)
+  local role = aix_aixmarket_geniuminet_itch_v3_0.role(packet, buffer)
 
   if role == "initiator" then
     return aix_aixmarket_geniuminet_itch_v3_0.client_packet.dissect(buffer, packet, protocol)

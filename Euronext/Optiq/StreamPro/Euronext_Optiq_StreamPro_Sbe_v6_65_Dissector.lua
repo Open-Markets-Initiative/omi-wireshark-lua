@@ -1,0 +1,15031 @@
+-----------------------------------------------------------------------
+-- Lua Script Wireshark Dissector
+--
+-- Please see end of file for rules and regulations
+-----------------------------------------------------------------------
+
+-- Euronext Optiq StreamPro Sbe 6.65 Protocol
+local omi_euronext_optiq_streampro_sbe_v6_65 = Proto("Omi.Euronext.Optiq.StreamPro.Sbe.v6.65", "Euronext Optiq StreamPro Sbe 6.65")
+
+-- Protocol table
+local euronext_optiq_streampro_sbe_v6_65 = {}
+
+-----------------------------------------------------------------------
+-- Declare Protocol Fields
+-----------------------------------------------------------------------
+
+-- Euronext Optiq StreamPro Sbe 6.65 Fields
+omi_euronext_optiq_streampro_sbe_v6_65.fields.account_type = ProtoField.new("Account Type", "euronext.optiq.streampro.sbe.v6.65.accounttype", ftypes.UINT8, nil, nil, nil, "accountType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.aggressive_order = ProtoField.new("Aggressive Order", "euronext.optiq.streampro.sbe.v6.65.aggressiveorder", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "AggressiveOrder")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.amount_decimals = ProtoField.new("Amount Decimals", "euronext.optiq.streampro.sbe.v6.65.amountdecimals", ftypes.UINT8, nil, nil, nil, "amountDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.anonymous = ProtoField.new("Anonymous", "euronext.optiq.streampro.sbe.v6.65.anonymous", ftypes.UINT8)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.block_length = ProtoField.new("Block Length", "euronext.optiq.streampro.sbe.v6.65.blocklength", ftypes.UINT16, nil, nil, nil, "Length of the root of the message contained before repeating groups or variable-length fields")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.block_length_uint_8 = ProtoField.new("Block Length uint 8", "euronext.optiq.streampro.sbe.v6.65.blocklengthuint8", ftypes.UINT8, nil, nil, nil, "blockLength")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.block_trade_code = ProtoField.new("Block Trade Code", "euronext.optiq.streampro.sbe.v6.65.blocktradecode", ftypes.STRING, nil, nil, nil, "blockTradeCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.book_state = ProtoField.new("Book State", "euronext.optiq.streampro.sbe.v6.65.bookstate", ftypes.UINT8, nil, nil, nil, "bookState")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.box = ProtoField.new("Box", "euronext.optiq.streampro.sbe.v6.65.box", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000200000)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.bundle = ProtoField.new("Bundle", "euronext.optiq.streampro.sbe.v6.65.bundle", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000400000)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.butterfly = ProtoField.new("Butterfly", "euronext.optiq.streampro.sbe.v6.65.butterfly", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000002)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.butterfly_versus_underlying = ProtoField.new("Butterfly Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.butterflyversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000002000000, "ButterflyVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.buy_write = ProtoField.new("Buy Write", "euronext.optiq.streampro.sbe.v6.65.buywrite", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000040000000000, "BuyWrite")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.calendar_spread = ProtoField.new("Calendar Spread", "euronext.optiq.streampro.sbe.v6.65.calendarspread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000010, "CalendarSpread")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.call_bbo_only = ProtoField.new("Call Bbo Only", "euronext.optiq.streampro.sbe.v6.65.callbboonly", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0002, "CallBBOOnly")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.call_or_put_cabinet = ProtoField.new("Call Or Put Cabinet", "euronext.optiq.streampro.sbe.v6.65.callorputcabinet", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000004, "CallOrPutCabinet")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.call_or_put_calendar_spread_versus_underlying = ProtoField.new("Call Or Put Calendar Spread Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.callorputcalendarspreadversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000010000000, "CallOrPutCalendarSpreadVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.call_or_put_spread_versus_underlying = ProtoField.new("Call Or Put Spread Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.callorputspreadversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000008000000, "CallOrPutSpreadVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.call_put_diagonal_calendar_spread_versus_underlying = ProtoField.new("Call Put Diagonal Calendar Spread Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.callputdiagonalcalendarspreadversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000020000000, "CallPutDiagonalCalendarSpreadVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.call_spread_versus_put_or_put_spread_versus_call = ProtoField.new("Call Spread Versus Put Or Put Spread Versus Call", "euronext.optiq.streampro.sbe.v6.65.callspreadversusputorputspreadversuscall", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0008000000000000, "CallSpreadVersusPutOrPutSpreadVersusCall")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.call_spread_versus_put_versus_underlying = ProtoField.new("Call Spread Versus Put Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.callspreadversusputversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000004000000, "CallSpreadVersusPutVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.call_spread_versus_sell_a_put = ProtoField.new("Call Spread Versus Sell A Put", "euronext.optiq.streampro.sbe.v6.65.callspreadversussellaput", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000200000000000, "CallSpreadVersusSellAPut")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.cfi = ProtoField.new("Cfi", "euronext.optiq.streampro.sbe.v6.65.cfi", ftypes.STRING)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.cfi_optional = ProtoField.new("Cfi Optional", "euronext.optiq.streampro.sbe.v6.65.cfioptional", ftypes.STRING, nil, nil, nil, "cFI")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.change_type = ProtoField.new("Change Type", "euronext.optiq.streampro.sbe.v6.65.changetype", ftypes.UINT8, nil, nil, nil, "changeType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.channel_id = ProtoField.new("Channel Id", "euronext.optiq.streampro.sbe.v6.65.channelid", ftypes.UINT16, nil, nil, nil, "channelID")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.channel_type = ProtoField.new("Channel Type", "euronext.optiq.streampro.sbe.v6.65.channeltype", ftypes.UINT8, nil, nil, nil, "channelType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.closing_reference_level = ProtoField.new("Closing Reference Level", "euronext.optiq.streampro.sbe.v6.65.closingreferencelevel", ftypes.INT64, nil, nil, nil, "closingReferenceLevel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.closing_reference_time_utc = ProtoField.new("Closing Reference Time", "euronext.optiq.streampro.sbe.v6.65.closingreferencetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "closingReferenceTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.closing_reference_time = ProtoField.new("Closing Reference Time", "euronext.optiq.streampro.sbe.v6.65.closingreferencetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "closingReferenceTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.collar_expansion_factor = ProtoField.new("Collar Expansion Factor", "euronext.optiq.streampro.sbe.v6.65.collarexpansionfactor", ftypes.UINT8, nil, nil, nil, "collarExpansionFactor")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.collar_max_unhalt_nb = ProtoField.new("Collar Max Unhalt Nb", "euronext.optiq.streampro.sbe.v6.65.collarmaxunhaltnb", ftypes.UINT8, nil, nil, nil, "collarMaxUnhaltNb")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.collar_unhalt_delay = ProtoField.new("Collar Unhalt Delay", "euronext.optiq.streampro.sbe.v6.65.collarunhaltdelay", ftypes.UINT32, nil, nil, nil, "collarUnhaltDelay")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.combo = ProtoField.new("Combo", "euronext.optiq.streampro.sbe.v6.65.combo", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000200)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.combo_versus_underlying = ProtoField.new("Combo Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.comboversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000200000000, "ComboVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.compression = ProtoField.new("Compression", "euronext.optiq.streampro.sbe.v6.65.compression", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0001, "body of the packet is compressed")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.condor = ProtoField.new("Condor", "euronext.optiq.streampro.sbe.v6.65.condor", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000100000)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.condor_versus_underlying = ProtoField.new("Condor Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.condorversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000020000000000, "CondorVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.confirmed_reference_level = ProtoField.new("Confirmed Reference Level", "euronext.optiq.streampro.sbe.v6.65.confirmedreferencelevel", ftypes.INT64, nil, nil, nil, "confirmedReferenceLevel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.confirmed_reference_time_utc = ProtoField.new("Confirmed Reference Time", "euronext.optiq.streampro.sbe.v6.65.confirmedreferencetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "confirmedReferenceTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.confirmed_reference_time = ProtoField.new("Confirmed Reference Time", "euronext.optiq.streampro.sbe.v6.65.confirmedreferencetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "confirmedReferenceTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_event_date = ProtoField.new("Contract Event Date", "euronext.optiq.streampro.sbe.v6.65.contracteventdate", ftypes.UINT16, nil, nil, nil, "contractEventDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_name = ProtoField.new("Contract Name", "euronext.optiq.streampro.sbe.v6.65.contractname", ftypes.STRING, nil, nil, nil, "contractName")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_standing_data_message_contract_em_m_properties_group = ProtoField.new("Contract Standing Data Message Contract Em M Properties Group", "euronext.optiq.streampro.sbe.v6.65.contractstandingdatamessagecontractemmpropertiesgroup", ftypes.STRING, nil, nil, nil, "ContractEMMProperties")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_standing_data_message_contract_em_m_properties_groups = ProtoField.new("Contract Standing Data Message Contract Em M Properties Groups", "euronext.optiq.streampro.sbe.v6.65.contractstandingdatamessagecontractemmpropertiesgroups", ftypes.STRING, nil, nil, nil, "ContractEMMProperties Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_symbol_index = ProtoField.new("Contract Symbol Index", "euronext.optiq.streampro.sbe.v6.65.contractsymbolindex", ftypes.UINT32, nil, nil, nil, "contractSymbolIndex")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_trading_type = ProtoField.new("Contract Trading Type", "euronext.optiq.streampro.sbe.v6.65.contracttradingtype", ftypes.UINT8, nil, nil, nil, "contractTradingType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_type = ProtoField.new("Contract Type", "euronext.optiq.streampro.sbe.v6.65.contracttype", ftypes.STRING, nil, nil, nil, "contractType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.conversion_reversal = ProtoField.new("Conversion Reversal", "euronext.optiq.streampro.sbe.v6.65.conversionreversal", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000020000, "ConversionReversal")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.country_of_exchange = ProtoField.new("Country Of Exchange", "euronext.optiq.streampro.sbe.v6.65.countryofexchange", ftypes.STRING, nil, nil, nil, "countryOfExchange")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.country_of_exchange_optional = ProtoField.new("Country Of Exchange Optional", "euronext.optiq.streampro.sbe.v6.65.countryofexchangeoptional", ftypes.STRING, nil, nil, nil, "countryOfExchange")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.currency_coefficient = ProtoField.new("Currency Coefficient", "euronext.optiq.streampro.sbe.v6.65.currencycoefficient", ftypes.UINT32, nil, nil, nil, "currencyCoefficient")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.dark_eligibility = ProtoField.new("Dark Eligibility", "euronext.optiq.streampro.sbe.v6.65.darkeligibility", ftypes.UINT8, nil, nil, nil, "darkEligibility")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.dark_lis_threshold = ProtoField.new("Dark Lis Threshold", "euronext.optiq.streampro.sbe.v6.65.darklisthreshold", ftypes.UINT64, nil, nil, nil, "darkLISThreshold")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.dark_min_quantity = ProtoField.new("Dark Min Quantity", "euronext.optiq.streampro.sbe.v6.65.darkminquantity", ftypes.UINT32, nil, nil, nil, "darkMinQuantity")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.data_set_family = ProtoField.new("Data Set Family", "euronext.optiq.streampro.sbe.v6.65.datasetfamily", ftypes.STRING, nil, nil, nil, "dataSetFamily")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.date_of_last_trade = ProtoField.new("Date Of Last Trade", "euronext.optiq.streampro.sbe.v6.65.dateoflasttrade", ftypes.UINT16, nil, nil, nil, "dateOfLastTrade")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.days_to_expiry = ProtoField.new("Days To Expiry", "euronext.optiq.streampro.sbe.v6.65.daystoexpiry", ftypes.UINT16, nil, nil, nil, "daysToExpiry")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.deferred_publication = ProtoField.new("Deferred Publication", "euronext.optiq.streampro.sbe.v6.65.deferredpublication", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "DeferredPublication")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.delta = ProtoField.new("Delta", "euronext.optiq.streampro.sbe.v6.65.delta", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.depositary_list = ProtoField.new("Depositary List", "euronext.optiq.streampro.sbe.v6.65.depositarylist", ftypes.STRING, nil, nil, nil, "depositaryList")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.derivatives_instrument_trading_code = ProtoField.new("Derivatives Instrument Trading Code", "euronext.optiq.streampro.sbe.v6.65.derivativesinstrumenttradingcode", ftypes.STRING, nil, nil, nil, "derivativesInstrumentTradingCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.derivatives_instrument_trading_code_optional = ProtoField.new("Derivatives Instrument Trading Code Optional", "euronext.optiq.streampro.sbe.v6.65.derivativesinstrumenttradingcodeoptional", ftypes.STRING, nil, nil, nil, "derivativesInstrumentTradingCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.derivatives_instrument_type = ProtoField.new("Derivatives Instrument Type", "euronext.optiq.streampro.sbe.v6.65.derivativesinstrumenttype", ftypes.UINT8, nil, nil, nil, "derivativesInstrumentType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.derivatives_market_model = ProtoField.new("Derivatives Market Model", "euronext.optiq.streampro.sbe.v6.65.derivativesmarketmodel", ftypes.UINT8, nil, nil, nil, "derivativesMarketModel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.diagonal_calendar_spread = ProtoField.new("Diagonal Calendar Spread", "euronext.optiq.streampro.sbe.v6.65.diagonalcalendarspread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000020, "DiagonalCalendarSpread")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.diagonal_straddle_calendar_spread = ProtoField.new("Diagonal Straddle Calendar Spread", "euronext.optiq.streampro.sbe.v6.65.diagonalstraddlecalendarspread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000008000, "DiagonalStraddleCalendarSpread")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.diagonal_straddle_calendar_spread_versus_underlying = ProtoField.new("Diagonal Straddle Calendar Spread Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.diagonalstraddlecalendarspreadversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000004000000000, "DiagonalStraddleCalendarSpreadVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.dynamic_collar_logic = ProtoField.new("Dynamic Collar Logic", "euronext.optiq.streampro.sbe.v6.65.dynamiccollarlogic", ftypes.UINT8, nil, nil, nil, "dynamicCollarLogic")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.edsp_tick_size = ProtoField.new("Edsp Tick Size", "euronext.optiq.streampro.sbe.v6.65.edspticksize", ftypes.UINT64, nil, nil, nil, "eDSPTickSize")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.effective_date_indicator = ProtoField.new("Effective Date Indicator", "euronext.optiq.streampro.sbe.v6.65.effectivedateindicator", ftypes.UINT8, nil, nil, nil, "effectiveDateIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.emitter_type = ProtoField.new("Emitter Type", "euronext.optiq.streampro.sbe.v6.65.emittertype", ftypes.UINT8, nil, nil, nil, "emitterType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.emm = ProtoField.new("Emm", "euronext.optiq.streampro.sbe.v6.65.emm", ftypes.UINT8)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.emm_optional = ProtoField.new("Emm Optional", "euronext.optiq.streampro.sbe.v6.65.emmoptional", ftypes.UINT8, nil, nil, nil, "eMM")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.end_time_vwap = ProtoField.new("End Time Vwap", "euronext.optiq.streampro.sbe.v6.65.endtimevwap", ftypes.UINT32, nil, nil, nil, "endTimeVwap")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.environment = ProtoField.new("Environment", "euronext.optiq.streampro.sbe.v6.65.environment", ftypes.UINT8)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.evaluated_price = ProtoField.new("Evaluated Price", "euronext.optiq.streampro.sbe.v6.65.evaluatedprice", ftypes.INT64, nil, nil, nil, "evaluatedPrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.event_time_utc = ProtoField.new("Event Time", "euronext.optiq.streampro.sbe.v6.65.eventtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "eventTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.event_time = ProtoField.new("Event Time", "euronext.optiq.streampro.sbe.v6.65.eventtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "eventTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.exceptional_market_conditions = ProtoField.new("Exceptional Market Conditions", "euronext.optiq.streampro.sbe.v6.65.exceptionalmarketconditions", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0080, "ExceptionalMarketConditions")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.exchange_code = ProtoField.new("Exchange Code", "euronext.optiq.streampro.sbe.v6.65.exchangecode", ftypes.STRING, nil, nil, nil, "exchangeCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.exchange_for_physical = ProtoField.new("Exchange For Physical", "euronext.optiq.streampro.sbe.v6.65.exchangeforphysical", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000800000000, "ExchangeForPhysical")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.execution_prevention_across_all_firms = ProtoField.new("Execution Prevention Across All Firms", "euronext.optiq.streampro.sbe.v6.65.executionpreventionacrossallfirms", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0400, "ExecutionPreventionAcrossAllFirms")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.exer_style = ProtoField.new("Exer Style", "euronext.optiq.streampro.sbe.v6.65.exerstyle", ftypes.UINT8, nil, nil, nil, "exerStyle")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.expiration_date = ProtoField.new("Expiration Date", "euronext.optiq.streampro.sbe.v6.65.expirationdate", ftypes.UINT16, nil, nil, nil, "expirationDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.expiry_cycle_type = ProtoField.new("Expiry Cycle Type", "euronext.optiq.streampro.sbe.v6.65.expirycycletype", ftypes.UINT8, nil, nil, nil, "expiryCycleType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.firm_id = ProtoField.new("Firm Id", "euronext.optiq.streampro.sbe.v6.65.firmid", ftypes.STRING, nil, nil, nil, "firmID")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.first_settlement_date = ProtoField.new("First Settlement Date", "euronext.optiq.streampro.sbe.v6.65.firstsettlementdate", ftypes.UINT16, nil, nil, nil, "firstSettlementDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.first_trade_price = ProtoField.new("First Trade Price", "euronext.optiq.streampro.sbe.v6.65.firsttradeprice", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "FirstTradePrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.frame = ProtoField.new("Frame", "euronext.optiq.streampro.sbe.v6.65.frame", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.full_instrument_name = ProtoField.new("Full Instrument Name", "euronext.optiq.streampro.sbe.v6.65.fullinstrumentname", ftypes.STRING, nil, nil, nil, "fullInstrumentName")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.full_trade_information_message_commercial_full_trade_info_group = ProtoField.new("Full Trade Information Message Commercial Full Trade Info Group", "euronext.optiq.streampro.sbe.v6.65.fulltradeinformationmessagecommercialfulltradeinfogroup", ftypes.STRING, nil, nil, nil, "CommercialFullTradeInfo")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.full_trade_information_message_commercial_full_trade_info_groups = ProtoField.new("Full Trade Information Message Commercial Full Trade Info Groups", "euronext.optiq.streampro.sbe.v6.65.fulltradeinformationmessagecommercialfulltradeinfogroups", ftypes.STRING, nil, nil, nil, "CommercialFullTradeInfo Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.group_size_encoding = ProtoField.new("Group Size Encoding", "euronext.optiq.streampro.sbe.v6.65.groupsizeencoding", ftypes.STRING, nil, nil, nil, "groupSizeEncoding")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.guarantee_indicator = ProtoField.new("Guarantee Indicator", "euronext.optiq.streampro.sbe.v6.65.guaranteeindicator", ftypes.UINT8, nil, nil, nil, "guaranteeIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.guts = ProtoField.new("Guts", "euronext.optiq.streampro.sbe.v6.65.guts", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000040)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.guts_versus_underlying = ProtoField.new("Guts Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.gutsversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000040000000, "GutsVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.has_end_of_day_snapshot = ProtoField.new("Has End Of Day Snapshot", "euronext.optiq.streampro.sbe.v6.65.hasendofdaysnapshot", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0100, "Packet contains End Of Day Snapshot")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.has_start_of_day_snapshot = ProtoField.new("Has Start Of Day Snapshot", "euronext.optiq.streampro.sbe.v6.65.hasstartofdaysnapshot", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0080, "Packet contains Start Of Day Snapshot")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.has_status_message = ProtoField.new("Has Status Message", "euronext.optiq.streampro.sbe.v6.65.hasstatusmessage", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0200, "Packet contains a Health Status (1103) message, Start Of Day (1101) message or End Of Day (1102) message")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.high_level = ProtoField.new("High Level", "euronext.optiq.streampro.sbe.v6.65.highlevel", ftypes.INT64, nil, nil, nil, "highLevel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.high_time_utc = ProtoField.new("High Time", "euronext.optiq.streampro.sbe.v6.65.hightime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "highTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.high_time = ProtoField.new("High Time", "euronext.optiq.streampro.sbe.v6.65.hightime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "highTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.icb = ProtoField.new("Icb", "euronext.optiq.streampro.sbe.v6.65.icb", ftypes.STRING)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.icb_code = ProtoField.new("Icb Code", "euronext.optiq.streampro.sbe.v6.65.icbcode", ftypes.STRING, nil, nil, nil, "iCBCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.ics_one_sided_combination_same_expiry = ProtoField.new("Ics One Sided Combination Same Expiry", "euronext.optiq.streampro.sbe.v6.65.icsonesidedcombinationsameexpiry", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0001000000000000, "ICSOneSidedCombinationSameExpiry")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.ics_two_sided_combination_same_expiry = ProtoField.new("Ics Two Sided Combination Same Expiry", "euronext.optiq.streampro.sbe.v6.65.icstwosidedcombinationsameexpiry", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0002000000000000, "ICSTwoSidedCombinationSameExpiry")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.imbalance_qty = ProtoField.new("Imbalance Qty", "euronext.optiq.streampro.sbe.v6.65.imbalanceqty", ftypes.UINT64, nil, nil, nil, "imbalanceQty")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.imbalance_qty_side = ProtoField.new("Imbalance Qty Side", "euronext.optiq.streampro.sbe.v6.65.imbalanceqtyside", ftypes.UINT8, nil, nil, nil, "imbalanceQtySide")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.index_level = ProtoField.new("Index Level", "euronext.optiq.streampro.sbe.v6.65.indexlevel", ftypes.INT64, nil, nil, nil, "indexLevel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.index_level_type = ProtoField.new("Index Level Type", "euronext.optiq.streampro.sbe.v6.65.indexleveltype", ftypes.UINT8, nil, nil, nil, "indexLevelType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.index_price_code = ProtoField.new("Index Price Code", "euronext.optiq.streampro.sbe.v6.65.indexpricecode", ftypes.UINT8, nil, nil, nil, "indexPriceCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.inst_unit_exp = ProtoField.new("Inst Unit Exp", "euronext.optiq.streampro.sbe.v6.65.instunitexp", ftypes.UINT8, nil, nil, nil, "instUnitExp")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_event_date = ProtoField.new("Instrument Event Date", "euronext.optiq.streampro.sbe.v6.65.instrumenteventdate", ftypes.UINT16, nil, nil, nil, "instrumentEventDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_group_code = ProtoField.new("Instrument Group Code", "euronext.optiq.streampro.sbe.v6.65.instrumentgroupcode", ftypes.STRING, nil, nil, nil, "instrumentGroupCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_name = ProtoField.new("Instrument Name", "euronext.optiq.streampro.sbe.v6.65.instrumentname", ftypes.STRING, nil, nil, nil, "instrumentName")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_state = ProtoField.new("Instrument State", "euronext.optiq.streampro.sbe.v6.65.instrumentstate", ftypes.UINT8, nil, nil, nil, "instrumentState")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_trading_code = ProtoField.new("Instrument Trading Code", "euronext.optiq.streampro.sbe.v6.65.instrumenttradingcode", ftypes.STRING, nil, nil, nil, "instrumentTradingCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.iron_butterfly = ProtoField.new("Iron Butterfly", "euronext.optiq.streampro.sbe.v6.65.ironbutterfly", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000100, "IronButterfly")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.iron_butterfly_versus_underlying = ProtoField.new("Iron Butterfly Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.ironbutterflyversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000100000000, "IronButterflyVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.iron_condor = ProtoField.new("Iron Condor", "euronext.optiq.streampro.sbe.v6.65.ironcondor", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000100000000000, "IronCondor")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.iron_condor_versus_underlying = ProtoField.new("Iron Condor Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.ironcondorversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000080000000000, "IronCondorVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.isin_code = ProtoField.new("Isin Code", "euronext.optiq.streampro.sbe.v6.65.isincode", ftypes.STRING, nil, nil, nil, "iSINCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.issue_price = ProtoField.new("Issue Price", "euronext.optiq.streampro.sbe.v6.65.issueprice", ftypes.INT64, nil, nil, nil, "issuePrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.issue_price_decimals = ProtoField.new("Issue Price Decimals", "euronext.optiq.streampro.sbe.v6.65.issuepricedecimals", ftypes.UINT8, nil, nil, nil, "issuePriceDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.issuing_country = ProtoField.new("Issuing Country", "euronext.optiq.streampro.sbe.v6.65.issuingcountry", ftypes.STRING, nil, nil, nil, "issuingCountry")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.jelly_roll = ProtoField.new("Jelly Roll", "euronext.optiq.streampro.sbe.v6.65.jellyroll", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000001, "JellyRoll")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.kafka_topic_content_label = ProtoField.new("Kafka Topic Content Label", "euronext.optiq.streampro.sbe.v6.65.kafkatopiccontentlabel", ftypes.STRING, nil, nil, nil, "kafkaTopicContentLabel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.kafka_topic_name = ProtoField.new("Kafka Topic Name", "euronext.optiq.streampro.sbe.v6.65.kafkatopicname", ftypes.STRING, nil, nil, nil, "kafkaTopicName")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.ladder = ProtoField.new("Ladder", "euronext.optiq.streampro.sbe.v6.65.ladder", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000800)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.ladder_versus_underlying = ProtoField.new("Ladder Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.ladderversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000001000000, "LadderVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.last_adjusted_closing_price = ProtoField.new("Last Adjusted Closing Price", "euronext.optiq.streampro.sbe.v6.65.lastadjustedclosingprice", ftypes.INT64, nil, nil, nil, "lastAdjustedClosingPrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.last_md_seq_num = ProtoField.new("Last Md Seq Num", "euronext.optiq.streampro.sbe.v6.65.lastmdseqnum", ftypes.UINT64, nil, nil, nil, "lastMDSeqNum")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.last_trading_date = ProtoField.new("Last Trading Date", "euronext.optiq.streampro.sbe.v6.65.lasttradingdate", ftypes.UINT16, nil, nil, nil, "lastTradingDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_buy_sell = ProtoField.new("Leg Buy Sell", "euronext.optiq.streampro.sbe.v6.65.legbuysell", ftypes.STRING, nil, nil, nil, "legBuySell")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_last_px = ProtoField.new("Leg Last Px", "euronext.optiq.streampro.sbe.v6.65.leglastpx", ftypes.INT64, nil, nil, nil, "legLastPx")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_last_qty = ProtoField.new("Leg Last Qty", "euronext.optiq.streampro.sbe.v6.65.leglastqty", ftypes.UINT64, nil, nil, nil, "legLastQty")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_price = ProtoField.new("Leg Price", "euronext.optiq.streampro.sbe.v6.65.legprice", ftypes.INT64, nil, nil, nil, "legPrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_ratio = ProtoField.new("Leg Ratio", "euronext.optiq.streampro.sbe.v6.65.legratio", ftypes.UINT32, nil, nil, nil, "legRatio")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_symbol_index = ProtoField.new("Leg Symbol Index", "euronext.optiq.streampro.sbe.v6.65.legsymbolindex", ftypes.UINT32, nil, nil, nil, "legSymbolIndex")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.li_s_package_structure_message_package_components_group = ProtoField.new("Li S Package Structure Message Package Components Group", "euronext.optiq.streampro.sbe.v6.65.lispackagestructuremessagepackagecomponentsgroup", ftypes.STRING, nil, nil, nil, "PackageComponents")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.li_s_package_structure_message_package_components_groups = ProtoField.new("Li S Package Structure Message Package Components Groups", "euronext.optiq.streampro.sbe.v6.65.lispackagestructuremessagepackagecomponentsgroups", ftypes.STRING, nil, nil, nil, "PackageComponents Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.limit = ProtoField.new("Limit", "euronext.optiq.streampro.sbe.v6.65.limit", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0002)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.liquid_instrument_indicator = ProtoField.new("Liquid Instrument Indicator", "euronext.optiq.streampro.sbe.v6.65.liquidinstrumentindicator", ftypes.UINT8, nil, nil, nil, "liquidInstrumentIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.liquidation_level = ProtoField.new("Liquidation Level", "euronext.optiq.streampro.sbe.v6.65.liquidationlevel", ftypes.INT64, nil, nil, nil, "liquidationLevel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.liquidation_time_utc = ProtoField.new("Liquidation Time", "euronext.optiq.streampro.sbe.v6.65.liquidationtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "liquidationTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.liquidation_time = ProtoField.new("Liquidation Time", "euronext.optiq.streampro.sbe.v6.65.liquidationtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "liquidationTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.long_mnemonic = ProtoField.new("Long Mnemonic", "euronext.optiq.streampro.sbe.v6.65.longmnemonic", ftypes.STRING, nil, nil, nil, "longMnemonic")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.lot_multiplier = ProtoField.new("Lot Multiplier", "euronext.optiq.streampro.sbe.v6.65.lotmultiplier", ftypes.UINT64, nil, nil, nil, "lotMultiplier")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.lot_size = ProtoField.new("Lot Size", "euronext.optiq.streampro.sbe.v6.65.lotsize", ftypes.UINT64, nil, nil, nil, "lotSize")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.lot_size_optional = ProtoField.new("Lot Size Optional", "euronext.optiq.streampro.sbe.v6.65.lotsizeoptional", ftypes.UINT64, nil, nil, nil, "lotSize")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.low_level = ProtoField.new("Low Level", "euronext.optiq.streampro.sbe.v6.65.lowlevel", ftypes.INT64, nil, nil, nil, "lowLevel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.low_time_utc = ProtoField.new("Low Time", "euronext.optiq.streampro.sbe.v6.65.lowtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "lowTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.low_time = ProtoField.new("Low Time", "euronext.optiq.streampro.sbe.v6.65.lowtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "lowTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.main_depositary = ProtoField.new("Main Depositary", "euronext.optiq.streampro.sbe.v6.65.maindepositary", ftypes.STRING, nil, nil, nil, "mainDepositary")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market = ProtoField.new("Market", "euronext.optiq.streampro.sbe.v6.65.market", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0001)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_model = ProtoField.new("Market Model", "euronext.optiq.streampro.sbe.v6.65.marketmodel", ftypes.UINT8, nil, nil, nil, "marketModel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_of_reference_mic = ProtoField.new("Market Of Reference Mic", "euronext.optiq.streampro.sbe.v6.65.marketofreferencemic", ftypes.STRING, nil, nil, nil, "marketOfReferenceMIC")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_on_open_moo = ProtoField.new("Market On Open Moo", "euronext.optiq.streampro.sbe.v6.65.marketonopenmoo", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010, "MarketOnOpenMOO")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_status_change_message_market_states_group = ProtoField.new("Market Status Change Message Market States Group", "euronext.optiq.streampro.sbe.v6.65.marketstatuschangemessagemarketstatesgroup", ftypes.STRING, nil, nil, nil, "MarketStates")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_status_change_message_market_states_groups = ProtoField.new("Market Status Change Message Market States Groups", "euronext.optiq.streampro.sbe.v6.65.marketstatuschangemessagemarketstatesgroups", ftypes.STRING, nil, nil, nil, "MarketStates Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_update_message_updates_group = ProtoField.new("Market Update Message Updates Group", "euronext.optiq.streampro.sbe.v6.65.marketupdatemessageupdatesgroup", ftypes.STRING, nil, nil, nil, "Updates")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_update_message_updates_groups = ProtoField.new("Market Update Message Updates Groups", "euronext.optiq.streampro.sbe.v6.65.marketupdatemessageupdatesgroups", ftypes.STRING, nil, nil, nil, "Updates Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.maturity_date = ProtoField.new("Maturity Date", "euronext.optiq.streampro.sbe.v6.65.maturitydate", ftypes.STRING, nil, nil, nil, "maturityDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.maturity_date_optional = ProtoField.new("Maturity Date Optional", "euronext.optiq.streampro.sbe.v6.65.maturitydateoptional", ftypes.STRING, nil, nil, nil, "maturityDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.max_order_amount_call = ProtoField.new("Max Order Amount Call", "euronext.optiq.streampro.sbe.v6.65.maxorderamountcall", ftypes.UINT64, nil, nil, nil, "maxOrderAmountCall")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.max_order_amount_continuous = ProtoField.new("Max Order Amount Continuous", "euronext.optiq.streampro.sbe.v6.65.maxorderamountcontinuous", ftypes.UINT64, nil, nil, nil, "maxOrderAmountContinuous")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.max_order_quantity_call = ProtoField.new("Max Order Quantity Call", "euronext.optiq.streampro.sbe.v6.65.maxorderquantitycall", ftypes.UINT64, nil, nil, nil, "maxOrderQuantityCall")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.max_order_quantity_continuous = ProtoField.new("Max Order Quantity Continuous", "euronext.optiq.streampro.sbe.v6.65.maxorderquantitycontinuous", ftypes.UINT64, nil, nil, nil, "maxOrderQuantityContinuous")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.maximum_decimals_in_quantity = ProtoField.new("Maximum Decimals In Quantity", "euronext.optiq.streampro.sbe.v6.65.maximumdecimalsinquantity", ftypes.UINT8, nil, nil, nil, "maximumDecimalsInQuantity")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.md_seq_num = ProtoField.new("Md Seq Num", "euronext.optiq.streampro.sbe.v6.65.mdseqnum", ftypes.UINT64, nil, nil, nil, "mDSeqNum")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.md_seq_num_optional = ProtoField.new("Md Seq Num Optional", "euronext.optiq.streampro.sbe.v6.65.mdseqnumoptional", ftypes.UINT64, nil, nil, nil, "mDSeqNum")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mdg_restart_count = ProtoField.new("Mdg Restart Count", "euronext.optiq.streampro.sbe.v6.65.mdgrestartcount", ftypes.UINT16, nil, base.DEC, 0x000E, "Will be set to 0 every morning and incremented for each restart of MDG in the same day")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.message_name = ProtoField.new("Message Name", "euronext.optiq.streampro.sbe.v6.65.messagename", ftypes.STRING, nil, nil, nil, "messageName")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.message_price_notation = ProtoField.new("Message Price Notation", "euronext.optiq.streampro.sbe.v6.65.messagepricenotation", ftypes.UINT8, nil, nil, nil, "messagePriceNotation")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mi_fid_clearing_flag = ProtoField.new("Mi Fid Clearing Flag", "euronext.optiq.streampro.sbe.v6.65.mifidclearingflag", ftypes.STRING, nil, nil, nil, "miFIDClearingFlag")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mi_fid_emission_allowance_type = ProtoField.new("Mi Fid Emission Allowance Type", "euronext.optiq.streampro.sbe.v6.65.mifidemissionallowancetype", ftypes.STRING, nil, nil, nil, "miFIDEmissionAllowanceType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mi_fid_notional_amount = ProtoField.new("Mi Fid Notional Amount", "euronext.optiq.streampro.sbe.v6.65.mifidnotionalamount", ftypes.STRING, nil, nil, nil, "miFIDNotionalAmount")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mi_fid_qtyin_msrmt_unit_notation = ProtoField.new("Mi Fid Qtyin Msrmt Unit Notation", "euronext.optiq.streampro.sbe.v6.65.mifidqtyinmsrmtunitnotation", ftypes.STRING, nil, nil, nil, "miFIDQtyinMsrmtUnitNotation")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mic = ProtoField.new("Mic", "euronext.optiq.streampro.sbe.v6.65.mic", ftypes.STRING)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mic_list = ProtoField.new("Mic List", "euronext.optiq.streampro.sbe.v6.65.miclist", ftypes.STRING, nil, nil, nil, "mICList")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_currency = ProtoField.new("Mifid Currency", "euronext.optiq.streampro.sbe.v6.65.mifidcurrency", ftypes.STRING, nil, nil, nil, "mifidCurrency")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_execution_id = ProtoField.new("Mifid Execution Id", "euronext.optiq.streampro.sbe.v6.65.mifidexecutionid", ftypes.STRING, nil, nil, nil, "mifidExecutionID")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_instrument_id = ProtoField.new("Mifid Instrument Id", "euronext.optiq.streampro.sbe.v6.65.mifidinstrumentid", ftypes.STRING, nil, nil, nil, "mifidInstrumentID")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_instrument_id_type = ProtoField.new("Mifid Instrument Id Type", "euronext.optiq.streampro.sbe.v6.65.mifidinstrumentidtype", ftypes.STRING, nil, nil, nil, "mifidInstrumentIdType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_price = ProtoField.new("Mifid Price", "euronext.optiq.streampro.sbe.v6.65.mifidprice", ftypes.STRING, nil, nil, nil, "mifidPrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_price_notation = ProtoField.new("Mifid Price Notation", "euronext.optiq.streampro.sbe.v6.65.mifidpricenotation", ftypes.STRING, nil, nil, nil, "mifidPriceNotation")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_quantity = ProtoField.new("Mifid Quantity", "euronext.optiq.streampro.sbe.v6.65.mifidquantity", ftypes.STRING, nil, nil, nil, "mifidQuantity")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_quantity_measurement_unit = ProtoField.new("Mifid Quantity Measurement Unit", "euronext.optiq.streampro.sbe.v6.65.mifidquantitymeasurementunit", ftypes.STRING, nil, nil, nil, "mifidQuantityMeasurementUnit")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mifidii_liquid_flag = ProtoField.new("Mifidii Liquid Flag", "euronext.optiq.streampro.sbe.v6.65.mifidiiliquidflag", ftypes.UINT8, nil, nil, nil, "mIFIDIILiquidFlag")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.missing_price = ProtoField.new("Missing Price", "euronext.optiq.streampro.sbe.v6.65.missingprice", ftypes.STRING, nil, nil, nil, "missingPrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mm_protections = ProtoField.new("Mm Protections", "euronext.optiq.streampro.sbe.v6.65.mmprotections", ftypes.STRING, nil, nil, nil, "MMProtections_set bit set")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_agency_cross_trade_indicator = ProtoField.new("Mmt Agency Cross Trade Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtagencycrosstradeindicator", ftypes.STRING, nil, nil, nil, "mMTAgencyCrossTradeIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_algorithmic_indicator = ProtoField.new("Mmt Algorithmic Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtalgorithmicindicator", ftypes.STRING, nil, nil, nil, "mMTAlgorithmicIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_benchmark_indicator = ProtoField.new("Mmt Benchmark Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtbenchmarkindicator", ftypes.STRING, nil, nil, nil, "mMTBenchmarkIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_contingent_transaction_indicator = ProtoField.new("Mmt Contingent Transaction Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtcontingenttransactionindicator", ftypes.STRING, nil, nil, nil, "mMTContingentTransactionIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_contributionto_price = ProtoField.new("Mmt Contributionto Price", "euronext.optiq.streampro.sbe.v6.65.mmtcontributiontoprice", ftypes.STRING, nil, nil, nil, "mMTContributiontoPrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_duplicative_indicator = ProtoField.new("Mmt Duplicative Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtduplicativeindicator", ftypes.STRING, nil, nil, nil, "mMTDuplicativeIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_market_mechanism = ProtoField.new("Mmt Market Mechanism", "euronext.optiq.streampro.sbe.v6.65.mmtmarketmechanism", ftypes.UINT8, nil, nil, nil, "mMTMarketMechanism")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_modification_indicator = ProtoField.new("Mmt Modification Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtmodificationindicator", ftypes.STRING, nil, nil, nil, "mMTModificationIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_negotiation_indicator = ProtoField.new("Mmt Negotiation Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtnegotiationindicator", ftypes.STRING, nil, nil, nil, "mMTNegotiationIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_off_book_automated_indicator = ProtoField.new("Mmt Off Book Automated Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtoffbookautomatedindicator", ftypes.STRING, nil, nil, nil, "mMTOffBookAutomatedIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_portfolio_transaction_indicator = ProtoField.new("Mmt Portfolio Transaction Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtportfoliotransactionindicator", ftypes.STRING, nil, nil, nil, "mMTPortfolioTransactionIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_post_trade_deferral = ProtoField.new("Mmt Post Trade Deferral", "euronext.optiq.streampro.sbe.v6.65.mmtposttradedeferral", ftypes.STRING, nil, nil, nil, "mMTPostTradeDeferral")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale = ProtoField.new("Mmt Pre Trade Transparency Waiver Relatedto Sizeand Scale", "euronext.optiq.streampro.sbe.v6.65.mmtpretradetransparencywaiverrelatedtosizeandscale", ftypes.STRING, nil, nil, nil, "mMTPreTradeTransparencyWaiverRelatedtoSizeandScale")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_publication_mode = ProtoField.new("Mmt Publication Mode", "euronext.optiq.streampro.sbe.v6.65.mmtpublicationmode", ftypes.STRING, nil, nil, nil, "mMTPublicationMode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_publication_mode_illiquid = ProtoField.new("Mmt Publication Mode Illiquid", "euronext.optiq.streampro.sbe.v6.65.mmtpublicationmodeilliquid", ftypes.STRING, nil, nil, nil, "mMTPublicationModeIlliquid")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_publication_mode_size_specific = ProtoField.new("Mmt Publication Mode Size Specific", "euronext.optiq.streampro.sbe.v6.65.mmtpublicationmodesizespecific", ftypes.STRING, nil, nil, nil, "mMTPublicationModeSizeSpecific")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_special_dividend_indicator = ProtoField.new("Mmt Special Dividend Indicator", "euronext.optiq.streampro.sbe.v6.65.mmtspecialdividendindicator", ftypes.STRING, nil, nil, nil, "mMTSpecialDividendIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_trading_mode = ProtoField.new("Mmt Trading Mode", "euronext.optiq.streampro.sbe.v6.65.mmttradingmode", ftypes.STRING, nil, nil, nil, "mMTTradingMode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_transaction_category = ProtoField.new("Mmt Transaction Category", "euronext.optiq.streampro.sbe.v6.65.mmttransactioncategory", ftypes.STRING, nil, nil, nil, "mMTTransactionCategory")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mnemonic = ProtoField.new("Mnemonic", "euronext.optiq.streampro.sbe.v6.65.mnemonic", ftypes.STRING)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.mother_stock_isin = ProtoField.new("Mother Stock Isin", "euronext.optiq.streampro.sbe.v6.65.motherstockisin", ftypes.STRING, nil, nil, nil, "motherStockISIN")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.nav_trade_expressed_in_bps = ProtoField.new("Nav Trade Expressed In Bps", "euronext.optiq.streampro.sbe.v6.65.navtradeexpressedinbps", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "NAVTradeExpressedInBps")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.nav_trade_expressed_in_price_currency = ProtoField.new("Nav Trade Expressed In Price Currency", "euronext.optiq.streampro.sbe.v6.65.navtradeexpressedinpricecurrency", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "NAVTradeExpressedInPriceCurrency")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.no_qualifier = ProtoField.new("No Qualifier", "euronext.optiq.streampro.sbe.v6.65.noqualifier", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0001, "NoQualifier")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.nominal_currency = ProtoField.new("Nominal Currency", "euronext.optiq.streampro.sbe.v6.65.nominalcurrency", ftypes.STRING, nil, nil, nil, "nominalCurrency")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.notional_currency = ProtoField.new("Notional Currency", "euronext.optiq.streampro.sbe.v6.65.notionalcurrency", ftypes.STRING, nil, nil, nil, "notionalCurrency")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.num_in_group = ProtoField.new("Num In Group", "euronext.optiq.streampro.sbe.v6.65.numingroup", ftypes.UINT8, nil, nil, nil, "numInGroup")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.num_traded_instruments = ProtoField.new("Num Traded Instruments", "euronext.optiq.streampro.sbe.v6.65.numtradedinstruments", ftypes.UINT16, nil, nil, nil, "numTradedInstruments")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.number_instrument_circulating = ProtoField.new("Number Instrument Circulating", "euronext.optiq.streampro.sbe.v6.65.numberinstrumentcirculating", ftypes.UINT64, nil, nil, nil, "numberInstrumentCirculating")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.number_of_orders = ProtoField.new("Number Of Orders", "euronext.optiq.streampro.sbe.v6.65.numberoforders", ftypes.UINT16, nil, nil, nil, "numberOfOrders")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.opening_level = ProtoField.new("Opening Level", "euronext.optiq.streampro.sbe.v6.65.openinglevel", ftypes.INT64, nil, nil, nil, "openingLevel")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.opening_time_utc = ProtoField.new("Opening Time", "euronext.optiq.streampro.sbe.v6.65.openingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "openingTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.opening_time = ProtoField.new("Opening Time", "euronext.optiq.streampro.sbe.v6.65.openingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "openingTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.optiq_segment = ProtoField.new("Optiq Segment", "euronext.optiq.streampro.sbe.v6.65.optiqsegment", ftypes.UINT8, nil, nil, nil, "optiqSegment")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.optiq_segment_optional = ProtoField.new("Optiq Segment Optional", "euronext.optiq.streampro.sbe.v6.65.optiqsegmentoptional", ftypes.UINT8, nil, nil, nil, "optiqSegment")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.order_entry_qualifier = ProtoField.new("Order Entry Qualifier", "euronext.optiq.streampro.sbe.v6.65.orderentryqualifier", ftypes.UINT8, nil, nil, nil, "orderEntryQualifier")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.order_side = ProtoField.new("Order Side", "euronext.optiq.streampro.sbe.v6.65.orderside", ftypes.UINT8, nil, nil, nil, "orderSide")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.order_type_rules = ProtoField.new("Order Type Rules", "euronext.optiq.streampro.sbe.v6.65.ordertyperules", ftypes.STRING, nil, nil, nil, "OrderTypeRules_set bit set")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.original_report_timestamp_utc = ProtoField.new("Original Report Timestamp", "euronext.optiq.streampro.sbe.v6.65.originalreporttimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "originalReportTimestamp")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.original_report_timestamp = ProtoField.new("Original Report Timestamp", "euronext.optiq.streampro.sbe.v6.65.originalreporttimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "originalReportTimestamp")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.outright_standing_data_message_outright_rep_group = ProtoField.new("Outright Standing Data Message Outright Rep Group", "euronext.optiq.streampro.sbe.v6.65.outrightstandingdatamessageoutrightrepgroup", ftypes.STRING, nil, nil, nil, "OutrightRep")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.outright_standing_data_message_outright_rep_groups = ProtoField.new("Outright Standing Data Message Outright Rep Groups", "euronext.optiq.streampro.sbe.v6.65.outrightstandingdatamessageoutrightrepgroups", ftypes.STRING, nil, nil, nil, "OutrightRep Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.pack = ProtoField.new("Pack", "euronext.optiq.streampro.sbe.v6.65.pack", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000004000)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.packet_flags = ProtoField.new("Packet Flags", "euronext.optiq.streampro.sbe.v6.65.packetflags", ftypes.STRING)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.packet_sequence_number = ProtoField.new("Packet Sequence Number", "euronext.optiq.streampro.sbe.v6.65.packetsequencenumber", ftypes.UINT32, nil, nil, nil, "Each channel has its own PSN sequence")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.packet_time_utc = ProtoField.new("Packet Time", "euronext.optiq.streampro.sbe.v6.65.packettime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time when the packet is pushed to the clients")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.packet_time = ProtoField.new("Packet Time", "euronext.optiq.streampro.sbe.v6.65.packettime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time when the packet is pushed to the clients")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.par_value = ProtoField.new("Par Value", "euronext.optiq.streampro.sbe.v6.65.parvalue", ftypes.UINT64, nil, nil, nil, "parValue")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.partition_id = ProtoField.new("Partition Id", "euronext.optiq.streampro.sbe.v6.65.partitionid", ftypes.UINT16, nil, nil, nil, "partitionID")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.partition_number = ProtoField.new("Partition Number", "euronext.optiq.streampro.sbe.v6.65.partitionnumber", ftypes.UINT8, nil, nil, nil, "partitionNumber")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.passive_order = ProtoField.new("Passive Order", "euronext.optiq.streampro.sbe.v6.65.passiveorder", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "PassiveOrder")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.pattern_id = ProtoField.new("Pattern Id", "euronext.optiq.streampro.sbe.v6.65.patternid", ftypes.UINT16, nil, nil, nil, "patternID")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.pctg_of_capitalization = ProtoField.new("Pctg Of Capitalization", "euronext.optiq.streampro.sbe.v6.65.pctgofcapitalization", ftypes.UINT64, nil, nil, nil, "pctgOfCapitalization")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.phase_id = ProtoField.new("Phase Id", "euronext.optiq.streampro.sbe.v6.65.phaseid", ftypes.UINT8, nil, nil, nil, "phaseId")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.phase_qualifier = ProtoField.new("Phase Qualifier", "euronext.optiq.streampro.sbe.v6.65.phasequalifier", ftypes.STRING, nil, nil, nil, "PhaseQualifier_set bit set")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.phase_time = ProtoField.new("Phase Time", "euronext.optiq.streampro.sbe.v6.65.phasetime", ftypes.UINT64, nil, nil, nil, "phaseTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.pool_factor = ProtoField.new("Pool Factor", "euronext.optiq.streampro.sbe.v6.65.poolfactor", ftypes.UINT32, nil, nil, nil, "poolFactor")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.post_trade_deferral_flags = ProtoField.new("Post Trade Deferral Flags", "euronext.optiq.streampro.sbe.v6.65.posttradedeferralflags", ftypes.STRING, nil, nil, nil, "postTradeDeferralFlags")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.prct_varfrom_prev_close = ProtoField.new("Prct Varfrom Prev Close", "euronext.optiq.streampro.sbe.v6.65.prctvarfromprevclose", ftypes.INT64, nil, nil, nil, "prctVarfromPrevClose")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price = ProtoField.new("Price", "euronext.optiq.streampro.sbe.v6.65.price", ftypes.INT64)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_decimals = ProtoField.new("Price Decimals", "euronext.optiq.streampro.sbe.v6.65.pricedecimals", ftypes.UINT8, nil, nil, nil, "priceDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_decimals_optional = ProtoField.new("Price Decimals Optional", "euronext.optiq.streampro.sbe.v6.65.pricedecimalsoptional", ftypes.UINT8, nil, nil, nil, "priceDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_improvement_only = ProtoField.new("Price Improvement Only", "euronext.optiq.streampro.sbe.v6.65.priceimprovementonly", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0100, "PriceImprovementOnly")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_limits = ProtoField.new("Price Limits", "euronext.optiq.streampro.sbe.v6.65.pricelimits", ftypes.UINT8, nil, nil, nil, "priceLimits")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_multiplier = ProtoField.new("Price Multiplier", "euronext.optiq.streampro.sbe.v6.65.pricemultiplier", ftypes.UINT32, nil, nil, nil, "priceMultiplier")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_multiplier_decimals = ProtoField.new("Price Multiplier Decimals", "euronext.optiq.streampro.sbe.v6.65.pricemultiplierdecimals", ftypes.UINT8, nil, nil, nil, "priceMultiplierDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_qualifier = ProtoField.new("Price Qualifier", "euronext.optiq.streampro.sbe.v6.65.pricequalifier", ftypes.UINT8, nil, nil, nil, "priceQualifier")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_type = ProtoField.new("Price Type", "euronext.optiq.streampro.sbe.v6.65.pricetype", ftypes.UINT8, nil, nil, nil, "priceType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_update_message_prices_group = ProtoField.new("Price Update Message Prices Group", "euronext.optiq.streampro.sbe.v6.65.priceupdatemessagepricesgroup", ftypes.STRING, nil, nil, nil, "Prices")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_update_message_prices_groups = ProtoField.new("Price Update Message Prices Groups", "euronext.optiq.streampro.sbe.v6.65.priceupdatemessagepricesgroups", ftypes.STRING, nil, nil, nil, "Prices Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.pricing_algorithm = ProtoField.new("Pricing Algorithm", "euronext.optiq.streampro.sbe.v6.65.pricingalgorithm", ftypes.UINT8, nil, nil, nil, "pricingAlgorithm")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.product_code = ProtoField.new("Product Code", "euronext.optiq.streampro.sbe.v6.65.productcode", ftypes.STRING, nil, nil, nil, "productCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.psn_high_weight = ProtoField.new("Psn High Weight", "euronext.optiq.streampro.sbe.v6.65.psnhighweight", ftypes.UINT16, nil, base.DEC, 0x0070, "Packet Sequence Number goes over (2^32)-1. They are PSN high weight bits")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.publication_date_time = ProtoField.new("Publication Date Time", "euronext.optiq.streampro.sbe.v6.65.publicationdatetime", ftypes.STRING, nil, nil, nil, "publicationDateTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.put_spread_versus_call_versus_underlying = ProtoField.new("Put Spread Versus Call Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.putspreadversuscallversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000002000000000, "PutSpreadVersusCallVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.put_spread_versus_sell_a_call = ProtoField.new("Put Spread Versus Sell A Call", "euronext.optiq.streampro.sbe.v6.65.putspreadversussellacall", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000400000000000, "PutSpreadVersusSellACall")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.put_straddle_versus_sell_a_call_or_a_put = ProtoField.new("Put Straddle Versus Sell A Call Or A Put", "euronext.optiq.streampro.sbe.v6.65.putstraddleversussellacalloraput", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000800000000000, "PutStraddleVersusSellACallOrAPut")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.quantity = ProtoField.new("Quantity", "euronext.optiq.streampro.sbe.v6.65.quantity", ftypes.UINT64)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.quantity_decimals = ProtoField.new("Quantity Decimals", "euronext.optiq.streampro.sbe.v6.65.quantitydecimals", ftypes.UINT8, nil, nil, nil, "quantityDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.quantity_notation = ProtoField.new("Quantity Notation", "euronext.optiq.streampro.sbe.v6.65.quantitynotation", ftypes.STRING, nil, nil, nil, "quantityNotation")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.quote_spread_multiplier = ProtoField.new("Quote Spread Multiplier", "euronext.optiq.streampro.sbe.v6.65.quotespreadmultiplier", ftypes.UINT8, nil, nil, nil, "quoteSpreadMultiplier")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.quoting_period = ProtoField.new("Quoting Period", "euronext.optiq.streampro.sbe.v6.65.quotingperiod", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0200, "QuotingPeriod")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.random_uncrossing = ProtoField.new("Random Uncrossing", "euronext.optiq.streampro.sbe.v6.65.randomuncrossing", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0008, "RandomUncrossing")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.ratio_decimals = ProtoField.new("Ratio Decimals", "euronext.optiq.streampro.sbe.v6.65.ratiodecimals", ftypes.UINT8, nil, nil, nil, "ratioDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.ratio_decimals_optional = ProtoField.new("Ratio Decimals Optional", "euronext.optiq.streampro.sbe.v6.65.ratiodecimalsoptional", ftypes.UINT8, nil, nil, nil, "ratioDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.ratio_inter_contract_spread = ProtoField.new("Ratio Inter Contract Spread", "euronext.optiq.streampro.sbe.v6.65.ratiointercontractspread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0004000000000000, "RatioInterContractSpread")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.ratio_spread_option = ProtoField.new("Ratio Spread Option", "euronext.optiq.streampro.sbe.v6.65.ratiospreadoption", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0010000000000000, "RatioSpreadOption")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.rebroadcast_indicator = ProtoField.new("Rebroadcast Indicator", "euronext.optiq.streampro.sbe.v6.65.rebroadcastindicator", ftypes.UINT8, nil, nil, nil, "rebroadcastIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reduced_tick_spread = ProtoField.new("Reduced Tick Spread", "euronext.optiq.streampro.sbe.v6.65.reducedtickspread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000800000, "ReducedTickSpread")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reference_price_origin_in_continuous = ProtoField.new("Reference Price Origin In Continuous", "euronext.optiq.streampro.sbe.v6.65.referencepriceoriginincontinuous", ftypes.UINT8, nil, nil, nil, "referencePriceOriginInContinuous")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reference_price_origin_in_opening_call = ProtoField.new("Reference Price Origin In Opening Call", "euronext.optiq.streampro.sbe.v6.65.referencepriceorigininopeningcall", ftypes.UINT8, nil, nil, nil, "referencePriceOriginInOpeningCall")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reference_price_origin_in_trading_interruption = ProtoField.new("Reference Price Origin In Trading Interruption", "euronext.optiq.streampro.sbe.v6.65.referencepriceoriginintradinginterruption", ftypes.UINT8, nil, nil, nil, "referencePriceOriginInTradingInterruption")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reference_spread_table_id = ProtoField.new("Reference Spread Table Id", "euronext.optiq.streampro.sbe.v6.65.referencespreadtableid", ftypes.UINT16, nil, nil, nil, "referenceSpreadTableID")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.repo_indicator = ProtoField.new("Repo Indicator", "euronext.optiq.streampro.sbe.v6.65.repoindicator", ftypes.UINT8, nil, nil, nil, "repoIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.repo_settlement_date = ProtoField.new("Repo Settlement Date", "euronext.optiq.streampro.sbe.v6.65.reposettlementdate", ftypes.UINT16, nil, nil, nil, "repoSettlementDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_12_to_16 = ProtoField.new("Reserved 12 To 16", "euronext.optiq.streampro.sbe.v6.65.reserved12to16", ftypes.UINT16, nil, base.DEC, 0xF800, "5 reserved bits")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_3_to_8 = ProtoField.new("Reserved 3 To 8", "euronext.optiq.streampro.sbe.v6.65.reserved3to8", ftypes.UINT8, nil, base.DEC, 0xFC, "6 reserved bits")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_54_to_64 = ProtoField.new("Reserved 54 To 64", "euronext.optiq.streampro.sbe.v6.65.reserved54to64", ftypes.UINT64, nil, base.DEC, UInt64(0x00000000, 0xFFE00000), "11 reserved bits")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_7_to_16 = ProtoField.new("Reserved 7 To 16", "euronext.optiq.streampro.sbe.v6.65.reserved7to16", ftypes.UINT16, nil, base.DEC, 0xFFC0, "10 reserved bits")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_bits = ProtoField.new("Reserved Bits", "euronext.optiq.streampro.sbe.v6.65.reservedbits", ftypes.UINT16, nil, base.DEC, 0xFC00, "Bits Reserved for future use")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.retransmission_end_time_utc = ProtoField.new("Retransmission End Time", "euronext.optiq.streampro.sbe.v6.65.retransmissionendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "retransmissionEndTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.retransmission_end_time = ProtoField.new("Retransmission End Time", "euronext.optiq.streampro.sbe.v6.65.retransmissionendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "retransmissionEndTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.retransmission_start_time_utc = ProtoField.new("Retransmission Start Time", "euronext.optiq.streampro.sbe.v6.65.retransmissionstarttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "retransmissionStartTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.retransmission_start_time = ProtoField.new("Retransmission Start Time", "euronext.optiq.streampro.sbe.v6.65.retransmissionstarttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "retransmissionStartTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.scheduled_event = ProtoField.new("Scheduled Event", "euronext.optiq.streampro.sbe.v6.65.scheduledevent", ftypes.UINT8, nil, nil, nil, "scheduledEvent")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.scheduled_event_time_utc = ProtoField.new("Scheduled Event Time", "euronext.optiq.streampro.sbe.v6.65.scheduledeventtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "scheduledEventTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.scheduled_event_time = ProtoField.new("Scheduled Event Time", "euronext.optiq.streampro.sbe.v6.65.scheduledeventtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "scheduledEventTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.schema_id = ProtoField.new("Schema Id", "euronext.optiq.streampro.sbe.v6.65.schemaid", ftypes.UINT16, nil, nil, nil, "Identifier of the schema publishing the message")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.session = ProtoField.new("Session", "euronext.optiq.streampro.sbe.v6.65.session", ftypes.UINT8)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.session_trading_day = ProtoField.new("Session Trading Day", "euronext.optiq.streampro.sbe.v6.65.sessiontradingday", ftypes.UINT16, nil, nil, nil, "sessionTradingDay")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.settlement_date = ProtoField.new("Settlement Date", "euronext.optiq.streampro.sbe.v6.65.settlementdate", ftypes.UINT16, nil, nil, nil, "settlementDate")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.settlement_delay = ProtoField.new("Settlement Delay", "euronext.optiq.streampro.sbe.v6.65.settlementdelay", ftypes.STRING, nil, nil, nil, "settlementDelay")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.settlement_method = ProtoField.new("Settlement Method", "euronext.optiq.streampro.sbe.v6.65.settlementmethod", ftypes.STRING, nil, nil, nil, "settlementMethod")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.settlement_tick_size = ProtoField.new("Settlement Tick Size", "euronext.optiq.streampro.sbe.v6.65.settlementticksize", ftypes.UINT64, nil, nil, nil, "settlementTickSize")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.simple_inter_commodity_spread = ProtoField.new("Simple Inter Commodity Spread", "euronext.optiq.streampro.sbe.v6.65.simpleintercommodityspread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000010000, "SimpleInterCommoditySpread")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.snapshot_time_utc = ProtoField.new("Snapshot Time", "euronext.optiq.streampro.sbe.v6.65.snapshottime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "snapshotTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.snapshot_time = ProtoField.new("Snapshot Time", "euronext.optiq.streampro.sbe.v6.65.snapshottime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "snapshotTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.spread = ProtoField.new("Spread", "euronext.optiq.streampro.sbe.v6.65.spread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000008)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.standing_data_message_em_m_pattern_rep_group = ProtoField.new("Standing Data Message Em M Pattern Rep Group", "euronext.optiq.streampro.sbe.v6.65.standingdatamessageemmpatternrepgroup", ftypes.STRING, nil, nil, nil, "EMMPatternRep")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.standing_data_message_em_m_pattern_rep_groups = ProtoField.new("Standing Data Message Em M Pattern Rep Groups", "euronext.optiq.streampro.sbe.v6.65.standingdatamessageemmpatternrepgroups", ftypes.STRING, nil, nil, nil, "EMMPatternRep Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.start_time_vwap = ProtoField.new("Start Time Vwap", "euronext.optiq.streampro.sbe.v6.65.starttimevwap", ftypes.UINT32, nil, nil, nil, "startTimeVwap")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.statistics_message_new_stats_group = ProtoField.new("Statistics Message New Stats Group", "euronext.optiq.streampro.sbe.v6.65.statisticsmessagenewstatsgroup", ftypes.STRING, nil, nil, nil, "NewStats")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.statistics_message_new_stats_groups = ProtoField.new("Statistics Message New Stats Groups", "euronext.optiq.streampro.sbe.v6.65.statisticsmessagenewstatsgroups", ftypes.STRING, nil, nil, nil, "NewStats Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.stats_update_type = ProtoField.new("Stats Update Type", "euronext.optiq.streampro.sbe.v6.65.statsupdatetype", ftypes.UINT8, nil, nil, nil, "statsUpdateType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.stats_update_value = ProtoField.new("Stats Update Value", "euronext.optiq.streampro.sbe.v6.65.statsupdatevalue", ftypes.INT64, nil, nil, nil, "statsUpdateValue")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.status_reason = ProtoField.new("Status Reason", "euronext.optiq.streampro.sbe.v6.65.statusreason", ftypes.UINT8, nil, nil, nil, "statusReason")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.stop_limit = ProtoField.new("Stop Limit", "euronext.optiq.streampro.sbe.v6.65.stoplimit", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0008, "StopLimit")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.stop_stop_loss = ProtoField.new("Stop Stop Loss", "euronext.optiq.streampro.sbe.v6.65.stopstoploss", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0004, "StopStopLoss")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.straddle = ProtoField.new("Straddle", "euronext.optiq.streampro.sbe.v6.65.straddle", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000040000)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.straddle_calendar_spread = ProtoField.new("Straddle Calendar Spread", "euronext.optiq.streampro.sbe.v6.65.straddlecalendarspread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000002000, "StraddleCalendarSpread")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.straddle_calendar_spread_versus_underlying = ProtoField.new("Straddle Calendar Spread Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.straddlecalendarspreadversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000001000000000, "StraddleCalendarSpreadVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.straddle_versus_underlying = ProtoField.new("Straddle Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.straddleversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000010000000000, "StraddleVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strangle = ProtoField.new("Strangle", "euronext.optiq.streampro.sbe.v6.65.strangle", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000400)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strangle_versus_underlying = ProtoField.new("Strangle Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.strangleversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000400000000, "StrangleVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_authorized = ProtoField.new("Strategy Authorized", "euronext.optiq.streampro.sbe.v6.65.strategyauthorized", ftypes.STRING, nil, nil, nil, "StrategyAuthorized_set bit set")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_code = ProtoField.new("Strategy Code", "euronext.optiq.streampro.sbe.v6.65.strategycode", ftypes.STRING, nil, nil, nil, "strategyCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_standing_data_message_strategy_standing_datarep_1_group = ProtoField.new("Strategy Standing Data Message Strategy Standing Datarep 1 Group", "euronext.optiq.streampro.sbe.v6.65.strategystandingdatamessagestrategystandingdatarep1group", ftypes.STRING, nil, nil, nil, "StrategyStandingDatarep1")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_standing_data_message_strategy_standing_datarep_1_groups = ProtoField.new("Strategy Standing Data Message Strategy Standing Datarep 1 Groups", "euronext.optiq.streampro.sbe.v6.65.strategystandingdatamessagestrategystandingdatarep1groups", ftypes.STRING, nil, nil, nil, "StrategyStandingDatarep1 Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.stressed_market_conditions = ProtoField.new("Stressed Market Conditions", "euronext.optiq.streampro.sbe.v6.65.stressedmarketconditions", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0040, "StressedMarketConditions")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_currency = ProtoField.new("Strike Currency", "euronext.optiq.streampro.sbe.v6.65.strikecurrency", ftypes.STRING, nil, nil, nil, "strikeCurrency")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_currency_indicator = ProtoField.new("Strike Currency Indicator", "euronext.optiq.streampro.sbe.v6.65.strikecurrencyindicator", ftypes.UINT8, nil, nil, nil, "strikeCurrencyIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_price = ProtoField.new("Strike Price", "euronext.optiq.streampro.sbe.v6.65.strikeprice", ftypes.INT64, nil, nil, nil, "strikePrice")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_price_decimals = ProtoField.new("Strike Price Decimals", "euronext.optiq.streampro.sbe.v6.65.strikepricedecimals", ftypes.UINT8, nil, nil, nil, "strikePriceDecimals")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_price_decimals_ratio = ProtoField.new("Strike Price Decimals Ratio", "euronext.optiq.streampro.sbe.v6.65.strikepricedecimalsratio", ftypes.UINT8, nil, nil, nil, "strikePriceDecimalsRatio")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strip = ProtoField.new("Strip", "euronext.optiq.streampro.sbe.v6.65.strip", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000001000)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.subsegment = ProtoField.new("Subsegment", "euronext.optiq.streampro.sbe.v6.65.subsegment", ftypes.UINT8)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.suspended = ProtoField.new("Suspended", "euronext.optiq.streampro.sbe.v6.65.suspended", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0010)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.symbol_index = ProtoField.new("Symbol Index", "euronext.optiq.streampro.sbe.v6.65.symbolindex", ftypes.UINT32, nil, nil, nil, "symbolIndex")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.symbol_index_optional = ProtoField.new("Symbol Index Optional", "euronext.optiq.streampro.sbe.v6.65.symbolindexoptional", ftypes.UINT32, nil, nil, nil, "symbolIndex")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.synthetic = ProtoField.new("Synthetic", "euronext.optiq.streampro.sbe.v6.65.synthetic", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000008000000000)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.tax_code = ProtoField.new("Tax Code", "euronext.optiq.streampro.sbe.v6.65.taxcode", ftypes.UINT8, nil, nil, nil, "taxCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.technical_notification_type = ProtoField.new("Technical Notification Type", "euronext.optiq.streampro.sbe.v6.65.technicalnotificationtype", ftypes.UINT8, nil, nil, nil, "technicalNotificationType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.template_id = ProtoField.new("Template Id", "euronext.optiq.streampro.sbe.v6.65.templateid", ftypes.UINT16, nil, nil, nil, "Template ID used to encode the message")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.threshold_lis_post_trade_120mn = ProtoField.new("Threshold Lis Post Trade 120mn", "euronext.optiq.streampro.sbe.v6.65.thresholdlisposttrade120mn", ftypes.UINT64, nil, nil, nil, "thresholdLISPostTrade120mn")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.threshold_lis_post_trade_60mn = ProtoField.new("Threshold Lis Post Trade 60mn", "euronext.optiq.streampro.sbe.v6.65.thresholdlisposttrade60mn", ftypes.UINT64, nil, nil, nil, "thresholdLISPostTrade60mn")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.threshold_lis_post_trade_eod = ProtoField.new("Threshold Lis Post Trade Eod", "euronext.optiq.streampro.sbe.v6.65.thresholdlisposttradeeod", ftypes.UINT64, nil, nil, nil, "thresholdLISPostTradeEOD")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.tick_size_index_id = ProtoField.new("Tick Size Index Id", "euronext.optiq.streampro.sbe.v6.65.ticksizeindexid", ftypes.UINT16, nil, nil, nil, "tickSizeIndexID")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.timetable_message_timetables_group = ProtoField.new("Timetable Message Timetables Group", "euronext.optiq.streampro.sbe.v6.65.timetablemessagetimetablesgroup", ftypes.STRING, nil, nil, nil, "Timetables")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.timetable_message_timetables_groups = ProtoField.new("Timetable Message Timetables Groups", "euronext.optiq.streampro.sbe.v6.65.timetablemessagetimetablesgroups", ftypes.STRING, nil, nil, nil, "Timetables Block")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_at_settlement = ProtoField.new("Trade At Settlement", "euronext.optiq.streampro.sbe.v6.65.tradeatsettlement", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0020, "TradeAtSettlement")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_creation_by_market_operations = ProtoField.new("Trade Creation By Market Operations", "euronext.optiq.streampro.sbe.v6.65.tradecreationbymarketoperations", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "TradeCreationByMarketOperations")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_qualifier = ProtoField.new("Trade Qualifier", "euronext.optiq.streampro.sbe.v6.65.tradequalifier", ftypes.STRING, nil, nil, nil, "TradeQualifier_set bit set")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_reference = ProtoField.new("Trade Reference", "euronext.optiq.streampro.sbe.v6.65.tradereference", ftypes.STRING, nil, nil, nil, "tradeReference")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_type = ProtoField.new("Trade Type", "euronext.optiq.streampro.sbe.v6.65.tradetype", ftypes.UINT8, nil, nil, nil, "tradeType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_unique_identifier = ProtoField.new("Trade Unique Identifier", "euronext.optiq.streampro.sbe.v6.65.tradeuniqueidentifier", ftypes.STRING, nil, nil, nil, "tradeUniqueIdentifier")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_at_last = ProtoField.new("Trading At Last", "euronext.optiq.streampro.sbe.v6.65.tradingatlast", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0004, "TradingAtLast")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_currency = ProtoField.new("Trading Currency", "euronext.optiq.streampro.sbe.v6.65.tradingcurrency", ftypes.STRING, nil, nil, nil, "tradingCurrency")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_currency_indicator = ProtoField.new("Trading Currency Indicator", "euronext.optiq.streampro.sbe.v6.65.tradingcurrencyindicator", ftypes.UINT8, nil, nil, nil, "tradingCurrencyIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_currency_optional = ProtoField.new("Trading Currency Optional", "euronext.optiq.streampro.sbe.v6.65.tradingcurrencyoptional", ftypes.STRING, nil, nil, nil, "tradingCurrency")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_date_time = ProtoField.new("Trading Date Time", "euronext.optiq.streampro.sbe.v6.65.tradingdatetime", ftypes.STRING, nil, nil, nil, "tradingDateTime")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_period = ProtoField.new("Trading Period", "euronext.optiq.streampro.sbe.v6.65.tradingperiod", ftypes.UINT8, nil, nil, nil, "tradingPeriod")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_period_optional = ProtoField.new("Trading Period Optional", "euronext.optiq.streampro.sbe.v6.65.tradingperiodoptional", ftypes.UINT8, nil, nil, nil, "tradingPeriod")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_policy = ProtoField.new("Trading Policy", "euronext.optiq.streampro.sbe.v6.65.tradingpolicy", ftypes.UINT8, nil, nil, nil, "tradingPolicy")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_side = ProtoField.new("Trading Side", "euronext.optiq.streampro.sbe.v6.65.tradingside", ftypes.UINT8, nil, nil, nil, "tradingSide")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_unit = ProtoField.new("Trading Unit", "euronext.optiq.streampro.sbe.v6.65.tradingunit", ftypes.UINT64, nil, nil, nil, "tradingUnit")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.transaction_type = ProtoField.new("Transaction Type", "euronext.optiq.streampro.sbe.v6.65.transactiontype", ftypes.UINT8, nil, nil, nil, "transactionType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.transparency_indicator = ProtoField.new("Transparency Indicator", "euronext.optiq.streampro.sbe.v6.65.transparencyindicator", ftypes.UINT8, nil, nil, nil, "transparencyIndicator")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.two_by_one_call_or_put_ratio_spread_versus_underlying = ProtoField.new("Two By One Call Or Put Ratio Spread Versus Underlying", "euronext.optiq.streampro.sbe.v6.65.twobyonecallorputratiospreadversusunderlying", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000080000000, "TwoByOneCallOrPutRatioSpreadVersusUnderlying")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.two_by_one_ratio_spread = ProtoField.new("Two By One Ratio Spread", "euronext.optiq.streampro.sbe.v6.65.twobyoneratiospread", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000000080, "TwoByOneRatioSpread")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.type_of_corporate_event = ProtoField.new("Type Of Corporate Event", "euronext.optiq.streampro.sbe.v6.65.typeofcorporateevent", ftypes.STRING, nil, nil, nil, "typeOfCorporateEvent")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.type_of_market_admission = ProtoField.new("Type Of Market Admission", "euronext.optiq.streampro.sbe.v6.65.typeofmarketadmission", ftypes.STRING, nil, nil, nil, "typeOfMarketAdmission")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.uncrossing_trade = ProtoField.new("Uncrossing Trade", "euronext.optiq.streampro.sbe.v6.65.uncrossingtrade", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "UncrossingTrade")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_derivatives_instrument_trading_code = ProtoField.new("Underlying Derivatives Instrument Trading Code", "euronext.optiq.streampro.sbe.v6.65.underlyingderivativesinstrumenttradingcode", ftypes.STRING, nil, nil, nil, "underlyingDerivativesInstrumentTradingCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_expiry = ProtoField.new("Underlying Expiry", "euronext.optiq.streampro.sbe.v6.65.underlyingexpiry", ftypes.UINT32, nil, nil, nil, "underlyingExpiry")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_isin_code = ProtoField.new("Underlying Isin Code", "euronext.optiq.streampro.sbe.v6.65.underlyingisincode", ftypes.STRING, nil, nil, nil, "underlyingISINCode")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_mic = ProtoField.new("Underlying Mic", "euronext.optiq.streampro.sbe.v6.65.underlyingmic", ftypes.STRING, nil, nil, nil, "underlyingMIC")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_subtype = ProtoField.new("Underlying Subtype", "euronext.optiq.streampro.sbe.v6.65.underlyingsubtype", ftypes.UINT8, nil, nil, nil, "underlyingSubtype")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_symbol_index = ProtoField.new("Underlying Symbol Index", "euronext.optiq.streampro.sbe.v6.65.underlyingsymbolindex", ftypes.UINT32, nil, nil, nil, "underlyingSymbolIndex")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_type = ProtoField.new("Underlying Type", "euronext.optiq.streampro.sbe.v6.65.underlyingtype", ftypes.STRING, nil, nil, nil, "underlyingType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.update_type = ProtoField.new("Update Type", "euronext.optiq.streampro.sbe.v6.65.updatetype", ftypes.UINT8, nil, nil, nil, "updateType")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.venue = ProtoField.new("Venue", "euronext.optiq.streampro.sbe.v6.65.venue", ftypes.STRING)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.venueof_publication = ProtoField.new("Venueof Publication", "euronext.optiq.streampro.sbe.v6.65.venueofpublication", ftypes.STRING, nil, nil, nil, "venueofPublication")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.version = ProtoField.new("Version", "euronext.optiq.streampro.sbe.v6.65.version", ftypes.UINT16, nil, nil, nil, "Schema version")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.volatility_trade = ProtoField.new("Volatility Trade", "euronext.optiq.streampro.sbe.v6.65.volatilitytrade", ftypes.UINT64, {[0]="No", [1]="Yes"}, base.DEC, 0x0000000000080000, "VolatilityTrade")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.volume = ProtoField.new("Volume", "euronext.optiq.streampro.sbe.v6.65.volume", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.wholesale_allowed = ProtoField.new("Wholesale Allowed", "euronext.optiq.streampro.sbe.v6.65.wholesaleallowed", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0020, "WholesaleAllowed")
+
+-- Euronext Optiq StreamPro Sbe 6.65 Framing
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_data_packet_header = ProtoField.new("Market Data Packet Header", "euronext.optiq.streampro.sbe.v6.65.marketdatapacketheader", ftypes.STRING, nil, nil, nil, "Stream Pro Market Data Packet Header")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.message_header = ProtoField.new("Message Header", "euronext.optiq.streampro.sbe.v6.65.messageheader", ftypes.STRING, nil, nil, nil, "Optiq Sbe message header — message identifiers and length of message root")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.optiq_message = ProtoField.new("Optiq Message", "euronext.optiq.streampro.sbe.v6.65.optiqmessage", ftypes.STRING, nil, nil, nil, "Stream Pro Message")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.packet = ProtoField.new("Packet", "euronext.optiq.streampro.sbe.v6.65.packet", ftypes.STRING, nil, nil, nil, "Stream Pro Kafka Packet")
+
+-- Euronext Optiq StreamPro 6.65 Application Messages
+omi_euronext_optiq_streampro_sbe_v6_65.fields.channels_configuration_message = ProtoField.new("Channels Configuration Message", "euronext.optiq.streampro.sbe.v6.65.channelsconfigurationmessage", ftypes.STRING, nil, nil, nil, "ChannelsConfigurationMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_standing_data_message = ProtoField.new("Contract Standing Data Message", "euronext.optiq.streampro.sbe.v6.65.contractstandingdatamessage", ftypes.STRING, nil, nil, nil, "ContractStandingDataMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.end_of_day_message = ProtoField.new("End Of Day Message", "euronext.optiq.streampro.sbe.v6.65.endofdaymessage", ftypes.STRING, nil, nil, nil, "EndOfDayMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.end_of_snapshot_message = ProtoField.new("End Of Snapshot Message", "euronext.optiq.streampro.sbe.v6.65.endofsnapshotmessage", ftypes.STRING, nil, nil, nil, "EndOfSnapshotMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.full_trade_information_message = ProtoField.new("Full Trade Information Message", "euronext.optiq.streampro.sbe.v6.65.fulltradeinformationmessage", ftypes.STRING, nil, nil, nil, "FullTradeInformationMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.health_status_message = ProtoField.new("Health Status Message", "euronext.optiq.streampro.sbe.v6.65.healthstatusmessage", ftypes.STRING, nil, nil, nil, "HealthStatusMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.index_summary_message = ProtoField.new("Index Summary Message", "euronext.optiq.streampro.sbe.v6.65.indexsummarymessage", ftypes.STRING, nil, nil, nil, "IndexSummaryMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.lis_package_structure_message = ProtoField.new("Lis Package Structure Message", "euronext.optiq.streampro.sbe.v6.65.lispackagestructuremessage", ftypes.STRING, nil, nil, nil, "LISPackageStructureMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_status_change_message = ProtoField.new("Market Status Change Message", "euronext.optiq.streampro.sbe.v6.65.marketstatuschangemessage", ftypes.STRING, nil, nil, nil, "MarketStatusChangeMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_update_message = ProtoField.new("Market Update Message", "euronext.optiq.streampro.sbe.v6.65.marketupdatemessage", ftypes.STRING, nil, nil, nil, "MarketUpdateMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.outright_standing_data_message = ProtoField.new("Outright Standing Data Message", "euronext.optiq.streampro.sbe.v6.65.outrightstandingdatamessage", ftypes.STRING, nil, nil, nil, "OutrightStandingDataMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_update_message = ProtoField.new("Price Update Message", "euronext.optiq.streampro.sbe.v6.65.priceupdatemessage", ftypes.STRING, nil, nil, nil, "PriceUpdateMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.real_time_index_message = ProtoField.new("Real Time Index Message", "euronext.optiq.streampro.sbe.v6.65.realtimeindexmessage", ftypes.STRING, nil, nil, nil, "RealTimeIndexMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.standing_data_message = ProtoField.new("Standing Data Message", "euronext.optiq.streampro.sbe.v6.65.standingdatamessage", ftypes.STRING, nil, nil, nil, "StandingDataMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.start_of_day_message = ProtoField.new("Start Of Day Message", "euronext.optiq.streampro.sbe.v6.65.startofdaymessage", ftypes.STRING, nil, nil, nil, "StartOfDayMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.start_of_snapshot_message = ProtoField.new("Start Of Snapshot Message", "euronext.optiq.streampro.sbe.v6.65.startofsnapshotmessage", ftypes.STRING, nil, nil, nil, "StartOfSnapshotMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.statistics_message = ProtoField.new("Statistics Message", "euronext.optiq.streampro.sbe.v6.65.statisticsmessage", ftypes.STRING, nil, nil, nil, "StatisticsMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_standing_data_message = ProtoField.new("Strategy Standing Data Message", "euronext.optiq.streampro.sbe.v6.65.strategystandingdatamessage", ftypes.STRING, nil, nil, nil, "StrategyStandingDataMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.technical_notification_message = ProtoField.new("Technical Notification Message", "euronext.optiq.streampro.sbe.v6.65.technicalnotificationmessage", ftypes.STRING, nil, nil, nil, "TechnicalNotificationMessage")
+omi_euronext_optiq_streampro_sbe_v6_65.fields.timetable_message = ProtoField.new("Timetable Message", "euronext.optiq.streampro.sbe.v6.65.timetablemessage", ftypes.STRING, nil, nil, nil, "TimetableMessage")
+
+-- Euronext Optiq StreamPro Sbe 6.65 Generated Fields
+omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_standing_data_message_contract_em_m_properties_group_index = ProtoField.new("Contract Standing Data Message Contract Em M Properties Group Index", "euronext.optiq.streampro.sbe.v6.65.contractstandingdatamessagecontractemmpropertiesgroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.full_trade_information_message_commercial_full_trade_info_group_index = ProtoField.new("Full Trade Information Message Commercial Full Trade Info Group Index", "euronext.optiq.streampro.sbe.v6.65.fulltradeinformationmessagecommercialfulltradeinfogroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.li_s_package_structure_message_package_components_group_index = ProtoField.new("Li S Package Structure Message Package Components Group Index", "euronext.optiq.streampro.sbe.v6.65.lispackagestructuremessagepackagecomponentsgroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_status_change_message_market_states_group_index = ProtoField.new("Market Status Change Message Market States Group Index", "euronext.optiq.streampro.sbe.v6.65.marketstatuschangemessagemarketstatesgroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.market_update_message_updates_group_index = ProtoField.new("Market Update Message Updates Group Index", "euronext.optiq.streampro.sbe.v6.65.marketupdatemessageupdatesgroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.outright_standing_data_message_outright_rep_group_index = ProtoField.new("Outright Standing Data Message Outright Rep Group Index", "euronext.optiq.streampro.sbe.v6.65.outrightstandingdatamessageoutrightrepgroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.price_update_message_prices_group_index = ProtoField.new("Price Update Message Prices Group Index", "euronext.optiq.streampro.sbe.v6.65.priceupdatemessagepricesgroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.standing_data_message_em_m_pattern_rep_group_index = ProtoField.new("Standing Data Message Em M Pattern Rep Group Index", "euronext.optiq.streampro.sbe.v6.65.standingdatamessageemmpatternrepgroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.statistics_message_new_stats_group_index = ProtoField.new("Statistics Message New Stats Group Index", "euronext.optiq.streampro.sbe.v6.65.statisticsmessagenewstatsgroupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_standing_data_message_strategy_standing_datarep_1_group_index = ProtoField.new("Strategy Standing Data Message Strategy Standing Datarep 1 Group Index", "euronext.optiq.streampro.sbe.v6.65.strategystandingdatamessagestrategystandingdatarep1groupindex", ftypes.UINT16)
+omi_euronext_optiq_streampro_sbe_v6_65.fields.timetable_message_timetables_group_index = ProtoField.new("Timetable Message Timetables Group Index", "euronext.optiq.streampro.sbe.v6.65.timetablemessagetimetablesgroupindex", ftypes.UINT16)
+
+-- Euronext Optiq StreamPro Sbe 6.65 Expert Info
+euronext_optiq_streampro_sbe_v6_65.experts = {}
+euronext_optiq_streampro_sbe_v6_65.experts.undecoded = ProtoExpert.new("euronext.optiq.streampro.sbe.v6.65.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_streampro_sbe_v6_65.experts = { euronext_optiq_streampro_sbe_v6_65.experts.undecoded }
+
+-----------------------------------------------------------------------
+-- Euronext Optiq StreamPro Sbe 6.65 Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "DateTime Local", 2 },
+  { 2, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+euronext_optiq_streampro_sbe_v6_65.timestamp_format = 3
+
+
+-----------------------------------------------------------------------
+-- Declare Dissection Options
+-----------------------------------------------------------------------
+
+local show = {}
+
+-- Euronext Optiq StreamPro Sbe 6.65 Element Dissection Options
+show.application_messages = true
+show.repeating_groups = true
+show.headers = true
+show.structs = true
+show.indexes = true
+
+-- Register Euronext Optiq StreamPro Sbe 6.65 Show Options
+omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+
+omi_euronext_optiq_streampro_sbe_v6_65.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
+-- Handle changed preferences
+function omi_euronext_optiq_streampro_sbe_v6_65.prefs_changed()
+
+  -- Check if preferences have changed
+  if show.application_messages ~= omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_application_messages then
+    show.application_messages = omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_application_messages
+  end
+  if show.headers ~= omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_headers then
+    show.headers = omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_headers
+  end
+  if show.repeating_groups ~= omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_repeating_groups then
+    show.repeating_groups = omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_repeating_groups
+  end
+  if show.structs ~= omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_structs then
+    show.structs = omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_structs
+  end
+  if show.indexes ~= omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_indexes then
+    show.indexes = omi_euronext_optiq_streampro_sbe_v6_65.prefs.show_indexes
+  end
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format ~= omi_euronext_optiq_streampro_sbe_v6_65.prefs.timestamp_format then
+    euronext_optiq_streampro_sbe_v6_65.timestamp_format = omi_euronext_optiq_streampro_sbe_v6_65.prefs.timestamp_format
+  end
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Functions
+-----------------------------------------------------------------------
+
+
+-- LZ4 decompression
+local function lz4_decompress(input, decompressed_size)
+  local compressed_size = input:len()
+
+  local compressed_position = 0
+  local decompressed_position = 0
+
+  local output = ByteArray.new()
+  output:set_size(decompressed_size)
+
+  while compressed_position < compressed_size do
+    -- Read token
+    local token = input:get_index(compressed_position)
+    compressed_position = compressed_position + 1
+
+    -- Literal length (high nibble)
+    local literal_length = bit.rshift(token, 4)
+    if literal_length == 15 then
+      local extra
+      repeat
+        if compressed_position >= compressed_size then break end
+        extra = input:get_index(compressed_position)
+        compressed_position = compressed_position + 1
+        literal_length = literal_length + extra
+      until extra ~= 255
+    end
+
+    -- Cdecompressed_positiony literals
+    for i = 0, literal_length - 1 do
+      if compressed_position >= compressed_size then break end
+      output:set_index(decompressed_position, input:get_index(compressed_position))
+      decompressed_position = decompressed_position + 1
+      compressed_position = compressed_position + 1
+    end
+
+    -- Check if we reached the end of input
+    if compressed_position + 1 >= compressed_size then
+      break
+    end
+
+    -- Match offset (2 bytes, little-endian)
+    local match_offset = input:get_index(compressed_position) + input:get_index(compressed_position + 1) * 256
+    compressed_position = compressed_position + 2
+
+    -- Match length (low nibble + 4 minimum match)
+    local match_length = bit.band(token, 0x0F) + 4
+    if bit.band(token, 0x0F) == 15 then
+      local extra
+      repeat
+        if compressed_position >= compressed_size then break end
+        extra = input:get_index(compressed_position)
+        compressed_position = compressed_position + 1
+        match_length = match_length + extra
+      until extra ~= 255
+    end
+
+    -- Cdecompressed_positiony match (byte-by-byte to handle overlapping cdecompressed_positionies)
+    local match_pos = decompressed_position - match_offset
+    for i = 0, match_length - 1 do
+      output:set_index(decompressed_position, output:get_index(match_pos))
+      decompressed_position = decompressed_position + 1
+      match_pos = match_pos + 1
+    end
+  end
+
+  output:set_size(decompressed_position)
+  return output
+end
+-- Mark a sized group whose fields read past its end; raise any other failure as it was
+local function undecoded(failure, parent, expert, text)
+  if not string.find(tostring(failure), "Range is out of bounds", 1, true) then
+    error(failure, 0)
+  end
+
+  parent:add_proto_expert_info(expert, text)
+end
+-----------------------------------------------------------------------
+-- Euronext Optiq StreamPro Sbe 6.65 Fields
+-----------------------------------------------------------------------
+
+-- Account Type
+euronext_optiq_streampro_sbe_v6_65.account_type = {}
+
+-- Size: Account Type
+euronext_optiq_streampro_sbe_v6_65.account_type.size = 1
+
+-- Display: Account Type
+euronext_optiq_streampro_sbe_v6_65.account_type.labels = {
+  [1] = "Account Type: Client (1)",
+  [2] = "Account Type: House (2)",
+  [4] = "Account Type: Ro (4)",
+  [5] = "Account Type: Assigned Broker (5)",
+  [6] = "Account Type: Liquidity Provider (6)",
+  [7] = "Account Type: Related Party (7)",
+  [8] = "Account Type: Structured Product Market Maker (8)",
+  [14] = "Account Type: Omega Client (14)",
+  [15] = "Account Type: Ceres Client (15)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.account_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.account_type.labels[value] or "Account Type: Unknown("..value..")"
+end
+
+-- Dissect: Account Type
+euronext_optiq_streampro_sbe_v6_65.account_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.account_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.account_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.account_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Amount Decimals
+euronext_optiq_streampro_sbe_v6_65.amount_decimals = {}
+
+-- Size: Amount Decimals
+euronext_optiq_streampro_sbe_v6_65.amount_decimals.size = 1
+
+-- Display: Amount Decimals
+euronext_optiq_streampro_sbe_v6_65.amount_decimals.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Amount Decimals: No Value"
+  end
+
+  return "Amount Decimals: "..value
+end
+
+-- Dissect: Amount Decimals
+euronext_optiq_streampro_sbe_v6_65.amount_decimals.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.amount_decimals.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.amount_decimals.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.amount_decimals, range, value, display)
+
+  return offset + length, value
+end
+
+-- Anonymous
+euronext_optiq_streampro_sbe_v6_65.anonymous = {}
+
+-- Size: Anonymous
+euronext_optiq_streampro_sbe_v6_65.anonymous.size = 1
+
+-- Display: Anonymous
+euronext_optiq_streampro_sbe_v6_65.anonymous.display = function(value)
+  if value == 0 then
+    return "Anonymous: No (0)"
+  end
+  if value == 1 then
+    return "Anonymous: Yes (1)"
+  end
+  if value == 255 then
+    return "Anonymous: No Value"
+  end
+
+  return "Anonymous: Unknown("..value..")"
+end
+
+-- Dissect: Anonymous
+euronext_optiq_streampro_sbe_v6_65.anonymous.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.anonymous.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.anonymous.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.anonymous, range, value, display)
+
+  return offset + length, value
+end
+
+-- Block Length
+euronext_optiq_streampro_sbe_v6_65.block_length = {}
+
+-- Size: Block Length
+euronext_optiq_streampro_sbe_v6_65.block_length.size = 2
+
+-- Display: Block Length
+euronext_optiq_streampro_sbe_v6_65.block_length.display = function(value)
+  return "Block Length: "..value
+end
+
+-- Dissect: Block Length
+euronext_optiq_streampro_sbe_v6_65.block_length.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.block_length.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.block_length.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.block_length, range, value, display)
+
+  return offset + length, value
+end
+
+-- Block Length uint 8
+euronext_optiq_streampro_sbe_v6_65.block_length_uint_8 = {}
+
+-- Size: Block Length uint 8
+euronext_optiq_streampro_sbe_v6_65.block_length_uint_8.size = 1
+
+-- Display: Block Length uint 8
+euronext_optiq_streampro_sbe_v6_65.block_length_uint_8.display = function(value)
+  return "Block Length uint 8: "..value
+end
+
+-- Dissect: Block Length uint 8
+euronext_optiq_streampro_sbe_v6_65.block_length_uint_8.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.block_length_uint_8.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.block_length_uint_8.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.block_length_uint_8, range, value, display)
+
+  return offset + length, value
+end
+
+-- Block Trade Code
+euronext_optiq_streampro_sbe_v6_65.block_trade_code = {}
+
+-- Size: Block Trade Code
+euronext_optiq_streampro_sbe_v6_65.block_trade_code.size = 1
+
+-- Display: Block Trade Code
+euronext_optiq_streampro_sbe_v6_65.block_trade_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Block Trade Code: No Value"
+  end
+
+  if value == "B" then
+    return "Block Trade Code: Block Trade (B)"
+  end
+  if value == "N" then
+    return "Block Trade Code: Regulartradeor Negotiateddeal (N)"
+  end
+  if value == "-" then
+    return "Block Trade Code: Undefined (-)"
+  end
+  if value == 0 then
+    return "Block Trade Code: No Value"
+  end
+
+  return "Block Trade Code: Unknown("..value..")"
+end
+
+-- Dissect: Block Trade Code
+euronext_optiq_streampro_sbe_v6_65.block_trade_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.block_trade_code.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.block_trade_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.block_trade_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Book State
+euronext_optiq_streampro_sbe_v6_65.book_state = {}
+
+-- Size: Book State
+euronext_optiq_streampro_sbe_v6_65.book_state.size = 1
+
+-- Display: Book State
+euronext_optiq_streampro_sbe_v6_65.book_state.display = function(value)
+  if value == 1 then
+    return "Book State: Inaccessible (1)"
+  end
+  if value == 2 then
+    return "Book State: Closed (2)"
+  end
+  if value == 3 then
+    return "Book State: Call (3)"
+  end
+  if value == 4 then
+    return "Book State: Uncrossing (4)"
+  end
+  if value == 5 then
+    return "Book State: Continuous (5)"
+  end
+  if value == 6 then
+    return "Book State: Halted (6)"
+  end
+  if value == 7 then
+    return "Book State: Continuous Uncrossing (7)"
+  end
+  if value == 8 then
+    return "Book State: Suspended (8)"
+  end
+  if value == 9 then
+    return "Book State: Reserved (9)"
+  end
+  if value == 10 then
+    return "Book State: Random Uncrossing Period (10)"
+  end
+  if value == 255 then
+    return "Book State: No Value"
+  end
+
+  return "Book State: Unknown("..value..")"
+end
+
+-- Dissect: Book State
+euronext_optiq_streampro_sbe_v6_65.book_state.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.book_state.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.book_state.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.book_state, range, value, display)
+
+  return offset + length, value
+end
+
+-- Cfi
+euronext_optiq_streampro_sbe_v6_65.cfi = {}
+
+-- Size: Cfi
+euronext_optiq_streampro_sbe_v6_65.cfi.size = 6
+
+-- Display: Cfi
+euronext_optiq_streampro_sbe_v6_65.cfi.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Cfi: No Value"
+  end
+
+  return "Cfi: "..value
+end
+
+-- Dissect: Cfi
+euronext_optiq_streampro_sbe_v6_65.cfi.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.cfi.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.cfi.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.cfi, range, value, display)
+
+  return offset + length, value
+end
+
+-- Cfi Optional
+euronext_optiq_streampro_sbe_v6_65.cfi_optional = {}
+
+-- Size: Cfi Optional
+euronext_optiq_streampro_sbe_v6_65.cfi_optional.size = 6
+
+-- Display: Cfi Optional
+euronext_optiq_streampro_sbe_v6_65.cfi_optional.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Cfi Optional: No Value"
+  end
+
+  return "Cfi Optional: "..value
+end
+
+-- Dissect: Cfi Optional
+euronext_optiq_streampro_sbe_v6_65.cfi_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.cfi_optional.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.cfi_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.cfi_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Change Type
+euronext_optiq_streampro_sbe_v6_65.change_type = {}
+
+-- Size: Change Type
+euronext_optiq_streampro_sbe_v6_65.change_type.size = 1
+
+-- Display: Change Type
+euronext_optiq_streampro_sbe_v6_65.change_type.labels = {
+  [0] = "Change Type: Status Changes (0)",
+  [1] = "Change Type: Scheduled Event Notification (1)",
+  [2] = "Change Type: Status Changeand Scheduled Event Notification (2)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.change_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.change_type.labels[value] or "Change Type: Unknown("..value..")"
+end
+
+-- Dissect: Change Type
+euronext_optiq_streampro_sbe_v6_65.change_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.change_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.change_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.change_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Channel Id
+euronext_optiq_streampro_sbe_v6_65.channel_id = {}
+
+-- Size: Channel Id
+euronext_optiq_streampro_sbe_v6_65.channel_id.size = 2
+
+-- Display: Channel Id
+euronext_optiq_streampro_sbe_v6_65.channel_id.display = function(value)
+  return "Channel Id: "..value
+end
+
+-- Dissect: Channel Id
+euronext_optiq_streampro_sbe_v6_65.channel_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.channel_id.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.channel_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.channel_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Channel Type
+euronext_optiq_streampro_sbe_v6_65.channel_type = {}
+
+-- Size: Channel Type
+euronext_optiq_streampro_sbe_v6_65.channel_type.size = 1
+
+-- Display: Channel Type
+euronext_optiq_streampro_sbe_v6_65.channel_type.display = function(value)
+  if value == 1 then
+    return "Channel Type: Full Order Book Order Updatemessage (1)"
+  end
+  if value == 2 then
+    return "Channel Type: Full Order Book Market Updatemessage (2)"
+  end
+  if value == 3 then
+    return "Channel Type: Indicesandreferentialchannel (3)"
+  end
+  if value == 4 then
+    return "Channel Type: Tradesandreferentialchannel (4)"
+  end
+  if value == 5 then
+    return "Channel Type: Best Bidand Best Offerchannel (5)"
+  end
+  if value == 6 then
+    return "Channel Type: Apasi Quoteschannel (6)"
+  end
+  if value == 7 then
+    return "Channel Type: Apa Trade Publicationchannel (7)"
+  end
+  if value == 8 then
+    return "Channel Type: Synapse Tradeschannel (8)"
+  end
+  if value == 9 then
+    return "Channel Type: Blockchannel (9)"
+  end
+  if value == 255 then
+    return "Channel Type: No Value"
+  end
+
+  return "Channel Type: Unknown("..value..")"
+end
+
+-- Dissect: Channel Type
+euronext_optiq_streampro_sbe_v6_65.channel_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.channel_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.channel_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.channel_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Closing Reference Level
+euronext_optiq_streampro_sbe_v6_65.closing_reference_level = {}
+
+-- Size: Closing Reference Level
+euronext_optiq_streampro_sbe_v6_65.closing_reference_level.size = 8
+
+-- Display: Closing Reference Level
+euronext_optiq_streampro_sbe_v6_65.closing_reference_level.display = function(value)
+  return "Closing Reference Level: "..value
+end
+
+-- Dissect: Closing Reference Level
+euronext_optiq_streampro_sbe_v6_65.closing_reference_level.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.closing_reference_level.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.closing_reference_level.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.closing_reference_level, range, value, display)
+
+  return offset + length, value
+end
+
+-- Closing Reference Time
+euronext_optiq_streampro_sbe_v6_65.closing_reference_time = {}
+
+-- Size: Closing Reference Time
+euronext_optiq_streampro_sbe_v6_65.closing_reference_time.size = 8
+
+-- Dissect: Closing Reference Time
+euronext_optiq_streampro_sbe_v6_65.closing_reference_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.closing_reference_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.closing_reference_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.closing_reference_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Collar Expansion Factor
+euronext_optiq_streampro_sbe_v6_65.collar_expansion_factor = {}
+
+-- Size: Collar Expansion Factor
+euronext_optiq_streampro_sbe_v6_65.collar_expansion_factor.size = 1
+
+-- Display: Collar Expansion Factor
+euronext_optiq_streampro_sbe_v6_65.collar_expansion_factor.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Collar Expansion Factor: No Value"
+  end
+
+  return "Collar Expansion Factor: "..value
+end
+
+-- Dissect: Collar Expansion Factor
+euronext_optiq_streampro_sbe_v6_65.collar_expansion_factor.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.collar_expansion_factor.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.collar_expansion_factor.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.collar_expansion_factor, range, value, display)
+
+  return offset + length, value
+end
+
+-- Collar Max Unhalt Nb
+euronext_optiq_streampro_sbe_v6_65.collar_max_unhalt_nb = {}
+
+-- Size: Collar Max Unhalt Nb
+euronext_optiq_streampro_sbe_v6_65.collar_max_unhalt_nb.size = 1
+
+-- Display: Collar Max Unhalt Nb
+euronext_optiq_streampro_sbe_v6_65.collar_max_unhalt_nb.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Collar Max Unhalt Nb: No Value"
+  end
+
+  return "Collar Max Unhalt Nb: "..value
+end
+
+-- Dissect: Collar Max Unhalt Nb
+euronext_optiq_streampro_sbe_v6_65.collar_max_unhalt_nb.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.collar_max_unhalt_nb.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.collar_max_unhalt_nb.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.collar_max_unhalt_nb, range, value, display)
+
+  return offset + length, value
+end
+
+-- Collar Unhalt Delay
+euronext_optiq_streampro_sbe_v6_65.collar_unhalt_delay = {}
+
+-- Size: Collar Unhalt Delay
+euronext_optiq_streampro_sbe_v6_65.collar_unhalt_delay.size = 4
+
+-- Display: Collar Unhalt Delay
+euronext_optiq_streampro_sbe_v6_65.collar_unhalt_delay.display = function(value)
+  -- Check if field has value
+  if value == 4294967295 then
+    return "Collar Unhalt Delay: No Value"
+  end
+
+  return "Collar Unhalt Delay: "..value
+end
+
+-- Dissect: Collar Unhalt Delay
+euronext_optiq_streampro_sbe_v6_65.collar_unhalt_delay.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.collar_unhalt_delay.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.collar_unhalt_delay.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.collar_unhalt_delay, range, value, display)
+
+  return offset + length, value
+end
+
+-- Confirmed Reference Level
+euronext_optiq_streampro_sbe_v6_65.confirmed_reference_level = {}
+
+-- Size: Confirmed Reference Level
+euronext_optiq_streampro_sbe_v6_65.confirmed_reference_level.size = 8
+
+-- Display: Confirmed Reference Level
+euronext_optiq_streampro_sbe_v6_65.confirmed_reference_level.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Confirmed Reference Level: No Value"
+  end
+
+  return "Confirmed Reference Level: "..value
+end
+
+-- Dissect: Confirmed Reference Level
+euronext_optiq_streampro_sbe_v6_65.confirmed_reference_level.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.confirmed_reference_level.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.confirmed_reference_level.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.confirmed_reference_level, range, value, display)
+
+  return offset + length, value
+end
+
+-- Confirmed Reference Time
+euronext_optiq_streampro_sbe_v6_65.confirmed_reference_time = {}
+
+-- Size: Confirmed Reference Time
+euronext_optiq_streampro_sbe_v6_65.confirmed_reference_time.size = 8
+
+-- Dissect: Confirmed Reference Time
+euronext_optiq_streampro_sbe_v6_65.confirmed_reference_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.confirmed_reference_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.confirmed_reference_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.confirmed_reference_time_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Confirmed Reference Time: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Contract Event Date
+euronext_optiq_streampro_sbe_v6_65.contract_event_date = {}
+
+-- Size: Contract Event Date
+euronext_optiq_streampro_sbe_v6_65.contract_event_date.size = 2
+
+-- Display: Contract Event Date
+euronext_optiq_streampro_sbe_v6_65.contract_event_date.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Contract Event Date: No Value"
+  end
+
+  return string.format("Contract Event Date: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Contract Event Date
+euronext_optiq_streampro_sbe_v6_65.contract_event_date.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.contract_event_date.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.contract_event_date.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_event_date, range, value, display)
+
+  return offset + length, value
+end
+
+-- Contract Name
+euronext_optiq_streampro_sbe_v6_65.contract_name = {}
+
+-- Size: Contract Name
+euronext_optiq_streampro_sbe_v6_65.contract_name.size = 60
+
+-- Display: Contract Name
+euronext_optiq_streampro_sbe_v6_65.contract_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Contract Name: No Value"
+  end
+
+  return "Contract Name: "..value
+end
+
+-- Dissect: Contract Name
+euronext_optiq_streampro_sbe_v6_65.contract_name.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.contract_name.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.contract_name.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_name, range, value, display)
+
+  return offset + length, value
+end
+
+-- Contract Symbol Index
+euronext_optiq_streampro_sbe_v6_65.contract_symbol_index = {}
+
+-- Size: Contract Symbol Index
+euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.size = 4
+
+-- Display: Contract Symbol Index
+euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.display = function(value)
+  return "Contract Symbol Index: "..value
+end
+
+-- Dissect: Contract Symbol Index
+euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_symbol_index, range, value, display)
+
+  return offset + length, value
+end
+
+-- Contract Trading Type
+euronext_optiq_streampro_sbe_v6_65.contract_trading_type = {}
+
+-- Size: Contract Trading Type
+euronext_optiq_streampro_sbe_v6_65.contract_trading_type.size = 1
+
+-- Display: Contract Trading Type
+euronext_optiq_streampro_sbe_v6_65.contract_trading_type.labels = {
+  [0] = "Contract Trading Type: Not Applicable (0)",
+  [1] = "Contract Trading Type: Tradedasanoutright (1)",
+  [2] = "Contract Trading Type: Nottradedbutlistedincontractdata Tradersmaysubscribeto (2)",
+  [3] = "Contract Trading Type: Tradedasasimpleintercommodityspread (3)",
+  [4] = "Contract Trading Type: Tradedasanintercommodityspread (4)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.contract_trading_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.contract_trading_type.labels[value] or "Contract Trading Type: Unknown("..value..")"
+end
+
+-- Dissect: Contract Trading Type
+euronext_optiq_streampro_sbe_v6_65.contract_trading_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.contract_trading_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.contract_trading_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_trading_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Contract Type
+euronext_optiq_streampro_sbe_v6_65.contract_type = {}
+
+-- Size: Contract Type
+euronext_optiq_streampro_sbe_v6_65.contract_type.size = 1
+
+-- Display: Contract Type
+euronext_optiq_streampro_sbe_v6_65.contract_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Contract Type: No Value"
+  end
+
+  if value == "F" then
+    return "Contract Type: Future (F)"
+  end
+  if value == "O" then
+    return "Contract Type: Option (O)"
+  end
+  if value == "U" then
+    return "Contract Type: Underlying (U)"
+  end
+  if value == 0 then
+    return "Contract Type: No Value"
+  end
+
+  return "Contract Type: Unknown("..value..")"
+end
+
+-- Dissect: Contract Type
+euronext_optiq_streampro_sbe_v6_65.contract_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.contract_type.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.contract_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Country Of Exchange
+euronext_optiq_streampro_sbe_v6_65.country_of_exchange = {}
+
+-- Size: Country Of Exchange
+euronext_optiq_streampro_sbe_v6_65.country_of_exchange.size = 3
+
+-- Display: Country Of Exchange
+euronext_optiq_streampro_sbe_v6_65.country_of_exchange.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Country Of Exchange: No Value"
+  end
+
+  return "Country Of Exchange: "..value
+end
+
+-- Dissect: Country Of Exchange
+euronext_optiq_streampro_sbe_v6_65.country_of_exchange.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.country_of_exchange.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.country_of_exchange.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.country_of_exchange, range, value, display)
+
+  return offset + length, value
+end
+
+-- Country Of Exchange Optional
+euronext_optiq_streampro_sbe_v6_65.country_of_exchange_optional = {}
+
+-- Size: Country Of Exchange Optional
+euronext_optiq_streampro_sbe_v6_65.country_of_exchange_optional.size = 3
+
+-- Display: Country Of Exchange Optional
+euronext_optiq_streampro_sbe_v6_65.country_of_exchange_optional.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Country Of Exchange Optional: No Value"
+  end
+
+  return "Country Of Exchange Optional: "..value
+end
+
+-- Dissect: Country Of Exchange Optional
+euronext_optiq_streampro_sbe_v6_65.country_of_exchange_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.country_of_exchange_optional.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.country_of_exchange_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.country_of_exchange_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Currency Coefficient
+euronext_optiq_streampro_sbe_v6_65.currency_coefficient = {}
+
+-- Size: Currency Coefficient
+euronext_optiq_streampro_sbe_v6_65.currency_coefficient.size = 4
+
+-- Display: Currency Coefficient
+euronext_optiq_streampro_sbe_v6_65.currency_coefficient.display = function(value)
+  -- Check if field has value
+  if value == 4294967295 then
+    return "Currency Coefficient: No Value"
+  end
+
+  return "Currency Coefficient: "..value
+end
+
+-- Dissect: Currency Coefficient
+euronext_optiq_streampro_sbe_v6_65.currency_coefficient.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.currency_coefficient.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.currency_coefficient.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.currency_coefficient, range, value, display)
+
+  return offset + length, value
+end
+
+-- Dark Eligibility
+euronext_optiq_streampro_sbe_v6_65.dark_eligibility = {}
+
+-- Size: Dark Eligibility
+euronext_optiq_streampro_sbe_v6_65.dark_eligibility.size = 1
+
+-- Display: Dark Eligibility
+euronext_optiq_streampro_sbe_v6_65.dark_eligibility.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Dark Eligibility: No Value"
+  end
+
+  return "Dark Eligibility: "..value
+end
+
+-- Dissect: Dark Eligibility
+euronext_optiq_streampro_sbe_v6_65.dark_eligibility.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.dark_eligibility.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.dark_eligibility.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.dark_eligibility, range, value, display)
+
+  return offset + length, value
+end
+
+-- Dark Lis Threshold
+euronext_optiq_streampro_sbe_v6_65.dark_lis_threshold = {}
+
+-- Size: Dark Lis Threshold
+euronext_optiq_streampro_sbe_v6_65.dark_lis_threshold.size = 8
+
+-- Display: Dark Lis Threshold
+euronext_optiq_streampro_sbe_v6_65.dark_lis_threshold.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Dark Lis Threshold: No Value"
+  end
+
+  return "Dark Lis Threshold: "..value
+end
+
+-- Dissect: Dark Lis Threshold
+euronext_optiq_streampro_sbe_v6_65.dark_lis_threshold.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.dark_lis_threshold.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.dark_lis_threshold.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.dark_lis_threshold, range, value, display)
+
+  return offset + length, value
+end
+
+-- Dark Min Quantity
+euronext_optiq_streampro_sbe_v6_65.dark_min_quantity = {}
+
+-- Size: Dark Min Quantity
+euronext_optiq_streampro_sbe_v6_65.dark_min_quantity.size = 4
+
+-- Display: Dark Min Quantity
+euronext_optiq_streampro_sbe_v6_65.dark_min_quantity.display = function(value)
+  -- Check if field has value
+  if value == 4294967295 then
+    return "Dark Min Quantity: No Value"
+  end
+
+  return "Dark Min Quantity: "..value
+end
+
+-- Dissect: Dark Min Quantity
+euronext_optiq_streampro_sbe_v6_65.dark_min_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.dark_min_quantity.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.dark_min_quantity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.dark_min_quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-- Data Set Family
+euronext_optiq_streampro_sbe_v6_65.data_set_family = {}
+
+-- Size: Data Set Family
+euronext_optiq_streampro_sbe_v6_65.data_set_family.size = 255
+
+-- Display: Data Set Family
+euronext_optiq_streampro_sbe_v6_65.data_set_family.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Data Set Family: No Value"
+  end
+
+  return "Data Set Family: "..value
+end
+
+-- Dissect: Data Set Family
+euronext_optiq_streampro_sbe_v6_65.data_set_family.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.data_set_family.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.data_set_family.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.data_set_family, range, value, display)
+
+  return offset + length, value
+end
+
+-- Date Of Last Trade
+euronext_optiq_streampro_sbe_v6_65.date_of_last_trade = {}
+
+-- Size: Date Of Last Trade
+euronext_optiq_streampro_sbe_v6_65.date_of_last_trade.size = 2
+
+-- Display: Date Of Last Trade
+euronext_optiq_streampro_sbe_v6_65.date_of_last_trade.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Date Of Last Trade: No Value"
+  end
+
+  return string.format("Date Of Last Trade: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Date Of Last Trade
+euronext_optiq_streampro_sbe_v6_65.date_of_last_trade.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.date_of_last_trade.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.date_of_last_trade.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.date_of_last_trade, range, value, display)
+
+  return offset + length, value
+end
+
+-- Days To Expiry
+euronext_optiq_streampro_sbe_v6_65.days_to_expiry = {}
+
+-- Size: Days To Expiry
+euronext_optiq_streampro_sbe_v6_65.days_to_expiry.size = 2
+
+-- Display: Days To Expiry
+euronext_optiq_streampro_sbe_v6_65.days_to_expiry.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Days To Expiry: No Value"
+  end
+
+  return "Days To Expiry: "..value
+end
+
+-- Dissect: Days To Expiry
+euronext_optiq_streampro_sbe_v6_65.days_to_expiry.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.days_to_expiry.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.days_to_expiry.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.days_to_expiry, range, value, display)
+
+  return offset + length, value
+end
+
+-- Depositary List
+euronext_optiq_streampro_sbe_v6_65.depositary_list = {}
+
+-- Size: Depositary List
+euronext_optiq_streampro_sbe_v6_65.depositary_list.size = 20
+
+-- Display: Depositary List
+euronext_optiq_streampro_sbe_v6_65.depositary_list.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Depositary List: No Value"
+  end
+
+  return "Depositary List: "..value
+end
+
+-- Dissect: Depositary List
+euronext_optiq_streampro_sbe_v6_65.depositary_list.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.depositary_list.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.depositary_list.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.depositary_list, range, value, display)
+
+  return offset + length, value
+end
+
+-- Derivatives Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code = {}
+
+-- Size: Derivatives Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code.size = 18
+
+-- Display: Derivatives Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Derivatives Instrument Trading Code: No Value"
+  end
+
+  return "Derivatives Instrument Trading Code: "..value
+end
+
+-- Dissect: Derivatives Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.derivatives_instrument_trading_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Derivatives Instrument Trading Code Optional
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code_optional = {}
+
+-- Size: Derivatives Instrument Trading Code Optional
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code_optional.size = 18
+
+-- Display: Derivatives Instrument Trading Code Optional
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code_optional.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Derivatives Instrument Trading Code Optional: No Value"
+  end
+
+  return "Derivatives Instrument Trading Code Optional: "..value
+end
+
+-- Dissect: Derivatives Instrument Trading Code Optional
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code_optional.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.derivatives_instrument_trading_code_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Derivatives Instrument Type
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_type = {}
+
+-- Size: Derivatives Instrument Type
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_type.size = 1
+
+-- Display: Derivatives Instrument Type
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_type.display = function(value)
+  if value == 0 then
+    return "Derivatives Instrument Type: Call Option (0)"
+  end
+  if value == 1 then
+    return "Derivatives Instrument Type: Put Option (1)"
+  end
+  if value == 2 then
+    return "Derivatives Instrument Type: Strategy (2)"
+  end
+  if value == 3 then
+    return "Derivatives Instrument Type: Individual Future (3)"
+  end
+  if value == 4 then
+    return "Derivatives Instrument Type: Underlying (4)"
+  end
+  if value == 255 then
+    return "Derivatives Instrument Type: No Value"
+  end
+
+  return "Derivatives Instrument Type: Unknown("..value..")"
+end
+
+-- Dissect: Derivatives Instrument Type
+euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.derivatives_instrument_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Derivatives Market Model
+euronext_optiq_streampro_sbe_v6_65.derivatives_market_model = {}
+
+-- Size: Derivatives Market Model
+euronext_optiq_streampro_sbe_v6_65.derivatives_market_model.size = 1
+
+-- Display: Derivatives Market Model
+euronext_optiq_streampro_sbe_v6_65.derivatives_market_model.display = function(value)
+  if value == 0 then
+    return "Derivatives Market Model: No Synthetic Quote (0)"
+  end
+  if value == 1 then
+    return "Derivatives Market Model: Spontaneous Implied Matching (1)"
+  end
+  if value == 2 then
+    return "Derivatives Market Model: Event Driven Implied Matching (2)"
+  end
+  if value == 255 then
+    return "Derivatives Market Model: No Value"
+  end
+
+  return "Derivatives Market Model: Unknown("..value..")"
+end
+
+-- Dissect: Derivatives Market Model
+euronext_optiq_streampro_sbe_v6_65.derivatives_market_model.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.derivatives_market_model.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.derivatives_market_model.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.derivatives_market_model, range, value, display)
+
+  return offset + length, value
+end
+
+-- Dynamic Collar Logic
+euronext_optiq_streampro_sbe_v6_65.dynamic_collar_logic = {}
+
+-- Size: Dynamic Collar Logic
+euronext_optiq_streampro_sbe_v6_65.dynamic_collar_logic.size = 1
+
+-- Display: Dynamic Collar Logic
+euronext_optiq_streampro_sbe_v6_65.dynamic_collar_logic.display = function(value)
+  if value == 0 then
+    return "Dynamic Collar Logic: Not Active (0)"
+  end
+  if value == 2 then
+    return "Dynamic Collar Logic: No Haltwith Reject (2)"
+  end
+  if value == 3 then
+    return "Dynamic Collar Logic: Haltwith Acceptation (3)"
+  end
+  if value == 255 then
+    return "Dynamic Collar Logic: No Value"
+  end
+
+  return "Dynamic Collar Logic: Unknown("..value..")"
+end
+
+-- Dissect: Dynamic Collar Logic
+euronext_optiq_streampro_sbe_v6_65.dynamic_collar_logic.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.dynamic_collar_logic.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.dynamic_collar_logic.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.dynamic_collar_logic, range, value, display)
+
+  return offset + length, value
+end
+
+-- Edsp Tick Size
+euronext_optiq_streampro_sbe_v6_65.edsp_tick_size = {}
+
+-- Size: Edsp Tick Size
+euronext_optiq_streampro_sbe_v6_65.edsp_tick_size.size = 8
+
+-- Display: Edsp Tick Size
+euronext_optiq_streampro_sbe_v6_65.edsp_tick_size.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Edsp Tick Size: No Value"
+  end
+
+  return "Edsp Tick Size: "..value
+end
+
+-- Dissect: Edsp Tick Size
+euronext_optiq_streampro_sbe_v6_65.edsp_tick_size.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.edsp_tick_size.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.edsp_tick_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.edsp_tick_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Effective Date Indicator
+euronext_optiq_streampro_sbe_v6_65.effective_date_indicator = {}
+
+-- Size: Effective Date Indicator
+euronext_optiq_streampro_sbe_v6_65.effective_date_indicator.size = 1
+
+-- Display: Effective Date Indicator
+euronext_optiq_streampro_sbe_v6_65.effective_date_indicator.display = function(value)
+  if value == 0 then
+    return "Effective Date Indicator: Sellerdeclarationisreceivedonthecurtradingsessionday (0)"
+  end
+  if value == 1 then
+    return "Effective Date Indicator: Sellerdeclarationreceivedbeforethecurtradingsessionday (1)"
+  end
+  if value == 255 then
+    return "Effective Date Indicator: No Value"
+  end
+
+  return "Effective Date Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Effective Date Indicator
+euronext_optiq_streampro_sbe_v6_65.effective_date_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.effective_date_indicator.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.effective_date_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.effective_date_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Emitter Type
+euronext_optiq_streampro_sbe_v6_65.emitter_type = {}
+
+-- Size: Emitter Type
+euronext_optiq_streampro_sbe_v6_65.emitter_type.size = 1
+
+-- Display: Emitter Type
+euronext_optiq_streampro_sbe_v6_65.emitter_type.display = function(value)
+  if value == 1 then
+    return "Emitter Type: Real Time (1)"
+  end
+  if value == 2 then
+    return "Emitter Type: Snapshot (2)"
+  end
+  if value == 255 then
+    return "Emitter Type: No Value"
+  end
+
+  return "Emitter Type: Unknown("..value..")"
+end
+
+-- Dissect: Emitter Type
+euronext_optiq_streampro_sbe_v6_65.emitter_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.emitter_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.emitter_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.emitter_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Emm
+euronext_optiq_streampro_sbe_v6_65.emm = {}
+
+-- Size: Emm
+euronext_optiq_streampro_sbe_v6_65.emm.size = 1
+
+-- Display: Emm
+euronext_optiq_streampro_sbe_v6_65.emm.labels = {
+  [1] = "Emm: Cashand Derivative Central Order Book (1)",
+  [2] = "Emm: Nav Trading Facility (2)",
+  [4] = "Emm: Derivatives Wholesales (4)",
+  [5] = "Emm: Cash On Exchange Offbook (5)",
+  [6] = "Emm: Euronextoffexchangetradereports (6)",
+  [7] = "Emm: Derivatives On Exchange Offbook (7)",
+  [8] = "Emm: Etfmtfnav Central Order Book (8)",
+  [9] = "Emm: Listednottraded (9)",
+  [14] = "Emm: Quote Advertisement (14)",
+  [15] = "Emm: Delta Neutral Contingency Leg (15)",
+  [17] = "Emm: Ers (17)",
+  [99] = "Emm: Not Applicable (99)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.emm.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.emm.labels[value] or "Emm: Unknown("..value..")"
+end
+
+-- Dissect: Emm
+euronext_optiq_streampro_sbe_v6_65.emm.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.emm.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.emm.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.emm, range, value, display)
+
+  return offset + length, value
+end
+
+-- Emm Optional
+euronext_optiq_streampro_sbe_v6_65.emm_optional = {}
+
+-- Size: Emm Optional
+euronext_optiq_streampro_sbe_v6_65.emm_optional.size = 1
+
+-- Display: Emm Optional
+euronext_optiq_streampro_sbe_v6_65.emm_optional.display = function(value)
+  if value == 1 then
+    return "Emm Optional: Cashand Derivative Central Order Book (1)"
+  end
+  if value == 2 then
+    return "Emm Optional: Nav Trading Facility (2)"
+  end
+  if value == 4 then
+    return "Emm Optional: Derivatives Wholesales (4)"
+  end
+  if value == 5 then
+    return "Emm Optional: Cash On Exchange Offbook (5)"
+  end
+  if value == 6 then
+    return "Emm Optional: Euronextoffexchangetradereports (6)"
+  end
+  if value == 7 then
+    return "Emm Optional: Derivatives On Exchange Offbook (7)"
+  end
+  if value == 8 then
+    return "Emm Optional: Etfmtfnav Central Order Book (8)"
+  end
+  if value == 9 then
+    return "Emm Optional: Listednottraded (9)"
+  end
+  if value == 14 then
+    return "Emm Optional: Quote Advertisement (14)"
+  end
+  if value == 15 then
+    return "Emm Optional: Delta Neutral Contingency Leg (15)"
+  end
+  if value == 17 then
+    return "Emm Optional: Ers (17)"
+  end
+  if value == 99 then
+    return "Emm Optional: Not Applicable (99)"
+  end
+  if value == 255 then
+    return "Emm Optional: No Value"
+  end
+
+  return "Emm Optional: Unknown("..value..")"
+end
+
+-- Dissect: Emm Optional
+euronext_optiq_streampro_sbe_v6_65.emm_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.emm_optional.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.emm_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.emm_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- End Time Vwap
+euronext_optiq_streampro_sbe_v6_65.end_time_vwap = {}
+
+-- Size: End Time Vwap
+euronext_optiq_streampro_sbe_v6_65.end_time_vwap.size = 4
+
+-- Display: End Time Vwap
+euronext_optiq_streampro_sbe_v6_65.end_time_vwap.display = function(value)
+  return "End Time Vwap: "..value
+end
+
+-- Dissect: End Time Vwap
+euronext_optiq_streampro_sbe_v6_65.end_time_vwap.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.end_time_vwap.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.end_time_vwap.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.end_time_vwap, range, value, display)
+
+  return offset + length, value
+end
+
+-- Environment
+euronext_optiq_streampro_sbe_v6_65.environment = {}
+
+-- Size: Environment
+euronext_optiq_streampro_sbe_v6_65.environment.size = 1
+
+-- Display: Environment
+euronext_optiq_streampro_sbe_v6_65.environment.display = function(value)
+  if value == 1 then
+    return "Environment: Prod (1)"
+  end
+  if value == 2 then
+    return "Environment: Veua (2)"
+  end
+  if value == 3 then
+    return "Environment: Peua (3)"
+  end
+  if value == 4 then
+    return "Environment: Qaint (4)"
+  end
+  if value == 255 then
+    return "Environment: No Value"
+  end
+
+  return "Environment: Unknown("..value..")"
+end
+
+-- Dissect: Environment
+euronext_optiq_streampro_sbe_v6_65.environment.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.environment.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.environment.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.environment, range, value, display)
+
+  return offset + length, value
+end
+
+-- Evaluated Price
+euronext_optiq_streampro_sbe_v6_65.evaluated_price = {}
+
+-- Size: Evaluated Price
+euronext_optiq_streampro_sbe_v6_65.evaluated_price.size = 8
+
+-- Display: Evaluated Price
+euronext_optiq_streampro_sbe_v6_65.evaluated_price.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Evaluated Price: No Value"
+  end
+
+  return "Evaluated Price: "..value
+end
+
+-- Dissect: Evaluated Price
+euronext_optiq_streampro_sbe_v6_65.evaluated_price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.evaluated_price.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.evaluated_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.evaluated_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Event Time
+euronext_optiq_streampro_sbe_v6_65.event_time = {}
+
+-- Size: Event Time
+euronext_optiq_streampro_sbe_v6_65.event_time.size = 8
+
+-- Dissect: Event Time
+euronext_optiq_streampro_sbe_v6_65.event_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.event_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.event_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.event_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Exchange Code
+euronext_optiq_streampro_sbe_v6_65.exchange_code = {}
+
+-- Size: Exchange Code
+euronext_optiq_streampro_sbe_v6_65.exchange_code.size = 1
+
+-- Display: Exchange Code
+euronext_optiq_streampro_sbe_v6_65.exchange_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Exchange Code: No Value"
+  end
+
+  if value == "A" then
+    return "Exchange Code: Amsterdam Equity Derivatives (A)"
+  end
+  if value == "B" then
+    return "Exchange Code: Brussels Equity Derivatives (B)"
+  end
+  if value == "C" then
+    return "Exchange Code: Paris Equity Underlyings (C)"
+  end
+  if value == "D" then
+    return "Exchange Code: Brussels Cash Underlyings (D)"
+  end
+  if value == "F" then
+    return "Exchange Code: Brussels Index Derivatives (F)"
+  end
+  if value == "G" then
+    return "Exchange Code: Amsterdam Cash Underlyings (G)"
+  end
+  if value == "H" then
+    return "Exchange Code: Lisbon Cash Underlyings (H)"
+  end
+  if value == "J" then
+    return "Exchange Code: Paris Index Derivatives (J)"
+  end
+  if value == "K" then
+    return "Exchange Code: Amsterdam Index Derivatives (K)"
+  end
+  if value == "M" then
+    return "Exchange Code: Lisbon Index Derivatives (M)"
+  end
+  if value == "P" then
+    return "Exchange Code: Paris Equity Derivatives (P)"
+  end
+  if value == "R" then
+    return "Exchange Code: Amsterdam Commodities Derivatives (R)"
+  end
+  if value == "S" then
+    return "Exchange Code: Lisbon Equity Derivatives (S)"
+  end
+  if value == "Y" then
+    return "Exchange Code: Paris Commodities Derivatives (Y)"
+  end
+  if value == "Z" then
+    return "Exchange Code: Amsterdam Currency Derivatives (Z)"
+  end
+  if value == "N" then
+    return "Exchange Code: Oslo Index Derivatives (N)"
+  end
+  if value == "O" then
+    return "Exchange Code: Oslo Equity Derivatives (O)"
+  end
+  if value == "L" then
+    return "Exchange Code: Oslo Cash Underlying (L)"
+  end
+  if value == "U" then
+    return "Exchange Code: Milan Cash Underlying (U)"
+  end
+  if value == "I" then
+    return "Exchange Code: Milan Index Derivatives (I)"
+  end
+  if value == "E" then
+    return "Exchange Code: Milan Equity Derivatives (E)"
+  end
+  if value == "T" then
+    return "Exchange Code: Milan Interest Rate Derivatives (T)"
+  end
+  if value == "V" then
+    return "Exchange Code: Euronext Amsterdam Other Commodities (V)"
+  end
+
+  return "Exchange Code: Unknown("..value..")"
+end
+
+-- Dissect: Exchange Code
+euronext_optiq_streampro_sbe_v6_65.exchange_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.exchange_code.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.exchange_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.exchange_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Exer Style
+euronext_optiq_streampro_sbe_v6_65.exer_style = {}
+
+-- Size: Exer Style
+euronext_optiq_streampro_sbe_v6_65.exer_style.size = 1
+
+-- Display: Exer Style
+euronext_optiq_streampro_sbe_v6_65.exer_style.display = function(value)
+  if value == 0 then
+    return "Exer Style: European (0)"
+  end
+  if value == 1 then
+    return "Exer Style: American (1)"
+  end
+  if value == 2 then
+    return "Exer Style: Asian (2)"
+  end
+  if value == 3 then
+    return "Exer Style: Bermudan (3)"
+  end
+  if value == 4 then
+    return "Exer Style: Other (4)"
+  end
+  if value == 5 then
+    return "Exer Style: Periodic (5)"
+  end
+  if value == 255 then
+    return "Exer Style: No Value"
+  end
+
+  return "Exer Style: Unknown("..value..")"
+end
+
+-- Dissect: Exer Style
+euronext_optiq_streampro_sbe_v6_65.exer_style.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.exer_style.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.exer_style.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.exer_style, range, value, display)
+
+  return offset + length, value
+end
+
+-- Expiration Date
+euronext_optiq_streampro_sbe_v6_65.expiration_date = {}
+
+-- Size: Expiration Date
+euronext_optiq_streampro_sbe_v6_65.expiration_date.size = 2
+
+-- Display: Expiration Date
+euronext_optiq_streampro_sbe_v6_65.expiration_date.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Expiration Date: No Value"
+  end
+
+  return string.format("Expiration Date: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Expiration Date
+euronext_optiq_streampro_sbe_v6_65.expiration_date.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.expiration_date.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.expiration_date.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.expiration_date, range, value, display)
+
+  return offset + length, value
+end
+
+-- Expiry Cycle Type
+euronext_optiq_streampro_sbe_v6_65.expiry_cycle_type = {}
+
+-- Size: Expiry Cycle Type
+euronext_optiq_streampro_sbe_v6_65.expiry_cycle_type.size = 1
+
+-- Display: Expiry Cycle Type
+euronext_optiq_streampro_sbe_v6_65.expiry_cycle_type.display = function(value)
+  if value == 1 then
+    return "Expiry Cycle Type: Daily (1)"
+  end
+  if value == 2 then
+    return "Expiry Cycle Type: Weekly (2)"
+  end
+  if value == 3 then
+    return "Expiry Cycle Type: Monthly (3)"
+  end
+  if value == 4 then
+    return "Expiry Cycle Type: Quarterly (4)"
+  end
+  if value == 5 then
+    return "Expiry Cycle Type: Half Yearly (5)"
+  end
+  if value == 6 then
+    return "Expiry Cycle Type: Yearly (6)"
+  end
+  if value == 255 then
+    return "Expiry Cycle Type: No Value"
+  end
+
+  return "Expiry Cycle Type: Unknown("..value..")"
+end
+
+-- Dissect: Expiry Cycle Type
+euronext_optiq_streampro_sbe_v6_65.expiry_cycle_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.expiry_cycle_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.expiry_cycle_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.expiry_cycle_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Firm Id
+euronext_optiq_streampro_sbe_v6_65.firm_id = {}
+
+-- Size: Firm Id
+euronext_optiq_streampro_sbe_v6_65.firm_id.size = 8
+
+-- Display: Firm Id
+euronext_optiq_streampro_sbe_v6_65.firm_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Firm Id: No Value"
+  end
+
+  return "Firm Id: "..value
+end
+
+-- Dissect: Firm Id
+euronext_optiq_streampro_sbe_v6_65.firm_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.firm_id.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.firm_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.firm_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- First Settlement Date
+euronext_optiq_streampro_sbe_v6_65.first_settlement_date = {}
+
+-- Size: First Settlement Date
+euronext_optiq_streampro_sbe_v6_65.first_settlement_date.size = 2
+
+-- Display: First Settlement Date
+euronext_optiq_streampro_sbe_v6_65.first_settlement_date.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "First Settlement Date: No Value"
+  end
+
+  return string.format("First Settlement Date: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: First Settlement Date
+euronext_optiq_streampro_sbe_v6_65.first_settlement_date.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.first_settlement_date.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.first_settlement_date.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.first_settlement_date, range, value, display)
+
+  return offset + length, value
+end
+
+-- Frame
+euronext_optiq_streampro_sbe_v6_65.frame = {}
+
+-- Size: Frame
+euronext_optiq_streampro_sbe_v6_65.frame.size = 2
+
+-- Display: Frame
+euronext_optiq_streampro_sbe_v6_65.frame.display = function(value)
+  return "Frame: "..value
+end
+
+-- Dissect: Frame
+euronext_optiq_streampro_sbe_v6_65.frame.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.frame.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.frame.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.frame, range, value, display)
+
+  return offset + length, value
+end
+
+-- Full Instrument Name
+euronext_optiq_streampro_sbe_v6_65.full_instrument_name = {}
+
+-- Size: Full Instrument Name
+euronext_optiq_streampro_sbe_v6_65.full_instrument_name.size = 102
+
+-- Display: Full Instrument Name
+euronext_optiq_streampro_sbe_v6_65.full_instrument_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Full Instrument Name: No Value"
+  end
+
+  return "Full Instrument Name: "..value
+end
+
+-- Dissect: Full Instrument Name
+euronext_optiq_streampro_sbe_v6_65.full_instrument_name.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.full_instrument_name.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.full_instrument_name.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.full_instrument_name, range, value, display)
+
+  return offset + length, value
+end
+
+-- Guarantee Indicator
+euronext_optiq_streampro_sbe_v6_65.guarantee_indicator = {}
+
+-- Size: Guarantee Indicator
+euronext_optiq_streampro_sbe_v6_65.guarantee_indicator.size = 1
+
+-- Display: Guarantee Indicator
+euronext_optiq_streampro_sbe_v6_65.guarantee_indicator.display = function(value)
+  if value == 0 then
+    return "Guarantee Indicator: Thisinstrumentisnotguaranteed (0)"
+  end
+  if value == 1 then
+    return "Guarantee Indicator: Thisinstrumentisguaranteed (1)"
+  end
+  if value == 2 then
+    return "Guarantee Indicator: Thisinstrumentisnotclearable (2)"
+  end
+  if value == 8 then
+    return "Guarantee Indicator: Guaranteed Cleared Borrowing Lending Service (8)"
+  end
+  if value == 255 then
+    return "Guarantee Indicator: No Value"
+  end
+
+  return "Guarantee Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Guarantee Indicator
+euronext_optiq_streampro_sbe_v6_65.guarantee_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.guarantee_indicator.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.guarantee_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.guarantee_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- High Level
+euronext_optiq_streampro_sbe_v6_65.high_level = {}
+
+-- Size: High Level
+euronext_optiq_streampro_sbe_v6_65.high_level.size = 8
+
+-- Display: High Level
+euronext_optiq_streampro_sbe_v6_65.high_level.display = function(value)
+  return "High Level: "..value
+end
+
+-- Dissect: High Level
+euronext_optiq_streampro_sbe_v6_65.high_level.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.high_level.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.high_level.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.high_level, range, value, display)
+
+  return offset + length, value
+end
+
+-- High Time
+euronext_optiq_streampro_sbe_v6_65.high_time = {}
+
+-- Size: High Time
+euronext_optiq_streampro_sbe_v6_65.high_time.size = 8
+
+-- Dissect: High Time
+euronext_optiq_streampro_sbe_v6_65.high_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.high_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.high_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.high_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Icb
+euronext_optiq_streampro_sbe_v6_65.icb = {}
+
+-- Size: Icb
+euronext_optiq_streampro_sbe_v6_65.icb.size = 16
+
+-- Display: Icb
+euronext_optiq_streampro_sbe_v6_65.icb.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Icb: No Value"
+  end
+
+  return "Icb: "..value
+end
+
+-- Dissect: Icb
+euronext_optiq_streampro_sbe_v6_65.icb.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.icb.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.icb.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.icb, range, value, display)
+
+  return offset + length, value
+end
+
+-- Icb Code
+euronext_optiq_streampro_sbe_v6_65.icb_code = {}
+
+-- Size: Icb Code
+euronext_optiq_streampro_sbe_v6_65.icb_code.size = 8
+
+-- Display: Icb Code
+euronext_optiq_streampro_sbe_v6_65.icb_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Icb Code: No Value"
+  end
+
+  return "Icb Code: "..value
+end
+
+-- Dissect: Icb Code
+euronext_optiq_streampro_sbe_v6_65.icb_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.icb_code.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.icb_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.icb_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Imbalance Qty
+euronext_optiq_streampro_sbe_v6_65.imbalance_qty = {}
+
+-- Size: Imbalance Qty
+euronext_optiq_streampro_sbe_v6_65.imbalance_qty.size = 8
+
+-- Display: Imbalance Qty
+euronext_optiq_streampro_sbe_v6_65.imbalance_qty.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Imbalance Qty: No Value"
+  end
+
+  return "Imbalance Qty: "..value
+end
+
+-- Dissect: Imbalance Qty
+euronext_optiq_streampro_sbe_v6_65.imbalance_qty.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.imbalance_qty.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.imbalance_qty.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.imbalance_qty, range, value, display)
+
+  return offset + length, value
+end
+
+-- Imbalance Qty Side
+euronext_optiq_streampro_sbe_v6_65.imbalance_qty_side = {}
+
+-- Size: Imbalance Qty Side
+euronext_optiq_streampro_sbe_v6_65.imbalance_qty_side.size = 1
+
+-- Display: Imbalance Qty Side
+euronext_optiq_streampro_sbe_v6_65.imbalance_qty_side.display = function(value)
+  if value == 0 then
+    return "Imbalance Qty Side: Noimbalance (0)"
+  end
+  if value == 1 then
+    return "Imbalance Qty Side: Buy (1)"
+  end
+  if value == 2 then
+    return "Imbalance Qty Side: Sell (2)"
+  end
+  if value == 255 then
+    return "Imbalance Qty Side: No Value"
+  end
+
+  return "Imbalance Qty Side: Unknown("..value..")"
+end
+
+-- Dissect: Imbalance Qty Side
+euronext_optiq_streampro_sbe_v6_65.imbalance_qty_side.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.imbalance_qty_side.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.imbalance_qty_side.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.imbalance_qty_side, range, value, display)
+
+  return offset + length, value
+end
+
+-- Index Level
+euronext_optiq_streampro_sbe_v6_65.index_level = {}
+
+-- Size: Index Level
+euronext_optiq_streampro_sbe_v6_65.index_level.size = 8
+
+-- Display: Index Level
+euronext_optiq_streampro_sbe_v6_65.index_level.display = function(value)
+  return "Index Level: "..value
+end
+
+-- Dissect: Index Level
+euronext_optiq_streampro_sbe_v6_65.index_level.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.index_level.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.index_level.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.index_level, range, value, display)
+
+  return offset + length, value
+end
+
+-- Index Level Type
+euronext_optiq_streampro_sbe_v6_65.index_level_type = {}
+
+-- Size: Index Level Type
+euronext_optiq_streampro_sbe_v6_65.index_level_type.size = 1
+
+-- Display: Index Level Type
+euronext_optiq_streampro_sbe_v6_65.index_level_type.labels = {
+  [0] = "Index Level Type: Indicative Index (0)",
+  [1] = "Index Level Type: Official Opening Index (1)",
+  [2] = "Index Level Type: Real Time Index (2)",
+  [3] = "Index Level Type: Automatic Indicative Index (3)",
+  [4] = "Index Level Type: Preliminary Reference Index (4)",
+  [5] = "Index Level Type: Closing Reference Index (5)",
+  [6] = "Index Level Type: Confirmed Reference Index (6)",
+  [7] = "Index Level Type: Options Liquidation Index (7)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.index_level_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.index_level_type.labels[value] or "Index Level Type: Unknown("..value..")"
+end
+
+-- Dissect: Index Level Type
+euronext_optiq_streampro_sbe_v6_65.index_level_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.index_level_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.index_level_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.index_level_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Index Price Code
+euronext_optiq_streampro_sbe_v6_65.index_price_code = {}
+
+-- Size: Index Price Code
+euronext_optiq_streampro_sbe_v6_65.index_price_code.size = 1
+
+-- Display: Index Price Code
+euronext_optiq_streampro_sbe_v6_65.index_price_code.labels = {
+  [0] = "Index Price Code: Only Index (0)",
+  [1] = "Index Price Code: Indexand Session High (1)",
+  [2] = "Index Price Code: Indexand Session Low (2)",
+  [3] = "Index Price Code: Indexand Session Highand Lowtypicallyfirstprice (3)",
+  [4] = "Index Price Code: Only Session High (4)",
+  [5] = "Index Price Code: Only Session Low (5)",
+  [6] = "Index Price Code: Previous Day Close (6)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.index_price_code.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.index_price_code.labels[value] or "Index Price Code: Unknown("..value..")"
+end
+
+-- Dissect: Index Price Code
+euronext_optiq_streampro_sbe_v6_65.index_price_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.index_price_code.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.index_price_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.index_price_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Inst Unit Exp
+euronext_optiq_streampro_sbe_v6_65.inst_unit_exp = {}
+
+-- Size: Inst Unit Exp
+euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.size = 1
+
+-- Display: Inst Unit Exp
+euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.display = function(value)
+  if value == 1 then
+    return "Inst Unit Exp: Units (1)"
+  end
+  if value == 2 then
+    return "Inst Unit Exp: Percentageof Nominal Excluding Accrued Interest Clean (2)"
+  end
+  if value == 3 then
+    return "Inst Unit Exp: Basis Points (3)"
+  end
+  if value == 4 then
+    return "Inst Unit Exp: Percentage Mixed (4)"
+  end
+  if value == 5 then
+    return "Inst Unit Exp: Percentageof Nominal Including Accrued Interest Dirty (5)"
+  end
+  if value == 6 then
+    return "Inst Unit Exp: Percentageof Par Value (6)"
+  end
+  if value == 7 then
+    return "Inst Unit Exp: Yield (7)"
+  end
+  if value == 8 then
+    return "Inst Unit Exp: Kilograms (8)"
+  end
+  if value == 9 then
+    return "Inst Unit Exp: Ounces (9)"
+  end
+  if value == 255 then
+    return "Inst Unit Exp: No Value"
+  end
+
+  return "Inst Unit Exp: Unknown("..value..")"
+end
+
+-- Dissect: Inst Unit Exp
+euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.inst_unit_exp, range, value, display)
+
+  return offset + length, value
+end
+
+-- Instrument Event Date
+euronext_optiq_streampro_sbe_v6_65.instrument_event_date = {}
+
+-- Size: Instrument Event Date
+euronext_optiq_streampro_sbe_v6_65.instrument_event_date.size = 2
+
+-- Display: Instrument Event Date
+euronext_optiq_streampro_sbe_v6_65.instrument_event_date.display = function(value)
+  return string.format("Instrument Event Date: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Instrument Event Date
+euronext_optiq_streampro_sbe_v6_65.instrument_event_date.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.instrument_event_date.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.instrument_event_date.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_event_date, range, value, display)
+
+  return offset + length, value
+end
+
+-- Instrument Group Code
+euronext_optiq_streampro_sbe_v6_65.instrument_group_code = {}
+
+-- Size: Instrument Group Code
+euronext_optiq_streampro_sbe_v6_65.instrument_group_code.size = 2
+
+-- Display: Instrument Group Code
+euronext_optiq_streampro_sbe_v6_65.instrument_group_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Instrument Group Code: No Value"
+  end
+
+  return "Instrument Group Code: "..value
+end
+
+-- Dissect: Instrument Group Code
+euronext_optiq_streampro_sbe_v6_65.instrument_group_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.instrument_group_code.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.instrument_group_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_group_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Instrument Name
+euronext_optiq_streampro_sbe_v6_65.instrument_name = {}
+
+-- Size: Instrument Name
+euronext_optiq_streampro_sbe_v6_65.instrument_name.size = 18
+
+-- Display: Instrument Name
+euronext_optiq_streampro_sbe_v6_65.instrument_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Instrument Name: No Value"
+  end
+
+  return "Instrument Name: "..value
+end
+
+-- Dissect: Instrument Name
+euronext_optiq_streampro_sbe_v6_65.instrument_name.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.instrument_name.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.instrument_name.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_name, range, value, display)
+
+  return offset + length, value
+end
+
+-- Instrument State
+euronext_optiq_streampro_sbe_v6_65.instrument_state = {}
+
+-- Size: Instrument State
+euronext_optiq_streampro_sbe_v6_65.instrument_state.size = 1
+
+-- Display: Instrument State
+euronext_optiq_streampro_sbe_v6_65.instrument_state.display = function(value)
+  if value == 1 then
+    return "Instrument State: Scheduled (1)"
+  end
+  if value == 2 then
+    return "Instrument State: Suspendeddueto Underlying (2)"
+  end
+  if value == 3 then
+    return "Instrument State: Suspended Kobi (3)"
+  end
+  if value == 4 then
+    return "Instrument State: Suspended Kobe (4)"
+  end
+  if value == 5 then
+    return "Instrument State: Suspended New Listing (5)"
+  end
+  if value == 6 then
+    return "Instrument State: Suspendedby Mo (6)"
+  end
+  if value == 7 then
+    return "Instrument State: Suspended Technical (7)"
+  end
+  if value == 8 then
+    return "Instrument State: Reserved Dynamic Collars (8)"
+  end
+  if value == 9 then
+    return "Instrument State: Reserved Static Collars (9)"
+  end
+  if value == 10 then
+    return "Instrument State: Reserved Waiting For Lp (10)"
+  end
+  if value == 11 then
+    return "Instrument State: Reserved Lp Limit (11)"
+  end
+  if value == 12 then
+    return "Instrument State: Instrument Deletion (12)"
+  end
+  if value == 13 then
+    return "Instrument State: Suspended Waitingfor Bbo (13)"
+  end
+  if value == 14 then
+    return "Instrument State: Suspended Waitingfor Tradable State (14)"
+  end
+  if value == 15 then
+    return "Instrument State: Random Uncrossing Period (15)"
+  end
+  if value == 16 then
+    return "Instrument State: Expired (16)"
+  end
+  if value == 17 then
+    return "Instrument State: Uncrossing (17)"
+  end
+  if value == 18 then
+    return "Instrument State: Reserveddueto Leg (18)"
+  end
+  if value == 19 then
+    return "Instrument State: Suspendeddueto Leg (19)"
+  end
+  if value == 20 then
+    return "Instrument State: Reserved Waitingfor Valid Assigned Broker Price (20)"
+  end
+  if value == 21 then
+    return "Instrument State: Reserved Future Limit Interruption Protection (21)"
+  end
+  if value == 22 then
+    return "Instrument State: Suspended Waiting For Market Operations (22)"
+  end
+  if value == 23 then
+    return "Instrument State: Trading Ended (23)"
+  end
+  if value == 24 then
+    return "Instrument State: Reserved Waitingfor Assigned Broker (24)"
+  end
+  if value == 25 then
+    return "Instrument State: Reserved Waiting Numberof Securitiesis Fulfilled (25)"
+  end
+  if value == 26 then
+    return "Instrument State: Suspendeddueto Failover (26)"
+  end
+  if value == 27 then
+    return "Instrument State: Closeddueto Restricted Session (27)"
+  end
+  if value == 255 then
+    return "Instrument State: No Value"
+  end
+
+  return "Instrument State: Unknown("..value..")"
+end
+
+-- Dissect: Instrument State
+euronext_optiq_streampro_sbe_v6_65.instrument_state.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.instrument_state.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.instrument_state.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_state, range, value, display)
+
+  return offset + length, value
+end
+
+-- Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.instrument_trading_code = {}
+
+-- Size: Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.instrument_trading_code.size = 15
+
+-- Display: Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.instrument_trading_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Instrument Trading Code: No Value"
+  end
+
+  return "Instrument Trading Code: "..value
+end
+
+-- Dissect: Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.instrument_trading_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.instrument_trading_code.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.instrument_trading_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.instrument_trading_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Isin Code
+euronext_optiq_streampro_sbe_v6_65.isin_code = {}
+
+-- Size: Isin Code
+euronext_optiq_streampro_sbe_v6_65.isin_code.size = 12
+
+-- Display: Isin Code
+euronext_optiq_streampro_sbe_v6_65.isin_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin Code: No Value"
+  end
+
+  return "Isin Code: "..value
+end
+
+-- Dissect: Isin Code
+euronext_optiq_streampro_sbe_v6_65.isin_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.isin_code.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.isin_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.isin_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Issue Price
+euronext_optiq_streampro_sbe_v6_65.issue_price = {}
+
+-- Size: Issue Price
+euronext_optiq_streampro_sbe_v6_65.issue_price.size = 8
+
+-- Display: Issue Price
+euronext_optiq_streampro_sbe_v6_65.issue_price.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Issue Price: No Value"
+  end
+
+  return "Issue Price: "..value
+end
+
+-- Dissect: Issue Price
+euronext_optiq_streampro_sbe_v6_65.issue_price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.issue_price.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.issue_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.issue_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Issue Price Decimals
+euronext_optiq_streampro_sbe_v6_65.issue_price_decimals = {}
+
+-- Size: Issue Price Decimals
+euronext_optiq_streampro_sbe_v6_65.issue_price_decimals.size = 1
+
+-- Display: Issue Price Decimals
+euronext_optiq_streampro_sbe_v6_65.issue_price_decimals.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Issue Price Decimals: No Value"
+  end
+
+  return "Issue Price Decimals: "..value
+end
+
+-- Dissect: Issue Price Decimals
+euronext_optiq_streampro_sbe_v6_65.issue_price_decimals.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.issue_price_decimals.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.issue_price_decimals.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.issue_price_decimals, range, value, display)
+
+  return offset + length, value
+end
+
+-- Issuing Country
+euronext_optiq_streampro_sbe_v6_65.issuing_country = {}
+
+-- Size: Issuing Country
+euronext_optiq_streampro_sbe_v6_65.issuing_country.size = 3
+
+-- Display: Issuing Country
+euronext_optiq_streampro_sbe_v6_65.issuing_country.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Issuing Country: No Value"
+  end
+
+  return "Issuing Country: "..value
+end
+
+-- Dissect: Issuing Country
+euronext_optiq_streampro_sbe_v6_65.issuing_country.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.issuing_country.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.issuing_country.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.issuing_country, range, value, display)
+
+  return offset + length, value
+end
+
+-- Kafka Topic Content Label
+euronext_optiq_streampro_sbe_v6_65.kafka_topic_content_label = {}
+
+-- Size: Kafka Topic Content Label
+euronext_optiq_streampro_sbe_v6_65.kafka_topic_content_label.size = 255
+
+-- Display: Kafka Topic Content Label
+euronext_optiq_streampro_sbe_v6_65.kafka_topic_content_label.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Kafka Topic Content Label: No Value"
+  end
+
+  return "Kafka Topic Content Label: "..value
+end
+
+-- Dissect: Kafka Topic Content Label
+euronext_optiq_streampro_sbe_v6_65.kafka_topic_content_label.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.kafka_topic_content_label.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.kafka_topic_content_label.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.kafka_topic_content_label, range, value, display)
+
+  return offset + length, value
+end
+
+-- Kafka Topic Name
+euronext_optiq_streampro_sbe_v6_65.kafka_topic_name = {}
+
+-- Size: Kafka Topic Name
+euronext_optiq_streampro_sbe_v6_65.kafka_topic_name.size = 20
+
+-- Display: Kafka Topic Name
+euronext_optiq_streampro_sbe_v6_65.kafka_topic_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Kafka Topic Name: No Value"
+  end
+
+  return "Kafka Topic Name: "..value
+end
+
+-- Dissect: Kafka Topic Name
+euronext_optiq_streampro_sbe_v6_65.kafka_topic_name.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.kafka_topic_name.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.kafka_topic_name.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.kafka_topic_name, range, value, display)
+
+  return offset + length, value
+end
+
+-- Last Adjusted Closing Price
+euronext_optiq_streampro_sbe_v6_65.last_adjusted_closing_price = {}
+
+-- Size: Last Adjusted Closing Price
+euronext_optiq_streampro_sbe_v6_65.last_adjusted_closing_price.size = 8
+
+-- Display: Last Adjusted Closing Price
+euronext_optiq_streampro_sbe_v6_65.last_adjusted_closing_price.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Last Adjusted Closing Price: No Value"
+  end
+
+  return "Last Adjusted Closing Price: "..value
+end
+
+-- Dissect: Last Adjusted Closing Price
+euronext_optiq_streampro_sbe_v6_65.last_adjusted_closing_price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.last_adjusted_closing_price.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.last_adjusted_closing_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.last_adjusted_closing_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Last Md Seq Num
+euronext_optiq_streampro_sbe_v6_65.last_md_seq_num = {}
+
+-- Size: Last Md Seq Num
+euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.size = 8
+
+-- Display: Last Md Seq Num
+euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Last Md Seq Num: No Value"
+  end
+
+  return "Last Md Seq Num: "..value
+end
+
+-- Dissect: Last Md Seq Num
+euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.last_md_seq_num, range, value, display)
+
+  return offset + length, value
+end
+
+-- Last Trading Date
+euronext_optiq_streampro_sbe_v6_65.last_trading_date = {}
+
+-- Size: Last Trading Date
+euronext_optiq_streampro_sbe_v6_65.last_trading_date.size = 2
+
+-- Display: Last Trading Date
+euronext_optiq_streampro_sbe_v6_65.last_trading_date.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Last Trading Date: No Value"
+  end
+
+  return string.format("Last Trading Date: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Last Trading Date
+euronext_optiq_streampro_sbe_v6_65.last_trading_date.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.last_trading_date.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.last_trading_date.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.last_trading_date, range, value, display)
+
+  return offset + length, value
+end
+
+-- Leg Buy Sell
+euronext_optiq_streampro_sbe_v6_65.leg_buy_sell = {}
+
+-- Size: Leg Buy Sell
+euronext_optiq_streampro_sbe_v6_65.leg_buy_sell.size = 1
+
+-- Display: Leg Buy Sell
+euronext_optiq_streampro_sbe_v6_65.leg_buy_sell.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Leg Buy Sell: No Value"
+  end
+
+  if value == "B" then
+    return "Leg Buy Sell: Buy (B)"
+  end
+  if value == "S" then
+    return "Leg Buy Sell: Sell (S)"
+  end
+
+  return "Leg Buy Sell: Unknown("..value..")"
+end
+
+-- Dissect: Leg Buy Sell
+euronext_optiq_streampro_sbe_v6_65.leg_buy_sell.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.leg_buy_sell.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.leg_buy_sell.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_buy_sell, range, value, display)
+
+  return offset + length, value
+end
+
+-- Leg Last Px
+euronext_optiq_streampro_sbe_v6_65.leg_last_px = {}
+
+-- Size: Leg Last Px
+euronext_optiq_streampro_sbe_v6_65.leg_last_px.size = 8
+
+-- Display: Leg Last Px
+euronext_optiq_streampro_sbe_v6_65.leg_last_px.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Leg Last Px: No Value"
+  end
+
+  return "Leg Last Px: "..value
+end
+
+-- Dissect: Leg Last Px
+euronext_optiq_streampro_sbe_v6_65.leg_last_px.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.leg_last_px.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.leg_last_px.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_last_px, range, value, display)
+
+  return offset + length, value
+end
+
+-- Leg Last Qty
+euronext_optiq_streampro_sbe_v6_65.leg_last_qty = {}
+
+-- Size: Leg Last Qty
+euronext_optiq_streampro_sbe_v6_65.leg_last_qty.size = 8
+
+-- Display: Leg Last Qty
+euronext_optiq_streampro_sbe_v6_65.leg_last_qty.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Leg Last Qty: No Value"
+  end
+
+  return "Leg Last Qty: "..value
+end
+
+-- Dissect: Leg Last Qty
+euronext_optiq_streampro_sbe_v6_65.leg_last_qty.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.leg_last_qty.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.leg_last_qty.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_last_qty, range, value, display)
+
+  return offset + length, value
+end
+
+-- Leg Price
+euronext_optiq_streampro_sbe_v6_65.leg_price = {}
+
+-- Size: Leg Price
+euronext_optiq_streampro_sbe_v6_65.leg_price.size = 8
+
+-- Display: Leg Price
+euronext_optiq_streampro_sbe_v6_65.leg_price.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Leg Price: No Value"
+  end
+
+  return "Leg Price: "..value
+end
+
+-- Dissect: Leg Price
+euronext_optiq_streampro_sbe_v6_65.leg_price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.leg_price.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.leg_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Leg Ratio
+euronext_optiq_streampro_sbe_v6_65.leg_ratio = {}
+
+-- Size: Leg Ratio
+euronext_optiq_streampro_sbe_v6_65.leg_ratio.size = 4
+
+-- Display: Leg Ratio
+euronext_optiq_streampro_sbe_v6_65.leg_ratio.display = function(value)
+  return "Leg Ratio: "..value
+end
+
+-- Dissect: Leg Ratio
+euronext_optiq_streampro_sbe_v6_65.leg_ratio.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.leg_ratio.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.leg_ratio.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_ratio, range, value, display)
+
+  return offset + length, value
+end
+
+-- Leg Symbol Index
+euronext_optiq_streampro_sbe_v6_65.leg_symbol_index = {}
+
+-- Size: Leg Symbol Index
+euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.size = 4
+
+-- Display: Leg Symbol Index
+euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.display = function(value)
+  return "Leg Symbol Index: "..value
+end
+
+-- Dissect: Leg Symbol Index
+euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.leg_symbol_index, range, value, display)
+
+  return offset + length, value
+end
+
+-- Liquid Instrument Indicator
+euronext_optiq_streampro_sbe_v6_65.liquid_instrument_indicator = {}
+
+-- Size: Liquid Instrument Indicator
+euronext_optiq_streampro_sbe_v6_65.liquid_instrument_indicator.size = 1
+
+-- Display: Liquid Instrument Indicator
+euronext_optiq_streampro_sbe_v6_65.liquid_instrument_indicator.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Liquid Instrument Indicator: No Value"
+  end
+
+  return "Liquid Instrument Indicator: "..value
+end
+
+-- Dissect: Liquid Instrument Indicator
+euronext_optiq_streampro_sbe_v6_65.liquid_instrument_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.liquid_instrument_indicator.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.liquid_instrument_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.liquid_instrument_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Liquidation Level
+euronext_optiq_streampro_sbe_v6_65.liquidation_level = {}
+
+-- Size: Liquidation Level
+euronext_optiq_streampro_sbe_v6_65.liquidation_level.size = 8
+
+-- Display: Liquidation Level
+euronext_optiq_streampro_sbe_v6_65.liquidation_level.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Liquidation Level: No Value"
+  end
+
+  return "Liquidation Level: "..value
+end
+
+-- Dissect: Liquidation Level
+euronext_optiq_streampro_sbe_v6_65.liquidation_level.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.liquidation_level.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.liquidation_level.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.liquidation_level, range, value, display)
+
+  return offset + length, value
+end
+
+-- Liquidation Time
+euronext_optiq_streampro_sbe_v6_65.liquidation_time = {}
+
+-- Size: Liquidation Time
+euronext_optiq_streampro_sbe_v6_65.liquidation_time.size = 8
+
+-- Dissect: Liquidation Time
+euronext_optiq_streampro_sbe_v6_65.liquidation_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.liquidation_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.liquidation_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.liquidation_time_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Liquidation Time: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Long Mnemonic
+euronext_optiq_streampro_sbe_v6_65.long_mnemonic = {}
+
+-- Size: Long Mnemonic
+euronext_optiq_streampro_sbe_v6_65.long_mnemonic.size = 6
+
+-- Display: Long Mnemonic
+euronext_optiq_streampro_sbe_v6_65.long_mnemonic.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Long Mnemonic: No Value"
+  end
+
+  return "Long Mnemonic: "..value
+end
+
+-- Dissect: Long Mnemonic
+euronext_optiq_streampro_sbe_v6_65.long_mnemonic.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.long_mnemonic.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.long_mnemonic.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.long_mnemonic, range, value, display)
+
+  return offset + length, value
+end
+
+-- Lot Multiplier
+euronext_optiq_streampro_sbe_v6_65.lot_multiplier = {}
+
+-- Size: Lot Multiplier
+euronext_optiq_streampro_sbe_v6_65.lot_multiplier.size = 8
+
+-- Display: Lot Multiplier
+euronext_optiq_streampro_sbe_v6_65.lot_multiplier.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Lot Multiplier: No Value"
+  end
+
+  return "Lot Multiplier: "..value
+end
+
+-- Dissect: Lot Multiplier
+euronext_optiq_streampro_sbe_v6_65.lot_multiplier.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.lot_multiplier.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.lot_multiplier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.lot_multiplier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Lot Size
+euronext_optiq_streampro_sbe_v6_65.lot_size = {}
+
+-- Size: Lot Size
+euronext_optiq_streampro_sbe_v6_65.lot_size.size = 8
+
+-- Display: Lot Size
+euronext_optiq_streampro_sbe_v6_65.lot_size.display = function(value)
+  return "Lot Size: "..value
+end
+
+-- Dissect: Lot Size
+euronext_optiq_streampro_sbe_v6_65.lot_size.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.lot_size.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.lot_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.lot_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Lot Size Optional
+euronext_optiq_streampro_sbe_v6_65.lot_size_optional = {}
+
+-- Size: Lot Size Optional
+euronext_optiq_streampro_sbe_v6_65.lot_size_optional.size = 8
+
+-- Display: Lot Size Optional
+euronext_optiq_streampro_sbe_v6_65.lot_size_optional.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Lot Size Optional: No Value"
+  end
+
+  return "Lot Size Optional: "..value
+end
+
+-- Dissect: Lot Size Optional
+euronext_optiq_streampro_sbe_v6_65.lot_size_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.lot_size_optional.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.lot_size_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.lot_size_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Low Level
+euronext_optiq_streampro_sbe_v6_65.low_level = {}
+
+-- Size: Low Level
+euronext_optiq_streampro_sbe_v6_65.low_level.size = 8
+
+-- Display: Low Level
+euronext_optiq_streampro_sbe_v6_65.low_level.display = function(value)
+  return "Low Level: "..value
+end
+
+-- Dissect: Low Level
+euronext_optiq_streampro_sbe_v6_65.low_level.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.low_level.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.low_level.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.low_level, range, value, display)
+
+  return offset + length, value
+end
+
+-- Low Time
+euronext_optiq_streampro_sbe_v6_65.low_time = {}
+
+-- Size: Low Time
+euronext_optiq_streampro_sbe_v6_65.low_time.size = 8
+
+-- Dissect: Low Time
+euronext_optiq_streampro_sbe_v6_65.low_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.low_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.low_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.low_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Main Depositary
+euronext_optiq_streampro_sbe_v6_65.main_depositary = {}
+
+-- Size: Main Depositary
+euronext_optiq_streampro_sbe_v6_65.main_depositary.size = 5
+
+-- Display: Main Depositary
+euronext_optiq_streampro_sbe_v6_65.main_depositary.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Main Depositary: No Value"
+  end
+
+  return "Main Depositary: "..value
+end
+
+-- Dissect: Main Depositary
+euronext_optiq_streampro_sbe_v6_65.main_depositary.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.main_depositary.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.main_depositary.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.main_depositary, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Model
+euronext_optiq_streampro_sbe_v6_65.market_model = {}
+
+-- Size: Market Model
+euronext_optiq_streampro_sbe_v6_65.market_model.size = 1
+
+-- Display: Market Model
+euronext_optiq_streampro_sbe_v6_65.market_model.display = function(value)
+  if value == 1 then
+    return "Market Model: Order Driven (1)"
+  end
+  if value == 2 then
+    return "Market Model: Quote Driven (2)"
+  end
+  if value == 3 then
+    return "Market Model: Ipo (3)"
+  end
+  if value == 4 then
+    return "Market Model: Primary Market (4)"
+  end
+  if value == 5 then
+    return "Market Model: Rfq (5)"
+  end
+  if value == 6 then
+    return "Market Model: Conditional Uncrossing (6)"
+  end
+  if value == 8 then
+    return "Market Model: Order Driven Auction (8)"
+  end
+  if value == 255 then
+    return "Market Model: No Value"
+  end
+
+  return "Market Model: Unknown("..value..")"
+end
+
+-- Dissect: Market Model
+euronext_optiq_streampro_sbe_v6_65.market_model.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.market_model.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.market_model.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_model, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Of Reference Mic
+euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic = {}
+
+-- Size: Market Of Reference Mic
+euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.size = 4
+
+-- Display: Market Of Reference Mic
+euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Market Of Reference Mic: No Value"
+  end
+
+  return "Market Of Reference Mic: "..value
+end
+
+-- Dissect: Market Of Reference Mic
+euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_of_reference_mic, range, value, display)
+
+  return offset + length, value
+end
+
+-- Maturity Date
+euronext_optiq_streampro_sbe_v6_65.maturity_date = {}
+
+-- Size: Maturity Date
+euronext_optiq_streampro_sbe_v6_65.maturity_date.size = 8
+
+-- Display: Maturity Date
+euronext_optiq_streampro_sbe_v6_65.maturity_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Maturity Date: No Value"
+  end
+
+  return "Maturity Date: "..value
+end
+
+-- Dissect: Maturity Date
+euronext_optiq_streampro_sbe_v6_65.maturity_date.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.maturity_date.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.maturity_date.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.maturity_date, range, value, display)
+
+  return offset + length, value
+end
+
+-- Maturity Date Optional
+euronext_optiq_streampro_sbe_v6_65.maturity_date_optional = {}
+
+-- Size: Maturity Date Optional
+euronext_optiq_streampro_sbe_v6_65.maturity_date_optional.size = 8
+
+-- Display: Maturity Date Optional
+euronext_optiq_streampro_sbe_v6_65.maturity_date_optional.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Maturity Date Optional: No Value"
+  end
+
+  return "Maturity Date Optional: "..value
+end
+
+-- Dissect: Maturity Date Optional
+euronext_optiq_streampro_sbe_v6_65.maturity_date_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.maturity_date_optional.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.maturity_date_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.maturity_date_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Max Order Amount Call
+euronext_optiq_streampro_sbe_v6_65.max_order_amount_call = {}
+
+-- Size: Max Order Amount Call
+euronext_optiq_streampro_sbe_v6_65.max_order_amount_call.size = 8
+
+-- Display: Max Order Amount Call
+euronext_optiq_streampro_sbe_v6_65.max_order_amount_call.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Max Order Amount Call: No Value"
+  end
+
+  return "Max Order Amount Call: "..value
+end
+
+-- Dissect: Max Order Amount Call
+euronext_optiq_streampro_sbe_v6_65.max_order_amount_call.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.max_order_amount_call.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.max_order_amount_call.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.max_order_amount_call, range, value, display)
+
+  return offset + length, value
+end
+
+-- Max Order Amount Continuous
+euronext_optiq_streampro_sbe_v6_65.max_order_amount_continuous = {}
+
+-- Size: Max Order Amount Continuous
+euronext_optiq_streampro_sbe_v6_65.max_order_amount_continuous.size = 8
+
+-- Display: Max Order Amount Continuous
+euronext_optiq_streampro_sbe_v6_65.max_order_amount_continuous.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Max Order Amount Continuous: No Value"
+  end
+
+  return "Max Order Amount Continuous: "..value
+end
+
+-- Dissect: Max Order Amount Continuous
+euronext_optiq_streampro_sbe_v6_65.max_order_amount_continuous.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.max_order_amount_continuous.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.max_order_amount_continuous.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.max_order_amount_continuous, range, value, display)
+
+  return offset + length, value
+end
+
+-- Max Order Quantity Call
+euronext_optiq_streampro_sbe_v6_65.max_order_quantity_call = {}
+
+-- Size: Max Order Quantity Call
+euronext_optiq_streampro_sbe_v6_65.max_order_quantity_call.size = 8
+
+-- Display: Max Order Quantity Call
+euronext_optiq_streampro_sbe_v6_65.max_order_quantity_call.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Max Order Quantity Call: No Value"
+  end
+
+  return "Max Order Quantity Call: "..value
+end
+
+-- Dissect: Max Order Quantity Call
+euronext_optiq_streampro_sbe_v6_65.max_order_quantity_call.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.max_order_quantity_call.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.max_order_quantity_call.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.max_order_quantity_call, range, value, display)
+
+  return offset + length, value
+end
+
+-- Max Order Quantity Continuous
+euronext_optiq_streampro_sbe_v6_65.max_order_quantity_continuous = {}
+
+-- Size: Max Order Quantity Continuous
+euronext_optiq_streampro_sbe_v6_65.max_order_quantity_continuous.size = 8
+
+-- Display: Max Order Quantity Continuous
+euronext_optiq_streampro_sbe_v6_65.max_order_quantity_continuous.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Max Order Quantity Continuous: No Value"
+  end
+
+  return "Max Order Quantity Continuous: "..value
+end
+
+-- Dissect: Max Order Quantity Continuous
+euronext_optiq_streampro_sbe_v6_65.max_order_quantity_continuous.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.max_order_quantity_continuous.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.max_order_quantity_continuous.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.max_order_quantity_continuous, range, value, display)
+
+  return offset + length, value
+end
+
+-- Maximum Decimals In Quantity
+euronext_optiq_streampro_sbe_v6_65.maximum_decimals_in_quantity = {}
+
+-- Size: Maximum Decimals In Quantity
+euronext_optiq_streampro_sbe_v6_65.maximum_decimals_in_quantity.size = 1
+
+-- Display: Maximum Decimals In Quantity
+euronext_optiq_streampro_sbe_v6_65.maximum_decimals_in_quantity.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Maximum Decimals In Quantity: No Value"
+  end
+
+  return "Maximum Decimals In Quantity: "..value
+end
+
+-- Dissect: Maximum Decimals In Quantity
+euronext_optiq_streampro_sbe_v6_65.maximum_decimals_in_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.maximum_decimals_in_quantity.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.maximum_decimals_in_quantity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.maximum_decimals_in_quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-- Md Seq Num
+euronext_optiq_streampro_sbe_v6_65.md_seq_num = {}
+
+-- Size: Md Seq Num
+euronext_optiq_streampro_sbe_v6_65.md_seq_num.size = 8
+
+-- Display: Md Seq Num
+euronext_optiq_streampro_sbe_v6_65.md_seq_num.display = function(value)
+  return "Md Seq Num: "..value
+end
+
+-- Dissect: Md Seq Num
+euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.md_seq_num.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.md_seq_num, range, value, display)
+
+  return offset + length, value
+end
+
+-- Md Seq Num Optional
+euronext_optiq_streampro_sbe_v6_65.md_seq_num_optional = {}
+
+-- Size: Md Seq Num Optional
+euronext_optiq_streampro_sbe_v6_65.md_seq_num_optional.size = 8
+
+-- Display: Md Seq Num Optional
+euronext_optiq_streampro_sbe_v6_65.md_seq_num_optional.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Md Seq Num Optional: No Value"
+  end
+
+  return "Md Seq Num Optional: "..value
+end
+
+-- Dissect: Md Seq Num Optional
+euronext_optiq_streampro_sbe_v6_65.md_seq_num_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.md_seq_num_optional.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.md_seq_num_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.md_seq_num_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Name
+euronext_optiq_streampro_sbe_v6_65.message_name = {}
+
+-- Size: Message Name
+euronext_optiq_streampro_sbe_v6_65.message_name.size = 255
+
+-- Display: Message Name
+euronext_optiq_streampro_sbe_v6_65.message_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Message Name: No Value"
+  end
+
+  return "Message Name: "..value
+end
+
+-- Dissect: Message Name
+euronext_optiq_streampro_sbe_v6_65.message_name.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.message_name.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.message_name.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.message_name, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Price Notation
+euronext_optiq_streampro_sbe_v6_65.message_price_notation = {}
+
+-- Size: Message Price Notation
+euronext_optiq_streampro_sbe_v6_65.message_price_notation.size = 1
+
+-- Display: Message Price Notation
+euronext_optiq_streampro_sbe_v6_65.message_price_notation.display = function(value)
+  if value == 1 then
+    return "Message Price Notation: Price (1)"
+  end
+  if value == 2 then
+    return "Message Price Notation: Spreadinbasispoints (2)"
+  end
+  if value == 3 then
+    return "Message Price Notation: Spread (3)"
+  end
+  if value == 255 then
+    return "Message Price Notation: No Value"
+  end
+
+  return "Message Price Notation: Unknown("..value..")"
+end
+
+-- Dissect: Message Price Notation
+euronext_optiq_streampro_sbe_v6_65.message_price_notation.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.message_price_notation.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.message_price_notation.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.message_price_notation, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mi Fid Clearing Flag
+euronext_optiq_streampro_sbe_v6_65.mi_fid_clearing_flag = {}
+
+-- Size: Mi Fid Clearing Flag
+euronext_optiq_streampro_sbe_v6_65.mi_fid_clearing_flag.size = 5
+
+-- Display: Mi Fid Clearing Flag
+euronext_optiq_streampro_sbe_v6_65.mi_fid_clearing_flag.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mi Fid Clearing Flag: No Value"
+  end
+
+  return "Mi Fid Clearing Flag: "..value
+end
+
+-- Dissect: Mi Fid Clearing Flag
+euronext_optiq_streampro_sbe_v6_65.mi_fid_clearing_flag.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mi_fid_clearing_flag.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mi_fid_clearing_flag.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mi_fid_clearing_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mi Fid Emission Allowance Type
+euronext_optiq_streampro_sbe_v6_65.mi_fid_emission_allowance_type = {}
+
+-- Size: Mi Fid Emission Allowance Type
+euronext_optiq_streampro_sbe_v6_65.mi_fid_emission_allowance_type.size = 4
+
+-- Display: Mi Fid Emission Allowance Type
+euronext_optiq_streampro_sbe_v6_65.mi_fid_emission_allowance_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mi Fid Emission Allowance Type: No Value"
+  end
+
+  return "Mi Fid Emission Allowance Type: "..value
+end
+
+-- Dissect: Mi Fid Emission Allowance Type
+euronext_optiq_streampro_sbe_v6_65.mi_fid_emission_allowance_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mi_fid_emission_allowance_type.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mi_fid_emission_allowance_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mi_fid_emission_allowance_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mi Fid Notional Amount
+euronext_optiq_streampro_sbe_v6_65.mi_fid_notional_amount = {}
+
+-- Size: Mi Fid Notional Amount
+euronext_optiq_streampro_sbe_v6_65.mi_fid_notional_amount.size = 20
+
+-- Display: Mi Fid Notional Amount
+euronext_optiq_streampro_sbe_v6_65.mi_fid_notional_amount.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mi Fid Notional Amount: No Value"
+  end
+
+  return "Mi Fid Notional Amount: "..value
+end
+
+-- Dissect: Mi Fid Notional Amount
+euronext_optiq_streampro_sbe_v6_65.mi_fid_notional_amount.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mi_fid_notional_amount.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mi_fid_notional_amount.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mi_fid_notional_amount, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mi Fid Qtyin Msrmt Unit Notation
+euronext_optiq_streampro_sbe_v6_65.mi_fid_qtyin_msrmt_unit_notation = {}
+
+-- Size: Mi Fid Qtyin Msrmt Unit Notation
+euronext_optiq_streampro_sbe_v6_65.mi_fid_qtyin_msrmt_unit_notation.size = 25
+
+-- Display: Mi Fid Qtyin Msrmt Unit Notation
+euronext_optiq_streampro_sbe_v6_65.mi_fid_qtyin_msrmt_unit_notation.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mi Fid Qtyin Msrmt Unit Notation: No Value"
+  end
+
+  return "Mi Fid Qtyin Msrmt Unit Notation: "..value
+end
+
+-- Dissect: Mi Fid Qtyin Msrmt Unit Notation
+euronext_optiq_streampro_sbe_v6_65.mi_fid_qtyin_msrmt_unit_notation.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mi_fid_qtyin_msrmt_unit_notation.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mi_fid_qtyin_msrmt_unit_notation.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mi_fid_qtyin_msrmt_unit_notation, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mic
+euronext_optiq_streampro_sbe_v6_65.mic = {}
+
+-- Size: Mic
+euronext_optiq_streampro_sbe_v6_65.mic.size = 4
+
+-- Display: Mic
+euronext_optiq_streampro_sbe_v6_65.mic.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mic: No Value"
+  end
+
+  return "Mic: "..value
+end
+
+-- Dissect: Mic
+euronext_optiq_streampro_sbe_v6_65.mic.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mic.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mic.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mic, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mic List
+euronext_optiq_streampro_sbe_v6_65.mic_list = {}
+
+-- Size: Mic List
+euronext_optiq_streampro_sbe_v6_65.mic_list.size = 20
+
+-- Display: Mic List
+euronext_optiq_streampro_sbe_v6_65.mic_list.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mic List: No Value"
+  end
+
+  return "Mic List: "..value
+end
+
+-- Dissect: Mic List
+euronext_optiq_streampro_sbe_v6_65.mic_list.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mic_list.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mic_list.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mic_list, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifid Currency
+euronext_optiq_streampro_sbe_v6_65.mifid_currency = {}
+
+-- Size: Mifid Currency
+euronext_optiq_streampro_sbe_v6_65.mifid_currency.size = 3
+
+-- Display: Mifid Currency
+euronext_optiq_streampro_sbe_v6_65.mifid_currency.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mifid Currency: No Value"
+  end
+
+  return "Mifid Currency: "..value
+end
+
+-- Dissect: Mifid Currency
+euronext_optiq_streampro_sbe_v6_65.mifid_currency.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifid_currency.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mifid_currency.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_currency, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifid Execution Id
+euronext_optiq_streampro_sbe_v6_65.mifid_execution_id = {}
+
+-- Size: Mifid Execution Id
+euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.size = 52
+
+-- Display: Mifid Execution Id
+euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mifid Execution Id: No Value"
+  end
+
+  return "Mifid Execution Id: "..value
+end
+
+-- Dissect: Mifid Execution Id
+euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_execution_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifid Instrument Id
+euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id = {}
+
+-- Size: Mifid Instrument Id
+euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id.size = 12
+
+-- Display: Mifid Instrument Id
+euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mifid Instrument Id: No Value"
+  end
+
+  return "Mifid Instrument Id: "..value
+end
+
+-- Dissect: Mifid Instrument Id
+euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_instrument_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifid Instrument Id Type
+euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id_type = {}
+
+-- Size: Mifid Instrument Id Type
+euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id_type.size = 4
+
+-- Display: Mifid Instrument Id Type
+euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mifid Instrument Id Type: No Value"
+  end
+
+  return "Mifid Instrument Id Type: "..value
+end
+
+-- Dissect: Mifid Instrument Id Type
+euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id_type.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_instrument_id_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifid Price
+euronext_optiq_streampro_sbe_v6_65.mifid_price = {}
+
+-- Size: Mifid Price
+euronext_optiq_streampro_sbe_v6_65.mifid_price.size = 20
+
+-- Display: Mifid Price
+euronext_optiq_streampro_sbe_v6_65.mifid_price.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mifid Price: No Value"
+  end
+
+  return "Mifid Price: "..value
+end
+
+-- Dissect: Mifid Price
+euronext_optiq_streampro_sbe_v6_65.mifid_price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifid_price.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mifid_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifid Price Notation
+euronext_optiq_streampro_sbe_v6_65.mifid_price_notation = {}
+
+-- Size: Mifid Price Notation
+euronext_optiq_streampro_sbe_v6_65.mifid_price_notation.size = 4
+
+-- Display: Mifid Price Notation
+euronext_optiq_streampro_sbe_v6_65.mifid_price_notation.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mifid Price Notation: No Value"
+  end
+
+  return "Mifid Price Notation: "..value
+end
+
+-- Dissect: Mifid Price Notation
+euronext_optiq_streampro_sbe_v6_65.mifid_price_notation.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifid_price_notation.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mifid_price_notation.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_price_notation, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifid Quantity
+euronext_optiq_streampro_sbe_v6_65.mifid_quantity = {}
+
+-- Size: Mifid Quantity
+euronext_optiq_streampro_sbe_v6_65.mifid_quantity.size = 20
+
+-- Display: Mifid Quantity
+euronext_optiq_streampro_sbe_v6_65.mifid_quantity.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mifid Quantity: No Value"
+  end
+
+  return "Mifid Quantity: "..value
+end
+
+-- Dissect: Mifid Quantity
+euronext_optiq_streampro_sbe_v6_65.mifid_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifid_quantity.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mifid_quantity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifid Quantity Measurement Unit
+euronext_optiq_streampro_sbe_v6_65.mifid_quantity_measurement_unit = {}
+
+-- Size: Mifid Quantity Measurement Unit
+euronext_optiq_streampro_sbe_v6_65.mifid_quantity_measurement_unit.size = 20
+
+-- Display: Mifid Quantity Measurement Unit
+euronext_optiq_streampro_sbe_v6_65.mifid_quantity_measurement_unit.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mifid Quantity Measurement Unit: No Value"
+  end
+
+  return "Mifid Quantity Measurement Unit: "..value
+end
+
+-- Dissect: Mifid Quantity Measurement Unit
+euronext_optiq_streampro_sbe_v6_65.mifid_quantity_measurement_unit.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifid_quantity_measurement_unit.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mifid_quantity_measurement_unit.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifid_quantity_measurement_unit, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mifidii Liquid Flag
+euronext_optiq_streampro_sbe_v6_65.mifidii_liquid_flag = {}
+
+-- Size: Mifidii Liquid Flag
+euronext_optiq_streampro_sbe_v6_65.mifidii_liquid_flag.size = 1
+
+-- Display: Mifidii Liquid Flag
+euronext_optiq_streampro_sbe_v6_65.mifidii_liquid_flag.display = function(value)
+  return "Mifidii Liquid Flag: "..value
+end
+
+-- Dissect: Mifidii Liquid Flag
+euronext_optiq_streampro_sbe_v6_65.mifidii_liquid_flag.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mifidii_liquid_flag.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.mifidii_liquid_flag.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mifidii_liquid_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-- Missing Price
+euronext_optiq_streampro_sbe_v6_65.missing_price = {}
+
+-- Size: Missing Price
+euronext_optiq_streampro_sbe_v6_65.missing_price.size = 4
+
+-- Display: Missing Price
+euronext_optiq_streampro_sbe_v6_65.missing_price.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Missing Price: No Value"
+  end
+
+  return "Missing Price: "..value
+end
+
+-- Dissect: Missing Price
+euronext_optiq_streampro_sbe_v6_65.missing_price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.missing_price.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.missing_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.missing_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Agency Cross Trade Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_agency_cross_trade_indicator = {}
+
+-- Size: Mmt Agency Cross Trade Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_agency_cross_trade_indicator.size = 4
+
+-- Display: Mmt Agency Cross Trade Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_agency_cross_trade_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Agency Cross Trade Indicator: No Value"
+  end
+
+  return "Mmt Agency Cross Trade Indicator: "..value
+end
+
+-- Dissect: Mmt Agency Cross Trade Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_agency_cross_trade_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_agency_cross_trade_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_agency_cross_trade_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_agency_cross_trade_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Algorithmic Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_algorithmic_indicator = {}
+
+-- Size: Mmt Algorithmic Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_algorithmic_indicator.size = 4
+
+-- Display: Mmt Algorithmic Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_algorithmic_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Algorithmic Indicator: No Value"
+  end
+
+  return "Mmt Algorithmic Indicator: "..value
+end
+
+-- Dissect: Mmt Algorithmic Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_algorithmic_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_algorithmic_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_algorithmic_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_algorithmic_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Benchmark Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_benchmark_indicator = {}
+
+-- Size: Mmt Benchmark Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_benchmark_indicator.size = 4
+
+-- Display: Mmt Benchmark Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_benchmark_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Benchmark Indicator: No Value"
+  end
+
+  return "Mmt Benchmark Indicator: "..value
+end
+
+-- Dissect: Mmt Benchmark Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_benchmark_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_benchmark_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_benchmark_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_benchmark_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Contingent Transaction Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_contingent_transaction_indicator = {}
+
+-- Size: Mmt Contingent Transaction Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_contingent_transaction_indicator.size = 4
+
+-- Display: Mmt Contingent Transaction Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_contingent_transaction_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Contingent Transaction Indicator: No Value"
+  end
+
+  return "Mmt Contingent Transaction Indicator: "..value
+end
+
+-- Dissect: Mmt Contingent Transaction Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_contingent_transaction_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_contingent_transaction_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_contingent_transaction_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_contingent_transaction_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Contributionto Price
+euronext_optiq_streampro_sbe_v6_65.mmt_contributionto_price = {}
+
+-- Size: Mmt Contributionto Price
+euronext_optiq_streampro_sbe_v6_65.mmt_contributionto_price.size = 4
+
+-- Display: Mmt Contributionto Price
+euronext_optiq_streampro_sbe_v6_65.mmt_contributionto_price.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Contributionto Price: No Value"
+  end
+
+  return "Mmt Contributionto Price: "..value
+end
+
+-- Dissect: Mmt Contributionto Price
+euronext_optiq_streampro_sbe_v6_65.mmt_contributionto_price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_contributionto_price.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_contributionto_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_contributionto_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Duplicative Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_duplicative_indicator = {}
+
+-- Size: Mmt Duplicative Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_duplicative_indicator.size = 4
+
+-- Display: Mmt Duplicative Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_duplicative_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Duplicative Indicator: No Value"
+  end
+
+  return "Mmt Duplicative Indicator: "..value
+end
+
+-- Dissect: Mmt Duplicative Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_duplicative_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_duplicative_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_duplicative_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_duplicative_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Market Mechanism
+euronext_optiq_streampro_sbe_v6_65.mmt_market_mechanism = {}
+
+-- Size: Mmt Market Mechanism
+euronext_optiq_streampro_sbe_v6_65.mmt_market_mechanism.size = 1
+
+-- Display: Mmt Market Mechanism
+euronext_optiq_streampro_sbe_v6_65.mmt_market_mechanism.display = function(value)
+  if value == 1 then
+    return "Mmt Market Mechanism: Central Limit Order Book (1)"
+  end
+  if value == 2 then
+    return "Mmt Market Mechanism: Quote Driven Market (2)"
+  end
+  if value == 3 then
+    return "Mmt Market Mechanism: Dark Order Book (3)"
+  end
+  if value == 4 then
+    return "Mmt Market Mechanism: Off Bookincluding Voiceor Messaging Trading (4)"
+  end
+  if value == 5 then
+    return "Mmt Market Mechanism: Periodic Auctionequal Uncrossing (5)"
+  end
+  if value == 6 then
+    return "Mmt Market Mechanism: Requestfor Quotes (6)"
+  end
+  if value == 8 then
+    return "Mmt Market Mechanism: Hybrid System (8)"
+  end
+  if value == 9 then
+    return "Mmt Market Mechanism: Any Other Excluding Hybrid (9)"
+  end
+  if value == 255 then
+    return "Mmt Market Mechanism: No Value"
+  end
+
+  return "Mmt Market Mechanism: Unknown("..value..")"
+end
+
+-- Dissect: Mmt Market Mechanism
+euronext_optiq_streampro_sbe_v6_65.mmt_market_mechanism.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_market_mechanism.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_market_mechanism.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_market_mechanism, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Modification Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_modification_indicator = {}
+
+-- Size: Mmt Modification Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_modification_indicator.size = 4
+
+-- Display: Mmt Modification Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_modification_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Modification Indicator: No Value"
+  end
+
+  return "Mmt Modification Indicator: "..value
+end
+
+-- Dissect: Mmt Modification Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_modification_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_modification_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_modification_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_modification_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Negotiation Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_negotiation_indicator = {}
+
+-- Size: Mmt Negotiation Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_negotiation_indicator.size = 4
+
+-- Display: Mmt Negotiation Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_negotiation_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Negotiation Indicator: No Value"
+  end
+
+  return "Mmt Negotiation Indicator: "..value
+end
+
+-- Dissect: Mmt Negotiation Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_negotiation_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_negotiation_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_negotiation_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_negotiation_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Off Book Automated Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_off_book_automated_indicator = {}
+
+-- Size: Mmt Off Book Automated Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_off_book_automated_indicator.size = 1
+
+-- Display: Mmt Off Book Automated Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_off_book_automated_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Mmt Off Book Automated Indicator: No Value"
+  end
+
+  if value == "M" then
+    return "Mmt Off Book Automated Indicator: Off Book Non Automated (M)"
+  end
+  if value == "Q" then
+    return "Mmt Off Book Automated Indicator: Off Book Automated (Q)"
+  end
+  if value == "-" then
+    return "Mmt Off Book Automated Indicator: Unspecifiedordoesnotapply (-)"
+  end
+  if value == 0 then
+    return "Mmt Off Book Automated Indicator: No Value"
+  end
+
+  return "Mmt Off Book Automated Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Mmt Off Book Automated Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_off_book_automated_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_off_book_automated_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_off_book_automated_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_off_book_automated_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Portfolio Transaction Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_portfolio_transaction_indicator = {}
+
+-- Size: Mmt Portfolio Transaction Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_portfolio_transaction_indicator.size = 4
+
+-- Display: Mmt Portfolio Transaction Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_portfolio_transaction_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Portfolio Transaction Indicator: No Value"
+  end
+
+  return "Mmt Portfolio Transaction Indicator: "..value
+end
+
+-- Dissect: Mmt Portfolio Transaction Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_portfolio_transaction_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_portfolio_transaction_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_portfolio_transaction_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_portfolio_transaction_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Post Trade Deferral
+euronext_optiq_streampro_sbe_v6_65.mmt_post_trade_deferral = {}
+
+-- Size: Mmt Post Trade Deferral
+euronext_optiq_streampro_sbe_v6_65.mmt_post_trade_deferral.size = 4
+
+-- Display: Mmt Post Trade Deferral
+euronext_optiq_streampro_sbe_v6_65.mmt_post_trade_deferral.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Post Trade Deferral: No Value"
+  end
+
+  return "Mmt Post Trade Deferral: "..value
+end
+
+-- Dissect: Mmt Post Trade Deferral
+euronext_optiq_streampro_sbe_v6_65.mmt_post_trade_deferral.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_post_trade_deferral.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_post_trade_deferral.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_post_trade_deferral, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Pre Trade Transparency Waiver Relatedto Sizeand Scale
+euronext_optiq_streampro_sbe_v6_65.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale = {}
+
+-- Size: Mmt Pre Trade Transparency Waiver Relatedto Sizeand Scale
+euronext_optiq_streampro_sbe_v6_65.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale.size = 4
+
+-- Display: Mmt Pre Trade Transparency Waiver Relatedto Sizeand Scale
+euronext_optiq_streampro_sbe_v6_65.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Pre Trade Transparency Waiver Relatedto Sizeand Scale: No Value"
+  end
+
+  return "Mmt Pre Trade Transparency Waiver Relatedto Sizeand Scale: "..value
+end
+
+-- Dissect: Mmt Pre Trade Transparency Waiver Relatedto Sizeand Scale
+euronext_optiq_streampro_sbe_v6_65.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Publication Mode
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode = {}
+
+-- Size: Mmt Publication Mode
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode.size = 4
+
+-- Display: Mmt Publication Mode
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Publication Mode: No Value"
+  end
+
+  return "Mmt Publication Mode: "..value
+end
+
+-- Dissect: Mmt Publication Mode
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_publication_mode, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Publication Mode Illiquid
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_illiquid = {}
+
+-- Size: Mmt Publication Mode Illiquid
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_illiquid.size = 4
+
+-- Display: Mmt Publication Mode Illiquid
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_illiquid.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Publication Mode Illiquid: No Value"
+  end
+
+  return "Mmt Publication Mode Illiquid: "..value
+end
+
+-- Dissect: Mmt Publication Mode Illiquid
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_illiquid.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_illiquid.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_illiquid.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_publication_mode_illiquid, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Publication Mode Size Specific
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_size_specific = {}
+
+-- Size: Mmt Publication Mode Size Specific
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_size_specific.size = 4
+
+-- Display: Mmt Publication Mode Size Specific
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_size_specific.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Publication Mode Size Specific: No Value"
+  end
+
+  return "Mmt Publication Mode Size Specific: "..value
+end
+
+-- Dissect: Mmt Publication Mode Size Specific
+euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_size_specific.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_size_specific.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_size_specific.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_publication_mode_size_specific, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Special Dividend Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_special_dividend_indicator = {}
+
+-- Size: Mmt Special Dividend Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_special_dividend_indicator.size = 4
+
+-- Display: Mmt Special Dividend Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_special_dividend_indicator.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Special Dividend Indicator: No Value"
+  end
+
+  return "Mmt Special Dividend Indicator: "..value
+end
+
+-- Dissect: Mmt Special Dividend Indicator
+euronext_optiq_streampro_sbe_v6_65.mmt_special_dividend_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_special_dividend_indicator.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_special_dividend_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_special_dividend_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Trading Mode
+euronext_optiq_streampro_sbe_v6_65.mmt_trading_mode = {}
+
+-- Size: Mmt Trading Mode
+euronext_optiq_streampro_sbe_v6_65.mmt_trading_mode.size = 1
+
+-- Display: Mmt Trading Mode
+euronext_optiq_streampro_sbe_v6_65.mmt_trading_mode.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Mmt Trading Mode: No Value"
+  end
+
+  if value == "1" then
+    return "Mmt Trading Mode: Undefined Auctionequal Uncrossing (1)"
+  end
+  if value == "2" then
+    return "Mmt Trading Mode: Continuous Trading (2)"
+  end
+  if value == "3" then
+    return "Mmt Trading Mode: At Market Close Trading (3)"
+  end
+  if value == "4" then
+    return "Mmt Trading Mode: Outof Main Session Trading (4)"
+  end
+  if value == "5" then
+    return "Mmt Trading Mode: Trade Reporting On Exchange (5)"
+  end
+  if value == "6" then
+    return "Mmt Trading Mode: Trade Reporting Off Exchange (6)"
+  end
+  if value == "7" then
+    return "Mmt Trading Mode: Trade Reporting Systematic Internaliser (7)"
+  end
+  if value == "I" then
+    return "Mmt Trading Mode: Scheduled Intraday Auctionequal Uncrossing (I)"
+  end
+  if value == "K" then
+    return "Mmt Trading Mode: Scheduled Closing Auctionequal Uncrossing (K)"
+  end
+  if value == "O" then
+    return "Mmt Trading Mode: Scheduled Opening Auctionequal Uncrossing (O)"
+  end
+  if value == "U" then
+    return "Mmt Trading Mode: Unscheduled Auctionequal Uncrossing (U)"
+  end
+  if value == "P" then
+    return "Mmt Trading Mode: On Demand Auctionequal Frequent Batched Auction (P)"
+  end
+  if value == 0 then
+    return "Mmt Trading Mode: No Value"
+  end
+
+  return "Mmt Trading Mode: Unknown("..value..")"
+end
+
+-- Dissect: Mmt Trading Mode
+euronext_optiq_streampro_sbe_v6_65.mmt_trading_mode.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_trading_mode.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_trading_mode.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_trading_mode, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mmt Transaction Category
+euronext_optiq_streampro_sbe_v6_65.mmt_transaction_category = {}
+
+-- Size: Mmt Transaction Category
+euronext_optiq_streampro_sbe_v6_65.mmt_transaction_category.size = 4
+
+-- Display: Mmt Transaction Category
+euronext_optiq_streampro_sbe_v6_65.mmt_transaction_category.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mmt Transaction Category: No Value"
+  end
+
+  return "Mmt Transaction Category: "..value
+end
+
+-- Dissect: Mmt Transaction Category
+euronext_optiq_streampro_sbe_v6_65.mmt_transaction_category.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mmt_transaction_category.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mmt_transaction_category.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mmt_transaction_category, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mnemonic
+euronext_optiq_streampro_sbe_v6_65.mnemonic = {}
+
+-- Size: Mnemonic
+euronext_optiq_streampro_sbe_v6_65.mnemonic.size = 5
+
+-- Display: Mnemonic
+euronext_optiq_streampro_sbe_v6_65.mnemonic.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mnemonic: No Value"
+  end
+
+  return "Mnemonic: "..value
+end
+
+-- Dissect: Mnemonic
+euronext_optiq_streampro_sbe_v6_65.mnemonic.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mnemonic.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mnemonic.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mnemonic, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mother Stock Isin
+euronext_optiq_streampro_sbe_v6_65.mother_stock_isin = {}
+
+-- Size: Mother Stock Isin
+euronext_optiq_streampro_sbe_v6_65.mother_stock_isin.size = 12
+
+-- Display: Mother Stock Isin
+euronext_optiq_streampro_sbe_v6_65.mother_stock_isin.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Mother Stock Isin: No Value"
+  end
+
+  return "Mother Stock Isin: "..value
+end
+
+-- Dissect: Mother Stock Isin
+euronext_optiq_streampro_sbe_v6_65.mother_stock_isin.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.mother_stock_isin.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.mother_stock_isin.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mother_stock_isin, range, value, display)
+
+  return offset + length, value
+end
+
+-- Nominal Currency
+euronext_optiq_streampro_sbe_v6_65.nominal_currency = {}
+
+-- Size: Nominal Currency
+euronext_optiq_streampro_sbe_v6_65.nominal_currency.size = 3
+
+-- Display: Nominal Currency
+euronext_optiq_streampro_sbe_v6_65.nominal_currency.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Nominal Currency: No Value"
+  end
+
+  return "Nominal Currency: "..value
+end
+
+-- Dissect: Nominal Currency
+euronext_optiq_streampro_sbe_v6_65.nominal_currency.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.nominal_currency.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.nominal_currency.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.nominal_currency, range, value, display)
+
+  return offset + length, value
+end
+
+-- Notional Currency
+euronext_optiq_streampro_sbe_v6_65.notional_currency = {}
+
+-- Size: Notional Currency
+euronext_optiq_streampro_sbe_v6_65.notional_currency.size = 3
+
+-- Display: Notional Currency
+euronext_optiq_streampro_sbe_v6_65.notional_currency.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Notional Currency: No Value"
+  end
+
+  return "Notional Currency: "..value
+end
+
+-- Dissect: Notional Currency
+euronext_optiq_streampro_sbe_v6_65.notional_currency.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.notional_currency.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.notional_currency.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.notional_currency, range, value, display)
+
+  return offset + length, value
+end
+
+-- Num In Group
+euronext_optiq_streampro_sbe_v6_65.num_in_group = {}
+
+-- Size: Num In Group
+euronext_optiq_streampro_sbe_v6_65.num_in_group.size = 1
+
+-- Display: Num In Group
+euronext_optiq_streampro_sbe_v6_65.num_in_group.display = function(value)
+  return "Num In Group: "..value
+end
+
+-- Dissect: Num In Group
+euronext_optiq_streampro_sbe_v6_65.num_in_group.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.num_in_group.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.num_in_group.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.num_in_group, range, value, display)
+
+  return offset + length, value
+end
+
+-- Num Traded Instruments
+euronext_optiq_streampro_sbe_v6_65.num_traded_instruments = {}
+
+-- Size: Num Traded Instruments
+euronext_optiq_streampro_sbe_v6_65.num_traded_instruments.size = 2
+
+-- Display: Num Traded Instruments
+euronext_optiq_streampro_sbe_v6_65.num_traded_instruments.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Num Traded Instruments: No Value"
+  end
+
+  return "Num Traded Instruments: "..value
+end
+
+-- Dissect: Num Traded Instruments
+euronext_optiq_streampro_sbe_v6_65.num_traded_instruments.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.num_traded_instruments.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.num_traded_instruments.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.num_traded_instruments, range, value, display)
+
+  return offset + length, value
+end
+
+-- Number Instrument Circulating
+euronext_optiq_streampro_sbe_v6_65.number_instrument_circulating = {}
+
+-- Size: Number Instrument Circulating
+euronext_optiq_streampro_sbe_v6_65.number_instrument_circulating.size = 8
+
+-- Display: Number Instrument Circulating
+euronext_optiq_streampro_sbe_v6_65.number_instrument_circulating.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Number Instrument Circulating: No Value"
+  end
+
+  return "Number Instrument Circulating: "..value
+end
+
+-- Dissect: Number Instrument Circulating
+euronext_optiq_streampro_sbe_v6_65.number_instrument_circulating.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.number_instrument_circulating.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.number_instrument_circulating.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.number_instrument_circulating, range, value, display)
+
+  return offset + length, value
+end
+
+-- Number Of Orders
+euronext_optiq_streampro_sbe_v6_65.number_of_orders = {}
+
+-- Size: Number Of Orders
+euronext_optiq_streampro_sbe_v6_65.number_of_orders.size = 2
+
+-- Display: Number Of Orders
+euronext_optiq_streampro_sbe_v6_65.number_of_orders.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Number Of Orders: No Value"
+  end
+
+  return "Number Of Orders: "..value
+end
+
+-- Dissect: Number Of Orders
+euronext_optiq_streampro_sbe_v6_65.number_of_orders.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.number_of_orders.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.number_of_orders.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.number_of_orders, range, value, display)
+
+  return offset + length, value
+end
+
+-- Opening Level
+euronext_optiq_streampro_sbe_v6_65.opening_level = {}
+
+-- Size: Opening Level
+euronext_optiq_streampro_sbe_v6_65.opening_level.size = 8
+
+-- Display: Opening Level
+euronext_optiq_streampro_sbe_v6_65.opening_level.display = function(value)
+  return "Opening Level: "..value
+end
+
+-- Dissect: Opening Level
+euronext_optiq_streampro_sbe_v6_65.opening_level.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.opening_level.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.opening_level.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.opening_level, range, value, display)
+
+  return offset + length, value
+end
+
+-- Opening Time
+euronext_optiq_streampro_sbe_v6_65.opening_time = {}
+
+-- Size: Opening Time
+euronext_optiq_streampro_sbe_v6_65.opening_time.size = 8
+
+-- Dissect: Opening Time
+euronext_optiq_streampro_sbe_v6_65.opening_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.opening_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.opening_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.opening_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Optiq Segment
+euronext_optiq_streampro_sbe_v6_65.optiq_segment = {}
+
+-- Size: Optiq Segment
+euronext_optiq_streampro_sbe_v6_65.optiq_segment.size = 1
+
+-- Display: Optiq Segment
+euronext_optiq_streampro_sbe_v6_65.optiq_segment.labels = {
+  [1] = "Optiq Segment: Equities (1)",
+  [2] = "Optiq Segment: Funds (2)",
+  [3] = "Optiq Segment: Fixed Income (3)",
+  [4] = "Optiq Segment: Warrantsand Certificates (4)",
+  [5] = "Optiq Segment: Boursede Luxembourg (5)",
+  [6] = "Optiq Segment: Options (6)",
+  [7] = "Optiq Segment: Futures (7)",
+  [8] = "Optiq Segment: Commodities (8)",
+  [9] = "Optiq Segment: Indices (9)",
+  [10] = "Optiq Segment: Trade Reportingand Publication (10)",
+  [14] = "Optiq Segment: Block (14)",
+  [11] = "Optiq Segment: Index Derivatives (11)",
+  [12] = "Optiq Segment: Equity Derivatives (12)",
+  [13] = "Optiq Segment: Financial Derivatives (13)",
+  [15] = "Optiq Segment: Forex (15)",
+  [16] = "Optiq Segment: Ibf (16)",
+  [25] = "Optiq Segment: Scottish Stock Exchange (25)",
+  [98] = "Optiq Segment: Cross Segment Derivatives (98)",
+  [99] = "Optiq Segment: Cross Segment Cash (99)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.optiq_segment.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.optiq_segment.labels[value] or "Optiq Segment: Unknown("..value..")"
+end
+
+-- Dissect: Optiq Segment
+euronext_optiq_streampro_sbe_v6_65.optiq_segment.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.optiq_segment.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.optiq_segment.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.optiq_segment, range, value, display)
+
+  return offset + length, value
+end
+
+-- Optiq Segment Optional
+euronext_optiq_streampro_sbe_v6_65.optiq_segment_optional = {}
+
+-- Size: Optiq Segment Optional
+euronext_optiq_streampro_sbe_v6_65.optiq_segment_optional.size = 1
+
+-- Display: Optiq Segment Optional
+euronext_optiq_streampro_sbe_v6_65.optiq_segment_optional.display = function(value)
+  if value == 1 then
+    return "Optiq Segment Optional: Equities (1)"
+  end
+  if value == 2 then
+    return "Optiq Segment Optional: Funds (2)"
+  end
+  if value == 3 then
+    return "Optiq Segment Optional: Fixed Income (3)"
+  end
+  if value == 4 then
+    return "Optiq Segment Optional: Warrantsand Certificates (4)"
+  end
+  if value == 5 then
+    return "Optiq Segment Optional: Boursede Luxembourg (5)"
+  end
+  if value == 6 then
+    return "Optiq Segment Optional: Options (6)"
+  end
+  if value == 7 then
+    return "Optiq Segment Optional: Futures (7)"
+  end
+  if value == 8 then
+    return "Optiq Segment Optional: Commodities (8)"
+  end
+  if value == 9 then
+    return "Optiq Segment Optional: Indices (9)"
+  end
+  if value == 10 then
+    return "Optiq Segment Optional: Trade Reportingand Publication (10)"
+  end
+  if value == 14 then
+    return "Optiq Segment Optional: Block (14)"
+  end
+  if value == 11 then
+    return "Optiq Segment Optional: Index Derivatives (11)"
+  end
+  if value == 12 then
+    return "Optiq Segment Optional: Equity Derivatives (12)"
+  end
+  if value == 13 then
+    return "Optiq Segment Optional: Financial Derivatives (13)"
+  end
+  if value == 15 then
+    return "Optiq Segment Optional: Forex (15)"
+  end
+  if value == 16 then
+    return "Optiq Segment Optional: Ibf (16)"
+  end
+  if value == 25 then
+    return "Optiq Segment Optional: Scottish Stock Exchange (25)"
+  end
+  if value == 98 then
+    return "Optiq Segment Optional: Cross Segment Derivatives (98)"
+  end
+  if value == 99 then
+    return "Optiq Segment Optional: Cross Segment Cash (99)"
+  end
+  if value == 255 then
+    return "Optiq Segment Optional: No Value"
+  end
+
+  return "Optiq Segment Optional: Unknown("..value..")"
+end
+
+-- Dissect: Optiq Segment Optional
+euronext_optiq_streampro_sbe_v6_65.optiq_segment_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.optiq_segment_optional.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.optiq_segment_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.optiq_segment_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Order Entry Qualifier
+euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier = {}
+
+-- Size: Order Entry Qualifier
+euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.size = 1
+
+-- Display: Order Entry Qualifier
+euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.display = function(value)
+  if value == 0 then
+    return "Order Entry Qualifier: Order Entry Cancel Modify Disabled (0)"
+  end
+  if value == 1 then
+    return "Order Entry Qualifier: Order Entry Cancel Modify Enabled (1)"
+  end
+  if value == 2 then
+    return "Order Entry Qualifier: Canceland Modify Only (2)"
+  end
+  if value == 3 then
+    return "Order Entry Qualifier: Cancel Only (3)"
+  end
+  if value == 255 then
+    return "Order Entry Qualifier: No Value"
+  end
+
+  return "Order Entry Qualifier: Unknown("..value..")"
+end
+
+-- Dissect: Order Entry Qualifier
+euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.order_entry_qualifier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Order Side
+euronext_optiq_streampro_sbe_v6_65.order_side = {}
+
+-- Size: Order Side
+euronext_optiq_streampro_sbe_v6_65.order_side.size = 1
+
+-- Display: Order Side
+euronext_optiq_streampro_sbe_v6_65.order_side.labels = {
+  [1] = "Order Side: Buy (1)",
+  [2] = "Order Side: Sell (2)",
+  [3] = "Order Side: Cross (3)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.order_side.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.order_side.labels[value] or "Order Side: Unknown("..value..")"
+end
+
+-- Dissect: Order Side
+euronext_optiq_streampro_sbe_v6_65.order_side.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.order_side.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.order_side.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.order_side, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Report Timestamp
+euronext_optiq_streampro_sbe_v6_65.original_report_timestamp = {}
+
+-- Size: Original Report Timestamp
+euronext_optiq_streampro_sbe_v6_65.original_report_timestamp.size = 8
+
+-- Dissect: Original Report Timestamp
+euronext_optiq_streampro_sbe_v6_65.original_report_timestamp.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.original_report_timestamp.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.original_report_timestamp
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.original_report_timestamp_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Original Report Timestamp: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Packet Sequence Number
+euronext_optiq_streampro_sbe_v6_65.packet_sequence_number = {}
+
+-- Size: Packet Sequence Number
+euronext_optiq_streampro_sbe_v6_65.packet_sequence_number.size = 4
+
+-- Display: Packet Sequence Number
+euronext_optiq_streampro_sbe_v6_65.packet_sequence_number.display = function(value)
+  return "Packet Sequence Number: "..value
+end
+
+-- Dissect: Packet Sequence Number
+euronext_optiq_streampro_sbe_v6_65.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.packet_sequence_number.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.packet_sequence_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.packet_sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- Packet Time
+euronext_optiq_streampro_sbe_v6_65.packet_time = {}
+
+-- Size: Packet Time
+euronext_optiq_streampro_sbe_v6_65.packet_time.size = 8
+
+-- Dissect: Packet Time
+euronext_optiq_streampro_sbe_v6_65.packet_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.packet_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.packet_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.packet_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Par Value
+euronext_optiq_streampro_sbe_v6_65.par_value = {}
+
+-- Size: Par Value
+euronext_optiq_streampro_sbe_v6_65.par_value.size = 8
+
+-- Display: Par Value
+euronext_optiq_streampro_sbe_v6_65.par_value.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Par Value: No Value"
+  end
+
+  return "Par Value: "..value
+end
+
+-- Dissect: Par Value
+euronext_optiq_streampro_sbe_v6_65.par_value.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.par_value.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.par_value.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.par_value, range, value, display)
+
+  return offset + length, value
+end
+
+-- Partition Id
+euronext_optiq_streampro_sbe_v6_65.partition_id = {}
+
+-- Size: Partition Id
+euronext_optiq_streampro_sbe_v6_65.partition_id.size = 2
+
+-- Display: Partition Id
+euronext_optiq_streampro_sbe_v6_65.partition_id.display = function(value)
+  return "Partition Id: "..value
+end
+
+-- Dissect: Partition Id
+euronext_optiq_streampro_sbe_v6_65.partition_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.partition_id.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.partition_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.partition_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Partition Number
+euronext_optiq_streampro_sbe_v6_65.partition_number = {}
+
+-- Size: Partition Number
+euronext_optiq_streampro_sbe_v6_65.partition_number.size = 1
+
+-- Display: Partition Number
+euronext_optiq_streampro_sbe_v6_65.partition_number.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Partition Number: No Value"
+  end
+
+  return "Partition Number: "..value
+end
+
+-- Dissect: Partition Number
+euronext_optiq_streampro_sbe_v6_65.partition_number.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.partition_number.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.partition_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.partition_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- Pattern Id
+euronext_optiq_streampro_sbe_v6_65.pattern_id = {}
+
+-- Size: Pattern Id
+euronext_optiq_streampro_sbe_v6_65.pattern_id.size = 2
+
+-- Display: Pattern Id
+euronext_optiq_streampro_sbe_v6_65.pattern_id.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Pattern Id: No Value"
+  end
+
+  return "Pattern Id: "..value
+end
+
+-- Dissect: Pattern Id
+euronext_optiq_streampro_sbe_v6_65.pattern_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.pattern_id.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.pattern_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.pattern_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Pctg Of Capitalization
+euronext_optiq_streampro_sbe_v6_65.pctg_of_capitalization = {}
+
+-- Size: Pctg Of Capitalization
+euronext_optiq_streampro_sbe_v6_65.pctg_of_capitalization.size = 8
+
+-- Display: Pctg Of Capitalization
+euronext_optiq_streampro_sbe_v6_65.pctg_of_capitalization.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Pctg Of Capitalization: No Value"
+  end
+
+  return "Pctg Of Capitalization: "..value
+end
+
+-- Dissect: Pctg Of Capitalization
+euronext_optiq_streampro_sbe_v6_65.pctg_of_capitalization.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.pctg_of_capitalization.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.pctg_of_capitalization.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.pctg_of_capitalization, range, value, display)
+
+  return offset + length, value
+end
+
+-- Phase Id
+euronext_optiq_streampro_sbe_v6_65.phase_id = {}
+
+-- Size: Phase Id
+euronext_optiq_streampro_sbe_v6_65.phase_id.size = 1
+
+-- Display: Phase Id
+euronext_optiq_streampro_sbe_v6_65.phase_id.labels = {
+  [1] = "Phase Id: Inaccessible (1)",
+  [2] = "Phase Id: Closed (2)",
+  [3] = "Phase Id: Call (3)",
+  [4] = "Phase Id: Uncrossing (4)",
+  [5] = "Phase Id: Continuous (5)",
+  [7] = "Phase Id: Continuous Uncrossing (7)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.phase_id.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.phase_id.labels[value] or "Phase Id: Unknown("..value..")"
+end
+
+-- Dissect: Phase Id
+euronext_optiq_streampro_sbe_v6_65.phase_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.phase_id.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.phase_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.phase_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Phase Time
+euronext_optiq_streampro_sbe_v6_65.phase_time = {}
+
+-- Size: Phase Time
+euronext_optiq_streampro_sbe_v6_65.phase_time.size = 8
+
+-- Display: Phase Time
+euronext_optiq_streampro_sbe_v6_65.phase_time.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Phase Time: No Value"
+  end
+
+  value = value:tonumber()
+  local hour = math.floor(value / 10000)
+  local minute = math.floor(value / 100) % 100
+  local second = value % 100
+
+  return string.format("Phase Time: %02d:%02d:%02d", hour, minute, second)
+end
+
+-- Dissect: Phase Time
+euronext_optiq_streampro_sbe_v6_65.phase_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.phase_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.phase_time.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.phase_time, range, value, display)
+
+  return offset + length, value
+end
+
+-- Pool Factor
+euronext_optiq_streampro_sbe_v6_65.pool_factor = {}
+
+-- Size: Pool Factor
+euronext_optiq_streampro_sbe_v6_65.pool_factor.size = 4
+
+-- Display: Pool Factor
+euronext_optiq_streampro_sbe_v6_65.pool_factor.display = function(value)
+  -- Check if field has value
+  if value == 4294967295 then
+    return "Pool Factor: No Value"
+  end
+
+  return "Pool Factor: "..value
+end
+
+-- Dissect: Pool Factor
+euronext_optiq_streampro_sbe_v6_65.pool_factor.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.pool_factor.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.pool_factor.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.pool_factor, range, value, display)
+
+  return offset + length, value
+end
+
+-- Post Trade Deferral Flags
+euronext_optiq_streampro_sbe_v6_65.post_trade_deferral_flags = {}
+
+-- Size: Post Trade Deferral Flags
+euronext_optiq_streampro_sbe_v6_65.post_trade_deferral_flags.size = 4
+
+-- Display: Post Trade Deferral Flags
+euronext_optiq_streampro_sbe_v6_65.post_trade_deferral_flags.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Post Trade Deferral Flags: No Value"
+  end
+
+  return "Post Trade Deferral Flags: "..value
+end
+
+-- Dissect: Post Trade Deferral Flags
+euronext_optiq_streampro_sbe_v6_65.post_trade_deferral_flags.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.post_trade_deferral_flags.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.post_trade_deferral_flags.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.post_trade_deferral_flags, range, value, display)
+
+  return offset + length, value
+end
+
+-- Prct Varfrom Prev Close
+euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close = {}
+
+-- Size: Prct Varfrom Prev Close
+euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.size = 8
+
+-- Display: Prct Varfrom Prev Close
+euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.display = function(value)
+  return "Prct Varfrom Prev Close: "..value
+end
+
+-- Dissect: Prct Varfrom Prev Close
+euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.prct_varfrom_prev_close, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price
+euronext_optiq_streampro_sbe_v6_65.price = {}
+
+-- Size: Price
+euronext_optiq_streampro_sbe_v6_65.price.size = 8
+
+-- Display: Price
+euronext_optiq_streampro_sbe_v6_65.price.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Price: No Value"
+  end
+
+  return "Price: "..value
+end
+
+-- Dissect: Price
+euronext_optiq_streampro_sbe_v6_65.price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.price.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price Decimals
+euronext_optiq_streampro_sbe_v6_65.price_decimals = {}
+
+-- Size: Price Decimals
+euronext_optiq_streampro_sbe_v6_65.price_decimals.size = 1
+
+-- Display: Price Decimals
+euronext_optiq_streampro_sbe_v6_65.price_decimals.display = function(value)
+  return "Price Decimals: "..value
+end
+
+-- Dissect: Price Decimals
+euronext_optiq_streampro_sbe_v6_65.price_decimals.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.price_decimals.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.price_decimals.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_decimals, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price Decimals Optional
+euronext_optiq_streampro_sbe_v6_65.price_decimals_optional = {}
+
+-- Size: Price Decimals Optional
+euronext_optiq_streampro_sbe_v6_65.price_decimals_optional.size = 1
+
+-- Display: Price Decimals Optional
+euronext_optiq_streampro_sbe_v6_65.price_decimals_optional.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Price Decimals Optional: No Value"
+  end
+
+  return "Price Decimals Optional: "..value
+end
+
+-- Dissect: Price Decimals Optional
+euronext_optiq_streampro_sbe_v6_65.price_decimals_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.price_decimals_optional.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.price_decimals_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_decimals_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price Limits
+euronext_optiq_streampro_sbe_v6_65.price_limits = {}
+
+-- Size: Price Limits
+euronext_optiq_streampro_sbe_v6_65.price_limits.size = 1
+
+-- Display: Price Limits
+euronext_optiq_streampro_sbe_v6_65.price_limits.display = function(value)
+  if value == 1 then
+    return "Price Limits: Price Limits Enabled Normal (1)"
+  end
+  if value == 2 then
+    return "Price Limits: Price Limits Enabled Wide (2)"
+  end
+  if value == 3 then
+    return "Price Limits: Price Limits Enabled Widest (3)"
+  end
+  if value == 4 then
+    return "Price Limits: Price Limits Disabled (4)"
+  end
+  if value == 255 then
+    return "Price Limits: No Value"
+  end
+
+  return "Price Limits: Unknown("..value..")"
+end
+
+-- Dissect: Price Limits
+euronext_optiq_streampro_sbe_v6_65.price_limits.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.price_limits.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.price_limits.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_limits, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price Multiplier
+euronext_optiq_streampro_sbe_v6_65.price_multiplier = {}
+
+-- Size: Price Multiplier
+euronext_optiq_streampro_sbe_v6_65.price_multiplier.size = 4
+
+-- Display: Price Multiplier
+euronext_optiq_streampro_sbe_v6_65.price_multiplier.display = function(value)
+  -- Check if field has value
+  if value == 4294967295 then
+    return "Price Multiplier: No Value"
+  end
+
+  return "Price Multiplier: "..value
+end
+
+-- Dissect: Price Multiplier
+euronext_optiq_streampro_sbe_v6_65.price_multiplier.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.price_multiplier.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.price_multiplier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_multiplier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price Multiplier Decimals
+euronext_optiq_streampro_sbe_v6_65.price_multiplier_decimals = {}
+
+-- Size: Price Multiplier Decimals
+euronext_optiq_streampro_sbe_v6_65.price_multiplier_decimals.size = 1
+
+-- Display: Price Multiplier Decimals
+euronext_optiq_streampro_sbe_v6_65.price_multiplier_decimals.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Price Multiplier Decimals: No Value"
+  end
+
+  return "Price Multiplier Decimals: "..value
+end
+
+-- Dissect: Price Multiplier Decimals
+euronext_optiq_streampro_sbe_v6_65.price_multiplier_decimals.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.price_multiplier_decimals.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.price_multiplier_decimals.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_multiplier_decimals, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price Qualifier
+euronext_optiq_streampro_sbe_v6_65.price_qualifier = {}
+
+-- Size: Price Qualifier
+euronext_optiq_streampro_sbe_v6_65.price_qualifier.size = 1
+
+-- Display: Price Qualifier
+euronext_optiq_streampro_sbe_v6_65.price_qualifier.display = function(value)
+  if value == 1 then
+    return "Price Qualifier: Last Adjusted Closing Price (1)"
+  end
+  if value == 2 then
+    return "Price Qualifier: Last Traded Price (2)"
+  end
+  if value == 3 then
+    return "Price Qualifier: Volume Weighted Average Price (3)"
+  end
+  if value == 4 then
+    return "Price Qualifier: Closing Uncrossing Price (4)"
+  end
+  if value == 5 then
+    return "Price Qualifier: Valuation Price (5)"
+  end
+  if value == 6 then
+    return "Price Qualifier: Averageof Bbo (6)"
+  end
+  if value == 7 then
+    return "Price Qualifier: Averageof Best Bid (7)"
+  end
+  if value == 8 then
+    return "Price Qualifier: Updatedby Market Operations (8)"
+  end
+  if value == 9 then
+    return "Price Qualifier: Closing Priceof Reference Market (9)"
+  end
+  if value == 255 then
+    return "Price Qualifier: No Value"
+  end
+
+  return "Price Qualifier: Unknown("..value..")"
+end
+
+-- Dissect: Price Qualifier
+euronext_optiq_streampro_sbe_v6_65.price_qualifier.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.price_qualifier.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.price_qualifier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_qualifier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price Type
+euronext_optiq_streampro_sbe_v6_65.price_type = {}
+
+-- Size: Price Type
+euronext_optiq_streampro_sbe_v6_65.price_type.size = 1
+
+-- Display: Price Type
+euronext_optiq_streampro_sbe_v6_65.price_type.labels = {
+  [2] = "Price Type: Official Daily (2)",
+  [4] = "Price Type: Official Market Close (4)",
+  [6] = "Price Type: Official Expiry (6)",
+  [7] = "Price Type: Provisional Intraday (7)",
+  [8] = "Price Type: Official Intraday (8)",
+  [9] = "Price Type: Official Ydsp (9)",
+  [10] = "Price Type: Na Vfortheinstrumentseligibletothe Nav Trading Facility (10)",
+  [12] = "Price Type: Adjusted Closing Price (12)",
+  [13] = "Price Type: Subscription Price (13)",
+  [14] = "Price Type: Indicative Matching Price (14)",
+  [19] = "Price Type: Min Price Outof Session Trades (19)",
+  [20] = "Price Type: Max Price Outof Session Trades (20)",
+  [21] = "Price Type: Min Price Outof Session Block Trades (21)",
+  [22] = "Price Type: Max Price Outof Session Block Trades (22)",
+  [23] = "Price Type: Valuation Price (23)",
+  [24] = "Price Type: Fund Subscription (24)",
+  [25] = "Price Type: Fund Redemption (25)",
+  [26] = "Price Type: Uncrossing Price (26)",
+  [27] = "Price Type: Last Traded Price (27)",
+  [28] = "Price Type: Aip (28)",
+  [30] = "Price Type: Net Asset Value (30)",
+  [31] = "Price Type: External Reference Price (31)",
+  [33] = "Price Type: Closing Price (33)",
+  [34] = "Price Type: Life Time Lowest Price (34)",
+  [35] = "Price Type: Life Time Highest Price (35)",
+  [36] = "Price Type: Daily Lowest Price (36)",
+  [37] = "Price Type: Daily Highest Price (37)",
+  [38] = "Price Type: Breached Dynamic Collar (38)",
+  [39] = "Price Type: Breached Static Collar (39)",
+  [41] = "Price Type: Life Time Contract Highest Price (41)",
+  [42] = "Price Type: Life Time Contract Lowest Price (42)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.price_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.price_type.labels[value] or "Price Type: Unknown("..value..")"
+end
+
+-- Dissect: Price Type
+euronext_optiq_streampro_sbe_v6_65.price_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.price_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.price_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Pricing Algorithm
+euronext_optiq_streampro_sbe_v6_65.pricing_algorithm = {}
+
+-- Size: Pricing Algorithm
+euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.size = 1
+
+-- Display: Pricing Algorithm
+euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.labels = {
+  [0] = "Pricing Algorithm: Standard (0)",
+  [1] = "Pricing Algorithm: Total Return Future (1)",
+  [2] = "Pricing Algorithm: Market On Close (2)",
+  [3] = "Pricing Algorithm: Standardwith Negative Prices (3)",
+  [4] = "Pricing Algorithm: Trading At Settlement (4)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.labels[value] or "Pricing Algorithm: Unknown("..value..")"
+end
+
+-- Dissect: Pricing Algorithm
+euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.pricing_algorithm, range, value, display)
+
+  return offset + length, value
+end
+
+-- Product Code
+euronext_optiq_streampro_sbe_v6_65.product_code = {}
+
+-- Size: Product Code
+euronext_optiq_streampro_sbe_v6_65.product_code.size = 4
+
+-- Display: Product Code
+euronext_optiq_streampro_sbe_v6_65.product_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Product Code: No Value"
+  end
+
+  return "Product Code: "..value
+end
+
+-- Dissect: Product Code
+euronext_optiq_streampro_sbe_v6_65.product_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.product_code.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.product_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.product_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Publication Date Time
+euronext_optiq_streampro_sbe_v6_65.publication_date_time = {}
+
+-- Size: Publication Date Time
+euronext_optiq_streampro_sbe_v6_65.publication_date_time.size = 27
+
+-- Display: Publication Date Time
+euronext_optiq_streampro_sbe_v6_65.publication_date_time.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Publication Date Time: No Value"
+  end
+
+  return "Publication Date Time: "..value
+end
+
+-- Dissect: Publication Date Time
+euronext_optiq_streampro_sbe_v6_65.publication_date_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.publication_date_time.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.publication_date_time.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.publication_date_time, range, value, display)
+
+  return offset + length, value
+end
+
+-- Quantity
+euronext_optiq_streampro_sbe_v6_65.quantity = {}
+
+-- Size: Quantity
+euronext_optiq_streampro_sbe_v6_65.quantity.size = 8
+
+-- Display: Quantity
+euronext_optiq_streampro_sbe_v6_65.quantity.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Quantity: No Value"
+  end
+
+  return "Quantity: "..value
+end
+
+-- Dissect: Quantity
+euronext_optiq_streampro_sbe_v6_65.quantity.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.quantity.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.quantity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-- Quantity Decimals
+euronext_optiq_streampro_sbe_v6_65.quantity_decimals = {}
+
+-- Size: Quantity Decimals
+euronext_optiq_streampro_sbe_v6_65.quantity_decimals.size = 1
+
+-- Display: Quantity Decimals
+euronext_optiq_streampro_sbe_v6_65.quantity_decimals.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Quantity Decimals: No Value"
+  end
+
+  return "Quantity Decimals: "..value
+end
+
+-- Dissect: Quantity Decimals
+euronext_optiq_streampro_sbe_v6_65.quantity_decimals.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.quantity_decimals.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.quantity_decimals.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.quantity_decimals, range, value, display)
+
+  return offset + length, value
+end
+
+-- Quantity Notation
+euronext_optiq_streampro_sbe_v6_65.quantity_notation = {}
+
+-- Size: Quantity Notation
+euronext_optiq_streampro_sbe_v6_65.quantity_notation.size = 3
+
+-- Display: Quantity Notation
+euronext_optiq_streampro_sbe_v6_65.quantity_notation.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Quantity Notation: No Value"
+  end
+
+  return "Quantity Notation: "..value
+end
+
+-- Dissect: Quantity Notation
+euronext_optiq_streampro_sbe_v6_65.quantity_notation.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.quantity_notation.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.quantity_notation.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.quantity_notation, range, value, display)
+
+  return offset + length, value
+end
+
+-- Quote Spread Multiplier
+euronext_optiq_streampro_sbe_v6_65.quote_spread_multiplier = {}
+
+-- Size: Quote Spread Multiplier
+euronext_optiq_streampro_sbe_v6_65.quote_spread_multiplier.size = 1
+
+-- Display: Quote Spread Multiplier
+euronext_optiq_streampro_sbe_v6_65.quote_spread_multiplier.display = function(value)
+  if value == 1 then
+    return "Quote Spread Multiplier: Quote Spread Multiplier 1 (1)"
+  end
+  if value == 2 then
+    return "Quote Spread Multiplier: Quote Spread Multiplier 2 (2)"
+  end
+  if value == 3 then
+    return "Quote Spread Multiplier: Quote Spread Multiplier 3 (3)"
+  end
+  if value == 255 then
+    return "Quote Spread Multiplier: No Value"
+  end
+
+  return "Quote Spread Multiplier: Unknown("..value..")"
+end
+
+-- Dissect: Quote Spread Multiplier
+euronext_optiq_streampro_sbe_v6_65.quote_spread_multiplier.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.quote_spread_multiplier.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.quote_spread_multiplier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.quote_spread_multiplier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ratio Decimals
+euronext_optiq_streampro_sbe_v6_65.ratio_decimals = {}
+
+-- Size: Ratio Decimals
+euronext_optiq_streampro_sbe_v6_65.ratio_decimals.size = 1
+
+-- Display: Ratio Decimals
+euronext_optiq_streampro_sbe_v6_65.ratio_decimals.display = function(value)
+  return "Ratio Decimals: "..value
+end
+
+-- Dissect: Ratio Decimals
+euronext_optiq_streampro_sbe_v6_65.ratio_decimals.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.ratio_decimals.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.ratio_decimals.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.ratio_decimals, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ratio Decimals Optional
+euronext_optiq_streampro_sbe_v6_65.ratio_decimals_optional = {}
+
+-- Size: Ratio Decimals Optional
+euronext_optiq_streampro_sbe_v6_65.ratio_decimals_optional.size = 1
+
+-- Display: Ratio Decimals Optional
+euronext_optiq_streampro_sbe_v6_65.ratio_decimals_optional.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Ratio Decimals Optional: No Value"
+  end
+
+  return "Ratio Decimals Optional: "..value
+end
+
+-- Dissect: Ratio Decimals Optional
+euronext_optiq_streampro_sbe_v6_65.ratio_decimals_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.ratio_decimals_optional.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.ratio_decimals_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.ratio_decimals_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Rebroadcast Indicator
+euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator = {}
+
+-- Size: Rebroadcast Indicator
+euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size = 1
+
+-- Display: Rebroadcast Indicator
+euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.display = function(value)
+  return "Rebroadcast Indicator: "..value
+end
+
+-- Dissect: Rebroadcast Indicator
+euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.rebroadcast_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Origin In Continuous
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_continuous = {}
+
+-- Size: Reference Price Origin In Continuous
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_continuous.size = 1
+
+-- Display: Reference Price Origin In Continuous
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_continuous.display = function(value)
+  if value == 1 then
+    return "Reference Price Origin In Continuous: Internal (1)"
+  end
+  if value == 2 then
+    return "Reference Price Origin In Continuous: External (2)"
+  end
+  if value == 3 then
+    return "Reference Price Origin In Continuous: External Bbo (3)"
+  end
+  if value == 4 then
+    return "Reference Price Origin In Continuous: Opening Call Price (4)"
+  end
+  if value == 5 then
+    return "Reference Price Origin In Continuous: Mid Bb Oor Fair Value (5)"
+  end
+  if value == 6 then
+    return "Reference Price Origin In Continuous: Fair Value (6)"
+  end
+  if value == 7 then
+    return "Reference Price Origin In Continuous: Future Market Price (7)"
+  end
+  if value == 255 then
+    return "Reference Price Origin In Continuous: No Value"
+  end
+
+  return "Reference Price Origin In Continuous: Unknown("..value..")"
+end
+
+-- Dissect: Reference Price Origin In Continuous
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_continuous.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_continuous.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_continuous.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reference_price_origin_in_continuous, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Origin In Opening Call
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_opening_call = {}
+
+-- Size: Reference Price Origin In Opening Call
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_opening_call.size = 1
+
+-- Display: Reference Price Origin In Opening Call
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_opening_call.display = function(value)
+  if value == 1 then
+    return "Reference Price Origin In Opening Call: Internal (1)"
+  end
+  if value == 2 then
+    return "Reference Price Origin In Opening Call: External (2)"
+  end
+  if value == 3 then
+    return "Reference Price Origin In Opening Call: External Bbo (3)"
+  end
+  if value == 4 then
+    return "Reference Price Origin In Opening Call: Opening Call Price (4)"
+  end
+  if value == 5 then
+    return "Reference Price Origin In Opening Call: Mid Bb Oor Fair Value (5)"
+  end
+  if value == 6 then
+    return "Reference Price Origin In Opening Call: Fair Value (6)"
+  end
+  if value == 7 then
+    return "Reference Price Origin In Opening Call: Future Market Price (7)"
+  end
+  if value == 255 then
+    return "Reference Price Origin In Opening Call: No Value"
+  end
+
+  return "Reference Price Origin In Opening Call: Unknown("..value..")"
+end
+
+-- Dissect: Reference Price Origin In Opening Call
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_opening_call.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_opening_call.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_opening_call.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reference_price_origin_in_opening_call, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Price Origin In Trading Interruption
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_trading_interruption = {}
+
+-- Size: Reference Price Origin In Trading Interruption
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_trading_interruption.size = 1
+
+-- Display: Reference Price Origin In Trading Interruption
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_trading_interruption.display = function(value)
+  if value == 1 then
+    return "Reference Price Origin In Trading Interruption: Internal (1)"
+  end
+  if value == 2 then
+    return "Reference Price Origin In Trading Interruption: External (2)"
+  end
+  if value == 3 then
+    return "Reference Price Origin In Trading Interruption: External Bbo (3)"
+  end
+  if value == 4 then
+    return "Reference Price Origin In Trading Interruption: Opening Call Price (4)"
+  end
+  if value == 5 then
+    return "Reference Price Origin In Trading Interruption: Mid Bb Oor Fair Value (5)"
+  end
+  if value == 6 then
+    return "Reference Price Origin In Trading Interruption: Fair Value (6)"
+  end
+  if value == 7 then
+    return "Reference Price Origin In Trading Interruption: Future Market Price (7)"
+  end
+  if value == 255 then
+    return "Reference Price Origin In Trading Interruption: No Value"
+  end
+
+  return "Reference Price Origin In Trading Interruption: Unknown("..value..")"
+end
+
+-- Dissect: Reference Price Origin In Trading Interruption
+euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_trading_interruption.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_trading_interruption.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_trading_interruption.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reference_price_origin_in_trading_interruption, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reference Spread Table Id
+euronext_optiq_streampro_sbe_v6_65.reference_spread_table_id = {}
+
+-- Size: Reference Spread Table Id
+euronext_optiq_streampro_sbe_v6_65.reference_spread_table_id.size = 2
+
+-- Display: Reference Spread Table Id
+euronext_optiq_streampro_sbe_v6_65.reference_spread_table_id.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Reference Spread Table Id: No Value"
+  end
+
+  return "Reference Spread Table Id: "..value
+end
+
+-- Dissect: Reference Spread Table Id
+euronext_optiq_streampro_sbe_v6_65.reference_spread_table_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.reference_spread_table_id.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.reference_spread_table_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reference_spread_table_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Repo Indicator
+euronext_optiq_streampro_sbe_v6_65.repo_indicator = {}
+
+-- Size: Repo Indicator
+euronext_optiq_streampro_sbe_v6_65.repo_indicator.size = 1
+
+-- Display: Repo Indicator
+euronext_optiq_streampro_sbe_v6_65.repo_indicator.display = function(value)
+  if value == 0 then
+    return "Repo Indicator: Instrneithereligiblefor Sr Dor Loanand Lending Mkt (0)"
+  end
+  if value == 1 then
+    return "Repo Indicator: Instreligiblefor Sr Dandfor Loanand Lending Market (1)"
+  end
+  if value == 2 then
+    return "Repo Indicator: Instreligibleforthe Sr Dlongonly (2)"
+  end
+  if value == 3 then
+    return "Repo Indicator: Instreligiblefor Loanand Lending Mktandfor Sr Dlongonly (3)"
+  end
+  if value == 4 then
+    return "Repo Indicator: Easytoborrow Instreligiblefor Sr Dandfor Loanand Lending Mkt (4)"
+  end
+  if value == 5 then
+    return "Repo Indicator: Instreligibleforthe Loanand Lending Market (5)"
+  end
+  if value == 8 then
+    return "Repo Indicator: Nonsignificant (8)"
+  end
+  if value == 255 then
+    return "Repo Indicator: No Value"
+  end
+
+  return "Repo Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Repo Indicator
+euronext_optiq_streampro_sbe_v6_65.repo_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.repo_indicator.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.repo_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.repo_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Repo Settlement Date
+euronext_optiq_streampro_sbe_v6_65.repo_settlement_date = {}
+
+-- Size: Repo Settlement Date
+euronext_optiq_streampro_sbe_v6_65.repo_settlement_date.size = 2
+
+-- Display: Repo Settlement Date
+euronext_optiq_streampro_sbe_v6_65.repo_settlement_date.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Repo Settlement Date: No Value"
+  end
+
+  return string.format("Repo Settlement Date: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Repo Settlement Date
+euronext_optiq_streampro_sbe_v6_65.repo_settlement_date.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.repo_settlement_date.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.repo_settlement_date.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.repo_settlement_date, range, value, display)
+
+  return offset + length, value
+end
+
+-- Retransmission End Time
+euronext_optiq_streampro_sbe_v6_65.retransmission_end_time = {}
+
+-- Size: Retransmission End Time
+euronext_optiq_streampro_sbe_v6_65.retransmission_end_time.size = 8
+
+-- Dissect: Retransmission End Time
+euronext_optiq_streampro_sbe_v6_65.retransmission_end_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.retransmission_end_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.retransmission_end_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.retransmission_end_time_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Retransmission End Time: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Retransmission Start Time
+euronext_optiq_streampro_sbe_v6_65.retransmission_start_time = {}
+
+-- Size: Retransmission Start Time
+euronext_optiq_streampro_sbe_v6_65.retransmission_start_time.size = 8
+
+-- Dissect: Retransmission Start Time
+euronext_optiq_streampro_sbe_v6_65.retransmission_start_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.retransmission_start_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.retransmission_start_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.retransmission_start_time_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Retransmission Start Time: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Scheduled Event
+euronext_optiq_streampro_sbe_v6_65.scheduled_event = {}
+
+-- Size: Scheduled Event
+euronext_optiq_streampro_sbe_v6_65.scheduled_event.size = 1
+
+-- Display: Scheduled Event
+euronext_optiq_streampro_sbe_v6_65.scheduled_event.display = function(value)
+  if value == 0 then
+    return "Scheduled Event: Cancel Previously Scheduled Event (0)"
+  end
+  if value == 1 then
+    return "Scheduled Event: Reopening (1)"
+  end
+  if value == 3 then
+    return "Scheduled Event: Resumptionoftrading (3)"
+  end
+  if value == 4 then
+    return "Scheduled Event: Closed (4)"
+  end
+  if value == 5 then
+    return "Scheduled Event: Expiry (5)"
+  end
+  if value == 6 then
+    return "Scheduled Event: Wholesale Largein Scale Li Stradesopenextension (6)"
+  end
+  if value == 7 then
+    return "Scheduled Event: Wholesale Basistradesopenextension (7)"
+  end
+  if value == 8 then
+    return "Scheduled Event: Wholesale Against Actualstradesopenextension (8)"
+  end
+  if value == 9 then
+    return "Scheduled Event: Wholesale Largein Scale Li S Packagetradesopenextension (9)"
+  end
+  if value == 10 then
+    return "Scheduled Event: Wholesale Exchange For Swapstradesopenextension (10)"
+  end
+  if value == 11 then
+    return "Scheduled Event: Wholesale Trades Open Extension (11)"
+  end
+  if value == 12 then
+    return "Scheduled Event: Suspension (12)"
+  end
+  if value == 13 then
+    return "Scheduled Event: Collars Normal (13)"
+  end
+  if value == 14 then
+    return "Scheduled Event: Collars Wide (14)"
+  end
+  if value == 15 then
+    return "Scheduled Event: Pre Expiry (15)"
+  end
+  if value == 16 then
+    return "Scheduled Event: Closing Price (16)"
+  end
+  if value == 17 then
+    return "Scheduled Event: Endof Trading (17)"
+  end
+  if value == 18 then
+    return "Scheduled Event: Order Entry Cancel Modify Enabled (18)"
+  end
+  if value == 19 then
+    return "Scheduled Event: Order Entry Cancel Modify Disabled (19)"
+  end
+  if value == 20 then
+    return "Scheduled Event: Order Cancel Only (20)"
+  end
+  if value == 21 then
+    return "Scheduled Event: Restricted Trading (21)"
+  end
+  if value == 255 then
+    return "Scheduled Event: No Value"
+  end
+
+  return "Scheduled Event: Unknown("..value..")"
+end
+
+-- Dissect: Scheduled Event
+euronext_optiq_streampro_sbe_v6_65.scheduled_event.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.scheduled_event.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.scheduled_event.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.scheduled_event, range, value, display)
+
+  return offset + length, value
+end
+
+-- Scheduled Event Time
+euronext_optiq_streampro_sbe_v6_65.scheduled_event_time = {}
+
+-- Size: Scheduled Event Time
+euronext_optiq_streampro_sbe_v6_65.scheduled_event_time.size = 8
+
+-- Dissect: Scheduled Event Time
+euronext_optiq_streampro_sbe_v6_65.scheduled_event_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.scheduled_event_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.scheduled_event_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.scheduled_event_time_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Scheduled Event Time: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Schema Id
+euronext_optiq_streampro_sbe_v6_65.schema_id = {}
+
+-- Size: Schema Id
+euronext_optiq_streampro_sbe_v6_65.schema_id.size = 2
+
+-- Display: Schema Id
+euronext_optiq_streampro_sbe_v6_65.schema_id.display = function(value)
+  if value == 0 then
+    return "Schema Id: Com Euronext Optiq Dd (0)"
+  end
+
+  return "Schema Id: Unknown("..value..")"
+end
+
+-- Dissect: Schema Id
+euronext_optiq_streampro_sbe_v6_65.schema_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.schema_id.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.schema_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.schema_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Session
+euronext_optiq_streampro_sbe_v6_65.session = {}
+
+-- Size: Session
+euronext_optiq_streampro_sbe_v6_65.session.size = 1
+
+-- Display: Session
+euronext_optiq_streampro_sbe_v6_65.session.labels = {
+  [0] = "Session: Session 0 (0)",
+  [1] = "Session: Session 1 (1)",
+  [2] = "Session: Session 2 (2)",
+  [3] = "Session: Session 3 (3)",
+  [4] = "Session: Session 4 (4)",
+  [5] = "Session: Session 5 (5)",
+  [6] = "Session: Session 6 (6)",
+  [7] = "Session: Session 7 (7)",
+  [8] = "Session: Session 8 (8)",
+  [9] = "Session: Session 9 (9)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.session.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.session.labels[value] or "Session: Unknown("..value..")"
+end
+
+-- Dissect: Session
+euronext_optiq_streampro_sbe_v6_65.session.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.session.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.session.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.session, range, value, display)
+
+  return offset + length, value
+end
+
+-- Session Trading Day
+euronext_optiq_streampro_sbe_v6_65.session_trading_day = {}
+
+-- Size: Session Trading Day
+euronext_optiq_streampro_sbe_v6_65.session_trading_day.size = 2
+
+-- Display: Session Trading Day
+euronext_optiq_streampro_sbe_v6_65.session_trading_day.display = function(value)
+  return string.format("Session Trading Day: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Session Trading Day
+euronext_optiq_streampro_sbe_v6_65.session_trading_day.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.session_trading_day.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.session_trading_day.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.session_trading_day, range, value, display)
+
+  return offset + length, value
+end
+
+-- Settlement Date
+euronext_optiq_streampro_sbe_v6_65.settlement_date = {}
+
+-- Size: Settlement Date
+euronext_optiq_streampro_sbe_v6_65.settlement_date.size = 2
+
+-- Display: Settlement Date
+euronext_optiq_streampro_sbe_v6_65.settlement_date.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Settlement Date: No Value"
+  end
+
+  return string.format("Settlement Date: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Settlement Date
+euronext_optiq_streampro_sbe_v6_65.settlement_date.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.settlement_date.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.settlement_date.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.settlement_date, range, value, display)
+
+  return offset + length, value
+end
+
+-- Settlement Delay
+euronext_optiq_streampro_sbe_v6_65.settlement_delay = {}
+
+-- Size: Settlement Delay
+euronext_optiq_streampro_sbe_v6_65.settlement_delay.size = 2
+
+-- Display: Settlement Delay
+euronext_optiq_streampro_sbe_v6_65.settlement_delay.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Settlement Delay: No Value"
+  end
+
+  return "Settlement Delay: "..value
+end
+
+-- Dissect: Settlement Delay
+euronext_optiq_streampro_sbe_v6_65.settlement_delay.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.settlement_delay.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.settlement_delay.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.settlement_delay, range, value, display)
+
+  return offset + length, value
+end
+
+-- Settlement Method
+euronext_optiq_streampro_sbe_v6_65.settlement_method = {}
+
+-- Size: Settlement Method
+euronext_optiq_streampro_sbe_v6_65.settlement_method.size = 1
+
+-- Display: Settlement Method
+euronext_optiq_streampro_sbe_v6_65.settlement_method.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Settlement Method: No Value"
+  end
+
+  return "Settlement Method: "..value
+end
+
+-- Dissect: Settlement Method
+euronext_optiq_streampro_sbe_v6_65.settlement_method.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.settlement_method.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.settlement_method.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.settlement_method, range, value, display)
+
+  return offset + length, value
+end
+
+-- Settlement Tick Size
+euronext_optiq_streampro_sbe_v6_65.settlement_tick_size = {}
+
+-- Size: Settlement Tick Size
+euronext_optiq_streampro_sbe_v6_65.settlement_tick_size.size = 8
+
+-- Display: Settlement Tick Size
+euronext_optiq_streampro_sbe_v6_65.settlement_tick_size.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Settlement Tick Size: No Value"
+  end
+
+  return "Settlement Tick Size: "..value
+end
+
+-- Dissect: Settlement Tick Size
+euronext_optiq_streampro_sbe_v6_65.settlement_tick_size.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.settlement_tick_size.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.settlement_tick_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.settlement_tick_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Snapshot Time
+euronext_optiq_streampro_sbe_v6_65.snapshot_time = {}
+
+-- Size: Snapshot Time
+euronext_optiq_streampro_sbe_v6_65.snapshot_time.size = 8
+
+-- Dissect: Snapshot Time
+euronext_optiq_streampro_sbe_v6_65.snapshot_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.snapshot_time.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_streampro_sbe_v6_65.fields.snapshot_time
+  if euronext_optiq_streampro_sbe_v6_65.timestamp_format == 3 then field = omi_euronext_optiq_streampro_sbe_v6_65.fields.snapshot_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Start Time Vwap
+euronext_optiq_streampro_sbe_v6_65.start_time_vwap = {}
+
+-- Size: Start Time Vwap
+euronext_optiq_streampro_sbe_v6_65.start_time_vwap.size = 4
+
+-- Display: Start Time Vwap
+euronext_optiq_streampro_sbe_v6_65.start_time_vwap.display = function(value)
+  return "Start Time Vwap: "..value
+end
+
+-- Dissect: Start Time Vwap
+euronext_optiq_streampro_sbe_v6_65.start_time_vwap.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.start_time_vwap.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.start_time_vwap.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.start_time_vwap, range, value, display)
+
+  return offset + length, value
+end
+
+-- Stats Update Type
+euronext_optiq_streampro_sbe_v6_65.stats_update_type = {}
+
+-- Size: Stats Update Type
+euronext_optiq_streampro_sbe_v6_65.stats_update_type.size = 1
+
+-- Display: Stats Update Type
+euronext_optiq_streampro_sbe_v6_65.stats_update_type.labels = {
+  [5] = "Stats Update Type: Daily High (5)",
+  [6] = "Stats Update Type: Daily Low (6)",
+  [7] = "Stats Update Type: Yearly High (7)",
+  [8] = "Stats Update Type: Yearly Low (8)",
+  [9] = "Stats Update Type: Lifetime High (9)",
+  [10] = "Stats Update Type: Lifetime Low (10)",
+  [14] = "Stats Update Type: Variation Last Price (14)",
+  [15] = "Stats Update Type: Open Price (15)",
+  [16] = "Stats Update Type: Trade Count (16)",
+  [17] = "Stats Update Type: Last Traded Price (17)",
+  [18] = "Stats Update Type: Percent Variation Previous Close (18)",
+  [19] = "Stats Update Type: Off Book Cumul Qty (19)",
+  [21] = "Stats Update Type: On Book Auction Cumul Qty (21)",
+  [22] = "Stats Update Type: On Book Continuous Cumul Qty (22)",
+  [23] = "Stats Update Type: Onand Off Book Cumul Qty (23)",
+  [24] = "Stats Update Type: Lifetime Contract High (24)",
+  [25] = "Stats Update Type: Lifetime Contract Low (25)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.stats_update_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.stats_update_type.labels[value] or "Stats Update Type: Unknown("..value..")"
+end
+
+-- Dissect: Stats Update Type
+euronext_optiq_streampro_sbe_v6_65.stats_update_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.stats_update_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.stats_update_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.stats_update_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Stats Update Value
+euronext_optiq_streampro_sbe_v6_65.stats_update_value = {}
+
+-- Size: Stats Update Value
+euronext_optiq_streampro_sbe_v6_65.stats_update_value.size = 8
+
+-- Display: Stats Update Value
+euronext_optiq_streampro_sbe_v6_65.stats_update_value.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Stats Update Value: No Value"
+  end
+
+  return "Stats Update Value: "..value
+end
+
+-- Dissect: Stats Update Value
+euronext_optiq_streampro_sbe_v6_65.stats_update_value.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.stats_update_value.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.stats_update_value.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.stats_update_value, range, value, display)
+
+  return offset + length, value
+end
+
+-- Status Reason
+euronext_optiq_streampro_sbe_v6_65.status_reason = {}
+
+-- Size: Status Reason
+euronext_optiq_streampro_sbe_v6_65.status_reason.size = 1
+
+-- Display: Status Reason
+euronext_optiq_streampro_sbe_v6_65.status_reason.display = function(value)
+  if value == 0 then
+    return "Status Reason: Scheduled (0)"
+  end
+  if value == 4 then
+    return "Status Reason: Collars Breach (4)"
+  end
+  if value == 7 then
+    return "Status Reason: Automatic Reopening (7)"
+  end
+  if value == 8 then
+    return "Status Reason: No Liquidity Provider (8)"
+  end
+  if value == 11 then
+    return "Status Reason: Knock Inby Issuer (11)"
+  end
+  if value == 12 then
+    return "Status Reason: Knock Outby Exchange (12)"
+  end
+  if value == 13 then
+    return "Status Reason: Knock Outby Issuer (13)"
+  end
+  if value == 15 then
+    return "Status Reason: Actionby Market Operations (15)"
+  end
+  if value == 16 then
+    return "Status Reason: Waitingfor Tradable State (16)"
+  end
+  if value == 20 then
+    return "Status Reason: New Listing (20)"
+  end
+  if value == 21 then
+    return "Status Reason: Dueto Underlying (21)"
+  end
+  if value == 22 then
+    return "Status Reason: Outsideof L Pquotes (22)"
+  end
+  if value == 23 then
+    return "Status Reason: Technical (23)"
+  end
+  if value == 24 then
+    return "Status Reason: Dueto Leg (24)"
+  end
+  if value == 25 then
+    return "Status Reason: Dueto Main Market (25)"
+  end
+  if value == 255 then
+    return "Status Reason: No Value"
+  end
+
+  return "Status Reason: Unknown("..value..")"
+end
+
+-- Dissect: Status Reason
+euronext_optiq_streampro_sbe_v6_65.status_reason.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.status_reason.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.status_reason.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.status_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-- Strategy Code
+euronext_optiq_streampro_sbe_v6_65.strategy_code = {}
+
+-- Size: Strategy Code
+euronext_optiq_streampro_sbe_v6_65.strategy_code.size = 1
+
+-- Display: Strategy Code
+euronext_optiq_streampro_sbe_v6_65.strategy_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Strategy Code: No Value"
+  end
+
+  if value == "A" then
+    return "Strategy Code: Jelly Roll (A)"
+  end
+  if value == "B" then
+    return "Strategy Code: Butterfly (B)"
+  end
+  if value == "C" then
+    return "Strategy Code: Callor Put Cabinet (C)"
+  end
+  if value == "D" then
+    return "Strategy Code: Spread (D)"
+  end
+  if value == "E" then
+    return "Strategy Code: Calendar Spread (E)"
+  end
+  if value == "F" then
+    return "Strategy Code: Diagonal Calendar Spread (F)"
+  end
+  if value == "G" then
+    return "Strategy Code: Guts (G)"
+  end
+  if value == "H" then
+    return "Strategy Code: Twoby One Ratio Spread (H)"
+  end
+  if value == "I" then
+    return "Strategy Code: Iron Butterfly (I)"
+  end
+  if value == "J" then
+    return "Strategy Code: Combo (J)"
+  end
+  if value == "K" then
+    return "Strategy Code: Strangle (K)"
+  end
+  if value == "L" then
+    return "Strategy Code: Ladder (L)"
+  end
+  if value == "M" then
+    return "Strategy Code: Strip (M)"
+  end
+  if value == "N" then
+    return "Strategy Code: Straddle Calendar Spread (N)"
+  end
+  if value == "O" then
+    return "Strategy Code: Pack (O)"
+  end
+  if value == "P" then
+    return "Strategy Code: Diagonal Straddle Calendar Spread (P)"
+  end
+  if value == "Q" then
+    return "Strategy Code: Simple Inter Commodity Spread (Q)"
+  end
+  if value == "R" then
+    return "Strategy Code: Conversion Reversal (R)"
+  end
+  if value == "S" then
+    return "Strategy Code: Straddle (S)"
+  end
+  if value == "V" then
+    return "Strategy Code: Volatility Trade (V)"
+  end
+  if value == "W" then
+    return "Strategy Code: Condor (W)"
+  end
+  if value == "X" then
+    return "Strategy Code: Box (X)"
+  end
+  if value == "Y" then
+    return "Strategy Code: Bundle (Y)"
+  end
+  if value == "Z" then
+    return "Strategy Code: Reduced Tick Spread (Z)"
+  end
+  if value == "a" then
+    return "Strategy Code: Ladderversus Underlying (a)"
+  end
+  if value == "b" then
+    return "Strategy Code: Butterflyversus Underlying (b)"
+  end
+  if value == "c" then
+    return "Strategy Code: Call Spreadversus Putversus Underlying (c)"
+  end
+  if value == "d" then
+    return "Strategy Code: Callor Put Spreadversus Underlying (d)"
+  end
+  if value == "e" then
+    return "Strategy Code: Callor Put Calendar Spreadversus Underlying (e)"
+  end
+  if value == "f" then
+    return "Strategy Code: Call Put Diagonal Calendar Spreadversus Underlying (f)"
+  end
+  if value == "g" then
+    return "Strategy Code: Gutsversus Underlying (g)"
+  end
+  if value == "h" then
+    return "Strategy Code: Twoby One Callor Put Ratio Spreadversus Underlying (h)"
+  end
+  if value == "i" then
+    return "Strategy Code: Iron Butterflyversus Underlying (i)"
+  end
+  if value == "j" then
+    return "Strategy Code: Comboversus Underlying (j)"
+  end
+  if value == "k" then
+    return "Strategy Code: Strangleversus Underlying (k)"
+  end
+  if value == "m" then
+    return "Strategy Code: Exchangefor Physical (m)"
+  end
+  if value == "n" then
+    return "Strategy Code: Straddle Calendar Spreadversus Underlying (n)"
+  end
+  if value == "p" then
+    return "Strategy Code: Put Spreadversus Callversus Underlying (p)"
+  end
+  if value == "q" then
+    return "Strategy Code: Diagonal Straddle Calendar Spreadversus Underlying (q)"
+  end
+  if value == "r" then
+    return "Strategy Code: Synthetic (r)"
+  end
+  if value == "s" then
+    return "Strategy Code: Straddleversus Underlying (s)"
+  end
+  if value == "t" then
+    return "Strategy Code: Condorversus Underlying (t)"
+  end
+  if value == "u" then
+    return "Strategy Code: Buy Write (u)"
+  end
+  if value == "v" then
+    return "Strategy Code: Iron Condorversus Underlying (v)"
+  end
+  if value == "w" then
+    return "Strategy Code: Iron Condor (w)"
+  end
+  if value == "x" then
+    return "Strategy Code: Call Spreadversus Sella Put (x)"
+  end
+  if value == "y" then
+    return "Strategy Code: Put Spreadversus Sella Call (y)"
+  end
+  if value == "z" then
+    return "Strategy Code: Put Straddleversus Sella Callora Put (z)"
+  end
+  if value == "T" then
+    return "Strategy Code: Ic Sonesidedcombinationsameexpiry (T)"
+  end
+  if value == "U" then
+    return "Strategy Code: Ic Stwosidedcombinationsameexpiry (U)"
+  end
+  if value == "l" then
+    return "Strategy Code: Ratio Inter Contract Spread (l)"
+  end
+  if value == "1" then
+    return "Strategy Code: Call Spreadversus Put Or Put Spreadversus Call (1)"
+  end
+  if value == "2" then
+    return "Strategy Code: Ratio Spread Option (2)"
+  end
+
+  return "Strategy Code: Unknown("..value..")"
+end
+
+-- Dissect: Strategy Code
+euronext_optiq_streampro_sbe_v6_65.strategy_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.strategy_code.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.strategy_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Strike Currency
+euronext_optiq_streampro_sbe_v6_65.strike_currency = {}
+
+-- Size: Strike Currency
+euronext_optiq_streampro_sbe_v6_65.strike_currency.size = 3
+
+-- Display: Strike Currency
+euronext_optiq_streampro_sbe_v6_65.strike_currency.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Strike Currency: No Value"
+  end
+
+  return "Strike Currency: "..value
+end
+
+-- Dissect: Strike Currency
+euronext_optiq_streampro_sbe_v6_65.strike_currency.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.strike_currency.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.strike_currency.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_currency, range, value, display)
+
+  return offset + length, value
+end
+
+-- Strike Currency Indicator
+euronext_optiq_streampro_sbe_v6_65.strike_currency_indicator = {}
+
+-- Size: Strike Currency Indicator
+euronext_optiq_streampro_sbe_v6_65.strike_currency_indicator.size = 1
+
+-- Display: Strike Currency Indicator
+euronext_optiq_streampro_sbe_v6_65.strike_currency_indicator.display = function(value)
+  if value == 0 then
+    return "Strike Currency Indicator: Changeratenotappliedtothestrikeprice (0)"
+  end
+  if value == 1 then
+    return "Strike Currency Indicator: Changerateappliedtothestrikeprice (1)"
+  end
+  if value == 255 then
+    return "Strike Currency Indicator: No Value"
+  end
+
+  return "Strike Currency Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Strike Currency Indicator
+euronext_optiq_streampro_sbe_v6_65.strike_currency_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.strike_currency_indicator.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.strike_currency_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_currency_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Strike Price
+euronext_optiq_streampro_sbe_v6_65.strike_price = {}
+
+-- Size: Strike Price
+euronext_optiq_streampro_sbe_v6_65.strike_price.size = 8
+
+-- Display: Strike Price
+euronext_optiq_streampro_sbe_v6_65.strike_price.display = function(value)
+  -- Check if field has value
+  if value == Int64(0x00000000, 0x80000000) then
+    return "Strike Price: No Value"
+  end
+
+  return "Strike Price: "..value
+end
+
+-- Dissect: Strike Price
+euronext_optiq_streampro_sbe_v6_65.strike_price.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.strike_price.size
+  local range = buffer(offset, length)
+  local value = range:le_int64()
+  local display = euronext_optiq_streampro_sbe_v6_65.strike_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Strike Price Decimals
+euronext_optiq_streampro_sbe_v6_65.strike_price_decimals = {}
+
+-- Size: Strike Price Decimals
+euronext_optiq_streampro_sbe_v6_65.strike_price_decimals.size = 1
+
+-- Display: Strike Price Decimals
+euronext_optiq_streampro_sbe_v6_65.strike_price_decimals.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Strike Price Decimals: No Value"
+  end
+
+  return "Strike Price Decimals: "..value
+end
+
+-- Dissect: Strike Price Decimals
+euronext_optiq_streampro_sbe_v6_65.strike_price_decimals.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.strike_price_decimals.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.strike_price_decimals.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_price_decimals, range, value, display)
+
+  return offset + length, value
+end
+
+-- Strike Price Decimals Ratio
+euronext_optiq_streampro_sbe_v6_65.strike_price_decimals_ratio = {}
+
+-- Size: Strike Price Decimals Ratio
+euronext_optiq_streampro_sbe_v6_65.strike_price_decimals_ratio.size = 1
+
+-- Display: Strike Price Decimals Ratio
+euronext_optiq_streampro_sbe_v6_65.strike_price_decimals_ratio.display = function(value)
+  -- Check if field has value
+  if value == 255 then
+    return "Strike Price Decimals Ratio: No Value"
+  end
+
+  return "Strike Price Decimals Ratio: "..value
+end
+
+-- Dissect: Strike Price Decimals Ratio
+euronext_optiq_streampro_sbe_v6_65.strike_price_decimals_ratio.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.strike_price_decimals_ratio.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.strike_price_decimals_ratio.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strike_price_decimals_ratio, range, value, display)
+
+  return offset + length, value
+end
+
+-- Subsegment
+euronext_optiq_streampro_sbe_v6_65.subsegment = {}
+
+-- Size: Subsegment
+euronext_optiq_streampro_sbe_v6_65.subsegment.size = 1
+
+-- Display: Subsegment
+euronext_optiq_streampro_sbe_v6_65.subsegment.display = function(value)
+  if value == 1 then
+    return "Subsegment: Funds (1)"
+  end
+  if value == 2 then
+    return "Subsegment: Fixed Income (2)"
+  end
+  if value == 3 then
+    return "Subsegment: Bourse De Luxembourg (3)"
+  end
+  if value == 4 then
+    return "Subsegment: Warrantsand Certificates (4)"
+  end
+  if value == 5 then
+    return "Subsegment: Equities France (5)"
+  end
+  if value == 6 then
+    return "Subsegment: Equities Netherlands (6)"
+  end
+  if value == 7 then
+    return "Subsegment: Equities Belgium (7)"
+  end
+  if value == 8 then
+    return "Subsegment: Equities Portugal (8)"
+  end
+  if value == 9 then
+    return "Subsegment: Equities Dublin (9)"
+  end
+  if value == 10 then
+    return "Subsegment: Equities Norway (10)"
+  end
+  if value == 11 then
+    return "Subsegment: Bestof Book (11)"
+  end
+  if value == 12 then
+    return "Subsegment: Fixed Income Nordic Abm (12)"
+  end
+  if value == 13 then
+    return "Subsegment: Euronext Indices (13)"
+  end
+  if value == 14 then
+    return "Subsegment: Euronexti Na Vs (14)"
+  end
+  if value == 15 then
+    return "Subsegment: Euronext Dublin Indices (15)"
+  end
+  if value == 16 then
+    return "Subsegment: Commodity Derivatives (16)"
+  end
+  if value == 17 then
+    return "Subsegment: Currency Derivatives (17)"
+  end
+  if value == 18 then
+    return "Subsegment: Equities Italy (18)"
+  end
+  if value == 19 then
+    return "Subsegment: Equities Tah (19)"
+  end
+  if value == 20 then
+    return "Subsegment: Equity Derivatives France (20)"
+  end
+  if value == 21 then
+    return "Subsegment: Equity Derivatives Netherlands (21)"
+  end
+  if value == 22 then
+    return "Subsegment: Equity Derivatives Other (22)"
+  end
+  if value == 23 then
+    return "Subsegment: Index Options France (23)"
+  end
+  if value == 24 then
+    return "Subsegment: Index Options Netherlands (24)"
+  end
+  if value == 25 then
+    return "Subsegment: Index Derivatives Other (25)"
+  end
+  if value == 26 then
+    return "Subsegment: Index Futures France (26)"
+  end
+  if value == 27 then
+    return "Subsegment: Index Futures Netherlands (27)"
+  end
+  if value == 28 then
+    return "Subsegment: Index Futures Italy (28)"
+  end
+  if value == 29 then
+    return "Subsegment: Apasi Quotes (29)"
+  end
+  if value == 30 then
+    return "Subsegment: Apa Trade Publication (30)"
+  end
+  if value == 31 then
+    return "Subsegment: Best Of Book Funds (31)"
+  end
+  if value == 32 then
+    return "Subsegment: Etf Access (32)"
+  end
+  if value == 33 then
+    return "Subsegment: Block (33)"
+  end
+  if value == 34 then
+    return "Subsegment: Forex (34)"
+  end
+  if value == 35 then
+    return "Subsegment: Irish Bondsand Funds (35)"
+  end
+  if value == 36 then
+    return "Subsegment: Equity Derivatives Italy (36)"
+  end
+  if value == 37 then
+    return "Subsegment: Index Options Italy (37)"
+  end
+  if value == 38 then
+    return "Subsegment: Commodity Energies (38)"
+  end
+  if value == 39 then
+    return "Subsegment: Funds Etf Italy (39)"
+  end
+  if value == 40 then
+    return "Subsegment: Fixed Income Italy (40)"
+  end
+  if value == 41 then
+    return "Subsegment: Warrants Italy (41)"
+  end
+  if value == 42 then
+    return "Subsegment: Fixed Income Etlx (42)"
+  end
+  if value == 43 then
+    return "Subsegment: Warrants Etlx (43)"
+  end
+  if value == 44 then
+    return "Subsegment: Equities Etlx (44)"
+  end
+  if value == 45 then
+    return "Subsegment: Equities Gem (45)"
+  end
+  if value == 46 then
+    return "Subsegment: Equities Ipo France (46)"
+  end
+  if value == 150 then
+    return "Subsegment: Equities Sse (150)"
+  end
+  if value == 255 then
+    return "Subsegment: No Value"
+  end
+
+  return "Subsegment: Unknown("..value..")"
+end
+
+-- Dissect: Subsegment
+euronext_optiq_streampro_sbe_v6_65.subsegment.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.subsegment.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.subsegment.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.subsegment, range, value, display)
+
+  return offset + length, value
+end
+
+-- Symbol Index
+euronext_optiq_streampro_sbe_v6_65.symbol_index = {}
+
+-- Size: Symbol Index
+euronext_optiq_streampro_sbe_v6_65.symbol_index.size = 4
+
+-- Display: Symbol Index
+euronext_optiq_streampro_sbe_v6_65.symbol_index.display = function(value)
+  return "Symbol Index: "..value
+end
+
+-- Dissect: Symbol Index
+euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.symbol_index.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.symbol_index.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.symbol_index, range, value, display)
+
+  return offset + length, value
+end
+
+-- Symbol Index Optional
+euronext_optiq_streampro_sbe_v6_65.symbol_index_optional = {}
+
+-- Size: Symbol Index Optional
+euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.size = 4
+
+-- Display: Symbol Index Optional
+euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.display = function(value)
+  -- Check if field has value
+  if value == 4294967295 then
+    return "Symbol Index Optional: No Value"
+  end
+
+  return "Symbol Index Optional: "..value
+end
+
+-- Dissect: Symbol Index Optional
+euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.symbol_index_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Tax Code
+euronext_optiq_streampro_sbe_v6_65.tax_code = {}
+
+-- Size: Tax Code
+euronext_optiq_streampro_sbe_v6_65.tax_code.size = 1
+
+-- Display: Tax Code
+euronext_optiq_streampro_sbe_v6_65.tax_code.display = function(value)
+  if value == 0 then
+    return "Tax Code: Noteligibleto Pea Thestockhasneverbeena Monorystock (0)"
+  end
+  if value == 3 then
+    return "Tax Code: Eligibleto Pea (3)"
+  end
+  if value == 9 then
+    return "Tax Code: Notprovided (9)"
+  end
+  if value == 255 then
+    return "Tax Code: No Value"
+  end
+
+  return "Tax Code: Unknown("..value..")"
+end
+
+-- Dissect: Tax Code
+euronext_optiq_streampro_sbe_v6_65.tax_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.tax_code.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.tax_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.tax_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Technical Notification Type
+euronext_optiq_streampro_sbe_v6_65.technical_notification_type = {}
+
+-- Size: Technical Notification Type
+euronext_optiq_streampro_sbe_v6_65.technical_notification_type.size = 1
+
+-- Display: Technical Notification Type
+euronext_optiq_streampro_sbe_v6_65.technical_notification_type.labels = {
+  [1] = "Technical Notification Type: Instrument Book Retransmission End (1)",
+  [10] = "Technical Notification Type: Trade Retransmission Start (10)",
+  [11] = "Technical Notification Type: Trade Retransmission End (11)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.technical_notification_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.technical_notification_type.labels[value] or "Technical Notification Type: Unknown("..value..")"
+end
+
+-- Dissect: Technical Notification Type
+euronext_optiq_streampro_sbe_v6_65.technical_notification_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.technical_notification_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.technical_notification_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.technical_notification_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Template Id
+euronext_optiq_streampro_sbe_v6_65.template_id = {}
+
+-- Size: Template Id
+euronext_optiq_streampro_sbe_v6_65.template_id.size = 2
+
+-- Display: Template Id
+euronext_optiq_streampro_sbe_v6_65.template_id.labels = {
+  [1103] = "Template Id: Health Status Message (1103)",
+  [1101] = "Template Id: Start Of Day Message (1101)",
+  [1102] = "Template Id: End Of Day Message (1102)",
+  [1106] = "Template Id: Technical Notification Message (1106)",
+  [1001] = "Template Id: Market Update Message (1001)",
+  [1003] = "Template Id: Price Update Message (1003)",
+  [1004] = "Template Id: Full Trade Information Message (1004)",
+  [1005] = "Template Id: Market Status Change Message (1005)",
+  [1006] = "Template Id: Timetable Message (1006)",
+  [1007] = "Template Id: Standing Data Message (1007)",
+  [1008] = "Template Id: Real Time Index Message (1008)",
+  [1009] = "Template Id: Statistics Message (1009)",
+  [1011] = "Template Id: Index Summary Message (1011)",
+  [1012] = "Template Id: Strategy Standing Data Message (1012)",
+  [1013] = "Template Id: Contract Standing Data Message (1013)",
+  [1014] = "Template Id: Outright Standing Data Message (1014)",
+  [1016] = "Template Id: Lis Package Structure Message (1016)",
+  [2101] = "Template Id: Start Of Snapshot Message (2101)",
+  [2102] = "Template Id: End Of Snapshot Message (2102)",
+  [805] = "Template Id: Channels Configuration Message (805)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.template_id.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.template_id.labels[value] or "Template Id: Unknown("..value..")"
+end
+
+-- Dissect: Template Id
+euronext_optiq_streampro_sbe_v6_65.template_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.template_id.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.template_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.template_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Threshold Lis Post Trade 120mn
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_120mn = {}
+
+-- Size: Threshold Lis Post Trade 120mn
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_120mn.size = 8
+
+-- Display: Threshold Lis Post Trade 120mn
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_120mn.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Threshold Lis Post Trade 120mn: No Value"
+  end
+
+  return "Threshold Lis Post Trade 120mn: "..value
+end
+
+-- Dissect: Threshold Lis Post Trade 120mn
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_120mn.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_120mn.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_120mn.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.threshold_lis_post_trade_120mn, range, value, display)
+
+  return offset + length, value
+end
+
+-- Threshold Lis Post Trade 60mn
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_60mn = {}
+
+-- Size: Threshold Lis Post Trade 60mn
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_60mn.size = 8
+
+-- Display: Threshold Lis Post Trade 60mn
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_60mn.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Threshold Lis Post Trade 60mn: No Value"
+  end
+
+  return "Threshold Lis Post Trade 60mn: "..value
+end
+
+-- Dissect: Threshold Lis Post Trade 60mn
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_60mn.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_60mn.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_60mn.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.threshold_lis_post_trade_60mn, range, value, display)
+
+  return offset + length, value
+end
+
+-- Threshold Lis Post Trade Eod
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_eod = {}
+
+-- Size: Threshold Lis Post Trade Eod
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_eod.size = 8
+
+-- Display: Threshold Lis Post Trade Eod
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_eod.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Threshold Lis Post Trade Eod: No Value"
+  end
+
+  return "Threshold Lis Post Trade Eod: "..value
+end
+
+-- Dissect: Threshold Lis Post Trade Eod
+euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_eod.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_eod.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_eod.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.threshold_lis_post_trade_eod, range, value, display)
+
+  return offset + length, value
+end
+
+-- Tick Size Index Id
+euronext_optiq_streampro_sbe_v6_65.tick_size_index_id = {}
+
+-- Size: Tick Size Index Id
+euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.size = 2
+
+-- Display: Tick Size Index Id
+euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.display = function(value)
+  -- Check if field has value
+  if value == 65535 then
+    return "Tick Size Index Id: No Value"
+  end
+
+  return "Tick Size Index Id: "..value
+end
+
+-- Dissect: Tick Size Index Id
+euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.tick_size_index_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trade Reference
+euronext_optiq_streampro_sbe_v6_65.trade_reference = {}
+
+-- Size: Trade Reference
+euronext_optiq_streampro_sbe_v6_65.trade_reference.size = 30
+
+-- Display: Trade Reference
+euronext_optiq_streampro_sbe_v6_65.trade_reference.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trade Reference: No Value"
+  end
+
+  return "Trade Reference: "..value
+end
+
+-- Dissect: Trade Reference
+euronext_optiq_streampro_sbe_v6_65.trade_reference.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trade_reference.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.trade_reference.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_reference, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trade Type
+euronext_optiq_streampro_sbe_v6_65.trade_type = {}
+
+-- Size: Trade Type
+euronext_optiq_streampro_sbe_v6_65.trade_type.size = 1
+
+-- Display: Trade Type
+euronext_optiq_streampro_sbe_v6_65.trade_type.labels = {
+  [1] = "Trade Type: Conventional Trade (1)",
+  [2] = "Trade Type: Largein Scale Li S Trade (2)",
+  [3] = "Trade Type: Basis Trade (3)",
+  [4] = "Trade Type: Largein Scale Li S Package Trade (4)",
+  [5] = "Trade Type: Guaranteed Cross Trade (5)",
+  [6] = "Trade Type: Against Actual Trade (6)",
+  [7] = "Trade Type: Asset Allocation Trade (7)",
+  [9] = "Trade Type: Exchangefor Swap Trade (9)",
+  [10] = "Trade Type: Exchangefor Physical Trade Cash Leg (10)",
+  [11] = "Trade Type: Strategy Leg Conventional Trade (11)",
+  [12] = "Trade Type: Strategy Leg Largein Scale Li S Trade (12)",
+  [13] = "Trade Type: Strategy Leg Basis Trade (13)",
+  [14] = "Trade Type: Strategy Leg Guaranteed Cross Trade (14)",
+  [15] = "Trade Type: Strategy Leg Against Actual Trade (15)",
+  [16] = "Trade Type: Strategy Leg Asset Allocation Trade (16)",
+  [18] = "Trade Type: Strategy Leg Exchange For Swap Trade (18)",
+  [19] = "Trade Type: Strategy Leg Exchange For Physical Trade (19)",
+  [20] = "Trade Type: Bo B Trade (20)",
+  [22] = "Trade Type: Atom X Trade (22)",
+  [24] = "Trade Type: Trade Cancellation (24)",
+  [25] = "Trade Type: Outof Market Trade (25)",
+  [26] = "Trade Type: Delta Neutral Trade Underlying Cash Leg (26)",
+  [27] = "Trade Type: Market Vwap Operation Trade (27)",
+  [28] = "Trade Type: Euronext Fund Service Trade (28)",
+  [29] = "Trade Type: Secondary Listing Trade (29)",
+  [30] = "Trade Type: Requestfor Cross Trade (30)",
+  [31] = "Trade Type: Requestforcrossstrategy Leg Trade (31)",
+  [32] = "Trade Type: Trade Publication (32)",
+  [33] = "Trade Type: Dark Trade (33)",
+  [34] = "Trade Type: Delta Neutral Trade Underlying Future Leg (34)",
+  [36] = "Trade Type: Total Traded Volume (36)",
+  [37] = "Trade Type: Etfmtfnav Tradepriceinbp (37)",
+  [38] = "Trade Type: Etfmtfnav Dark Tradepriceinbp (38)",
+  [39] = "Trade Type: Guaranteed Cross Negotiateddeal Nliq (39)",
+  [40] = "Trade Type: Guaranteed Cross Negotiateddeal Oilq (40)",
+  [41] = "Trade Type: Largein Scale Trade (41)",
+  [42] = "Trade Type: Largein Scale Tradeinbasispoints (42)",
+  [43] = "Trade Type: Largein Scale Package Tradeinbasispoints (43)",
+  [44] = "Trade Type: Strategy Leg Largein Scale Tradeinbasispoints (44)",
+  [45] = "Trade Type: Trade Reversal (45)",
+  [46] = "Trade Type: Non Standard Settlement (46)",
+  [47] = "Trade Type: Repurchase Agreement Repo (47)",
+  [48] = "Trade Type: Exchange Granted Trade (48)",
+  [49] = "Trade Type: Other (49)",
+  [50] = "Trade Type: Odd Lot (50)",
+  [100] = "Trade Type: Conventional Trade Provisionalprice (100)",
+  [101] = "Trade Type: Largein Scale Li S Trade Provisionalprice (101)",
+  [102] = "Trade Type: Largein Scale Li S Package Trade Provisionalprice (102)",
+  [103] = "Trade Type: Issuing Or Tender Offer Trade (103)",
+  [104] = "Trade Type: Rfq Trade (104)",
+  [105] = "Trade Type: Avd Trade (105)",
+  [106] = "Trade Type: Strategy Leg Conventional Trade Provisionalprice (106)",
+  [107] = "Trade Type: Block Standard Trade (107)",
+  [108] = "Trade Type: Block Nfc Auction Trade (108)",
+  [109] = "Trade Type: Block Historical Trade (109)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.trade_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.trade_type.labels[value] or "Trade Type: Unknown("..value..")"
+end
+
+-- Dissect: Trade Type
+euronext_optiq_streampro_sbe_v6_65.trade_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trade_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.trade_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trade Unique Identifier
+euronext_optiq_streampro_sbe_v6_65.trade_unique_identifier = {}
+
+-- Size: Trade Unique Identifier
+euronext_optiq_streampro_sbe_v6_65.trade_unique_identifier.size = 16
+
+-- Display: Trade Unique Identifier
+euronext_optiq_streampro_sbe_v6_65.trade_unique_identifier.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trade Unique Identifier: No Value"
+  end
+
+  return "Trade Unique Identifier: "..value
+end
+
+-- Dissect: Trade Unique Identifier
+euronext_optiq_streampro_sbe_v6_65.trade_unique_identifier.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trade_unique_identifier.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.trade_unique_identifier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_unique_identifier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Currency
+euronext_optiq_streampro_sbe_v6_65.trading_currency = {}
+
+-- Size: Trading Currency
+euronext_optiq_streampro_sbe_v6_65.trading_currency.size = 3
+
+-- Display: Trading Currency
+euronext_optiq_streampro_sbe_v6_65.trading_currency.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading Currency: No Value"
+  end
+
+  return "Trading Currency: "..value
+end
+
+-- Dissect: Trading Currency
+euronext_optiq_streampro_sbe_v6_65.trading_currency.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_currency.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_currency.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_currency, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Currency Indicator
+euronext_optiq_streampro_sbe_v6_65.trading_currency_indicator = {}
+
+-- Size: Trading Currency Indicator
+euronext_optiq_streampro_sbe_v6_65.trading_currency_indicator.size = 1
+
+-- Display: Trading Currency Indicator
+euronext_optiq_streampro_sbe_v6_65.trading_currency_indicator.display = function(value)
+  if value == 0 then
+    return "Trading Currency Indicator: Changeratenotappliedtothetradedprice (0)"
+  end
+  if value == 1 then
+    return "Trading Currency Indicator: Changerateappliedtothetradedprice (1)"
+  end
+  if value == 255 then
+    return "Trading Currency Indicator: No Value"
+  end
+
+  return "Trading Currency Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Trading Currency Indicator
+euronext_optiq_streampro_sbe_v6_65.trading_currency_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_currency_indicator.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_currency_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_currency_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Currency Optional
+euronext_optiq_streampro_sbe_v6_65.trading_currency_optional = {}
+
+-- Size: Trading Currency Optional
+euronext_optiq_streampro_sbe_v6_65.trading_currency_optional.size = 3
+
+-- Display: Trading Currency Optional
+euronext_optiq_streampro_sbe_v6_65.trading_currency_optional.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading Currency Optional: No Value"
+  end
+
+  return "Trading Currency Optional: "..value
+end
+
+-- Dissect: Trading Currency Optional
+euronext_optiq_streampro_sbe_v6_65.trading_currency_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_currency_optional.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_currency_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_currency_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Date Time
+euronext_optiq_streampro_sbe_v6_65.trading_date_time = {}
+
+-- Size: Trading Date Time
+euronext_optiq_streampro_sbe_v6_65.trading_date_time.size = 27
+
+-- Display: Trading Date Time
+euronext_optiq_streampro_sbe_v6_65.trading_date_time.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading Date Time: No Value"
+  end
+
+  return "Trading Date Time: "..value
+end
+
+-- Dissect: Trading Date Time
+euronext_optiq_streampro_sbe_v6_65.trading_date_time.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_date_time.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_date_time.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_date_time, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Period
+euronext_optiq_streampro_sbe_v6_65.trading_period = {}
+
+-- Size: Trading Period
+euronext_optiq_streampro_sbe_v6_65.trading_period.size = 1
+
+-- Display: Trading Period
+euronext_optiq_streampro_sbe_v6_65.trading_period.labels = {
+  [1] = "Trading Period: Opening (1)",
+  [2] = "Trading Period: Standard (2)",
+  [3] = "Trading Period: Closing (3)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.trading_period.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.trading_period.labels[value] or "Trading Period: Unknown("..value..")"
+end
+
+-- Dissect: Trading Period
+euronext_optiq_streampro_sbe_v6_65.trading_period.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_period.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_period.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_period, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Period Optional
+euronext_optiq_streampro_sbe_v6_65.trading_period_optional = {}
+
+-- Size: Trading Period Optional
+euronext_optiq_streampro_sbe_v6_65.trading_period_optional.size = 1
+
+-- Display: Trading Period Optional
+euronext_optiq_streampro_sbe_v6_65.trading_period_optional.display = function(value)
+  if value == 1 then
+    return "Trading Period Optional: Opening (1)"
+  end
+  if value == 2 then
+    return "Trading Period Optional: Standard (2)"
+  end
+  if value == 3 then
+    return "Trading Period Optional: Closing (3)"
+  end
+  if value == 255 then
+    return "Trading Period Optional: No Value"
+  end
+
+  return "Trading Period Optional: Unknown("..value..")"
+end
+
+-- Dissect: Trading Period Optional
+euronext_optiq_streampro_sbe_v6_65.trading_period_optional.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_period_optional.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_period_optional.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_period_optional, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Policy
+euronext_optiq_streampro_sbe_v6_65.trading_policy = {}
+
+-- Size: Trading Policy
+euronext_optiq_streampro_sbe_v6_65.trading_policy.size = 1
+
+-- Display: Trading Policy
+euronext_optiq_streampro_sbe_v6_65.trading_policy.display = function(value)
+  if value == 1 then
+    return "Trading Policy: Price Explicit Time (1)"
+  end
+  if value == 2 then
+    return "Trading Policy: Price Pro Rata (2)"
+  end
+  if value == 255 then
+    return "Trading Policy: No Value"
+  end
+
+  return "Trading Policy: Unknown("..value..")"
+end
+
+-- Dissect: Trading Policy
+euronext_optiq_streampro_sbe_v6_65.trading_policy.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_policy.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_policy.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_policy, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Side
+euronext_optiq_streampro_sbe_v6_65.trading_side = {}
+
+-- Size: Trading Side
+euronext_optiq_streampro_sbe_v6_65.trading_side.size = 1
+
+-- Display: Trading Side
+euronext_optiq_streampro_sbe_v6_65.trading_side.display = function(value)
+  if value == 1 then
+    return "Trading Side: Bid Only (1)"
+  end
+  if value == 2 then
+    return "Trading Side: Offer Only (2)"
+  end
+  if value == 3 then
+    return "Trading Side: Pako (3)"
+  end
+  if value == 4 then
+    return "Trading Side: Both Sides (4)"
+  end
+  if value == 255 then
+    return "Trading Side: No Value"
+  end
+
+  return "Trading Side: Unknown("..value..")"
+end
+
+-- Dissect: Trading Side
+euronext_optiq_streampro_sbe_v6_65.trading_side.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_side.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_side.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_side, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Unit
+euronext_optiq_streampro_sbe_v6_65.trading_unit = {}
+
+-- Size: Trading Unit
+euronext_optiq_streampro_sbe_v6_65.trading_unit.size = 8
+
+-- Display: Trading Unit
+euronext_optiq_streampro_sbe_v6_65.trading_unit.display = function(value)
+  -- Check if field has value
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    return "Trading Unit: No Value"
+  end
+
+  return "Trading Unit: "..value
+end
+
+-- Dissect: Trading Unit
+euronext_optiq_streampro_sbe_v6_65.trading_unit.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.trading_unit.size
+  local range = buffer(offset, length)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.trading_unit.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_unit, range, value, display)
+
+  return offset + length, value
+end
+
+-- Transaction Type
+euronext_optiq_streampro_sbe_v6_65.transaction_type = {}
+
+-- Size: Transaction Type
+euronext_optiq_streampro_sbe_v6_65.transaction_type.size = 1
+
+-- Display: Transaction Type
+euronext_optiq_streampro_sbe_v6_65.transaction_type.display = function(value)
+  if value == 1 then
+    return "Transaction Type: Plain Vanilla Trade (1)"
+  end
+  if value == 2 then
+    return "Transaction Type: Dark Trade (2)"
+  end
+  if value == 3 then
+    return "Transaction Type: Benchmark Trade (3)"
+  end
+  if value == 4 then
+    return "Transaction Type: Technical Trade (4)"
+  end
+  if value == 5 then
+    return "Transaction Type: Giveup Givein Trade (5)"
+  end
+  if value == 6 then
+    return "Transaction Type: Ex Cumdividend Trade (6)"
+  end
+  if value == 7 then
+    return "Transaction Type: Trade With Condition (7)"
+  end
+  if value == 15 then
+    return "Transaction Type: Summary Report (15)"
+  end
+  if value == 255 then
+    return "Transaction Type: No Value"
+  end
+
+  return "Transaction Type: Unknown("..value..")"
+end
+
+-- Dissect: Transaction Type
+euronext_optiq_streampro_sbe_v6_65.transaction_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.transaction_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.transaction_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.transaction_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Transparency Indicator
+euronext_optiq_streampro_sbe_v6_65.transparency_indicator = {}
+
+-- Size: Transparency Indicator
+euronext_optiq_streampro_sbe_v6_65.transparency_indicator.size = 1
+
+-- Display: Transparency Indicator
+euronext_optiq_streampro_sbe_v6_65.transparency_indicator.display = function(value)
+  if value == 0 then
+    return "Transparency Indicator: Lit Regular Trade (0)"
+  end
+  if value == 1 then
+    return "Transparency Indicator: Dark Tradeand Immediate Publication (1)"
+  end
+  if value == 2 then
+    return "Transparency Indicator: Dark Tradeand Deferred Publication (2)"
+  end
+  if value == 255 then
+    return "Transparency Indicator: No Value"
+  end
+
+  return "Transparency Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Transparency Indicator
+euronext_optiq_streampro_sbe_v6_65.transparency_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.transparency_indicator.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.transparency_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.transparency_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Type Of Corporate Event
+euronext_optiq_streampro_sbe_v6_65.type_of_corporate_event = {}
+
+-- Size: Type Of Corporate Event
+euronext_optiq_streampro_sbe_v6_65.type_of_corporate_event.size = 2
+
+-- Display: Type Of Corporate Event
+euronext_optiq_streampro_sbe_v6_65.type_of_corporate_event.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Type Of Corporate Event: No Value"
+  end
+
+  return "Type Of Corporate Event: "..value
+end
+
+-- Dissect: Type Of Corporate Event
+euronext_optiq_streampro_sbe_v6_65.type_of_corporate_event.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.type_of_corporate_event.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.type_of_corporate_event.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.type_of_corporate_event, range, value, display)
+
+  return offset + length, value
+end
+
+-- Type Of Market Admission
+euronext_optiq_streampro_sbe_v6_65.type_of_market_admission = {}
+
+-- Size: Type Of Market Admission
+euronext_optiq_streampro_sbe_v6_65.type_of_market_admission.size = 1
+
+-- Display: Type Of Market Admission
+euronext_optiq_streampro_sbe_v6_65.type_of_market_admission.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Type Of Market Admission: No Value"
+  end
+
+  if value == "A" then
+    return "Type Of Market Admission: Instrumentstradedontheprimarymarket (A)"
+  end
+  if value == "B" then
+    return "Type Of Market Admission: Instrumentstradedonthesecondarymarket (B)"
+  end
+  if value == "C" then
+    return "Type Of Market Admission: Instrumentstradedonthe New Market (C)"
+  end
+  if value == "D" then
+    return "Type Of Market Admission: Nonregulatedmarketinstrumentstradedonthefreemarket (D)"
+  end
+  if value == "E" then
+    return "Type Of Market Admission: Nonregulatedmarket Alternext (E)"
+  end
+  if value == "F" then
+    return "Type Of Market Admission: Nonlisted (F)"
+  end
+  if value == "G" then
+    return "Type Of Market Admission: Regulated Market Nonequities (G)"
+  end
+  if value == "H" then
+    return "Type Of Market Admission: Regulated Market Equities Segment A (H)"
+  end
+  if value == "I" then
+    return "Type Of Market Admission: Regulated Market Equities Segment B (I)"
+  end
+  if value == "J" then
+    return "Type Of Market Admission: Regulated Market Equities Segment C (J)"
+  end
+  if value == "K" then
+    return "Type Of Market Admission: Regulated Market Allsecurities Special Segment (K)"
+  end
+  if value == "L" then
+    return "Type Of Market Admission: Regulated Market Equities Otherinstruments (L)"
+  end
+  if value == "S" then
+    return "Type Of Market Admission: Opcvmsicom Inonlisted French Investment Funds (S)"
+  end
+  if value == "6" then
+    return "Type Of Market Admission: Off Market (6)"
+  end
+  if value == "7" then
+    return "Type Of Market Admission: Gold Currenciesand Indices (7)"
+  end
+  if value == "9" then
+    return "Type Of Market Admission: Foreign (9)"
+  end
+  if value == 0 then
+    return "Type Of Market Admission: No Value"
+  end
+
+  return "Type Of Market Admission: Unknown("..value..")"
+end
+
+-- Dissect: Type Of Market Admission
+euronext_optiq_streampro_sbe_v6_65.type_of_market_admission.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.type_of_market_admission.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.type_of_market_admission.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.type_of_market_admission, range, value, display)
+
+  return offset + length, value
+end
+
+-- Underlying Derivatives Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.underlying_derivatives_instrument_trading_code = {}
+
+-- Size: Underlying Derivatives Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.underlying_derivatives_instrument_trading_code.size = 18
+
+-- Display: Underlying Derivatives Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.underlying_derivatives_instrument_trading_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying Derivatives Instrument Trading Code: No Value"
+  end
+
+  return "Underlying Derivatives Instrument Trading Code: "..value
+end
+
+-- Dissect: Underlying Derivatives Instrument Trading Code
+euronext_optiq_streampro_sbe_v6_65.underlying_derivatives_instrument_trading_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.underlying_derivatives_instrument_trading_code.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.underlying_derivatives_instrument_trading_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_derivatives_instrument_trading_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Underlying Expiry
+euronext_optiq_streampro_sbe_v6_65.underlying_expiry = {}
+
+-- Size: Underlying Expiry
+euronext_optiq_streampro_sbe_v6_65.underlying_expiry.size = 4
+
+-- Display: Underlying Expiry
+euronext_optiq_streampro_sbe_v6_65.underlying_expiry.display = function(value)
+  -- Check if field has value
+  if value == 4294967295 then
+    return "Underlying Expiry: No Value"
+  end
+
+  return string.format("Underlying Expiry: %s", os.date("!%Y-%m-%d", value * 86400))
+end
+
+-- Dissect: Underlying Expiry
+euronext_optiq_streampro_sbe_v6_65.underlying_expiry.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.underlying_expiry.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.underlying_expiry.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_expiry, range, value, display)
+
+  return offset + length, value
+end
+
+-- Underlying Isin Code
+euronext_optiq_streampro_sbe_v6_65.underlying_isin_code = {}
+
+-- Size: Underlying Isin Code
+euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.size = 12
+
+-- Display: Underlying Isin Code
+euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying Isin Code: No Value"
+  end
+
+  return "Underlying Isin Code: "..value
+end
+
+-- Dissect: Underlying Isin Code
+euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_isin_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Underlying Mic
+euronext_optiq_streampro_sbe_v6_65.underlying_mic = {}
+
+-- Size: Underlying Mic
+euronext_optiq_streampro_sbe_v6_65.underlying_mic.size = 4
+
+-- Display: Underlying Mic
+euronext_optiq_streampro_sbe_v6_65.underlying_mic.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying Mic: No Value"
+  end
+
+  return "Underlying Mic: "..value
+end
+
+-- Dissect: Underlying Mic
+euronext_optiq_streampro_sbe_v6_65.underlying_mic.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.underlying_mic.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.underlying_mic.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_mic, range, value, display)
+
+  return offset + length, value
+end
+
+-- Underlying Subtype
+euronext_optiq_streampro_sbe_v6_65.underlying_subtype = {}
+
+-- Size: Underlying Subtype
+euronext_optiq_streampro_sbe_v6_65.underlying_subtype.size = 1
+
+-- Display: Underlying Subtype
+euronext_optiq_streampro_sbe_v6_65.underlying_subtype.display = function(value)
+  if value == 0 then
+    return "Underlying Subtype: Basket (0)"
+  end
+  if value == 1 then
+    return "Underlying Subtype: Dividend (1)"
+  end
+  if value == 2 then
+    return "Underlying Subtype: Etf (2)"
+  end
+  if value == 3 then
+    return "Underlying Subtype: Share (3)"
+  end
+  if value == 4 then
+    return "Underlying Subtype: Dividend Index (4)"
+  end
+  if value == 5 then
+    return "Underlying Subtype: Equity Index (5)"
+  end
+  if value == 6 then
+    return "Underlying Subtype: Trf Index (6)"
+  end
+  if value == 7 then
+    return "Underlying Subtype: Volatility Index (7)"
+  end
+  if value == 8 then
+    return "Underlying Subtype: Future On Commodities (8)"
+  end
+  if value == 9 then
+    return "Underlying Subtype: Fx Cross Rates (9)"
+  end
+  if value == 10 then
+    return "Underlying Subtype: Fx Emerging Markets (10)"
+  end
+  if value == 11 then
+    return "Underlying Subtype: Fx Majors (11)"
+  end
+  if value == 12 then
+    return "Underlying Subtype: Agricultural (12)"
+  end
+  if value == 13 then
+    return "Underlying Subtype: Environmental (13)"
+  end
+  if value == 14 then
+    return "Underlying Subtype: Freight (14)"
+  end
+  if value == 15 then
+    return "Underlying Subtype: Fertilizer (15)"
+  end
+  if value == 16 then
+    return "Underlying Subtype: Industrialproducts (16)"
+  end
+  if value == 17 then
+    return "Underlying Subtype: Inflation (17)"
+  end
+  if value == 18 then
+    return "Underlying Subtype: Multi Commodity Exotic (18)"
+  end
+  if value == 19 then
+    return "Underlying Subtype: Metals (19)"
+  end
+  if value == 20 then
+    return "Underlying Subtype: Energy (20)"
+  end
+  if value == 21 then
+    return "Underlying Subtype: Officialeconomicstatistics (21)"
+  end
+  if value == 22 then
+    return "Underlying Subtype: Other C 10 (22)"
+  end
+  if value == 23 then
+    return "Underlying Subtype: Other (23)"
+  end
+  if value == 24 then
+    return "Underlying Subtype: Paper (24)"
+  end
+  if value == 25 then
+    return "Underlying Subtype: Polypropylene (25)"
+  end
+  if value == 26 then
+    return "Underlying Subtype: Bonds Basket (26)"
+  end
+  if value == 255 then
+    return "Underlying Subtype: No Value"
+  end
+
+  return "Underlying Subtype: Unknown("..value..")"
+end
+
+-- Dissect: Underlying Subtype
+euronext_optiq_streampro_sbe_v6_65.underlying_subtype.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.underlying_subtype.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.underlying_subtype.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_subtype, range, value, display)
+
+  return offset + length, value
+end
+
+-- Underlying Symbol Index
+euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index = {}
+
+-- Size: Underlying Symbol Index
+euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.size = 4
+
+-- Display: Underlying Symbol Index
+euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.display = function(value)
+  -- Check if field has value
+  if value == 4294967295 then
+    return "Underlying Symbol Index: No Value"
+  end
+
+  return "Underlying Symbol Index: "..value
+end
+
+-- Dissect: Underlying Symbol Index
+euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_symbol_index, range, value, display)
+
+  return offset + length, value
+end
+
+-- Underlying Type
+euronext_optiq_streampro_sbe_v6_65.underlying_type = {}
+
+-- Size: Underlying Type
+euronext_optiq_streampro_sbe_v6_65.underlying_type.size = 1
+
+-- Display: Underlying Type
+euronext_optiq_streampro_sbe_v6_65.underlying_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Underlying Type: No Value"
+  end
+
+  if value == "A" then
+    return "Underlying Type: Basketwith Commodity (A)"
+  end
+  if value == "B" then
+    return "Underlying Type: Basket (B)"
+  end
+  if value == "C" then
+    return "Underlying Type: Commodity (C)"
+  end
+  if value == "D" then
+    return "Underlying Type: Depositary Receipt (D)"
+  end
+  if value == "F" then
+    return "Underlying Type: Future (F)"
+  end
+  if value == "G" then
+    return "Underlying Type: Currency Leveraged Index (G)"
+  end
+  if value == "H" then
+    return "Underlying Type: Other (H)"
+  end
+  if value == "I" then
+    return "Underlying Type: Index (I)"
+  end
+  if value == "J" then
+    return "Underlying Type: Bonds (J)"
+  end
+  if value == "K" then
+    return "Underlying Type: Stock Dividend (K)"
+  end
+  if value == "L" then
+    return "Underlying Type: Leveraged Index (L)"
+  end
+  if value == "N" then
+    return "Underlying Type: Interest Rate (N)"
+  end
+  if value == "O" then
+    return "Underlying Type: Other Derivative (O)"
+  end
+  if value == "P" then
+    return "Underlying Type: Commodity Index (P)"
+  end
+  if value == "Q" then
+    return "Underlying Type: Commodity Leveraged Index (Q)"
+  end
+  if value == "R" then
+    return "Underlying Type: Right (R)"
+  end
+  if value == "S" then
+    return "Underlying Type: Stock (S)"
+  end
+  if value == "T" then
+    return "Underlying Type: Credit (T)"
+  end
+  if value == "U" then
+    return "Underlying Type: Fund (U)"
+  end
+  if value == "V" then
+    return "Underlying Type: Currency (V)"
+  end
+  if value == "W" then
+    return "Underlying Type: Stock Warrant (W)"
+  end
+  if value == "X" then
+    return "Underlying Type: Exchange Rate (X)"
+  end
+  if value == "Z" then
+    return "Underlying Type: Security Leveraged Index (Z)"
+  end
+
+  return "Underlying Type: Unknown("..value..")"
+end
+
+-- Dissect: Underlying Type
+euronext_optiq_streampro_sbe_v6_65.underlying_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.underlying_type.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.underlying_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.underlying_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Update Type
+euronext_optiq_streampro_sbe_v6_65.update_type = {}
+
+-- Size: Update Type
+euronext_optiq_streampro_sbe_v6_65.update_type.size = 1
+
+-- Display: Update Type
+euronext_optiq_streampro_sbe_v6_65.update_type.labels = {
+  [1] = "Update Type: Best Bid (1)",
+  [2] = "Update Type: Best Offer (2)",
+  [3] = "Update Type: New Bid (3)",
+  [4] = "Update Type: New Offer (4)",
+  [5] = "Update Type: Updated Bid (5)",
+  [6] = "Update Type: Updated Offer (6)",
+  [7] = "Update Type: Total Traded Volume (7)",
+  [8] = "Update Type: Implied Bid (8)",
+  [9] = "Update Type: Implied Offer (9)",
+  [10] = "Update Type: Requestfor Quote (10)",
+  [11] = "Update Type: Requestfor Quote Bid (11)",
+  [12] = "Update Type: Requestfor Size (12)",
+  [13] = "Update Type: Requestfor Quote Offer (13)",
+  [14] = "Update Type: High Dynamic Collar (14)",
+  [15] = "Update Type: Low Dynamic Collar (15)",
+  [16] = "Update Type: New Bid Rlp (16)",
+  [17] = "Update Type: New Offer Rlp (17)",
+  [18] = "Update Type: Updated Bid Rlp (18)",
+  [19] = "Update Type: Updated Offer Rlp (19)",
+  [20] = "Update Type: Avd Trade (20)",
+  [24] = "Update Type: Conventional Trade (24)",
+  [25] = "Update Type: Requestfor Cross Rfc Queued (25)",
+  [26] = "Update Type: Requestfor Cross Rfc (26)",
+  [27] = "Update Type: Largein Scale Li S Trade (27)",
+  [28] = "Update Type: Basis Trade (28)",
+  [29] = "Update Type: Largein Scale Li S Package Trade (29)",
+  [30] = "Update Type: Guaranteed Cross Trade (30)",
+  [31] = "Update Type: Against Actual Trade (31)",
+  [32] = "Update Type: Asset Allocation Trade (32)",
+  [34] = "Update Type: Exchangefor Swap Trade (34)",
+  [35] = "Update Type: Dark Trade (35)",
+  [36] = "Update Type: Exchangefor Physical Trade Cash Leg (36)",
+  [37] = "Update Type: Strategy Leg Conventional Trade (37)",
+  [38] = "Update Type: Strategy Leg Largein Scale Li S Trade (38)",
+  [39] = "Update Type: Strategy Leg Basis Trade (39)",
+  [40] = "Update Type: Strategy Leg Guaranteed Cross Trade (40)",
+  [41] = "Update Type: Strategy Leg Against Actual Trade (41)",
+  [42] = "Update Type: Strategy Leg Asset Allocation Trade (42)",
+  [44] = "Update Type: Strategy Leg Exchange For Swap Trade (44)",
+  [45] = "Update Type: Strategy Leg Exchange For Physical Trade (45)",
+  [46] = "Update Type: Bo B Trade (46)",
+  [48] = "Update Type: Atom X Trade (48)",
+  [50] = "Update Type: Trade Cancellation (50)",
+  [51] = "Update Type: Outof Market Trade (51)",
+  [52] = "Update Type: Delta Neutral Trade Underlying Cash Leg (52)",
+  [53] = "Update Type: Delta Neutral Trade Underlying Future Leg (53)",
+  [54] = "Update Type: Euronext Fund Service Trade (54)",
+  [55] = "Update Type: Secondary Listing Trade (55)",
+  [56] = "Update Type: Requestfor Cross Trade (56)",
+  [57] = "Update Type: Requestfor Cross Strategy Leg Trade (57)",
+  [58] = "Update Type: New Bid With Liquidity Provider (58)",
+  [59] = "Update Type: New Offer With Liquidity Provider (59)",
+  [60] = "Update Type: Updated Bid With Liquidity Provider (60)",
+  [61] = "Update Type: Updated Offer With Liquidity Provider (61)",
+  [63] = "Update Type: Low Static Collar (63)",
+  [64] = "Update Type: High Static Collar (64)",
+  [65] = "Update Type: Market Vwap Operation Trade (65)",
+  [66] = "Update Type: Requestfor Size Bid (66)",
+  [67] = "Update Type: Requestfor Size Offer (67)",
+  [70] = "Update Type: Low Lp Collar (70)",
+  [71] = "Update Type: High Lp Collar (71)",
+  [72] = "Update Type: Etfmtfnav Tradepriceinbp (72)",
+  [73] = "Update Type: Etfmtfnav Dark Tradepriceinbp (73)",
+  [74] = "Update Type: New Bidon Wholesale Rfc (74)",
+  [75] = "Update Type: New Offeron Wholesale Rfc (75)",
+  [76] = "Update Type: Updated Bidon Wholesale Rfc (76)",
+  [77] = "Update Type: Updated Offeron Wholesale Rfc (77)",
+  [78] = "Update Type: Clear Wholesale Rfc (78)",
+  [79] = "Update Type: Guaranteed Cross Negotiateddeal Nliq (79)",
+  [80] = "Update Type: Guaranteed Cross Negotiateddeal Oilq (80)",
+  [81] = "Update Type: Largein Scale Trade (81)",
+  [82] = "Update Type: Largein Scale Tradeinbasispoints (82)",
+  [83] = "Update Type: Largein Scale Package Tradeinbasispoints (83)",
+  [84] = "Update Type: Strategy Leg Largein Scale Tradeinbasispoints (84)",
+  [86] = "Update Type: New Bid Rfq Answer (86)",
+  [87] = "Update Type: New Offer Rfq Answer (87)",
+  [88] = "Update Type: Updated Bid Rfq Answer (88)",
+  [89] = "Update Type: Updated Offer Rfq Answer (89)",
+  [90] = "Update Type: Bid Execution Summary (90)",
+  [91] = "Update Type: Aqs Expansion Factor (91)",
+  [92] = "Update Type: Collars Expansion Factor (92)",
+  [93] = "Update Type: Collars Enabled (93)",
+  [94] = "Update Type: Collars Disabled (94)",
+  [95] = "Update Type: Dcrp Inter Month Spread (95)",
+  [96] = "Update Type: Fsp Reference Price (96)",
+  [97] = "Update Type: Offer Execution Summary (97)",
+  [98] = "Update Type: Fsp Triggered (98)",
+  [99] = "Update Type: Mid Point Bbo (99)",
+  [100] = "Update Type: Conventional Trade Provisionalprice (100)",
+  [101] = "Update Type: High Order Price Control Collar (101)",
+  [102] = "Update Type: Low Order Price Control Collar (102)",
+  [103] = "Update Type: Order Price Control Collar Reference Price (103)",
+  [104] = "Update Type: Issuing Or Tender Offer Trade (104)",
+  [105] = "Update Type: Rfq Trade (105)",
+  [106] = "Update Type: Flip Spread (106)",
+  [107] = "Update Type: Flip Reference Price (107)",
+  [108] = "Update Type: Strategy Leg Conventional Trade Provisionalprice (108)",
+  [109] = "Update Type: Block Standard Trade (109)",
+  [110] = "Update Type: Block Nfc Auction Trade (110)",
+  [111] = "Update Type: Block Historical Trade (111)",
+  [252] = "Update Type: Static Collar Reference Price (252)",
+  [253] = "Update Type: Dynamic Collar Reference Price (253)",
+  [254] = "Update Type: Clear Book (254)",
+}
+
+euronext_optiq_streampro_sbe_v6_65.update_type.display = function(value)
+  return euronext_optiq_streampro_sbe_v6_65.update_type.labels[value] or "Update Type: Unknown("..value..")"
+end
+
+-- Dissect: Update Type
+euronext_optiq_streampro_sbe_v6_65.update_type.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.update_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.update_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.update_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Venue
+euronext_optiq_streampro_sbe_v6_65.venue = {}
+
+-- Size: Venue
+euronext_optiq_streampro_sbe_v6_65.venue.size = 11
+
+-- Display: Venue
+euronext_optiq_streampro_sbe_v6_65.venue.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Venue: No Value"
+  end
+
+  return "Venue: "..value
+end
+
+-- Dissect: Venue
+euronext_optiq_streampro_sbe_v6_65.venue.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.venue.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.venue.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.venue, range, value, display)
+
+  return offset + length, value
+end
+
+-- Venueof Publication
+euronext_optiq_streampro_sbe_v6_65.venueof_publication = {}
+
+-- Size: Venueof Publication
+euronext_optiq_streampro_sbe_v6_65.venueof_publication.size = 4
+
+-- Display: Venueof Publication
+euronext_optiq_streampro_sbe_v6_65.venueof_publication.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Venueof Publication: No Value"
+  end
+
+  return "Venueof Publication: "..value
+end
+
+-- Dissect: Venueof Publication
+euronext_optiq_streampro_sbe_v6_65.venueof_publication.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.venueof_publication.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz(ENC_UTF_8)
+  else
+    value = range:string(ENC_UTF_8)
+  end
+
+  local display = euronext_optiq_streampro_sbe_v6_65.venueof_publication.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.venueof_publication, range, value, display)
+
+  return offset + length, value
+end
+
+-- Version
+euronext_optiq_streampro_sbe_v6_65.version = {}
+
+-- Size: Version
+euronext_optiq_streampro_sbe_v6_65.version.size = 2
+
+-- Display: Version
+euronext_optiq_streampro_sbe_v6_65.version.display = function(value)
+  if value == 365 then
+    return "Version: 365"
+  end
+
+  return "Version: Unknown("..value..")"
+end
+
+-- Dissect: Version
+euronext_optiq_streampro_sbe_v6_65.version.dissect = function(buffer, offset, packet, parent)
+  local length = euronext_optiq_streampro_sbe_v6_65.version.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.version.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.version, range, value, display)
+
+  return offset + length, value
+end
+
+
+-----------------------------------------------------------------------
+-- Dissect Euronext Optiq StreamPro Sbe 6.65
+-----------------------------------------------------------------------
+
+-- Channels Configuration Message
+euronext_optiq_streampro_sbe_v6_65.channels_configuration_message = {}
+
+-- Size: Channels Configuration Message
+euronext_optiq_streampro_sbe_v6_65.channels_configuration_message.size =
+  euronext_optiq_streampro_sbe_v6_65.message_name.size + 
+  euronext_optiq_streampro_sbe_v6_65.session_trading_day.size + 
+  euronext_optiq_streampro_sbe_v6_65.kafka_topic_name.size + 
+  euronext_optiq_streampro_sbe_v6_65.kafka_topic_content_label.size + 
+  euronext_optiq_streampro_sbe_v6_65.data_set_family.size + 
+  euronext_optiq_streampro_sbe_v6_65.environment.size + 
+  euronext_optiq_streampro_sbe_v6_65.partition_number.size + 
+  euronext_optiq_streampro_sbe_v6_65.optiq_segment_optional.size + 
+  euronext_optiq_streampro_sbe_v6_65.subsegment.size + 
+  euronext_optiq_streampro_sbe_v6_65.channel_type.size + 
+  euronext_optiq_streampro_sbe_v6_65.emitter_type.size
+
+-- Display: Channels Configuration Message
+euronext_optiq_streampro_sbe_v6_65.channels_configuration_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Channels Configuration Message
+euronext_optiq_streampro_sbe_v6_65.channels_configuration_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Name: char255
+  index, message_name = euronext_optiq_streampro_sbe_v6_65.message_name.dissect(buffer, index, packet, parent)
+
+  -- Session Trading Day: uint16_t
+  index, session_trading_day = euronext_optiq_streampro_sbe_v6_65.session_trading_day.dissect(buffer, index, packet, parent)
+
+  -- Kafka Topic Name: char20
+  index, kafka_topic_name = euronext_optiq_streampro_sbe_v6_65.kafka_topic_name.dissect(buffer, index, packet, parent)
+
+  -- Kafka Topic Content Label: char255
+  index, kafka_topic_content_label = euronext_optiq_streampro_sbe_v6_65.kafka_topic_content_label.dissect(buffer, index, packet, parent)
+
+  -- Data Set Family: char255
+  index, data_set_family = euronext_optiq_streampro_sbe_v6_65.data_set_family.dissect(buffer, index, packet, parent)
+
+  -- Environment: Environment_enum
+  index, environment = euronext_optiq_streampro_sbe_v6_65.environment.dissect(buffer, index, packet, parent)
+
+  -- Partition Number: unsigned_char
+  index, partition_number = euronext_optiq_streampro_sbe_v6_65.partition_number.dissect(buffer, index, packet, parent)
+
+  -- Optiq Segment Optional: OptiqSegment_enum
+  index, optiq_segment_optional = euronext_optiq_streampro_sbe_v6_65.optiq_segment_optional.dissect(buffer, index, packet, parent)
+
+  -- Subsegment: MDGSetOfChannelsID_enum
+  index, subsegment = euronext_optiq_streampro_sbe_v6_65.subsegment.dissect(buffer, index, packet, parent)
+
+  -- Channel Type: ChannelType2_enum
+  index, channel_type = euronext_optiq_streampro_sbe_v6_65.channel_type.dissect(buffer, index, packet, parent)
+
+  -- Emitter Type: EmitterType_enum
+  index, emitter_type = euronext_optiq_streampro_sbe_v6_65.emitter_type.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Channels Configuration Message
+euronext_optiq_streampro_sbe_v6_65.channels_configuration_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.channels_configuration_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.channels_configuration_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.channels_configuration_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.channels_configuration_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- End Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message = {}
+
+-- Size: End Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message.size =
+  euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.size + 
+  euronext_optiq_streampro_sbe_v6_65.snapshot_time.size
+
+-- Display: End Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Last Md Seq Num: uint64_t
+  index, last_md_seq_num = euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Snapshot Time: uint64_t
+  index, snapshot_time = euronext_optiq_streampro_sbe_v6_65.snapshot_time.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: End Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.end_of_snapshot_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Start Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message = {}
+
+-- Size: Start Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message.size =
+  euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.size + 
+  euronext_optiq_streampro_sbe_v6_65.snapshot_time.size
+
+-- Display: Start Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Start Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Last Md Seq Num: uint64_t
+  index, last_md_seq_num = euronext_optiq_streampro_sbe_v6_65.last_md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Snapshot Time: uint64_t
+  index, snapshot_time = euronext_optiq_streampro_sbe_v6_65.snapshot_time.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Start Of Snapshot Message
+euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.start_of_snapshot_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Li S Package Structure Message Package Components Group
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group = {}
+
+-- Size: Li S Package Structure Message Package Components Group
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group.size =
+  euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.size + 
+  euronext_optiq_streampro_sbe_v6_65.leg_ratio.size + 
+  euronext_optiq_streampro_sbe_v6_65.leg_last_px.size + 
+  euronext_optiq_streampro_sbe_v6_65.leg_last_qty.size
+
+-- Display: Li S Package Structure Message Package Components Group
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Li S Package Structure Message Package Components Group
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group.fields = function(buffer, offset, packet, parent, li_s_package_structure_message_package_components_group_index)
+  local index = offset
+
+  -- Implicit Li S Package Structure Message Package Components Group Index
+  if li_s_package_structure_message_package_components_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.li_s_package_structure_message_package_components_group_index, li_s_package_structure_message_package_components_group_index)
+    iteration:set_generated()
+  end
+
+  -- Leg Symbol Index: uint32_t
+  index, leg_symbol_index = euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Leg Ratio: uint32_t
+  index, leg_ratio = euronext_optiq_streampro_sbe_v6_65.leg_ratio.dissect(buffer, index, packet, parent)
+
+  -- Leg Last Px: int64_t
+  index, leg_last_px = euronext_optiq_streampro_sbe_v6_65.leg_last_px.dissect(buffer, index, packet, parent)
+
+  -- Leg Last Qty: uint64_t
+  index, leg_last_qty = euronext_optiq_streampro_sbe_v6_65.leg_last_qty.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Li S Package Structure Message Package Components Group
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group.dissect = function(buffer, offset, packet, parent, li_s_package_structure_message_package_components_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.li_s_package_structure_message_package_components_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group.fields(buffer, offset, packet, parent, li_s_package_structure_message_package_components_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group.fields(buffer, offset, packet, parent, li_s_package_structure_message_package_components_group_index)
+  end
+end
+
+-- Group Size Encoding
+euronext_optiq_streampro_sbe_v6_65.group_size_encoding = {}
+
+-- Size: Group Size Encoding
+euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size =
+  euronext_optiq_streampro_sbe_v6_65.block_length_uint_8.size + 
+  euronext_optiq_streampro_sbe_v6_65.num_in_group.size
+
+-- Display: Group Size Encoding
+euronext_optiq_streampro_sbe_v6_65.group_size_encoding.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Group Size Encoding
+euronext_optiq_streampro_sbe_v6_65.group_size_encoding.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Block Length uint 8: uint8
+  index, block_length_uint_8 = euronext_optiq_streampro_sbe_v6_65.block_length_uint_8.dissect(buffer, index, packet, parent)
+
+  -- Num In Group: uint8
+  index, num_in_group = euronext_optiq_streampro_sbe_v6_65.num_in_group.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Group Size Encoding
+euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.group_size_encoding, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.group_size_encoding.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Li S Package Structure Message Package Components Groups
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups = {}
+
+-- Calculate size of: Li S Package Structure Message Package Components Groups
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local li_s_package_structure_message_package_components_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + li_s_package_structure_message_package_components_group_count * 24
+
+  return index
+end
+
+-- Display: Li S Package Structure Message Package Components Groups
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Li S Package Structure Message Package Components Groups
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Li S Package Structure Message Package Components Group
+  for li_s_package_structure_message_package_components_group_index = 1, num_in_group do
+    index, li_s_package_structure_message_package_components_group = euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_group.dissect(buffer, index, packet, parent, li_s_package_structure_message_package_components_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Li S Package Structure Message Package Components Groups
+euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.li_s_package_structure_message_package_components_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Lis Package Structure Message
+euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message = {}
+
+-- Calculate size of: Lis Package Structure Message
+euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.emm.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.event_time.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strategy_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Lis Package Structure Message
+euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Lis Package Structure Message
+euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Event Time: uint64_t
+  index, event_time = euronext_optiq_streampro_sbe_v6_65.event_time.dissect(buffer, index, packet, parent)
+
+  -- Contract Symbol Index: uint32_t
+  index, contract_symbol_index = euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Mifid Execution Id: char52
+  index, mifid_execution_id = euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.dissect(buffer, index, packet, parent)
+
+  -- Strategy Code: StrategyCode_enum
+  index, strategy_code = euronext_optiq_streampro_sbe_v6_65.strategy_code.dissect(buffer, index, packet, parent)
+
+  -- Li S Package Structure Message Package Components Groups: Struct of 2 fields
+  index, li_s_package_structure_message_package_components_groups = euronext_optiq_streampro_sbe_v6_65.li_s_package_structure_message_package_components_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Lis Package Structure Message
+euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.lis_package_structure_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Outright Standing Data Message Outright Rep Group
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group = {}
+
+-- Size: Outright Standing Data Message Outright Rep Group
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group.size =
+  euronext_optiq_streampro_sbe_v6_65.emm.size
+
+-- Display: Outright Standing Data Message Outright Rep Group
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Outright Standing Data Message Outright Rep Group
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group.fields = function(buffer, offset, packet, parent, outright_standing_data_message_outright_rep_group_index)
+  local index = offset
+
+  -- Implicit Outright Standing Data Message Outright Rep Group Index
+  if outright_standing_data_message_outright_rep_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.outright_standing_data_message_outright_rep_group_index, outright_standing_data_message_outright_rep_group_index)
+    iteration:set_generated()
+  end
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Outright Standing Data Message Outright Rep Group
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group.dissect = function(buffer, offset, packet, parent, outright_standing_data_message_outright_rep_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.outright_standing_data_message_outright_rep_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group.fields(buffer, offset, packet, parent, outright_standing_data_message_outright_rep_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group.fields(buffer, offset, packet, parent, outright_standing_data_message_outright_rep_group_index)
+  end
+end
+
+-- Outright Standing Data Message Outright Rep Groups
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups = {}
+
+-- Calculate size of: Outright Standing Data Message Outright Rep Groups
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local outright_standing_data_message_outright_rep_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + outright_standing_data_message_outright_rep_group_count * 1
+
+  return index
+end
+
+-- Display: Outright Standing Data Message Outright Rep Groups
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Outright Standing Data Message Outright Rep Groups
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Outright Standing Data Message Outright Rep Group
+  for outright_standing_data_message_outright_rep_group_index = 1, num_in_group do
+    index, outright_standing_data_message_outright_rep_group = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_group.dissect(buffer, index, packet, parent, outright_standing_data_message_outright_rep_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Outright Standing Data Message Outright Rep Groups
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.outright_standing_data_message_outright_rep_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Outright Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message = {}
+
+-- Calculate size of: Outright Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.instrument_event_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.isin_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.cfi_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.maturity_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.lot_size.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strike_price.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.last_trading_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.days_to_expiry.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.expiry_cycle_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_derivatives_instrument_trading_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trading_unit.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.lot_multiplier.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.expiration_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Outright Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Outright Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Contract Symbol Index: uint32_t
+  index, contract_symbol_index = euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Instrument Event Date: uint16_t
+  index, instrument_event_date = euronext_optiq_streampro_sbe_v6_65.instrument_event_date.dissect(buffer, index, packet, parent)
+
+  -- Isin Code: char12
+  index, isin_code = euronext_optiq_streampro_sbe_v6_65.isin_code.dissect(buffer, index, packet, parent)
+
+  -- Cfi Optional: char6
+  index, cfi_optional = euronext_optiq_streampro_sbe_v6_65.cfi_optional.dissect(buffer, index, packet, parent)
+
+  -- Maturity Date: char8
+  index, maturity_date = euronext_optiq_streampro_sbe_v6_65.maturity_date.dissect(buffer, index, packet, parent)
+
+  -- Lot Size: uint64_t
+  index, lot_size = euronext_optiq_streampro_sbe_v6_65.lot_size.dissect(buffer, index, packet, parent)
+
+  -- Strike Price: int64_t
+  index, strike_price = euronext_optiq_streampro_sbe_v6_65.strike_price.dissect(buffer, index, packet, parent)
+
+  -- Last Trading Date: uint16_t
+  index, last_trading_date = euronext_optiq_streampro_sbe_v6_65.last_trading_date.dissect(buffer, index, packet, parent)
+
+  -- Days To Expiry: uint16_t
+  index, days_to_expiry = euronext_optiq_streampro_sbe_v6_65.days_to_expiry.dissect(buffer, index, packet, parent)
+
+  -- Derivatives Instrument Trading Code Optional: char18
+  index, derivatives_instrument_trading_code_optional = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code_optional.dissect(buffer, index, packet, parent)
+
+  -- Derivatives Instrument Type: DerivativesInstrumentType_enum
+  index, derivatives_instrument_type = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_type.dissect(buffer, index, packet, parent)
+
+  -- Expiry Cycle Type: ExpiryCycleType_enum
+  index, expiry_cycle_type = euronext_optiq_streampro_sbe_v6_65.expiry_cycle_type.dissect(buffer, index, packet, parent)
+
+  -- Underlying Derivatives Instrument Trading Code: char18
+  index, underlying_derivatives_instrument_trading_code = euronext_optiq_streampro_sbe_v6_65.underlying_derivatives_instrument_trading_code.dissect(buffer, index, packet, parent)
+
+  -- Underlying Symbol Index: uint32_t
+  index, underlying_symbol_index = euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Trading Unit: uint64_t
+  index, trading_unit = euronext_optiq_streampro_sbe_v6_65.trading_unit.dissect(buffer, index, packet, parent)
+
+  -- Lot Multiplier: uint64_t
+  index, lot_multiplier = euronext_optiq_streampro_sbe_v6_65.lot_multiplier.dissect(buffer, index, packet, parent)
+
+  -- Expiration Date: uint16_t
+  index, expiration_date = euronext_optiq_streampro_sbe_v6_65.expiration_date.dissect(buffer, index, packet, parent)
+
+  -- Outright Standing Data Message Outright Rep Groups: Struct of 2 fields
+  index, outright_standing_data_message_outright_rep_groups = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message_outright_rep_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Outright Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.outright_standing_data_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Strategy Authorized
+euronext_optiq_streampro_sbe_v6_65.strategy_authorized = {}
+
+-- Size: Strategy Authorized
+euronext_optiq_streampro_sbe_v6_65.strategy_authorized.size = 8
+
+-- Display: Strategy Authorized
+euronext_optiq_streampro_sbe_v6_65.strategy_authorized.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Jelly Roll flag set?
+  if value:band(0x0000000000000001) ~= UInt64(0) then
+    flags[#flags + 1] = "Jelly Roll"
+  end
+  -- Is Butterfly flag set?
+  if value:band(0x0000000000000002) ~= UInt64(0) then
+    flags[#flags + 1] = "Butterfly"
+  end
+  -- Is Call Or Put Cabinet flag set?
+  if value:band(0x0000000000000004) ~= UInt64(0) then
+    flags[#flags + 1] = "Call Or Put Cabinet"
+  end
+  -- Is Spread flag set?
+  if value:band(0x0000000000000008) ~= UInt64(0) then
+    flags[#flags + 1] = "Spread"
+  end
+  -- Is Calendar Spread flag set?
+  if value:band(0x0000000000000010) ~= UInt64(0) then
+    flags[#flags + 1] = "Calendar Spread"
+  end
+  -- Is Diagonal Calendar Spread flag set?
+  if value:band(0x0000000000000020) ~= UInt64(0) then
+    flags[#flags + 1] = "Diagonal Calendar Spread"
+  end
+  -- Is Guts flag set?
+  if value:band(0x0000000000000040) ~= UInt64(0) then
+    flags[#flags + 1] = "Guts"
+  end
+  -- Is Two By One Ratio Spread flag set?
+  if value:band(0x0000000000000080) ~= UInt64(0) then
+    flags[#flags + 1] = "Two By One Ratio Spread"
+  end
+  -- Is Iron Butterfly flag set?
+  if value:band(0x0000000000000100) ~= UInt64(0) then
+    flags[#flags + 1] = "Iron Butterfly"
+  end
+  -- Is Combo flag set?
+  if value:band(0x0000000000000200) ~= UInt64(0) then
+    flags[#flags + 1] = "Combo"
+  end
+  -- Is Strangle flag set?
+  if value:band(0x0000000000000400) ~= UInt64(0) then
+    flags[#flags + 1] = "Strangle"
+  end
+  -- Is Ladder flag set?
+  if value:band(0x0000000000000800) ~= UInt64(0) then
+    flags[#flags + 1] = "Ladder"
+  end
+  -- Is Strip flag set?
+  if value:band(0x0000000000001000) ~= UInt64(0) then
+    flags[#flags + 1] = "Strip"
+  end
+  -- Is Straddle Calendar Spread flag set?
+  if value:band(0x0000000000002000) ~= UInt64(0) then
+    flags[#flags + 1] = "Straddle Calendar Spread"
+  end
+  -- Is Pack flag set?
+  if value:band(0x0000000000004000) ~= UInt64(0) then
+    flags[#flags + 1] = "Pack"
+  end
+  -- Is Diagonal Straddle Calendar Spread flag set?
+  if value:band(0x0000000000008000) ~= UInt64(0) then
+    flags[#flags + 1] = "Diagonal Straddle Calendar Spread"
+  end
+  -- Is Simple Inter Commodity Spread flag set?
+  if value:band(0x0000000000010000) ~= UInt64(0) then
+    flags[#flags + 1] = "Simple Inter Commodity Spread"
+  end
+  -- Is Conversion Reversal flag set?
+  if value:band(0x0000000000020000) ~= UInt64(0) then
+    flags[#flags + 1] = "Conversion Reversal"
+  end
+  -- Is Straddle flag set?
+  if value:band(0x0000000000040000) ~= UInt64(0) then
+    flags[#flags + 1] = "Straddle"
+  end
+  -- Is Volatility Trade flag set?
+  if value:band(0x0000000000080000) ~= UInt64(0) then
+    flags[#flags + 1] = "Volatility Trade"
+  end
+  -- Is Condor flag set?
+  if value:band(0x0000000000100000) ~= UInt64(0) then
+    flags[#flags + 1] = "Condor"
+  end
+  -- Is Box flag set?
+  if value:band(0x0000000000200000) ~= UInt64(0) then
+    flags[#flags + 1] = "Box"
+  end
+  -- Is Bundle flag set?
+  if value:band(0x0000000000400000) ~= UInt64(0) then
+    flags[#flags + 1] = "Bundle"
+  end
+  -- Is Reduced Tick Spread flag set?
+  if value:band(0x0000000000800000) ~= UInt64(0) then
+    flags[#flags + 1] = "Reduced Tick Spread"
+  end
+  -- Is Ladder Versus Underlying flag set?
+  if value:band(0x0000000001000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Ladder Versus Underlying"
+  end
+  -- Is Butterfly Versus Underlying flag set?
+  if value:band(0x0000000002000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Butterfly Versus Underlying"
+  end
+  -- Is Call Spread Versus Put Versus Underlying flag set?
+  if value:band(0x0000000004000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Call Spread Versus Put Versus Underlying"
+  end
+  -- Is Call Or Put Spread Versus Underlying flag set?
+  if value:band(0x0000000008000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Call Or Put Spread Versus Underlying"
+  end
+  -- Is Call Or Put Calendar Spread Versus Underlying flag set?
+  if value:band(0x0000000010000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Call Or Put Calendar Spread Versus Underlying"
+  end
+  -- Is Call Put Diagonal Calendar Spread Versus Underlying flag set?
+  if value:band(0x0000000020000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Call Put Diagonal Calendar Spread Versus Underlying"
+  end
+  -- Is Guts Versus Underlying flag set?
+  if value:band(0x0000000040000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Guts Versus Underlying"
+  end
+  -- Is Two By One Call Or Put Ratio Spread Versus Underlying flag set?
+  if value:band(0x0000000080000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Two By One Call Or Put Ratio Spread Versus Underlying"
+  end
+  -- Is Iron Butterfly Versus Underlying flag set?
+  if value:band(0x0000000100000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Iron Butterfly Versus Underlying"
+  end
+  -- Is Combo Versus Underlying flag set?
+  if value:band(0x0000000200000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Combo Versus Underlying"
+  end
+  -- Is Strangle Versus Underlying flag set?
+  if value:band(0x0000000400000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Strangle Versus Underlying"
+  end
+  -- Is Exchange For Physical flag set?
+  if value:band(0x0000000800000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Exchange For Physical"
+  end
+  -- Is Straddle Calendar Spread Versus Underlying flag set?
+  if value:band(0x0000001000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Straddle Calendar Spread Versus Underlying"
+  end
+  -- Is Put Spread Versus Call Versus Underlying flag set?
+  if value:band(0x0000002000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Put Spread Versus Call Versus Underlying"
+  end
+  -- Is Diagonal Straddle Calendar Spread Versus Underlying flag set?
+  if value:band(0x0000004000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Diagonal Straddle Calendar Spread Versus Underlying"
+  end
+  -- Is Synthetic flag set?
+  if value:band(0x0000008000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Synthetic"
+  end
+  -- Is Straddle Versus Underlying flag set?
+  if value:band(0x0000010000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Straddle Versus Underlying"
+  end
+  -- Is Condor Versus Underlying flag set?
+  if value:band(0x0000020000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Condor Versus Underlying"
+  end
+  -- Is Buy Write flag set?
+  if value:band(0x0000040000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Buy Write"
+  end
+  -- Is Iron Condor Versus Underlying flag set?
+  if value:band(0x0000080000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Iron Condor Versus Underlying"
+  end
+  -- Is Iron Condor flag set?
+  if value:band(0x0000100000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Iron Condor"
+  end
+  -- Is Call Spread Versus Sell A Put flag set?
+  if value:band(0x0000200000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Call Spread Versus Sell A Put"
+  end
+  -- Is Put Spread Versus Sell A Call flag set?
+  if value:band(0x0000400000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Put Spread Versus Sell A Call"
+  end
+  -- Is Put Straddle Versus Sell A Call Or A Put flag set?
+  if value:band(0x0000800000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Put Straddle Versus Sell A Call Or A Put"
+  end
+  -- Is Ics One Sided Combination Same Expiry flag set?
+  if value:band(0x0001000000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Ics One Sided Combination Same Expiry"
+  end
+  -- Is Ics Two Sided Combination Same Expiry flag set?
+  if value:band(0x0002000000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Ics Two Sided Combination Same Expiry"
+  end
+  -- Is Ratio Inter Contract Spread flag set?
+  if value:band(0x0004000000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Ratio Inter Contract Spread"
+  end
+  -- Is Call Spread Versus Put Or Put Spread Versus Call flag set?
+  if value:band(0x0008000000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Call Spread Versus Put Or Put Spread Versus Call"
+  end
+  -- Is Ratio Spread Option flag set?
+  if value:band(0x0010000000000000) ~= UInt64(0) then
+    flags[#flags + 1] = "Ratio Spread Option"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Strategy Authorized
+euronext_optiq_streampro_sbe_v6_65.strategy_authorized.bits = function(range, value, packet, parent)
+
+  -- Jelly Roll: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.jelly_roll, range, value)
+
+  -- Butterfly: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.butterfly, range, value)
+
+  -- Call Or Put Cabinet: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.call_or_put_cabinet, range, value)
+
+  -- Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.spread, range, value)
+
+  -- Calendar Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.calendar_spread, range, value)
+
+  -- Diagonal Calendar Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.diagonal_calendar_spread, range, value)
+
+  -- Guts: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.guts, range, value)
+
+  -- Two By One Ratio Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.two_by_one_ratio_spread, range, value)
+
+  -- Iron Butterfly: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.iron_butterfly, range, value)
+
+  -- Combo: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.combo, range, value)
+
+  -- Strangle: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strangle, range, value)
+
+  -- Ladder: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.ladder, range, value)
+
+  -- Strip: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strip, range, value)
+
+  -- Straddle Calendar Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.straddle_calendar_spread, range, value)
+
+  -- Pack: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.pack, range, value)
+
+  -- Diagonal Straddle Calendar Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.diagonal_straddle_calendar_spread, range, value)
+
+  -- Simple Inter Commodity Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.simple_inter_commodity_spread, range, value)
+
+  -- Conversion Reversal: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.conversion_reversal, range, value)
+
+  -- Straddle: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.straddle, range, value)
+
+  -- Volatility Trade: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.volatility_trade, range, value)
+
+  -- Condor: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.condor, range, value)
+
+  -- Box: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.box, range, value)
+
+  -- Bundle: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.bundle, range, value)
+
+  -- Reduced Tick Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reduced_tick_spread, range, value)
+
+  -- Ladder Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.ladder_versus_underlying, range, value)
+
+  -- Butterfly Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.butterfly_versus_underlying, range, value)
+
+  -- Call Spread Versus Put Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.call_spread_versus_put_versus_underlying, range, value)
+
+  -- Call Or Put Spread Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.call_or_put_spread_versus_underlying, range, value)
+
+  -- Call Or Put Calendar Spread Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.call_or_put_calendar_spread_versus_underlying, range, value)
+
+  -- Call Put Diagonal Calendar Spread Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.call_put_diagonal_calendar_spread_versus_underlying, range, value)
+
+  -- Guts Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.guts_versus_underlying, range, value)
+
+  -- Two By One Call Or Put Ratio Spread Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.two_by_one_call_or_put_ratio_spread_versus_underlying, range, value)
+
+  -- Iron Butterfly Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.iron_butterfly_versus_underlying, range, value)
+
+  -- Combo Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.combo_versus_underlying, range, value)
+
+  -- Strangle Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strangle_versus_underlying, range, value)
+
+  -- Exchange For Physical: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.exchange_for_physical, range, value)
+
+  -- Straddle Calendar Spread Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.straddle_calendar_spread_versus_underlying, range, value)
+
+  -- Put Spread Versus Call Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.put_spread_versus_call_versus_underlying, range, value)
+
+  -- Diagonal Straddle Calendar Spread Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.diagonal_straddle_calendar_spread_versus_underlying, range, value)
+
+  -- Synthetic: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.synthetic, range, value)
+
+  -- Straddle Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.straddle_versus_underlying, range, value)
+
+  -- Condor Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.condor_versus_underlying, range, value)
+
+  -- Buy Write: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.buy_write, range, value)
+
+  -- Iron Condor Versus Underlying: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.iron_condor_versus_underlying, range, value)
+
+  -- Iron Condor: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.iron_condor, range, value)
+
+  -- Call Spread Versus Sell A Put: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.call_spread_versus_sell_a_put, range, value)
+
+  -- Put Spread Versus Sell A Call: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.put_spread_versus_sell_a_call, range, value)
+
+  -- Put Straddle Versus Sell A Call Or A Put: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.put_straddle_versus_sell_a_call_or_a_put, range, value)
+
+  -- Ics One Sided Combination Same Expiry: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.ics_one_sided_combination_same_expiry, range, value)
+
+  -- Ics Two Sided Combination Same Expiry: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.ics_two_sided_combination_same_expiry, range, value)
+
+  -- Ratio Inter Contract Spread: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.ratio_inter_contract_spread, range, value)
+
+  -- Call Spread Versus Put Or Put Spread Versus Call: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.call_spread_versus_put_or_put_spread_versus_call, range, value)
+
+  -- Ratio Spread Option: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.ratio_spread_option, range, value)
+
+  -- Reserved 54 To 64: 11 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_54_to_64, range, value)
+end
+
+-- Dissect: Strategy Authorized
+euronext_optiq_streampro_sbe_v6_65.strategy_authorized.dissect = function(buffer, offset, packet, parent)
+  local size = euronext_optiq_streampro_sbe_v6_65.strategy_authorized.size
+  local range = buffer(offset, size)
+  local value = range:le_uint64()
+  local display = euronext_optiq_streampro_sbe_v6_65.strategy_authorized.display(range, value, packet, parent)
+  local element = parent:add_le(omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_authorized, range, display)
+
+  if show.structs then
+    euronext_optiq_streampro_sbe_v6_65.strategy_authorized.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Contract Standing Data Message Contract Em M Properties Group
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group = {}
+
+-- Size: Contract Standing Data Message Contract Em M Properties Group
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group.size =
+  euronext_optiq_streampro_sbe_v6_65.emm_optional.size + 
+  euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.size + 
+  euronext_optiq_streampro_sbe_v6_65.pattern_id.size + 
+  euronext_optiq_streampro_sbe_v6_65.lot_size_optional.size + 
+  euronext_optiq_streampro_sbe_v6_65.strategy_authorized.size + 
+  euronext_optiq_streampro_sbe_v6_65.dynamic_collar_logic.size + 
+  euronext_optiq_streampro_sbe_v6_65.collar_max_unhalt_nb.size + 
+  euronext_optiq_streampro_sbe_v6_65.collar_unhalt_delay.size
+
+-- Display: Contract Standing Data Message Contract Em M Properties Group
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Contract Standing Data Message Contract Em M Properties Group
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group.fields = function(buffer, offset, packet, parent, contract_standing_data_message_contract_em_m_properties_group_index)
+  local index = offset
+
+  -- Implicit Contract Standing Data Message Contract Em M Properties Group Index
+  if contract_standing_data_message_contract_em_m_properties_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_standing_data_message_contract_em_m_properties_group_index, contract_standing_data_message_contract_em_m_properties_group_index)
+    iteration:set_generated()
+  end
+
+  -- Emm Optional: EMM_enum
+  index, emm_optional = euronext_optiq_streampro_sbe_v6_65.emm_optional.dissect(buffer, index, packet, parent)
+
+  -- Tick Size Index Id: uint16_t
+  index, tick_size_index_id = euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.dissect(buffer, index, packet, parent)
+
+  -- Pattern Id: uint16_t
+  index, pattern_id = euronext_optiq_streampro_sbe_v6_65.pattern_id.dissect(buffer, index, packet, parent)
+
+  -- Lot Size Optional: uint64_t
+  index, lot_size_optional = euronext_optiq_streampro_sbe_v6_65.lot_size_optional.dissect(buffer, index, packet, parent)
+
+  -- Strategy Authorized: Struct of 54 fields
+  index, strategy_authorized = euronext_optiq_streampro_sbe_v6_65.strategy_authorized.dissect(buffer, index, packet, parent)
+
+  -- Dynamic Collar Logic: DynamicCollarLogic_enum
+  index, dynamic_collar_logic = euronext_optiq_streampro_sbe_v6_65.dynamic_collar_logic.dissect(buffer, index, packet, parent)
+
+  -- Collar Max Unhalt Nb: unsigned_char
+  index, collar_max_unhalt_nb = euronext_optiq_streampro_sbe_v6_65.collar_max_unhalt_nb.dissect(buffer, index, packet, parent)
+
+  -- Collar Unhalt Delay: uint32_t
+  index, collar_unhalt_delay = euronext_optiq_streampro_sbe_v6_65.collar_unhalt_delay.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Contract Standing Data Message Contract Em M Properties Group
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group.dissect = function(buffer, offset, packet, parent, contract_standing_data_message_contract_em_m_properties_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_standing_data_message_contract_em_m_properties_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group.fields(buffer, offset, packet, parent, contract_standing_data_message_contract_em_m_properties_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group.fields(buffer, offset, packet, parent, contract_standing_data_message_contract_em_m_properties_group_index)
+  end
+end
+
+-- Contract Standing Data Message Contract Em M Properties Groups
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups = {}
+
+-- Calculate size of: Contract Standing Data Message Contract Em M Properties Groups
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local contract_standing_data_message_contract_em_m_properties_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + contract_standing_data_message_contract_em_m_properties_group_count * 27
+
+  return index
+end
+
+-- Display: Contract Standing Data Message Contract Em M Properties Groups
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Contract Standing Data Message Contract Em M Properties Groups
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Contract Standing Data Message Contract Em M Properties Group
+  for contract_standing_data_message_contract_em_m_properties_group_index = 1, num_in_group do
+    index, contract_standing_data_message_contract_em_m_properties_group = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_group.dissect(buffer, index, packet, parent, contract_standing_data_message_contract_em_m_properties_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Contract Standing Data Message Contract Em M Properties Groups
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_standing_data_message_contract_em_m_properties_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Mm Protections
+euronext_optiq_streampro_sbe_v6_65.mm_protections = {}
+
+-- Size: Mm Protections
+euronext_optiq_streampro_sbe_v6_65.mm_protections.size = 1
+
+-- Display: Mm Protections
+euronext_optiq_streampro_sbe_v6_65.mm_protections.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Delta flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Delta"
+  end
+  -- Is Volume flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Volume"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Mm Protections
+euronext_optiq_streampro_sbe_v6_65.mm_protections.bits = function(range, value, packet, parent)
+
+  -- Delta: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.delta, range, value)
+
+  -- Volume: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.volume, range, value)
+
+  -- Reserved 3 To 8: 6 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_3_to_8, range, value)
+end
+
+-- Dissect: Mm Protections
+euronext_optiq_streampro_sbe_v6_65.mm_protections.dissect = function(buffer, offset, packet, parent)
+  local size = euronext_optiq_streampro_sbe_v6_65.mm_protections.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.mm_protections.display(range, value, packet, parent)
+  local element = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mm_protections, range, display)
+
+  if show.structs then
+    euronext_optiq_streampro_sbe_v6_65.mm_protections.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Order Type Rules
+euronext_optiq_streampro_sbe_v6_65.order_type_rules = {}
+
+-- Size: Order Type Rules
+euronext_optiq_streampro_sbe_v6_65.order_type_rules.size = 2
+
+-- Display: Order Type Rules
+euronext_optiq_streampro_sbe_v6_65.order_type_rules.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Market flag set?
+  if bit.band(value, 0x0001) ~= 0 then
+    flags[#flags + 1] = "Market"
+  end
+  -- Is Limit flag set?
+  if bit.band(value, 0x0002) ~= 0 then
+    flags[#flags + 1] = "Limit"
+  end
+  -- Is Stop Stop Loss flag set?
+  if bit.band(value, 0x0004) ~= 0 then
+    flags[#flags + 1] = "Stop Stop Loss"
+  end
+  -- Is Stop Limit flag set?
+  if bit.band(value, 0x0008) ~= 0 then
+    flags[#flags + 1] = "Stop Limit"
+  end
+  -- Is Market On Open Moo flag set?
+  if bit.band(value, 0x0010) ~= 0 then
+    flags[#flags + 1] = "Market On Open Moo"
+  end
+  -- Is Trade At Settlement flag set?
+  if bit.band(value, 0x0020) ~= 0 then
+    flags[#flags + 1] = "Trade At Settlement"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Order Type Rules
+euronext_optiq_streampro_sbe_v6_65.order_type_rules.bits = function(range, value, packet, parent)
+
+  -- Market: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market, range, value)
+
+  -- Limit: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.limit, range, value)
+
+  -- Stop Stop Loss: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.stop_stop_loss, range, value)
+
+  -- Stop Limit: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.stop_limit, range, value)
+
+  -- Market On Open Moo: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_on_open_moo, range, value)
+
+  -- Trade At Settlement: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_at_settlement, range, value)
+
+  -- Reserved 7 To 16: 10 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_7_to_16, range, value)
+end
+
+-- Dissect: Order Type Rules
+euronext_optiq_streampro_sbe_v6_65.order_type_rules.dissect = function(buffer, offset, packet, parent)
+  local size = euronext_optiq_streampro_sbe_v6_65.order_type_rules.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.order_type_rules.display(range, value, packet, parent)
+  local element = parent:add_le(omi_euronext_optiq_streampro_sbe_v6_65.fields.order_type_rules, range, display)
+
+  if show.structs then
+    euronext_optiq_streampro_sbe_v6_65.order_type_rules.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Contract Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message = {}
+
+-- Calculate size of: Contract Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.optiq_segment.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.partition_id.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.contract_event_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.exchange_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.exer_style.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.contract_name.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.contract_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.price_decimals_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.quantity_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.amount_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.ratio_decimals_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.main_depositary.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mic.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.country_of_exchange.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.product_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_mic.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_expiry.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.order_type_rules.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.settlement_method.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trading_currency.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strike_price_decimals_ratio.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mm_protections.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.contract_trading_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_subtype.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mother_stock_isin.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.settlement_tick_size.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.edsp_tick_size.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trading_policy.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.reference_spread_table_id.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.derivatives_market_model.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trading_unit.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_opening_call.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_continuous.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_trading_interruption.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.collar_expansion_factor.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifidii_liquid_flag.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.lot_multiplier.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Contract Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Contract Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Optiq Segment: OptiqSegment_enum
+  index, optiq_segment = euronext_optiq_streampro_sbe_v6_65.optiq_segment.dissect(buffer, index, packet, parent)
+
+  -- Partition Id: uint16_t
+  index, partition_id = euronext_optiq_streampro_sbe_v6_65.partition_id.dissect(buffer, index, packet, parent)
+
+  -- Contract Event Date: uint16_t
+  index, contract_event_date = euronext_optiq_streampro_sbe_v6_65.contract_event_date.dissect(buffer, index, packet, parent)
+
+  -- Exchange Code: ExchangeCode_enum
+  index, exchange_code = euronext_optiq_streampro_sbe_v6_65.exchange_code.dissect(buffer, index, packet, parent)
+
+  -- Exer Style: ExerciseStyle_enum
+  index, exer_style = euronext_optiq_streampro_sbe_v6_65.exer_style.dissect(buffer, index, packet, parent)
+
+  -- Contract Name: char60
+  index, contract_name = euronext_optiq_streampro_sbe_v6_65.contract_name.dissect(buffer, index, packet, parent)
+
+  -- Contract Type: ContractType_enum
+  index, contract_type = euronext_optiq_streampro_sbe_v6_65.contract_type.dissect(buffer, index, packet, parent)
+
+  -- Underlying Type: UnderlyingType_enum
+  index, underlying_type = euronext_optiq_streampro_sbe_v6_65.underlying_type.dissect(buffer, index, packet, parent)
+
+  -- Price Decimals Optional: unsigned_char
+  index, price_decimals_optional = euronext_optiq_streampro_sbe_v6_65.price_decimals_optional.dissect(buffer, index, packet, parent)
+
+  -- Quantity Decimals: unsigned_char
+  index, quantity_decimals = euronext_optiq_streampro_sbe_v6_65.quantity_decimals.dissect(buffer, index, packet, parent)
+
+  -- Amount Decimals: unsigned_char
+  index, amount_decimals = euronext_optiq_streampro_sbe_v6_65.amount_decimals.dissect(buffer, index, packet, parent)
+
+  -- Ratio Decimals Optional: unsigned_char
+  index, ratio_decimals_optional = euronext_optiq_streampro_sbe_v6_65.ratio_decimals_optional.dissect(buffer, index, packet, parent)
+
+  -- Main Depositary: char5
+  index, main_depositary = euronext_optiq_streampro_sbe_v6_65.main_depositary.dissect(buffer, index, packet, parent)
+
+  -- Mic: char4
+  index, mic = euronext_optiq_streampro_sbe_v6_65.mic.dissect(buffer, index, packet, parent)
+
+  -- Country Of Exchange: char3
+  index, country_of_exchange = euronext_optiq_streampro_sbe_v6_65.country_of_exchange.dissect(buffer, index, packet, parent)
+
+  -- Product Code: char4
+  index, product_code = euronext_optiq_streampro_sbe_v6_65.product_code.dissect(buffer, index, packet, parent)
+
+  -- Underlying Mic: char4
+  index, underlying_mic = euronext_optiq_streampro_sbe_v6_65.underlying_mic.dissect(buffer, index, packet, parent)
+
+  -- Underlying Isin Code: char12
+  index, underlying_isin_code = euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.dissect(buffer, index, packet, parent)
+
+  -- Underlying Expiry: uint32_t
+  index, underlying_expiry = euronext_optiq_streampro_sbe_v6_65.underlying_expiry.dissect(buffer, index, packet, parent)
+
+  -- Order Type Rules: Struct of 7 fields
+  index, order_type_rules = euronext_optiq_streampro_sbe_v6_65.order_type_rules.dissect(buffer, index, packet, parent)
+
+  -- Settlement Method: char
+  index, settlement_method = euronext_optiq_streampro_sbe_v6_65.settlement_method.dissect(buffer, index, packet, parent)
+
+  -- Trading Currency: char3
+  index, trading_currency = euronext_optiq_streampro_sbe_v6_65.trading_currency.dissect(buffer, index, packet, parent)
+
+  -- Strike Price Decimals Ratio: unsigned_char
+  index, strike_price_decimals_ratio = euronext_optiq_streampro_sbe_v6_65.strike_price_decimals_ratio.dissect(buffer, index, packet, parent)
+
+  -- Mm Protections: Struct of 3 fields
+  index, mm_protections = euronext_optiq_streampro_sbe_v6_65.mm_protections.dissect(buffer, index, packet, parent)
+
+  -- Contract Trading Type: ContractTradingType_enum
+  index, contract_trading_type = euronext_optiq_streampro_sbe_v6_65.contract_trading_type.dissect(buffer, index, packet, parent)
+
+  -- Inst Unit Exp: InstrumentUnitExpression_enum
+  index, inst_unit_exp = euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.dissect(buffer, index, packet, parent)
+
+  -- Underlying Subtype: UnderlyingSubtype_enum
+  index, underlying_subtype = euronext_optiq_streampro_sbe_v6_65.underlying_subtype.dissect(buffer, index, packet, parent)
+
+  -- Mother Stock Isin: char12
+  index, mother_stock_isin = euronext_optiq_streampro_sbe_v6_65.mother_stock_isin.dissect(buffer, index, packet, parent)
+
+  -- Settlement Tick Size: uint64_t
+  index, settlement_tick_size = euronext_optiq_streampro_sbe_v6_65.settlement_tick_size.dissect(buffer, index, packet, parent)
+
+  -- Edsp Tick Size: uint64_t
+  index, edsp_tick_size = euronext_optiq_streampro_sbe_v6_65.edsp_tick_size.dissect(buffer, index, packet, parent)
+
+  -- Underlying Symbol Index: uint32_t
+  index, underlying_symbol_index = euronext_optiq_streampro_sbe_v6_65.underlying_symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Trading Policy: TradingPolicy_enum
+  index, trading_policy = euronext_optiq_streampro_sbe_v6_65.trading_policy.dissect(buffer, index, packet, parent)
+
+  -- Reference Spread Table Id: uint16_t
+  index, reference_spread_table_id = euronext_optiq_streampro_sbe_v6_65.reference_spread_table_id.dissect(buffer, index, packet, parent)
+
+  -- Derivatives Market Model: DerivativesMarketModel_enum
+  index, derivatives_market_model = euronext_optiq_streampro_sbe_v6_65.derivatives_market_model.dissect(buffer, index, packet, parent)
+
+  -- Trading Unit: uint64_t
+  index, trading_unit = euronext_optiq_streampro_sbe_v6_65.trading_unit.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Origin In Opening Call: ReferencePriceOrigin_enum
+  index, reference_price_origin_in_opening_call = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_opening_call.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Origin In Continuous: ReferencePriceOrigin_enum
+  index, reference_price_origin_in_continuous = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_continuous.dissect(buffer, index, packet, parent)
+
+  -- Reference Price Origin In Trading Interruption: ReferencePriceOrigin_enum
+  index, reference_price_origin_in_trading_interruption = euronext_optiq_streampro_sbe_v6_65.reference_price_origin_in_trading_interruption.dissect(buffer, index, packet, parent)
+
+  -- Collar Expansion Factor: unsigned_char
+  index, collar_expansion_factor = euronext_optiq_streampro_sbe_v6_65.collar_expansion_factor.dissect(buffer, index, packet, parent)
+
+  -- Mifidii Liquid Flag: unsigned_char
+  index, mifidii_liquid_flag = euronext_optiq_streampro_sbe_v6_65.mifidii_liquid_flag.dissect(buffer, index, packet, parent)
+
+  -- Pricing Algorithm: PricingAlgorithm_enum
+  index, pricing_algorithm = euronext_optiq_streampro_sbe_v6_65.pricing_algorithm.dissect(buffer, index, packet, parent)
+
+  -- Lot Multiplier: uint64_t
+  index, lot_multiplier = euronext_optiq_streampro_sbe_v6_65.lot_multiplier.dissect(buffer, index, packet, parent)
+
+  -- Contract Standing Data Message Contract Em M Properties Groups: Struct of 2 fields
+  index, contract_standing_data_message_contract_em_m_properties_groups = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message_contract_em_m_properties_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Contract Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.contract_standing_data_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Strategy Standing Data Message Strategy Standing Datarep 1 Group
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group = {}
+
+-- Size: Strategy Standing Data Message Strategy Standing Datarep 1 Group
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group.size =
+  euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.size + 
+  euronext_optiq_streampro_sbe_v6_65.leg_price.size + 
+  euronext_optiq_streampro_sbe_v6_65.leg_ratio.size + 
+  euronext_optiq_streampro_sbe_v6_65.leg_buy_sell.size
+
+-- Display: Strategy Standing Data Message Strategy Standing Datarep 1 Group
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Strategy Standing Data Message Strategy Standing Datarep 1 Group
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group.fields = function(buffer, offset, packet, parent, strategy_standing_data_message_strategy_standing_datarep_1_group_index)
+  local index = offset
+
+  -- Implicit Strategy Standing Data Message Strategy Standing Datarep 1 Group Index
+  if strategy_standing_data_message_strategy_standing_datarep_1_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_standing_data_message_strategy_standing_datarep_1_group_index, strategy_standing_data_message_strategy_standing_datarep_1_group_index)
+    iteration:set_generated()
+  end
+
+  -- Leg Symbol Index: uint32_t
+  index, leg_symbol_index = euronext_optiq_streampro_sbe_v6_65.leg_symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Leg Price: int64_t
+  index, leg_price = euronext_optiq_streampro_sbe_v6_65.leg_price.dissect(buffer, index, packet, parent)
+
+  -- Leg Ratio: uint32_t
+  index, leg_ratio = euronext_optiq_streampro_sbe_v6_65.leg_ratio.dissect(buffer, index, packet, parent)
+
+  -- Leg Buy Sell: LegBuyorSell_enum
+  index, leg_buy_sell = euronext_optiq_streampro_sbe_v6_65.leg_buy_sell.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Strategy Standing Data Message Strategy Standing Datarep 1 Group
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group.dissect = function(buffer, offset, packet, parent, strategy_standing_data_message_strategy_standing_datarep_1_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_standing_data_message_strategy_standing_datarep_1_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group.fields(buffer, offset, packet, parent, strategy_standing_data_message_strategy_standing_datarep_1_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group.fields(buffer, offset, packet, parent, strategy_standing_data_message_strategy_standing_datarep_1_group_index)
+  end
+end
+
+-- Strategy Standing Data Message Strategy Standing Datarep 1 Groups
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups = {}
+
+-- Calculate size of: Strategy Standing Data Message Strategy Standing Datarep 1 Groups
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local strategy_standing_data_message_strategy_standing_datarep_1_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + strategy_standing_data_message_strategy_standing_datarep_1_group_count * 17
+
+  return index
+end
+
+-- Display: Strategy Standing Data Message Strategy Standing Datarep 1 Groups
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Strategy Standing Data Message Strategy Standing Datarep 1 Groups
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Strategy Standing Data Message Strategy Standing Datarep 1 Group
+  for strategy_standing_data_message_strategy_standing_datarep_1_group_index = 1, num_in_group do
+    index, strategy_standing_data_message_strategy_standing_datarep_1_group = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_group.dissect(buffer, index, packet, parent, strategy_standing_data_message_strategy_standing_datarep_1_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Strategy Standing Data Message Strategy Standing Datarep 1 Groups
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_standing_data_message_strategy_standing_datarep_1_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Strategy Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message = {}
+
+-- Calculate size of: Strategy Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.emm.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.exchange_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.maturity_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strategy_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.cfi_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Strategy Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Strategy Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Derivatives Instrument Trading Code: char18
+  index, derivatives_instrument_trading_code = euronext_optiq_streampro_sbe_v6_65.derivatives_instrument_trading_code.dissect(buffer, index, packet, parent)
+
+  -- Exchange Code: ExchangeCode_enum
+  index, exchange_code = euronext_optiq_streampro_sbe_v6_65.exchange_code.dissect(buffer, index, packet, parent)
+
+  -- Maturity Date: char8
+  index, maturity_date = euronext_optiq_streampro_sbe_v6_65.maturity_date.dissect(buffer, index, packet, parent)
+
+  -- Strategy Code: StrategyCode_enum
+  index, strategy_code = euronext_optiq_streampro_sbe_v6_65.strategy_code.dissect(buffer, index, packet, parent)
+
+  -- Contract Symbol Index: uint32_t
+  index, contract_symbol_index = euronext_optiq_streampro_sbe_v6_65.contract_symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Cfi Optional: char6
+  index, cfi_optional = euronext_optiq_streampro_sbe_v6_65.cfi_optional.dissect(buffer, index, packet, parent)
+
+  -- Strategy Standing Data Message Strategy Standing Datarep 1 Groups: Struct of 2 fields
+  index, strategy_standing_data_message_strategy_standing_datarep_1_groups = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message_strategy_standing_datarep_1_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Strategy Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.strategy_standing_data_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Index Summary Message
+euronext_optiq_streampro_sbe_v6_65.index_summary_message = {}
+
+-- Size: Index Summary Message
+euronext_optiq_streampro_sbe_v6_65.index_summary_message.size =
+  euronext_optiq_streampro_sbe_v6_65.md_seq_num.size + 
+  euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size + 
+  euronext_optiq_streampro_sbe_v6_65.emm.size + 
+  euronext_optiq_streampro_sbe_v6_65.event_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.symbol_index.size + 
+  euronext_optiq_streampro_sbe_v6_65.opening_level.size + 
+  euronext_optiq_streampro_sbe_v6_65.opening_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.confirmed_reference_level.size + 
+  euronext_optiq_streampro_sbe_v6_65.confirmed_reference_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.closing_reference_level.size + 
+  euronext_optiq_streampro_sbe_v6_65.closing_reference_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.size + 
+  euronext_optiq_streampro_sbe_v6_65.high_level.size + 
+  euronext_optiq_streampro_sbe_v6_65.high_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.low_level.size + 
+  euronext_optiq_streampro_sbe_v6_65.low_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.liquidation_level.size + 
+  euronext_optiq_streampro_sbe_v6_65.liquidation_time.size
+
+-- Display: Index Summary Message
+euronext_optiq_streampro_sbe_v6_65.index_summary_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Index Summary Message
+euronext_optiq_streampro_sbe_v6_65.index_summary_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Event Time: uint64_t
+  index, event_time = euronext_optiq_streampro_sbe_v6_65.event_time.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Opening Level: int64_t
+  index, opening_level = euronext_optiq_streampro_sbe_v6_65.opening_level.dissect(buffer, index, packet, parent)
+
+  -- Opening Time: uint64_t
+  index, opening_time = euronext_optiq_streampro_sbe_v6_65.opening_time.dissect(buffer, index, packet, parent)
+
+  -- Confirmed Reference Level: int64_t
+  index, confirmed_reference_level = euronext_optiq_streampro_sbe_v6_65.confirmed_reference_level.dissect(buffer, index, packet, parent)
+
+  -- Confirmed Reference Time: uint64_t
+  index, confirmed_reference_time = euronext_optiq_streampro_sbe_v6_65.confirmed_reference_time.dissect(buffer, index, packet, parent)
+
+  -- Closing Reference Level: int64_t
+  index, closing_reference_level = euronext_optiq_streampro_sbe_v6_65.closing_reference_level.dissect(buffer, index, packet, parent)
+
+  -- Closing Reference Time: uint64_t
+  index, closing_reference_time = euronext_optiq_streampro_sbe_v6_65.closing_reference_time.dissect(buffer, index, packet, parent)
+
+  -- Prct Varfrom Prev Close: int64_t
+  index, prct_varfrom_prev_close = euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.dissect(buffer, index, packet, parent)
+
+  -- High Level: int64_t
+  index, high_level = euronext_optiq_streampro_sbe_v6_65.high_level.dissect(buffer, index, packet, parent)
+
+  -- High Time: uint64_t
+  index, high_time = euronext_optiq_streampro_sbe_v6_65.high_time.dissect(buffer, index, packet, parent)
+
+  -- Low Level: int64_t
+  index, low_level = euronext_optiq_streampro_sbe_v6_65.low_level.dissect(buffer, index, packet, parent)
+
+  -- Low Time: uint64_t
+  index, low_time = euronext_optiq_streampro_sbe_v6_65.low_time.dissect(buffer, index, packet, parent)
+
+  -- Liquidation Level: int64_t
+  index, liquidation_level = euronext_optiq_streampro_sbe_v6_65.liquidation_level.dissect(buffer, index, packet, parent)
+
+  -- Liquidation Time: uint64_t
+  index, liquidation_time = euronext_optiq_streampro_sbe_v6_65.liquidation_time.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Index Summary Message
+euronext_optiq_streampro_sbe_v6_65.index_summary_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.index_summary_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.index_summary_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.index_summary_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.index_summary_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Statistics Message New Stats Group
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group = {}
+
+-- Size: Statistics Message New Stats Group
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group.size =
+  euronext_optiq_streampro_sbe_v6_65.stats_update_type.size + 
+  euronext_optiq_streampro_sbe_v6_65.stats_update_value.size
+
+-- Display: Statistics Message New Stats Group
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Statistics Message New Stats Group
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group.fields = function(buffer, offset, packet, parent, statistics_message_new_stats_group_index)
+  local index = offset
+
+  -- Implicit Statistics Message New Stats Group Index
+  if statistics_message_new_stats_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.statistics_message_new_stats_group_index, statistics_message_new_stats_group_index)
+    iteration:set_generated()
+  end
+
+  -- Stats Update Type: StatsUpdateType_enum
+  index, stats_update_type = euronext_optiq_streampro_sbe_v6_65.stats_update_type.dissect(buffer, index, packet, parent)
+
+  -- Stats Update Value: int64_t
+  index, stats_update_value = euronext_optiq_streampro_sbe_v6_65.stats_update_value.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Statistics Message New Stats Group
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group.dissect = function(buffer, offset, packet, parent, statistics_message_new_stats_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.statistics_message_new_stats_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group.fields(buffer, offset, packet, parent, statistics_message_new_stats_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group.fields(buffer, offset, packet, parent, statistics_message_new_stats_group_index)
+  end
+end
+
+-- Statistics Message New Stats Groups
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups = {}
+
+-- Calculate size of: Statistics Message New Stats Groups
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local statistics_message_new_stats_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + statistics_message_new_stats_group_count * 9
+
+  return index
+end
+
+-- Display: Statistics Message New Stats Groups
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Statistics Message New Stats Groups
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Statistics Message New Stats Group
+  for statistics_message_new_stats_group_index = 1, num_in_group do
+    index, statistics_message_new_stats_group = euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_group.dissect(buffer, index, packet, parent, statistics_message_new_stats_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Statistics Message New Stats Groups
+euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.statistics_message_new_stats_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Statistics Message
+euronext_optiq_streampro_sbe_v6_65.statistics_message = {}
+
+-- Calculate size of: Statistics Message
+euronext_optiq_streampro_sbe_v6_65.statistics_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Statistics Message
+euronext_optiq_streampro_sbe_v6_65.statistics_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Statistics Message
+euronext_optiq_streampro_sbe_v6_65.statistics_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Statistics Message New Stats Groups: Struct of 2 fields
+  index, statistics_message_new_stats_groups = euronext_optiq_streampro_sbe_v6_65.statistics_message_new_stats_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Statistics Message
+euronext_optiq_streampro_sbe_v6_65.statistics_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.statistics_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.statistics_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.statistics_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.statistics_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Real Time Index Message
+euronext_optiq_streampro_sbe_v6_65.real_time_index_message = {}
+
+-- Size: Real Time Index Message
+euronext_optiq_streampro_sbe_v6_65.real_time_index_message.size =
+  euronext_optiq_streampro_sbe_v6_65.md_seq_num.size + 
+  euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size + 
+  euronext_optiq_streampro_sbe_v6_65.emm.size + 
+  euronext_optiq_streampro_sbe_v6_65.event_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.symbol_index.size + 
+  euronext_optiq_streampro_sbe_v6_65.index_level.size + 
+  euronext_optiq_streampro_sbe_v6_65.pctg_of_capitalization.size + 
+  euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.size + 
+  euronext_optiq_streampro_sbe_v6_65.num_traded_instruments.size + 
+  euronext_optiq_streampro_sbe_v6_65.index_level_type.size + 
+  euronext_optiq_streampro_sbe_v6_65.index_price_code.size
+
+-- Display: Real Time Index Message
+euronext_optiq_streampro_sbe_v6_65.real_time_index_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Real Time Index Message
+euronext_optiq_streampro_sbe_v6_65.real_time_index_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Event Time: uint64_t
+  index, event_time = euronext_optiq_streampro_sbe_v6_65.event_time.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Index Level: int64_t
+  index, index_level = euronext_optiq_streampro_sbe_v6_65.index_level.dissect(buffer, index, packet, parent)
+
+  -- Pctg Of Capitalization: uint64_t
+  index, pctg_of_capitalization = euronext_optiq_streampro_sbe_v6_65.pctg_of_capitalization.dissect(buffer, index, packet, parent)
+
+  -- Prct Varfrom Prev Close: int64_t
+  index, prct_varfrom_prev_close = euronext_optiq_streampro_sbe_v6_65.prct_varfrom_prev_close.dissect(buffer, index, packet, parent)
+
+  -- Num Traded Instruments: uint16_t
+  index, num_traded_instruments = euronext_optiq_streampro_sbe_v6_65.num_traded_instruments.dissect(buffer, index, packet, parent)
+
+  -- Index Level Type: IndexLevelType_enum
+  index, index_level_type = euronext_optiq_streampro_sbe_v6_65.index_level_type.dissect(buffer, index, packet, parent)
+
+  -- Index Price Code: IndexPriceCode_enum
+  index, index_price_code = euronext_optiq_streampro_sbe_v6_65.index_price_code.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Real Time Index Message
+euronext_optiq_streampro_sbe_v6_65.real_time_index_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.real_time_index_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.real_time_index_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.real_time_index_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.real_time_index_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Standing Data Message Em M Pattern Rep Group
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group = {}
+
+-- Size: Standing Data Message Em M Pattern Rep Group
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group.size =
+  euronext_optiq_streampro_sbe_v6_65.emm.size + 
+  euronext_optiq_streampro_sbe_v6_65.pattern_id.size + 
+  euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.size + 
+  euronext_optiq_streampro_sbe_v6_65.market_model.size + 
+  euronext_optiq_streampro_sbe_v6_65.lot_size_optional.size + 
+  euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.size + 
+  euronext_optiq_streampro_sbe_v6_65.anonymous.size
+
+-- Display: Standing Data Message Em M Pattern Rep Group
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standing Data Message Em M Pattern Rep Group
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group.fields = function(buffer, offset, packet, parent, standing_data_message_em_m_pattern_rep_group_index)
+  local index = offset
+
+  -- Implicit Standing Data Message Em M Pattern Rep Group Index
+  if standing_data_message_em_m_pattern_rep_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.standing_data_message_em_m_pattern_rep_group_index, standing_data_message_em_m_pattern_rep_group_index)
+    iteration:set_generated()
+  end
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Pattern Id: uint16_t
+  index, pattern_id = euronext_optiq_streampro_sbe_v6_65.pattern_id.dissect(buffer, index, packet, parent)
+
+  -- Tick Size Index Id: uint16_t
+  index, tick_size_index_id = euronext_optiq_streampro_sbe_v6_65.tick_size_index_id.dissect(buffer, index, packet, parent)
+
+  -- Market Model: MarketModel_enum
+  index, market_model = euronext_optiq_streampro_sbe_v6_65.market_model.dissect(buffer, index, packet, parent)
+
+  -- Lot Size Optional: uint64_t
+  index, lot_size_optional = euronext_optiq_streampro_sbe_v6_65.lot_size_optional.dissect(buffer, index, packet, parent)
+
+  -- Inst Unit Exp: InstrumentUnitExpression_enum
+  index, inst_unit_exp = euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.dissect(buffer, index, packet, parent)
+
+  -- Anonymous: Anonymous_enum
+  index, anonymous = euronext_optiq_streampro_sbe_v6_65.anonymous.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Standing Data Message Em M Pattern Rep Group
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group.dissect = function(buffer, offset, packet, parent, standing_data_message_em_m_pattern_rep_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.standing_data_message_em_m_pattern_rep_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group.fields(buffer, offset, packet, parent, standing_data_message_em_m_pattern_rep_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group.fields(buffer, offset, packet, parent, standing_data_message_em_m_pattern_rep_group_index)
+  end
+end
+
+-- Standing Data Message Em M Pattern Rep Groups
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups = {}
+
+-- Calculate size of: Standing Data Message Em M Pattern Rep Groups
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local standing_data_message_em_m_pattern_rep_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + standing_data_message_em_m_pattern_rep_group_count * 16
+
+  return index
+end
+
+-- Display: Standing Data Message Em M Pattern Rep Groups
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standing Data Message Em M Pattern Rep Groups
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Standing Data Message Em M Pattern Rep Group
+  for standing_data_message_em_m_pattern_rep_group_index = 1, num_in_group do
+    index, standing_data_message_em_m_pattern_rep_group = euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_group.dissect(buffer, index, packet, parent, standing_data_message_em_m_pattern_rep_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Standing Data Message Em M Pattern Rep Groups
+euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.standing_data_message_em_m_pattern_rep_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.standing_data_message = {}
+
+-- Calculate size of: Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.standing_data_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.symbol_index.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.optiq_segment.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.partition_id.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.full_instrument_name.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.instrument_name.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.instrument_trading_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.instrument_group_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.isin_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.price_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.quantity_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.amount_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.ratio_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.cfi.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.instrument_event_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strike_price.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.dark_eligibility.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.dark_lis_threshold.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.dark_min_quantity.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.date_of_last_trade.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.depositary_list.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.main_depositary.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.first_settlement_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.guarantee_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.icb.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.issuing_country.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.last_adjusted_closing_price.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.lot_size_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.maturity_date_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.maximum_decimals_in_quantity.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mic.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mic_list.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.country_of_exchange_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mnemonic.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_mic.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trading_currency_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.currency_coefficient.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trading_currency_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strike_currency_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.number_instrument_circulating.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.par_value.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.quantity_notation.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.settlement_delay.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strike_currency.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.tax_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.type_of_corporate_event.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.type_of_market_admission.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.repo_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.issue_price.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.nominal_currency.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.issue_price_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.strike_price_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.liquid_instrument_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.icb_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_60mn.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_120mn.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_eod.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.long_mnemonic.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.max_order_amount_call.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.max_order_amount_continuous.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.max_order_quantity_call.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.max_order_quantity_continuous.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.pool_factor.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.standing_data_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.standing_data_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Optiq Segment: OptiqSegment_enum
+  index, optiq_segment = euronext_optiq_streampro_sbe_v6_65.optiq_segment.dissect(buffer, index, packet, parent)
+
+  -- Partition Id: uint16_t
+  index, partition_id = euronext_optiq_streampro_sbe_v6_65.partition_id.dissect(buffer, index, packet, parent)
+
+  -- Full Instrument Name: char102
+  index, full_instrument_name = euronext_optiq_streampro_sbe_v6_65.full_instrument_name.dissect(buffer, index, packet, parent)
+
+  -- Instrument Name: char18
+  index, instrument_name = euronext_optiq_streampro_sbe_v6_65.instrument_name.dissect(buffer, index, packet, parent)
+
+  -- Instrument Trading Code: char15
+  index, instrument_trading_code = euronext_optiq_streampro_sbe_v6_65.instrument_trading_code.dissect(buffer, index, packet, parent)
+
+  -- Instrument Group Code: char2
+  index, instrument_group_code = euronext_optiq_streampro_sbe_v6_65.instrument_group_code.dissect(buffer, index, packet, parent)
+
+  -- Isin Code: char12
+  index, isin_code = euronext_optiq_streampro_sbe_v6_65.isin_code.dissect(buffer, index, packet, parent)
+
+  -- Price Decimals: unsigned_char
+  index, price_decimals = euronext_optiq_streampro_sbe_v6_65.price_decimals.dissect(buffer, index, packet, parent)
+
+  -- Quantity Decimals: unsigned_char
+  index, quantity_decimals = euronext_optiq_streampro_sbe_v6_65.quantity_decimals.dissect(buffer, index, packet, parent)
+
+  -- Amount Decimals: unsigned_char
+  index, amount_decimals = euronext_optiq_streampro_sbe_v6_65.amount_decimals.dissect(buffer, index, packet, parent)
+
+  -- Ratio Decimals: unsigned_char
+  index, ratio_decimals = euronext_optiq_streampro_sbe_v6_65.ratio_decimals.dissect(buffer, index, packet, parent)
+
+  -- Cfi: char6
+  index, cfi = euronext_optiq_streampro_sbe_v6_65.cfi.dissect(buffer, index, packet, parent)
+
+  -- Instrument Event Date: uint16_t
+  index, instrument_event_date = euronext_optiq_streampro_sbe_v6_65.instrument_event_date.dissect(buffer, index, packet, parent)
+
+  -- Strike Price: int64_t
+  index, strike_price = euronext_optiq_streampro_sbe_v6_65.strike_price.dissect(buffer, index, packet, parent)
+
+  -- Dark Eligibility: unsigned_char
+  index, dark_eligibility = euronext_optiq_streampro_sbe_v6_65.dark_eligibility.dissect(buffer, index, packet, parent)
+
+  -- Dark Lis Threshold: uint64_t
+  index, dark_lis_threshold = euronext_optiq_streampro_sbe_v6_65.dark_lis_threshold.dissect(buffer, index, packet, parent)
+
+  -- Dark Min Quantity: uint32_t
+  index, dark_min_quantity = euronext_optiq_streampro_sbe_v6_65.dark_min_quantity.dissect(buffer, index, packet, parent)
+
+  -- Date Of Last Trade: uint16_t
+  index, date_of_last_trade = euronext_optiq_streampro_sbe_v6_65.date_of_last_trade.dissect(buffer, index, packet, parent)
+
+  -- Depositary List: char20
+  index, depositary_list = euronext_optiq_streampro_sbe_v6_65.depositary_list.dissect(buffer, index, packet, parent)
+
+  -- Main Depositary: char5
+  index, main_depositary = euronext_optiq_streampro_sbe_v6_65.main_depositary.dissect(buffer, index, packet, parent)
+
+  -- First Settlement Date: uint16_t
+  index, first_settlement_date = euronext_optiq_streampro_sbe_v6_65.first_settlement_date.dissect(buffer, index, packet, parent)
+
+  -- Guarantee Indicator: GuaranteeIndicator_enum
+  index, guarantee_indicator = euronext_optiq_streampro_sbe_v6_65.guarantee_indicator.dissect(buffer, index, packet, parent)
+
+  -- Icb: char16
+  index, icb = euronext_optiq_streampro_sbe_v6_65.icb.dissect(buffer, index, packet, parent)
+
+  -- Issuing Country: char3
+  index, issuing_country = euronext_optiq_streampro_sbe_v6_65.issuing_country.dissect(buffer, index, packet, parent)
+
+  -- Last Adjusted Closing Price: int64_t
+  index, last_adjusted_closing_price = euronext_optiq_streampro_sbe_v6_65.last_adjusted_closing_price.dissect(buffer, index, packet, parent)
+
+  -- Lot Size Optional: uint64_t
+  index, lot_size_optional = euronext_optiq_streampro_sbe_v6_65.lot_size_optional.dissect(buffer, index, packet, parent)
+
+  -- Maturity Date Optional: char8
+  index, maturity_date_optional = euronext_optiq_streampro_sbe_v6_65.maturity_date_optional.dissect(buffer, index, packet, parent)
+
+  -- Maximum Decimals In Quantity: unsigned_char
+  index, maximum_decimals_in_quantity = euronext_optiq_streampro_sbe_v6_65.maximum_decimals_in_quantity.dissect(buffer, index, packet, parent)
+
+  -- Mic: char4
+  index, mic = euronext_optiq_streampro_sbe_v6_65.mic.dissect(buffer, index, packet, parent)
+
+  -- Mic List: char20
+  index, mic_list = euronext_optiq_streampro_sbe_v6_65.mic_list.dissect(buffer, index, packet, parent)
+
+  -- Country Of Exchange Optional: char3
+  index, country_of_exchange_optional = euronext_optiq_streampro_sbe_v6_65.country_of_exchange_optional.dissect(buffer, index, packet, parent)
+
+  -- Mnemonic: char5
+  index, mnemonic = euronext_optiq_streampro_sbe_v6_65.mnemonic.dissect(buffer, index, packet, parent)
+
+  -- Underlying Mic: char4
+  index, underlying_mic = euronext_optiq_streampro_sbe_v6_65.underlying_mic.dissect(buffer, index, packet, parent)
+
+  -- Underlying Isin Code: char12
+  index, underlying_isin_code = euronext_optiq_streampro_sbe_v6_65.underlying_isin_code.dissect(buffer, index, packet, parent)
+
+  -- Trading Currency Optional: char3
+  index, trading_currency_optional = euronext_optiq_streampro_sbe_v6_65.trading_currency_optional.dissect(buffer, index, packet, parent)
+
+  -- Currency Coefficient: uint32_t
+  index, currency_coefficient = euronext_optiq_streampro_sbe_v6_65.currency_coefficient.dissect(buffer, index, packet, parent)
+
+  -- Trading Currency Indicator: TradingCurrencyIndicator_enum
+  index, trading_currency_indicator = euronext_optiq_streampro_sbe_v6_65.trading_currency_indicator.dissect(buffer, index, packet, parent)
+
+  -- Strike Currency Indicator: StrikeCurrencyIndicator_enum
+  index, strike_currency_indicator = euronext_optiq_streampro_sbe_v6_65.strike_currency_indicator.dissect(buffer, index, packet, parent)
+
+  -- Number Instrument Circulating: uint64_t
+  index, number_instrument_circulating = euronext_optiq_streampro_sbe_v6_65.number_instrument_circulating.dissect(buffer, index, packet, parent)
+
+  -- Par Value: uint64_t
+  index, par_value = euronext_optiq_streampro_sbe_v6_65.par_value.dissect(buffer, index, packet, parent)
+
+  -- Quantity Notation: char3
+  index, quantity_notation = euronext_optiq_streampro_sbe_v6_65.quantity_notation.dissect(buffer, index, packet, parent)
+
+  -- Inst Unit Exp: InstrumentUnitExpression_enum
+  index, inst_unit_exp = euronext_optiq_streampro_sbe_v6_65.inst_unit_exp.dissect(buffer, index, packet, parent)
+
+  -- Settlement Delay: char2
+  index, settlement_delay = euronext_optiq_streampro_sbe_v6_65.settlement_delay.dissect(buffer, index, packet, parent)
+
+  -- Strike Currency: char3
+  index, strike_currency = euronext_optiq_streampro_sbe_v6_65.strike_currency.dissect(buffer, index, packet, parent)
+
+  -- Tax Code: TaxCode_enum
+  index, tax_code = euronext_optiq_streampro_sbe_v6_65.tax_code.dissect(buffer, index, packet, parent)
+
+  -- Type Of Corporate Event: char2
+  index, type_of_corporate_event = euronext_optiq_streampro_sbe_v6_65.type_of_corporate_event.dissect(buffer, index, packet, parent)
+
+  -- Type Of Market Admission: TypeOfMarketAdmission_enum
+  index, type_of_market_admission = euronext_optiq_streampro_sbe_v6_65.type_of_market_admission.dissect(buffer, index, packet, parent)
+
+  -- Repo Indicator: RepoIndicator_enum
+  index, repo_indicator = euronext_optiq_streampro_sbe_v6_65.repo_indicator.dissect(buffer, index, packet, parent)
+
+  -- Issue Price: int64_t
+  index, issue_price = euronext_optiq_streampro_sbe_v6_65.issue_price.dissect(buffer, index, packet, parent)
+
+  -- Nominal Currency: char3
+  index, nominal_currency = euronext_optiq_streampro_sbe_v6_65.nominal_currency.dissect(buffer, index, packet, parent)
+
+  -- Issue Price Decimals: unsigned_char
+  index, issue_price_decimals = euronext_optiq_streampro_sbe_v6_65.issue_price_decimals.dissect(buffer, index, packet, parent)
+
+  -- Strike Price Decimals: unsigned_char
+  index, strike_price_decimals = euronext_optiq_streampro_sbe_v6_65.strike_price_decimals.dissect(buffer, index, packet, parent)
+
+  -- Liquid Instrument Indicator: unsigned_char
+  index, liquid_instrument_indicator = euronext_optiq_streampro_sbe_v6_65.liquid_instrument_indicator.dissect(buffer, index, packet, parent)
+
+  -- Market Of Reference Mic: char4
+  index, market_of_reference_mic = euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.dissect(buffer, index, packet, parent)
+
+  -- Icb Code: char8
+  index, icb_code = euronext_optiq_streampro_sbe_v6_65.icb_code.dissect(buffer, index, packet, parent)
+
+  -- Threshold Lis Post Trade 60mn: uint64_t
+  index, threshold_lis_post_trade_60mn = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_60mn.dissect(buffer, index, packet, parent)
+
+  -- Threshold Lis Post Trade 120mn: uint64_t
+  index, threshold_lis_post_trade_120mn = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_120mn.dissect(buffer, index, packet, parent)
+
+  -- Threshold Lis Post Trade Eod: uint64_t
+  index, threshold_lis_post_trade_eod = euronext_optiq_streampro_sbe_v6_65.threshold_lis_post_trade_eod.dissect(buffer, index, packet, parent)
+
+  -- Long Mnemonic: char6
+  index, long_mnemonic = euronext_optiq_streampro_sbe_v6_65.long_mnemonic.dissect(buffer, index, packet, parent)
+
+  -- Max Order Amount Call: uint64_t
+  index, max_order_amount_call = euronext_optiq_streampro_sbe_v6_65.max_order_amount_call.dissect(buffer, index, packet, parent)
+
+  -- Max Order Amount Continuous: uint64_t
+  index, max_order_amount_continuous = euronext_optiq_streampro_sbe_v6_65.max_order_amount_continuous.dissect(buffer, index, packet, parent)
+
+  -- Max Order Quantity Call: uint64_t
+  index, max_order_quantity_call = euronext_optiq_streampro_sbe_v6_65.max_order_quantity_call.dissect(buffer, index, packet, parent)
+
+  -- Max Order Quantity Continuous: uint64_t
+  index, max_order_quantity_continuous = euronext_optiq_streampro_sbe_v6_65.max_order_quantity_continuous.dissect(buffer, index, packet, parent)
+
+  -- Pool Factor: uint32_t
+  index, pool_factor = euronext_optiq_streampro_sbe_v6_65.pool_factor.dissect(buffer, index, packet, parent)
+
+  -- Standing Data Message Em M Pattern Rep Groups: Struct of 2 fields
+  index, standing_data_message_em_m_pattern_rep_groups = euronext_optiq_streampro_sbe_v6_65.standing_data_message_em_m_pattern_rep_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Standing Data Message
+euronext_optiq_streampro_sbe_v6_65.standing_data_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.standing_data_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.standing_data_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.standing_data_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.standing_data_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Phase Qualifier
+euronext_optiq_streampro_sbe_v6_65.phase_qualifier = {}
+
+-- Size: Phase Qualifier
+euronext_optiq_streampro_sbe_v6_65.phase_qualifier.size = 2
+
+-- Display: Phase Qualifier
+euronext_optiq_streampro_sbe_v6_65.phase_qualifier.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is No Qualifier flag set?
+  if bit.band(value, 0x0001) ~= 0 then
+    flags[#flags + 1] = "No Qualifier"
+  end
+  -- Is Call Bbo Only flag set?
+  if bit.band(value, 0x0002) ~= 0 then
+    flags[#flags + 1] = "Call Bbo Only"
+  end
+  -- Is Trading At Last flag set?
+  if bit.band(value, 0x0004) ~= 0 then
+    flags[#flags + 1] = "Trading At Last"
+  end
+  -- Is Random Uncrossing flag set?
+  if bit.band(value, 0x0008) ~= 0 then
+    flags[#flags + 1] = "Random Uncrossing"
+  end
+  -- Is Suspended flag set?
+  if bit.band(value, 0x0010) ~= 0 then
+    flags[#flags + 1] = "Suspended"
+  end
+  -- Is Wholesale Allowed flag set?
+  if bit.band(value, 0x0020) ~= 0 then
+    flags[#flags + 1] = "Wholesale Allowed"
+  end
+  -- Is Stressed Market Conditions flag set?
+  if bit.band(value, 0x0040) ~= 0 then
+    flags[#flags + 1] = "Stressed Market Conditions"
+  end
+  -- Is Exceptional Market Conditions flag set?
+  if bit.band(value, 0x0080) ~= 0 then
+    flags[#flags + 1] = "Exceptional Market Conditions"
+  end
+  -- Is Price Improvement Only flag set?
+  if bit.band(value, 0x0100) ~= 0 then
+    flags[#flags + 1] = "Price Improvement Only"
+  end
+  -- Is Quoting Period flag set?
+  if bit.band(value, 0x0200) ~= 0 then
+    flags[#flags + 1] = "Quoting Period"
+  end
+  -- Is Execution Prevention Across All Firms flag set?
+  if bit.band(value, 0x0400) ~= 0 then
+    flags[#flags + 1] = "Execution Prevention Across All Firms"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Phase Qualifier
+euronext_optiq_streampro_sbe_v6_65.phase_qualifier.bits = function(range, value, packet, parent)
+
+  -- No Qualifier: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.no_qualifier, range, value)
+
+  -- Call Bbo Only: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.call_bbo_only, range, value)
+
+  -- Trading At Last: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trading_at_last, range, value)
+
+  -- Random Uncrossing: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.random_uncrossing, range, value)
+
+  -- Suspended: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.suspended, range, value)
+
+  -- Wholesale Allowed: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.wholesale_allowed, range, value)
+
+  -- Stressed Market Conditions: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.stressed_market_conditions, range, value)
+
+  -- Exceptional Market Conditions: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.exceptional_market_conditions, range, value)
+
+  -- Price Improvement Only: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_improvement_only, range, value)
+
+  -- Quoting Period: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.quoting_period, range, value)
+
+  -- Execution Prevention Across All Firms: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.execution_prevention_across_all_firms, range, value)
+
+  -- Reserved 12 To 16: 5 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_12_to_16, range, value)
+end
+
+-- Dissect: Phase Qualifier
+euronext_optiq_streampro_sbe_v6_65.phase_qualifier.dissect = function(buffer, offset, packet, parent)
+  local size = euronext_optiq_streampro_sbe_v6_65.phase_qualifier.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.phase_qualifier.display(range, value, packet, parent)
+  local element = parent:add_le(omi_euronext_optiq_streampro_sbe_v6_65.fields.phase_qualifier, range, display)
+
+  if show.structs then
+    euronext_optiq_streampro_sbe_v6_65.phase_qualifier.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Timetable Message Timetables Group
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group = {}
+
+-- Size: Timetable Message Timetables Group
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group.size =
+  euronext_optiq_streampro_sbe_v6_65.phase_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.phase_id.size + 
+  euronext_optiq_streampro_sbe_v6_65.phase_qualifier.size + 
+  euronext_optiq_streampro_sbe_v6_65.trading_period.size + 
+  euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.size + 
+  euronext_optiq_streampro_sbe_v6_65.session.size + 
+  euronext_optiq_streampro_sbe_v6_65.scheduled_event.size
+
+-- Display: Timetable Message Timetables Group
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Timetable Message Timetables Group
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group.fields = function(buffer, offset, packet, parent, timetable_message_timetables_group_index)
+  local index = offset
+
+  -- Implicit Timetable Message Timetables Group Index
+  if timetable_message_timetables_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.timetable_message_timetables_group_index, timetable_message_timetables_group_index)
+    iteration:set_generated()
+  end
+
+  -- Phase Time: uint64_t
+  index, phase_time = euronext_optiq_streampro_sbe_v6_65.phase_time.dissect(buffer, index, packet, parent)
+
+  -- Phase Id: PhaseId_enum
+  index, phase_id = euronext_optiq_streampro_sbe_v6_65.phase_id.dissect(buffer, index, packet, parent)
+
+  -- Phase Qualifier: Struct of 12 fields
+  index, phase_qualifier = euronext_optiq_streampro_sbe_v6_65.phase_qualifier.dissect(buffer, index, packet, parent)
+
+  -- Trading Period: TradingPeriod_enum
+  index, trading_period = euronext_optiq_streampro_sbe_v6_65.trading_period.dissect(buffer, index, packet, parent)
+
+  -- Order Entry Qualifier: OrderEntryQualifier_enum
+  index, order_entry_qualifier = euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.dissect(buffer, index, packet, parent)
+
+  -- Session: Session_enum
+  index, session = euronext_optiq_streampro_sbe_v6_65.session.dissect(buffer, index, packet, parent)
+
+  -- Scheduled Event: ScheduledEvent_enum
+  index, scheduled_event = euronext_optiq_streampro_sbe_v6_65.scheduled_event.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Timetable Message Timetables Group
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group.dissect = function(buffer, offset, packet, parent, timetable_message_timetables_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.timetable_message_timetables_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group.fields(buffer, offset, packet, parent, timetable_message_timetables_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group.fields(buffer, offset, packet, parent, timetable_message_timetables_group_index)
+  end
+end
+
+-- Timetable Message Timetables Groups
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups = {}
+
+-- Calculate size of: Timetable Message Timetables Groups
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local timetable_message_timetables_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + timetable_message_timetables_group_count * 15
+
+  return index
+end
+
+-- Display: Timetable Message Timetables Groups
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Timetable Message Timetables Groups
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Timetable Message Timetables Group
+  for timetable_message_timetables_group_index = 1, num_in_group do
+    index, timetable_message_timetables_group = euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_group.dissect(buffer, index, packet, parent, timetable_message_timetables_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Timetable Message Timetables Groups
+euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.timetable_message_timetables_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Timetable Message
+euronext_optiq_streampro_sbe_v6_65.timetable_message = {}
+
+-- Calculate size of: Timetable Message
+euronext_optiq_streampro_sbe_v6_65.timetable_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.emm_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.pattern_id.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Timetable Message
+euronext_optiq_streampro_sbe_v6_65.timetable_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Timetable Message
+euronext_optiq_streampro_sbe_v6_65.timetable_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm Optional: EMM_enum
+  index, emm_optional = euronext_optiq_streampro_sbe_v6_65.emm_optional.dissect(buffer, index, packet, parent)
+
+  -- Pattern Id: uint16_t
+  index, pattern_id = euronext_optiq_streampro_sbe_v6_65.pattern_id.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index Optional: uint32_t
+  index, symbol_index_optional = euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.dissect(buffer, index, packet, parent)
+
+  -- Timetable Message Timetables Groups: Struct of 2 fields
+  index, timetable_message_timetables_groups = euronext_optiq_streampro_sbe_v6_65.timetable_message_timetables_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Timetable Message
+euronext_optiq_streampro_sbe_v6_65.timetable_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.timetable_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.timetable_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.timetable_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.timetable_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Status Change Message Market States Group
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group = {}
+
+-- Size: Market Status Change Message Market States Group
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group.size =
+  euronext_optiq_streampro_sbe_v6_65.change_type.size + 
+  euronext_optiq_streampro_sbe_v6_65.symbol_index.size + 
+  euronext_optiq_streampro_sbe_v6_65.event_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.book_state.size + 
+  euronext_optiq_streampro_sbe_v6_65.status_reason.size + 
+  euronext_optiq_streampro_sbe_v6_65.phase_qualifier.size + 
+  euronext_optiq_streampro_sbe_v6_65.trading_period_optional.size + 
+  euronext_optiq_streampro_sbe_v6_65.trading_side.size + 
+  euronext_optiq_streampro_sbe_v6_65.price_limits.size + 
+  euronext_optiq_streampro_sbe_v6_65.quote_spread_multiplier.size + 
+  euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.size + 
+  euronext_optiq_streampro_sbe_v6_65.session.size + 
+  euronext_optiq_streampro_sbe_v6_65.scheduled_event.size + 
+  euronext_optiq_streampro_sbe_v6_65.scheduled_event_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.instrument_state.size
+
+-- Display: Market Status Change Message Market States Group
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Status Change Message Market States Group
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group.fields = function(buffer, offset, packet, parent, market_status_change_message_market_states_group_index)
+  local index = offset
+
+  -- Implicit Market Status Change Message Market States Group Index
+  if market_status_change_message_market_states_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_status_change_message_market_states_group_index, market_status_change_message_market_states_group_index)
+    iteration:set_generated()
+  end
+
+  -- Change Type: MarketDataChangeType_enum
+  index, change_type = euronext_optiq_streampro_sbe_v6_65.change_type.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Event Time: uint64_t
+  index, event_time = euronext_optiq_streampro_sbe_v6_65.event_time.dissect(buffer, index, packet, parent)
+
+  -- Book State: BookState_enum
+  index, book_state = euronext_optiq_streampro_sbe_v6_65.book_state.dissect(buffer, index, packet, parent)
+
+  -- Status Reason: StatusReason_enum
+  index, status_reason = euronext_optiq_streampro_sbe_v6_65.status_reason.dissect(buffer, index, packet, parent)
+
+  -- Phase Qualifier: Struct of 12 fields
+  index, phase_qualifier = euronext_optiq_streampro_sbe_v6_65.phase_qualifier.dissect(buffer, index, packet, parent)
+
+  -- Trading Period Optional: TradingPeriod_enum
+  index, trading_period_optional = euronext_optiq_streampro_sbe_v6_65.trading_period_optional.dissect(buffer, index, packet, parent)
+
+  -- Trading Side: TradingSide_enum
+  index, trading_side = euronext_optiq_streampro_sbe_v6_65.trading_side.dissect(buffer, index, packet, parent)
+
+  -- Price Limits: PriceLimits_enum
+  index, price_limits = euronext_optiq_streampro_sbe_v6_65.price_limits.dissect(buffer, index, packet, parent)
+
+  -- Quote Spread Multiplier: QuoteSpreadMultiplier_enum
+  index, quote_spread_multiplier = euronext_optiq_streampro_sbe_v6_65.quote_spread_multiplier.dissect(buffer, index, packet, parent)
+
+  -- Order Entry Qualifier: OrderEntryQualifier_enum
+  index, order_entry_qualifier = euronext_optiq_streampro_sbe_v6_65.order_entry_qualifier.dissect(buffer, index, packet, parent)
+
+  -- Session: Session_enum
+  index, session = euronext_optiq_streampro_sbe_v6_65.session.dissect(buffer, index, packet, parent)
+
+  -- Scheduled Event: ScheduledEvent_enum
+  index, scheduled_event = euronext_optiq_streampro_sbe_v6_65.scheduled_event.dissect(buffer, index, packet, parent)
+
+  -- Scheduled Event Time: uint64_t
+  index, scheduled_event_time = euronext_optiq_streampro_sbe_v6_65.scheduled_event_time.dissect(buffer, index, packet, parent)
+
+  -- Instrument State: InstrumentState_enum
+  index, instrument_state = euronext_optiq_streampro_sbe_v6_65.instrument_state.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Status Change Message Market States Group
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group.dissect = function(buffer, offset, packet, parent, market_status_change_message_market_states_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_status_change_message_market_states_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group.fields(buffer, offset, packet, parent, market_status_change_message_market_states_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group.fields(buffer, offset, packet, parent, market_status_change_message_market_states_group_index)
+  end
+end
+
+-- Market Status Change Message Market States Groups
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups = {}
+
+-- Calculate size of: Market Status Change Message Market States Groups
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local market_status_change_message_market_states_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + market_status_change_message_market_states_group_count * 33
+
+  return index
+end
+
+-- Display: Market Status Change Message Market States Groups
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Status Change Message Market States Groups
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Market Status Change Message Market States Group
+  for market_status_change_message_market_states_group_index = 1, num_in_group do
+    index, market_status_change_message_market_states_group = euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_group.dissect(buffer, index, packet, parent, market_status_change_message_market_states_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Market Status Change Message Market States Groups
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_status_change_message_market_states_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Status Change Message
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message = {}
+
+-- Calculate size of: Market Status Change Message
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.emm.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Market Status Change Message
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Status Change Message
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Market Status Change Message Market States Groups: Struct of 2 fields
+  index, market_status_change_message_market_states_groups = euronext_optiq_streampro_sbe_v6_65.market_status_change_message_market_states_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Status Change Message
+euronext_optiq_streampro_sbe_v6_65.market_status_change_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_status_change_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.market_status_change_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.market_status_change_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.market_status_change_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Full Trade Information Message Commercial Full Trade Info Group
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group = {}
+
+-- Size: Full Trade Information Message Commercial Full Trade Info Group
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group.size =
+  euronext_optiq_streampro_sbe_v6_65.firm_id.size + 
+  euronext_optiq_streampro_sbe_v6_65.account_type.size + 
+  euronext_optiq_streampro_sbe_v6_65.order_side.size
+
+-- Display: Full Trade Information Message Commercial Full Trade Info Group
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Full Trade Information Message Commercial Full Trade Info Group
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group.fields = function(buffer, offset, packet, parent, full_trade_information_message_commercial_full_trade_info_group_index)
+  local index = offset
+
+  -- Implicit Full Trade Information Message Commercial Full Trade Info Group Index
+  if full_trade_information_message_commercial_full_trade_info_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.full_trade_information_message_commercial_full_trade_info_group_index, full_trade_information_message_commercial_full_trade_info_group_index)
+    iteration:set_generated()
+  end
+
+  -- Firm Id: char8
+  index, firm_id = euronext_optiq_streampro_sbe_v6_65.firm_id.dissect(buffer, index, packet, parent)
+
+  -- Account Type: AccountType_enum
+  index, account_type = euronext_optiq_streampro_sbe_v6_65.account_type.dissect(buffer, index, packet, parent)
+
+  -- Order Side: OrderSide_enum
+  index, order_side = euronext_optiq_streampro_sbe_v6_65.order_side.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Full Trade Information Message Commercial Full Trade Info Group
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group.dissect = function(buffer, offset, packet, parent, full_trade_information_message_commercial_full_trade_info_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.full_trade_information_message_commercial_full_trade_info_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group.fields(buffer, offset, packet, parent, full_trade_information_message_commercial_full_trade_info_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group.fields(buffer, offset, packet, parent, full_trade_information_message_commercial_full_trade_info_group_index)
+  end
+end
+
+-- Full Trade Information Message Commercial Full Trade Info Groups
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups = {}
+
+-- Calculate size of: Full Trade Information Message Commercial Full Trade Info Groups
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local full_trade_information_message_commercial_full_trade_info_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + full_trade_information_message_commercial_full_trade_info_group_count * 10
+
+  return index
+end
+
+-- Display: Full Trade Information Message Commercial Full Trade Info Groups
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Full Trade Information Message Commercial Full Trade Info Groups
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Full Trade Information Message Commercial Full Trade Info Group
+  for full_trade_information_message_commercial_full_trade_info_group_index = 1, num_in_group do
+    index, full_trade_information_message_commercial_full_trade_info_group = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_group.dissect(buffer, index, packet, parent, full_trade_information_message_commercial_full_trade_info_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Full Trade Information Message Commercial Full Trade Info Groups
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.full_trade_information_message_commercial_full_trade_info_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Trade Qualifier
+euronext_optiq_streampro_sbe_v6_65.trade_qualifier = {}
+
+-- Size: Trade Qualifier
+euronext_optiq_streampro_sbe_v6_65.trade_qualifier.size = 1
+
+-- Display: Trade Qualifier
+euronext_optiq_streampro_sbe_v6_65.trade_qualifier.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Uncrossing Trade flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Uncrossing Trade"
+  end
+  -- Is First Trade Price flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "First Trade Price"
+  end
+  -- Is Passive Order flag set?
+  if bit.band(value, 0x04) ~= 0 then
+    flags[#flags + 1] = "Passive Order"
+  end
+  -- Is Aggressive Order flag set?
+  if bit.band(value, 0x08) ~= 0 then
+    flags[#flags + 1] = "Aggressive Order"
+  end
+  -- Is Trade Creation By Market Operations flag set?
+  if bit.band(value, 0x10) ~= 0 then
+    flags[#flags + 1] = "Trade Creation By Market Operations"
+  end
+  -- Is Nav Trade Expressed In Bps flag set?
+  if bit.band(value, 0x20) ~= 0 then
+    flags[#flags + 1] = "Nav Trade Expressed In Bps"
+  end
+  -- Is Nav Trade Expressed In Price Currency flag set?
+  if bit.band(value, 0x40) ~= 0 then
+    flags[#flags + 1] = "Nav Trade Expressed In Price Currency"
+  end
+  -- Is Deferred Publication flag set?
+  if bit.band(value, 0x80) ~= 0 then
+    flags[#flags + 1] = "Deferred Publication"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Trade Qualifier
+euronext_optiq_streampro_sbe_v6_65.trade_qualifier.bits = function(range, value, packet, parent)
+
+  -- Uncrossing Trade: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.uncrossing_trade, range, value)
+
+  -- First Trade Price: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.first_trade_price, range, value)
+
+  -- Passive Order: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.passive_order, range, value)
+
+  -- Aggressive Order: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.aggressive_order, range, value)
+
+  -- Trade Creation By Market Operations: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_creation_by_market_operations, range, value)
+
+  -- Nav Trade Expressed In Bps: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.nav_trade_expressed_in_bps, range, value)
+
+  -- Nav Trade Expressed In Price Currency: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.nav_trade_expressed_in_price_currency, range, value)
+
+  -- Deferred Publication: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.deferred_publication, range, value)
+end
+
+-- Dissect: Trade Qualifier
+euronext_optiq_streampro_sbe_v6_65.trade_qualifier.dissect = function(buffer, offset, packet, parent)
+  local size = euronext_optiq_streampro_sbe_v6_65.trade_qualifier.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.trade_qualifier.display(range, value, packet, parent)
+  local element = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.trade_qualifier, range, display)
+
+  if show.structs then
+    euronext_optiq_streampro_sbe_v6_65.trade_qualifier.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Full Trade Information Message
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message = {}
+
+-- Calculate size of: Full Trade Information Message
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.emm.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.event_time.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trading_date_time.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.publication_date_time.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trade_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_price.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_quantity.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_price_notation.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_currency.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mi_fid_qtyin_msrmt_unit_notation.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mifid_quantity_measurement_unit.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mi_fid_notional_amount.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.notional_currency.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mi_fid_clearing_flag.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_market_mechanism.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_trading_mode.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_transaction_category.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_negotiation_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_agency_cross_trade_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_modification_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_benchmark_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_special_dividend_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_off_book_automated_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_contributionto_price.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_algorithmic_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_post_trade_deferral.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_duplicative_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trade_qualifier.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.transaction_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.effective_date_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.block_trade_code.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trade_reference.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.original_report_timestamp.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.transparency_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.currency_coefficient.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.price_multiplier.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.price_multiplier_decimals.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.venue.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.start_time_vwap.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.end_time_vwap.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mi_fid_emission_allowance_type.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.evaluated_price.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.message_price_notation.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.settlement_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.repo_settlement_date.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.trade_unique_identifier.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.missing_price.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_portfolio_transaction_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_contingent_transaction_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_illiquid.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_size_specific.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.venueof_publication.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.post_trade_deferral_flags.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Full Trade Information Message
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Full Trade Information Message
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Event Time: uint64_t
+  index, event_time = euronext_optiq_streampro_sbe_v6_65.event_time.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index Optional: uint32_t
+  index, symbol_index_optional = euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.dissect(buffer, index, packet, parent)
+
+  -- Trading Date Time: char27
+  index, trading_date_time = euronext_optiq_streampro_sbe_v6_65.trading_date_time.dissect(buffer, index, packet, parent)
+
+  -- Publication Date Time: char27
+  index, publication_date_time = euronext_optiq_streampro_sbe_v6_65.publication_date_time.dissect(buffer, index, packet, parent)
+
+  -- Trade Type: TradeType_enum
+  index, trade_type = euronext_optiq_streampro_sbe_v6_65.trade_type.dissect(buffer, index, packet, parent)
+
+  -- Mifid Instrument Id Type: char4
+  index, mifid_instrument_id_type = euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id_type.dissect(buffer, index, packet, parent)
+
+  -- Mifid Instrument Id: char12
+  index, mifid_instrument_id = euronext_optiq_streampro_sbe_v6_65.mifid_instrument_id.dissect(buffer, index, packet, parent)
+
+  -- Mifid Execution Id: char52
+  index, mifid_execution_id = euronext_optiq_streampro_sbe_v6_65.mifid_execution_id.dissect(buffer, index, packet, parent)
+
+  -- Mifid Price: char20
+  index, mifid_price = euronext_optiq_streampro_sbe_v6_65.mifid_price.dissect(buffer, index, packet, parent)
+
+  -- Mifid Quantity: char20
+  index, mifid_quantity = euronext_optiq_streampro_sbe_v6_65.mifid_quantity.dissect(buffer, index, packet, parent)
+
+  -- Mifid Price Notation: char4
+  index, mifid_price_notation = euronext_optiq_streampro_sbe_v6_65.mifid_price_notation.dissect(buffer, index, packet, parent)
+
+  -- Mifid Currency: char3
+  index, mifid_currency = euronext_optiq_streampro_sbe_v6_65.mifid_currency.dissect(buffer, index, packet, parent)
+
+  -- Mi Fid Qtyin Msrmt Unit Notation: char25
+  index, mi_fid_qtyin_msrmt_unit_notation = euronext_optiq_streampro_sbe_v6_65.mi_fid_qtyin_msrmt_unit_notation.dissect(buffer, index, packet, parent)
+
+  -- Mifid Quantity Measurement Unit: char20
+  index, mifid_quantity_measurement_unit = euronext_optiq_streampro_sbe_v6_65.mifid_quantity_measurement_unit.dissect(buffer, index, packet, parent)
+
+  -- Mi Fid Notional Amount: char20
+  index, mi_fid_notional_amount = euronext_optiq_streampro_sbe_v6_65.mi_fid_notional_amount.dissect(buffer, index, packet, parent)
+
+  -- Notional Currency: char3
+  index, notional_currency = euronext_optiq_streampro_sbe_v6_65.notional_currency.dissect(buffer, index, packet, parent)
+
+  -- Mi Fid Clearing Flag: char5
+  index, mi_fid_clearing_flag = euronext_optiq_streampro_sbe_v6_65.mi_fid_clearing_flag.dissect(buffer, index, packet, parent)
+
+  -- Mmt Market Mechanism: MMTMarketMechanism_enum
+  index, mmt_market_mechanism = euronext_optiq_streampro_sbe_v6_65.mmt_market_mechanism.dissect(buffer, index, packet, parent)
+
+  -- Mmt Trading Mode: MMTTradingMode_enum
+  index, mmt_trading_mode = euronext_optiq_streampro_sbe_v6_65.mmt_trading_mode.dissect(buffer, index, packet, parent)
+
+  -- Mmt Transaction Category: char4
+  index, mmt_transaction_category = euronext_optiq_streampro_sbe_v6_65.mmt_transaction_category.dissect(buffer, index, packet, parent)
+
+  -- Mmt Negotiation Indicator: char4
+  index, mmt_negotiation_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_negotiation_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Agency Cross Trade Indicator: char4
+  index, mmt_agency_cross_trade_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_agency_cross_trade_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Modification Indicator: char4
+  index, mmt_modification_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_modification_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Benchmark Indicator: char4
+  index, mmt_benchmark_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_benchmark_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Special Dividend Indicator: char4
+  index, mmt_special_dividend_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_special_dividend_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Off Book Automated Indicator: MMTOffBookAutomatedIndicator_enum
+  index, mmt_off_book_automated_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_off_book_automated_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Contributionto Price: char4
+  index, mmt_contributionto_price = euronext_optiq_streampro_sbe_v6_65.mmt_contributionto_price.dissect(buffer, index, packet, parent)
+
+  -- Mmt Algorithmic Indicator: char4
+  index, mmt_algorithmic_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_algorithmic_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Publication Mode: char4
+  index, mmt_publication_mode = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode.dissect(buffer, index, packet, parent)
+
+  -- Mmt Post Trade Deferral: char4
+  index, mmt_post_trade_deferral = euronext_optiq_streampro_sbe_v6_65.mmt_post_trade_deferral.dissect(buffer, index, packet, parent)
+
+  -- Mmt Duplicative Indicator: char4
+  index, mmt_duplicative_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_duplicative_indicator.dissect(buffer, index, packet, parent)
+
+  -- Trade Qualifier: Struct of 8 fields
+  index, trade_qualifier = euronext_optiq_streampro_sbe_v6_65.trade_qualifier.dissect(buffer, index, packet, parent)
+
+  -- Transaction Type: TransactionType_enum
+  index, transaction_type = euronext_optiq_streampro_sbe_v6_65.transaction_type.dissect(buffer, index, packet, parent)
+
+  -- Effective Date Indicator: EffectiveDateIndicator_enum
+  index, effective_date_indicator = euronext_optiq_streampro_sbe_v6_65.effective_date_indicator.dissect(buffer, index, packet, parent)
+
+  -- Block Trade Code: BlockTradeCode_enum
+  index, block_trade_code = euronext_optiq_streampro_sbe_v6_65.block_trade_code.dissect(buffer, index, packet, parent)
+
+  -- Trade Reference: char30
+  index, trade_reference = euronext_optiq_streampro_sbe_v6_65.trade_reference.dissect(buffer, index, packet, parent)
+
+  -- Original Report Timestamp: uint64_t
+  index, original_report_timestamp = euronext_optiq_streampro_sbe_v6_65.original_report_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Transparency Indicator: TransparencyIndicator_enum
+  index, transparency_indicator = euronext_optiq_streampro_sbe_v6_65.transparency_indicator.dissect(buffer, index, packet, parent)
+
+  -- Currency Coefficient: uint32_t
+  index, currency_coefficient = euronext_optiq_streampro_sbe_v6_65.currency_coefficient.dissect(buffer, index, packet, parent)
+
+  -- Price Multiplier: uint32_t
+  index, price_multiplier = euronext_optiq_streampro_sbe_v6_65.price_multiplier.dissect(buffer, index, packet, parent)
+
+  -- Price Multiplier Decimals: unsigned_char
+  index, price_multiplier_decimals = euronext_optiq_streampro_sbe_v6_65.price_multiplier_decimals.dissect(buffer, index, packet, parent)
+
+  -- Venue: char11
+  index, venue = euronext_optiq_streampro_sbe_v6_65.venue.dissect(buffer, index, packet, parent)
+
+  -- Start Time Vwap: uint32_t
+  index, start_time_vwap = euronext_optiq_streampro_sbe_v6_65.start_time_vwap.dissect(buffer, index, packet, parent)
+
+  -- End Time Vwap: uint32_t
+  index, end_time_vwap = euronext_optiq_streampro_sbe_v6_65.end_time_vwap.dissect(buffer, index, packet, parent)
+
+  -- Mi Fid Emission Allowance Type: char4
+  index, mi_fid_emission_allowance_type = euronext_optiq_streampro_sbe_v6_65.mi_fid_emission_allowance_type.dissect(buffer, index, packet, parent)
+
+  -- Market Of Reference Mic: char4
+  index, market_of_reference_mic = euronext_optiq_streampro_sbe_v6_65.market_of_reference_mic.dissect(buffer, index, packet, parent)
+
+  -- Evaluated Price: int64_t
+  index, evaluated_price = euronext_optiq_streampro_sbe_v6_65.evaluated_price.dissect(buffer, index, packet, parent)
+
+  -- Message Price Notation: MessagePriceNotation_enum
+  index, message_price_notation = euronext_optiq_streampro_sbe_v6_65.message_price_notation.dissect(buffer, index, packet, parent)
+
+  -- Settlement Date: uint16_t
+  index, settlement_date = euronext_optiq_streampro_sbe_v6_65.settlement_date.dissect(buffer, index, packet, parent)
+
+  -- Repo Settlement Date: uint16_t
+  index, repo_settlement_date = euronext_optiq_streampro_sbe_v6_65.repo_settlement_date.dissect(buffer, index, packet, parent)
+
+  -- Trade Unique Identifier: char16
+  index, trade_unique_identifier = euronext_optiq_streampro_sbe_v6_65.trade_unique_identifier.dissect(buffer, index, packet, parent)
+
+  -- Missing Price: char4
+  index, missing_price = euronext_optiq_streampro_sbe_v6_65.missing_price.dissect(buffer, index, packet, parent)
+
+  -- Mmt Pre Trade Transparency Waiver Relatedto Sizeand Scale: char4
+  index, mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale = euronext_optiq_streampro_sbe_v6_65.mmt_pre_trade_transparency_waiver_relatedto_sizeand_scale.dissect(buffer, index, packet, parent)
+
+  -- Mmt Portfolio Transaction Indicator: char4
+  index, mmt_portfolio_transaction_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_portfolio_transaction_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Contingent Transaction Indicator: char4
+  index, mmt_contingent_transaction_indicator = euronext_optiq_streampro_sbe_v6_65.mmt_contingent_transaction_indicator.dissect(buffer, index, packet, parent)
+
+  -- Mmt Publication Mode Illiquid: char4
+  index, mmt_publication_mode_illiquid = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_illiquid.dissect(buffer, index, packet, parent)
+
+  -- Mmt Publication Mode Size Specific: char4
+  index, mmt_publication_mode_size_specific = euronext_optiq_streampro_sbe_v6_65.mmt_publication_mode_size_specific.dissect(buffer, index, packet, parent)
+
+  -- Venueof Publication: char4
+  index, venueof_publication = euronext_optiq_streampro_sbe_v6_65.venueof_publication.dissect(buffer, index, packet, parent)
+
+  -- Post Trade Deferral Flags: char4
+  index, post_trade_deferral_flags = euronext_optiq_streampro_sbe_v6_65.post_trade_deferral_flags.dissect(buffer, index, packet, parent)
+
+  -- Full Trade Information Message Commercial Full Trade Info Groups: Struct of 2 fields
+  index, full_trade_information_message_commercial_full_trade_info_groups = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message_commercial_full_trade_info_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Full Trade Information Message
+euronext_optiq_streampro_sbe_v6_65.full_trade_information_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.full_trade_information_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.full_trade_information_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Price Update Message Prices Group
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group = {}
+
+-- Size: Price Update Message Prices Group
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group.size =
+  euronext_optiq_streampro_sbe_v6_65.price_type.size + 
+  euronext_optiq_streampro_sbe_v6_65.symbol_index.size + 
+  euronext_optiq_streampro_sbe_v6_65.price.size + 
+  euronext_optiq_streampro_sbe_v6_65.quantity.size + 
+  euronext_optiq_streampro_sbe_v6_65.imbalance_qty.size + 
+  euronext_optiq_streampro_sbe_v6_65.imbalance_qty_side.size + 
+  euronext_optiq_streampro_sbe_v6_65.price_qualifier.size
+
+-- Display: Price Update Message Prices Group
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Price Update Message Prices Group
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group.fields = function(buffer, offset, packet, parent, price_update_message_prices_group_index)
+  local index = offset
+
+  -- Implicit Price Update Message Prices Group Index
+  if price_update_message_prices_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_update_message_prices_group_index, price_update_message_prices_group_index)
+    iteration:set_generated()
+  end
+
+  -- Price Type: MarketDataPriceType_enum
+  index, price_type = euronext_optiq_streampro_sbe_v6_65.price_type.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Price: int64_t
+  index, price = euronext_optiq_streampro_sbe_v6_65.price.dissect(buffer, index, packet, parent)
+
+  -- Quantity: uint64_t
+  index, quantity = euronext_optiq_streampro_sbe_v6_65.quantity.dissect(buffer, index, packet, parent)
+
+  -- Imbalance Qty: uint64_t
+  index, imbalance_qty = euronext_optiq_streampro_sbe_v6_65.imbalance_qty.dissect(buffer, index, packet, parent)
+
+  -- Imbalance Qty Side: ImbalanceQuantitySide_enum
+  index, imbalance_qty_side = euronext_optiq_streampro_sbe_v6_65.imbalance_qty_side.dissect(buffer, index, packet, parent)
+
+  -- Price Qualifier: PriceQualifier_enum
+  index, price_qualifier = euronext_optiq_streampro_sbe_v6_65.price_qualifier.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Price Update Message Prices Group
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group.dissect = function(buffer, offset, packet, parent, price_update_message_prices_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_update_message_prices_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group.fields(buffer, offset, packet, parent, price_update_message_prices_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group.fields(buffer, offset, packet, parent, price_update_message_prices_group_index)
+  end
+end
+
+-- Price Update Message Prices Groups
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups = {}
+
+-- Calculate size of: Price Update Message Prices Groups
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local price_update_message_prices_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + price_update_message_prices_group_count * 31
+
+  return index
+end
+
+-- Display: Price Update Message Prices Groups
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Price Update Message Prices Groups
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Price Update Message Prices Group
+  for price_update_message_prices_group_index = 1, num_in_group do
+    index, price_update_message_prices_group = euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_group.dissect(buffer, index, packet, parent, price_update_message_prices_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Price Update Message Prices Groups
+euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_update_message_prices_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Price Update Message
+euronext_optiq_streampro_sbe_v6_65.price_update_message = {}
+
+-- Calculate size of: Price Update Message
+euronext_optiq_streampro_sbe_v6_65.price_update_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.emm.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.event_time.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Price Update Message
+euronext_optiq_streampro_sbe_v6_65.price_update_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Price Update Message
+euronext_optiq_streampro_sbe_v6_65.price_update_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Event Time: uint64_t
+  index, event_time = euronext_optiq_streampro_sbe_v6_65.event_time.dissect(buffer, index, packet, parent)
+
+  -- Price Update Message Prices Groups: Struct of 2 fields
+  index, price_update_message_prices_groups = euronext_optiq_streampro_sbe_v6_65.price_update_message_prices_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Price Update Message
+euronext_optiq_streampro_sbe_v6_65.price_update_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.price_update_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.price_update_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.price_update_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.price_update_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Update Message Updates Group
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group = {}
+
+-- Size: Market Update Message Updates Group
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group.size =
+  euronext_optiq_streampro_sbe_v6_65.update_type.size + 
+  euronext_optiq_streampro_sbe_v6_65.symbol_index.size + 
+  euronext_optiq_streampro_sbe_v6_65.number_of_orders.size + 
+  euronext_optiq_streampro_sbe_v6_65.price.size + 
+  euronext_optiq_streampro_sbe_v6_65.quantity.size
+
+-- Display: Market Update Message Updates Group
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Update Message Updates Group
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group.fields = function(buffer, offset, packet, parent, market_update_message_updates_group_index)
+  local index = offset
+
+  -- Implicit Market Update Message Updates Group Index
+  if market_update_message_updates_group_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_update_message_updates_group_index, market_update_message_updates_group_index)
+    iteration:set_generated()
+  end
+
+  -- Update Type: MarketDataUpdateType_enum
+  index, update_type = euronext_optiq_streampro_sbe_v6_65.update_type.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index: uint32_t
+  index, symbol_index = euronext_optiq_streampro_sbe_v6_65.symbol_index.dissect(buffer, index, packet, parent)
+
+  -- Number Of Orders: uint16_t
+  index, number_of_orders = euronext_optiq_streampro_sbe_v6_65.number_of_orders.dissect(buffer, index, packet, parent)
+
+  -- Price: int64_t
+  index, price = euronext_optiq_streampro_sbe_v6_65.price.dissect(buffer, index, packet, parent)
+
+  -- Quantity: uint64_t
+  index, quantity = euronext_optiq_streampro_sbe_v6_65.quantity.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Update Message Updates Group
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group.dissect = function(buffer, offset, packet, parent, market_update_message_updates_group_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_update_message_updates_group, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group.fields(buffer, offset, packet, parent, market_update_message_updates_group_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group.fields(buffer, offset, packet, parent, market_update_message_updates_group_index)
+  end
+end
+
+-- Market Update Message Updates Groups
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups = {}
+
+-- Calculate size of: Market Update Message Updates Groups
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.group_size_encoding.size
+
+  -- Calculate field size from count
+  local market_update_message_updates_group_count = buffer(offset + index - 1, 1):uint()
+  index = index + market_update_message_updates_group_count * 23
+
+  return index
+end
+
+-- Display: Market Update Message Updates Groups
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Update Message Updates Groups
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Group Size Encoding: Struct of 2 fields
+  index, group_size_encoding = euronext_optiq_streampro_sbe_v6_65.group_size_encoding.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Num In Group
+  local num_in_group = buffer(index - 1, 1):uint()
+
+  -- Repeating: Market Update Message Updates Group
+  for market_update_message_updates_group_index = 1, num_in_group do
+    index, market_update_message_updates_group = euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_group.dissect(buffer, index, packet, parent, market_update_message_updates_group_index)
+  end
+
+  return index
+end
+
+-- Dissect: Market Update Message Updates Groups
+euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_update_message_updates_groups, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Update Message
+euronext_optiq_streampro_sbe_v6_65.market_update_message = {}
+
+-- Calculate size of: Market Update Message
+euronext_optiq_streampro_sbe_v6_65.market_update_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.md_seq_num.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.emm.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.event_time.size
+
+  index = index + euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.size(buffer, offset + index)
+
+  return index
+end
+
+-- Display: Market Update Message
+euronext_optiq_streampro_sbe_v6_65.market_update_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Update Message
+euronext_optiq_streampro_sbe_v6_65.market_update_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Emm: EMM_enum
+  index, emm = euronext_optiq_streampro_sbe_v6_65.emm.dissect(buffer, index, packet, parent)
+
+  -- Event Time: uint64_t
+  index, event_time = euronext_optiq_streampro_sbe_v6_65.event_time.dissect(buffer, index, packet, parent)
+
+  -- Market Update Message Updates Groups: Struct of 2 fields
+  index, market_update_message_updates_groups = euronext_optiq_streampro_sbe_v6_65.market_update_message_updates_groups.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Update Message
+euronext_optiq_streampro_sbe_v6_65.market_update_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_update_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.market_update_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.market_update_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.market_update_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Technical Notification Message
+euronext_optiq_streampro_sbe_v6_65.technical_notification_message = {}
+
+-- Size: Technical Notification Message
+euronext_optiq_streampro_sbe_v6_65.technical_notification_message.size =
+  euronext_optiq_streampro_sbe_v6_65.md_seq_num_optional.size + 
+  euronext_optiq_streampro_sbe_v6_65.technical_notification_type.size + 
+  euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.size + 
+  euronext_optiq_streampro_sbe_v6_65.retransmission_start_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.retransmission_end_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.size
+
+-- Display: Technical Notification Message
+euronext_optiq_streampro_sbe_v6_65.technical_notification_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Technical Notification Message
+euronext_optiq_streampro_sbe_v6_65.technical_notification_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num Optional: uint64_t
+  index, md_seq_num_optional = euronext_optiq_streampro_sbe_v6_65.md_seq_num_optional.dissect(buffer, index, packet, parent)
+
+  -- Technical Notification Type: TechnicalNotificationType_enum
+  index, technical_notification_type = euronext_optiq_streampro_sbe_v6_65.technical_notification_type.dissect(buffer, index, packet, parent)
+
+  -- Rebroadcast Indicator: unsigned_char
+  index, rebroadcast_indicator = euronext_optiq_streampro_sbe_v6_65.rebroadcast_indicator.dissect(buffer, index, packet, parent)
+
+  -- Retransmission Start Time: uint64_t
+  index, retransmission_start_time = euronext_optiq_streampro_sbe_v6_65.retransmission_start_time.dissect(buffer, index, packet, parent)
+
+  -- Retransmission End Time: uint64_t
+  index, retransmission_end_time = euronext_optiq_streampro_sbe_v6_65.retransmission_end_time.dissect(buffer, index, packet, parent)
+
+  -- Symbol Index Optional: uint32_t
+  index, symbol_index_optional = euronext_optiq_streampro_sbe_v6_65.symbol_index_optional.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Technical Notification Message
+euronext_optiq_streampro_sbe_v6_65.technical_notification_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.technical_notification_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.technical_notification_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.technical_notification_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.technical_notification_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Health Status Message
+euronext_optiq_streampro_sbe_v6_65.health_status_message = {}
+
+-- Size: Health Status Message
+euronext_optiq_streampro_sbe_v6_65.health_status_message.size =
+  euronext_optiq_streampro_sbe_v6_65.md_seq_num.size + 
+  euronext_optiq_streampro_sbe_v6_65.event_time.size
+
+-- Display: Health Status Message
+euronext_optiq_streampro_sbe_v6_65.health_status_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Health Status Message
+euronext_optiq_streampro_sbe_v6_65.health_status_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Event Time: uint64_t
+  index, event_time = euronext_optiq_streampro_sbe_v6_65.event_time.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Health Status Message
+euronext_optiq_streampro_sbe_v6_65.health_status_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.health_status_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.health_status_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.health_status_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.health_status_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- End Of Day Message
+euronext_optiq_streampro_sbe_v6_65.end_of_day_message = {}
+
+-- Size: End Of Day Message
+euronext_optiq_streampro_sbe_v6_65.end_of_day_message.size =
+  euronext_optiq_streampro_sbe_v6_65.md_seq_num.size + 
+  euronext_optiq_streampro_sbe_v6_65.session_trading_day.size
+
+-- Display: End Of Day Message
+euronext_optiq_streampro_sbe_v6_65.end_of_day_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Day Message
+euronext_optiq_streampro_sbe_v6_65.end_of_day_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Session Trading Day: uint16_t
+  index, session_trading_day = euronext_optiq_streampro_sbe_v6_65.session_trading_day.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: End Of Day Message
+euronext_optiq_streampro_sbe_v6_65.end_of_day_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.end_of_day_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.end_of_day_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.end_of_day_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.end_of_day_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Start Of Day Message
+euronext_optiq_streampro_sbe_v6_65.start_of_day_message = {}
+
+-- Size: Start Of Day Message
+euronext_optiq_streampro_sbe_v6_65.start_of_day_message.size =
+  euronext_optiq_streampro_sbe_v6_65.md_seq_num.size + 
+  euronext_optiq_streampro_sbe_v6_65.session_trading_day.size
+
+-- Display: Start Of Day Message
+euronext_optiq_streampro_sbe_v6_65.start_of_day_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Start Of Day Message
+euronext_optiq_streampro_sbe_v6_65.start_of_day_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Md Seq Num: uint64_t
+  index, md_seq_num = euronext_optiq_streampro_sbe_v6_65.md_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Session Trading Day: uint16_t
+  index, session_trading_day = euronext_optiq_streampro_sbe_v6_65.session_trading_day.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Start Of Day Message
+euronext_optiq_streampro_sbe_v6_65.start_of_day_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.start_of_day_message, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.start_of_day_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.start_of_day_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.start_of_day_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Payload
+euronext_optiq_streampro_sbe_v6_65.payload = {}
+
+-- Dispatch: Payload
+euronext_optiq_streampro_sbe_v6_65.payload.dispatch = {
+  [1101] = euronext_optiq_streampro_sbe_v6_65.start_of_day_message.dissect,
+  [1102] = euronext_optiq_streampro_sbe_v6_65.end_of_day_message.dissect,
+  [1103] = euronext_optiq_streampro_sbe_v6_65.health_status_message.dissect,
+  [1106] = euronext_optiq_streampro_sbe_v6_65.technical_notification_message.dissect,
+  [1001] = euronext_optiq_streampro_sbe_v6_65.market_update_message.dissect,
+  [1003] = euronext_optiq_streampro_sbe_v6_65.price_update_message.dissect,
+  [1004] = euronext_optiq_streampro_sbe_v6_65.full_trade_information_message.dissect,
+  [1005] = euronext_optiq_streampro_sbe_v6_65.market_status_change_message.dissect,
+  [1006] = euronext_optiq_streampro_sbe_v6_65.timetable_message.dissect,
+  [1007] = euronext_optiq_streampro_sbe_v6_65.standing_data_message.dissect,
+  [1008] = euronext_optiq_streampro_sbe_v6_65.real_time_index_message.dissect,
+  [1009] = euronext_optiq_streampro_sbe_v6_65.statistics_message.dissect,
+  [1011] = euronext_optiq_streampro_sbe_v6_65.index_summary_message.dissect,
+  [1012] = euronext_optiq_streampro_sbe_v6_65.strategy_standing_data_message.dissect,
+  [1013] = euronext_optiq_streampro_sbe_v6_65.contract_standing_data_message.dissect,
+  [1014] = euronext_optiq_streampro_sbe_v6_65.outright_standing_data_message.dissect,
+  [1016] = euronext_optiq_streampro_sbe_v6_65.lis_package_structure_message.dissect,
+  [2101] = euronext_optiq_streampro_sbe_v6_65.start_of_snapshot_message.dissect,
+  [2102] = euronext_optiq_streampro_sbe_v6_65.end_of_snapshot_message.dissect,
+  [805] = euronext_optiq_streampro_sbe_v6_65.channels_configuration_message.dissect,
+}
+
+-- Dissect: Payload
+euronext_optiq_streampro_sbe_v6_65.payload.dissect = function(buffer, offset, packet, parent, template_id)
+  local dissect = euronext_optiq_streampro_sbe_v6_65.payload.dispatch[template_id]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Message Header
+euronext_optiq_streampro_sbe_v6_65.message_header = {}
+
+-- Size: Message Header
+euronext_optiq_streampro_sbe_v6_65.message_header.size =
+  euronext_optiq_streampro_sbe_v6_65.block_length.size + 
+  euronext_optiq_streampro_sbe_v6_65.template_id.size + 
+  euronext_optiq_streampro_sbe_v6_65.schema_id.size + 
+  euronext_optiq_streampro_sbe_v6_65.version.size
+
+-- Display: Message Header
+euronext_optiq_streampro_sbe_v6_65.message_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message Header
+euronext_optiq_streampro_sbe_v6_65.message_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Block Length: uint16
+  index, block_length = euronext_optiq_streampro_sbe_v6_65.block_length.dissect(buffer, index, packet, parent)
+
+  -- Template Id: uint16
+  index, template_id = euronext_optiq_streampro_sbe_v6_65.template_id.dissect(buffer, index, packet, parent)
+
+  -- Schema Id: uint16
+  index, schema_id = euronext_optiq_streampro_sbe_v6_65.schema_id.dissect(buffer, index, packet, parent)
+
+  -- Version: uint16
+  index, version = euronext_optiq_streampro_sbe_v6_65.version.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Message Header
+euronext_optiq_streampro_sbe_v6_65.message_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.message_header, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.message_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.message_header.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.message_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Optiq Message
+euronext_optiq_streampro_sbe_v6_65.optiq_message = {}
+
+-- Display: Optiq Message
+euronext_optiq_streampro_sbe_v6_65.optiq_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Optiq Message
+euronext_optiq_streampro_sbe_v6_65.optiq_message.fields = function(buffer, offset, packet, parent, size_of_optiq_message)
+  local index = offset
+
+  -- Frame: uint16_t
+  index, frame = euronext_optiq_streampro_sbe_v6_65.frame.dissect(buffer, index, packet, parent)
+
+  -- Message Header: Struct of 4 fields
+  index, message_header = euronext_optiq_streampro_sbe_v6_65.message_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Template Id
+  local template_id = buffer(index - 6, 2):le_uint()
+
+  -- Payload: Runtime Type with 20 branches
+  index = euronext_optiq_streampro_sbe_v6_65.payload.dissect(buffer, index, packet, parent, template_id)
+
+  return index
+end
+
+-- Dissect: Optiq Message
+euronext_optiq_streampro_sbe_v6_65.optiq_message.dissect = function(buffer, offset, packet, parent, size_of_optiq_message)
+  local index = offset + size_of_optiq_message
+
+  -- Its fields read only its own bytes: a layout running past them is marked, not raised
+  local bounded = buffer(0, math.min(index, buffer:len())):tvb()
+
+  -- Optionally add group/struct element to protocol tree
+  if show.structs then
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.optiq_message, buffer(offset, 0))
+    local decoded, failure = pcall(euronext_optiq_streampro_sbe_v6_65.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
+    if not decoded then
+      undecoded(failure, parent, euronext_optiq_streampro_sbe_v6_65.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
+    end
+    parent:set_len(size_of_optiq_message)
+    local display = euronext_optiq_streampro_sbe_v6_65.optiq_message.display(buffer, packet, parent)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    local decoded, failure = pcall(euronext_optiq_streampro_sbe_v6_65.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
+    if not decoded then
+      undecoded(failure, parent, euronext_optiq_streampro_sbe_v6_65.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
+    end
+
+    return index
+  end
+end
+
+-- Packet Flags
+euronext_optiq_streampro_sbe_v6_65.packet_flags = {}
+
+-- Size: Packet Flags
+euronext_optiq_streampro_sbe_v6_65.packet_flags.size = 2
+
+-- Display: Packet Flags
+euronext_optiq_streampro_sbe_v6_65.packet_flags.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Compression flag set?
+  if bit.band(value, 0x0001) ~= 0 then
+    flags[#flags + 1] = "Compression"
+  end
+  -- Is Has Start Of Day Snapshot flag set?
+  if bit.band(value, 0x0080) ~= 0 then
+    flags[#flags + 1] = "Has Start Of Day Snapshot"
+  end
+  -- Is Has End Of Day Snapshot flag set?
+  if bit.band(value, 0x0100) ~= 0 then
+    flags[#flags + 1] = "Has End Of Day Snapshot"
+  end
+  -- Is Has Status Message flag set?
+  if bit.band(value, 0x0200) ~= 0 then
+    flags[#flags + 1] = "Has Status Message"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Packet Flags
+euronext_optiq_streampro_sbe_v6_65.packet_flags.bits = function(range, value, packet, parent)
+
+  -- Compression: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.compression, range, value)
+
+  -- Mdg Restart Count: 3 Bit Unsigned Fixed Width Integer
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.mdg_restart_count, range, value)
+
+  -- Psn High Weight: 3 Bit Unsigned Fixed Width Integer
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.psn_high_weight, range, value)
+
+  -- Has Start Of Day Snapshot: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.has_start_of_day_snapshot, range, value)
+
+  -- Has End Of Day Snapshot: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.has_end_of_day_snapshot, range, value)
+
+  -- Has Status Message: 1 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.has_status_message, range, value)
+
+  -- Reserved Bits: 6 Bit
+  parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.reserved_bits, range, value)
+end
+
+-- Dissect: Packet Flags
+euronext_optiq_streampro_sbe_v6_65.packet_flags.dissect = function(buffer, offset, packet, parent)
+  local size = euronext_optiq_streampro_sbe_v6_65.packet_flags.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = euronext_optiq_streampro_sbe_v6_65.packet_flags.display(range, value, packet, parent)
+  local element = parent:add_le(omi_euronext_optiq_streampro_sbe_v6_65.fields.packet_flags, range, display)
+
+  if show.structs then
+    euronext_optiq_streampro_sbe_v6_65.packet_flags.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Market Data Packet Header
+euronext_optiq_streampro_sbe_v6_65.market_data_packet_header = {}
+
+-- Size: Market Data Packet Header
+euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.size =
+  euronext_optiq_streampro_sbe_v6_65.packet_time.size + 
+  euronext_optiq_streampro_sbe_v6_65.packet_sequence_number.size + 
+  euronext_optiq_streampro_sbe_v6_65.packet_flags.size + 
+  euronext_optiq_streampro_sbe_v6_65.channel_id.size
+
+-- Display: Market Data Packet Header
+euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Data Packet Header
+euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Packet Time: 8 Byte Unsigned Fixed Width Integer
+  index, packet_time = euronext_optiq_streampro_sbe_v6_65.packet_time.dissect(buffer, index, packet, parent)
+
+  -- Packet Sequence Number: 4 Byte Unsigned Fixed Width Integer
+  index, packet_sequence_number = euronext_optiq_streampro_sbe_v6_65.packet_sequence_number.dissect(buffer, index, packet, parent)
+
+  -- Packet Flags: Struct of 7 fields
+  index, packet_flags = euronext_optiq_streampro_sbe_v6_65.packet_flags.dissect(buffer, index, packet, parent)
+
+  -- Channel Id: uint16_t
+  index, channel_id = euronext_optiq_streampro_sbe_v6_65.channel_id.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Data Packet Header
+euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_euronext_optiq_streampro_sbe_v6_65.fields.market_data_packet_header, buffer(offset, 0))
+    local index = euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Packet
+euronext_optiq_streampro_sbe_v6_65.packet = {}
+
+-- Verify required size of Kafka packet
+euronext_optiq_streampro_sbe_v6_65.packet.requiredsize = function(buffer)
+  return buffer:len() >= euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.size + euronext_optiq_streampro_sbe_v6_65.frame.size + euronext_optiq_streampro_sbe_v6_65.message_header.size
+end
+
+-- Dissect Packet
+euronext_optiq_streampro_sbe_v6_65.packet.dissect = function(buffer, packet, parent)
+  local index = 0
+
+  -- Market Data Packet Header: Struct of 4 fields
+  index, market_data_packet_header = euronext_optiq_streampro_sbe_v6_65.market_data_packet_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Packet Flags
+  local packet_flags = buffer(index - 4, 2):le_uint()
+
+  local optiq_message_conversion = bit.band(packet_flags, 0x0001) == 1
+
+  local optiq_message_source_buffer = buffer
+  local optiq_message_source_index = index
+  if optiq_message_conversion then
+    local compressed = buffer(index, buffer:len() - index):bytes()
+    buffer = lz4_decompress(compressed, 8192):tvb("Decompressed")
+    index = 0
+  end
+
+  -- Dependency for Optiq Message
+  local end_of_payload = buffer:len()
+
+  -- Optiq Message: Struct of 3 fields
+  local message_index = 0
+  while index < end_of_payload do
+    message_index = message_index + 1
+
+    -- Stop where the payload ends inside the next size
+    if index + 2 > end_of_payload then
+      parent:add_proto_expert_info(euronext_optiq_streampro_sbe_v6_65.experts.undecoded, "Frame runs past the end of the payload")
+      break
+    end
+
+    -- Dependency element: Frame
+    local frame = buffer(index, 2):le_uint()
+
+    -- Runtime Size Of: Optiq Message
+    index, optiq_message = euronext_optiq_streampro_sbe_v6_65.optiq_message.dissect(buffer, index, packet, parent, frame)
+  end
+
+  -- Resume the original buffer after the converted Optiq Message
+  if optiq_message_conversion then
+    buffer = optiq_message_source_buffer
+    index = optiq_message_source_buffer:len()
+  end
+
+  return index
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Dissector and Components
+-----------------------------------------------------------------------
+
+-- Initialize Dissector
+function omi_euronext_optiq_streampro_sbe_v6_65.init()
+end
+
+-- Dissector for Euronext Optiq StreamPro Sbe 6.65
+function omi_euronext_optiq_streampro_sbe_v6_65.dissector(buffer, packet, parent)
+  -- Set protocol name
+  packet.cols.protocol = omi_euronext_optiq_streampro_sbe_v6_65.name
+
+  -- Dissect protocol
+  local protocol = parent:add(omi_euronext_optiq_streampro_sbe_v6_65, buffer(), omi_euronext_optiq_streampro_sbe_v6_65.description, "("..buffer:len().." Bytes)")
+  return euronext_optiq_streampro_sbe_v6_65.packet.dissect(buffer, packet, protocol)
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Fingerprints
+-----------------------------------------------------------------------
+
+-- Fingerprint of Packet: would its message dispatch accept this frame?
+euronext_optiq_streampro_sbe_v6_65.packet.fingerprint = function(buffer)
+  if buffer:len() < 22 then
+    return false
+  end
+
+  local template_id = buffer(20, 2):le_uint()
+
+  -- Start Of Day Message
+  if template_id == 1101 then
+    return true
+  end
+
+  -- End Of Day Message
+  if template_id == 1102 then
+    return true
+  end
+
+  -- Health Status Message
+  if template_id == 1103 then
+    return true
+  end
+
+  -- Technical Notification Message
+  if template_id == 1106 then
+    return true
+  end
+
+  -- Market Update Message
+  if template_id == 1001 then
+    return true
+  end
+
+  -- Price Update Message
+  if template_id == 1003 then
+    return true
+  end
+
+  -- Full Trade Information Message
+  if template_id == 1004 then
+    return true
+  end
+
+  -- Market Status Change Message
+  if template_id == 1005 then
+    return true
+  end
+
+  -- Timetable Message
+  if template_id == 1006 then
+    return true
+  end
+
+  -- Standing Data Message
+  if template_id == 1007 then
+    return true
+  end
+
+  -- Real Time Index Message
+  if template_id == 1008 then
+    return true
+  end
+
+  -- Statistics Message
+  if template_id == 1009 then
+    return true
+  end
+
+  -- Index Summary Message
+  if template_id == 1011 then
+    return true
+  end
+
+  -- Strategy Standing Data Message
+  if template_id == 1012 then
+    return true
+  end
+
+  -- Contract Standing Data Message
+  if template_id == 1013 then
+    return true
+  end
+
+  -- Outright Standing Data Message
+  if template_id == 1014 then
+    return true
+  end
+
+  -- Lis Package Structure Message
+  if template_id == 1016 then
+    return true
+  end
+
+  -- Start Of Snapshot Message
+  if template_id == 2101 then
+    return true
+  end
+
+  -- End Of Snapshot Message
+  if template_id == 2102 then
+    return true
+  end
+
+  -- Channels Configuration Message
+  if template_id == 805 then
+    return true
+  end
+
+  return false
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Heuristics
+-----------------------------------------------------------------------
+
+-- Dissect Euronext Optiq StreamPro Sbe 6.65 in each Kafka record value of a frame
+local omi_euronext_optiq_streampro_sbe_v6_65_kafka_values = Field.new("kafka.message_value")
+local omi_euronext_optiq_streampro_sbe_v6_65_kafka = Proto(omi_euronext_optiq_streampro_sbe_v6_65.name..".Kafka", omi_euronext_optiq_streampro_sbe_v6_65.description.." Kafka")
+
+function omi_euronext_optiq_streampro_sbe_v6_65_kafka.dissector(buffer, packet, parent)
+  for _, value in ipairs({ omi_euronext_optiq_streampro_sbe_v6_65_kafka_values() }) do
+    omi_euronext_optiq_streampro_sbe_v6_65.dissector(value.range:tvb(), packet, parent)
+  end
+end
+
+register_postdissector(omi_euronext_optiq_streampro_sbe_v6_65_kafka, true)
+
+-----------------------------------------------------------------------
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify. Enjoy.
+-----------------------------------------------------------------------
+--
+-- Protocol:
+--   Organization: Euronext
+--   Version: 6.65
+--   Date: Friday, February 6, 2026
+--   Specification: euronext-stream-pro-interface-specifications-v-63620.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
+-----------------------------------------------------------------------

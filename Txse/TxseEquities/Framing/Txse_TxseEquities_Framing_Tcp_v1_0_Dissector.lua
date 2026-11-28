@@ -1125,7 +1125,7 @@ end
 
 
 -- Connection role of the frame's sender
-txse_txseequities_framing_tcp_v1_0.role = function(packet)
+txse_txseequities_framing_tcp_v1_0.role = function(packet, buffer)
   if omi_txse_txseequities_framing_tcp_v1_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -1149,6 +1149,11 @@ txse_txseequities_framing_tcp_v1_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not txse_txseequities_framing_tcp_v1_0.client_packet.fingerprint(buffer) and txse_txseequities_framing_tcp_v1_0.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -1183,7 +1188,7 @@ function omi_txse_txseequities_framing_tcp_v1_0.dissector(buffer, packet, parent
 
   -- Dissect protocol
   local protocol = parent:add(omi_txse_txseequities_framing_tcp_v1_0, buffer(), omi_txse_txseequities_framing_tcp_v1_0.description, "("..buffer:len().." Bytes)")
-  local role = txse_txseequities_framing_tcp_v1_0.role(packet)
+  local role = txse_txseequities_framing_tcp_v1_0.role(packet, buffer)
 
   if role == "initiator" then
     return txse_txseequities_framing_tcp_v1_0.client_packet.dissect(buffer, packet, protocol)

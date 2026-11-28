@@ -104,13 +104,13 @@ omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.heartbeat = ProtoField.ne
 -- Six SixSwissExchange TotalView Itch 1.24.0 Generated Fields
 omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_index = ProtoField.new("Message Index", "six.sixswissexchange.totalview.itch.v1.24.0.messageindex", ftypes.UINT16)
 omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "six.sixswissexchange.totalview.itch.v1.24.0.messagesequencenumber", ftypes.UINT64)
+omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.event_time = ProtoField.new("Event Time", "six.sixswissexchange.totalview.itch.v1.24.0.eventtime", ftypes.UINT64)
 omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_bid = ProtoField.new("Scaled Best Bid", "six.sixswissexchange.totalview.itch.v1.24.0.scaledbestbid", ftypes.DOUBLE)
 omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_best_offer = ProtoField.new("Scaled Best Offer", "six.sixswissexchange.totalview.itch.v1.24.0.scaledbestoffer", ftypes.DOUBLE)
 omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_execution_price = ProtoField.new("Scaled Execution Price", "six.sixswissexchange.totalview.itch.v1.24.0.scaledexecutionprice", ftypes.DOUBLE)
 omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_far_price = ProtoField.new("Scaled Far Price", "six.sixswissexchange.totalview.itch.v1.24.0.scaledfarprice", ftypes.DOUBLE)
 omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_order_price = ProtoField.new("Scaled Order Price", "six.sixswissexchange.totalview.itch.v1.24.0.scaledorderprice", ftypes.DOUBLE)
 omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.scaled_theoretical_opening_price = ProtoField.new("Scaled Theoretical Opening Price", "six.sixswissexchange.totalview.itch.v1.24.0.scaledtheoreticalopeningprice", ftypes.DOUBLE)
-omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.event_time = ProtoField.new("Event Time", "six.sixswissexchange.totalview.itch.v1.24.0.eventtime", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Six SixSwissExchange TotalView Itch 1.24.0 Formatting

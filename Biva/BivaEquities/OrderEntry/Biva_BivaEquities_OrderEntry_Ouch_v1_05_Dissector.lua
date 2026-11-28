@@ -2736,7 +2736,7 @@ end
 
 
 -- Connection role of the frame's sender
-biva_bivaequities_orderentry_ouch_v1_05.role = function(packet)
+biva_bivaequities_orderentry_ouch_v1_05.role = function(packet, buffer)
   if omi_biva_bivaequities_orderentry_ouch_v1_05.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2760,6 +2760,11 @@ biva_bivaequities_orderentry_ouch_v1_05.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not biva_bivaequities_orderentry_ouch_v1_05.client_packet.fingerprint(buffer) and biva_bivaequities_orderentry_ouch_v1_05.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -2794,7 +2799,7 @@ function omi_biva_bivaequities_orderentry_ouch_v1_05.dissector(buffer, packet, p
 
   -- Dissect protocol
   local protocol = parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05, buffer(), omi_biva_bivaequities_orderentry_ouch_v1_05.description, "("..buffer:len().." Bytes)")
-  local role = biva_bivaequities_orderentry_ouch_v1_05.role(packet)
+  local role = biva_bivaequities_orderentry_ouch_v1_05.role(packet, buffer)
 
   if role == "initiator" then
     return biva_bivaequities_orderentry_ouch_v1_05.client_packet.dissect(buffer, packet, protocol)

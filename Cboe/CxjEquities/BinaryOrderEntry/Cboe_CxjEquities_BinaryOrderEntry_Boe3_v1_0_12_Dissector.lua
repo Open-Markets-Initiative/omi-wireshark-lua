@@ -4021,7 +4021,7 @@ end
 
 
 -- Connection role of the frame's sender
-cboe_cxjequities_binaryorderentry_boe3_v1_0_12.role = function(packet)
+cboe_cxjequities_binaryorderentry_boe3_v1_0_12.role = function(packet, buffer)
   if omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -4045,6 +4045,11 @@ cboe_cxjequities_binaryorderentry_boe3_v1_0_12.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_packet.fingerprint(buffer) and cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -4077,7 +4082,7 @@ function omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.dissector(buffer, pa
   -- Set protocol name
   packet.cols.protocol = omi_cboe_cxjequities_binaryorderentry_boe3_v1_0_12.name
 
-  local role = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.role(packet)
+  local role = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.role(packet, buffer)
   local dissect = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.exchange_packet.dissect
   if role == "initiator" then
     dissect = cboe_cxjequities_binaryorderentry_boe3_v1_0_12.firm_packet.dissect

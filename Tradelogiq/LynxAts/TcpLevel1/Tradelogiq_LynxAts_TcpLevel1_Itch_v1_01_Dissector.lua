@@ -2883,7 +2883,7 @@ end
 
 
 -- Connection role of the frame's sender
-tradelogiq_lynxats_tcplevel1_itch_v1_01.role = function(packet)
+tradelogiq_lynxats_tcplevel1_itch_v1_01.role = function(packet, buffer)
   if omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2907,6 +2907,11 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not tradelogiq_lynxats_tcplevel1_itch_v1_01.client_packet.fingerprint(buffer) and tradelogiq_lynxats_tcplevel1_itch_v1_01.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -2941,7 +2946,7 @@ function omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.dissector(buffer, packet, p
 
   -- Dissect protocol
   local protocol = parent:add(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01, buffer(), omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.description, "("..buffer:len().." Bytes)")
-  local role = tradelogiq_lynxats_tcplevel1_itch_v1_01.role(packet)
+  local role = tradelogiq_lynxats_tcplevel1_itch_v1_01.role(packet, buffer)
 
   if role == "initiator" then
     return tradelogiq_lynxats_tcplevel1_itch_v1_01.client_packet.dissect(buffer, packet, protocol)

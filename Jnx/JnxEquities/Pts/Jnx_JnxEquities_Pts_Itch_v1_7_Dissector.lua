@@ -3263,7 +3263,7 @@ end
 
 
 -- Connection role of the frame's sender
-jnx_jnxequities_pts_itch_v1_7.role = function(packet)
+jnx_jnxequities_pts_itch_v1_7.role = function(packet, buffer)
   if omi_jnx_jnxequities_pts_itch_v1_7.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -3322,7 +3322,7 @@ function omi_jnx_jnxequities_pts_itch_v1_7.dissector(buffer, packet, parent)
   if packet.port_type == 2 then
     -- Dissect protocol
     local protocol = parent:add(omi_jnx_jnxequities_pts_itch_v1_7, buffer(), omi_jnx_jnxequities_pts_itch_v1_7.description, "("..buffer:len().." Bytes)")
-    local role = jnx_jnxequities_pts_itch_v1_7.role(packet)
+    local role = jnx_jnxequities_pts_itch_v1_7.role(packet, buffer)
 
     if role == "initiator" then
       return jnx_jnxequities_pts_itch_v1_7.client_packet.dissect(buffer, packet, protocol)

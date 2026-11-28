@@ -3834,7 +3834,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_phlxoptions_topofmarket_itch_v3_4.role = function(packet)
+nasdaq_phlxoptions_topofmarket_itch_v3_4.role = function(packet, buffer)
   if omi_nasdaq_phlxoptions_topofmarket_itch_v3_4.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -3893,7 +3893,7 @@ function omi_nasdaq_phlxoptions_topofmarket_itch_v3_4.dissector(buffer, packet, 
   if packet.port_type == 2 then
     -- Dissect protocol
     local protocol = parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_4, buffer(), omi_nasdaq_phlxoptions_topofmarket_itch_v3_4.description, "("..buffer:len().." Bytes)")
-    local role = nasdaq_phlxoptions_topofmarket_itch_v3_4.role(packet)
+    local role = nasdaq_phlxoptions_topofmarket_itch_v3_4.role(packet, buffer)
 
     if role == "initiator" then
       return nasdaq_phlxoptions_topofmarket_itch_v3_4.client_packet.dissect(buffer, packet, protocol)

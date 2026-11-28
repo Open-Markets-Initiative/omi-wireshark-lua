@@ -39,7 +39,8 @@ omi_siac_cts_output_cta_v2_11_b.fields.consolidated_high_price = ProtoField.new(
 omi_siac_cts_output_cta_v2_11_b.fields.consolidated_last_participant_id = ProtoField.new("Consolidated Last Participant Id", "siac.cts.output.cta.v2.11.b.consolidatedlastparticipantid", ftypes.STRING)
 omi_siac_cts_output_cta_v2_11_b.fields.consolidated_last_price = ProtoField.new("Consolidated Last Price", "siac.cts.output.cta.v2.11.b.consolidatedlastprice", ftypes.DOUBLE, nil, nil, nil, "Consolidated last price. Has implied 6 decimal places")
 omi_siac_cts_output_cta_v2_11_b.fields.consolidated_low_price = ProtoField.new("Consolidated Low Price", "siac.cts.output.cta.v2.11.b.consolidatedlowprice", ftypes.DOUBLE, nil, nil, nil, "Consolidated lowest price paid during the trading day. Has implied 6 decimal places")
-omi_siac_cts_output_cta_v2_11_b.fields.consolidated_previous_close_price_date = ProtoField.new("Consolidated Previous Close Price Date", "siac.cts.output.cta.v2.11.b.consolidatedpreviousclosepricedate", ftypes.UINT32, nil, nil, nil, "Consolidated date the security last traded. Represented in seconds since Epoch")
+omi_siac_cts_output_cta_v2_11_b.fields.consolidated_previous_close_price_date_utc = ProtoField.new("Consolidated Previous Close Price Date", "siac.cts.output.cta.v2.11.b.consolidatedpreviousclosepricedate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Consolidated date the security last traded. Represented in seconds since Epoch")
+omi_siac_cts_output_cta_v2_11_b.fields.consolidated_previous_close_price_date = ProtoField.new("Consolidated Previous Close Price Date", "siac.cts.output.cta.v2.11.b.consolidatedpreviousclosepricedate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Consolidated date the security last traded. Represented in seconds since Epoch")
 omi_siac_cts_output_cta_v2_11_b.fields.consolidated_tick = ProtoField.new("Consolidated Tick", "siac.cts.output.cta.v2.11.b.consolidatedtick", ftypes.STRING, nil, nil, nil, "Consolidated tick direction")
 omi_siac_cts_output_cta_v2_11_b.fields.consolidated_total_volume = ProtoField.new("Consolidated Total Volume", "siac.cts.output.cta.v2.11.b.consolidatedtotalvolume", ftypes.UINT32, nil, nil, nil, "Contains the Consolidated Total Volume of shares traded for a security at the time of the trade correction or cancel/error")
 omi_siac_cts_output_cta_v2_11_b.fields.control_message = ProtoField.new("Control Message", "siac.cts.output.cta.v2.11.b.controlmessage", ftypes.STRING, nil, nil, nil, "Control Category")
@@ -116,12 +117,14 @@ omi_siac_cts_output_cta_v2_11_b.fields.participant_last_price = ProtoField.new("
 omi_siac_cts_output_cta_v2_11_b.fields.participant_low_price = ProtoField.new("Participant Low Price", "siac.cts.output.cta.v2.11.b.participantlowprice", ftypes.DOUBLE, nil, nil, nil, "Participant lowest price paid during the trading day. Has implied 6 decimal places")
 omi_siac_cts_output_cta_v2_11_b.fields.participant_open_high_low_last_indicator = ProtoField.new("Participant Open High Low Last Indicator", "siac.cts.output.cta.v2.11.b.participantopenhighlowlastindicator", ftypes.STRING, nil, nil, nil, "Identifies the Participant Open/High/Low/Last applicable to the transaction")
 omi_siac_cts_output_cta_v2_11_b.fields.participant_open_price = ProtoField.new("Participant Open Price", "siac.cts.output.cta.v2.11.b.participantopenprice", ftypes.DOUBLE, nil, nil, nil, "Participant first qualifying price paid during the trading day. Has implied 6 decimal places")
-omi_siac_cts_output_cta_v2_11_b.fields.participant_previous_close_price_date = ProtoField.new("Participant Previous Close Price Date", "siac.cts.output.cta.v2.11.b.participantpreviousclosepricedate", ftypes.UINT32, nil, nil, nil, "Participant date the security last traded. Represented in seconds since Epoch")
+omi_siac_cts_output_cta_v2_11_b.fields.participant_previous_close_price_date_utc = ProtoField.new("Participant Previous Close Price Date", "siac.cts.output.cta.v2.11.b.participantpreviousclosepricedate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Participant date the security last traded. Represented in seconds since Epoch")
+omi_siac_cts_output_cta_v2_11_b.fields.participant_previous_close_price_date = ProtoField.new("Participant Previous Close Price Date", "siac.cts.output.cta.v2.11.b.participantpreviousclosepricedate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Participant date the security last traded. Represented in seconds since Epoch")
 omi_siac_cts_output_cta_v2_11_b.fields.participant_reference_number = ProtoField.new("Participant Reference Number", "siac.cts.output.cta.v2.11.b.participantreferencenumber", ftypes.INT64, nil, nil, nil, "Contains the Participant Reference Number")
 omi_siac_cts_output_cta_v2_11_b.fields.participant_tick = ProtoField.new("Participant Tick", "siac.cts.output.cta.v2.11.b.participanttick", ftypes.STRING, nil, nil, nil, "Participant tick direction")
 omi_siac_cts_output_cta_v2_11_b.fields.participant_total_volume = ProtoField.new("Participant Total Volume", "siac.cts.output.cta.v2.11.b.participanttotalvolume", ftypes.UINT32, nil, nil, nil, "Contains the Participant Total Volume of shares traded for a security at the time of the trade correction or cancel/error")
 omi_siac_cts_output_cta_v2_11_b.fields.previous_close_price = ProtoField.new("Previous Close Price", "siac.cts.output.cta.v2.11.b.previouscloseprice", ftypes.DOUBLE, nil, nil, nil, "Represents the last qualifying price paid for a security during the trading day. Has implied 6 decimal places")
-omi_siac_cts_output_cta_v2_11_b.fields.previous_close_price_date = ProtoField.new("Previous Close Price Date", "siac.cts.output.cta.v2.11.b.previousclosepricedate", ftypes.UINT32, nil, nil, nil, "Represents the date the security last traded. Represented in seconds since Epoch")
+omi_siac_cts_output_cta_v2_11_b.fields.previous_close_price_date_utc = ProtoField.new("Previous Close Price Date", "siac.cts.output.cta.v2.11.b.previousclosepricedate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Represents the date the security last traded. Represented in seconds since Epoch")
+omi_siac_cts_output_cta_v2_11_b.fields.previous_close_price_date = ProtoField.new("Previous Close Price Date", "siac.cts.output.cta.v2.11.b.previousclosepricedate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Represents the date the security last traded. Represented in seconds since Epoch")
 omi_siac_cts_output_cta_v2_11_b.fields.primary_listing_market_participant_id = ProtoField.new("Primary Listing Market Participant Id", "siac.cts.output.cta.v2.11.b.primarylistingmarketparticipantid", ftypes.STRING, nil, nil, nil, "Identifies the Primary Listing Market of the security symbol")
 omi_siac_cts_output_cta_v2_11_b.fields.primary_listing_market_previous_closing_price = ProtoField.new("Primary Listing Market Previous Closing Price", "siac.cts.output.cta.v2.11.b.primarylistingmarketpreviousclosingprice", ftypes.DOUBLE, nil, nil, nil, "Represents the previous closing price for the primary listing market. Has implied 6 decimal places")
 omi_siac_cts_output_cta_v2_11_b.fields.prior_day_message = ProtoField.new("Prior Day Message", "siac.cts.output.cta.v2.11.b.priordaymessage", ftypes.STRING, nil, nil, nil, "Prior Day Category Prior Day Messages Are Used To Report Cta Eligible Equity Local Issue Or Bond Trades Corrections Cancels Or Errors For Transactions That Occurred Earlier Than The Current Trading Day And Had Not Been Reported")
@@ -1049,19 +1052,27 @@ siac_cts_output_cta_v2_11_b.consolidated_previous_close_price_date = {}
 -- Size: Consolidated Previous Close Price Date
 siac_cts_output_cta_v2_11_b.consolidated_previous_close_price_date.size = 4
 
--- Display: Consolidated Previous Close Price Date
-siac_cts_output_cta_v2_11_b.consolidated_previous_close_price_date.display = function(value)
-  return "Consolidated Previous Close Price Date: "..value
-end
-
 -- Dissect: Consolidated Previous Close Price Date
 siac_cts_output_cta_v2_11_b.consolidated_previous_close_price_date.dissect = function(buffer, offset, packet, parent)
   local length = siac_cts_output_cta_v2_11_b.consolidated_previous_close_price_date.size
   local range = buffer(offset, length)
   local value = range:uint()
-  local display = siac_cts_output_cta_v2_11_b.consolidated_previous_close_price_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_output_cta_v2_11_b.fields.consolidated_previous_close_price_date, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_siac_cts_output_cta_v2_11_b.fields.consolidated_previous_close_price_date
+  if siac_cts_output_cta_v2_11_b.timestamp_format == 3 then field = omi_siac_cts_output_cta_v2_11_b.fields.consolidated_previous_close_price_date_utc end
+
+  if value == 0 then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Consolidated Previous Close Price Date: Not Provided")
+    return offset + length, value
+  end
+
+  local seconds = value
+  local nanos = 0
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -3028,19 +3039,27 @@ siac_cts_output_cta_v2_11_b.participant_previous_close_price_date = {}
 -- Size: Participant Previous Close Price Date
 siac_cts_output_cta_v2_11_b.participant_previous_close_price_date.size = 4
 
--- Display: Participant Previous Close Price Date
-siac_cts_output_cta_v2_11_b.participant_previous_close_price_date.display = function(value)
-  return "Participant Previous Close Price Date: "..value
-end
-
 -- Dissect: Participant Previous Close Price Date
 siac_cts_output_cta_v2_11_b.participant_previous_close_price_date.dissect = function(buffer, offset, packet, parent)
   local length = siac_cts_output_cta_v2_11_b.participant_previous_close_price_date.size
   local range = buffer(offset, length)
   local value = range:uint()
-  local display = siac_cts_output_cta_v2_11_b.participant_previous_close_price_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_output_cta_v2_11_b.fields.participant_previous_close_price_date, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_siac_cts_output_cta_v2_11_b.fields.participant_previous_close_price_date
+  if siac_cts_output_cta_v2_11_b.timestamp_format == 3 then field = omi_siac_cts_output_cta_v2_11_b.fields.participant_previous_close_price_date_utc end
+
+  if value == 0 then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Participant Previous Close Price Date: Not Provided")
+    return offset + length, value
+  end
+
+  local seconds = value
+  local nanos = 0
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -3149,19 +3168,27 @@ siac_cts_output_cta_v2_11_b.previous_close_price_date = {}
 -- Size: Previous Close Price Date
 siac_cts_output_cta_v2_11_b.previous_close_price_date.size = 4
 
--- Display: Previous Close Price Date
-siac_cts_output_cta_v2_11_b.previous_close_price_date.display = function(value)
-  return "Previous Close Price Date: "..value
-end
-
 -- Dissect: Previous Close Price Date
 siac_cts_output_cta_v2_11_b.previous_close_price_date.dissect = function(buffer, offset, packet, parent)
   local length = siac_cts_output_cta_v2_11_b.previous_close_price_date.size
   local range = buffer(offset, length)
   local value = range:uint()
-  local display = siac_cts_output_cta_v2_11_b.previous_close_price_date.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_siac_cts_output_cta_v2_11_b.fields.previous_close_price_date, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_siac_cts_output_cta_v2_11_b.fields.previous_close_price_date
+  if siac_cts_output_cta_v2_11_b.timestamp_format == 3 then field = omi_siac_cts_output_cta_v2_11_b.fields.previous_close_price_date_utc end
+
+  if value == 0 then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Previous Close Price Date: Not Provided")
+    return offset + length, value
+  end
+
+  local seconds = value
+  local nanos = 0
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -6891,6 +6918,130 @@ siac_cts_output_cta_v2_11_b.fractional_prior_day_trade_message.dissect = functio
   end
 end
 
+-- Original Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time = {}
+
+-- Size: Original Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.size =
+  siac_cts_output_cta_v2_11_b.seconds.size + 
+  siac_cts_output_cta_v2_11_b.nanoseconds.size
+
+-- Display: Original Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.display = function(packet, parent, value)
+  -- Check null value
+  if value == nil then
+    return "No Value"
+
+  end
+
+  -- Parse unix nanosecond timestamp
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanoseconds = (value % UInt64(1000000000)):tonumber()
+
+  local format = siac_cts_output_cta_v2_11_b.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+  return os.date(format, seconds)..string.format("%09d", nanoseconds)
+end
+
+-- Dissect Fields: Original Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Seconds: unsigned integer
+  index, seconds = siac_cts_output_cta_v2_11_b.seconds.dissect(buffer, index, packet, parent)
+
+  -- Nanoseconds: unsigned integer
+  index, nanoseconds = siac_cts_output_cta_v2_11_b.nanoseconds.dissect(buffer, index, packet, parent)
+
+  -- Composite value
+  local original_prior_day_trade_date_and_time = UInt64.new(seconds) * 1000000000 + nanoseconds
+
+  return index, original_prior_day_trade_date_and_time
+end
+
+-- Dissect: Original Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- An absolute time item carries its value from the moment it is created,
+    -- so the parts are read here rather than taken from the fields below it
+    local seconds = buffer(offset, 4):uint()
+    local nanoseconds = buffer(offset + 4, 4):uint()
+    local length = siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.size
+    -- A field's absolute time base is fixed when it is declared, so the
+    -- protocol declares one per base and the preference picks between them
+    local field = omi_siac_cts_output_cta_v2_11_b.fields.original_prior_day_trade_date_and_time_utc
+    if siac_cts_output_cta_v2_11_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_11_b.fields.original_prior_day_trade_date_and_time end
+    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    local index = siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Corrected Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time = {}
+
+-- Size: Corrected Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.size =
+  siac_cts_output_cta_v2_11_b.seconds.size + 
+  siac_cts_output_cta_v2_11_b.nanoseconds.size
+
+-- Display: Corrected Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.display = function(packet, parent, value)
+  -- Check null value
+  if value == nil then
+    return "No Value"
+
+  end
+
+  -- Parse unix nanosecond timestamp
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanoseconds = (value % UInt64(1000000000)):tonumber()
+
+  local format = siac_cts_output_cta_v2_11_b.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+  return os.date(format, seconds)..string.format("%09d", nanoseconds)
+end
+
+-- Dissect Fields: Corrected Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Seconds: unsigned integer
+  index, seconds = siac_cts_output_cta_v2_11_b.seconds.dissect(buffer, index, packet, parent)
+
+  -- Nanoseconds: unsigned integer
+  index, nanoseconds = siac_cts_output_cta_v2_11_b.nanoseconds.dissect(buffer, index, packet, parent)
+
+  -- Composite value
+  local corrected_prior_day_trade_date_and_time = UInt64.new(seconds) * 1000000000 + nanoseconds
+
+  return index, corrected_prior_day_trade_date_and_time
+end
+
+-- Dissect: Corrected Prior Day Trade Date and Time
+siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- An absolute time item carries its value from the moment it is created,
+    -- so the parts are read here rather than taken from the fields below it
+    local seconds = buffer(offset, 4):uint()
+    local nanoseconds = buffer(offset + 4, 4):uint()
+    local length = siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.size
+    -- A field's absolute time base is fixed when it is declared, so the
+    -- protocol declares one per base and the preference picks between them
+    local field = omi_siac_cts_output_cta_v2_11_b.fields.corrected_prior_day_trade_date_and_time_utc
+    if siac_cts_output_cta_v2_11_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_11_b.fields.corrected_prior_day_trade_date_and_time end
+    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    local index = siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Fractional Prior Day Trade Correction Message
 siac_cts_output_cta_v2_11_b.fractional_prior_day_trade_correction_message = {}
 
@@ -6903,15 +7054,23 @@ siac_cts_output_cta_v2_11_b.fractional_prior_day_trade_correction_message.size =
   siac_cts_output_cta_v2_11_b.participant_reference_number.size + 
   siac_cts_output_cta_v2_11_b.security_symbol.size + 
   siac_cts_output_cta_v2_11_b.instrument_type.size + 
-  siac_cts_output_cta_v2_11_b.sale_condition_4.size + 
-  siac_cts_output_cta_v2_11_b.trade_price.size + 
-  siac_cts_output_cta_v2_11_b.fractional_trade_volume.size + 
-  siac_cts_output_cta_v2_11_b.sellers_sale_days.size + 
-  siac_cts_output_cta_v2_11_b.stop_stock_indicator.size + 
-  siac_cts_output_cta_v2_11_b.trade_through_exempt_indicator.size + 
-  siac_cts_output_cta_v2_11_b.short_sale_restriction_indicator.size + 
+  siac_cts_output_cta_v2_11_b.corrected_sale_condition.size + 
+  siac_cts_output_cta_v2_11_b.corrected_trade_price.size + 
+  siac_cts_output_cta_v2_11_b.corrected_fractional_trade_volume.size + 
+  siac_cts_output_cta_v2_11_b.corrected_sellers_sale_days.size + 
+  siac_cts_output_cta_v2_11_b.corrected_stop_stock_indicator.size + 
+  siac_cts_output_cta_v2_11_b.corrected_trade_through_exempt_indicator.size + 
+  siac_cts_output_cta_v2_11_b.corrected_short_sale_restriction_indicator.size + 
+  siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.size + 
   siac_cts_output_cta_v2_11_b.trade_reporting_facility_id.size + 
-  siac_cts_output_cta_v2_11_b.prior_day_trade_date_and_time.size
+  siac_cts_output_cta_v2_11_b.original_sale_condition.size + 
+  siac_cts_output_cta_v2_11_b.original_trade_price.size + 
+  siac_cts_output_cta_v2_11_b.original_fractional_trade_volume.size + 
+  siac_cts_output_cta_v2_11_b.original_sellers_sale_days.size + 
+  siac_cts_output_cta_v2_11_b.original_stop_stock_indicator.size + 
+  siac_cts_output_cta_v2_11_b.original_trade_through_exempt_indicator.size + 
+  siac_cts_output_cta_v2_11_b.original_short_sale_restriction_indicator.size + 
+  siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.size
 
 -- Display: Fractional Prior Day Trade Correction Message
 siac_cts_output_cta_v2_11_b.fractional_prior_day_trade_correction_message.display = function(packet, parent, length)
@@ -6943,32 +7102,56 @@ siac_cts_output_cta_v2_11_b.fractional_prior_day_trade_correction_message.fields
   -- Instrument Type: Char
   index, instrument_type = siac_cts_output_cta_v2_11_b.instrument_type.dissect(buffer, index, packet, parent)
 
-  -- Sale Condition 4: Struct of 4 fields
-  index, sale_condition_4 = siac_cts_output_cta_v2_11_b.sale_condition_4.dissect(buffer, index, packet, parent)
+  -- Corrected Sale Condition: Char[]
+  index, corrected_sale_condition = siac_cts_output_cta_v2_11_b.corrected_sale_condition.dissect(buffer, index, packet, parent)
 
-  -- Trade Price: Long
-  index, trade_price = siac_cts_output_cta_v2_11_b.trade_price.dissect(buffer, index, packet, parent)
+  -- Corrected Trade Price: Long
+  index, corrected_trade_price = siac_cts_output_cta_v2_11_b.corrected_trade_price.dissect(buffer, index, packet, parent)
 
-  -- Fractional Trade Volume: Long
-  index, fractional_trade_volume = siac_cts_output_cta_v2_11_b.fractional_trade_volume.dissect(buffer, index, packet, parent)
+  -- Corrected Fractional Trade Volume: Long
+  index, corrected_fractional_trade_volume = siac_cts_output_cta_v2_11_b.corrected_fractional_trade_volume.dissect(buffer, index, packet, parent)
 
-  -- Sellers Sale Days: Byte
-  index, sellers_sale_days = siac_cts_output_cta_v2_11_b.sellers_sale_days.dissect(buffer, index, packet, parent)
+  -- Corrected Sellers Sale Days: Byte
+  index, corrected_sellers_sale_days = siac_cts_output_cta_v2_11_b.corrected_sellers_sale_days.dissect(buffer, index, packet, parent)
 
-  -- Stop Stock Indicator: Char
-  index, stop_stock_indicator = siac_cts_output_cta_v2_11_b.stop_stock_indicator.dissect(buffer, index, packet, parent)
+  -- Corrected Stop Stock Indicator: Char
+  index, corrected_stop_stock_indicator = siac_cts_output_cta_v2_11_b.corrected_stop_stock_indicator.dissect(buffer, index, packet, parent)
 
-  -- Trade Through Exempt Indicator: Char
-  index, trade_through_exempt_indicator = siac_cts_output_cta_v2_11_b.trade_through_exempt_indicator.dissect(buffer, index, packet, parent)
+  -- Corrected Trade Through Exempt Indicator: Char
+  index, corrected_trade_through_exempt_indicator = siac_cts_output_cta_v2_11_b.corrected_trade_through_exempt_indicator.dissect(buffer, index, packet, parent)
 
-  -- Short Sale Restriction Indicator: Char
-  index, short_sale_restriction_indicator = siac_cts_output_cta_v2_11_b.short_sale_restriction_indicator.dissect(buffer, index, packet, parent)
+  -- Corrected Short Sale Restriction Indicator: Char
+  index, corrected_short_sale_restriction_indicator = siac_cts_output_cta_v2_11_b.corrected_short_sale_restriction_indicator.dissect(buffer, index, packet, parent)
+
+  -- Corrected Prior Day Trade Date and Time: Struct of 2 fields
+  index, corrected_prior_day_trade_date_and_time = siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.dissect(buffer, index, packet, parent)
 
   -- Trade Reporting Facility Id: Char
   index, trade_reporting_facility_id = siac_cts_output_cta_v2_11_b.trade_reporting_facility_id.dissect(buffer, index, packet, parent)
 
-  -- Prior Day Trade Date and Time: Struct of 2 fields
-  index, prior_day_trade_date_and_time = siac_cts_output_cta_v2_11_b.prior_day_trade_date_and_time.dissect(buffer, index, packet, parent)
+  -- Original Sale Condition: Char[]
+  index, original_sale_condition = siac_cts_output_cta_v2_11_b.original_sale_condition.dissect(buffer, index, packet, parent)
+
+  -- Original Trade Price: Long
+  index, original_trade_price = siac_cts_output_cta_v2_11_b.original_trade_price.dissect(buffer, index, packet, parent)
+
+  -- Original Fractional Trade Volume: Long
+  index, original_fractional_trade_volume = siac_cts_output_cta_v2_11_b.original_fractional_trade_volume.dissect(buffer, index, packet, parent)
+
+  -- Original Sellers Sale Days: Byte
+  index, original_sellers_sale_days = siac_cts_output_cta_v2_11_b.original_sellers_sale_days.dissect(buffer, index, packet, parent)
+
+  -- Original Stop Stock Indicator: Char
+  index, original_stop_stock_indicator = siac_cts_output_cta_v2_11_b.original_stop_stock_indicator.dissect(buffer, index, packet, parent)
+
+  -- Original Trade Through Exempt Indicator: Char
+  index, original_trade_through_exempt_indicator = siac_cts_output_cta_v2_11_b.original_trade_through_exempt_indicator.dissect(buffer, index, packet, parent)
+
+  -- Original Short Sale Restriction Indicator: Char
+  index, original_short_sale_restriction_indicator = siac_cts_output_cta_v2_11_b.original_short_sale_restriction_indicator.dissect(buffer, index, packet, parent)
+
+  -- Original Prior Day Trade Date and Time: Struct of 2 fields
+  index, original_prior_day_trade_date_and_time = siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -7192,130 +7375,6 @@ siac_cts_output_cta_v2_11_b.prior_day_trade_message.dissect = function(buffer, o
   else
     -- Skip element, add fields directly
     return siac_cts_output_cta_v2_11_b.prior_day_trade_message.fields(buffer, offset, packet, parent)
-  end
-end
-
--- Original Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time = {}
-
--- Size: Original Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.size =
-  siac_cts_output_cta_v2_11_b.seconds.size + 
-  siac_cts_output_cta_v2_11_b.nanoseconds.size
-
--- Display: Original Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.display = function(packet, parent, value)
-  -- Check null value
-  if value == nil then
-    return "No Value"
-
-  end
-
-  -- Parse unix nanosecond timestamp
-  local seconds = (value / UInt64(1000000000)):tonumber()
-  local nanoseconds = (value % UInt64(1000000000)):tonumber()
-
-  local format = siac_cts_output_cta_v2_11_b.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
-  return os.date(format, seconds)..string.format("%09d", nanoseconds)
-end
-
--- Dissect Fields: Original Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Seconds: unsigned integer
-  index, seconds = siac_cts_output_cta_v2_11_b.seconds.dissect(buffer, index, packet, parent)
-
-  -- Nanoseconds: unsigned integer
-  index, nanoseconds = siac_cts_output_cta_v2_11_b.nanoseconds.dissect(buffer, index, packet, parent)
-
-  -- Composite value
-  local original_prior_day_trade_date_and_time = UInt64.new(seconds) * 1000000000 + nanoseconds
-
-  return index, original_prior_day_trade_date_and_time
-end
-
--- Dissect: Original Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
-    -- An absolute time item carries its value from the moment it is created,
-    -- so the parts are read here rather than taken from the fields below it
-    local seconds = buffer(offset, 4):uint()
-    local nanoseconds = buffer(offset + 4, 4):uint()
-    local length = siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
-    local field = omi_siac_cts_output_cta_v2_11_b.fields.original_prior_day_trade_date_and_time_utc
-    if siac_cts_output_cta_v2_11_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_11_b.fields.original_prior_day_trade_date_and_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
-    local index = siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
-  end
-end
-
--- Corrected Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time = {}
-
--- Size: Corrected Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.size =
-  siac_cts_output_cta_v2_11_b.seconds.size + 
-  siac_cts_output_cta_v2_11_b.nanoseconds.size
-
--- Display: Corrected Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.display = function(packet, parent, value)
-  -- Check null value
-  if value == nil then
-    return "No Value"
-
-  end
-
-  -- Parse unix nanosecond timestamp
-  local seconds = (value / UInt64(1000000000)):tonumber()
-  local nanoseconds = (value % UInt64(1000000000)):tonumber()
-
-  local format = siac_cts_output_cta_v2_11_b.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
-  return os.date(format, seconds)..string.format("%09d", nanoseconds)
-end
-
--- Dissect Fields: Corrected Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Seconds: unsigned integer
-  index, seconds = siac_cts_output_cta_v2_11_b.seconds.dissect(buffer, index, packet, parent)
-
-  -- Nanoseconds: unsigned integer
-  index, nanoseconds = siac_cts_output_cta_v2_11_b.nanoseconds.dissect(buffer, index, packet, parent)
-
-  -- Composite value
-  local corrected_prior_day_trade_date_and_time = UInt64.new(seconds) * 1000000000 + nanoseconds
-
-  return index, corrected_prior_day_trade_date_and_time
-end
-
--- Dissect: Corrected Prior Day Trade Date and Time
-siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
-    -- An absolute time item carries its value from the moment it is created,
-    -- so the parts are read here rather than taken from the fields below it
-    local seconds = buffer(offset, 4):uint()
-    local nanoseconds = buffer(offset + 4, 4):uint()
-    local length = siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
-    local field = omi_siac_cts_output_cta_v2_11_b.fields.corrected_prior_day_trade_date_and_time_utc
-    if siac_cts_output_cta_v2_11_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_11_b.fields.corrected_prior_day_trade_date_and_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
-    local index = siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
   end
 end
 

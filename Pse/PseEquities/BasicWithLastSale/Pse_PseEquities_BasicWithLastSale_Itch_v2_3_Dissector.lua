@@ -90,6 +90,7 @@ omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.heartbeat = ProtoField.ne
 -- Pse PseEquities BasicWithLastSale Itch 2.3 Generated Fields
 omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.message_index = ProtoField.new("Message Index", "pse.pseequities.basicwithlastsale.itch.v2.3.messageindex", ftypes.UINT16)
 omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "pse.pseequities.basicwithlastsale.itch.v2.3.messagesequencenumber", ftypes.UINT64)
+omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.event_time = ProtoField.new("Event Time", "pse.pseequities.basicwithlastsale.itch.v2.3.eventtime", ftypes.UINT64)
 omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.scaled_best_bid_price = ProtoField.new("Scaled Best Bid Price", "pse.pseequities.basicwithlastsale.itch.v2.3.scaledbestbidprice", ftypes.DOUBLE)
 omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.scaled_best_offer_price = ProtoField.new("Scaled Best Offer Price", "pse.pseequities.basicwithlastsale.itch.v2.3.scaledbestofferprice", ftypes.DOUBLE)
 omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.scaled_cb_limit_down = ProtoField.new("Scaled CB Limit Down", "pse.pseequities.basicwithlastsale.itch.v2.3.scaledcblimitdown", ftypes.DOUBLE)
@@ -97,7 +98,6 @@ omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.scaled_cb_limit_up = Prot
 omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.scaled_execution_price = ProtoField.new("Scaled Execution Price", "pse.pseequities.basicwithlastsale.itch.v2.3.scaledexecutionprice", ftypes.DOUBLE)
 omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.scaled_high_collar = ProtoField.new("Scaled High Collar", "pse.pseequities.basicwithlastsale.itch.v2.3.scaledhighcollar", ftypes.DOUBLE)
 omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.scaled_low_collar = ProtoField.new("Scaled Low Collar", "pse.pseequities.basicwithlastsale.itch.v2.3.scaledlowcollar", ftypes.DOUBLE)
-omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.event_time = ProtoField.new("Event Time", "pse.pseequities.basicwithlastsale.itch.v2.3.eventtime", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Pse PseEquities BasicWithLastSale Itch 2.3 Formatting

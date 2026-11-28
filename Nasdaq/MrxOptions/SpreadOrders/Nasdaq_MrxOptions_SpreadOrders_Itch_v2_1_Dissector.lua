@@ -3691,7 +3691,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_mrxoptions_spreadorders_itch_v2_1.role = function(packet)
+nasdaq_mrxoptions_spreadorders_itch_v2_1.role = function(packet, buffer)
   if omi_nasdaq_mrxoptions_spreadorders_itch_v2_1.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -3750,7 +3750,7 @@ function omi_nasdaq_mrxoptions_spreadorders_itch_v2_1.dissector(buffer, packet, 
   if packet.port_type == 2 then
     -- Dissect protocol
     local protocol = parent:add(omi_nasdaq_mrxoptions_spreadorders_itch_v2_1, buffer(), omi_nasdaq_mrxoptions_spreadorders_itch_v2_1.description, "("..buffer:len().." Bytes)")
-    local role = nasdaq_mrxoptions_spreadorders_itch_v2_1.role(packet)
+    local role = nasdaq_mrxoptions_spreadorders_itch_v2_1.role(packet, buffer)
 
     if role == "initiator" then
       return nasdaq_mrxoptions_spreadorders_itch_v2_1.client_packet.dissect(buffer, packet, protocol)

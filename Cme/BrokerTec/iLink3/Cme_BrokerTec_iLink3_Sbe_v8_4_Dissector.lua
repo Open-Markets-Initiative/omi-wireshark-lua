@@ -17007,7 +17007,7 @@ end
 
 
 -- Connection role of the frame's sender
-cme_brokertec_ilink3_sbe_v8_4.role = function(packet)
+cme_brokertec_ilink3_sbe_v8_4.role = function(packet, buffer)
   if omi_cme_brokertec_ilink3_sbe_v8_4.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -17031,6 +17031,11 @@ cme_brokertec_ilink3_sbe_v8_4.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not cme_brokertec_ilink3_sbe_v8_4.client_packet.fingerprint(buffer) and cme_brokertec_ilink3_sbe_v8_4.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -17065,7 +17070,7 @@ function omi_cme_brokertec_ilink3_sbe_v8_4.dissector(buffer, packet, parent)
 
   -- Dissect protocol
   local protocol = parent:add(omi_cme_brokertec_ilink3_sbe_v8_4, buffer(), omi_cme_brokertec_ilink3_sbe_v8_4.description, "("..buffer:len().." Bytes)")
-  local role = cme_brokertec_ilink3_sbe_v8_4.role(packet)
+  local role = cme_brokertec_ilink3_sbe_v8_4.role(packet, buffer)
 
   if role == "initiator" then
     return cme_brokertec_ilink3_sbe_v8_4.client_packet.dissect(buffer, packet, protocol)

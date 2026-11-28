@@ -24819,7 +24819,7 @@ end
 
 
 -- Connection role of the frame's sender
-tmx_mx_solatcpretransmission_hsvf_v1_12_2.role = function(packet)
+tmx_mx_solatcpretransmission_hsvf_v1_12_2.role = function(packet, buffer)
   if omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -24843,6 +24843,11 @@ tmx_mx_solatcpretransmission_hsvf_v1_12_2.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_packet.fingerprint(buffer) and tmx_mx_solatcpretransmission_hsvf_v1_12_2.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -24877,7 +24882,7 @@ function omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.dissector(buffer, packet,
 
   -- Dissect protocol
   local protocol = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2, buffer(), omi_tmx_mx_solatcpretransmission_hsvf_v1_12_2.description, "("..buffer:len().." Bytes)")
-  local role = tmx_mx_solatcpretransmission_hsvf_v1_12_2.role(packet)
+  local role = tmx_mx_solatcpretransmission_hsvf_v1_12_2.role(packet, buffer)
 
   if role == "initiator" then
     return tmx_mx_solatcpretransmission_hsvf_v1_12_2.client_packet.dissect(buffer, packet, protocol)

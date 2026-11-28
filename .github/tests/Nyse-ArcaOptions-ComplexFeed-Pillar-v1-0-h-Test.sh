@@ -43,7 +43,7 @@ grep "nyse.arcaoptions.complexfeed.pillar.v1.0.h.sourcetimens" Nyse.ArcaOptions.
 grep "nyse.arcaoptions.complexfeed.pillar.v1.0.h.seriesindex" Nyse.ArcaOptions.ComplexFeed.Pillar.v1.0.h.OptionsStatusMessage.json
 grep "nyse.arcaoptions.complexfeed.pillar.v1.0.h.seriesseqnum" Nyse.ArcaOptions.ComplexFeed.Pillar.v1.0.h.OptionsStatusMessage.json
 grep "nyse.arcaoptions.complexfeed.pillar.v1.0.h.seriesstatus" Nyse.ArcaOptions.ComplexFeed.Pillar.v1.0.h.OptionsStatusMessage.json
-grep "nyse.arcaoptions.complexfeed.pillar.v1.0.h.marketstate" Nyse.ArcaOptions.ComplexFeed.Pillar.v1.0.h.OptionsStatusMessage.json
+grep "nyse.arcaoptions.complexfeed.pillar.v1.0.h.optionsstatusmarketstate" Nyse.ArcaOptions.ComplexFeed.Pillar.v1.0.h.OptionsStatusMessage.json
 grep "nyse.arcaoptions.complexfeed.pillar.v1.0.h.optionsstatushaltcondition" Nyse.ArcaOptions.ComplexFeed.Pillar.v1.0.h.OptionsStatusMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Nyse/ArcaOptions.ComplexFeed.Pillar.v1.0.h/OptionsTradeMessage.pcap" \

@@ -2725,7 +2725,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.role = function(packet)
+nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.role = function(packet, buffer)
   if omi_nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2749,6 +2749,11 @@ nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.client_packet.fingerprint(buffer) and nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -2783,7 +2788,7 @@ function omi_nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.dissector(buffer
 
   -- Dissect protocol
   local protocol = parent:add(omi_nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1, buffer(), omi_nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.description, "("..buffer:len().." Bytes)")
-  local role = nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.role(packet)
+  local role = nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.role(packet, buffer)
 
   if role == "initiator" then
     return nasdaq_mrxoptions_spreaddepthofmarket_glimpse_v2_1.client_packet.dissect(buffer, packet, protocol)

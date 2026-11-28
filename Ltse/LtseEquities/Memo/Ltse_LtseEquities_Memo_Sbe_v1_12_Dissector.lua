@@ -5873,7 +5873,7 @@ end
 
 
 -- Connection role of the frame's sender
-ltse_ltseequities_memo_sbe_v1_12.role = function(packet)
+ltse_ltseequities_memo_sbe_v1_12.role = function(packet, buffer)
   if omi_ltse_ltseequities_memo_sbe_v1_12.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -5897,6 +5897,11 @@ ltse_ltseequities_memo_sbe_v1_12.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not ltse_ltseequities_memo_sbe_v1_12.client_packet.fingerprint(buffer) and ltse_ltseequities_memo_sbe_v1_12.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -5929,7 +5934,7 @@ function omi_ltse_ltseequities_memo_sbe_v1_12.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_ltse_ltseequities_memo_sbe_v1_12.name
 
-  local role = ltse_ltseequities_memo_sbe_v1_12.role(packet)
+  local role = ltse_ltseequities_memo_sbe_v1_12.role(packet, buffer)
   local dissect = ltse_ltseequities_memo_sbe_v1_12.server_packet.dissect
   if role == "initiator" then
     dissect = ltse_ltseequities_memo_sbe_v1_12.client_packet.dissect

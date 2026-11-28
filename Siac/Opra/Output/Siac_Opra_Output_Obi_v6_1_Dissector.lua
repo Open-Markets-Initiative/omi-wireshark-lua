@@ -973,8 +973,8 @@ siac_opra_output_obi_v6_1.equity_and_index_last_sale_message_type.labels = {
   ["r"] = "Equity And Index Last Sale Message Type: TASL (r)",
   ["s"] = "Equity And Index Last Sale Message Type: TFSL (s)",
   ["t"] = "Equity And Index Last Sale Message Type: CBMO (t)",
-  ["u"] = "Equity And Index Last Sale Message Type: MCTP (u)",
-  ["v"] = "Equity And Index Last Sale Message Type: EXHT (v)",
+  ["u"] = "Equity And Index Last Sale Message Type: Mctp (u)",
+  ["v"] = "Equity And Index Last Sale Message Type: Exht (v)",
 }
 
 siac_opra_output_obi_v6_1.equity_and_index_last_sale_message_type.display = function(value)
@@ -2916,28 +2916,11 @@ end
 -- Control Message
 siac_opra_output_obi_v6_1.control_message = {}
 
--- Calculate size of: Control Message
-siac_opra_output_obi_v6_1.control_message.size = function(buffer, offset)
-  local index = 0
-
-  index = index + siac_opra_output_obi_v6_1.message_indicator.size
-
-  index = index + siac_opra_output_obi_v6_1.transaction_id.size
-
-  index = index + siac_opra_output_obi_v6_1.participant_reference_number.size
-
-  index = index + siac_opra_output_obi_v6_1.message_data_length.size
-
-  local message_data_length = buffer(offset + 9, 2):uint()
-
-  if message_data_length > 0 then
-    -- Parse runtime size of: Message Data
-    index = index + buffer(offset + index - 2, 2):uint()
-
-  end
-
-  return index
-end
+-- Size: Control Message
+siac_opra_output_obi_v6_1.control_message.size =
+  siac_opra_output_obi_v6_1.message_indicator.size + 
+  siac_opra_output_obi_v6_1.transaction_id.size + 
+  siac_opra_output_obi_v6_1.participant_reference_number.size
 
 -- Display: Control Message
 siac_opra_output_obi_v6_1.control_message.display = function(packet, parent, length)
@@ -2956,20 +2939,6 @@ siac_opra_output_obi_v6_1.control_message.fields = function(buffer, offset, pack
 
   -- Participant Reference Number: unsigned integer
   index, participant_reference_number = siac_opra_output_obi_v6_1.participant_reference_number.dissect(buffer, index, packet, parent)
-
-  -- Message Data Length: unsigned integer
-  index, message_data_length = siac_opra_output_obi_v6_1.message_data_length.dissect(buffer, index, packet, parent)
-
-  -- Runtime optional field: Message Data
-  local message_data = nil
-
-  local message_data_exists = message_data_length > 0
-
-  if message_data_exists then
-
-    -- Runtime Size Of: Message Data
-    index, message_data = siac_opra_output_obi_v6_1.message_data.dissect(buffer, index, packet, parent, message_data_length)
-  end
 
   return index
 end
@@ -3199,6 +3168,74 @@ siac_opra_output_obi_v6_1.administrative_category.dissect = function(buffer, off
   end
 end
 
+-- Best Bid And Offer Appendage
+siac_opra_output_obi_v6_1.best_bid_and_offer_appendage = {}
+
+-- Size: Best Bid And Offer Appendage
+siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.size =
+  siac_opra_output_obi_v6_1.best_bid_participant_id.size + 
+  siac_opra_output_obi_v6_1.best_bid_denominator_code.size + 
+  siac_opra_output_obi_v6_1.best_bid_price.size + 
+  siac_opra_output_obi_v6_1.best_bid_size.size + 
+  siac_opra_output_obi_v6_1.best_offer_participant_id.size + 
+  siac_opra_output_obi_v6_1.best_offer_denominator_code.size + 
+  siac_opra_output_obi_v6_1.best_offer_price.size + 
+  siac_opra_output_obi_v6_1.best_offer_size.size
+
+-- Display: Best Bid And Offer Appendage
+siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Best Bid And Offer Appendage
+siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Best Bid Participant Id: alphabetic
+  index, best_bid_participant_id = siac_opra_output_obi_v6_1.best_bid_participant_id.dissect(buffer, index, packet, parent)
+
+  -- Best Bid Denominator Code: alphabetic
+  index, best_bid_denominator_code = siac_opra_output_obi_v6_1.best_bid_denominator_code.dissect(buffer, index, packet, parent)
+
+  -- Best Bid Price: signed integer
+  index, best_bid_price = siac_opra_output_obi_v6_1.scaled_best_bid_price.dissect(buffer, index, packet, parent)
+
+  -- Best Bid Size: unsigned integer
+  index, best_bid_size = siac_opra_output_obi_v6_1.best_bid_size.dissect(buffer, index, packet, parent)
+
+  -- Best Offer Participant Id: alphabetic
+  index, best_offer_participant_id = siac_opra_output_obi_v6_1.best_offer_participant_id.dissect(buffer, index, packet, parent)
+
+  -- Best Offer Denominator Code: alphabetic
+  index, best_offer_denominator_code = siac_opra_output_obi_v6_1.best_offer_denominator_code.dissect(buffer, index, packet, parent)
+
+  -- Best Offer Price: signed integer
+  index, best_offer_price = siac_opra_output_obi_v6_1.scaled_best_offer_price.dissect(buffer, index, packet, parent)
+
+  -- Best Offer Size: unsigned integer
+  index, best_offer_size = siac_opra_output_obi_v6_1.best_offer_size.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Best Bid And Offer Appendage
+siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_siac_opra_output_obi_v6_1.fields.best_bid_and_offer_appendage, buffer(offset, 0))
+    local index = siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Best Offer Appendage
 siac_opra_output_obi_v6_1.best_offer_appendage = {}
 
@@ -3392,6 +3429,13 @@ siac_opra_output_obi_v6_1.short_equity_and_index_quote_message.size = function(b
 
   end
 
+  local bbo_indicator = buffer(offset + 0, 1):string()
+
+  if bbo_indicator == "O" then
+    index = index + siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.size
+
+  end
+
   return index
 end
 
@@ -3450,6 +3494,15 @@ siac_opra_output_obi_v6_1.short_equity_and_index_quote_message.fields = function
 
   if best_offer_appendage_exists then
     index, best_offer_appendage = siac_opra_output_obi_v6_1.best_offer_appendage.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Best Bid And Offer Appendage
+  local best_bid_and_offer_appendage = nil
+
+  local best_bid_and_offer_appendage_exists = bbo_indicator == "O"
+
+  if best_bid_and_offer_appendage_exists then
+    index, best_bid_and_offer_appendage = siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.dissect(buffer, index, packet, parent)
   end
 
   return index
@@ -3536,74 +3589,6 @@ siac_opra_output_obi_v6_1.short_equity_and_index_quote_category.dissect = functi
   else
     -- Skip element, add fields directly
     return siac_opra_output_obi_v6_1.short_equity_and_index_quote_category.fields(buffer, offset, packet, parent)
-  end
-end
-
--- Best Bid And Offer Appendage
-siac_opra_output_obi_v6_1.best_bid_and_offer_appendage = {}
-
--- Size: Best Bid And Offer Appendage
-siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.size =
-  siac_opra_output_obi_v6_1.best_bid_participant_id.size + 
-  siac_opra_output_obi_v6_1.best_bid_denominator_code.size + 
-  siac_opra_output_obi_v6_1.best_bid_price.size + 
-  siac_opra_output_obi_v6_1.best_bid_size.size + 
-  siac_opra_output_obi_v6_1.best_offer_participant_id.size + 
-  siac_opra_output_obi_v6_1.best_offer_denominator_code.size + 
-  siac_opra_output_obi_v6_1.best_offer_price.size + 
-  siac_opra_output_obi_v6_1.best_offer_size.size
-
--- Display: Best Bid And Offer Appendage
-siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Best Bid And Offer Appendage
-siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Best Bid Participant Id: alphabetic
-  index, best_bid_participant_id = siac_opra_output_obi_v6_1.best_bid_participant_id.dissect(buffer, index, packet, parent)
-
-  -- Best Bid Denominator Code: alphabetic
-  index, best_bid_denominator_code = siac_opra_output_obi_v6_1.best_bid_denominator_code.dissect(buffer, index, packet, parent)
-
-  -- Best Bid Price: signed integer
-  index, best_bid_price = siac_opra_output_obi_v6_1.scaled_best_bid_price.dissect(buffer, index, packet, parent)
-
-  -- Best Bid Size: unsigned integer
-  index, best_bid_size = siac_opra_output_obi_v6_1.best_bid_size.dissect(buffer, index, packet, parent)
-
-  -- Best Offer Participant Id: alphabetic
-  index, best_offer_participant_id = siac_opra_output_obi_v6_1.best_offer_participant_id.dissect(buffer, index, packet, parent)
-
-  -- Best Offer Denominator Code: alphabetic
-  index, best_offer_denominator_code = siac_opra_output_obi_v6_1.best_offer_denominator_code.dissect(buffer, index, packet, parent)
-
-  -- Best Offer Price: signed integer
-  index, best_offer_price = siac_opra_output_obi_v6_1.scaled_best_offer_price.dissect(buffer, index, packet, parent)
-
-  -- Best Offer Size: unsigned integer
-  index, best_offer_size = siac_opra_output_obi_v6_1.best_offer_size.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Best Bid And Offer Appendage
-siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
-    -- Optionally add element to protocol tree
-    parent = parent:add(omi_siac_opra_output_obi_v6_1.fields.best_bid_and_offer_appendage, buffer(offset, 0))
-    local index = siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    parent:set_len(length)
-    local display = siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.display(packet, parent, length)
-    parent:append_text(display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return siac_opra_output_obi_v6_1.best_bid_and_offer_appendage.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -4270,7 +4255,7 @@ siac_opra_output_obi_v6_1.equity_and_index_last_sale_message_payload = {}
 -- Dissect: Equity And Index Last Sale Message Payload
 siac_opra_output_obi_v6_1.equity_and_index_last_sale_message_payload.dissect = function(buffer, offset, packet, parent, equity_and_index_last_sale_message_type)
   -- Dissect Equity And Index Last Sale Message
-  if equity_and_index_last_sale_message_type == " " or equity_and_index_last_sale_message_type == "A" or equity_and_index_last_sale_message_type == "B" or equity_and_index_last_sale_message_type == "C" or equity_and_index_last_sale_message_type == "D" or equity_and_index_last_sale_message_type == "E" or equity_and_index_last_sale_message_type == "F" or equity_and_index_last_sale_message_type == "G" or equity_and_index_last_sale_message_type == "H" or equity_and_index_last_sale_message_type == "I" or equity_and_index_last_sale_message_type == "J" or equity_and_index_last_sale_message_type == "K" or equity_and_index_last_sale_message_type == "L" or equity_and_index_last_sale_message_type == "M" or equity_and_index_last_sale_message_type == "N" or equity_and_index_last_sale_message_type == "O" or equity_and_index_last_sale_message_type == "P" or equity_and_index_last_sale_message_type == "Q" or equity_and_index_last_sale_message_type == "R" or equity_and_index_last_sale_message_type == "S" or equity_and_index_last_sale_message_type == "T" or equity_and_index_last_sale_message_type == "X" then
+  if equity_and_index_last_sale_message_type == "A" or equity_and_index_last_sale_message_type == "B" or equity_and_index_last_sale_message_type == "C" or equity_and_index_last_sale_message_type == "D" or equity_and_index_last_sale_message_type == "E" or equity_and_index_last_sale_message_type == "F" or equity_and_index_last_sale_message_type == "G" or equity_and_index_last_sale_message_type == "H" or equity_and_index_last_sale_message_type == "I" or equity_and_index_last_sale_message_type == "J" or equity_and_index_last_sale_message_type == "S" or equity_and_index_last_sale_message_type == "a" or equity_and_index_last_sale_message_type == "b" or equity_and_index_last_sale_message_type == "c" or equity_and_index_last_sale_message_type == "d" or equity_and_index_last_sale_message_type == "e" or equity_and_index_last_sale_message_type == "f" or equity_and_index_last_sale_message_type == "g" or equity_and_index_last_sale_message_type == "h" or equity_and_index_last_sale_message_type == "i" or equity_and_index_last_sale_message_type == "j" or equity_and_index_last_sale_message_type == "k" or equity_and_index_last_sale_message_type == "l" or equity_and_index_last_sale_message_type == "m" or equity_and_index_last_sale_message_type == "n" or equity_and_index_last_sale_message_type == "o" or equity_and_index_last_sale_message_type == "p" or equity_and_index_last_sale_message_type == "q" or equity_and_index_last_sale_message_type == "r" or equity_and_index_last_sale_message_type == "s" or equity_and_index_last_sale_message_type == "t" or equity_and_index_last_sale_message_type == "u" or equity_and_index_last_sale_message_type == "v" then
     return siac_opra_output_obi_v6_1.equity_and_index_last_sale_message.dissect(buffer, offset, packet, parent)
   end
 

@@ -134,8 +134,8 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.symbol_index_mapping_request_message
 
 -- Nyse NyseEquities Bqt Xdp 1.7.a Generated Fields
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.message_index = ProtoField.new("Message Index", "nyse.nyseequities.bqt.xdp.v1.7.a.messageindex", ftypes.UINT16)
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.nyseequities.bqt.xdp.v1.7.a.timestamp", ftypes.UINT64)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.nyseequities.bqt.xdp.v1.7.a.prevclosepricecalculate", ftypes.DOUBLE)
 
 -- Nyse NyseEquities Bqt Xdp 1.7.a Expert Info
 nyse_nyseequities_bqt_xdp_v1_7_a.experts = {}

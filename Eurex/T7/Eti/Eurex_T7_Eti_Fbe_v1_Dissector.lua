@@ -440,7 +440,7 @@ end
 
 
 -- Connection role of the frame's sender
-eurex_t7_eti_fbe_v1.role = function(packet)
+eurex_t7_eti_fbe_v1.role = function(packet, buffer)
   if omi_eurex_t7_eti_fbe_v1.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -498,7 +498,7 @@ function omi_eurex_t7_eti_fbe_v1.dissector(buffer, packet, parent)
 
   -- Dissect protocol
   local protocol = parent:add(omi_eurex_t7_eti_fbe_v1, buffer(), omi_eurex_t7_eti_fbe_v1.description, "("..buffer:len().." Bytes)")
-  local role = eurex_t7_eti_fbe_v1.role(packet)
+  local role = eurex_t7_eti_fbe_v1.role(packet, buffer)
 
   if role == "initiator" then
     return eurex_t7_eti_fbe_v1.client_packet.dissect(buffer, packet, protocol)

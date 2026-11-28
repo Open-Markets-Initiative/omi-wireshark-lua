@@ -627,7 +627,10 @@ eurex_t7_eobi_fbe_v13_1.contract_date.display = function(value)
     return "Contract Date: No Value"
   end
 
-  return "Contract Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Contract Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Contract Date
@@ -1726,7 +1729,10 @@ eurex_t7_eobi_fbe_v13_1.maturity_date.display = function(value)
     return "Maturity Date: No Value"
   end
 
-  return "Maturity Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Maturity Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Maturity Date
@@ -3367,7 +3373,10 @@ eurex_t7_eobi_fbe_v13_1.security_reference_data_supplement.display = function(va
     return "Security Reference Data Supplement: No Value"
   end
 
-  return "Security Reference Data Supplement: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Security Reference Data Supplement: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Security Reference Data Supplement

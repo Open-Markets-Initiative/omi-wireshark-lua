@@ -142,7 +142,7 @@ grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.sourcetimens" Nyse.ArcaOptions.Dee
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.seriesindex" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.seriesseqnum" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.seriesstatus" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
-grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.marketstate" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
+grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.optionsstatusmarketstate" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.optionsstatushaltcondition" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Nyse/ArcaOptions.DeepFeed.Pillar.v1.2.m/OutrightSeriesIndexMappingMessage.pcap" \
@@ -236,3 +236,7 @@ grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.prevcloseprice" Nyse.ArcaOptions.D
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.prevclosevolume" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.priceresolution" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.roundlot" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.mpv" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.unitoftrade" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.latecloseeligible" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.arcaoptions.deepfeed.pillar.v1.2.m.etheligible" Nyse.ArcaOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json

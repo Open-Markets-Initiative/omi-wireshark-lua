@@ -154,6 +154,7 @@ omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.trf_fractional_trade_message = Proto
 
 -- Nyse AmexEquities Bqt Xdp 2.4.b Generated Fields
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.message_index = ProtoField.new("Message Index", "nyse.amexequities.bqt.xdp.v2.4.b.messageindex", ftypes.UINT16)
+omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.bqt.xdp.v2.4.b.timestamp", ftypes.UINT64)
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "nyse.amexequities.bqt.xdp.v2.4.b.askpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "nyse.amexequities.bqt.xdp.v2.4.b.bidpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.consolidated_first_price_calculate = ProtoField.new("Consolidated First Price Calculate", "nyse.amexequities.bqt.xdp.v2.4.b.consolidatedfirstpricecalculate", ftypes.DOUBLE)
@@ -166,7 +167,6 @@ omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.prev_close_price_calculate = ProtoFi
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.amexequities.bqt.xdp.v2.4.b.pricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.primary_listing_market_official_close_price_calculate = ProtoField.new("Primary Listing Market Official Close Price Calculate", "nyse.amexequities.bqt.xdp.v2.4.b.primarylistingmarketofficialclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.primary_listing_market_official_open_price_calculate = ProtoField.new("Primary Listing Market Official Open Price Calculate", "nyse.amexequities.bqt.xdp.v2.4.b.primarylistingmarketofficialopenpricecalculate", ftypes.DOUBLE)
-omi_nyse_amexequities_bqt_xdp_v2_4_b.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.bqt.xdp.v2.4.b.timestamp", ftypes.UINT64)
 
 -- Nyse AmexEquities Bqt Xdp 2.4.b Expert Info
 nyse_amexequities_bqt_xdp_v2_4_b.experts = {}

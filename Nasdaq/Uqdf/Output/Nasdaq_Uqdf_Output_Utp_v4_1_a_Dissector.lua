@@ -1,0 +1,6940 @@
+-----------------------------------------------------------------------
+-- Lua Script Wireshark Dissector
+--
+-- Please see end of file for rules and regulations
+-----------------------------------------------------------------------
+
+-- Nasdaq Uqdf Output Utp 4.1.a Protocol
+local omi_nasdaq_uqdf_output_utp_v4_1_a = Proto("Omi.Nasdaq.Uqdf.Output.Utp.v4.1.a", "Nasdaq Uqdf Output Utp 4.1.a")
+
+-- Protocol table
+local nasdaq_uqdf_output_utp_v4_1_a = {}
+
+-----------------------------------------------------------------------
+-- Declare Protocol Fields
+-----------------------------------------------------------------------
+
+-- Nasdaq Uqdf Output Utp 4.1.a Fields
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.action_time_utc = ProtoField.new("Action Time", "nasdaq.uqdf.output.utp.v4.1.a.actiontime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp of when the action occurred")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.action_time = ProtoField.new("Action Time", "nasdaq.uqdf.output.utp.v4.1.a.actiontime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp of when the action occurred")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_market_participant_identifier = ProtoField.new("Adf Market Participant Identifier", "nasdaq.uqdf.output.utp.v4.1.a.adfmarketparticipantidentifier", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_timestamp_utc = ProtoField.new("Adf Timestamp", "nasdaq.uqdf.output.utp.v4.1.a.adftimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "ADF Timestamp, nanoseconds since Epoch")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_timestamp = ProtoField.new("Adf Timestamp", "nasdaq.uqdf.output.utp.v4.1.a.adftimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "ADF Timestamp, nanoseconds since Epoch")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.administrative_message = ProtoField.new("Administrative Message", "nasdaq.uqdf.output.utp.v4.1.a.administrativemessage", ftypes.STRING, nil, nil, nil, "Administrative Messages")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.administrative_message_type = ProtoField.new("Administrative Message Type", "nasdaq.uqdf.output.utp.v4.1.a.administrativemessagetype", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_adf_mpid = ProtoField.new("Ask Adf Mpid", "nasdaq.uqdf.output.utp.v4.1.a.askadfmpid", ftypes.STRING, nil, nil, nil, "Ask ADF Market Participant Identifier")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_price = ProtoField.new("Ask Price", "nasdaq.uqdf.output.utp.v4.1.a.askprice", ftypes.DOUBLE, nil, nil, nil, "Ask Price, 6 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_size = ProtoField.new("Ask Size", "nasdaq.uqdf.output.utp.v4.1.a.asksize", ftypes.UINT32)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.authenticity = ProtoField.new("Authenticity", "nasdaq.uqdf.output.utp.v4.1.a.authenticity", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_adf_mpid = ProtoField.new("Bid Adf Mpid", "nasdaq.uqdf.output.utp.v4.1.a.bidadfmpid", ftypes.STRING, nil, nil, nil, "Bid ADF Market Participant Identifier")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_price = ProtoField.new("Bid Price", "nasdaq.uqdf.output.utp.v4.1.a.bidprice", ftypes.DOUBLE, nil, nil, nil, "Bid Price, 6 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_size = ProtoField.new("Bid Size", "nasdaq.uqdf.output.utp.v4.1.a.bidsize", ftypes.UINT32)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_indicator = ProtoField.new("Bolo Appendage Indicator", "nasdaq.uqdf.output.utp.v4.1.a.boloappendageindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_long_form = ProtoField.new("Bolo Appendage Long Form", "nasdaq.uqdf.output.utp.v4.1.a.boloappendagelongform", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_mpid_form = ProtoField.new("Bolo Appendage Mpid Form", "nasdaq.uqdf.output.utp.v4.1.a.boloappendagempidform", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_short_form = ProtoField.new("Bolo Appendage Short Form", "nasdaq.uqdf.output.utp.v4.1.a.boloappendageshortform", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_price_long = ProtoField.new("Bolo Ask Price Long", "nasdaq.uqdf.output.utp.v4.1.a.boloaskpricelong", ftypes.DOUBLE, nil, nil, nil, "BOLO Ask Price, 6 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_price_short = ProtoField.new("Bolo Ask Price Short", "nasdaq.uqdf.output.utp.v4.1.a.boloaskpriceshort", ftypes.DOUBLE, nil, nil, nil, "BOLO Ask Price, 2 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_size = ProtoField.new("Bolo Ask Size", "nasdaq.uqdf.output.utp.v4.1.a.boloasksize", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_ask_market_center = ProtoField.new("Bolo Best Ask Market Center", "nasdaq.uqdf.output.utp.v4.1.a.bolobestaskmarketcenter", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_ask_market_participant_identifier = ProtoField.new("Bolo Best Ask Market Participant Identifier", "nasdaq.uqdf.output.utp.v4.1.a.bolobestaskmarketparticipantidentifier", ftypes.STRING, nil, nil, nil, "BOLO Best Ask Market Participant Identifier (ADF MPID)")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_bid_market_center = ProtoField.new("Bolo Best Bid Market Center", "nasdaq.uqdf.output.utp.v4.1.a.bolobestbidmarketcenter", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_bid_market_participant_identifier = ProtoField.new("Bolo Best Bid Market Participant Identifier", "nasdaq.uqdf.output.utp.v4.1.a.bolobestbidmarketparticipantidentifier", ftypes.STRING, nil, nil, nil, "BOLO Best Bid Market Participant Identifier (ADF MPID)")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_price_long = ProtoField.new("Bolo Bid Price Long", "nasdaq.uqdf.output.utp.v4.1.a.bolobidpricelong", ftypes.DOUBLE, nil, nil, nil, "BOLO Bid Price, 6 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_price_short = ProtoField.new("Bolo Bid Price Short", "nasdaq.uqdf.output.utp.v4.1.a.bolobidpriceshort", ftypes.DOUBLE, nil, nil, nil, "BOLO Bid Price, 2 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_size = ProtoField.new("Bolo Bid Size", "nasdaq.uqdf.output.utp.v4.1.a.bolobidsize", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_down_price = ProtoField.new("Collar Down Price", "nasdaq.uqdf.output.utp.v4.1.a.collardownprice", ftypes.DOUBLE)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_extension_indicator = ProtoField.new("Collar Extension Indicator", "nasdaq.uqdf.output.utp.v4.1.a.collarextensionindicator", ftypes.STRING, nil, nil, nil, "Collar Extension Indicator (0-255). Resets to 0 on each new pause event")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_reference_price = ProtoField.new("Collar Reference Price", "nasdaq.uqdf.output.utp.v4.1.a.collarreferenceprice", ftypes.DOUBLE, nil, nil, nil, "Reference price used to set collar")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_up_price = ProtoField.new("Collar Up Price", "nasdaq.uqdf.output.utp.v4.1.a.collarupprice", ftypes.DOUBLE)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.consolidated_prior_day_close_price = ProtoField.new("Consolidated Prior Day Close Price", "nasdaq.uqdf.output.utp.v4.1.a.consolidatedpriordaycloseprice", ftypes.DOUBLE, nil, nil, nil, "RESERVED Consolidated Prior Day Close Price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.control_message = ProtoField.new("Control Message", "nasdaq.uqdf.output.utp.v4.1.a.controlmessage", ftypes.STRING, nil, nil, nil, "Control Messages")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.control_message_type = ProtoField.new("Control Message Type", "nasdaq.uqdf.output.utp.v4.1.a.controlmessagetype", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.exchange_traded_product_flag = ProtoField.new("Exchange Traded Product Flag", "nasdaq.uqdf.output.utp.v4.1.a.exchangetradedproductflag", ftypes.STRING, nil, nil, nil, "Exchange Traded Product (ETP) Indicator")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.financial_status_indicator = ProtoField.new("Financial Status Indicator", "nasdaq.uqdf.output.utp.v4.1.a.financialstatusindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_mpid_appendage = ProtoField.new("Finra Adf Mpid Appendage", "nasdaq.uqdf.output.utp.v4.1.a.finraadfmpidappendage", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_mpid_appendage_indicator = ProtoField.new("Finra Adf Mpid Appendage Indicator", "nasdaq.uqdf.output.utp.v4.1.a.finraadfmpidappendageindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_market_participant = ProtoField.new("Finra Market Participant", "nasdaq.uqdf.output.utp.v4.1.a.finramarketparticipant", ftypes.STRING, nil, nil, nil, "FINRA Market Participant identifier")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_name = ProtoField.new("Issue Name", "nasdaq.uqdf.output.utp.v4.1.a.issuename", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_subtype = ProtoField.new("Issue Subtype", "nasdaq.uqdf.output.utp.v4.1.a.issuesubtype", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_type = ProtoField.new("Issue Type", "nasdaq.uqdf.output.utp.v4.1.a.issuetype", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_down_price = ProtoField.new("Limit Down Price", "nasdaq.uqdf.output.utp.v4.1.a.limitdownprice", ftypes.DOUBLE, nil, nil, nil, "Limit Down Price, 6 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_up_price = ProtoField.new("Limit Up Price", "nasdaq.uqdf.output.utp.v4.1.a.limitupprice", ftypes.DOUBLE, nil, nil, nil, "Limit Up Price, 6 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.listing_market_official_prior_day_close_price = ProtoField.new("Listing Market Official Prior Day Close Price", "nasdaq.uqdf.output.utp.v4.1.a.listingmarketofficialpriordaycloseprice", ftypes.DOUBLE, nil, nil, nil, "RESERVED Listing Market Official Prior Day Close Price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_bbo_indicator = ProtoField.new("Luld Bbo Indicator", "nasdaq.uqdf.output.utp.v4.1.a.luldbboindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_national_bbo_indicator = ProtoField.new("Luld National Bbo Indicator", "nasdaq.uqdf.output.utp.v4.1.a.luldnationalbboindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_price_band_effective_time_utc = ProtoField.new("Luld Price Band Effective Time", "nasdaq.uqdf.output.utp.v4.1.a.luldpricebandeffectivetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_price_band_effective_time = ProtoField.new("Luld Price Band Effective Time", "nasdaq.uqdf.output.utp.v4.1.a.luldpricebandeffectivetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_price_band_indicator = ProtoField.new("Luld Price Band Indicator", "nasdaq.uqdf.output.utp.v4.1.a.luldpricebandindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_ask_price = ProtoField.new("Market Center Ask Price", "nasdaq.uqdf.output.utp.v4.1.a.marketcenteraskprice", ftypes.DOUBLE)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_ask_size = ProtoField.new("Market Center Ask Size", "nasdaq.uqdf.output.utp.v4.1.a.marketcenterasksize", ftypes.UINT64)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_bid_price = ProtoField.new("Market Center Bid Price", "nasdaq.uqdf.output.utp.v4.1.a.marketcenterbidprice", ftypes.DOUBLE)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_bid_size = ProtoField.new("Market Center Bid Size", "nasdaq.uqdf.output.utp.v4.1.a.marketcenterbidsize", ftypes.UINT64)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_close_recap = ProtoField.new("Market Center Close Recap", "nasdaq.uqdf.output.utp.v4.1.a.marketcentercloserecap", ftypes.STRING, nil, nil, nil, "Market Center Close Recap attachment following the Session Close Recap Message. Reflects each UTP participant's most recent BBO quote at the market close. Repeats Number of Market Center Attachments times.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_id = ProtoField.new("Market Center Id", "nasdaq.uqdf.output.utp.v4.1.a.marketcenterid", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_identifier = ProtoField.new("Market Center Identifier", "nasdaq.uqdf.output.utp.v4.1.a.marketcenteridentifier", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_originator = ProtoField.new("Market Center Originator", "nasdaq.uqdf.output.utp.v4.1.a.marketcenteroriginator", ftypes.STRING, nil, nil, nil, "UTP participant or system that originated the message")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_tier = ProtoField.new("Market Tier", "nasdaq.uqdf.output.utp.v4.1.a.markettier", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_category = ProtoField.new("Message Category", "nasdaq.uqdf.output.utp.v4.1.a.messagecategory", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_count = ProtoField.new("Message Count", "nasdaq.uqdf.output.utp.v4.1.a.messagecount", ftypes.UINT16, nil, nil, nil, "Number of messages to follow this header")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_length = ProtoField.new("Message Length", "nasdaq.uqdf.output.utp.v4.1.a.messagelength", ftypes.UINT16, nil, nil, nil, "Length of data message not including this field")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.minimum_price_increment = ProtoField.new("Minimum Price Increment", "nasdaq.uqdf.output.utp.v4.1.a.minimumpriceincrement", ftypes.STRING, nil, nil, nil, "MPI Tick Rule")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_1 = ProtoField.new("Mwcb Level 1", "nasdaq.uqdf.output.utp.v4.1.a.mwcblevel1", ftypes.UINT64, nil, nil, nil, "MWCB Level 1 (7% decline) price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_2 = ProtoField.new("Mwcb Level 2", "nasdaq.uqdf.output.utp.v4.1.a.mwcblevel2", ftypes.UINT64, nil, nil, nil, "MWCB Level 2 (13% decline) price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_3 = ProtoField.new("Mwcb Level 3", "nasdaq.uqdf.output.utp.v4.1.a.mwcblevel3", ftypes.UINT64, nil, nil, nil, "MWCB Level 3 (20% decline) price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_status_level_indicator = ProtoField.new("Mwcb Status Level Indicator", "nasdaq.uqdf.output.utp.v4.1.a.mwcbstatuslevelindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_bbo_appendage_long_form = ProtoField.new("National Bbo Appendage Long Form", "nasdaq.uqdf.output.utp.v4.1.a.nationalbboappendagelongform", ftypes.STRING, nil, nil, nil, "National BBO Appendage Long-form")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_bbo_appendage_short_form = ProtoField.new("National Bbo Appendage Short Form", "nasdaq.uqdf.output.utp.v4.1.a.nationalbboappendageshortform", ftypes.STRING, nil, nil, nil, "National BBO Appendage Short-form")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_market_center = ProtoField.new("National Best Ask Market Center", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestaskmarketcenter", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_price_long = ProtoField.new("National Best Ask Price Long", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestaskpricelong", ftypes.DOUBLE, nil, nil, nil, "National Best Ask Price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_price_short = ProtoField.new("National Best Ask Price Short", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestaskpriceshort", ftypes.DOUBLE, nil, nil, nil, "National Best Ask Price, 2 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size = ProtoField.new("National Best Ask Size", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestasksize", ftypes.UINT64)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size_long = ProtoField.new("National Best Ask Size Long", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestasksizelong", ftypes.UINT32, nil, nil, nil, "National Best Ask Size")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size_short = ProtoField.new("National Best Ask Size Short", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestasksizeshort", ftypes.UINT16, nil, nil, nil, "National Best Ask Size")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_market_center = ProtoField.new("National Best Bid Market Center", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestbidmarketcenter", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_price_long = ProtoField.new("National Best Bid Price Long", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestbidpricelong", ftypes.DOUBLE, nil, nil, nil, "National Best Bid Price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_price_short = ProtoField.new("National Best Bid Price Short", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestbidpriceshort", ftypes.DOUBLE, nil, nil, nil, "National Best Bid Price, 2 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size = ProtoField.new("National Best Bid Size", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestbidsize", ftypes.UINT64)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size_long = ProtoField.new("National Best Bid Size Long", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestbidsizelong", ftypes.UINT32, nil, nil, nil, "National Best Bid Size")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size_short = ProtoField.new("National Best Bid Size Short", "nasdaq.uqdf.output.utp.v4.1.a.nationalbestbidsizeshort", ftypes.UINT16, nil, nil, nil, "National Best Bid Size")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.nbbo_appendage_indicator = ProtoField.new("Nbbo Appendage Indicator", "nasdaq.uqdf.output.utp.v4.1.a.nbboappendageindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.nbbo_quote_condition = ProtoField.new("Nbbo Quote Condition", "nasdaq.uqdf.output.utp.v4.1.a.nbboquotecondition", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.new_issue_indicator = ProtoField.new("New Issue Indicator", "nasdaq.uqdf.output.utp.v4.1.a.newissueindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.number_of_market_center_attachments = ProtoField.new("Number Of Market Center Attachments", "nasdaq.uqdf.output.utp.v4.1.a.numberofmarketcenterattachments", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_attachment_count = ProtoField.new("Odd Lot Attachment Count", "nasdaq.uqdf.output.utp.v4.1.a.oddlotattachmentcount", ftypes.UINT16, nil, nil, nil, "Number of odd lot price levels included in the attachment")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_attachment_type = ProtoField.new("Odd Lot Attachment Type", "nasdaq.uqdf.output.utp.v4.1.a.oddlotattachmenttype", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_adf_mpid_form = ProtoField.new("Odd Lot Price Level Attachment Adf Mpid Form", "nasdaq.uqdf.output.utp.v4.1.a.oddlotpricelevelattachmentadfmpidform", ftypes.STRING, nil, nil, nil, "Odd Lot Price Level Attachment ADF MPID Form (Odd Lot Attachment Type = 5). Adds ADF Market Participant Identifier to long form fields. Repeats Odd Lot Attachment Count times.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_long_form = ProtoField.new("Odd Lot Price Level Attachment Long Form", "nasdaq.uqdf.output.utp.v4.1.a.oddlotpricelevelattachmentlongform", ftypes.STRING, nil, nil, nil, "Odd Lot Price Level Attachment Long Form (Odd Lot Attachment Type = 3). Repeats Odd Lot Attachment Count times.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_short_form = ProtoField.new("Odd Lot Price Level Attachment Short Form", "nasdaq.uqdf.output.utp.v4.1.a.oddlotpricelevelattachmentshortform", ftypes.STRING, nil, nil, nil, "Odd Lot Price Level Attachment Short Form (Odd Lot Attachment Type = 2). Repeats Odd Lot Attachment Count times.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_long = ProtoField.new("Odd Lot Price Long", "nasdaq.uqdf.output.utp.v4.1.a.oddlotpricelong", ftypes.DOUBLE, nil, nil, nil, "Odd Lot Price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_short = ProtoField.new("Odd Lot Price Short", "nasdaq.uqdf.output.utp.v4.1.a.oddlotpriceshort", ftypes.DOUBLE, nil, nil, nil, "Odd Lot Price")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.old_symbol = ProtoField.new("Old Symbol", "nasdaq.uqdf.output.utp.v4.1.a.oldsymbol", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.participant_token = ProtoField.new("Participant Token", "nasdaq.uqdf.output.utp.v4.1.a.participanttoken", ftypes.UINT64)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_price_long = ProtoField.new("Protected Ask Price Long", "nasdaq.uqdf.output.utp.v4.1.a.protectedaskpricelong", ftypes.DOUBLE, nil, nil, nil, "Protected Ask Price, 6 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_price_short = ProtoField.new("Protected Ask Price Short", "nasdaq.uqdf.output.utp.v4.1.a.protectedaskpriceshort", ftypes.DOUBLE, nil, nil, nil, "Protected Ask Price, 2 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_size_long = ProtoField.new("Protected Ask Size Long", "nasdaq.uqdf.output.utp.v4.1.a.protectedasksizelong", ftypes.UINT32, nil, nil, nil, "Protected Ask Size")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_size_short = ProtoField.new("Protected Ask Size Short", "nasdaq.uqdf.output.utp.v4.1.a.protectedasksizeshort", ftypes.UINT16, nil, nil, nil, "Protected Ask Size")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_price_long = ProtoField.new("Protected Bid Price Long", "nasdaq.uqdf.output.utp.v4.1.a.protectedbidpricelong", ftypes.DOUBLE, nil, nil, nil, "Protected Bid Price, 6 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_price_short = ProtoField.new("Protected Bid Price Short", "nasdaq.uqdf.output.utp.v4.1.a.protectedbidpriceshort", ftypes.DOUBLE, nil, nil, nil, "Protected Bid Price, 2 implied decimal places")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_size_long = ProtoField.new("Protected Bid Size Long", "nasdaq.uqdf.output.utp.v4.1.a.protectedbidsizelong", ftypes.UINT32, nil, nil, nil, "Protected Bid Size")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_size_short = ProtoField.new("Protected Bid Size Short", "nasdaq.uqdf.output.utp.v4.1.a.protectedbidsizeshort", ftypes.UINT16, nil, nil, nil, "Protected Bid Size")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_condition = ProtoField.new("Quote Condition", "nasdaq.uqdf.output.utp.v4.1.a.quotecondition", ftypes.STRING, nil, nil, nil, "Quote Condition Code")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_message = ProtoField.new("Quote Message", "nasdaq.uqdf.output.utp.v4.1.a.quotemessage", ftypes.STRING, nil, nil, nil, "Quote Messages Utp Quote Feed Only")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_message_type = ProtoField.new("Quote Message Type", "nasdaq.uqdf.output.utp.v4.1.a.quotemessagetype", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reason_for_halt = ProtoField.new("Reason For Halt", "nasdaq.uqdf.output.utp.v4.1.a.reasonforhalt", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reason_for_the_trading_action = ProtoField.new("Reason For The Trading Action", "nasdaq.uqdf.output.utp.v4.1.a.reasonforthetradingaction", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reg_sho_action = ProtoField.new("Reg Sho Action", "nasdaq.uqdf.output.utp.v4.1.a.regshoaction", ftypes.STRING, nil, nil, nil, "Reg SHO Action Rule 201")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.retail_interest_indicator = ProtoField.new("Retail Interest Indicator", "nasdaq.uqdf.output.utp.v4.1.a.retailinterestindicator", ftypes.STRING, nil, nil, nil, "Retail Interest Code")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.round_lot_size = ProtoField.new("Round Lot Size", "nasdaq.uqdf.output.utp.v4.1.a.roundlotsize", ftypes.UINT16, nil, nil, nil, "Round Lot Size (00001 to 99999)")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sequence_number = ProtoField.new("Sequence Number", "nasdaq.uqdf.output.utp.v4.1.a.sequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first message to follow this header")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.session = ProtoField.new("Session", "nasdaq.uqdf.output.utp.v4.1.a.session", ftypes.STRING, nil, nil, nil, "Identity of the multicast session")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.shares_at_odd_lot_price = ProtoField.new("Shares At Odd Lot Price", "nasdaq.uqdf.output.utp.v4.1.a.sharesatoddlotprice", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.short_sale_threshold_indicator = ProtoField.new("Short Sale Threshold Indicator", "nasdaq.uqdf.output.utp.v4.1.a.shortsalethresholdindicator", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.side = ProtoField.new("Side", "nasdaq.uqdf.output.utp.v4.1.a.side", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sip_generated_update_flag = ProtoField.new("Sip Generated Update Flag", "nasdaq.uqdf.output.utp.v4.1.a.sipgeneratedupdateflag", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sip_timestamp_utc = ProtoField.new("Sip Timestamp", "nasdaq.uqdf.output.utp.v4.1.a.siptimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the outbound message is produced by the SIP, nanoseconds since Epoch")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sip_timestamp = ProtoField.new("Sip Timestamp", "nasdaq.uqdf.output.utp.v4.1.a.siptimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the outbound message is produced by the SIP, nanoseconds since Epoch")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.special_condition = ProtoField.new("Special Condition", "nasdaq.uqdf.output.utp.v4.1.a.specialcondition", ftypes.STRING)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sub_market_center_id = ProtoField.new("Sub Market Center Id", "nasdaq.uqdf.output.utp.v4.1.a.submarketcenterid", ftypes.STRING, nil, nil, nil, "Used for reporting trades originated by FINRA ADF or a FINRA TRF")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.symbol_long = ProtoField.new("Symbol Long", "nasdaq.uqdf.output.utp.v4.1.a.symbollong", ftypes.STRING, nil, nil, nil, "Security symbol")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.symbol_short = ProtoField.new("Symbol Short", "nasdaq.uqdf.output.utp.v4.1.a.symbolshort", ftypes.STRING, nil, nil, nil, "Security symbol")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.text = ProtoField.new("Text", "nasdaq.uqdf.output.utp.v4.1.a.text", ftypes.STRING, nil, nil, nil, "Administrative text; variable-length, sized by Text Length")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.text_length = ProtoField.new("Text Length", "nasdaq.uqdf.output.utp.v4.1.a.textlength", ftypes.UINT16, nil, nil, nil, "Length of the variable Text field")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.timestamp_1_utc = ProtoField.new("Timestamp 1", "nasdaq.uqdf.output.utp.v4.1.a.timestamp1.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Participant-provided timestamp")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.timestamp_1 = ProtoField.new("Timestamp 1", "nasdaq.uqdf.output.utp.v4.1.a.timestamp1", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Participant-provided timestamp")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.timestamp_2_utc = ProtoField.new("Timestamp 2", "nasdaq.uqdf.output.utp.v4.1.a.timestamp2.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "FINRA Timestamp, nanoseconds since Epoch. Set to 0 if not provided")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.timestamp_2 = ProtoField.new("Timestamp 2", "nasdaq.uqdf.output.utp.v4.1.a.timestamp2", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "FINRA Timestamp, nanoseconds since Epoch. Set to 0 if not provided")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.trading_action_sequence_number = ProtoField.new("Trading Action Sequence Number", "nasdaq.uqdf.output.utp.v4.1.a.tradingactionsequencenumber", ftypes.UINT32, nil, nil, nil, "Trading Action Sequence Number (UTP SIP internal use only)")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.trading_action_state_indicator = ProtoField.new("Trading Action State Indicator", "nasdaq.uqdf.output.utp.v4.1.a.tradingactionstateindicator", ftypes.STRING, nil, nil, nil, "Trading Action Code")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.version = ProtoField.new("Version", "nasdaq.uqdf.output.utp.v4.1.a.version", ftypes.STRING, nil, nil, nil, "Protocol Version. Allows each message format to be updated while still supporting previous versions during transition")
+
+-- Nasdaq Uqdf Output Utp 4.1.a Framing
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message = ProtoField.new("Message", "nasdaq.uqdf.output.utp.v4.1.a.message", ftypes.STRING, nil, nil, nil, "Mold Udp64 Message")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_header = ProtoField.new("Message Header", "nasdaq.uqdf.output.utp.v4.1.a.messageheader", ftypes.STRING, nil, nil, nil, "Utp Mold Udp 64 Message Header")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.packet = ProtoField.new("Packet", "nasdaq.uqdf.output.utp.v4.1.a.packet", ftypes.STRING, nil, nil, nil, "Utp Mold Udp 64 Packet")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.packet_header = ProtoField.new("Packet Header", "nasdaq.uqdf.output.utp.v4.1.a.packetheader", ftypes.STRING, nil, nil, nil, "Utp Mold Udp 64 Packet Header")
+
+-- Nasdaq Uqdf Output 4.1.a Application Messages
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.auction_collar_message = ProtoField.new("Auction Collar Message", "nasdaq.uqdf.output.utp.v4.1.a.auctioncollarmessage", ftypes.STRING, nil, nil, nil, "Auction Collar Message published by primary markets using an automated reopening to communicate auction collars after a LULD Trading Pause")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.combined_quote_message_long_form_message = ProtoField.new("Combined Quote Message Long Form Message", "nasdaq.uqdf.output.utp.v4.1.a.combinedquotemessagelongformmessage", ftypes.STRING, nil, nil, nil, "Long-format Combined Quotation Message. Combines protected quote and one or more odd lot quotes in a single message. Supported since the Odd Lot Release on April 27, 2026.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.combined_quote_message_short_form_message = ProtoField.new("Combined Quote Message Short Form Message", "nasdaq.uqdf.output.utp.v4.1.a.combinedquotemessageshortformmessage", ftypes.STRING, nil, nil, nil, "Short Format Combined Quotation Message. Combines protected quote and one or more odd lot quotes in a single message. Supported since the Odd Lot Release on April 27, 2026.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.cross_sro_trading_action_message = ProtoField.new("Cross Sro Trading Action Message", "nasdaq.uqdf.output.utp.v4.1.a.crosssrotradingactionmessage", ftypes.STRING, nil, nil, nil, "Informs subscribers of trading actions (halts, pauses, quotation resumptions and trading resumptions) impacting the trading of a NASDAQ-listed issue across all UTP participants")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.current_symbol_directory_message = ProtoField.new("Current Symbol Directory Message", "nasdaq.uqdf.output.utp.v4.1.a.currentsymboldirectorymessage", ftypes.STRING, nil, nil, nil, "Issue Symbol Directory Message providing reference data for NASDAQ-listed securities")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_day_message = ProtoField.new("End Of Day Message", "nasdaq.uqdf.output.utp.v4.1.a.endofdaymessage", ftypes.STRING, nil, nil, nil, "Signals the end of active message dissemination for the UTP SIP operational cycle")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_transmissions_message = ProtoField.new("End Of Transmissions Message", "nasdaq.uqdf.output.utp.v4.1.a.endoftransmissionsmessage", ftypes.STRING, nil, nil, nil, "Signals that there will be no further transmissions of data sent through the UTP SIP line. Transmitted at the end of the day and will be the last message of the day")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.enhanced_symbol_directory_message = ProtoField.new("Enhanced Symbol Directory Message", "nasdaq.uqdf.output.utp.v4.1.a.enhancedsymboldirectorymessage", ftypes.STRING, nil, nil, nil, "Enhanced Symbol Directory Message, sent alongside the Current Symbol Directory Message, adding ETP, new issue, MPI tick, trading state, halt reason and Reg SHO fields")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_market_participant_quotation_message = ProtoField.new("Finra Adf Market Participant Quotation Message", "nasdaq.uqdf.output.utp.v4.1.a.finraadfmarketparticipantquotationmessage", ftypes.STRING, nil, nil, nil, "FINRA ADF Quotation Message. Sent for FINRA quotes that do not affect the NBBO or FINRA BBO. May also be produced when the FINRA BBO quote impacts either the current FINRA best bid or best ask.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.general_administrative_message = ProtoField.new("General Administrative Message", "nasdaq.uqdf.output.utp.v4.1.a.generaladministrativemessage", ftypes.STRING, nil, nil, nil, "General Administrative Message containing free-form text")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_up_limit_down_price_band_message = ProtoField.new("Limit Up Limit Down Price Band Message", "nasdaq.uqdf.output.utp.v4.1.a.limituplimitdownpricebandmessage", ftypes.STRING, nil, nil, nil, "LULD Price Band Message containing the Limit Up-Limit Down price bands for a NASDAQ-listed security")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_trading_action_message = ProtoField.new("Market Center Trading Action Message", "nasdaq.uqdf.output.utp.v4.1.a.marketcentertradingactionmessage", ftypes.STRING, nil, nil, nil, "Informs UTP data feed subscribers when a UTP participant invokes or releases a market center-specific trading halt for a NASDAQ-listed security")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_session_close_message = ProtoField.new("Market Session Close Message", "nasdaq.uqdf.output.utp.v4.1.a.marketsessionclosemessage", ftypes.STRING, nil, nil, nil, "Signals the closing of market systems for the session indicated in the Message Header")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_session_open_message = ProtoField.new("Market Session Open Message", "nasdaq.uqdf.output.utp.v4.1.a.marketsessionopenmessage", ftypes.STRING, nil, nil, nil, "Signifies the opening of market systems for the session indicated in the Message Header")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_wide_circuit_breaker_decline_level_message = ProtoField.new("Market Wide Circuit Breaker Decline Level Message", "nasdaq.uqdf.output.utp.v4.1.a.marketwidecircuitbreakerdeclinelevelmessage", ftypes.STRING, nil, nil, nil, "MWCB Decline Message informing participants and UTP data recipients of the daily MWCB breach points")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_wide_circuit_breaker_status_message = ProtoField.new("Market Wide Circuit Breaker Status Message", "nasdaq.uqdf.output.utp.v4.1.a.marketwidecircuitbreakerstatusmessage", ftypes.STRING, nil, nil, nil, "MWCB Status Message informing participants when a MWCB has breached one of the established levels")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_quote_message_long_form_message = ProtoField.new("Odd Lot Quote Message Long Form Message", "nasdaq.uqdf.output.utp.v4.1.a.oddlotquotemessagelongformmessage", ftypes.STRING, nil, nil, nil, "Long Format Odd Lot Quotation Message. Contains one or more odd lots without a protected quote change. Supported since the Odd Lot Release on April 27, 2026.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_quote_message_short_form_message = ProtoField.new("Odd Lot Quote Message Short Form Message", "nasdaq.uqdf.output.utp.v4.1.a.oddlotquotemessageshortformmessage", ftypes.STRING, nil, nil, nil, "Short Format Odd Lot Quotation Message. Contains one or more odd lots without a protected quote change. Supported since the Odd Lot Release on April 27, 2026.")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_wipe_out_message = ProtoField.new("Quote Wipe Out Message", "nasdaq.uqdf.output.utp.v4.1.a.quotewipeoutmessage", ftypes.STRING, nil, nil, nil, "Sent to indicate that a UTP Participant is experiencing a problem with their internal systems and is unable to update their UTP BBO quotation information. Disseminated only when a UTP participant is requesting the SIP to remove its quote from ALL NASDAQ-listed securities")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reg_sho_short_sale_price_test_restricted_indicator_message = ProtoField.new("Reg Sho Short Sale Price Test Restricted Indicator Message", "nasdaq.uqdf.output.utp.v4.1.a.regshoshortsalepricetestrestrictedindicatormessage", ftypes.STRING, nil, nil, nil, "Reg SHO Restriction Indicator Message indicating the Rule 201 status for NASDAQ-listed securities")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.session_close_recap_message = ProtoField.new("Session Close Recap Message", "nasdaq.uqdf.output.utp.v4.1.a.sessioncloserecapmessage", ftypes.STRING, nil, nil, nil, "Session Close Recap Message reflecting the National BBO quotation information at the close of the normal market session, with attachments for each UTP participant's most recent quote update")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.start_of_day_message = ProtoField.new("Start Of Day Message", "nasdaq.uqdf.output.utp.v4.1.a.startofdaymessage", ftypes.STRING, nil, nil, nil, "Signifies the beginning of each operational cycle for SIP Processing")
+
+-- Nasdaq Uqdf Output 4.1.a Session Messages
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_session = ProtoField.new("End Of Session", "nasdaq.uqdf.output.utp.v4.1.a.endofsession", ftypes.BYTES, nil, nil, nil, "Mold Udp64 end of session")
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.heartbeat = ProtoField.new("Heartbeat", "nasdaq.uqdf.output.utp.v4.1.a.heartbeat", ftypes.BYTES, nil, nil, nil, "Mold Udp64 heartbeat")
+
+-- Nasdaq Uqdf Output Utp 4.1.a Generated Fields
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_close_recap_index = ProtoField.new("Market Center Close Recap Index", "nasdaq.uqdf.output.utp.v4.1.a.marketcentercloserecapindex", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_index = ProtoField.new("Message Index", "nasdaq.uqdf.output.utp.v4.1.a.messageindex", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_adf_mpid_form_index = ProtoField.new("Odd Lot Price Level Attachment Adf Mpid Form Index", "nasdaq.uqdf.output.utp.v4.1.a.oddlotpricelevelattachmentadfmpidformindex", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_long_form_index = ProtoField.new("Odd Lot Price Level Attachment Long Form Index", "nasdaq.uqdf.output.utp.v4.1.a.oddlotpricelevelattachmentlongformindex", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_short_form_index = ProtoField.new("Odd Lot Price Level Attachment Short Form Index", "nasdaq.uqdf.output.utp.v4.1.a.oddlotpricelevelattachmentshortformindex", ftypes.UINT16)
+omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.uqdf.output.utp.v4.1.a.messagesequencenumber", ftypes.UINT64)
+
+-----------------------------------------------------------------------
+-- Nasdaq Uqdf Output Utp 4.1.a Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "DateTime Local", 2 },
+  { 2, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+nasdaq_uqdf_output_utp_v4_1_a.timestamp_format = 3
+
+
+-----------------------------------------------------------------------
+-- Declare Dissection Options
+-----------------------------------------------------------------------
+
+local show = {}
+
+-- Nasdaq Uqdf Output Utp 4.1.a Element Dissection Options
+show.structs = true
+show.application_messages = true
+show.repeating_groups = true
+show.headers = true
+show.indexes = true
+show.sequences = true
+
+-- Register Nasdaq Uqdf Output Utp 4.1.a Show Options
+omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+
+omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
+-- Handle changed preferences
+function omi_nasdaq_uqdf_output_utp_v4_1_a.prefs_changed()
+
+  -- Check if preferences have changed
+  if show.application_messages ~= omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_application_messages then
+    show.application_messages = omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_application_messages
+  end
+  if show.headers ~= omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_headers then
+    show.headers = omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_headers
+  end
+  if show.repeating_groups ~= omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_repeating_groups then
+    show.repeating_groups = omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_repeating_groups
+  end
+  if show.structs ~= omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_structs then
+    show.structs = omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_structs
+  end
+  if show.indexes ~= omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_indexes then
+    show.indexes = omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_indexes
+  end
+  if show.sequences ~= omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_sequences then
+    show.sequences = omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.show_sequences
+  end
+  if nasdaq_uqdf_output_utp_v4_1_a.timestamp_format ~= omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.timestamp_format then
+    nasdaq_uqdf_output_utp_v4_1_a.timestamp_format = omi_nasdaq_uqdf_output_utp_v4_1_a.prefs.timestamp_format
+  end
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Functions
+-----------------------------------------------------------------------
+
+-- trim trailing spaces
+trim_right_spaces = function(str)
+  local finish = str:len()
+
+  while finish > 0 and str:byte(finish) == 0x20 do
+    finish = finish - 1
+  end
+
+  return str:sub(1, finish)
+end
+
+
+-----------------------------------------------------------------------
+-- Nasdaq Uqdf Output Utp 4.1.a Fields
+-----------------------------------------------------------------------
+
+-- Action Time
+nasdaq_uqdf_output_utp_v4_1_a.action_time = {}
+
+-- Size: Action Time
+nasdaq_uqdf_output_utp_v4_1_a.action_time.size = 8
+
+-- Dissect: Action Time
+nasdaq_uqdf_output_utp_v4_1_a.action_time.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.action_time.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.action_time
+  if nasdaq_uqdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.action_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Adf Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier = {}
+
+-- Size: Adf Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.size = 4
+
+-- Display: Adf Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.display = function(value)
+  return "Adf Market Participant Identifier: "..value
+end
+
+-- Dissect: Adf Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_market_participant_identifier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Adf Timestamp
+nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp = {}
+
+-- Size: Adf Timestamp
+nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp.size = 8
+
+-- Dissect: Adf Timestamp
+nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_timestamp
+  if nasdaq_uqdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_timestamp_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Administrative Message Type
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type = {}
+
+-- Size: Administrative Message Type
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.size = 1
+
+-- Display: Administrative Message Type
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.display = function(value)
+  return "Administrative Message Type: "..value
+end
+
+-- Dissect: Administrative Message Type
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.administrative_message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ask Adf Mpid
+nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid = {}
+
+-- Size: Ask Adf Mpid
+nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.size = 4
+
+-- Display: Ask Adf Mpid
+nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.display = function(value)
+  return "Ask Adf Mpid: "..value
+end
+
+-- Dissect: Ask Adf Mpid
+nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_adf_mpid, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.ask_price = {}
+
+-- Size: Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.ask_price.size = 8
+
+-- Display: Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.ask_price.display = function(value)
+  return "Ask Price: "..value
+end
+
+-- Translate: Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.ask_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.ask_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.ask_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.ask_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.ask_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.ask_size = {}
+
+-- Size: Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.ask_size.size = 4
+
+-- Display: Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.ask_size.display = function(value)
+  return "Ask Size: "..value
+end
+
+-- Dissect: Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.ask_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.ask_size.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.ask_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.ask_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Authenticity
+nasdaq_uqdf_output_utp_v4_1_a.authenticity = {}
+
+-- Size: Authenticity
+nasdaq_uqdf_output_utp_v4_1_a.authenticity.size = 1
+
+-- Display: Authenticity
+nasdaq_uqdf_output_utp_v4_1_a.authenticity.labels = {
+  ["P"] = "Authenticity: Live Production (P)",
+  ["T"] = "Authenticity: Test (T)",
+  ["D"] = "Authenticity: Demo (D)",
+  ["X"] = "Authenticity: Deleted (X)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.authenticity.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.authenticity.labels[value] or "Authenticity: Unknown("..value..")"
+end
+
+-- Dissect: Authenticity
+nasdaq_uqdf_output_utp_v4_1_a.authenticity.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.authenticity.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.authenticity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.authenticity, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bid Adf Mpid
+nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid = {}
+
+-- Size: Bid Adf Mpid
+nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.size = 4
+
+-- Display: Bid Adf Mpid
+nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.display = function(value)
+  return "Bid Adf Mpid: "..value
+end
+
+-- Dissect: Bid Adf Mpid
+nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_adf_mpid, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.bid_price = {}
+
+-- Size: Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.bid_price.size = 8
+
+-- Display: Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.bid_price.display = function(value)
+  return "Bid Price: "..value
+end
+
+-- Translate: Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.bid_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.bid_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bid_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.bid_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bid_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.bid_size = {}
+
+-- Size: Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.bid_size.size = 4
+
+-- Display: Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.bid_size.display = function(value)
+  return "Bid Size: "..value
+end
+
+-- Dissect: Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.bid_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bid_size.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bid_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bid_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator = {}
+
+-- Size: Bolo Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.size = 1
+
+-- Display: Bolo Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.labels = {
+  ["0"] = "Bolo Appendage Indicator: No Bolo Change (0)",
+  ["1"] = "Bolo Appendage Indicator: No Bolo Can Be Calculated (1)",
+  ["2"] = "Bolo Appendage Indicator: Short Form Bolo Appendage Attached (2)",
+  ["3"] = "Bolo Appendage Indicator: Long Form Bolo Appendage Attached (3)",
+  ["5"] = "Bolo Appendage Indicator: Mpid Form Bolo Appendage Attached (5)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.labels[value] or "Bolo Appendage Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Bolo Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long = {}
+
+-- Size: Bolo Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.size = 8
+
+-- Display: Bolo Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.display = function(value)
+  return "Bolo Ask Price Long: "..value
+end
+
+-- Translate: Bolo Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Bolo Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_price_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short = {}
+
+-- Size: Bolo Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.size = 2
+
+-- Display: Bolo Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.display = function(value)
+  return "Bolo Ask Price Short: "..value
+end
+
+-- Translate: Bolo Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Bolo Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.size
+  local range = buffer(offset, length)
+  local raw = range:uint()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size = {}
+
+-- Size: Bolo Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.size = 2
+
+-- Display: Bolo Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.display = function(value)
+  return "Bolo Ask Size: "..value
+end
+
+-- Dissect: Bolo Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_ask_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Best Ask Market Center
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center = {}
+
+-- Size: Bolo Best Ask Market Center
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.size = 1
+
+-- Display: Bolo Best Ask Market Center
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.display = function(value)
+  return "Bolo Best Ask Market Center: "..value
+end
+
+-- Dissect: Bolo Best Ask Market Center
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_ask_market_center, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Best Ask Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier = {}
+
+-- Size: Bolo Best Ask Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.size = 4
+
+-- Display: Bolo Best Ask Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.display = function(value)
+  return "Bolo Best Ask Market Participant Identifier: "..value
+end
+
+-- Dissect: Bolo Best Ask Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_ask_market_participant_identifier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Best Bid Market Center
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center = {}
+
+-- Size: Bolo Best Bid Market Center
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.size = 1
+
+-- Display: Bolo Best Bid Market Center
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.display = function(value)
+  return "Bolo Best Bid Market Center: "..value
+end
+
+-- Dissect: Bolo Best Bid Market Center
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_bid_market_center, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Best Bid Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier = {}
+
+-- Size: Bolo Best Bid Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.size = 4
+
+-- Display: Bolo Best Bid Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.display = function(value)
+  return "Bolo Best Bid Market Participant Identifier: "..value
+end
+
+-- Dissect: Bolo Best Bid Market Participant Identifier
+nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_best_bid_market_participant_identifier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long = {}
+
+-- Size: Bolo Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.size = 8
+
+-- Display: Bolo Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.display = function(value)
+  return "Bolo Bid Price Long: "..value
+end
+
+-- Translate: Bolo Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Bolo Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_price_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short = {}
+
+-- Size: Bolo Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.size = 2
+
+-- Display: Bolo Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.display = function(value)
+  return "Bolo Bid Price Short: "..value
+end
+
+-- Translate: Bolo Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Bolo Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.size
+  local range = buffer(offset, length)
+  local raw = range:uint()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bolo Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size = {}
+
+-- Size: Bolo Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.size = 2
+
+-- Display: Bolo Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.display = function(value)
+  return "Bolo Bid Size: "..value
+end
+
+-- Dissect: Bolo Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_bid_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Collar Down Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_down_price = {}
+
+-- Size: Collar Down Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.size = 8
+
+-- Display: Collar Down Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.display = function(value)
+  return "Collar Down Price: "..value
+end
+
+-- Translate: Collar Down Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Collar Down Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_down_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Collar Extension Indicator
+nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator = {}
+
+-- Size: Collar Extension Indicator
+nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.size = 1
+
+-- Display: Collar Extension Indicator
+nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.display = function(value)
+  return "Collar Extension Indicator: "..value
+end
+
+-- Dissect: Collar Extension Indicator
+nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_extension_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Collar Reference Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price = {}
+
+-- Size: Collar Reference Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.size = 8
+
+-- Display: Collar Reference Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.display = function(value)
+  return "Collar Reference Price: "..value
+end
+
+-- Translate: Collar Reference Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Collar Reference Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_reference_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Collar Up Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_up_price = {}
+
+-- Size: Collar Up Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.size = 8
+
+-- Display: Collar Up Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.display = function(value)
+  return "Collar Up Price: "..value
+end
+
+-- Translate: Collar Up Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Collar Up Price
+nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.collar_up_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Consolidated Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price = {}
+
+-- Size: Consolidated Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.size = 8
+
+-- Display: Consolidated Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.display = function(value)
+  return "Consolidated Prior Day Close Price: "..value
+end
+
+-- Translate: Consolidated Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Consolidated Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.consolidated_prior_day_close_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Control Message Type
+nasdaq_uqdf_output_utp_v4_1_a.control_message_type = {}
+
+-- Size: Control Message Type
+nasdaq_uqdf_output_utp_v4_1_a.control_message_type.size = 1
+
+-- Display: Control Message Type
+nasdaq_uqdf_output_utp_v4_1_a.control_message_type.display = function(value)
+  return "Control Message Type: "..value
+end
+
+-- Dissect: Control Message Type
+nasdaq_uqdf_output_utp_v4_1_a.control_message_type.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.control_message_type.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.control_message_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.control_message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Exchange Traded Product Flag
+nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag = {}
+
+-- Size: Exchange Traded Product Flag
+nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.size = 1
+
+-- Display: Exchange Traded Product Flag
+nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.display = function(value)
+  if value == "Y" then
+    return "Exchange Traded Product Flag: Issue Is An Etp (Y)"
+  end
+  if value == "N" then
+    return "Exchange Traded Product Flag: Issue Not An Etp (N)"
+  end
+  if value == " " then
+    return "Exchange Traded Product Flag: No Value Provided (<whitespace>)"
+  end
+
+  return "Exchange Traded Product Flag: Unknown("..value..")"
+end
+
+-- Dissect: Exchange Traded Product Flag
+nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.exchange_traded_product_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-- Financial Status Indicator
+nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator = {}
+
+-- Size: Financial Status Indicator
+nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.size = 1
+
+-- Display: Financial Status Indicator
+nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.labels = {
+  ["C"] = "Financial Status Indicator: Creations Andor Redemptions Suspended For Exchange Traded Product (C)",
+  ["D"] = "Financial Status Indicator: Deficient Issuer Failed To Meet Nasdaq Continued Listing Requirements (D)",
+  ["E"] = "Financial Status Indicator: Delinquent Issuer Missed Regulatory Filing Deadline (E)",
+  ["Q"] = "Financial Status Indicator: Bankrupt Issuer Has Filed For Bankruptcy (Q)",
+  ["N"] = "Financial Status Indicator: Normal Default Issuer Is Not Deficient Delinquent Or Bankrupt (N)",
+  ["G"] = "Financial Status Indicator: Deficient And Bankrupt (G)",
+  ["H"] = "Financial Status Indicator: Deficient And Delinquent (H)",
+  ["J"] = "Financial Status Indicator: Delinquent And Bankrupt (J)",
+  ["K"] = "Financial Status Indicator: Deficient Delinquent And Bankrupt (K)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.labels[value] or "Financial Status Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Financial Status Indicator
+nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.financial_status_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Finra Adf Mpid Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator = {}
+
+-- Size: Finra Adf Mpid Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.size = 1
+
+-- Display: Finra Adf Mpid Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.display = function(value)
+  if value == " " then
+    return "Finra Adf Mpid Appendage Indicator: Not Applicable Quotation Originates From A Utp Participant Other Than Finra (<whitespace>)"
+  end
+  if value == "0" then
+    return "Finra Adf Mpid Appendage Indicator: No Adf Mpid Changes Current Adf Quote Does Not Affect The Finra Mpid (0)"
+  end
+  if value == "1" then
+    return "Finra Adf Mpid Appendage Indicator: No Adf Mpid Exists No Calculation Of The Finra Mpid (1)"
+  end
+  if value == "2" then
+    return "Finra Adf Mpid Appendage Indicator: Adf Mpi Ds Attached Finra Mpid Was Generated (2)"
+  end
+
+  return "Finra Adf Mpid Appendage Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Finra Adf Mpid Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_mpid_appendage_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Finra Market Participant
+nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant = {}
+
+-- Size: Finra Market Participant
+nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.size = 4
+
+-- Display: Finra Market Participant
+nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.display = function(value)
+  return "Finra Market Participant: "..value
+end
+
+-- Dissect: Finra Market Participant
+nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_market_participant, range, value, display)
+
+  return offset + length, value
+end
+
+-- Issue Name
+nasdaq_uqdf_output_utp_v4_1_a.issue_name = {}
+
+-- Size: Issue Name
+nasdaq_uqdf_output_utp_v4_1_a.issue_name.size = 30
+
+-- Display: Issue Name
+nasdaq_uqdf_output_utp_v4_1_a.issue_name.display = function(value)
+  return "Issue Name: "..value
+end
+
+-- Dissect: Issue Name
+nasdaq_uqdf_output_utp_v4_1_a.issue_name.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.issue_name.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.issue_name.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_name, range, value, display)
+
+  return offset + length, value
+end
+
+-- Issue Subtype
+nasdaq_uqdf_output_utp_v4_1_a.issue_subtype = {}
+
+-- Size: Issue Subtype
+nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.size = 2
+
+-- Display: Issue Subtype
+nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.labels = {
+  ["A"] = "Issue Subtype: Trust Preferred (A)",
+  ["AI"] = "Issue Subtype: Alpha Index Et Ns (AI)",
+  ["B"] = "Issue Subtype: Index Linked Note (B)",
+  ["C"] = "Issue Subtype: Common Shares (C)",
+  ["CB"] = "Issue Subtype: Commodity Based Trust Shares (CB)",
+  ["CF"] = "Issue Subtype: Commodity Futures Trust Shares (CF)",
+  ["CL"] = "Issue Subtype: Commodity Linked Securities (CL)",
+  ["CM"] = "Issue Subtype: Commodity Index Trust Shares (CM)",
+  ["CO"] = "Issue Subtype: Collateralized Mortgage Obligation (CO)",
+  ["CT"] = "Issue Subtype: Currency Trust Shares (CT)",
+  ["CU"] = "Issue Subtype: Commodity Currency Linked Securities (CU)",
+  ["CW"] = "Issue Subtype: Currency Warrants (CW)",
+  ["D"] = "Issue Subtype: Global Depositary Shares (D)",
+  ["E"] = "Issue Subtype: Etf Unit Investment Trust (E)",
+  ["EG"] = "Issue Subtype: Equity Gold Shares (EG)",
+  ["EI"] = "Issue Subtype: Etn Equity Index Linked Securities (EI)",
+  ["EM"] = "Issue Subtype: Exchange Traded Managed Fund Etmf (EM)",
+  ["EN"] = "Issue Subtype: Exchange Traded Note (EN)",
+  ["EU"] = "Issue Subtype: Equity Units (EU)",
+  ["F"] = "Issue Subtype: Holdrs (F)",
+  ["FI"] = "Issue Subtype: Etn Fixed Income Linked Securities (FI)",
+  ["FL"] = "Issue Subtype: Etn Futures Linked Securities (FL)",
+  ["G"] = "Issue Subtype: Exchange Traded Debt (G)",
+  ["I"] = "Issue Subtype: Etf Management Investment Company (I)",
+  ["IR"] = "Issue Subtype: Interest Rate (IR)",
+  ["IW"] = "Issue Subtype: Index Warrant (IW)",
+  ["IX"] = "Issue Subtype: Index Linked Exchangeable Notes (IX)",
+  ["J"] = "Issue Subtype: Corporate Backed Trust Security (J)",
+  ["L"] = "Issue Subtype: Contingent Litigation Right Warrant (L)",
+  ["LL"] = "Issue Subtype: Limited Liability Company (LL)",
+  ["M"] = "Issue Subtype: Equity Linked Note (M)",
+  ["MF"] = "Issue Subtype: Managed Fund Shares (MF)",
+  ["ML"] = "Issue Subtype: Etn Multi Factor Index Linked Securities (ML)",
+  ["MT"] = "Issue Subtype: Managed Trust Securities (MT)",
+  ["N"] = "Issue Subtype: Ny Registry Shares (N)",
+  ["O"] = "Issue Subtype: Income Depositary Shares (O)",
+  ["P"] = "Issue Subtype: Third Party Trust Certificate (P)",
+  ["PP"] = "Issue Subtype: Poison Pill (PP)",
+  ["PU"] = "Issue Subtype: Partnership Units (PU)",
+  ["Q"] = "Issue Subtype: Closed End Funds (Q)",
+  ["R"] = "Issue Subtype: Reg S (R)",
+  ["RC"] = "Issue Subtype: Commodity Redeemable Commodity Linked Securities (RC)",
+  ["RF"] = "Issue Subtype: Etn Redeemable Futures Linked Securities (RF)",
+  ["RT"] = "Issue Subtype: Reit (RT)",
+  ["RU"] = "Issue Subtype: Commodity Redeemable Currency Linked Securities (RU)",
+  ["S"] = "Issue Subtype: Seed (S)",
+  ["SC"] = "Issue Subtype: Spot Rate Closing (SC)",
+  ["SI"] = "Issue Subtype: Spot Rate Intraday (SI)",
+  ["T"] = "Issue Subtype: Tracking Stock (T)",
+  ["TC"] = "Issue Subtype: Trust Certificate (TC)",
+  ["TU"] = "Issue Subtype: Trust Units (TU)",
+  ["U"] = "Issue Subtype: Portal (U)",
+  ["V"] = "Issue Subtype: Contingent Value Right (V)",
+  ["W"] = "Issue Subtype: Trust Issued Receipts (W)",
+  ["WC"] = "Issue Subtype: World Currency Option (WC)",
+  ["X"] = "Issue Subtype: Trust (X)",
+  ["Y"] = "Issue Subtype: Other (Y)",
+  ["Z"] = "Issue Subtype: Na (Z)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.labels[value] or "Issue Subtype: Unknown("..value..")"
+end
+
+-- Dissect: Issue Subtype
+nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_subtype, range, value, display)
+
+  return offset + length, value
+end
+
+-- Issue Type
+nasdaq_uqdf_output_utp_v4_1_a.issue_type = {}
+
+-- Size: Issue Type
+nasdaq_uqdf_output_utp_v4_1_a.issue_type.size = 1
+
+-- Display: Issue Type
+nasdaq_uqdf_output_utp_v4_1_a.issue_type.labels = {
+  ["A"] = "Issue Type: American Depository Receipt (A)",
+  ["B"] = "Issue Type: Bond (B)",
+  ["C"] = "Issue Type: Common Stock (C)",
+  ["F"] = "Issue Type: Depository Receipt (F)",
+  ["I"] = "Issue Type: Sec 144 A (I)",
+  ["L"] = "Issue Type: Limited Partnership (L)",
+  ["N"] = "Issue Type: Note (N)",
+  ["O"] = "Issue Type: Ordinary Shares (O)",
+  ["P"] = "Issue Type: Preferred Stock (P)",
+  ["Q"] = "Issue Type: Other Securities (Q)",
+  ["R"] = "Issue Type: Rights (R)",
+  ["S"] = "Issue Type: Shares Of Beneficial Interest (S)",
+  ["T"] = "Issue Type: Convertible Debenture (T)",
+  ["U"] = "Issue Type: Unit (U)",
+  ["V"] = "Issue Type: Units Of Beneficial Interest (V)",
+  ["W"] = "Issue Type: Warrant (W)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.issue_type.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.issue_type.labels[value] or "Issue Type: Unknown("..value..")"
+end
+
+-- Dissect: Issue Type
+nasdaq_uqdf_output_utp_v4_1_a.issue_type.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.issue_type.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.issue_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.issue_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Limit Down Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_down_price = {}
+
+-- Size: Limit Down Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.size = 8
+
+-- Display: Limit Down Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.display = function(value)
+  return "Limit Down Price: "..value
+end
+
+-- Translate: Limit Down Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Limit Down Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_down_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Limit Up Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_price = {}
+
+-- Size: Limit Up Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.size = 8
+
+-- Display: Limit Up Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.display = function(value)
+  return "Limit Up Price: "..value
+end
+
+-- Translate: Limit Up Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Limit Up Price
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_up_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Listing Market Official Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price = {}
+
+-- Size: Listing Market Official Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.size = 8
+
+-- Display: Listing Market Official Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.display = function(value)
+  return "Listing Market Official Prior Day Close Price: "..value
+end
+
+-- Translate: Listing Market Official Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Listing Market Official Prior Day Close Price
+nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.listing_market_official_prior_day_close_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Luld Bbo Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator = {}
+
+-- Size: Luld Bbo Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.size = 1
+
+-- Display: Luld Bbo Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.display = function(value)
+  if value == " " then
+    return "Luld Bbo Indicator: Limit Up Limit Down Not Applicable (<whitespace>)"
+  end
+  if value == "A" then
+    return "Luld Bbo Indicator: Bid Price Above Upper Limit Price Band Bid Is Non Executable (A)"
+  end
+  if value == "B" then
+    return "Luld Bbo Indicator: Ask Price Below Lower Limit Price Band Ask Is Non Executable (B)"
+  end
+  if value == "C" then
+    return "Luld Bbo Indicator: Bid And Ask Outside Price Band Not Executable (C)"
+  end
+
+  return "Luld Bbo Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Luld Bbo Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_bbo_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Luld National Bbo Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator = {}
+
+-- Size: Luld National Bbo Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.size = 1
+
+-- Display: Luld National Bbo Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.display = function(value)
+  if value == " " then
+    return "Luld National Bbo Indicator: Limit Up Limit Down Not Applicable (<whitespace>)"
+  end
+  if value == "A" then
+    return "Luld National Bbo Indicator: National Best Bid And National Best Ask Are Executable (A)"
+  end
+  if value == "B" then
+    return "Luld National Bbo Indicator: National Best Bid Below Lower Limit Price Band Non Executable (B)"
+  end
+  if value == "C" then
+    return "Luld National Bbo Indicator: National Best Ask Above Upper Limit Price Band Non Executable (C)"
+  end
+  if value == "D" then
+    return "Luld National Bbo Indicator: National Best Bid Below Lower And National Best Ask Above Upper Limit Price Bands Non Executable (D)"
+  end
+  if value == "E" then
+    return "Luld National Bbo Indicator: National Best Bid Equals Upper Limit Price Band National Best Bid Is In Limit State (E)"
+  end
+  if value == "F" then
+    return "Luld National Bbo Indicator: National Best Offer Equals Lower Limit Price Band National Best Ask Is In Limit State (F)"
+  end
+  if value == "G" then
+    return "Luld National Bbo Indicator: National Best Bid Equals Upper Limit Price Band In Limit State And National Best Ask Above Upper Limit Price Band Non Executable (G)"
+  end
+  if value == "H" then
+    return "Luld National Bbo Indicator: National Best Ask Equals Lower Limit Price Band In Limit State And National Best Bid Below Lower Limit Price Band Non Executable (H)"
+  end
+  if value == "I" then
+    return "Luld National Bbo Indicator: National Best Bid Equals Upper Limit Price Band And National Best Ask Equals Lower Limit Price Band Crossed Not In Limit State (I)"
+  end
+
+  return "Luld National Bbo Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Luld National Bbo Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_national_bbo_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Luld Price Band Effective Time
+nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_effective_time = {}
+
+-- Size: Luld Price Band Effective Time
+nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_effective_time.size = 8
+
+-- Dissect: Luld Price Band Effective Time
+nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_effective_time.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_effective_time.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_price_band_effective_time
+  if nasdaq_uqdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_price_band_effective_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Luld Price Band Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator = {}
+
+-- Size: Luld Price Band Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.size = 1
+
+-- Display: Luld Price Band Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.display = function(value)
+  if value == "A" then
+    return "Luld Price Band Indicator: Opening Update Us Market Hours (A)"
+  end
+  if value == "B" then
+    return "Luld Price Band Indicator: Intra Day Update Us Market Hours (B)"
+  end
+  if value == "C" then
+    return "Luld Price Band Indicator: Restated Value (C)"
+  end
+  if value == "D" then
+    return "Luld Price Band Indicator: Suspended During Trading Halt Or Trading Pause (D)"
+  end
+  if value == "E" then
+    return "Luld Price Band Indicator: Re Opening Update Us Market Hours (E)"
+  end
+  if value == "F" then
+    return "Luld Price Band Indicator: Outside Price Band Rule Hours (F)"
+  end
+  if value == "G" then
+    return "Luld Price Band Indicator: Extended Operational Hours Initial Update Value (G)"
+  end
+  if value == "H" then
+    return "Luld Price Band Indicator: Extended Operational Hours Zeroing Value (H)"
+  end
+  if value == " " then
+    return "Luld Price Band Indicator: None Provided (<whitespace>)"
+  end
+
+  return "Luld Price Band Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Luld Price Band Indicator
+nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.luld_price_band_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Center Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price = {}
+
+-- Size: Market Center Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.size = 8
+
+-- Display: Market Center Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.display = function(value)
+  return "Market Center Ask Price: "..value
+end
+
+-- Translate: Market Center Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Market Center Ask Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_ask_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Center Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size = {}
+
+-- Size: Market Center Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.size = 8
+
+-- Display: Market Center Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.display = function(value)
+  return "Market Center Ask Size: "..value
+end
+
+-- Dissect: Market Center Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_ask_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Center Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price = {}
+
+-- Size: Market Center Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.size = 8
+
+-- Display: Market Center Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.display = function(value)
+  return "Market Center Bid Price: "..value
+end
+
+-- Translate: Market Center Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Market Center Bid Price
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_bid_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Center Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size = {}
+
+-- Size: Market Center Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.size = 8
+
+-- Display: Market Center Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.display = function(value)
+  return "Market Center Bid Size: "..value
+end
+
+-- Dissect: Market Center Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_bid_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Center Id
+nasdaq_uqdf_output_utp_v4_1_a.market_center_id = {}
+
+-- Size: Market Center Id
+nasdaq_uqdf_output_utp_v4_1_a.market_center_id.size = 1
+
+-- Display: Market Center Id
+nasdaq_uqdf_output_utp_v4_1_a.market_center_id.display = function(value)
+  return "Market Center Id: "..value
+end
+
+-- Dissect: Market Center Id
+nasdaq_uqdf_output_utp_v4_1_a.market_center_id.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.market_center_id.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Center Identifier
+nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier = {}
+
+-- Size: Market Center Identifier
+nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.size = 1
+
+-- Display: Market Center Identifier
+nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.display = function(value)
+  return "Market Center Identifier: "..value
+end
+
+-- Dissect: Market Center Identifier
+nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_identifier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Center Originator
+nasdaq_uqdf_output_utp_v4_1_a.market_center_originator = {}
+
+-- Size: Market Center Originator
+nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size = 1
+
+-- Display: Market Center Originator
+nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.labels = {
+  ["Y"] = "Market Center Originator: Cboe Byx Exchange Inc (Y)",
+  ["Z"] = "Market Center Originator: Cboe Bzx Exchange Inc (Z)",
+  ["J"] = "Market Center Originator: Cboe Edga Exchange Inc (J)",
+  ["K"] = "Market Center Originator: Cboe Edgx Exchange Inc (K)",
+  ["W"] = "Market Center Originator: Cboe Exchange Inc (W)",
+  ["B"] = "Market Center Originator: Nasdaq Texas Llc (B)",
+  ["X"] = "Market Center Originator: Nasdaq Phlx Llc (X)",
+  ["Q"] = "Market Center Originator: Nasdaq Inc (Q)",
+  ["I"] = "Market Center Originator: Nasdaq Ise Llc (I)",
+  ["N"] = "Market Center Originator: New York Stock Exchange Llc (N)",
+  ["P"] = "Market Center Originator: Nyse Arca Inc (P)",
+  ["A"] = "Market Center Originator: Nyse American Llc (A)",
+  ["C"] = "Market Center Originator: Nyse National Inc (C)",
+  ["M"] = "Market Center Originator: Nyse Texas (M)",
+  ["F"] = "Market Center Originator: Texas Stock Exchange Llc (F)",
+  ["G"] = "Market Center Originator: 24X National Exchange, LLC (G)",
+  ["D"] = "Market Center Originator: Financial Industry Regulatory Authority (D)",
+  ["V"] = "Market Center Originator: Investors Exchange Llc (V)",
+  ["L"] = "Market Center Originator: Long Term Stock Exchange (L)",
+  ["H"] = "Market Center Originator: Miax Pearl Llc (H)",
+  ["U"] = "Market Center Originator: Memx Llc (U)",
+  ["E"] = "Market Center Originator: Market Independent Generated By Sip (E)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.labels[value] or "Market Center Originator: Unknown("..value..")"
+end
+
+-- Dissect: Market Center Originator
+nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_originator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Tier
+nasdaq_uqdf_output_utp_v4_1_a.market_tier = {}
+
+-- Size: Market Tier
+nasdaq_uqdf_output_utp_v4_1_a.market_tier.size = 1
+
+-- Display: Market Tier
+nasdaq_uqdf_output_utp_v4_1_a.market_tier.labels = {
+  ["Q"] = "Market Tier: Nasdaq Global Select Market (Q)",
+  ["G"] = "Market Tier: Nasdaq Global Market (G)",
+  ["S"] = "Market Tier: Nasdaq Capital Market (S)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.market_tier.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.market_tier.labels[value] or "Market Tier: Unknown("..value..")"
+end
+
+-- Dissect: Market Tier
+nasdaq_uqdf_output_utp_v4_1_a.market_tier.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.market_tier.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.market_tier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_tier, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Category
+nasdaq_uqdf_output_utp_v4_1_a.message_category = {}
+
+-- Size: Message Category
+nasdaq_uqdf_output_utp_v4_1_a.message_category.size = 1
+
+-- Display: Message Category
+nasdaq_uqdf_output_utp_v4_1_a.message_category.display = function(value)
+  return "Message Category: "..value
+end
+
+-- Dissect: Message Category
+nasdaq_uqdf_output_utp_v4_1_a.message_category.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.message_category.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.message_category.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_category, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Count
+nasdaq_uqdf_output_utp_v4_1_a.message_count = {}
+
+-- Size: Message Count
+nasdaq_uqdf_output_utp_v4_1_a.message_count.size = 2
+
+-- Display: Message Count
+nasdaq_uqdf_output_utp_v4_1_a.message_count.display = function(value)
+  return "Message Count: "..value
+end
+
+-- Dissect: Message Count
+nasdaq_uqdf_output_utp_v4_1_a.message_count.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.message_count.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.message_count.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_count, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Length
+nasdaq_uqdf_output_utp_v4_1_a.message_length = {}
+
+-- Size: Message Length
+nasdaq_uqdf_output_utp_v4_1_a.message_length.size = 2
+
+-- Display: Message Length
+nasdaq_uqdf_output_utp_v4_1_a.message_length.display = function(value)
+  return "Message Length: "..value
+end
+
+-- Dissect: Message Length
+nasdaq_uqdf_output_utp_v4_1_a.message_length.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.message_length.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.message_length.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_length, range, value, display)
+
+  return offset + length, value
+end
+
+-- Minimum Price Increment
+nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment = {}
+
+-- Size: Minimum Price Increment
+nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.size = 1
+
+-- Display: Minimum Price Increment
+nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.labels = {
+  ["0"] = "Minimum Price Increment: Varies By Price (0)",
+  ["1"] = "Minimum Price Increment: Mpi 0.0001 (1)",
+  ["2"] = "Minimum Price Increment: Mpi 0.001 (2)",
+  ["3"] = "Minimum Price Increment: Mpi 0.01 Penny (3)",
+  ["4"] = "Minimum Price Increment: Mpi 0.05 Nickel (4)",
+  ["5"] = "Minimum Price Increment: Mpi 0.10 Dime (5)",
+  ["6"] = "Minimum Price Increment: Mpi 0.25 Quarter (6)",
+  ["7"] = "Minimum Price Increment: Mpi 0.005 Half Penny (7)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.labels[value] or "Minimum Price Increment: Unknown("..value..")"
+end
+
+-- Dissect: Minimum Price Increment
+nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.minimum_price_increment, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mwcb Level 1
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1 = {}
+
+-- Size: Mwcb Level 1
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.size = 8
+
+-- Display: Mwcb Level 1
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.display = function(value)
+  return "Mwcb Level 1: "..value
+end
+
+-- Dissect: Mwcb Level 1
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_1, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mwcb Level 2
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2 = {}
+
+-- Size: Mwcb Level 2
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.size = 8
+
+-- Display: Mwcb Level 2
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.display = function(value)
+  return "Mwcb Level 2: "..value
+end
+
+-- Dissect: Mwcb Level 2
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_2, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mwcb Level 3
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3 = {}
+
+-- Size: Mwcb Level 3
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.size = 8
+
+-- Display: Mwcb Level 3
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.display = function(value)
+  return "Mwcb Level 3: "..value
+end
+
+-- Dissect: Mwcb Level 3
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_level_3, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mwcb Status Level Indicator
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator = {}
+
+-- Size: Mwcb Status Level Indicator
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.size = 1
+
+-- Display: Mwcb Status Level Indicator
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.labels = {
+  ["1"] = "Mwcb Status Level Indicator: Market Wide Circuit Breaker Decline Level 1 Breached 7% Decline (1)",
+  ["2"] = "Mwcb Status Level Indicator: Market Wide Circuit Breaker Decline Level 2 Breached 13% Decline (2)",
+  ["3"] = "Mwcb Status Level Indicator: Market Wide Circuit Breaker Decline Level 3 Breached 20% Decline (3)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.labels[value] or "Mwcb Status Level Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Mwcb Status Level Indicator
+nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.mwcb_status_level_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Ask Market Center
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center = {}
+
+-- Size: National Best Ask Market Center
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.size = 1
+
+-- Display: National Best Ask Market Center
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.display = function(value)
+  return "National Best Ask Market Center: "..value
+end
+
+-- Dissect: National Best Ask Market Center
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_market_center, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long = {}
+
+-- Size: National Best Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.size = 8
+
+-- Display: National Best Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.display = function(value)
+  return "National Best Ask Price Long: "..value
+end
+
+-- Translate: National Best Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: National Best Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_price_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short = {}
+
+-- Size: National Best Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.size = 2
+
+-- Display: National Best Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.display = function(value)
+  return "National Best Ask Price Short: "..value
+end
+
+-- Translate: National Best Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: National Best Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.size
+  local range = buffer(offset, length)
+  local raw = range:uint()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size = {}
+
+-- Size: National Best Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.size = 8
+
+-- Display: National Best Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.display = function(value)
+  return "National Best Ask Size: "..value
+end
+
+-- Dissect: National Best Ask Size
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Ask Size Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long = {}
+
+-- Size: National Best Ask Size Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.size = 4
+
+-- Display: National Best Ask Size Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.display = function(value)
+  return "National Best Ask Size Long: "..value
+end
+
+-- Dissect: National Best Ask Size Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Ask Size Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short = {}
+
+-- Size: National Best Ask Size Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.size = 2
+
+-- Display: National Best Ask Size Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.display = function(value)
+  return "National Best Ask Size Short: "..value
+end
+
+-- Dissect: National Best Ask Size Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_ask_size_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Bid Market Center
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center = {}
+
+-- Size: National Best Bid Market Center
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.size = 1
+
+-- Display: National Best Bid Market Center
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.display = function(value)
+  return "National Best Bid Market Center: "..value
+end
+
+-- Dissect: National Best Bid Market Center
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_market_center, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long = {}
+
+-- Size: National Best Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.size = 8
+
+-- Display: National Best Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.display = function(value)
+  return "National Best Bid Price Long: "..value
+end
+
+-- Translate: National Best Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: National Best Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_price_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short = {}
+
+-- Size: National Best Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.size = 2
+
+-- Display: National Best Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.display = function(value)
+  return "National Best Bid Price Short: "..value
+end
+
+-- Translate: National Best Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: National Best Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.size
+  local range = buffer(offset, length)
+  local raw = range:uint()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size = {}
+
+-- Size: National Best Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.size = 8
+
+-- Display: National Best Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.display = function(value)
+  return "National Best Bid Size: "..value
+end
+
+-- Dissect: National Best Bid Size
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Bid Size Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long = {}
+
+-- Size: National Best Bid Size Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.size = 4
+
+-- Display: National Best Bid Size Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.display = function(value)
+  return "National Best Bid Size Long: "..value
+end
+
+-- Dissect: National Best Bid Size Long
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- National Best Bid Size Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short = {}
+
+-- Size: National Best Bid Size Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.size = 2
+
+-- Display: National Best Bid Size Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.display = function(value)
+  return "National Best Bid Size Short: "..value
+end
+
+-- Dissect: National Best Bid Size Short
+nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_best_bid_size_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Nbbo Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator = {}
+
+-- Size: Nbbo Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.size = 1
+
+-- Display: Nbbo Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.labels = {
+  ["0"] = "Nbbo Appendage Indicator: No National Bbo Change (0)",
+  ["1"] = "Nbbo Appendage Indicator: No National Bbo Can Be Calculated (1)",
+  ["2"] = "Nbbo Appendage Indicator: Short Form National Bbo Appendage Attached (2)",
+  ["3"] = "Nbbo Appendage Indicator: Long Form National Bbo Appendage Attached (3)",
+  ["4"] = "Nbbo Appendage Indicator: Quote Contains All National Bbo Information (4)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.labels[value] or "Nbbo Appendage Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Nbbo Appendage Indicator
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.nbbo_appendage_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Nbbo Quote Condition
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition = {}
+
+-- Size: Nbbo Quote Condition
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.size = 1
+
+-- Display: Nbbo Quote Condition
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.display = function(value)
+  return "Nbbo Quote Condition: "..value
+end
+
+-- Dissect: Nbbo Quote Condition
+nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.nbbo_quote_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-- New Issue Indicator
+nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator = {}
+
+-- Size: New Issue Indicator
+nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.size = 1
+
+-- Display: New Issue Indicator
+nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.labels = {
+  ["0"] = "New Issue Indicator: Not An Ipo (0)",
+  ["1"] = "New Issue Indicator: Initial Public Offering Ipo (1)",
+  ["2"] = "New Issue Indicator: Reserved (2)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.labels[value] or "New Issue Indicator: Unknown("..value..")"
+end
+
+-- Dissect: New Issue Indicator
+nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.new_issue_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Number Of Market Center Attachments
+nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments = {}
+
+-- Size: Number Of Market Center Attachments
+nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.size = 2
+
+-- Display: Number Of Market Center Attachments
+nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.display = function(value)
+  return "Number Of Market Center Attachments: "..value
+end
+
+-- Dissect: Number Of Market Center Attachments
+nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.number_of_market_center_attachments, range, value, display)
+
+  return offset + length, value
+end
+
+-- Odd Lot Attachment Count
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count = {}
+
+-- Size: Odd Lot Attachment Count
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.size = 2
+
+-- Display: Odd Lot Attachment Count
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.display = function(value)
+  return "Odd Lot Attachment Count: "..value
+end
+
+-- Dissect: Odd Lot Attachment Count
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_attachment_count, range, value, display)
+
+  return offset + length, value
+end
+
+-- Odd Lot Attachment Type
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type = {}
+
+-- Size: Odd Lot Attachment Type
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.size = 1
+
+-- Display: Odd Lot Attachment Type
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.labels = {
+  ["0"] = "Odd Lot Attachment Type: No Odd Lot Price Levels Attached (0)",
+  ["2"] = "Odd Lot Attachment Type: Short Form Odd Lot Price Levels Attached (2)",
+  ["3"] = "Odd Lot Attachment Type: Long Form Odd Lot Price Levels Attached (3)",
+  ["5"] = "Odd Lot Attachment Type: Mpid Form Odd Lot Price Levels Attached (5)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.labels[value] or "Odd Lot Attachment Type: Unknown("..value..")"
+end
+
+-- Dissect: Odd Lot Attachment Type
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_attachment_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Odd Lot Price Long
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long = {}
+
+-- Size: Odd Lot Price Long
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.size = 8
+
+-- Display: Odd Lot Price Long
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.display = function(value)
+  return "Odd Lot Price Long: "..value
+end
+
+-- Translate: Odd Lot Price Long
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Odd Lot Price Long
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Odd Lot Price Short
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short = {}
+
+-- Size: Odd Lot Price Short
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.size = 2
+
+-- Display: Odd Lot Price Short
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.display = function(value)
+  return "Odd Lot Price Short: "..value
+end
+
+-- Translate: Odd Lot Price Short
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Odd Lot Price Short
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.size
+  local range = buffer(offset, length)
+  local raw = range:uint()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Old Symbol
+nasdaq_uqdf_output_utp_v4_1_a.old_symbol = {}
+
+-- Size: Old Symbol
+nasdaq_uqdf_output_utp_v4_1_a.old_symbol.size = 11
+
+-- Display: Old Symbol
+nasdaq_uqdf_output_utp_v4_1_a.old_symbol.display = function(value)
+  return "Old Symbol: "..value
+end
+
+-- Dissect: Old Symbol
+nasdaq_uqdf_output_utp_v4_1_a.old_symbol.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.old_symbol.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.old_symbol.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.old_symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-- Participant Token
+nasdaq_uqdf_output_utp_v4_1_a.participant_token = {}
+
+-- Size: Participant Token
+nasdaq_uqdf_output_utp_v4_1_a.participant_token.size = 8
+
+-- Display: Participant Token
+nasdaq_uqdf_output_utp_v4_1_a.participant_token.display = function(value)
+  return "Participant Token: "..value
+end
+
+-- Dissect: Participant Token
+nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.participant_token.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.participant_token, range, value, display)
+
+  return offset + length, value
+end
+
+-- Protected Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long = {}
+
+-- Size: Protected Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.size = 8
+
+-- Display: Protected Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.display = function(value)
+  return "Protected Ask Price Long: "..value
+end
+
+-- Translate: Protected Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Protected Ask Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_price_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Protected Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short = {}
+
+-- Size: Protected Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.size = 2
+
+-- Display: Protected Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.display = function(value)
+  return "Protected Ask Price Short: "..value
+end
+
+-- Translate: Protected Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Protected Ask Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.size
+  local range = buffer(offset, length)
+  local raw = range:uint()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Protected Ask Size Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long = {}
+
+-- Size: Protected Ask Size Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.size = 4
+
+-- Display: Protected Ask Size Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.display = function(value)
+  return "Protected Ask Size Long: "..value
+end
+
+-- Dissect: Protected Ask Size Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_size_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Protected Ask Size Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short = {}
+
+-- Size: Protected Ask Size Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.size = 2
+
+-- Display: Protected Ask Size Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.display = function(value)
+  return "Protected Ask Size Short: "..value
+end
+
+-- Dissect: Protected Ask Size Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_ask_size_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Protected Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long = {}
+
+-- Size: Protected Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.size = 8
+
+-- Display: Protected Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.display = function(value)
+  return "Protected Bid Price Long: "..value
+end
+
+-- Translate: Protected Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Protected Bid Price Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_price_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Protected Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short = {}
+
+-- Size: Protected Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.size = 2
+
+-- Display: Protected Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.display = function(value)
+  return "Protected Bid Price Short: "..value
+end
+
+-- Translate: Protected Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Protected Bid Price Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.size
+  local range = buffer(offset, length)
+  local raw = range:uint()
+  local value = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.translate(raw)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Protected Bid Size Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long = {}
+
+-- Size: Protected Bid Size Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.size = 4
+
+-- Display: Protected Bid Size Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.display = function(value)
+  return "Protected Bid Size Long: "..value
+end
+
+-- Dissect: Protected Bid Size Long
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_size_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Protected Bid Size Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short = {}
+
+-- Size: Protected Bid Size Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.size = 2
+
+-- Display: Protected Bid Size Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.display = function(value)
+  return "Protected Bid Size Short: "..value
+end
+
+-- Dissect: Protected Bid Size Short
+nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.protected_bid_size_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Quote Condition
+nasdaq_uqdf_output_utp_v4_1_a.quote_condition = {}
+
+-- Size: Quote Condition
+nasdaq_uqdf_output_utp_v4_1_a.quote_condition.size = 1
+
+-- Display: Quote Condition
+nasdaq_uqdf_output_utp_v4_1_a.quote_condition.labels = {
+  ["A"] = "Quote Condition: Manual Ask Automated Bid (A)",
+  ["B"] = "Quote Condition: Manual Bid Automated Ask (B)",
+  ["F"] = "Quote Condition: Fast Trading (F)",
+  ["H"] = "Quote Condition: Manual Bid And Ask (H)",
+  ["I"] = "Quote Condition: Order Imbalance (I)",
+  ["L"] = "Quote Condition: Closed Quote (L)",
+  ["N"] = "Quote Condition: Non Firm Quote (N)",
+  ["O"] = "Quote Condition: Opening Quote Automated (O)",
+  ["R"] = "Quote Condition: Regular Two Sided Open Quote Automated (R)",
+  ["U"] = "Quote Condition: Manual Bid And Ask Non Firm (U)",
+  ["X"] = "Quote Condition: Order Influx (X)",
+  ["Y"] = "Quote Condition: Automated Bid No Offer Or Automated Offer No Bid (Y)",
+  ["Z"] = "Quote Condition: No Open No Resume (Z)",
+  ["4"] = "Quote Condition: Intraday Auction (4)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.quote_condition.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.quote_condition.labels[value] or "Quote Condition: Unknown("..value..")"
+end
+
+-- Dissect: Quote Condition
+nasdaq_uqdf_output_utp_v4_1_a.quote_condition.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.quote_condition.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.quote_condition.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-- Quote Message Type
+nasdaq_uqdf_output_utp_v4_1_a.quote_message_type = {}
+
+-- Size: Quote Message Type
+nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.size = 1
+
+-- Display: Quote Message Type
+nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.display = function(value)
+  return "Quote Message Type: "..value
+end
+
+-- Dissect: Quote Message Type
+nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reason For Halt
+nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt = {}
+
+-- Size: Reason For Halt
+nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.size = 6
+
+-- Display: Reason For Halt
+nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.display = function(value)
+  return "Reason For Halt: "..value
+end
+
+-- Dissect: Reason For Halt
+nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reason_for_halt, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reason For The Trading Action
+nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action = {}
+
+-- Size: Reason For The Trading Action
+nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.size = 6
+
+-- Display: Reason For The Trading Action
+nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.display = function(value)
+  return "Reason For The Trading Action: "..value
+end
+
+-- Dissect: Reason For The Trading Action
+nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reason_for_the_trading_action, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reg Sho Action
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action = {}
+
+-- Size: Reg Sho Action
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.size = 1
+
+-- Display: Reg Sho Action
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.labels = {
+  ["0"] = "Reg Sho Action: No Price Test In Effect (0)",
+  ["1"] = "Reg Sho Action: Reg Sho In Effect Due To An Intra Day Price Drop In Security (1)",
+  ["2"] = "Reg Sho Action: Reg Sho Restriction Remains In Effect (2)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.labels[value] or "Reg Sho Action: Unknown("..value..")"
+end
+
+-- Dissect: Reg Sho Action
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reg_sho_action, range, value, display)
+
+  return offset + length, value
+end
+
+-- Retail Interest Indicator
+nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator = {}
+
+-- Size: Retail Interest Indicator
+nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.size = 1
+
+-- Display: Retail Interest Indicator
+nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.display = function(value)
+  if value == " " then
+    return "Retail Interest Indicator: Retail Interest Not Applicable (<whitespace>)"
+  end
+  if value == "A" then
+    return "Retail Interest Indicator: Retail Interest On Bid Quote (A)"
+  end
+  if value == "B" then
+    return "Retail Interest Indicator: Retail Interest On Ask Quote (B)"
+  end
+  if value == "C" then
+    return "Retail Interest Indicator: Retail Interest On Both Bid And Ask Quote (C)"
+  end
+
+  return "Retail Interest Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Retail Interest Indicator
+nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.retail_interest_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Round Lot Size
+nasdaq_uqdf_output_utp_v4_1_a.round_lot_size = {}
+
+-- Size: Round Lot Size
+nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.size = 2
+
+-- Display: Round Lot Size
+nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.display = function(value)
+  return "Round Lot Size: "..value
+end
+
+-- Dissect: Round Lot Size
+nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.round_lot_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sequence Number
+nasdaq_uqdf_output_utp_v4_1_a.sequence_number = {}
+
+-- Size: Sequence Number
+nasdaq_uqdf_output_utp_v4_1_a.sequence_number.size = 8
+
+-- Display: Sequence Number
+nasdaq_uqdf_output_utp_v4_1_a.sequence_number.display = function(value)
+  return "Sequence Number: "..value
+end
+
+-- Dissect: Sequence Number
+nasdaq_uqdf_output_utp_v4_1_a.sequence_number.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.sequence_number.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.sequence_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- Session
+nasdaq_uqdf_output_utp_v4_1_a.session = {}
+
+-- Size: Session
+nasdaq_uqdf_output_utp_v4_1_a.session.size = 10
+
+-- Display: Session
+nasdaq_uqdf_output_utp_v4_1_a.session.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Session: No Value"
+  end
+
+  return "Session: "..value
+end
+
+-- Dissect: Session
+nasdaq_uqdf_output_utp_v4_1_a.session.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.session.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = nasdaq_uqdf_output_utp_v4_1_a.session.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.session, range, value, display)
+
+  return offset + length, value
+end
+
+-- Shares At Odd Lot Price
+nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price = {}
+
+-- Size: Shares At Odd Lot Price
+nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.size = 2
+
+-- Display: Shares At Odd Lot Price
+nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.display = function(value)
+  return "Shares At Odd Lot Price: "..value
+end
+
+-- Dissect: Shares At Odd Lot Price
+nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.shares_at_odd_lot_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Short Sale Threshold Indicator
+nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator = {}
+
+-- Size: Short Sale Threshold Indicator
+nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.size = 1
+
+-- Display: Short Sale Threshold Indicator
+nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.display = function(value)
+  if value == "Y" then
+    return "Short Sale Threshold Indicator: Issue Is Restricted Under Sec Rule 203 B 3 (Y)"
+  end
+  if value == "N" then
+    return "Short Sale Threshold Indicator: Issue Is Not Restricted (N)"
+  end
+  if value == " " then
+    return "Short Sale Threshold Indicator: Threshold Indicator Not Available (<whitespace>)"
+  end
+
+  return "Short Sale Threshold Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Short Sale Threshold Indicator
+nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.short_sale_threshold_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Side
+nasdaq_uqdf_output_utp_v4_1_a.side = {}
+
+-- Size: Side
+nasdaq_uqdf_output_utp_v4_1_a.side.size = 1
+
+-- Display: Side
+nasdaq_uqdf_output_utp_v4_1_a.side.labels = {
+  ["B"] = "Side: Update For The Bid Side (B)",
+  ["A"] = "Side: Update For The Ask Side (A)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.side.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.side.labels[value] or "Side: Unknown("..value..")"
+end
+
+-- Dissect: Side
+nasdaq_uqdf_output_utp_v4_1_a.side.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.side.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.side.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.side, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sip Generated Update Flag
+nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag = {}
+
+-- Size: Sip Generated Update Flag
+nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.size = 1
+
+-- Display: Sip Generated Update Flag
+nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.display = function(value)
+  if value == " " then
+    return "Sip Generated Update Flag: Transaction Originated From Market Participant (<whitespace>)"
+  end
+  if value == "E" then
+    return "Sip Generated Update Flag: Sip Generated Transaction Eg Price Band Change (E)"
+  end
+
+  return "Sip Generated Update Flag: Unknown("..value..")"
+end
+
+-- Dissect: Sip Generated Update Flag
+nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sip_generated_update_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sip Timestamp
+nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp = {}
+
+-- Size: Sip Timestamp
+nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size = 8
+
+-- Dissect: Sip Timestamp
+nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sip_timestamp
+  if nasdaq_uqdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sip_timestamp_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Special Condition
+nasdaq_uqdf_output_utp_v4_1_a.special_condition = {}
+
+-- Size: Special Condition
+nasdaq_uqdf_output_utp_v4_1_a.special_condition.size = 1
+
+-- Display: Special Condition
+nasdaq_uqdf_output_utp_v4_1_a.special_condition.display = function(value)
+  if value == "O" then
+    return "Special Condition: One Sided National Bbo At Market Close (O)"
+  end
+  if value == "H" then
+    return "Special Condition: Trading Halt In Effect At Market Close (H)"
+  end
+  if value == "M" then
+    return "Special Condition: No Eligible Market Participant Quotes In Issue At Market Close (M)"
+  end
+  if value == " " then
+    return "Special Condition: No Special Condition Exists (<whitespace>)"
+  end
+
+  return "Special Condition: Unknown("..value..")"
+end
+
+-- Dissect: Special Condition
+nasdaq_uqdf_output_utp_v4_1_a.special_condition.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.special_condition.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.special_condition.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.special_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sub Market Center Id
+nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id = {}
+
+-- Size: Sub Market Center Id
+nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size = 1
+
+-- Display: Sub Market Center Id
+nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.display = function(value)
+  if value == "N" then
+    return "Sub Market Center Id: Finra Nyse Trf (N)"
+  end
+  if value == "Q" then
+    return "Sub Market Center Id: Finra Nasdaq Trf Carteret (Q)"
+  end
+  if value == "B" then
+    return "Sub Market Center Id: Finra Nasdaq Trf Chicago (B)"
+  end
+  if value == " " then
+    return "Sub Market Center Id: Trade Originates From Finra Alternative Display Facility (<whitespace>)"
+  end
+
+  return "Sub Market Center Id: Unknown("..value..")"
+end
+
+-- Dissect: Sub Market Center Id
+nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.sub_market_center_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Symbol Long
+nasdaq_uqdf_output_utp_v4_1_a.symbol_long = {}
+
+-- Size: Symbol Long
+nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size = 11
+
+-- Display: Symbol Long
+nasdaq_uqdf_output_utp_v4_1_a.symbol_long.display = function(value)
+  return "Symbol Long: "..value
+end
+
+-- Dissect: Symbol Long
+nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.symbol_long, range, value, display)
+
+  return offset + length, value
+end
+
+-- Symbol Short
+nasdaq_uqdf_output_utp_v4_1_a.symbol_short = {}
+
+-- Size: Symbol Short
+nasdaq_uqdf_output_utp_v4_1_a.symbol_short.size = 5
+
+-- Display: Symbol Short
+nasdaq_uqdf_output_utp_v4_1_a.symbol_short.display = function(value)
+  return "Symbol Short: "..value
+end
+
+-- Dissect: Symbol Short
+nasdaq_uqdf_output_utp_v4_1_a.symbol_short.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.symbol_short.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nasdaq_uqdf_output_utp_v4_1_a.symbol_short.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.symbol_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Text
+nasdaq_uqdf_output_utp_v4_1_a.text = {}
+
+-- Display: Text
+nasdaq_uqdf_output_utp_v4_1_a.text.display = function(value)
+  return "Text: "..value
+end
+
+-- Dissect runtime sized field: Text
+nasdaq_uqdf_output_utp_v4_1_a.text.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.text.display(value, packet, parent, size)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.text, range, value, display)
+
+  return offset + size, value
+end
+
+-- Text Length
+nasdaq_uqdf_output_utp_v4_1_a.text_length = {}
+
+-- Size: Text Length
+nasdaq_uqdf_output_utp_v4_1_a.text_length.size = 2
+
+-- Display: Text Length
+nasdaq_uqdf_output_utp_v4_1_a.text_length.display = function(value)
+  return "Text Length: "..value
+end
+
+-- Dissect: Text Length
+nasdaq_uqdf_output_utp_v4_1_a.text_length.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.text_length.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.text_length.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.text_length, range, value, display)
+
+  return offset + length, value
+end
+
+-- Timestamp 1
+nasdaq_uqdf_output_utp_v4_1_a.timestamp_1 = {}
+
+-- Size: Timestamp 1
+nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size = 8
+
+-- Dissect: Timestamp 1
+nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.timestamp_1
+  if nasdaq_uqdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.timestamp_1_utc end
+
+  if value == UInt64(0x00000000, 0x00000000) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Timestamp 1: Not Applicable")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Timestamp 2
+nasdaq_uqdf_output_utp_v4_1_a.timestamp_2 = {}
+
+-- Size: Timestamp 2
+nasdaq_uqdf_output_utp_v4_1_a.timestamp_2.size = 8
+
+-- Dissect: Timestamp 2
+nasdaq_uqdf_output_utp_v4_1_a.timestamp_2.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.timestamp_2.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.timestamp_2
+  if nasdaq_uqdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_uqdf_output_utp_v4_1_a.fields.timestamp_2_utc end
+
+  if value == UInt64(0x00000000, 0x00000000) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Timestamp 2: Not Applicable")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Trading Action Sequence Number
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number = {}
+
+-- Size: Trading Action Sequence Number
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.size = 4
+
+-- Display: Trading Action Sequence Number
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.display = function(value)
+  return "Trading Action Sequence Number: "..value
+end
+
+-- Dissect: Trading Action Sequence Number
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.trading_action_sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Action State Indicator
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator = {}
+
+-- Size: Trading Action State Indicator
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.size = 1
+
+-- Display: Trading Action State Indicator
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.labels = {
+  ["H"] = "Trading Action State Indicator: Trading Halt (H)",
+  ["Q"] = "Trading Action State Indicator: Quotation Resumption Including After Ema (Q)",
+  ["T"] = "Trading Action State Indicator: Trading Resumption (T)",
+  ["P"] = "Trading Action State Indicator: Volatility Trading Pause (P)",
+}
+
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.display = function(value)
+  return nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.labels[value] or "Trading Action State Indicator: Unknown("..value..")"
+end
+
+-- Dissect: Trading Action State Indicator
+nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.trading_action_state_indicator, range, value, display)
+
+  return offset + length, value
+end
+
+-- Version
+nasdaq_uqdf_output_utp_v4_1_a.version = {}
+
+-- Size: Version
+nasdaq_uqdf_output_utp_v4_1_a.version.size = 1
+
+-- Display: Version
+nasdaq_uqdf_output_utp_v4_1_a.version.display = function(value)
+  return "Version: "..value
+end
+
+-- Dissect: Version
+nasdaq_uqdf_output_utp_v4_1_a.version.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_uqdf_output_utp_v4_1_a.version.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_uqdf_output_utp_v4_1_a.version.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.version, range, value, display)
+
+  return offset + length, value
+end
+
+
+-----------------------------------------------------------------------
+-- Dissect Nasdaq Uqdf Output Utp 4.1.a
+-----------------------------------------------------------------------
+
+-- Quote Wipe Out Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message = {}
+
+-- Size: Quote Wipe Out Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+-- Display: Quote Wipe Out Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Quote Wipe Out Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Quote Wipe Out Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_wipe_out_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- End Of Transmissions Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message = {}
+
+-- Size: End Of Transmissions Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+-- Display: End Of Transmissions Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Transmissions Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: End Of Transmissions Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_transmissions_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Session Close Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message = {}
+
+-- Size: Market Session Close Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+-- Display: Market Session Close Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Session Close Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Session Close Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_session_close_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Session Open Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message = {}
+
+-- Size: Market Session Open Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+-- Display: Market Session Open Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Session Open Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Session Open Message
+nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_session_open_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- End Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message = {}
+
+-- Size: End Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+-- Display: End Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: End Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.end_of_day_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Start Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message = {}
+
+-- Size: Start Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+-- Display: Start Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Start Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Start Of Day Message
+nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.start_of_day_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Control Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.control_message_payload = {}
+
+-- Dispatch: Control Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.control_message_payload.dispatch = {
+  ["I"] = nasdaq_uqdf_output_utp_v4_1_a.start_of_day_message.dissect,
+  ["J"] = nasdaq_uqdf_output_utp_v4_1_a.end_of_day_message.dissect,
+  ["O"] = nasdaq_uqdf_output_utp_v4_1_a.market_session_open_message.dissect,
+  ["C"] = nasdaq_uqdf_output_utp_v4_1_a.market_session_close_message.dissect,
+  ["Z"] = nasdaq_uqdf_output_utp_v4_1_a.end_of_transmissions_message.dissect,
+  ["P"] = nasdaq_uqdf_output_utp_v4_1_a.quote_wipe_out_message.dissect,
+}
+
+-- Dissect: Control Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.control_message_payload.dissect = function(buffer, offset, packet, parent, control_message_type)
+  local dissect = nasdaq_uqdf_output_utp_v4_1_a.control_message_payload.dispatch[control_message_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Control Message
+nasdaq_uqdf_output_utp_v4_1_a.control_message = {}
+
+-- Calculate size of: Control Message
+nasdaq_uqdf_output_utp_v4_1_a.control_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.control_message_type.size
+
+  -- Calculate runtime size of Control Message Payload field
+  local control_message_payload_offset = offset + index
+  local control_message_payload_type = buffer(control_message_payload_offset - 1, 1):string()
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.control_message_payload.size(buffer, control_message_payload_offset, control_message_payload_type)
+
+  return index
+end
+
+-- Display: Control Message
+nasdaq_uqdf_output_utp_v4_1_a.control_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Control Message
+nasdaq_uqdf_output_utp_v4_1_a.control_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Control Message Type: 1 Byte Ascii String
+  index, control_message_type = nasdaq_uqdf_output_utp_v4_1_a.control_message_type.dissect(buffer, index, packet, parent)
+
+  -- Control Message Payload: Runtime Type with 6 branches
+  index = nasdaq_uqdf_output_utp_v4_1_a.control_message_payload.dissect(buffer, index, packet, parent, control_message_type)
+
+  return index
+end
+
+-- Dissect: Control Message
+nasdaq_uqdf_output_utp_v4_1_a.control_message.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.control_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.control_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.control_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.control_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Center Close Recap
+nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap = {}
+
+-- Size: Market Center Close Recap
+nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.size
+
+-- Display: Market Center Close Recap
+nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Center Close Recap
+nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.fields = function(buffer, offset, packet, parent, market_center_close_recap_index)
+  local index = offset
+
+  -- Implicit Market Center Close Recap Index
+  if market_center_close_recap_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_close_recap_index, market_center_close_recap_index)
+    iteration:set_generated()
+  end
+
+  -- Market Center Identifier: byte
+  index, market_center_identifier = nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.dissect(buffer, index, packet, parent)
+
+  -- Market Center Bid Price: long
+  index, market_center_bid_price = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_price.dissect(buffer, index, packet, parent)
+
+  -- Market Center Bid Size: long
+  index, market_center_bid_size = nasdaq_uqdf_output_utp_v4_1_a.market_center_bid_size.dissect(buffer, index, packet, parent)
+
+  -- Market Center Ask Price: long
+  index, market_center_ask_price = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_price.dissect(buffer, index, packet, parent)
+
+  -- Market Center Ask Size: long
+  index, market_center_ask_size = nasdaq_uqdf_output_utp_v4_1_a.market_center_ask_size.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Center Close Recap
+nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.dissect = function(buffer, offset, packet, parent, market_center_close_recap_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_close_recap, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.fields(buffer, offset, packet, parent, market_center_close_recap_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.fields(buffer, offset, packet, parent, market_center_close_recap_index)
+  end
+end
+
+-- Session Close Recap Message
+nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message = {}
+
+-- Calculate size of: Session Close Recap Message
+nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.special_condition.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.size
+
+  -- Calculate field size from count
+  local market_center_close_recap_count = buffer(offset + index - 2, 2):uint()
+  index = index + market_center_close_recap_count * 33
+
+  return index
+end
+
+-- Display: Session Close Recap Message
+nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Session Close Recap Message
+nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Market Center: byte
+  index, national_best_bid_market_center = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Price Long: long
+  index, national_best_bid_price_long = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Size: long
+  index, national_best_bid_size = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Market Center: byte
+  index, national_best_ask_market_center = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Price Long: long
+  index, national_best_ask_price_long = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Size: long
+  index, national_best_ask_size = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size.dissect(buffer, index, packet, parent)
+
+  -- Special Condition: byte
+  index, special_condition = nasdaq_uqdf_output_utp_v4_1_a.special_condition.dissect(buffer, index, packet, parent)
+
+  -- Number Of Market Center Attachments: short
+  index, number_of_market_center_attachments = nasdaq_uqdf_output_utp_v4_1_a.number_of_market_center_attachments.dissect(buffer, index, packet, parent)
+
+  -- Repeating: Market Center Close Recap
+  for market_center_close_recap_index = 1, number_of_market_center_attachments do
+    index, market_center_close_recap = nasdaq_uqdf_output_utp_v4_1_a.market_center_close_recap.dissect(buffer, index, packet, parent, market_center_close_recap_index)
+  end
+
+  return index
+end
+
+-- Dissect: Session Close Recap Message
+nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.session_close_recap_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Auction Collar Message
+nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message = {}
+
+-- Size: Auction Collar Message
+nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.size
+
+-- Display: Auction Collar Message
+nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Auction Collar Message
+nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Trading Action Sequence Number: int
+  index, trading_action_sequence_number = nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.dissect(buffer, index, packet, parent)
+
+  -- Collar Reference Price: long
+  index, collar_reference_price = nasdaq_uqdf_output_utp_v4_1_a.collar_reference_price.dissect(buffer, index, packet, parent)
+
+  -- Collar Up Price: long
+  index, collar_up_price = nasdaq_uqdf_output_utp_v4_1_a.collar_up_price.dissect(buffer, index, packet, parent)
+
+  -- Collar Down Price: long
+  index, collar_down_price = nasdaq_uqdf_output_utp_v4_1_a.collar_down_price.dissect(buffer, index, packet, parent)
+
+  -- Collar Extension Indicator: byte
+  index, collar_extension_indicator = nasdaq_uqdf_output_utp_v4_1_a.collar_extension_indicator.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Auction Collar Message
+nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.auction_collar_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Wide Circuit Breaker Status Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message = {}
+
+-- Size: Market Wide Circuit Breaker Status Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.size
+
+-- Display: Market Wide Circuit Breaker Status Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Wide Circuit Breaker Status Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Mwcb Status Level Indicator: byte
+  index, mwcb_status_level_indicator = nasdaq_uqdf_output_utp_v4_1_a.mwcb_status_level_indicator.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Wide Circuit Breaker Status Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_wide_circuit_breaker_status_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Wide Circuit Breaker Decline Level Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message = {}
+
+-- Size: Market Wide Circuit Breaker Decline Level Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.size
+
+-- Display: Market Wide Circuit Breaker Decline Level Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Wide Circuit Breaker Decline Level Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Mwcb Level 1: long
+  index, mwcb_level_1 = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_1.dissect(buffer, index, packet, parent)
+
+  -- Mwcb Level 2: long
+  index, mwcb_level_2 = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_2.dissect(buffer, index, packet, parent)
+
+  -- Mwcb Level 3: long
+  index, mwcb_level_3 = nasdaq_uqdf_output_utp_v4_1_a.mwcb_level_3.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Wide Circuit Breaker Decline Level Message
+nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_wide_circuit_breaker_decline_level_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Limit Up Limit Down Price Band Message
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message = {}
+
+-- Size: Limit Up Limit Down Price Band Message
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_effective_time.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.size
+
+-- Display: Limit Up Limit Down Price Band Message
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Limit Up Limit Down Price Band Message
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Luld Price Band Indicator: byte
+  index, luld_price_band_indicator = nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_indicator.dissect(buffer, index, packet, parent)
+
+  -- Luld Price Band Effective Time: long
+  index, luld_price_band_effective_time = nasdaq_uqdf_output_utp_v4_1_a.luld_price_band_effective_time.dissect(buffer, index, packet, parent)
+
+  -- Limit Down Price: long
+  index, limit_down_price = nasdaq_uqdf_output_utp_v4_1_a.limit_down_price.dissect(buffer, index, packet, parent)
+
+  -- Limit Up Price: long
+  index, limit_up_price = nasdaq_uqdf_output_utp_v4_1_a.limit_up_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Limit Up Limit Down Price Band Message
+nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.limit_up_limit_down_price_band_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Reg Sho Short Sale Price Test Restricted Indicator Message
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message = {}
+
+-- Size: Reg Sho Short Sale Price Test Restricted Indicator Message
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.size
+
+-- Display: Reg Sho Short Sale Price Test Restricted Indicator Message
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Reg Sho Short Sale Price Test Restricted Indicator Message
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Reg Sho Action: byte
+  index, reg_sho_action = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Reg Sho Short Sale Price Test Restricted Indicator Message
+nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.reg_sho_short_sale_price_test_restricted_indicator_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Enhanced Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message = {}
+
+-- Size: Enhanced Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.old_symbol.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.issue_name.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.issue_type.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.market_tier.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.authenticity.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.size
+
+-- Display: Enhanced Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Enhanced Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Old Symbol: byte[]
+  index, old_symbol = nasdaq_uqdf_output_utp_v4_1_a.old_symbol.dissect(buffer, index, packet, parent)
+
+  -- Issue Name: byte[]
+  index, issue_name = nasdaq_uqdf_output_utp_v4_1_a.issue_name.dissect(buffer, index, packet, parent)
+
+  -- Issue Type: byte
+  index, issue_type = nasdaq_uqdf_output_utp_v4_1_a.issue_type.dissect(buffer, index, packet, parent)
+
+  -- Issue Subtype: byte[]
+  index, issue_subtype = nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.dissect(buffer, index, packet, parent)
+
+  -- Market Tier: byte
+  index, market_tier = nasdaq_uqdf_output_utp_v4_1_a.market_tier.dissect(buffer, index, packet, parent)
+
+  -- Authenticity: byte
+  index, authenticity = nasdaq_uqdf_output_utp_v4_1_a.authenticity.dissect(buffer, index, packet, parent)
+
+  -- Short Sale Threshold Indicator: byte
+  index, short_sale_threshold_indicator = nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.dissect(buffer, index, packet, parent)
+
+  -- Round Lot Size: short
+  index, round_lot_size = nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.dissect(buffer, index, packet, parent)
+
+  -- Financial Status Indicator: byte
+  index, financial_status_indicator = nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.dissect(buffer, index, packet, parent)
+
+  -- Exchange Traded Product Flag: byte
+  index, exchange_traded_product_flag = nasdaq_uqdf_output_utp_v4_1_a.exchange_traded_product_flag.dissect(buffer, index, packet, parent)
+
+  -- New Issue Indicator: byte
+  index, new_issue_indicator = nasdaq_uqdf_output_utp_v4_1_a.new_issue_indicator.dissect(buffer, index, packet, parent)
+
+  -- Minimum Price Increment: byte
+  index, minimum_price_increment = nasdaq_uqdf_output_utp_v4_1_a.minimum_price_increment.dissect(buffer, index, packet, parent)
+
+  -- Trading Action State Indicator: byte
+  index, trading_action_state_indicator = nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.dissect(buffer, index, packet, parent)
+
+  -- Reason For Halt: byte[]
+  index, reason_for_halt = nasdaq_uqdf_output_utp_v4_1_a.reason_for_halt.dissect(buffer, index, packet, parent)
+
+  -- Reg Sho Action: byte
+  index, reg_sho_action = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_action.dissect(buffer, index, packet, parent)
+
+  -- Consolidated Prior Day Close Price: long
+  index, consolidated_prior_day_close_price = nasdaq_uqdf_output_utp_v4_1_a.consolidated_prior_day_close_price.dissect(buffer, index, packet, parent)
+
+  -- Listing Market Official Prior Day Close Price: long
+  index, listing_market_official_prior_day_close_price = nasdaq_uqdf_output_utp_v4_1_a.listing_market_official_prior_day_close_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Enhanced Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.enhanced_symbol_directory_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Current Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message = {}
+
+-- Size: Current Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.old_symbol.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.issue_name.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.issue_type.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.market_tier.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.authenticity.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.size
+
+-- Display: Current Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Current Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Old Symbol: byte[]
+  index, old_symbol = nasdaq_uqdf_output_utp_v4_1_a.old_symbol.dissect(buffer, index, packet, parent)
+
+  -- Issue Name: byte[]
+  index, issue_name = nasdaq_uqdf_output_utp_v4_1_a.issue_name.dissect(buffer, index, packet, parent)
+
+  -- Issue Type: byte
+  index, issue_type = nasdaq_uqdf_output_utp_v4_1_a.issue_type.dissect(buffer, index, packet, parent)
+
+  -- Issue Subtype: byte[]
+  index, issue_subtype = nasdaq_uqdf_output_utp_v4_1_a.issue_subtype.dissect(buffer, index, packet, parent)
+
+  -- Market Tier: byte
+  index, market_tier = nasdaq_uqdf_output_utp_v4_1_a.market_tier.dissect(buffer, index, packet, parent)
+
+  -- Authenticity: byte
+  index, authenticity = nasdaq_uqdf_output_utp_v4_1_a.authenticity.dissect(buffer, index, packet, parent)
+
+  -- Short Sale Threshold Indicator: byte
+  index, short_sale_threshold_indicator = nasdaq_uqdf_output_utp_v4_1_a.short_sale_threshold_indicator.dissect(buffer, index, packet, parent)
+
+  -- Round Lot Size: short
+  index, round_lot_size = nasdaq_uqdf_output_utp_v4_1_a.round_lot_size.dissect(buffer, index, packet, parent)
+
+  -- Financial Status Indicator: byte
+  index, financial_status_indicator = nasdaq_uqdf_output_utp_v4_1_a.financial_status_indicator.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Current Symbol Directory Message
+nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.current_symbol_directory_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Center Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message = {}
+
+-- Size: Market Center Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.action_time.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.size
+
+-- Display: Market Center Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Center Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Trading Action State Indicator: byte
+  index, trading_action_state_indicator = nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.dissect(buffer, index, packet, parent)
+
+  -- Action Time: long
+  index, action_time = nasdaq_uqdf_output_utp_v4_1_a.action_time.dissect(buffer, index, packet, parent)
+
+  -- Market Center Identifier: byte
+  index, market_center_identifier = nasdaq_uqdf_output_utp_v4_1_a.market_center_identifier.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Center Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.market_center_trading_action_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Cross Sro Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message = {}
+
+-- Size: Cross Sro Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.action_time.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.size
+
+-- Display: Cross Sro Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Cross Sro Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Trading Action State Indicator: byte
+  index, trading_action_state_indicator = nasdaq_uqdf_output_utp_v4_1_a.trading_action_state_indicator.dissect(buffer, index, packet, parent)
+
+  -- Trading Action Sequence Number: int
+  index, trading_action_sequence_number = nasdaq_uqdf_output_utp_v4_1_a.trading_action_sequence_number.dissect(buffer, index, packet, parent)
+
+  -- Action Time: long
+  index, action_time = nasdaq_uqdf_output_utp_v4_1_a.action_time.dissect(buffer, index, packet, parent)
+
+  -- Reason For The Trading Action: byte[]
+  index, reason_for_the_trading_action = nasdaq_uqdf_output_utp_v4_1_a.reason_for_the_trading_action.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Cross Sro Trading Action Message
+nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.cross_sro_trading_action_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- General Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message = {}
+
+-- Calculate size of: General Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.text_length.size
+
+  -- Parse runtime size of: Text
+  index = index + buffer(offset + index - 2, 2):uint()
+
+  return index
+end
+
+-- Display: General Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: General Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Text Length: short
+  index, text_length = nasdaq_uqdf_output_utp_v4_1_a.text_length.dissect(buffer, index, packet, parent)
+
+  -- Runtime Size Of: Text
+  index, text = nasdaq_uqdf_output_utp_v4_1_a.text.dissect(buffer, index, packet, parent, text_length)
+
+  return index
+end
+
+-- Dissect: General Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.general_administrative_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Administrative Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message_payload = {}
+
+-- Dispatch: Administrative Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message_payload.dispatch = {
+  ["A"] = nasdaq_uqdf_output_utp_v4_1_a.general_administrative_message.dissect,
+  ["H"] = nasdaq_uqdf_output_utp_v4_1_a.cross_sro_trading_action_message.dissect,
+  ["K"] = nasdaq_uqdf_output_utp_v4_1_a.market_center_trading_action_message.dissect,
+  ["B"] = nasdaq_uqdf_output_utp_v4_1_a.current_symbol_directory_message.dissect,
+  ["F"] = nasdaq_uqdf_output_utp_v4_1_a.enhanced_symbol_directory_message.dissect,
+  ["V"] = nasdaq_uqdf_output_utp_v4_1_a.reg_sho_short_sale_price_test_restricted_indicator_message.dissect,
+  ["P"] = nasdaq_uqdf_output_utp_v4_1_a.limit_up_limit_down_price_band_message.dissect,
+  ["C"] = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_decline_level_message.dissect,
+  ["D"] = nasdaq_uqdf_output_utp_v4_1_a.market_wide_circuit_breaker_status_message.dissect,
+  ["E"] = nasdaq_uqdf_output_utp_v4_1_a.auction_collar_message.dissect,
+  ["R"] = nasdaq_uqdf_output_utp_v4_1_a.session_close_recap_message.dissect,
+}
+
+-- Dissect: Administrative Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message_payload.dissect = function(buffer, offset, packet, parent, administrative_message_type)
+  local dissect = nasdaq_uqdf_output_utp_v4_1_a.administrative_message_payload.dispatch[administrative_message_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message = {}
+
+-- Calculate size of: Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.size
+
+  -- Calculate runtime size of Administrative Message Payload field
+  local administrative_message_payload_offset = offset + index
+  local administrative_message_payload_type = buffer(administrative_message_payload_offset - 1, 1):string()
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.administrative_message_payload.size(buffer, administrative_message_payload_offset, administrative_message_payload_type)
+
+  return index
+end
+
+-- Display: Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Administrative Message Type: 1 Byte Ascii String
+  index, administrative_message_type = nasdaq_uqdf_output_utp_v4_1_a.administrative_message_type.dissect(buffer, index, packet, parent)
+
+  -- Administrative Message Payload: Runtime Type with 11 branches
+  index = nasdaq_uqdf_output_utp_v4_1_a.administrative_message_payload.dissect(buffer, index, packet, parent, administrative_message_type)
+
+  return index
+end
+
+-- Dissect: Administrative Message
+nasdaq_uqdf_output_utp_v4_1_a.administrative_message.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.administrative_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.administrative_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.administrative_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.administrative_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Odd Lot Price Level Attachment Adf Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form = {}
+
+-- Size: Odd Lot Price Level Attachment Adf Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.side.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.size
+
+-- Display: Odd Lot Price Level Attachment Adf Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Odd Lot Price Level Attachment Adf Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.fields = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
+  local index = offset
+
+  -- Implicit Odd Lot Price Level Attachment Adf Mpid Form Index
+  if odd_lot_price_level_attachment_adf_mpid_form_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_adf_mpid_form_index, odd_lot_price_level_attachment_adf_mpid_form_index)
+    iteration:set_generated()
+  end
+
+  -- Market Center Id: byte
+  index, market_center_id = nasdaq_uqdf_output_utp_v4_1_a.market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Side: byte
+  index, side = nasdaq_uqdf_output_utp_v4_1_a.side.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Price Long: long
+  index, odd_lot_price_long = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.dissect(buffer, index, packet, parent)
+
+  -- Shares At Odd Lot Price: short
+  index, shares_at_odd_lot_price = nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.dissect(buffer, index, packet, parent)
+
+  -- Adf Market Participant Identifier: byte[]
+  index, adf_market_participant_identifier = nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Odd Lot Price Level Attachment Adf Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.dissect = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_adf_mpid_form, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
+  end
+end
+
+-- Odd Lot Price Level Attachment Long Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form = {}
+
+-- Size: Odd Lot Price Level Attachment Long Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.side.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.size
+
+-- Display: Odd Lot Price Level Attachment Long Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Odd Lot Price Level Attachment Long Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.fields = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_long_form_index)
+  local index = offset
+
+  -- Implicit Odd Lot Price Level Attachment Long Form Index
+  if odd_lot_price_level_attachment_long_form_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_long_form_index, odd_lot_price_level_attachment_long_form_index)
+    iteration:set_generated()
+  end
+
+  -- Market Center Id: byte
+  index, market_center_id = nasdaq_uqdf_output_utp_v4_1_a.market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Side: byte
+  index, side = nasdaq_uqdf_output_utp_v4_1_a.side.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Price Long: long
+  index, odd_lot_price_long = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_long.dissect(buffer, index, packet, parent)
+
+  -- Shares At Odd Lot Price: short
+  index, shares_at_odd_lot_price = nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Odd Lot Price Level Attachment Long Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.dissect = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_long_form_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_long_form, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_long_form_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_long_form_index)
+  end
+end
+
+-- Odd Lot Price Level Attachment Short Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form = {}
+
+-- Size: Odd Lot Price Level Attachment Short Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.side.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.size
+
+-- Display: Odd Lot Price Level Attachment Short Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Odd Lot Price Level Attachment Short Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.fields = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_short_form_index)
+  local index = offset
+
+  -- Implicit Odd Lot Price Level Attachment Short Form Index
+  if odd_lot_price_level_attachment_short_form_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_short_form_index, odd_lot_price_level_attachment_short_form_index)
+    iteration:set_generated()
+  end
+
+  -- Market Center Id: byte
+  index, market_center_id = nasdaq_uqdf_output_utp_v4_1_a.market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Side: byte
+  index, side = nasdaq_uqdf_output_utp_v4_1_a.side.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Price Short: short
+  index, odd_lot_price_short = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_short.dissect(buffer, index, packet, parent)
+
+  -- Shares At Odd Lot Price: short
+  index, shares_at_odd_lot_price = nasdaq_uqdf_output_utp_v4_1_a.shares_at_odd_lot_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Odd Lot Price Level Attachment Short Form
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.dissect = function(buffer, offset, packet, parent, odd_lot_price_level_attachment_short_form_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_price_level_attachment_short_form, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_short_form_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.fields(buffer, offset, packet, parent, odd_lot_price_level_attachment_short_form_index)
+  end
+end
+
+-- Bolo Appendage Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form = {}
+
+-- Size: Bolo Appendage Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.size =
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.size
+
+-- Display: Bolo Appendage Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Bolo Appendage Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Bolo Best Bid Market Center: byte
+  index, bolo_best_bid_market_center = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.dissect(buffer, index, packet, parent)
+
+  -- Bolo Bid Price Long: long
+  index, bolo_bid_price_long = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.dissect(buffer, index, packet, parent)
+
+  -- Bolo Bid Size: short
+  index, bolo_bid_size = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.dissect(buffer, index, packet, parent)
+
+  -- Bolo Best Ask Market Center: byte
+  index, bolo_best_ask_market_center = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.dissect(buffer, index, packet, parent)
+
+  -- Bolo Ask Price Long: long
+  index, bolo_ask_price_long = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.dissect(buffer, index, packet, parent)
+
+  -- Bolo Ask Size: short
+  index, bolo_ask_size = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.dissect(buffer, index, packet, parent)
+
+  -- Bolo Best Bid Market Participant Identifier: byte[]
+  index, bolo_best_bid_market_participant_identifier = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_participant_identifier.dissect(buffer, index, packet, parent)
+
+  -- Bolo Best Ask Market Participant Identifier: byte[]
+  index, bolo_best_ask_market_participant_identifier = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_participant_identifier.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Bolo Appendage Mpid Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_mpid_form, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Bolo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form = {}
+
+-- Size: Bolo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.size =
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.size
+
+-- Display: Bolo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Bolo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Bolo Best Bid Market Center: byte
+  index, bolo_best_bid_market_center = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.dissect(buffer, index, packet, parent)
+
+  -- Bolo Bid Price Long: long
+  index, bolo_bid_price_long = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_long.dissect(buffer, index, packet, parent)
+
+  -- Bolo Bid Size: short
+  index, bolo_bid_size = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.dissect(buffer, index, packet, parent)
+
+  -- Bolo Best Ask Market Center: byte
+  index, bolo_best_ask_market_center = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.dissect(buffer, index, packet, parent)
+
+  -- Bolo Ask Price Long: long
+  index, bolo_ask_price_long = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_long.dissect(buffer, index, packet, parent)
+
+  -- Bolo Ask Size: short
+  index, bolo_ask_size = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Bolo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_long_form, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Bolo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form = {}
+
+-- Size: Bolo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.size =
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.size
+
+-- Display: Bolo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Bolo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Bolo Best Bid Market Center: byte
+  index, bolo_best_bid_market_center = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_bid_market_center.dissect(buffer, index, packet, parent)
+
+  -- Bolo Bid Price Short: short
+  index, bolo_bid_price_short = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_price_short.dissect(buffer, index, packet, parent)
+
+  -- Bolo Bid Size: short
+  index, bolo_bid_size = nasdaq_uqdf_output_utp_v4_1_a.bolo_bid_size.dissect(buffer, index, packet, parent)
+
+  -- Bolo Best Ask Market Center: byte
+  index, bolo_best_ask_market_center = nasdaq_uqdf_output_utp_v4_1_a.bolo_best_ask_market_center.dissect(buffer, index, packet, parent)
+
+  -- Bolo Ask Price Short: short
+  index, bolo_ask_price_short = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_price_short.dissect(buffer, index, packet, parent)
+
+  -- Bolo Ask Size: short
+  index, bolo_ask_size = nasdaq_uqdf_output_utp_v4_1_a.bolo_ask_size.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Bolo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.bolo_appendage_short_form, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Odd Lot Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message = {}
+
+-- Calculate size of: Odd Lot Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.size
+
+  local bolo_appendage_indicator = buffer(offset + 46, 1):string()
+
+  if bolo_appendage_indicator == "2" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 46, 1):string()
+
+  if bolo_appendage_indicator == "3" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 46, 1):string()
+
+  if bolo_appendage_indicator == "5" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.size
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 47, 1):string()
+
+  if odd_lot_attachment_type == "2" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_short_form_count = buffer(offset + 48, 2):uint()
+    index = index + odd_lot_price_level_attachment_short_form_count * 6
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 47, 1):string()
+
+  if odd_lot_attachment_type == "3" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_long_form_count = buffer(offset + 48, 2):uint()
+    index = index + odd_lot_price_level_attachment_long_form_count * 12
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 47, 1):string()
+
+  if odd_lot_attachment_type == "5" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_adf_mpid_form_count = buffer(offset + 48, 2):uint()
+    index = index + odd_lot_price_level_attachment_adf_mpid_form_count * 16
+
+  end
+
+  return index
+end
+
+-- Display: Odd Lot Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Odd Lot Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Adf Timestamp: long
+  index, adf_timestamp = nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Sip Generated Update Flag: byte
+  index, sip_generated_update_flag = nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.dissect(buffer, index, packet, parent)
+
+  -- Bolo Appendage Indicator: byte
+  index, bolo_appendage_indicator = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Attachment Type: byte
+  index, odd_lot_attachment_type = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Attachment Count: short
+  index, odd_lot_attachment_count = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.dissect(buffer, index, packet, parent)
+
+  -- Runtime optional field: Bolo Appendage Short Form
+  local bolo_appendage_short_form = nil
+
+  local bolo_appendage_short_form_exists = bolo_appendage_indicator == "2"
+
+  if bolo_appendage_short_form_exists then
+    index, bolo_appendage_short_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Long Form
+  local bolo_appendage_long_form = nil
+
+  local bolo_appendage_long_form_exists = bolo_appendage_indicator == "3"
+
+  if bolo_appendage_long_form_exists then
+    index, bolo_appendage_long_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Mpid Form
+  local bolo_appendage_mpid_form = nil
+
+  local bolo_appendage_mpid_form_exists = bolo_appendage_indicator == "5"
+
+  if bolo_appendage_mpid_form_exists then
+    index, bolo_appendage_mpid_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Short Form
+  local odd_lot_price_level_attachment_short_form = nil
+
+  local odd_lot_price_level_attachment_short_form_exists = odd_lot_attachment_type == "2"
+
+  if odd_lot_price_level_attachment_short_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Short Form
+    for odd_lot_price_level_attachment_short_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_short_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_short_form_index)
+    end
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Long Form
+  local odd_lot_price_level_attachment_long_form = nil
+
+  local odd_lot_price_level_attachment_long_form_exists = odd_lot_attachment_type == "3"
+
+  if odd_lot_price_level_attachment_long_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Long Form
+    for odd_lot_price_level_attachment_long_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_long_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_long_form_index)
+    end
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Adf Mpid Form
+  local odd_lot_price_level_attachment_adf_mpid_form = nil
+
+  local odd_lot_price_level_attachment_adf_mpid_form_exists = odd_lot_attachment_type == "5"
+
+  if odd_lot_price_level_attachment_adf_mpid_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Adf Mpid Form
+    for odd_lot_price_level_attachment_adf_mpid_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_adf_mpid_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
+    end
+  end
+
+  return index
+end
+
+-- Dissect: Odd Lot Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_quote_message_long_form_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Odd Lot Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message = {}
+
+-- Calculate size of: Odd Lot Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.symbol_short.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.size
+
+  local bolo_appendage_indicator = buffer(offset + 32, 1):string()
+
+  if bolo_appendage_indicator == "2" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 32, 1):string()
+
+  if bolo_appendage_indicator == "3" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 32, 1):string()
+
+  if bolo_appendage_indicator == "5" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.size
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 33, 1):string()
+
+  if odd_lot_attachment_type == "2" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_short_form_count = buffer(offset + 34, 2):uint()
+    index = index + odd_lot_price_level_attachment_short_form_count * 6
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 33, 1):string()
+
+  if odd_lot_attachment_type == "3" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_long_form_count = buffer(offset + 34, 2):uint()
+    index = index + odd_lot_price_level_attachment_long_form_count * 12
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 33, 1):string()
+
+  if odd_lot_attachment_type == "5" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_adf_mpid_form_count = buffer(offset + 34, 2):uint()
+    index = index + odd_lot_price_level_attachment_adf_mpid_form_count * 16
+
+  end
+
+  return index
+end
+
+-- Display: Odd Lot Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Odd Lot Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Short: byte[]
+  index, symbol_short = nasdaq_uqdf_output_utp_v4_1_a.symbol_short.dissect(buffer, index, packet, parent)
+
+  -- Sip Generated Update Flag: byte
+  index, sip_generated_update_flag = nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.dissect(buffer, index, packet, parent)
+
+  -- Bolo Appendage Indicator: byte
+  index, bolo_appendage_indicator = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Attachment Type: byte
+  index, odd_lot_attachment_type = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Attachment Count: short
+  index, odd_lot_attachment_count = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.dissect(buffer, index, packet, parent)
+
+  -- Runtime optional field: Bolo Appendage Short Form
+  local bolo_appendage_short_form = nil
+
+  local bolo_appendage_short_form_exists = bolo_appendage_indicator == "2"
+
+  if bolo_appendage_short_form_exists then
+    index, bolo_appendage_short_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Long Form
+  local bolo_appendage_long_form = nil
+
+  local bolo_appendage_long_form_exists = bolo_appendage_indicator == "3"
+
+  if bolo_appendage_long_form_exists then
+    index, bolo_appendage_long_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Mpid Form
+  local bolo_appendage_mpid_form = nil
+
+  local bolo_appendage_mpid_form_exists = bolo_appendage_indicator == "5"
+
+  if bolo_appendage_mpid_form_exists then
+    index, bolo_appendage_mpid_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Short Form
+  local odd_lot_price_level_attachment_short_form = nil
+
+  local odd_lot_price_level_attachment_short_form_exists = odd_lot_attachment_type == "2"
+
+  if odd_lot_price_level_attachment_short_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Short Form
+    for odd_lot_price_level_attachment_short_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_short_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_short_form_index)
+    end
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Long Form
+  local odd_lot_price_level_attachment_long_form = nil
+
+  local odd_lot_price_level_attachment_long_form_exists = odd_lot_attachment_type == "3"
+
+  if odd_lot_price_level_attachment_long_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Long Form
+    for odd_lot_price_level_attachment_long_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_long_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_long_form_index)
+    end
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Adf Mpid Form
+  local odd_lot_price_level_attachment_adf_mpid_form = nil
+
+  local odd_lot_price_level_attachment_adf_mpid_form_exists = odd_lot_attachment_type == "5"
+
+  if odd_lot_price_level_attachment_adf_mpid_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Adf Mpid Form
+    for odd_lot_price_level_attachment_adf_mpid_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_adf_mpid_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
+    end
+  end
+
+  return index
+end
+
+-- Dissect: Odd Lot Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.odd_lot_quote_message_short_form_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Finra Adf Mpid Appendage
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage = {}
+
+-- Size: Finra Adf Mpid Appendage
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.size =
+  nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.size
+
+-- Display: Finra Adf Mpid Appendage
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Finra Adf Mpid Appendage
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Bid Adf Mpid: byte[]
+  index, bid_adf_mpid = nasdaq_uqdf_output_utp_v4_1_a.bid_adf_mpid.dissect(buffer, index, packet, parent)
+
+  -- Ask Adf Mpid: byte[]
+  index, ask_adf_mpid = nasdaq_uqdf_output_utp_v4_1_a.ask_adf_mpid.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Finra Adf Mpid Appendage
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_mpid_appendage, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- National Bbo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form = {}
+
+-- Size: National Bbo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.size =
+  nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.size
+
+-- Display: National Bbo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: National Bbo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Nbbo Quote Condition: byte
+  index, nbbo_quote_condition = nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Market Center: byte
+  index, national_best_bid_market_center = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Price Long: long
+  index, national_best_bid_price_long = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_long.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Size Long: int
+  index, national_best_bid_size_long = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_long.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Market Center: byte
+  index, national_best_ask_market_center = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Price Long: long
+  index, national_best_ask_price_long = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_long.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Size Long: int
+  index, national_best_ask_size_long = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_long.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: National Bbo Appendage Long Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_bbo_appendage_long_form, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- National Bbo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form = {}
+
+-- Size: National Bbo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.size =
+  nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.size
+
+-- Display: National Bbo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: National Bbo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Nbbo Quote Condition: byte
+  index, nbbo_quote_condition = nasdaq_uqdf_output_utp_v4_1_a.nbbo_quote_condition.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Market Center: byte
+  index, national_best_bid_market_center = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_market_center.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Price Short: short
+  index, national_best_bid_price_short = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_price_short.dissect(buffer, index, packet, parent)
+
+  -- National Best Bid Size Short: short
+  index, national_best_bid_size_short = nasdaq_uqdf_output_utp_v4_1_a.national_best_bid_size_short.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Market Center: byte
+  index, national_best_ask_market_center = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_market_center.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Price Short: short
+  index, national_best_ask_price_short = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_price_short.dissect(buffer, index, packet, parent)
+
+  -- National Best Ask Size Short: short
+  index, national_best_ask_size_short = nasdaq_uqdf_output_utp_v4_1_a.national_best_ask_size_short.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: National Bbo Appendage Short Form
+nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.national_bbo_appendage_short_form, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Combined Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message = {}
+
+-- Calculate size of: Combined Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.quote_condition.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.size
+
+  local nbbo_appendage_indicator = buffer(offset + 73, 1):string()
+
+  if nbbo_appendage_indicator == "2" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.size
+
+  end
+
+  local nbbo_appendage_indicator = buffer(offset + 73, 1):string()
+
+  if nbbo_appendage_indicator == "3" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.size
+
+  end
+
+  local finra_adf_mpid_appendage_indicator = buffer(offset + 75, 1):string()
+
+  if finra_adf_mpid_appendage_indicator == "2" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 76, 1):string()
+
+  if bolo_appendage_indicator == "2" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 76, 1):string()
+
+  if bolo_appendage_indicator == "3" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 76, 1):string()
+
+  if bolo_appendage_indicator == "5" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.size
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 77, 1):string()
+
+  if odd_lot_attachment_type == "2" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_short_form_count = buffer(offset + 78, 2):uint()
+    index = index + odd_lot_price_level_attachment_short_form_count * 6
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 77, 1):string()
+
+  if odd_lot_attachment_type == "3" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_long_form_count = buffer(offset + 78, 2):uint()
+    index = index + odd_lot_price_level_attachment_long_form_count * 12
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 77, 1):string()
+
+  if odd_lot_attachment_type == "5" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_adf_mpid_form_count = buffer(offset + 78, 2):uint()
+    index = index + odd_lot_price_level_attachment_adf_mpid_form_count * 16
+
+  end
+
+  return index
+end
+
+-- Display: Combined Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Combined Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Adf Timestamp: long
+  index, adf_timestamp = nasdaq_uqdf_output_utp_v4_1_a.adf_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Protected Bid Price Long: long
+  index, protected_bid_price_long = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_long.dissect(buffer, index, packet, parent)
+
+  -- Protected Bid Size Long: int
+  index, protected_bid_size_long = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_long.dissect(buffer, index, packet, parent)
+
+  -- Protected Ask Price Long: long
+  index, protected_ask_price_long = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_long.dissect(buffer, index, packet, parent)
+
+  -- Protected Ask Size Long: int
+  index, protected_ask_size_long = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_long.dissect(buffer, index, packet, parent)
+
+  -- Quote Condition: byte
+  index, quote_condition = nasdaq_uqdf_output_utp_v4_1_a.quote_condition.dissect(buffer, index, packet, parent)
+
+  -- Sip Generated Update Flag: byte
+  index, sip_generated_update_flag = nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.dissect(buffer, index, packet, parent)
+
+  -- Luld Bbo Indicator: byte
+  index, luld_bbo_indicator = nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.dissect(buffer, index, packet, parent)
+
+  -- Retail Interest Indicator: byte
+  index, retail_interest_indicator = nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.dissect(buffer, index, packet, parent)
+
+  -- Nbbo Appendage Indicator: byte
+  index, nbbo_appendage_indicator = nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.dissect(buffer, index, packet, parent)
+
+  -- Luld National Bbo Indicator: byte
+  index, luld_national_bbo_indicator = nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.dissect(buffer, index, packet, parent)
+
+  -- Finra Adf Mpid Appendage Indicator: byte
+  index, finra_adf_mpid_appendage_indicator = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage_indicator.dissect(buffer, index, packet, parent)
+
+  -- Bolo Appendage Indicator: byte
+  index, bolo_appendage_indicator = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Attachment Type: byte
+  index, odd_lot_attachment_type = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Attachment Count: short
+  index, odd_lot_attachment_count = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.dissect(buffer, index, packet, parent)
+
+  -- Runtime optional field: National Bbo Appendage Short Form
+  local national_bbo_appendage_short_form = nil
+
+  local national_bbo_appendage_short_form_exists = nbbo_appendage_indicator == "2"
+
+  if national_bbo_appendage_short_form_exists then
+    index, national_bbo_appendage_short_form = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: National Bbo Appendage Long Form
+  local national_bbo_appendage_long_form = nil
+
+  local national_bbo_appendage_long_form_exists = nbbo_appendage_indicator == "3"
+
+  if national_bbo_appendage_long_form_exists then
+    index, national_bbo_appendage_long_form = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Finra Adf Mpid Appendage
+  local finra_adf_mpid_appendage = nil
+
+  local finra_adf_mpid_appendage_exists = finra_adf_mpid_appendage_indicator == "2"
+
+  if finra_adf_mpid_appendage_exists then
+    index, finra_adf_mpid_appendage = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_mpid_appendage.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Short Form
+  local bolo_appendage_short_form = nil
+
+  local bolo_appendage_short_form_exists = bolo_appendage_indicator == "2"
+
+  if bolo_appendage_short_form_exists then
+    index, bolo_appendage_short_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Long Form
+  local bolo_appendage_long_form = nil
+
+  local bolo_appendage_long_form_exists = bolo_appendage_indicator == "3"
+
+  if bolo_appendage_long_form_exists then
+    index, bolo_appendage_long_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Mpid Form
+  local bolo_appendage_mpid_form = nil
+
+  local bolo_appendage_mpid_form_exists = bolo_appendage_indicator == "5"
+
+  if bolo_appendage_mpid_form_exists then
+    index, bolo_appendage_mpid_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Short Form
+  local odd_lot_price_level_attachment_short_form = nil
+
+  local odd_lot_price_level_attachment_short_form_exists = odd_lot_attachment_type == "2"
+
+  if odd_lot_price_level_attachment_short_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Short Form
+    for odd_lot_price_level_attachment_short_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_short_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_short_form_index)
+    end
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Long Form
+  local odd_lot_price_level_attachment_long_form = nil
+
+  local odd_lot_price_level_attachment_long_form_exists = odd_lot_attachment_type == "3"
+
+  if odd_lot_price_level_attachment_long_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Long Form
+    for odd_lot_price_level_attachment_long_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_long_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_long_form_index)
+    end
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Adf Mpid Form
+  local odd_lot_price_level_attachment_adf_mpid_form = nil
+
+  local odd_lot_price_level_attachment_adf_mpid_form_exists = odd_lot_attachment_type == "5"
+
+  if odd_lot_price_level_attachment_adf_mpid_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Adf Mpid Form
+    for odd_lot_price_level_attachment_adf_mpid_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_adf_mpid_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
+    end
+  end
+
+  return index
+end
+
+-- Dissect: Combined Quote Message Long Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.combined_quote_message_long_form_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Combined Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message = {}
+
+-- Calculate size of: Combined Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.participant_token.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.symbol_short.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.quote_condition.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.size
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.size
+
+  local nbbo_appendage_indicator = buffer(offset + 43, 1):string()
+
+  if nbbo_appendage_indicator == "2" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.size
+
+  end
+
+  local nbbo_appendage_indicator = buffer(offset + 43, 1):string()
+
+  if nbbo_appendage_indicator == "3" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 45, 1):string()
+
+  if bolo_appendage_indicator == "2" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 45, 1):string()
+
+  if bolo_appendage_indicator == "3" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.size
+
+  end
+
+  local bolo_appendage_indicator = buffer(offset + 45, 1):string()
+
+  if bolo_appendage_indicator == "5" then
+    index = index + nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.size
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 46, 1):string()
+
+  if odd_lot_attachment_type == "2" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_short_form_count = buffer(offset + 47, 2):uint()
+    index = index + odd_lot_price_level_attachment_short_form_count * 6
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 46, 1):string()
+
+  if odd_lot_attachment_type == "3" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_long_form_count = buffer(offset + 47, 2):uint()
+    index = index + odd_lot_price_level_attachment_long_form_count * 12
+
+  end
+
+  local odd_lot_attachment_type = buffer(offset + 46, 1):string()
+
+  if odd_lot_attachment_type == "5" then
+    -- Calculate field size from count
+    local odd_lot_price_level_attachment_adf_mpid_form_count = buffer(offset + 47, 2):uint()
+    index = index + odd_lot_price_level_attachment_adf_mpid_form_count * 16
+
+  end
+
+  return index
+end
+
+-- Display: Combined Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Combined Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Symbol Short: byte[]
+  index, symbol_short = nasdaq_uqdf_output_utp_v4_1_a.symbol_short.dissect(buffer, index, packet, parent)
+
+  -- Protected Bid Price Short: short
+  index, protected_bid_price_short = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_price_short.dissect(buffer, index, packet, parent)
+
+  -- Protected Bid Size Short: short
+  index, protected_bid_size_short = nasdaq_uqdf_output_utp_v4_1_a.protected_bid_size_short.dissect(buffer, index, packet, parent)
+
+  -- Protected Ask Price Short: short
+  index, protected_ask_price_short = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_price_short.dissect(buffer, index, packet, parent)
+
+  -- Protected Ask Size Short: short
+  index, protected_ask_size_short = nasdaq_uqdf_output_utp_v4_1_a.protected_ask_size_short.dissect(buffer, index, packet, parent)
+
+  -- Quote Condition: byte
+  index, quote_condition = nasdaq_uqdf_output_utp_v4_1_a.quote_condition.dissect(buffer, index, packet, parent)
+
+  -- Sip Generated Update Flag: byte
+  index, sip_generated_update_flag = nasdaq_uqdf_output_utp_v4_1_a.sip_generated_update_flag.dissect(buffer, index, packet, parent)
+
+  -- Luld Bbo Indicator: byte
+  index, luld_bbo_indicator = nasdaq_uqdf_output_utp_v4_1_a.luld_bbo_indicator.dissect(buffer, index, packet, parent)
+
+  -- Retail Interest Indicator: byte
+  index, retail_interest_indicator = nasdaq_uqdf_output_utp_v4_1_a.retail_interest_indicator.dissect(buffer, index, packet, parent)
+
+  -- Nbbo Appendage Indicator: byte
+  index, nbbo_appendage_indicator = nasdaq_uqdf_output_utp_v4_1_a.nbbo_appendage_indicator.dissect(buffer, index, packet, parent)
+
+  -- Luld National Bbo Indicator: byte
+  index, luld_national_bbo_indicator = nasdaq_uqdf_output_utp_v4_1_a.luld_national_bbo_indicator.dissect(buffer, index, packet, parent)
+
+  -- Bolo Appendage Indicator: byte
+  index, bolo_appendage_indicator = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_indicator.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Attachment Type: byte
+  index, odd_lot_attachment_type = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_type.dissect(buffer, index, packet, parent)
+
+  -- Odd Lot Attachment Count: short
+  index, odd_lot_attachment_count = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_attachment_count.dissect(buffer, index, packet, parent)
+
+  -- Runtime optional field: National Bbo Appendage Short Form
+  local national_bbo_appendage_short_form = nil
+
+  local national_bbo_appendage_short_form_exists = nbbo_appendage_indicator == "2"
+
+  if national_bbo_appendage_short_form_exists then
+    index, national_bbo_appendage_short_form = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_short_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: National Bbo Appendage Long Form
+  local national_bbo_appendage_long_form = nil
+
+  local national_bbo_appendage_long_form_exists = nbbo_appendage_indicator == "3"
+
+  if national_bbo_appendage_long_form_exists then
+    index, national_bbo_appendage_long_form = nasdaq_uqdf_output_utp_v4_1_a.national_bbo_appendage_long_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Short Form
+  local bolo_appendage_short_form = nil
+
+  local bolo_appendage_short_form_exists = bolo_appendage_indicator == "2"
+
+  if bolo_appendage_short_form_exists then
+    index, bolo_appendage_short_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_short_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Long Form
+  local bolo_appendage_long_form = nil
+
+  local bolo_appendage_long_form_exists = bolo_appendage_indicator == "3"
+
+  if bolo_appendage_long_form_exists then
+    index, bolo_appendage_long_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_long_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Bolo Appendage Mpid Form
+  local bolo_appendage_mpid_form = nil
+
+  local bolo_appendage_mpid_form_exists = bolo_appendage_indicator == "5"
+
+  if bolo_appendage_mpid_form_exists then
+    index, bolo_appendage_mpid_form = nasdaq_uqdf_output_utp_v4_1_a.bolo_appendage_mpid_form.dissect(buffer, index, packet, parent)
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Short Form
+  local odd_lot_price_level_attachment_short_form = nil
+
+  local odd_lot_price_level_attachment_short_form_exists = odd_lot_attachment_type == "2"
+
+  if odd_lot_price_level_attachment_short_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Short Form
+    for odd_lot_price_level_attachment_short_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_short_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_short_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_short_form_index)
+    end
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Long Form
+  local odd_lot_price_level_attachment_long_form = nil
+
+  local odd_lot_price_level_attachment_long_form_exists = odd_lot_attachment_type == "3"
+
+  if odd_lot_price_level_attachment_long_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Long Form
+    for odd_lot_price_level_attachment_long_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_long_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_long_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_long_form_index)
+    end
+  end
+
+  -- Runtime optional field: Odd Lot Price Level Attachment Adf Mpid Form
+  local odd_lot_price_level_attachment_adf_mpid_form = nil
+
+  local odd_lot_price_level_attachment_adf_mpid_form_exists = odd_lot_attachment_type == "5"
+
+  if odd_lot_price_level_attachment_adf_mpid_form_exists then
+
+    -- Repeating: Odd Lot Price Level Attachment Adf Mpid Form
+    for odd_lot_price_level_attachment_adf_mpid_form_index = 1, odd_lot_attachment_count do
+      index, odd_lot_price_level_attachment_adf_mpid_form = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_price_level_attachment_adf_mpid_form.dissect(buffer, index, packet, parent, odd_lot_price_level_attachment_adf_mpid_form_index)
+    end
+  end
+
+  return index
+end
+
+-- Dissect: Combined Quote Message Short Form Message
+nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.combined_quote_message_short_form_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Finra Adf Market Participant Quotation Message
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message = {}
+
+-- Size: Finra Adf Market Participant Quotation Message
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.size =
+  nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.participant_token.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.timestamp_2.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.symbol_long.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bid_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.bid_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.ask_price.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.ask_size.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.quote_condition.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.size
+
+-- Display: Finra Adf Market Participant Quotation Message
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Finra Adf Market Participant Quotation Message
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Market Center Originator: byte
+  index, market_center_originator = nasdaq_uqdf_output_utp_v4_1_a.market_center_originator.dissect(buffer, index, packet, parent)
+
+  -- Sub Market Center Id: byte
+  index, sub_market_center_id = nasdaq_uqdf_output_utp_v4_1_a.sub_market_center_id.dissect(buffer, index, packet, parent)
+
+  -- Sip Timestamp: long
+  index, sip_timestamp = nasdaq_uqdf_output_utp_v4_1_a.sip_timestamp.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 1: long
+  index, timestamp_1 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_1.dissect(buffer, index, packet, parent)
+
+  -- Participant Token: long
+  index, participant_token = nasdaq_uqdf_output_utp_v4_1_a.participant_token.dissect(buffer, index, packet, parent)
+
+  -- Timestamp 2: long
+  index, timestamp_2 = nasdaq_uqdf_output_utp_v4_1_a.timestamp_2.dissect(buffer, index, packet, parent)
+
+  -- Symbol Long: byte[]
+  index, symbol_long = nasdaq_uqdf_output_utp_v4_1_a.symbol_long.dissect(buffer, index, packet, parent)
+
+  -- Bid Price: long
+  index, bid_price = nasdaq_uqdf_output_utp_v4_1_a.bid_price.dissect(buffer, index, packet, parent)
+
+  -- Bid Size: int
+  index, bid_size = nasdaq_uqdf_output_utp_v4_1_a.bid_size.dissect(buffer, index, packet, parent)
+
+  -- Ask Price: long
+  index, ask_price = nasdaq_uqdf_output_utp_v4_1_a.ask_price.dissect(buffer, index, packet, parent)
+
+  -- Ask Size: int
+  index, ask_size = nasdaq_uqdf_output_utp_v4_1_a.ask_size.dissect(buffer, index, packet, parent)
+
+  -- Quote Condition: byte
+  index, quote_condition = nasdaq_uqdf_output_utp_v4_1_a.quote_condition.dissect(buffer, index, packet, parent)
+
+  -- Finra Market Participant: byte[]
+  index, finra_market_participant = nasdaq_uqdf_output_utp_v4_1_a.finra_market_participant.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Finra Adf Market Participant Quotation Message
+nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.finra_adf_market_participant_quotation_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Quote Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.quote_message_payload = {}
+
+-- Dispatch: Quote Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.quote_message_payload.dispatch = {
+  ["M"] = nasdaq_uqdf_output_utp_v4_1_a.finra_adf_market_participant_quotation_message.dissect,
+  ["C"] = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_short_form_message.dissect,
+  ["D"] = nasdaq_uqdf_output_utp_v4_1_a.combined_quote_message_long_form_message.dissect,
+  ["A"] = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_short_form_message.dissect,
+  ["B"] = nasdaq_uqdf_output_utp_v4_1_a.odd_lot_quote_message_long_form_message.dissect,
+}
+
+-- Dissect: Quote Message Payload
+nasdaq_uqdf_output_utp_v4_1_a.quote_message_payload.dissect = function(buffer, offset, packet, parent, quote_message_type)
+  local dissect = nasdaq_uqdf_output_utp_v4_1_a.quote_message_payload.dispatch[quote_message_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Quote Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_message = {}
+
+-- Calculate size of: Quote Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.size
+
+  -- Calculate runtime size of Quote Message Payload field
+  local quote_message_payload_offset = offset + index
+  local quote_message_payload_type = buffer(quote_message_payload_offset - 1, 1):string()
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.quote_message_payload.size(buffer, quote_message_payload_offset, quote_message_payload_type)
+
+  return index
+end
+
+-- Display: Quote Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Quote Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Quote Message Type: 1 Byte Ascii String
+  index, quote_message_type = nasdaq_uqdf_output_utp_v4_1_a.quote_message_type.dissect(buffer, index, packet, parent)
+
+  -- Quote Message Payload: Runtime Type with 5 branches
+  index = nasdaq_uqdf_output_utp_v4_1_a.quote_message_payload.dissect(buffer, index, packet, parent, quote_message_type)
+
+  return index
+end
+
+-- Dissect: Quote Message
+nasdaq_uqdf_output_utp_v4_1_a.quote_message.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.quote_message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.quote_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.quote_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.quote_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Category Payload
+nasdaq_uqdf_output_utp_v4_1_a.category_payload = {}
+
+-- Dispatch: Category Payload
+nasdaq_uqdf_output_utp_v4_1_a.category_payload.dispatch = {
+  ["Q"] = nasdaq_uqdf_output_utp_v4_1_a.quote_message.dissect,
+  ["A"] = nasdaq_uqdf_output_utp_v4_1_a.administrative_message.dissect,
+  ["C"] = nasdaq_uqdf_output_utp_v4_1_a.control_message.dissect,
+}
+
+-- Dissect: Category Payload
+nasdaq_uqdf_output_utp_v4_1_a.category_payload.dissect = function(buffer, offset, packet, parent, message_category)
+  local dissect = nasdaq_uqdf_output_utp_v4_1_a.category_payload.dispatch[message_category]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Message Header
+nasdaq_uqdf_output_utp_v4_1_a.message_header = {}
+
+-- Size: Message Header
+nasdaq_uqdf_output_utp_v4_1_a.message_header.size =
+  nasdaq_uqdf_output_utp_v4_1_a.message_length.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.version.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.message_category.size
+
+-- Display: Message Header
+nasdaq_uqdf_output_utp_v4_1_a.message_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message Header
+nasdaq_uqdf_output_utp_v4_1_a.message_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Length: 2 Byte Unsigned Fixed Width Integer
+  index, message_length = nasdaq_uqdf_output_utp_v4_1_a.message_length.dissect(buffer, index, packet, parent)
+
+  -- Version: 1 Byte Ascii String
+  index, version = nasdaq_uqdf_output_utp_v4_1_a.version.dissect(buffer, index, packet, parent)
+
+  -- Message Category: 1 Byte Ascii String
+  index, message_category = nasdaq_uqdf_output_utp_v4_1_a.message_category.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Message Header
+nasdaq_uqdf_output_utp_v4_1_a.message_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_header, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.message_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.message_header.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.message_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Message
+nasdaq_uqdf_output_utp_v4_1_a.message = {}
+
+-- Calculate size of: Message
+nasdaq_uqdf_output_utp_v4_1_a.message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_uqdf_output_utp_v4_1_a.message_header.size
+
+  -- Parse runtime size of: Category Payload
+  local message_length = buffer(offset + index - 4, 2):uint()
+  index = index + message_length - 2
+
+  return index
+end
+
+-- Display: Message
+nasdaq_uqdf_output_utp_v4_1_a.message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message
+nasdaq_uqdf_output_utp_v4_1_a.message.fields = function(buffer, offset, packet, parent, message_index)
+  local index = offset
+
+  -- Implicit Message Index
+  if message_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_index, message_index)
+    iteration:set_generated()
+  end
+
+  -- Implicit Message Sequence Number
+  if message_index ~= nil and show.sequences and nasdaq_uqdf_output_utp_v4_1_a.packet_sequence ~= nil then
+    local sequence = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message_sequence_number, UInt64.new(nasdaq_uqdf_output_utp_v4_1_a.packet_sequence + message_index - 1))
+    sequence:set_generated()
+  end
+
+  -- Message Header: Struct of 3 fields
+  index, message_header = nasdaq_uqdf_output_utp_v4_1_a.message_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Message Category
+  local message_category = buffer(index - 1, 1):string()
+
+  -- Category Payload: Runtime Type with 3 branches
+  index = nasdaq_uqdf_output_utp_v4_1_a.category_payload.dissect(buffer, index, packet, parent, message_category)
+
+  return index
+end
+
+-- Dissect: Message
+nasdaq_uqdf_output_utp_v4_1_a.message.dissect = function(buffer, offset, packet, parent, message_index)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.message, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.message.fields(buffer, offset, packet, parent, message_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.message.fields(buffer, offset, packet, parent, message_index)
+  end
+end
+
+-- End Of Session
+nasdaq_uqdf_output_utp_v4_1_a.end_of_session = {}
+
+-- Display: End Of Session
+nasdaq_uqdf_output_utp_v4_1_a.end_of_session.display = function(packet, parent, length)
+  return "End Of Session"
+end
+
+
+-- Dissect: End Of Session
+nasdaq_uqdf_output_utp_v4_1_a.end_of_session.dissect = function(buffer, offset, packet, parent)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.end_of_session.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Heartbeat
+nasdaq_uqdf_output_utp_v4_1_a.heartbeat = {}
+
+-- Display: Heartbeat
+nasdaq_uqdf_output_utp_v4_1_a.heartbeat.display = function(packet, parent, length)
+  return "Heartbeat"
+end
+
+
+-- Dissect: Heartbeat
+nasdaq_uqdf_output_utp_v4_1_a.heartbeat.dissect = function(buffer, offset, packet, parent)
+  local display = nasdaq_uqdf_output_utp_v4_1_a.heartbeat.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Messages
+nasdaq_uqdf_output_utp_v4_1_a.messages = {}
+
+-- Dispatch: Messages
+nasdaq_uqdf_output_utp_v4_1_a.messages.dispatch = {
+  [0] = nasdaq_uqdf_output_utp_v4_1_a.heartbeat.dissect,
+  [65535] = nasdaq_uqdf_output_utp_v4_1_a.end_of_session.dissect,
+}
+
+-- Dissect: Messages
+nasdaq_uqdf_output_utp_v4_1_a.messages.dissect = function(buffer, offset, packet, parent, message_count)
+  local dissect = nasdaq_uqdf_output_utp_v4_1_a.messages.dispatch[message_count]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  -- Repeating: Message
+  for message_index = 1, message_count do
+
+    -- Message: Struct of 2 fields
+    offset = nasdaq_uqdf_output_utp_v4_1_a.message.dissect(buffer, offset, packet, parent, message_index)
+  end
+end
+
+-- Packet Header
+nasdaq_uqdf_output_utp_v4_1_a.packet_header = {}
+
+-- Size: Packet Header
+nasdaq_uqdf_output_utp_v4_1_a.packet_header.size =
+  nasdaq_uqdf_output_utp_v4_1_a.session.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.sequence_number.size + 
+  nasdaq_uqdf_output_utp_v4_1_a.message_count.size
+
+-- Display: Packet Header
+nasdaq_uqdf_output_utp_v4_1_a.packet_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Packet Header
+nasdaq_uqdf_output_utp_v4_1_a.packet_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Session: 10 Byte Ascii String
+  index, session = nasdaq_uqdf_output_utp_v4_1_a.session.dissect(buffer, index, packet, parent)
+
+  -- Sequence Number: 8 Byte Unsigned Fixed Width Integer
+  index, sequence_number = nasdaq_uqdf_output_utp_v4_1_a.sequence_number.dissect(buffer, index, packet, parent)
+
+  -- Message Count: 2 Byte Unsigned Fixed Width Integer
+  index, message_count = nasdaq_uqdf_output_utp_v4_1_a.message_count.dissect(buffer, index, packet, parent)
+
+  -- Sequence base for the packet's messages
+  nasdaq_uqdf_output_utp_v4_1_a.packet_sequence = sequence_number
+
+  return index
+end
+
+-- Dissect: Packet Header
+nasdaq_uqdf_output_utp_v4_1_a.packet_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.packet_header, buffer(offset, 0))
+    local index = nasdaq_uqdf_output_utp_v4_1_a.packet_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_uqdf_output_utp_v4_1_a.packet_header.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_uqdf_output_utp_v4_1_a.packet_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Packet
+nasdaq_uqdf_output_utp_v4_1_a.packet = {}
+
+-- Verify required size of Udp packet
+nasdaq_uqdf_output_utp_v4_1_a.packet.requiredsize = function(buffer)
+  return buffer:len() >= nasdaq_uqdf_output_utp_v4_1_a.packet_header.size
+end
+
+-- Dissect Packet
+nasdaq_uqdf_output_utp_v4_1_a.packet.dissect = function(buffer, packet, parent)
+  local index = 0
+
+  -- Packet Header: Struct of 3 fields
+  index, packet_header = nasdaq_uqdf_output_utp_v4_1_a.packet_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Message Count
+  local message_count = buffer(index - 2, 2):uint()
+
+  -- Messages: Runtime Type with 3 branches
+  index = nasdaq_uqdf_output_utp_v4_1_a.messages.dissect(buffer, index, packet, parent, message_count)
+
+  return index
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Dissector and Components
+-----------------------------------------------------------------------
+
+-- Initialize Dissector
+function omi_nasdaq_uqdf_output_utp_v4_1_a.init()
+end
+
+-- Dissector for Nasdaq Uqdf Output Utp 4.1.a
+function omi_nasdaq_uqdf_output_utp_v4_1_a.dissector(buffer, packet, parent)
+  -- Set protocol name
+  packet.cols.protocol = omi_nasdaq_uqdf_output_utp_v4_1_a.name
+
+  -- Dissect protocol
+  local protocol = parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a, buffer(), omi_nasdaq_uqdf_output_utp_v4_1_a.description, "("..buffer:len().." Bytes)")
+  return nasdaq_uqdf_output_utp_v4_1_a.packet.dissect(buffer, packet, protocol)
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Heuristics
+-----------------------------------------------------------------------
+
+-- Dissector Heuristic for Nasdaq Uqdf Output Utp 4.1.a (Udp)
+local function omi_nasdaq_uqdf_output_utp_v4_1_a_udp_heuristic(buffer, packet, parent)
+  -- Verify packet length
+  if not nasdaq_uqdf_output_utp_v4_1_a.packet.requiredsize(buffer) then return false end
+
+  -- Protocol is valid, set conversation and dissect this packet
+  packet.conversation = omi_nasdaq_uqdf_output_utp_v4_1_a
+  omi_nasdaq_uqdf_output_utp_v4_1_a.dissector(buffer, packet, parent)
+
+  return true
+end
+
+-- Register Heuristic for Nasdaq Uqdf Output Utp 4.1.a
+omi_nasdaq_uqdf_output_utp_v4_1_a:register_heuristic("udp", omi_nasdaq_uqdf_output_utp_v4_1_a_udp_heuristic)
+
+-- Register Nasdaq Uqdf Output Utp 4.1.a for Decode As
+local udp_table = DissectorTable.get("udp.port")
+udp_table:add_for_decode_as(omi_nasdaq_uqdf_output_utp_v4_1_a)
+
+-----------------------------------------------------------------------
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify. Enjoy.
+-----------------------------------------------------------------------
+--
+-- Protocol:
+--   Organization: National Association of Securities Dealers Automated Quotations (Nasdaq)
+--   Version: 4.1.a
+--   Date: Thursday, October 1, 2026
+--   Specification: UtpBinaryOutputSpec-4.1a (New Directory Message).pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
+-----------------------------------------------------------------------

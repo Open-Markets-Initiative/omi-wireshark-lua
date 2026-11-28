@@ -5326,7 +5326,7 @@ end
 
 
 -- Connection role of the frame's sender
-memx_memxequities_memo_sbe_v1_1.role = function(packet)
+memx_memxequities_memo_sbe_v1_1.role = function(packet, buffer)
   if omi_memx_memxequities_memo_sbe_v1_1.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -5350,6 +5350,11 @@ memx_memxequities_memo_sbe_v1_1.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not memx_memxequities_memo_sbe_v1_1.client_packet.fingerprint(buffer) and memx_memxequities_memo_sbe_v1_1.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -5382,7 +5387,7 @@ function omi_memx_memxequities_memo_sbe_v1_1.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_memx_memxequities_memo_sbe_v1_1.name
 
-  local role = memx_memxequities_memo_sbe_v1_1.role(packet)
+  local role = memx_memxequities_memo_sbe_v1_1.role(packet, buffer)
   local dissect = memx_memxequities_memo_sbe_v1_1.server_packet.dissect
   if role == "initiator" then
     dissect = memx_memxequities_memo_sbe_v1_1.client_packet.dissect

@@ -113,6 +113,7 @@ omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.symbol_index_mapping_requ
 
 -- Nyse AmexEquities ImbalancesFeed Xdp 2.2.a Generated Fields
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.message_index = ProtoField.new("Message Index", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.messageindex", ftypes.UINT16)
+omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.timestamp", ftypes.UINT64)
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.closing_only_clearing_price_calculate = ProtoField.new("Closing Only Clearing Price Calculate", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.closingonlyclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.continuous_book_clearing_price_calculate = ProtoField.new("Continuous Book Clearing Price Calculate", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.continuousbookclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.indicative_match_price_calculate = ProtoField.new("Indicative Match Price Calculate", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.indicativematchpricecalculate", ftypes.DOUBLE)
@@ -121,7 +122,6 @@ omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.prev_close_price_calculat
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.price1calculate", ftypes.DOUBLE)
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.price2calculate", ftypes.DOUBLE)
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.reference_price_calculate = ProtoField.new("Reference Price Calculate", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.referencepricecalculate", ftypes.DOUBLE)
-omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.timestamp", ftypes.UINT64)
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.ssr_filing_price_calculate = ProtoField.new("SSR Filing Price Calculate", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.ssrfilingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.upper_collar_calculate = ProtoField.new("Upper Collar Calculate", "nyse.amexequities.imbalancesfeed.xdp.v2.2.a.uppercollarcalculate", ftypes.DOUBLE)
 

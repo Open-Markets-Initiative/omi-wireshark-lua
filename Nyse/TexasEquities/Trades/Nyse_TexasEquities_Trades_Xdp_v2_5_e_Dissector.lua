@@ -119,14 +119,14 @@ omi_nyse_texasequities_trades_xdp_v2_5_e.fields.trf_trade_message = ProtoField.n
 
 -- Nyse TexasEquities Trades Xdp 2.5.e Generated Fields
 omi_nyse_texasequities_trades_xdp_v2_5_e.fields.message_index = ProtoField.new("Message Index", "nyse.texasequities.trades.xdp.v2.5.e.messageindex", ftypes.UINT16)
+omi_nyse_texasequities_trades_xdp_v2_5_e.fields.prior_day_timestamp = ProtoField.new("Prior Day Timestamp", "nyse.texasequities.trades.xdp.v2.5.e.priordaytimestamp", ftypes.UINT64)
+omi_nyse_texasequities_trades_xdp_v2_5_e.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.trades.xdp.v2.5.e.timestamp", ftypes.UINT64)
 omi_nyse_texasequities_trades_xdp_v2_5_e.fields.close_calculate = ProtoField.new("Close Calculate", "nyse.texasequities.trades.xdp.v2.5.e.closecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_xdp_v2_5_e.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.texasequities.trades.xdp.v2.5.e.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_xdp_v2_5_e.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.texasequities.trades.xdp.v2.5.e.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_xdp_v2_5_e.fields.open_calculate = ProtoField.new("Open Calculate", "nyse.texasequities.trades.xdp.v2.5.e.opencalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_xdp_v2_5_e.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.texasequities.trades.xdp.v2.5.e.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_trades_xdp_v2_5_e.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.texasequities.trades.xdp.v2.5.e.pricecalculate", ftypes.DOUBLE)
-omi_nyse_texasequities_trades_xdp_v2_5_e.fields.prior_day_timestamp = ProtoField.new("Prior Day Timestamp", "nyse.texasequities.trades.xdp.v2.5.e.priordaytimestamp", ftypes.UINT64)
-omi_nyse_texasequities_trades_xdp_v2_5_e.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.trades.xdp.v2.5.e.timestamp", ftypes.UINT64)
 
 -- Nyse TexasEquities Trades Xdp 2.5.e Expert Info
 nyse_texasequities_trades_xdp_v2_5_e.experts = {}

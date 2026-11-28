@@ -104,12 +104,12 @@ omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.trading_session_change_message = Pro
 
 -- Nyse ArcaEquities Bbo Xdp 2.4.c Generated Fields
 omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.message_index = ProtoField.new("Message Index", "nyse.arcaequities.bbo.xdp.v2.4.c.messageindex", ftypes.UINT16)
+omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaequities.bbo.xdp.v2.4.c.timestamp", ftypes.UINT64)
 omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "nyse.arcaequities.bbo.xdp.v2.4.c.askpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "nyse.arcaequities.bbo.xdp.v2.4.c.bidpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.arcaequities.bbo.xdp.v2.4.c.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.arcaequities.bbo.xdp.v2.4.c.price1calculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.arcaequities.bbo.xdp.v2.4.c.price2calculate", ftypes.DOUBLE)
-omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaequities.bbo.xdp.v2.4.c.timestamp", ftypes.UINT64)
 
 -- Nyse ArcaEquities Bbo Xdp 2.4.c Expert Info
 nyse_arcaequities_bbo_xdp_v2_4_c.experts = {}

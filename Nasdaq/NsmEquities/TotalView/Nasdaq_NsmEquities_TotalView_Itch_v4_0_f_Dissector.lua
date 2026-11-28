@@ -4110,7 +4110,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_nsmequities_totalview_itch_v4_0_f.role = function(packet)
+nasdaq_nsmequities_totalview_itch_v4_0_f.role = function(packet, buffer)
   if omi_nasdaq_nsmequities_totalview_itch_v4_0_f.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -4169,7 +4169,7 @@ function omi_nasdaq_nsmequities_totalview_itch_v4_0_f.dissector(buffer, packet, 
   if packet.port_type == 2 then
     -- Dissect protocol
     local protocol = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f, buffer(), omi_nasdaq_nsmequities_totalview_itch_v4_0_f.description, "("..buffer:len().." Bytes)")
-    local role = nasdaq_nsmequities_totalview_itch_v4_0_f.role(packet)
+    local role = nasdaq_nsmequities_totalview_itch_v4_0_f.role(packet, buffer)
 
     if role == "initiator" then
       return nasdaq_nsmequities_totalview_itch_v4_0_f.client_packet.dissect(buffer, packet, protocol)

@@ -169,6 +169,7 @@ omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.heartbeat = ProtoField.new("He
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.complex_series_index_mapping_leg_index = ProtoField.new("Complex Series Index Mapping Leg Index", "nyse.arcaoptions.topfeed.pillar.v1.2.j.complexseriesindexmappinglegindex", ftypes.UINT16)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.message_index = ProtoField.new("Message Index", "nyse.arcaoptions.topfeed.pillar.v1.2.j.messageindex", ftypes.UINT16)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.arcaoptions.topfeed.pillar.v1.2.j.messagesequencenumber", ftypes.UINT64)
+omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaoptions.topfeed.pillar.v1.2.j.timestamp", ftypes.UINT64)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "nyse.arcaoptions.topfeed.pillar.v1.2.j.askpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.auction_interest_clearing_price_calculate = ProtoField.new("Auction Interest Clearing Price Calculate", "nyse.arcaoptions.topfeed.pillar.v1.2.j.auctioninterestclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "nyse.arcaoptions.topfeed.pillar.v1.2.j.bidpricecalculate", ftypes.DOUBLE)
@@ -177,7 +178,6 @@ omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.high_price_calculate = ProtoFi
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.indicative_match_price_calculate = ProtoField.new("Indicative Match Price Calculate", "nyse.arcaoptions.topfeed.pillar.v1.2.j.indicativematchpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.arcaoptions.topfeed.pillar.v1.2.j.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.arcaoptions.topfeed.pillar.v1.2.j.pricecalculate", ftypes.DOUBLE)
-omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaoptions.topfeed.pillar.v1.2.j.timestamp", ftypes.UINT64)
 omi_nyse_arcaoptions_topfeed_pillar_v1_2_j.fields.working_price_calculate = ProtoField.new("Working Price Calculate", "nyse.arcaoptions.topfeed.pillar.v1.2.j.workingpricecalculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------

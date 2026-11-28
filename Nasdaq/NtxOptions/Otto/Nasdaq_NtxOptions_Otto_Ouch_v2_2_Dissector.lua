@@ -7523,7 +7523,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_ntxoptions_otto_ouch_v2_2.role = function(packet)
+nasdaq_ntxoptions_otto_ouch_v2_2.role = function(packet, buffer)
   if omi_nasdaq_ntxoptions_otto_ouch_v2_2.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -7547,6 +7547,11 @@ nasdaq_ntxoptions_otto_ouch_v2_2.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nasdaq_ntxoptions_otto_ouch_v2_2.client_packet.fingerprint(buffer) and nasdaq_ntxoptions_otto_ouch_v2_2.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -7581,7 +7586,7 @@ function omi_nasdaq_ntxoptions_otto_ouch_v2_2.dissector(buffer, packet, parent)
 
   -- Dissect protocol
   local protocol = parent:add(omi_nasdaq_ntxoptions_otto_ouch_v2_2, buffer(), omi_nasdaq_ntxoptions_otto_ouch_v2_2.description, "("..buffer:len().." Bytes)")
-  local role = nasdaq_ntxoptions_otto_ouch_v2_2.role(packet)
+  local role = nasdaq_ntxoptions_otto_ouch_v2_2.role(packet, buffer)
 
   if role == "initiator" then
     return nasdaq_ntxoptions_otto_ouch_v2_2.client_packet.dissect(buffer, packet, protocol)

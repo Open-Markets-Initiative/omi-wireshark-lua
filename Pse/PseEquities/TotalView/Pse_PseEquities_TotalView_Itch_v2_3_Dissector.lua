@@ -114,6 +114,7 @@ omi_pse_pseequities_totalview_itch_v2_3.fields.heartbeat = ProtoField.new("Heart
 -- Pse PseEquities TotalView Itch 2.3 Generated Fields
 omi_pse_pseequities_totalview_itch_v2_3.fields.message_index = ProtoField.new("Message Index", "pse.pseequities.totalview.itch.v2.3.messageindex", ftypes.UINT16)
 omi_pse_pseequities_totalview_itch_v2_3.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "pse.pseequities.totalview.itch.v2.3.messagesequencenumber", ftypes.UINT64)
+omi_pse_pseequities_totalview_itch_v2_3.fields.event_time = ProtoField.new("Event Time", "pse.pseequities.totalview.itch.v2.3.eventtime", ftypes.UINT64)
 omi_pse_pseequities_totalview_itch_v2_3.fields.scaled_best_bid = ProtoField.new("Scaled Best Bid", "pse.pseequities.totalview.itch.v2.3.scaledbestbid", ftypes.DOUBLE)
 omi_pse_pseequities_totalview_itch_v2_3.fields.scaled_best_offer = ProtoField.new("Scaled Best Offer", "pse.pseequities.totalview.itch.v2.3.scaledbestoffer", ftypes.DOUBLE)
 omi_pse_pseequities_totalview_itch_v2_3.fields.scaled_cb_limit_down = ProtoField.new("Scaled CB Limit Down", "pse.pseequities.totalview.itch.v2.3.scaledcblimitdown", ftypes.DOUBLE)
@@ -123,7 +124,6 @@ omi_pse_pseequities_totalview_itch_v2_3.fields.scaled_high_collar = ProtoField.n
 omi_pse_pseequities_totalview_itch_v2_3.fields.scaled_low_collar = ProtoField.new("Scaled Low Collar", "pse.pseequities.totalview.itch.v2.3.scaledlowcollar", ftypes.DOUBLE)
 omi_pse_pseequities_totalview_itch_v2_3.fields.scaled_price = ProtoField.new("Scaled Price", "pse.pseequities.totalview.itch.v2.3.scaledprice", ftypes.DOUBLE)
 omi_pse_pseequities_totalview_itch_v2_3.fields.scaled_theoretical_auction_price = ProtoField.new("Scaled Theoretical Auction Price", "pse.pseequities.totalview.itch.v2.3.scaledtheoreticalauctionprice", ftypes.DOUBLE)
-omi_pse_pseequities_totalview_itch_v2_3.fields.event_time = ProtoField.new("Event Time", "pse.pseequities.totalview.itch.v2.3.eventtime", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Pse PseEquities TotalView Itch 2.3 Formatting

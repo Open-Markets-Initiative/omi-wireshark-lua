@@ -12191,7 +12191,7 @@ end
 
 
 -- Connection role of the frame's sender
-bmv_bmvmarketdata_replay_intra_v1_1.role = function(packet)
+bmv_bmvmarketdata_replay_intra_v1_1.role = function(packet, buffer)
   if omi_bmv_bmvmarketdata_replay_intra_v1_1.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -12215,6 +12215,11 @@ bmv_bmvmarketdata_replay_intra_v1_1.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not bmv_bmvmarketdata_replay_intra_v1_1.client_packet.fingerprint(buffer) and bmv_bmvmarketdata_replay_intra_v1_1.packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -12249,7 +12254,7 @@ function omi_bmv_bmvmarketdata_replay_intra_v1_1.dissector(buffer, packet, paren
 
   -- Dissect protocol
   local protocol = parent:add(omi_bmv_bmvmarketdata_replay_intra_v1_1, buffer(), omi_bmv_bmvmarketdata_replay_intra_v1_1.description, "("..buffer:len().." Bytes)")
-  local role = bmv_bmvmarketdata_replay_intra_v1_1.role(packet)
+  local role = bmv_bmvmarketdata_replay_intra_v1_1.role(packet, buffer)
 
   if role == "initiator" then
     return bmv_bmvmarketdata_replay_intra_v1_1.client_packet.dissect(buffer, packet, protocol)

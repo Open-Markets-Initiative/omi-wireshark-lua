@@ -3104,7 +3104,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_iseoptions_tradecombofeed_itch_v1_0_1.role = function(packet)
+nasdaq_iseoptions_tradecombofeed_itch_v1_0_1.role = function(packet, buffer)
   if omi_nasdaq_iseoptions_tradecombofeed_itch_v1_0_1.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -3163,7 +3163,7 @@ function omi_nasdaq_iseoptions_tradecombofeed_itch_v1_0_1.dissector(buffer, pack
   if packet.port_type == 2 then
     -- Dissect protocol
     local protocol = parent:add(omi_nasdaq_iseoptions_tradecombofeed_itch_v1_0_1, buffer(), omi_nasdaq_iseoptions_tradecombofeed_itch_v1_0_1.description, "("..buffer:len().." Bytes)")
-    local role = nasdaq_iseoptions_tradecombofeed_itch_v1_0_1.role(packet)
+    local role = nasdaq_iseoptions_tradecombofeed_itch_v1_0_1.role(packet, buffer)
 
     if role == "initiator" then
       return nasdaq_iseoptions_tradecombofeed_itch_v1_0_1.client_packet.dissect(buffer, packet, protocol)

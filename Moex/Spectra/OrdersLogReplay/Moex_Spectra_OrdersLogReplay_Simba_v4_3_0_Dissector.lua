@@ -2647,7 +2647,7 @@ end
 
 
 -- Connection role of the frame's sender
-moex_spectra_orderslogreplay_simba_v4_3_0.role = function(packet)
+moex_spectra_orderslogreplay_simba_v4_3_0.role = function(packet, buffer)
   if omi_moex_spectra_orderslogreplay_simba_v4_3_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2671,6 +2671,11 @@ moex_spectra_orderslogreplay_simba_v4_3_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not moex_spectra_orderslogreplay_simba_v4_3_0.client_packet.fingerprint(buffer) and moex_spectra_orderslogreplay_simba_v4_3_0.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -2705,7 +2710,7 @@ function omi_moex_spectra_orderslogreplay_simba_v4_3_0.dissector(buffer, packet,
 
   -- Dissect protocol
   local protocol = parent:add(omi_moex_spectra_orderslogreplay_simba_v4_3_0, buffer(), omi_moex_spectra_orderslogreplay_simba_v4_3_0.description, "("..buffer:len().." Bytes)")
-  local role = moex_spectra_orderslogreplay_simba_v4_3_0.role(packet)
+  local role = moex_spectra_orderslogreplay_simba_v4_3_0.role(packet, buffer)
 
   if role == "initiator" then
     return moex_spectra_orderslogreplay_simba_v4_3_0.client_packet.dissect(buffer, packet, protocol)

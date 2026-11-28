@@ -6759,6 +6759,19 @@ end
 -- Security Reference Data Supplement
 eurex_t7_mdi_fast_v15_0.security_reference_data_supplement = {}
 
+-- Display: Security Reference Data Supplement
+eurex_t7_mdi_fast_v15_0.security_reference_data_supplement.display = function(value)
+  if value == nil then
+    return "Security Reference Data Supplement: No Value"
+  end
+
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+
+  return "Security Reference Data Supplement: "..string.format("%04d-%02d-%02d", year, month, day)
+end
+
 -- Dissect: Security Reference Data Supplement
 eurex_t7_mdi_fast_v15_0.security_reference_data_supplement.dissect = function(buffer, offset, packet, parent, present, state, key)
   local start = offset
@@ -6768,11 +6781,13 @@ eurex_t7_mdi_fast_v15_0.security_reference_data_supplement.dissect = function(bu
 
   local range = buffer(start, offset - start)
 
-  if value ~= nil then
-    parent:add(omi_eurex_t7_mdi_fast_v15_0.fields.security_reference_data_supplement, range, value)
+  local display = eurex_t7_mdi_fast_v15_0.security_reference_data_supplement.display(value)
+
+  if value == nil then
+    local absent = parent:add(omi_eurex_t7_mdi_fast_v15_0.fields.security_reference_data_supplement, range, 0, display)
+    absent:set_text(display)
   else
-    local absent = parent:add(omi_eurex_t7_mdi_fast_v15_0.fields.security_reference_data_supplement, range, 0)
-    absent:set_text("Security Reference Data Supplement: No Value")
+    parent:add(omi_eurex_t7_mdi_fast_v15_0.fields.security_reference_data_supplement, range, value, display)
   end
 
   return offset, value

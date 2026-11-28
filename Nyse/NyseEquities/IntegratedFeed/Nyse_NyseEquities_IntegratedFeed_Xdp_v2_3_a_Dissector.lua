@@ -148,8 +148,8 @@ omi_nyse_nyseequities_integratedfeed_xdp_v2_3_a.fields.trade_cancel_message = Pr
 
 -- Nyse NyseEquities IntegratedFeed Xdp 2.3.a Generated Fields
 omi_nyse_nyseequities_integratedfeed_xdp_v2_3_a.fields.message_index = ProtoField.new("Message Index", "nyse.nyseequities.integratedfeed.xdp.v2.3.a.messageindex", ftypes.UINT16)
-omi_nyse_nyseequities_integratedfeed_xdp_v2_3_a.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.nyseequities.integratedfeed.xdp.v2.3.a.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_nyseequities_integratedfeed_xdp_v2_3_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.nyseequities.integratedfeed.xdp.v2.3.a.timestamp", ftypes.UINT64)
+omi_nyse_nyseequities_integratedfeed_xdp_v2_3_a.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.nyseequities.integratedfeed.xdp.v2.3.a.prevclosepricecalculate", ftypes.DOUBLE)
 
 -- Nyse NyseEquities IntegratedFeed Xdp 2.3.a Expert Info
 nyse_nyseequities_integratedfeed_xdp_v2_3_a.experts = {}

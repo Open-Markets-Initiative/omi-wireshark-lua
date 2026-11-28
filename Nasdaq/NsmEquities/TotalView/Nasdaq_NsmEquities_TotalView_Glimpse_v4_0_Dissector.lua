@@ -2275,7 +2275,7 @@ end
 
 
 -- Connection role of the frame's sender
-nasdaq_nsmequities_totalview_glimpse_v4_0.role = function(packet)
+nasdaq_nsmequities_totalview_glimpse_v4_0.role = function(packet, buffer)
   if omi_nasdaq_nsmequities_totalview_glimpse_v4_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2299,6 +2299,11 @@ nasdaq_nsmequities_totalview_glimpse_v4_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nasdaq_nsmequities_totalview_glimpse_v4_0.client_packet.fingerprint(buffer) and nasdaq_nsmequities_totalview_glimpse_v4_0.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -2333,7 +2338,7 @@ function omi_nasdaq_nsmequities_totalview_glimpse_v4_0.dissector(buffer, packet,
 
   -- Dissect protocol
   local protocol = parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v4_0, buffer(), omi_nasdaq_nsmequities_totalview_glimpse_v4_0.description, "("..buffer:len().." Bytes)")
-  local role = nasdaq_nsmequities_totalview_glimpse_v4_0.role(packet)
+  local role = nasdaq_nsmequities_totalview_glimpse_v4_0.role(packet, buffer)
 
   if role == "initiator" then
     return nasdaq_nsmequities_totalview_glimpse_v4_0.client_packet.dissect(buffer, packet, protocol)

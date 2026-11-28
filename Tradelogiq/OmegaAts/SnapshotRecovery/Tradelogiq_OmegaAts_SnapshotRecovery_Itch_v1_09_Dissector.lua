@@ -2376,7 +2376,7 @@ end
 
 
 -- Connection role of the frame's sender
-tradelogiq_omegaats_snapshotrecovery_itch_v1_09.role = function(packet)
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.role = function(packet, buffer)
   if omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2400,6 +2400,11 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet.fingerprint(buffer) and tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -2434,7 +2439,7 @@ function omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dissector(buffer, p
 
   -- Dissect protocol
   local protocol = parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09, buffer(), omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.description, "("..buffer:len().." Bytes)")
-  local role = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.role(packet)
+  local role = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.role(packet, buffer)
 
   if role == "initiator" then
     return tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet.dissect(buffer, packet, protocol)

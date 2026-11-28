@@ -111,13 +111,13 @@ omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.heartbeat = Pro
 -- Nyse AmexEquities IntegratedFeedRefresh Pillar 2.5.h Generated Fields
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.message_index = ProtoField.new("Message Index", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.messageindex", ftypes.UINT16)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.messagesequencenumber", ftypes.UINT64)
+omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.timestamp", ftypes.UINT64)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.auction_interest_clearing_price_calculate = ProtoField.new("Auction Interest Clearing Price Calculate", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.auctioninterestclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.continuous_book_clearing_price_calculate = ProtoField.new("Continuous Book Clearing Price Calculate", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.continuousbookclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.indicative_match_price_calculate = ProtoField.new("Indicative Match Price Calculate", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.indicativematchpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.lower_collar_calculate = ProtoField.new("Lower Collar Calculate", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.lowercollarcalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.pricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.reference_price_calculate = ProtoField.new("Reference Price Calculate", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.referencepricecalculate", ftypes.DOUBLE)
-omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.timestamp", ftypes.UINT64)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.ssr_filing_price_calculate = ProtoField.new("SSR Filing Price Calculate", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.ssrfilingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_integratedfeedrefresh_pillar_v2_5_h.fields.upper_collar_calculate = ProtoField.new("Upper Collar Calculate", "nyse.amexequities.integratedfeedrefresh.pillar.v2.5.h.uppercollarcalculate", ftypes.DOUBLE)
 

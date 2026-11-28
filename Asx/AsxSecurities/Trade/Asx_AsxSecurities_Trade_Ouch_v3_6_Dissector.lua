@@ -3099,7 +3099,7 @@ end
 
 
 -- Connection role of the frame's sender
-asx_asxsecurities_trade_ouch_v3_6.role = function(packet)
+asx_asxsecurities_trade_ouch_v3_6.role = function(packet, buffer)
   if omi_asx_asxsecurities_trade_ouch_v3_6.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -3123,6 +3123,11 @@ asx_asxsecurities_trade_ouch_v3_6.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not asx_asxsecurities_trade_ouch_v3_6.client_packet.fingerprint(buffer) and asx_asxsecurities_trade_ouch_v3_6.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -3157,7 +3162,7 @@ function omi_asx_asxsecurities_trade_ouch_v3_6.dissector(buffer, packet, parent)
 
   -- Dissect protocol
   local protocol = parent:add(omi_asx_asxsecurities_trade_ouch_v3_6, buffer(), omi_asx_asxsecurities_trade_ouch_v3_6.description, "("..buffer:len().." Bytes)")
-  local role = asx_asxsecurities_trade_ouch_v3_6.role(packet)
+  local role = asx_asxsecurities_trade_ouch_v3_6.role(packet, buffer)
 
   if role == "initiator" then
     return asx_asxsecurities_trade_ouch_v3_6.client_packet.dissect(buffer, packet, protocol)

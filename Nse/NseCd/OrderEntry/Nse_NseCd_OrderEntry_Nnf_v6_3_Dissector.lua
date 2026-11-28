@@ -23764,7 +23764,7 @@ end
 
 
 -- Connection role of the frame's sender
-nse_nsecd_orderentry_nnf_v6_3.role = function(packet)
+nse_nsecd_orderentry_nnf_v6_3.role = function(packet, buffer)
   if omi_nse_nsecd_orderentry_nnf_v6_3.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -23788,6 +23788,11 @@ nse_nsecd_orderentry_nnf_v6_3.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nse_nsecd_orderentry_nnf_v6_3.client_packet.fingerprint(buffer) and nse_nsecd_orderentry_nnf_v6_3.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -23822,7 +23827,7 @@ function omi_nse_nsecd_orderentry_nnf_v6_3.dissector(buffer, packet, parent)
 
   -- Dissect protocol
   local protocol = parent:add(omi_nse_nsecd_orderentry_nnf_v6_3, buffer(), omi_nse_nsecd_orderentry_nnf_v6_3.description, "("..buffer:len().." Bytes)")
-  local role = nse_nsecd_orderentry_nnf_v6_3.role(packet)
+  local role = nse_nsecd_orderentry_nnf_v6_3.role(packet, buffer)
 
   if role == "initiator" then
     return nse_nsecd_orderentry_nnf_v6_3.client_packet.dissect(buffer, packet, protocol)

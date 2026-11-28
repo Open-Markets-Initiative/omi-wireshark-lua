@@ -1264,7 +1264,7 @@ end
 
 
 -- Connection role of the frame's sender
-nse_nsecm_snapshot_tbt_v7_0.role = function(packet)
+nse_nsecm_snapshot_tbt_v7_0.role = function(packet, buffer)
   if omi_nse_nsecm_snapshot_tbt_v7_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -1288,6 +1288,11 @@ nse_nsecm_snapshot_tbt_v7_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nse_nsecm_snapshot_tbt_v7_0.client_packet.fingerprint(buffer) and nse_nsecm_snapshot_tbt_v7_0.packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -1320,7 +1325,7 @@ function omi_nse_nsecm_snapshot_tbt_v7_0.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_nse_nsecm_snapshot_tbt_v7_0.name
 
-  local role = nse_nsecm_snapshot_tbt_v7_0.role(packet)
+  local role = nse_nsecm_snapshot_tbt_v7_0.role(packet, buffer)
   local dissect = nse_nsecm_snapshot_tbt_v7_0.packet.dissect
   if role == "initiator" then
     dissect = nse_nsecm_snapshot_tbt_v7_0.client_packet.dissect

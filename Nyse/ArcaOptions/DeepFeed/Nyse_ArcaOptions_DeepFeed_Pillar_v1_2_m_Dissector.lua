@@ -33,6 +33,7 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.current_refresh_pkt = ProtoFi
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.cust_indicator = ProtoField.new("Cust Indicator", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.custindicator", ftypes.STRING, nil, nil, nil, "Capacity of the order.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.delivery_flag = ProtoField.new("Delivery Flag", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.deliveryflag", ftypes.UINT8, nil, nil, nil, "A flag that indicates whether this is an original, retransmitted, or ‘replayed’ message")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.end_seq_num = ProtoField.new("End Seq Num", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.endseqnum", ftypes.UINT32, nil, nil, nil, "The end sequence number of the range of messages to be retransmitted.")
+omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.eth_eligible = ProtoField.new("Eth Eligible", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.etheligible", ftypes.UINT8, nil, nil, nil, "The Outright series for the underlying symbol is eligible for Extended Trading Sessions. 0 - Not eligible, 1 - Eligible.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.exchange_code = ProtoField.new("Exchange Code", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.exchangecode", ftypes.STRING, nil, nil, nil, "For listed equity markets, the market where this symbol is listed.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.firm_id = ProtoField.new("Firm Id", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.firmid", ftypes.STRING, nil, nil, nil, "The market participant's firm ID (always space). ' ' - (space or 0x20)")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.full_refresh_header = ProtoField.new("Full Refresh Header", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.fullrefreshheader", ftypes.STRING, nil, nil, nil, "Sequence number fields that only the full Refresh Header carries.")
@@ -43,6 +44,7 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.imbalance_side = ProtoField.n
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.indicative_match_price = ProtoField.new("Indicative Match Price", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.indicativematchprice", ftypes.INT32, nil, nil, nil, "The price at which the highest number of contracts would trade, subject to auction collars.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.last_seq_num = ProtoField.new("Last Seq Num", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.lastseqnum", ftypes.UINT32, nil, nil, nil, "The last sequence number sent on the channel for any symbol. The refresh is the state of the order book as of this sequence number.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.last_symbol_seq_num = ProtoField.new("Last Symbol Seq Num", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.lastsymbolseqnum", ftypes.UINT32, nil, nil, nil, "The last symbol sequence number sent for this symbol. The refresh is the symbol state as of this symbol sequence number.")
+omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.late_close_eligible = ProtoField.new("Late Close Eligible", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.latecloseeligible", ftypes.UINT8, nil, nil, nil, "The Outright series for the underlying symbol is eligible for a later Core session close. 0 - Not eligible, 1 - Eligible.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.leg_ratio_qty = ProtoField.new("Leg Ratio Qty", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.legratioqty", ftypes.UINT16, nil, nil, nil, "Leg Ratio. This field will repeat for each leg.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.leg_security_type = ProtoField.new("Leg Security Type", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.legsecuritytype", ftypes.STRING, nil, nil, nil, "Leg Security Type. This field will repeat for each leg.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.leg_side = ProtoField.new("Leg Side", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.legside", ftypes.STRING, nil, nil, nil, "Leg side. This field will repeat for each leg.")
@@ -55,6 +57,7 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.market_state = ProtoField.new
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.maturity_date = ProtoField.new("Maturity Date", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.maturitydate", ftypes.STRING, nil, nil, nil, "Option maturity date - YYMMDD")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.message_size = ProtoField.new("Message Size", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.messagesize", ftypes.UINT16, nil, nil, nil, "The size of this message in bytes")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.message_type = ProtoField.new("Message Type", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.messagetype", ftypes.UINT16, nil, nil, nil, "The type of this message")
+omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.mpv = ProtoField.new("Mpv", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.mpv", ftypes.UINT16, nil, nil, nil, "The minimum trade price increment for this security on the Pillar equity markets, in 100ths of a cent. Typically 1, or $0.0001, but for some Tick Pilot stocks, can be 500, or $0.05. Only populated for the Top and Deep feeds, not for the Complex feed.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.nanoseconds = ProtoField.new("Nanoseconds", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.nanoseconds", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the Send Time")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.new_order_id = ProtoField.new("New Order Id", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.neworderid", ftypes.UINT64, nil, nil, nil, "The new Order ID of the replacement order")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.next_source_seq_num = ProtoField.new("Next Source Seq Num", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.nextsourceseqnum", ftypes.UINT32, nil, nil, nil, "The sequence number in the next message for this symbol")
@@ -64,6 +67,7 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.number_msgs = ProtoField.new(
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.open = ProtoField.new("Open", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.open", ftypes.INT32, nil, nil, nil, "The First price of the series for the day. Use the Price scale from the series index mapping.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.option_symbol_root = ProtoField.new("Option Symbol Root", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.optionsymbolroot", ftypes.STRING, nil, nil, nil, "Root symbol for options in OCC symbology (EX. BRKB)")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.options_status_halt_condition = ProtoField.new("Options Status Halt Condition", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.optionsstatushaltcondition", ftypes.STRING, nil, nil, nil, "Halt condition for option series.")
+omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.options_status_market_state = ProtoField.new("Options Status Market State", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.optionsstatusmarketstate", ftypes.STRING, nil, nil, nil, "The current Market State.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.order_id = ProtoField.new("Order Id", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.orderid", ftypes.UINT64, nil, nil, nil, "The unique ID assigned by the matching engine to this order.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.paired_qty = ProtoField.new("Paired Qty", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.pairedqty", ftypes.UINT32, nil, nil, nil, "The number of contracts paired off at the Indicative Match Price.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.participant = ProtoField.new("Participant", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.participant", ftypes.UINT32, nil, nil, nil, "OCC Number for the Clearing firm specified with the order. '0' - (0x00) indicates OCC Number was not specified. Only valid for BOLD (Type = B).")
@@ -89,7 +93,6 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.retransmit_method = ProtoFiel
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.rfq_side = ProtoField.new("Rfq Side", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.rfqside", ftypes.STRING, nil, nil, nil, "Side of the RFQ.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.rfq_status = ProtoField.new("Rfq Status", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.rfqstatus", ftypes.STRING, nil, nil, nil, "Status field for CUBE/COA")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.round_lot = ProtoField.new("Round Lot", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.roundlot", ftypes.STRING, nil, nil, nil, "Round Lots Accepted.")
-omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.second_reserved_2 = ProtoField.new("Second Reserved 2", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.secondreserved2", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.second_reserved_4 = ProtoField.new("Second Reserved 4", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.secondreserved4", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.seconds_utc = ProtoField.new("Seconds", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds since Jan 1, 1970 00:00:00 UTC")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.seconds = ProtoField.new("Seconds", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds since Jan 1, 1970 00:00:00 UTC")
@@ -117,7 +120,6 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.symbol = ProtoField.new("Symb
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.symbol_index = ProtoField.new("Symbol Index", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.symbolindex", ftypes.UINT32, nil, nil, nil, "The unique ID of this symbol for all products within this market.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.symbol_seq_num = ProtoField.new("Symbol Seq Num", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.symbolseqnum", ftypes.UINT32, nil, nil, nil, "Reserved for future use. Ignore any content.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.system_id = ProtoField.new("System Id", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.systemid", ftypes.UINT8, nil, nil, nil, "ID of the Originating matching engine server.")
-omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.third_reserved_2 = ProtoField.new("Third Reserved 2", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.thirdreserved2", ftypes.BYTES, nil, nil, nil, "Reserved for future use.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.time = ProtoField.new("Time", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.time", ftypes.UINT32, nil, nil, nil, "Default value is 0. Format: HHMMSSmmm. SSR Trigger Time if securityStatus = A.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.total_imbalance_qty = ProtoField.new("Total Imbalance Qty", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.totalimbalanceqty", ftypes.UINT32, nil, nil, nil, "The total imbalance quantity at the Indicative Match Price.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.total_quantity = ProtoField.new("Total Quantity", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.totalquantity", ftypes.UINT32)
@@ -128,6 +130,7 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.trade_id = ProtoField.new("Tr
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.type = ProtoField.new("Type", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/BOLD/COA")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.underlying_index = ProtoField.new("Underlying Index", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.underlyingindex", ftypes.UINT32, nil, nil, nil, "Underlying stock mapping index")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying symbol for options in NYSE symbology (EX. BRK B)")
+omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.unit_of_trade = ProtoField.new("Unit Of Trade", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.unitoftrade", ftypes.UINT16, nil, nil, nil, "The Unit of Trade in shares for this security on the Pillar equity markets. Valid values are 1, 10, 50 and 100. Only populated for the Top and Deep feeds, not for the Complex feed.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.upper_collar = ProtoField.new("Upper Collar", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.uppercollar", ftypes.INT32, nil, nil, nil, "Legal width bid for option")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.volume = ProtoField.new("Volume", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.volume", ftypes.UINT32, nil, nil, nil, "The order quantity in contracts")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.working_price = ProtoField.new("Working Price", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.workingprice", ftypes.INT32, nil, nil, nil, "RFQ Price")
@@ -174,13 +177,13 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.heartbeat = ProtoField.new("H
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.complex_series_index_mapping_leg_index = ProtoField.new("Complex Series Index Mapping Leg Index", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.complexseriesindexmappinglegindex", ftypes.UINT16)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.message_index = ProtoField.new("Message Index", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.messageindex", ftypes.UINT16)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.messagesequencenumber", ftypes.UINT64)
+omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.timestamp", ftypes.UINT64)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.auction_interest_clearing_price_calculate = ProtoField.new("Auction Interest Clearing Price Calculate", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.auctioninterestclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.continuous_book_clearing_price_calculate = ProtoField.new("Continuous Book Clearing Price Calculate", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.continuousbookclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.indicative_match_price_calculate = ProtoField.new("Indicative Match Price Calculate", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.indicativematchpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.pricecalculate", ftypes.DOUBLE)
-omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.timestamp", ftypes.UINT64)
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.working_price_calculate = ProtoField.new("Working Price Calculate", "nyse.arcaoptions.deepfeed.pillar.v1.2.m.workingpricecalculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------
@@ -579,7 +582,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.closing_only_indicator.display = functio
   end
 
   if value == "0" then
-    return "Closing Only Indicator: Standard Series (0)"
+    return "Closing Only Indicator: Normal Series (0)"
   end
   if value == "1" then
     return "Closing Only Indicator: Closing Only Series (1)"
@@ -852,6 +855,34 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num.dissect = function(buffer, o
   return offset + length, value
 end
 
+-- Eth Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible = {}
+
+-- Size: Eth Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.size = 1
+
+-- Display: Eth Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.labels = {
+  [0] = "Eth Eligible: Not Eligible (0)",
+  [1] = "Eth Eligible: Eligible (1)",
+}
+
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.display = function(value)
+  return nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.labels[value] or "Eth Eligible: Unknown("..value..")"
+end
+
+-- Dissect: Eth Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.eth_eligible, range, value, display)
+
+  return offset + length, value
+end
+
 -- Exchange Code
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.exchange_code = {}
 
@@ -974,7 +1005,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.halt_condition.display = function(value)
     return "Halt Condition: Equipment Changeover (X)"
   end
   if value == "A" then
-    return "Halt Condition: Additional Information Requested (A)"
+    return "Halt Condition: Sip Outage Material Sip Latency Or Extraordinary Market Activity (A)"
   end
   if value == "C" then
     return "Halt Condition: Regulatory Concern (C)"
@@ -983,7 +1014,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.halt_condition.display = function(value)
     return "Halt Condition: Merger Effective (E)"
   end
   if value == "F" then
-    return "Halt Condition: Etf Component Prices Not Available (F)"
+    return "Halt Condition: ETF IIV/ETF Components Prices Not Available (F)"
   end
   if value == "N" then
     return "Halt Condition: Corporate Action (N)"
@@ -992,10 +1023,10 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.halt_condition.display = function(value)
     return "Halt Condition: New Security Offering (O)"
   end
   if value == "V" then
-    return "Halt Condition: Intraday Indicative Value Not Available (V)"
+    return "Halt Condition: Primary Listing Exchange Discretionary Halt (V)"
   end
   if value == "6" then
-    return "Halt Condition: Suspend (6)"
+    return "Halt Condition: Suspend Operational Halt (6)"
   end
   if value == "1" then
     return "Halt Condition: Market Wide Circuit Breaker Halt Level 1 (1)"
@@ -1187,6 +1218,34 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.dissect = function(b
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.last_symbol_seq_num, range, value, display)
+
+  return offset + length, value
+end
+
+-- Late Close Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible = {}
+
+-- Size: Late Close Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.size = 1
+
+-- Display: Late Close Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.labels = {
+  [0] = "Late Close Eligible: Not Eligible (0)",
+  [1] = "Late Close Eligible: Eligible (1)",
+}
+
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.display = function(value)
+  return nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.labels[value] or "Late Close Eligible: Unknown("..value..")"
+end
+
+-- Dissect: Late Close Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.late_close_eligible, range, value, display)
 
   return offset + length, value
 end
@@ -1451,7 +1510,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_state.display = function(value)
     return "Market State: Core Session (O)"
   end
   if value == "L" then
-    return "Market State: Late Session Non Nyse Only (L)"
+    return "Market State: Late Session (L)"
   end
   if value == "X" then
     return "Market State: Closed (X)"
@@ -1579,6 +1638,29 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.dissect = function(buffer, 
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mpv
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv = {}
+
+-- Size: Mpv
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.size = 2
+
+-- Display: Mpv
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.display = function(value)
+  return "Mpv: "..value
+end
+
+-- Dissect: Mpv
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.mpv, range, value, display)
 
   return offset + length, value
 end
@@ -1890,6 +1972,58 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_halt_condition.dissect = 
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_halt_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.options_status_halt_condition, range, value, display)
+
+  return offset + length, value
+end
+
+-- Options Status Market State
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_market_state = {}
+
+-- Size: Options Status Market State
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_market_state.size = 1
+
+-- Display: Options Status Market State
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_market_state.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Options Status Market State: No Value"
+  end
+
+  if value == "P" then
+    return "Options Status Market State: Pre Opening (P)"
+  end
+  if value == "O" then
+    return "Options Status Market State: Core Session (O)"
+  end
+  if value == "X" then
+    return "Options Status Market State: Closed (X)"
+  end
+  if value == "E" then
+    return "Options Status Market State: Early Session Eth Eligible Only (E)"
+  end
+  if value == "L" then
+    return "Options Status Market State: Late Session Eth Eligible Only (L)"
+  end
+
+  return "Options Status Market State: Unknown("..value..")"
+end
+
+-- Dissect: Options Status Market State
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_market_state.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_market_state.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_market_state.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.options_status_market_state, range, value, display)
 
   return offset + length, value
 end
@@ -2560,29 +2694,6 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.round_lot.dissect = function(buffer, off
   return offset + length, value
 end
 
--- Second Reserved 2
-nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2 = {}
-
--- Size: Second Reserved 2
-nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2.size = 2
-
--- Display: Second Reserved 2
-nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2.display = function(value)
-  return "Second Reserved 2: "..value
-end
-
--- Dissect: Second Reserved 2
-nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2.size
-  local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
-  local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.second_reserved_2, range, range:raw(), display)
-
-  return offset + length, value
-end
-
 -- Second Reserved 4
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4 = {}
 
@@ -2650,7 +2761,10 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.security_status.display = function(value
     return "Security Status: Resume (5)"
   end
   if value == "6" then
-    return "Security Status: Suspend (6)"
+    return "Security Status: Suspend Operational Halt (6)"
+  end
+  if value == "7" then
+    return "Security Status: Core Pre Opening Eth Eligible Only (7)"
   end
   if value == "A" then
     return "Security Status: Short Sale Restriction Activated Day 1 (A)"
@@ -2926,14 +3040,23 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_status.display = function(value)
   if value == "6" then
     return "Series Status: Suspend (6)"
   end
+  if value == "7" then
+    return "Series Status: Core Pre Opening Eth Eligible Only (7)"
+  end
   if value == "P" then
     return "Series Status: Pre Opening (P)"
   end
   if value == "B" then
     return "Series Status: Begin Accepting Orders (B)"
   end
+  if value == "E" then
+    return "Series Status: Early Session Eth Eligible Only (E)"
+  end
   if value == "O" then
     return "Series Status: Core Session (O)"
+  end
+  if value == "L" then
+    return "Series Status: Late Session Eth Eligible Only (L)"
   end
   if value == "X" then
     return "Series Status: Closed (X)"
@@ -2973,6 +3096,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.labels = {
   [0] = "Series Type: Standard (0)",
   [1] = "Series Type: Flex (1)",
   [2] = "Series Type: Flex Percentage (2)",
+  [4] = "Series Type: Binary (4)",
 }
 
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.display = function(value)
@@ -3229,7 +3353,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_exchange_id.display = fun
     return "Ssr Triggering Exchange Id: Nyse American (A)"
   end
   if value == "B" then
-    return "Ssr Triggering Exchange Id: Nasdaq Omx Bx (B)"
+    return "Ssr Triggering Exchange Id: Nasdaq Omx Tx (B)"
   end
   if value == "C" then
     return "Ssr Triggering Exchange Id: Nyse National (C)"
@@ -3243,8 +3367,11 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_exchange_id.display = fun
   if value == "G" then
     return "Ssr Triggering Exchange Id: 24X (G)"
   end
+  if value == "H" then
+    return "Ssr Triggering Exchange Id: Miax Pearl (H)"
+  end
   if value == "I" then
-    return "Ssr Triggering Exchange Id: Ise (I)"
+    return "Ssr Triggering Exchange Id: Nasdaq Ise (I)"
   end
   if value == "J" then
     return "Ssr Triggering Exchange Id: Cboe Edga (J)"
@@ -3273,6 +3400,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_exchange_id.display = fun
   if value == "T" then
     return "Ssr Triggering Exchange Id: Nasdaq Omx (T)"
   end
+  if value == "U" then
+    return "Ssr Triggering Exchange Id: Memx (U)"
+  end
   if value == "V" then
     return "Ssr Triggering Exchange Id: Iex (V)"
   end
@@ -3287,12 +3417,6 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_exchange_id.display = fun
   end
   if value == "Z" then
     return "Ssr Triggering Exchange Id: Cboe Bzx (Z)"
-  end
-  if value == "H" then
-    return "Ssr Triggering Exchange Id: Miax (H)"
-  end
-  if value == "U" then
-    return "Ssr Triggering Exchange Id: Memx (U)"
   end
   if value == " " then
     return "Ssr Triggering Exchange Id: No Value (<whitespace>)"
@@ -3373,7 +3497,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.status.display = function(value)
     return "Status: Rejected Due To Maximum Number Of Refresh Requests In A Day (5)"
   end
   if value == "6" then
-    return "Status: Rejected Request Message Seq Num Ttl Is Too Old (6)"
+    return "Status: Rejected Request Message Seq Num Ttl Time To Live Is Too Old Use Refresh To Recover Current State If Necessary (6)"
   end
   if value == "7" then
     return "Status: Rejected Due To An Invalid Channel Id (7)"
@@ -3382,7 +3506,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.status.display = function(value)
     return "Status: Rejected Due To An Invalid Product Id (8)"
   end
   if value == "9" then
-    return "Status: Rejected Due To Invalid Msg Type Or Mismatch Between Msg Type And Msg Size (9)"
+    return "Status: Rejected Due To 1 Invalid Msg Type Or 2 Mismatch Between Msg Type And Msg Size (9)"
   end
 
   return "Status: Unknown("..value..")"
@@ -3551,29 +3675,6 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.dissect = function(buffer, off
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.system_id, range, value, display)
-
-  return offset + length, value
-end
-
--- Third Reserved 2
-nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2 = {}
-
--- Size: Third Reserved 2
-nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2.size = 2
-
--- Display: Third Reserved 2
-nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2.display = function(value)
-  return "Third Reserved 2: "..value
-end
-
--- Dissect: Third Reserved 2
-nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2.size
-  local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
-  local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.third_reserved_2, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -3921,6 +4022,29 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_symbol.dissect = function(buf
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.underlying_symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-- Unit Of Trade
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade = {}
+
+-- Size: Unit Of Trade
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.size = 2
+
+-- Display: Unit Of Trade
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.display = function(value)
+  return "Unit Of Trade: "..value
+end
+
+-- Dissect: Unit Of Trade
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.size
+  local range = buffer(offset, length)
+  local value = range:le_uint()
+  local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.unit_of_trade, range, value, display)
 
   return offset + length, value
 end
@@ -5840,7 +5964,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_message.size =
   nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_status.size + 
-  nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_state.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_market_state.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_halt_condition.size
 
 -- Display: Options Status Message
@@ -5874,8 +5998,8 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_message.fields = function
   -- Series Status: ASCII
   index, series_status = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_status.dissect(buffer, index, packet, parent)
 
-  -- Market State: ASCII
-  index, market_state = nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_state.dissect(buffer, index, packet, parent)
+  -- Options Status Market State: ASCII
+  index, options_status_market_state = nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_market_state.dissect(buffer, index, packet, parent)
 
   -- Options Status Halt Condition: ASCII
   index, options_status_halt_condition = nyse_arcaoptions_deepfeed_pillar_v1_2_m.options_status_halt_condition.dissect(buffer, index, packet, parent)
@@ -6192,9 +6316,10 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index_mapping_message.size =
   nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_m.round_lot.size + 
-  nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.size + 
-  nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2.size + 
-  nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2.size
+  nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.size
 
 -- Display: Symbol Index Mapping Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index_mapping_message.display = function(packet, parent, length)
@@ -6248,26 +6373,17 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index_mapping_message.fields = fu
   -- Round Lot: ASCII
   index, round_lot = nyse_arcaoptions_deepfeed_pillar_v1_2_m.round_lot.dissect(buffer, index, packet, parent)
 
-  -- Reserved 2: Binary
-  if show.padding then
-    index, reserved_2 = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.dissect(buffer, index, packet, parent)
-  else
-    index = index + nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.size
-  end
+  -- Mpv: Binary
+  index, mpv = nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.dissect(buffer, index, packet, parent)
 
-  -- Second Reserved 2: Binary
-  if show.padding then
-    index, second_reserved_2 = nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2.dissect(buffer, index, packet, parent)
-  else
-    index = index + nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_2.size
-  end
+  -- Unit Of Trade: Binary
+  index, unit_of_trade = nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.dissect(buffer, index, packet, parent)
 
-  -- Third Reserved 2: Binary
-  if show.padding then
-    index, third_reserved_2 = nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2.dissect(buffer, index, packet, parent)
-  else
-    index = index + nyse_arcaoptions_deepfeed_pillar_v1_2_m.third_reserved_2.size
-  end
+  -- Late Close Eligible: Binary
+  index, late_close_eligible = nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.dissect(buffer, index, packet, parent)
+
+  -- Eth Eligible: Binary
+  index, eth_eligible = nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.dissect(buffer, index, packet, parent)
 
   return index
 end

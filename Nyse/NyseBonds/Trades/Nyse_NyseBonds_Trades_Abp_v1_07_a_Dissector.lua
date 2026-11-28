@@ -2233,7 +2233,7 @@ end
 
 
 -- Connection role of the frame's sender
-nyse_nysebonds_trades_abp_v1_07_a.role = function(packet)
+nyse_nysebonds_trades_abp_v1_07_a.role = function(packet, buffer)
   if omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2257,6 +2257,11 @@ nyse_nysebonds_trades_abp_v1_07_a.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nyse_nysebonds_trades_abp_v1_07_a.client_packet.fingerprint(buffer) and nyse_nysebonds_trades_abp_v1_07_a.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -2291,7 +2296,7 @@ function omi_nyse_nysebonds_trades_abp_v1_07_a.dissector(buffer, packet, parent)
 
   -- Dissect protocol
   local protocol = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a, buffer(), omi_nyse_nysebonds_trades_abp_v1_07_a.description, "("..buffer:len().." Bytes)")
-  local role = nyse_nysebonds_trades_abp_v1_07_a.role(packet)
+  local role = nyse_nysebonds_trades_abp_v1_07_a.role(packet, buffer)
 
   if role == "initiator" then
     return nyse_nysebonds_trades_abp_v1_07_a.client_packet.dissect(buffer, packet, protocol)

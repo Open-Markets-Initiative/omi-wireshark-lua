@@ -10143,7 +10143,7 @@ end
 
 
 -- Connection role of the frame's sender
-nyse_arcaoptions_binarygateway_pillarstream_v3_27.role = function(packet)
+nyse_arcaoptions_binarygateway_pillarstream_v3_27.role = function(packet, buffer)
   if omi_nyse_arcaoptions_binarygateway_pillarstream_v3_27.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -10167,6 +10167,11 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_27.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nyse_arcaoptions_binarygateway_pillarstream_v3_27.client_pillar_message.fingerprint(buffer) and nyse_arcaoptions_binarygateway_pillarstream_v3_27.server_pillar_message.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -10199,7 +10204,7 @@ function omi_nyse_arcaoptions_binarygateway_pillarstream_v3_27.dissector(buffer,
   -- Set protocol name
   packet.cols.protocol = omi_nyse_arcaoptions_binarygateway_pillarstream_v3_27.name
 
-  local role = nyse_arcaoptions_binarygateway_pillarstream_v3_27.role(packet)
+  local role = nyse_arcaoptions_binarygateway_pillarstream_v3_27.role(packet, buffer)
   local dissect = nyse_arcaoptions_binarygateway_pillarstream_v3_27.server_pillar_message.dissect
   if role == "initiator" then
     dissect = nyse_arcaoptions_binarygateway_pillarstream_v3_27.client_pillar_message.dissect

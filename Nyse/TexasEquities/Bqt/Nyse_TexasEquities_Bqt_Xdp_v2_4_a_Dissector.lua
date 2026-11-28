@@ -154,6 +154,7 @@ omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.trf_fractional_trade_message = Prot
 
 -- Nyse TexasEquities Bqt Xdp 2.4.a Generated Fields
 omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.message_index = ProtoField.new("Message Index", "nyse.texasequities.bqt.xdp.v2.4.a.messageindex", ftypes.UINT16)
+omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.bqt.xdp.v2.4.a.timestamp", ftypes.UINT64)
 omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "nyse.texasequities.bqt.xdp.v2.4.a.askpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "nyse.texasequities.bqt.xdp.v2.4.a.bidpricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.consolidated_first_price_calculate = ProtoField.new("Consolidated First Price Calculate", "nyse.texasequities.bqt.xdp.v2.4.a.consolidatedfirstpricecalculate", ftypes.DOUBLE)
@@ -166,7 +167,6 @@ omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.prev_close_price_calculate = ProtoF
 omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.texasequities.bqt.xdp.v2.4.a.pricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.primary_listing_market_official_close_price_calculate = ProtoField.new("Primary Listing Market Official Close Price Calculate", "nyse.texasequities.bqt.xdp.v2.4.a.primarylistingmarketofficialclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.primary_listing_market_official_open_price_calculate = ProtoField.new("Primary Listing Market Official Open Price Calculate", "nyse.texasequities.bqt.xdp.v2.4.a.primarylistingmarketofficialopenpricecalculate", ftypes.DOUBLE)
-omi_nyse_texasequities_bqt_xdp_v2_4_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.texasequities.bqt.xdp.v2.4.a.timestamp", ftypes.UINT64)
 
 -- Nyse TexasEquities Bqt Xdp 2.4.a Expert Info
 nyse_texasequities_bqt_xdp_v2_4_a.experts = {}

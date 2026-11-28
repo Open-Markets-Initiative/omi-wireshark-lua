@@ -174,13 +174,13 @@ omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.heartbeat = ProtoField.new("H
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.complex_series_index_mapping_leg_index = ProtoField.new("Complex Series Index Mapping Leg Index", "nyse.amexoptions.deepfeed.pillar.v1.2.l.complexseriesindexmappinglegindex", ftypes.UINT16)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.message_index = ProtoField.new("Message Index", "nyse.amexoptions.deepfeed.pillar.v1.2.l.messageindex", ftypes.UINT16)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.amexoptions.deepfeed.pillar.v1.2.l.messagesequencenumber", ftypes.UINT64)
+omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexoptions.deepfeed.pillar.v1.2.l.timestamp", ftypes.UINT64)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.auction_interest_clearing_price_calculate = ProtoField.new("Auction Interest Clearing Price Calculate", "nyse.amexoptions.deepfeed.pillar.v1.2.l.auctioninterestclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.continuous_book_clearing_price_calculate = ProtoField.new("Continuous Book Clearing Price Calculate", "nyse.amexoptions.deepfeed.pillar.v1.2.l.continuousbookclearingpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.amexoptions.deepfeed.pillar.v1.2.l.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.indicative_match_price_calculate = ProtoField.new("Indicative Match Price Calculate", "nyse.amexoptions.deepfeed.pillar.v1.2.l.indicativematchpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.amexoptions.deepfeed.pillar.v1.2.l.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.price_calculate = ProtoField.new("Price Calculate", "nyse.amexoptions.deepfeed.pillar.v1.2.l.pricecalculate", ftypes.DOUBLE)
-omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexoptions.deepfeed.pillar.v1.2.l.timestamp", ftypes.UINT64)
 omi_nyse_amexoptions_deepfeed_pillar_v1_2_l.fields.working_price_calculate = ProtoField.new("Working Price Calculate", "nyse.amexoptions.deepfeed.pillar.v1.2.l.workingpricecalculate", ftypes.DOUBLE)
 
 -----------------------------------------------------------------------

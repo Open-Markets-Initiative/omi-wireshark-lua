@@ -16117,7 +16117,7 @@ end
 
 
 -- Connection role of the frame's sender
-nsekenya_nairobibonds_marketdata_mits_v2_14.role = function(packet)
+nsekenya_nairobibonds_marketdata_mits_v2_14.role = function(packet, buffer)
   if omi_nsekenya_nairobibonds_marketdata_mits_v2_14.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -16141,6 +16141,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet.fingerprint(buffer) and nsekenya_nairobibonds_marketdata_mits_v2_14.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -16175,7 +16180,7 @@ function omi_nsekenya_nairobibonds_marketdata_mits_v2_14.dissector(buffer, packe
 
   -- Dissect protocol
   local protocol = parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14, buffer(), omi_nsekenya_nairobibonds_marketdata_mits_v2_14.description, "("..buffer:len().." Bytes)")
-  local role = nsekenya_nairobibonds_marketdata_mits_v2_14.role(packet)
+  local role = nsekenya_nairobibonds_marketdata_mits_v2_14.role(packet, buffer)
 
   if role == "initiator" then
     return nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet.dissect(buffer, packet, protocol)

@@ -12078,7 +12078,7 @@ end
 
 
 -- Connection role of the frame's sender
-cme_globex_mdp3_sbe_v1_8.role = function(packet)
+cme_globex_mdp3_sbe_v1_8.role = function(packet, buffer)
   if omi_cme_globex_mdp3_sbe_v1_8.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -12102,6 +12102,11 @@ cme_globex_mdp3_sbe_v1_8.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not cme_globex_mdp3_sbe_v1_8.client_tcp_packet.fingerprint(buffer) and cme_globex_mdp3_sbe_v1_8.server_tcp_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -12143,7 +12148,7 @@ function omi_cme_globex_mdp3_sbe_v1_8.dissector(buffer, packet, parent)
   if packet.port_type == 2 then
     -- Dissect protocol
     local protocol = parent:add(omi_cme_globex_mdp3_sbe_v1_8, buffer(), omi_cme_globex_mdp3_sbe_v1_8.description, "("..buffer:len().." Bytes)")
-    local role = cme_globex_mdp3_sbe_v1_8.role(packet)
+    local role = cme_globex_mdp3_sbe_v1_8.role(packet, buffer)
 
     if role == "initiator" then
       return cme_globex_mdp3_sbe_v1_8.client_tcp_packet.dissect(buffer, packet, protocol)

@@ -103,12 +103,12 @@ omi_nyse_globalotc_bbo_xdp_v2_5.fields.trading_session_change_message = ProtoFie
 
 -- Nyse GlobalOtc Bbo Xdp 2.5 Generated Fields
 omi_nyse_globalotc_bbo_xdp_v2_5.fields.message_index = ProtoField.new("Message Index", "nyse.globalotc.bbo.xdp.v2.5.messageindex", ftypes.UINT16)
+omi_nyse_globalotc_bbo_xdp_v2_5.fields.timestamp = ProtoField.new("Timestamp", "nyse.globalotc.bbo.xdp.v2.5.timestamp", ftypes.UINT64)
 omi_nyse_globalotc_bbo_xdp_v2_5.fields.ask_price_calculate = ProtoField.new("Ask Price Calculate", "nyse.globalotc.bbo.xdp.v2.5.askpricecalculate", ftypes.DOUBLE)
 omi_nyse_globalotc_bbo_xdp_v2_5.fields.bid_price_calculate = ProtoField.new("Bid Price Calculate", "nyse.globalotc.bbo.xdp.v2.5.bidpricecalculate", ftypes.DOUBLE)
 omi_nyse_globalotc_bbo_xdp_v2_5.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.globalotc.bbo.xdp.v2.5.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_globalotc_bbo_xdp_v2_5.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.globalotc.bbo.xdp.v2.5.price1calculate", ftypes.DOUBLE)
 omi_nyse_globalotc_bbo_xdp_v2_5.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.globalotc.bbo.xdp.v2.5.price2calculate", ftypes.DOUBLE)
-omi_nyse_globalotc_bbo_xdp_v2_5.fields.timestamp = ProtoField.new("Timestamp", "nyse.globalotc.bbo.xdp.v2.5.timestamp", ftypes.UINT64)
 
 -- Nyse GlobalOtc Bbo Xdp 2.5 Expert Info
 nyse_globalotc_bbo_xdp_v2_5.experts = {}

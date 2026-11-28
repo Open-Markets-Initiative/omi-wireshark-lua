@@ -145,8 +145,8 @@ omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.trade_cancel_message = Pr
 
 -- Nyse AmexEquities IntegratedFeed Xdp 2.1.g Generated Fields
 omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.message_index = ProtoField.new("Message Index", "nyse.amexequities.integratedfeed.xdp.v2.1.g.messageindex", ftypes.UINT16)
-omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.amexequities.integratedfeed.xdp.v2.1.g.prevclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.integratedfeed.xdp.v2.1.g.timestamp", ftypes.UINT64)
+omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price_calculate = ProtoField.new("Prev Close Price Calculate", "nyse.amexequities.integratedfeed.xdp.v2.1.g.prevclosepricecalculate", ftypes.DOUBLE)
 
 -- Nyse AmexEquities IntegratedFeed Xdp 2.1.g Expert Info
 nyse_amexequities_integratedfeed_xdp_v2_1_g.experts = {}

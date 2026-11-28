@@ -9751,7 +9751,7 @@ end
 
 
 -- Connection role of the frame's sender
-iex_iexoptions_binaryorderentry_sbe_v1_03.role = function(packet)
+iex_iexoptions_binaryorderentry_sbe_v1_03.role = function(packet, buffer)
   if omi_iex_iexoptions_binaryorderentry_sbe_v1_03.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -9775,6 +9775,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not iex_iexoptions_binaryorderentry_sbe_v1_03.client_packet.fingerprint(buffer) and iex_iexoptions_binaryorderentry_sbe_v1_03.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -9809,7 +9814,7 @@ function omi_iex_iexoptions_binaryorderentry_sbe_v1_03.dissector(buffer, packet,
 
   -- Dissect protocol
   local protocol = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03, buffer(), omi_iex_iexoptions_binaryorderentry_sbe_v1_03.description, "("..buffer:len().." Bytes)")
-  local role = iex_iexoptions_binaryorderentry_sbe_v1_03.role(packet)
+  local role = iex_iexoptions_binaryorderentry_sbe_v1_03.role(packet, buffer)
 
   if role == "initiator" then
     return iex_iexoptions_binaryorderentry_sbe_v1_03.client_packet.dissect(buffer, packet, protocol)

@@ -410,7 +410,9 @@ siac_opra_output_obi_v6_3_a.best_bid_participant_id.labels = {
   ["O"] = "Best Bid Participant Id: Options Price Reporting Authority (O)",
   ["P"] = "Best Bid Participant Id: Miax Pearl (P)",
   ["Q"] = "Best Bid Participant Id: Nasdaq Options Market (Q)",
+  ["S"] = "Best Bid Participant Id: Sphr (S)",
   ["T"] = "Best Bid Participant Id: Nasdaq Bx Options (T)",
+  ["U"] = "Best Bid Participant Id: Memx (U)",
   ["V"] = "Best Bid Participant Id: Iex Options Llc (V)",
   ["W"] = "Best Bid Participant Id: Cboe C 2 Options (W)",
   ["X"] = "Best Bid Participant Id: Nasdaq Phlx (X)",
@@ -536,7 +538,9 @@ siac_opra_output_obi_v6_3_a.best_offer_participant_id.labels = {
   ["O"] = "Best Offer Participant Id: Options Price Reporting Authority (O)",
   ["P"] = "Best Offer Participant Id: Miax Pearl (P)",
   ["Q"] = "Best Offer Participant Id: Nasdaq Options Market (Q)",
+  ["S"] = "Best Offer Participant Id: Sphr (S)",
   ["T"] = "Best Offer Participant Id: Nasdaq Bx Options (T)",
+  ["U"] = "Best Offer Participant Id: Memx (U)",
   ["V"] = "Best Offer Participant Id: Iex Options Llc (V)",
   ["W"] = "Best Offer Participant Id: Cboe C 2 Options (W)",
   ["X"] = "Best Offer Participant Id: Nasdaq Phlx (X)",
@@ -942,17 +946,7 @@ siac_opra_output_obi_v6_3_a.equity_and_index_last_sale_message_type.labels = {
   ["H"] = "Equity And Index Last Sale Message Type: Opnl (H)",
   ["I"] = "Equity And Index Last Sale Message Type: Auto (I)",
   ["J"] = "Equity And Index Last Sale Message Type: Reop (J)",
-  ["K"] = "Equity And Index Last Sale Message Type: Ajst (K)",
-  ["L"] = "Equity And Index Last Sale Message Type: Sprd (L)",
-  ["M"] = "Equity And Index Last Sale Message Type: Stdl (M)",
-  ["N"] = "Equity And Index Last Sale Message Type: Stpd (N)",
-  ["O"] = "Equity And Index Last Sale Message Type: Cstp (O)",
-  ["P"] = "Equity And Index Last Sale Message Type: Bwrt (P)",
-  ["Q"] = "Equity And Index Last Sale Message Type: Cmbo (Q)",
-  ["R"] = "Equity And Index Last Sale Message Type: Spim (R)",
   ["S"] = "Equity And Index Last Sale Message Type: Isoi (S)",
-  ["T"] = "Equity And Index Last Sale Message Type: Bnmt (T)",
-  ["X"] = "Equity And Index Last Sale Message Type: Xmpt (X)",
   ["a"] = "Equity And Index Last Sale Message Type: Slan (a)",
   ["b"] = "Equity And Index Last Sale Message Type: Slai (b)",
   ["c"] = "Equity And Index Last Sale Message Type: Slcn (c)",
@@ -4168,7 +4162,7 @@ siac_opra_output_obi_v6_3_a.equity_and_index_last_sale_message_payload = {}
 -- Dissect: Equity And Index Last Sale Message Payload
 siac_opra_output_obi_v6_3_a.equity_and_index_last_sale_message_payload.dissect = function(buffer, offset, packet, parent, equity_and_index_last_sale_message_type)
   -- Dissect Equity And Index Last Sale Message
-  if equity_and_index_last_sale_message_type == "A" or equity_and_index_last_sale_message_type == "B" or equity_and_index_last_sale_message_type == "C" or equity_and_index_last_sale_message_type == "D" or equity_and_index_last_sale_message_type == "E" or equity_and_index_last_sale_message_type == "F" or equity_and_index_last_sale_message_type == "G" or equity_and_index_last_sale_message_type == "H" or equity_and_index_last_sale_message_type == "I" or equity_and_index_last_sale_message_type == "J" or equity_and_index_last_sale_message_type == "K" or equity_and_index_last_sale_message_type == "L" or equity_and_index_last_sale_message_type == "M" or equity_and_index_last_sale_message_type == "N" or equity_and_index_last_sale_message_type == "O" or equity_and_index_last_sale_message_type == "P" or equity_and_index_last_sale_message_type == "Q" or equity_and_index_last_sale_message_type == "R" or equity_and_index_last_sale_message_type == "S" or equity_and_index_last_sale_message_type == "T" or equity_and_index_last_sale_message_type == "X" or equity_and_index_last_sale_message_type == "a" or equity_and_index_last_sale_message_type == "b" or equity_and_index_last_sale_message_type == "c" or equity_and_index_last_sale_message_type == "d" or equity_and_index_last_sale_message_type == "e" or equity_and_index_last_sale_message_type == "f" or equity_and_index_last_sale_message_type == "g" or equity_and_index_last_sale_message_type == "h" or equity_and_index_last_sale_message_type == "i" or equity_and_index_last_sale_message_type == "j" or equity_and_index_last_sale_message_type == "k" or equity_and_index_last_sale_message_type == "l" or equity_and_index_last_sale_message_type == "m" or equity_and_index_last_sale_message_type == "n" or equity_and_index_last_sale_message_type == "o" or equity_and_index_last_sale_message_type == "p" or equity_and_index_last_sale_message_type == "q" or equity_and_index_last_sale_message_type == "r" or equity_and_index_last_sale_message_type == "s" or equity_and_index_last_sale_message_type == "t" or equity_and_index_last_sale_message_type == "u" or equity_and_index_last_sale_message_type == "v" then
+  if equity_and_index_last_sale_message_type == "A" or equity_and_index_last_sale_message_type == "B" or equity_and_index_last_sale_message_type == "C" or equity_and_index_last_sale_message_type == "D" or equity_and_index_last_sale_message_type == "E" or equity_and_index_last_sale_message_type == "F" or equity_and_index_last_sale_message_type == "G" or equity_and_index_last_sale_message_type == "H" or equity_and_index_last_sale_message_type == "I" or equity_and_index_last_sale_message_type == "J" or equity_and_index_last_sale_message_type == "S" or equity_and_index_last_sale_message_type == "a" or equity_and_index_last_sale_message_type == "b" or equity_and_index_last_sale_message_type == "c" or equity_and_index_last_sale_message_type == "d" or equity_and_index_last_sale_message_type == "e" or equity_and_index_last_sale_message_type == "f" or equity_and_index_last_sale_message_type == "g" or equity_and_index_last_sale_message_type == "h" or equity_and_index_last_sale_message_type == "i" or equity_and_index_last_sale_message_type == "j" or equity_and_index_last_sale_message_type == "k" or equity_and_index_last_sale_message_type == "l" or equity_and_index_last_sale_message_type == "m" or equity_and_index_last_sale_message_type == "n" or equity_and_index_last_sale_message_type == "o" or equity_and_index_last_sale_message_type == "p" or equity_and_index_last_sale_message_type == "q" or equity_and_index_last_sale_message_type == "r" or equity_and_index_last_sale_message_type == "s" or equity_and_index_last_sale_message_type == "t" or equity_and_index_last_sale_message_type == "u" or equity_and_index_last_sale_message_type == "v" then
     return siac_opra_output_obi_v6_3_a.equity_and_index_last_sale_message.dissect(buffer, offset, packet, parent)
   end
 

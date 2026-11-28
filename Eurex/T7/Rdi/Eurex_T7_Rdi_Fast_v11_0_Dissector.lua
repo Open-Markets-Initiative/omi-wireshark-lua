@@ -1463,6 +1463,15 @@ end
 -- Negotiation Duration
 eurex_t7_rdi_fast_v11_0.negotiation_duration = {}
 
+-- Display: Negotiation Duration
+eurex_t7_rdi_fast_v11_0.negotiation_duration.display = function(value)
+  if value == nil then
+    return "Negotiation Duration: No Value"
+  end
+
+  return "Negotiation Duration: "..tostring(value).." s"
+end
+
 -- Dissect: Negotiation Duration
 eurex_t7_rdi_fast_v11_0.negotiation_duration.dissect = function(buffer, offset, packet, parent, present, state, key)
   local start = offset
@@ -1478,11 +1487,13 @@ eurex_t7_rdi_fast_v11_0.negotiation_duration.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  if value ~= nil then
-    parent:add(omi_eurex_t7_rdi_fast_v11_0.fields.negotiation_duration, range, value)
+  local display = eurex_t7_rdi_fast_v11_0.negotiation_duration.display(value)
+
+  if value == nil then
+    local absent = parent:add(omi_eurex_t7_rdi_fast_v11_0.fields.negotiation_duration, range, 0, display)
+    absent:set_text(display)
   else
-    local absent = parent:add(omi_eurex_t7_rdi_fast_v11_0.fields.negotiation_duration, range, 0)
-    absent:set_text("Negotiation Duration: No Value")
+    parent:add(omi_eurex_t7_rdi_fast_v11_0.fields.negotiation_duration, range, value, display)
   end
 
   return offset, value

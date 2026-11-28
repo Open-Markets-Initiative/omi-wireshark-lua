@@ -14,6 +14,7 @@
 
 | Division | [Protocol][Omi.Lseg.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Lseg.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| [FxMatching][FxMatching.Exchange] | [MarketData][Lseg.FxMatching.MarketData] | [Sbe][Omi.Encoding.Sbe] | [1.12][Lseg.FxMatching.MarketData.Sbe.v1.12.Dissector] | 6/30/2026 | 551 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.FxMatching.MarketData.Sbe.v1.12.Url] |
 | [Lse][Lse.Exchange] | [Analytics][Lseg.Lse.Analytics] | [Gtp][Omi.Encoding.Gtp] | [26.2][Lseg.Lse.Analytics.Gtp.v26.2.Dissector] | 10/15/2025 | 2250 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Lse.Analytics.Gtp.v26.2.Url] |
 | [Lse][Lse.Exchange] | [Analytics][Lseg.Lse.Analytics] | [Gtp][Omi.Encoding.Gtp] | [27.3][Lseg.Lse.Analytics.Gtp.v27.3.Dissector] | 5/18/2026 | 2251 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Lse.Analytics.Gtp.v27.3.Url] - [pdf][Lseg.Lse.Analytics.Gtp.v27.3.Pdf] |
 | [Lse][Lse.Exchange] | [AnalyticsReplay][Lseg.Lse.AnalyticsReplay] | [Gtp][Omi.Encoding.Gtp] | [26.2][Lseg.Lse.AnalyticsReplay.Gtp.v26.2.Dissector] | 10/15/2025 | 2845 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Lseg.Lse.AnalyticsReplay.Gtp.v26.2.Url] |
@@ -132,14 +133,17 @@
 [Omi.Encoding.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/ReadMe.md "Encoding Directory"
 [Omi.Lseg.Protocol.Definitions]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Protocols "Lseg Protocol Directory"
 [Omi.Lseg.Specifications]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Specifications "Lseg Specifications Directory"
+[Omi.Encoding.Sbe]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Sbe.md "Sbe Encoding"
 [Omi.Encoding.Gtp]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Gtp.md "Gtp Encoding"
 [Omi.Encoding.Ntgi]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Ntgi.md "Ntgi Encoding"
 [Omi.Encoding.Mitch]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Protocols/Mitch.md "Mitch Encoding"
+[FxMatching.Exchange]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Protocols/FxMatching "Lseg FxMatching"
 [Lse.Exchange]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Protocols/Lse "Lseg Lse"
 [Lse24.Exchange]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Protocols/Lse24 "Lseg Lse24"
 [Millennium.Platform]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Protocols/Millennium "Lseg Millennium"
 [TradeEcho.Exchange]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Protocols/TradeEcho "Lseg TradeEcho"
 [Turquoise.Exchange]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/tree/main/Organizations/Lseg/Protocols/Turquoise "Lseg Turquoise"
+[Lseg.FxMatching.MarketData]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/FxMatching/MarketData.md "Market Data"
 [Lseg.Lse.Analytics]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Lse/Analytics.md "Analytics"
 [Lseg.Lse.AnalyticsReplay]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Lse/AnalyticsReplay.md "Analytics Replay"
 [Lseg.Lse.Level1]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Lse/Level1.md "Level 1"
@@ -199,6 +203,8 @@
 [Lseg.Turquoise.Recovery]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Recovery.md "Recovery"
 [Lseg.Turquoise.Replay]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Lseg/Protocols/Turquoise/Replay.md "Replay"
 
+[Lseg.FxMatching.MarketData.Sbe.v1.12.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Lseg/FxMatching/MarketData/Lseg_FxMatching_MarketData_Sbe_v1_12_Dissector.lua "Lseg FxMatching MarketData Sbe v1.12 Wireshark Dissector"
+[Lseg.FxMatching.MarketData.Sbe.v1.12.Url]: https://developers.lseg.com/en/api-catalog/fx-venues/fx-market-data-spot-forwards-matching/documentation "London Stock Exchange 1.12 Url"
 [Lseg.Lse.Analytics.Gtp.v26.2.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Lseg/Lse/Analytics/Lseg_Lse_Analytics_Gtp_v26_2_Dissector.lua "Lseg Lse Analytics Gtp v26.2 Wireshark Dissector"
 [Lseg.Lse.Analytics.Gtp.v26.2.Url]: https://www.lseg.com/areas-expertise/technology/group-technology/group-ticker-plant "London Stock Exchange 26.2 Url"
 [Lseg.Lse.Analytics.Gtp.v27.3.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Lseg/Lse/Analytics/Lseg_Lse_Analytics_Gtp_v27_3_Dissector.lua "Lseg Lse Analytics Gtp v27.3 Wireshark Dissector"

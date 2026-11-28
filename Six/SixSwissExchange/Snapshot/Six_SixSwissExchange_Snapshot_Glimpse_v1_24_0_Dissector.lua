@@ -96,11 +96,11 @@ omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.unsequenced_data_packet
 
 -- Six SixSwissExchange Snapshot Glimpse 1.24.0 Generated Fields
 omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "six.sixswissexchange.snapshot.glimpse.v1.24.0.sequenceddatapacketsequencenumber", ftypes.UINT64)
+omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.event_time = ProtoField.new("Event Time", "six.sixswissexchange.snapshot.glimpse.v1.24.0.eventtime", ftypes.UINT64)
 omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_bid = ProtoField.new("Scaled Best Bid", "six.sixswissexchange.snapshot.glimpse.v1.24.0.scaledbestbid", ftypes.DOUBLE)
 omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_best_offer = ProtoField.new("Scaled Best Offer", "six.sixswissexchange.snapshot.glimpse.v1.24.0.scaledbestoffer", ftypes.DOUBLE)
 omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_order_price = ProtoField.new("Scaled Order Price", "six.sixswissexchange.snapshot.glimpse.v1.24.0.scaledorderprice", ftypes.DOUBLE)
 omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_theoretical_opening_price = ProtoField.new("Scaled Theoretical Opening Price", "six.sixswissexchange.snapshot.glimpse.v1.24.0.scaledtheoreticalopeningprice", ftypes.DOUBLE)
-omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.event_time = ProtoField.new("Event Time", "six.sixswissexchange.snapshot.glimpse.v1.24.0.eventtime", ftypes.UINT64)
 
 -- Six SixSwissExchange Snapshot Glimpse 1.24.0 Expert Info
 six_sixswissexchange_snapshot_glimpse_v1_24_0.experts = {}
@@ -3229,7 +3229,7 @@ end
 
 
 -- Connection role of the frame's sender
-six_sixswissexchange_snapshot_glimpse_v1_24_0.role = function(packet)
+six_sixswissexchange_snapshot_glimpse_v1_24_0.role = function(packet, buffer)
   if omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -3253,6 +3253,11 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet.fingerprint(buffer) and six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -3287,7 +3292,7 @@ function omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.dissector(buffer, pac
 
   -- Dissect protocol
   local protocol = parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0, buffer(), omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.description, "("..buffer:len().." Bytes)")
-  local role = six_sixswissexchange_snapshot_glimpse_v1_24_0.role(packet)
+  local role = six_sixswissexchange_snapshot_glimpse_v1_24_0.role(packet, buffer)
 
   if role == "initiator" then
     return six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet.dissect(buffer, packet, protocol)

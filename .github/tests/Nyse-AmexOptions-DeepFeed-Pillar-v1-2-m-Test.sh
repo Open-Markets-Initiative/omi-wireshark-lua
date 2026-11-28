@@ -64,7 +64,7 @@ grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.sourcetimens" Nyse.AmexOptions.Dee
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.seriesindex" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.seriesseqnum" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.seriesstatus" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
-grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.marketstate" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
+grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.optionsstatusmarketstate" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.optionsstatushaltcondition" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.OptionsStatusMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Nyse/AmexOptions.DeepFeed.Pillar.v1.2.m/OutrightSeriesIndexMappingMessage.pcap" \
@@ -158,3 +158,7 @@ grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.prevcloseprice" Nyse.AmexOptions.D
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.prevclosevolume" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.priceresolution" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
 grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.roundlot" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.mpv" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.unitoftrade" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.latecloseeligible" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json
+grep "nyse.amexoptions.deepfeed.pillar.v1.2.m.etheligible" Nyse.AmexOptions.DeepFeed.Pillar.v1.2.m.SymbolIndexMappingMessage.json

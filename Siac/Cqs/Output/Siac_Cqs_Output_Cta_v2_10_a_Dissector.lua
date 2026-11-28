@@ -108,6 +108,7 @@ omi_siac_cqs_output_cta_v2_10_a.fields.seconds_utc = ProtoField.new("Seconds", "
 omi_siac_cqs_output_cta_v2_10_a.fields.seconds = ProtoField.new("Seconds", "siac.cqs.output.cta.v2.10.a.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Contains The Number Seconds From Epoch 111970000000 Utc")
 omi_siac_cqs_output_cta_v2_10_a.fields.security_status_indicator = ProtoField.new("Security Status Indicator", "siac.cqs.output.cta.v2.10.a.securitystatusindicator", ftypes.STRING, nil, nil, nil, "Reports trading suspensions, price indications, trading range indications, LULD Price Bands and Market Wide Circuit Breaker activity")
 omi_siac_cqs_output_cta_v2_10_a.fields.security_symbol = ProtoField.new("Security Symbol", "siac.cqs.output.cta.v2.10.a.securitysymbol", ftypes.STRING, nil, nil, nil, "Contains the security symbol. Left justified, space-filled")
+omi_siac_cqs_output_cta_v2_10_a.fields.security_symbol_5 = ProtoField.new("Security Symbol 5", "siac.cqs.output.cta.v2.10.a.securitysymbol5", ftypes.STRING, nil, nil, nil, "Contains the security symbol. Left justified, space-filled")
 omi_siac_cqs_output_cta_v2_10_a.fields.settlement_condition = ProtoField.new("Settlement Condition", "siac.cqs.output.cta.v2.10.a.settlementcondition", ftypes.STRING, nil, nil, nil, "Identifies the settlement condition for a security")
 omi_siac_cqs_output_cta_v2_10_a.fields.short_sale_restriction_indicator = ProtoField.new("Short Sale Restriction Indicator", "siac.cqs.output.cta.v2.10.a.shortsalerestrictionindicator", ftypes.STRING, nil, nil, nil, "Identifies whether or not a Short Sale Restriction is in effect")
 omi_siac_cqs_output_cta_v2_10_a.fields.sip_block_timestamp_utc = ProtoField.new("SIP Block Timestamp", "siac.cqs.output.cta.v2.10.a.sipblocktimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Cta packet timestamp")
@@ -2737,6 +2738,29 @@ siac_cqs_output_cta_v2_10_a.security_symbol.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
+-- Security Symbol 5
+siac_cqs_output_cta_v2_10_a.security_symbol_5 = {}
+
+-- Size: Security Symbol 5
+siac_cqs_output_cta_v2_10_a.security_symbol_5.size = 5
+
+-- Display: Security Symbol 5
+siac_cqs_output_cta_v2_10_a.security_symbol_5.display = function(value)
+  return "Security Symbol 5: "..value
+end
+
+-- Dissect: Security Symbol 5
+siac_cqs_output_cta_v2_10_a.security_symbol_5.dissect = function(buffer, offset, packet, parent)
+  local length = siac_cqs_output_cta_v2_10_a.security_symbol_5.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = siac_cqs_output_cta_v2_10_a.security_symbol_5.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_siac_cqs_output_cta_v2_10_a.fields.security_symbol_5, range, value, display)
+
+  return offset + length, value
+end
+
 -- Settlement Condition
 siac_cqs_output_cta_v2_10_a.settlement_condition = {}
 
@@ -3733,7 +3757,7 @@ siac_cqs_output_cta_v2_10_a.short_quote_message.size = function(buffer, offset)
 
   index = index + siac_cqs_output_cta_v2_10_a.participant_reference_number.size
 
-  index = index + siac_cqs_output_cta_v2_10_a.security_symbol.size
+  index = index + siac_cqs_output_cta_v2_10_a.security_symbol_5.size
 
   index = index + siac_cqs_output_cta_v2_10_a.bid_price_short.size
 
@@ -3747,42 +3771,42 @@ siac_cqs_output_cta_v2_10_a.short_quote_message.size = function(buffer, offset)
 
   index = index + siac_cqs_output_cta_v2_10_a.national_bbo_indicator.size
 
-  local national_bbo_indicator = buffer(offset + 42, 1):string()
+  local national_bbo_indicator = buffer(offset + 36, 1):string()
 
   if national_bbo_indicator == "Q" or national_bbo_indicator == "S" or national_bbo_indicator == "W" then
     index = index + siac_cqs_output_cta_v2_10_a.national_best_bid_long_appendage.size
 
   end
 
-  local national_bbo_indicator = buffer(offset + 42, 1):string()
+  local national_bbo_indicator = buffer(offset + 36, 1):string()
 
   if national_bbo_indicator == "I" or national_bbo_indicator == "N" then
     index = index + siac_cqs_output_cta_v2_10_a.national_best_offer_long_appendage.size
 
   end
 
-  local national_bbo_indicator = buffer(offset + 42, 1):string()
+  local national_bbo_indicator = buffer(offset + 36, 1):string()
 
   if national_bbo_indicator == "U" then
     index = index + siac_cqs_output_cta_v2_10_a.national_best_bid_and_offer_long_appendage.size
 
   end
 
-  local national_bbo_indicator = buffer(offset + 42, 1):string()
+  local national_bbo_indicator = buffer(offset + 36, 1):string()
 
   if national_bbo_indicator == "P" or national_bbo_indicator == "R" or national_bbo_indicator == "V" then
     index = index + siac_cqs_output_cta_v2_10_a.national_best_bid_short_appendage.size
 
   end
 
-  local national_bbo_indicator = buffer(offset + 42, 1):string()
+  local national_bbo_indicator = buffer(offset + 36, 1):string()
 
   if national_bbo_indicator == "H" or national_bbo_indicator == "M" then
     index = index + siac_cqs_output_cta_v2_10_a.national_best_offer_short_appendage.size
 
   end
 
-  local national_bbo_indicator = buffer(offset + 42, 1):string()
+  local national_bbo_indicator = buffer(offset + 36, 1):string()
 
   if national_bbo_indicator == "T" then
     index = index + siac_cqs_output_cta_v2_10_a.national_best_bid_and_offer_short_appendage.size
@@ -3816,8 +3840,8 @@ siac_cqs_output_cta_v2_10_a.short_quote_message.fields = function(buffer, offset
   -- Participant Reference Number: Signed Long
   index, participant_reference_number = siac_cqs_output_cta_v2_10_a.participant_reference_number.dissect(buffer, index, packet, parent)
 
-  -- Security Symbol: Char[]
-  index, security_symbol = siac_cqs_output_cta_v2_10_a.security_symbol.dissect(buffer, index, packet, parent)
+  -- Security Symbol 5: Char[]
+  index, security_symbol_5 = siac_cqs_output_cta_v2_10_a.security_symbol_5.dissect(buffer, index, packet, parent)
 
   -- Bid Price Short: Short
   index, bid_price_short = siac_cqs_output_cta_v2_10_a.bid_price_short.dissect(buffer, index, packet, parent)

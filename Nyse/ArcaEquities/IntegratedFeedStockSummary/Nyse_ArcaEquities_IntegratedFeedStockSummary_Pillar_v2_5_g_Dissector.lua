@@ -87,11 +87,11 @@ omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.symbol_ind
 -- Nyse ArcaEquities IntegratedFeedStockSummary Pillar 2.5.g Generated Fields
 omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.message_index = ProtoField.new("Message Index", "nyse.arcaequities.integratedfeedstocksummary.pillar.v2.5.g.messageindex", ftypes.UINT16)
 omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nyse.arcaequities.integratedfeedstocksummary.pillar.v2.5.g.messagesequencenumber", ftypes.UINT64)
+omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaequities.integratedfeedstocksummary.pillar.v2.5.g.timestamp", ftypes.UINT64)
 omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.close_calculate = ProtoField.new("Close Calculate", "nyse.arcaequities.integratedfeedstocksummary.pillar.v2.5.g.closecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.high_price_calculate = ProtoField.new("High Price Calculate", "nyse.arcaequities.integratedfeedstocksummary.pillar.v2.5.g.highpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.low_price_calculate = ProtoField.new("Low Price Calculate", "nyse.arcaequities.integratedfeedstocksummary.pillar.v2.5.g.lowpricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.open_calculate = ProtoField.new("Open Calculate", "nyse.arcaequities.integratedfeedstocksummary.pillar.v2.5.g.opencalculate", ftypes.DOUBLE)
-omi_nyse_arcaequities_integratedfeedstocksummary_pillar_v2_5_g.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaequities.integratedfeedstocksummary.pillar.v2.5.g.timestamp", ftypes.UINT64)
 
 -----------------------------------------------------------------------
 -- Nyse ArcaEquities IntegratedFeedStockSummary Pillar 2.5.g Formatting

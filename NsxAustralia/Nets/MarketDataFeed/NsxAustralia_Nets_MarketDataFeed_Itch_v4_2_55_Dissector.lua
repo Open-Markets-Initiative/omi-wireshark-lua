@@ -4386,7 +4386,7 @@ end
 
 
 -- Connection role of the frame's sender
-nsxaustralia_nets_marketdatafeed_itch_v4_2_55.role = function(packet)
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.role = function(packet, buffer)
   if omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -4410,6 +4410,11 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet.fingerprint(buffer) and nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -4444,7 +4449,7 @@ function omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.dissector(buffer, pac
 
   -- Dissect protocol
   local protocol = parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55, buffer(), omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.description, "("..buffer:len().." Bytes)")
-  local role = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.role(packet)
+  local role = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.role(packet, buffer)
 
   if role == "initiator" then
     return nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet.dissect(buffer, packet, protocol)

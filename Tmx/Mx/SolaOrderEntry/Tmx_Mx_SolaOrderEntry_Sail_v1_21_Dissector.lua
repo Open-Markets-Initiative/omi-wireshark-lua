@@ -12532,7 +12532,7 @@ end
 
 
 -- Connection role of the frame's sender
-tmx_mx_solaorderentry_sail_v1_21.role = function(packet)
+tmx_mx_solaorderentry_sail_v1_21.role = function(packet, buffer)
   if omi_tmx_mx_solaorderentry_sail_v1_21.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -12556,6 +12556,11 @@ tmx_mx_solaorderentry_sail_v1_21.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not tmx_mx_solaorderentry_sail_v1_21.firm_packet.fingerprint(buffer) and tmx_mx_solaorderentry_sail_v1_21.exchange_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -12588,7 +12593,7 @@ function omi_tmx_mx_solaorderentry_sail_v1_21.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_tmx_mx_solaorderentry_sail_v1_21.name
 
-  local role = tmx_mx_solaorderentry_sail_v1_21.role(packet)
+  local role = tmx_mx_solaorderentry_sail_v1_21.role(packet, buffer)
   local dissect = tmx_mx_solaorderentry_sail_v1_21.exchange_packet.dissect
   if role == "initiator" then
     dissect = tmx_mx_solaorderentry_sail_v1_21.firm_packet.dissect

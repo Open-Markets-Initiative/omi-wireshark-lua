@@ -2971,7 +2971,7 @@ end
 
 
 -- Connection role of the frame's sender
-odx_odxsecuritytoken_pts_itch_v1_2.role = function(packet)
+odx_odxsecuritytoken_pts_itch_v1_2.role = function(packet, buffer)
   if omi_odx_odxsecuritytoken_pts_itch_v1_2.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -2995,6 +2995,11 @@ odx_odxsecuritytoken_pts_itch_v1_2.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not odx_odxsecuritytoken_pts_itch_v1_2.client_packet.fingerprint(buffer) and odx_odxsecuritytoken_pts_itch_v1_2.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -3029,7 +3034,7 @@ function omi_odx_odxsecuritytoken_pts_itch_v1_2.dissector(buffer, packet, parent
 
   -- Dissect protocol
   local protocol = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2, buffer(), omi_odx_odxsecuritytoken_pts_itch_v1_2.description, "("..buffer:len().." Bytes)")
-  local role = odx_odxsecuritytoken_pts_itch_v1_2.role(packet)
+  local role = odx_odxsecuritytoken_pts_itch_v1_2.role(packet, buffer)
 
   if role == "initiator" then
     return odx_odxsecuritytoken_pts_itch_v1_2.client_packet.dissect(buffer, packet, protocol)

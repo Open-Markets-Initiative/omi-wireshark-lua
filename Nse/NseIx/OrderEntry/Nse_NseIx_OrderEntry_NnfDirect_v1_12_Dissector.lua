@@ -492,6 +492,8 @@ omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.mkt_stats_data_index = ProtoFiel
 omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.ms_spd_leg_info_index = ProtoField.new("Ms Spd Leg Info Index", "nse.nseix.orderentry.nnfdirect.v1.12.msspdleginfoindex", ftypes.UINT16)
 omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.report_data_index = ProtoField.new("Report Data Index", "nse.nseix.orderentry.nnfdirect.v1.12.reportdataindex", ftypes.UINT16)
 omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.user_limits_index = ProtoField.new("User Limits Index", "nse.nseix.orderentry.nnfdirect.v1.12.userlimitsindex", ftypes.UINT16)
+omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.client_message_data_encrypted = ProtoField.new("Encrypted Client Message Data", "nse.nseix.orderentry.nnfdirect.v1.12.clientmessagedataencrypted", ftypes.BYTES, nil, nil, nil, "Client Message Data, not decrypted: the reader's Decrypt preference is off")
+omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.server_message_data_encrypted = ProtoField.new("Encrypted Server Message Data", "nse.nseix.orderentry.nnfdirect.v1.12.servermessagedataencrypted", ftypes.BYTES, nil, nil, nil, "Server Message Data, not decrypted: the reader's Decrypt preference is off")
 
 -- Nse NseIx OrderEntry NnfDirect 1.12 Expert Info
 nse_nseix_orderentry_nnfdirect_v1_12.experts = {}
@@ -519,6 +521,12 @@ nse_nseix_orderentry_nnfdirect_v1_12.zone_offset = 0
 
 -- Checksums are verified only where the reader asks
 nse_nseix_orderentry_nnfdirect_v1_12.verify_checksums = false
+
+-- The session is decrypted wherever the reader supplies its key, until the reader turns it off
+nse_nseix_orderentry_nnfdirect_v1_12.decrypt = true
+
+-- The file holding the key that decrypts the session, until the reader names one
+nse_nseix_orderentry_nnfdirect_v1_12.key_file = ""
 
 -- assumed connection role
 local role_enum = {
@@ -556,6 +564,9 @@ omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.zone_offset = Pref.string("Asia/K
 
 omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.verify_checksums = Pref.bool("Verify Checksums", false, "Compute each checksum the protocol carries and compare it with the one sent. Off by default: a capture taken on the sending host often holds checksums filled in after it was captured")
 
+omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.decrypt = Pref.bool("Decrypt (Aes 256 Gcm Stream)", true, "Decrypt the session's message data with Aes 256 Gcm Stream: Aes 256 in Gcm mode, one cipher running on through each direction of the connection, as the existing encryption does, with the key and initialisation vector the key file below holds. On by default, so naming the file is enough; turned off, the data is read as it stands")
+omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.key_file = Pref.string("Key File", "", "Path of a text file holding the values that decrypt the session, one per line as name: value. Cryptographic Key: 64 hex digits, or the 32 characters themselves (key). Cryptographic Iv: 32 hex digits, or the 16 characters themselves (initialisation vector). Read as each capture is read; the values are neither shown here nor saved with the preferences")
+
 -- Handle changed preferences
 function omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs_changed()
 
@@ -591,6 +602,12 @@ function omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs_changed()
   end
   if nse_nseix_orderentry_nnfdirect_v1_12.verify_checksums ~= omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.verify_checksums then
     nse_nseix_orderentry_nnfdirect_v1_12.verify_checksums = omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.verify_checksums
+  end
+  if nse_nseix_orderentry_nnfdirect_v1_12.decrypt ~= omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.decrypt then
+    nse_nseix_orderentry_nnfdirect_v1_12.decrypt = omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.decrypt
+  end
+  if nse_nseix_orderentry_nnfdirect_v1_12.key_file ~= omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.key_file then
+    nse_nseix_orderentry_nnfdirect_v1_12.key_file = omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.key_file
   end
 end
 
@@ -673,6 +690,89 @@ local function digest_md5(range, skip, length, zeroed)
   end
 
   return table.concat(spelled, " ")
+end
+-- Aes 256 Gcm stream decryption: each direction's position, the position each range was given, and the key file's values
+local aes256_gcm_streams = { next = {}, at = {}, secrets = {} }
+
+-- A name in the key file or a field identifier, spaces and case aside
+local function aes256_gcm_name(text)
+  return (text:lower():gsub("[^%w]", ""))
+end
+
+-- The key file's values by name: a line per value as name: value
+local function aes256_gcm_key_file(path)
+  local secrets = {}
+  if path == nil or path == "" then
+    return secrets
+  end
+  local file = io.open(path, "r")
+  if file == nil then
+    return secrets
+  end
+  for line in file:lines() do
+    local name, value = line:match("^%s*([^:=#]+)[:=]%s*(.-)\r?$")
+    if name ~= nil then
+      secrets[aes256_gcm_name(name)] = value
+    end
+  end
+  file:close()
+  return secrets
+end
+
+-- Forget every stream's positions and read the key file again, as a capture is read again
+local function aes256_gcm_stream_reset(path)
+  aes256_gcm_streams = { next = {}, at = {}, secrets = aes256_gcm_key_file(path) }
+end
+
+-- A key or vector from the key file: hex digits, or the characters themselves
+local function aes256_gcm_secret(name, size)
+  local text = aes256_gcm_streams.secrets[aes256_gcm_name(name)]
+  if text == nil or text == "" then
+    return nil
+  end
+  local digits = text:match("^%s*(%x+)%s*$")
+  if digits ~= nil and #digits == size * 2 then
+    return ByteArray.new(digits)
+  end
+  if #text == size then
+    return ByteArray.new(text, true)
+  end
+  return nil
+end
+
+-- Aes 256 Gcm stream decryption of a range, from its position in its direction's stream
+local function aes256_gcm_stream_decrypt(range, packet, enabled, key_name, iv_name)
+  if not enabled then
+    return nil
+  end
+
+  local key = aes256_gcm_secret(key_name, 32)
+  local iv = aes256_gcm_secret(iv_name, 16)
+
+  if key == nil or iv == nil or range:len() == 0 then
+    return range:tvb()
+  end
+
+  local flow = tostring(packet.src)..":"..packet.src_port..">"..tostring(packet.dst)..":"..packet.dst_port
+  local at = flow..":"..range:len()..":"..range(0, math.min(16, range:len())):bytes():tohex()
+  local position = aes256_gcm_streams.at[at]
+
+  if position == nil then
+    position = aes256_gcm_streams.next[flow] or 0
+    aes256_gcm_streams.at[at] = position
+    aes256_gcm_streams.next[flow] = position + range:len()
+  end
+
+  local skip = position % 16
+  local counter = ByteArray.new(iv:subset(0, 12):tohex()..string.format("%08X", (2 + position // 16) & 0xFFFFFFFF))
+
+  local cipher = GcryptCipher.open(GCRY_CIPHER_AES256, GCRY_CIPHER_MODE_CTR, 0)
+  cipher:setkey(key)
+  cipher:setctr(counter, 16)
+
+  local plain = cipher:decrypt(nil, ByteArray.new(string.rep("00", skip))..range:bytes())
+
+  return plain:subset(skip, range:len()):tvb("Decrypted Aes 256 Gcm Stream")
 end
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
@@ -1705,8 +1805,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.checksum.dissect = function(buffer, offset,
 
   -- Verified only where the reader asks: the Md5 of the bytes covered, its own left out
   if nse_nseix_orderentry_nnfdirect_v1_12.verify_checksums then
-    local start = offset
-    local computed = digest_md5(buffer(start, buffer:len() - start), offset - start, length, false)
+    local plain = aes256_gcm_stream_decrypt(buffer(offset + length, buffer:len() - offset - length), packet, nse_nseix_orderentry_nnfdirect_v1_12.decrypt, "cryptographickey", "cryptographiciv")
+    local computed = plain and digest_md5(plain(), 0, 0, false)
 
     if computed == nil then
       item:append_text(" [unverified]")
@@ -14211,8 +14311,32 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_session_packet.fields = function(buf
   -- Checksum: 16 Byte
   index, checksum = nse_nseix_orderentry_nnfdirect_v1_12.checksum.dissect(buffer, index, packet, parent)
 
-  -- Server Message Data: Struct of 2 fields
-  index, server_message_data = nse_nseix_orderentry_nnfdirect_v1_12.server_message_data.dissect(buffer, index, packet, parent)
+  local server_message_data_conversion = true
+
+  local server_message_data_source_buffer = buffer
+  local server_message_data_source_index = index
+  local server_message_data_encrypted = false
+  if server_message_data_conversion then
+    local decrypted = aes256_gcm_stream_decrypt(buffer(index, buffer:len() - index), packet, nse_nseix_orderentry_nnfdirect_v1_12.decrypt, "cryptographickey", "cryptographiciv")
+    if decrypted == nil then
+      server_message_data_encrypted = true
+      parent:add(omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.server_message_data_encrypted, buffer(index, buffer:len() - index))
+    else
+      buffer = decrypted
+      index = 0
+    end
+  end
+  if not server_message_data_encrypted then
+
+    -- Server Message Data: Struct of 2 fields
+    index, server_message_data = nse_nseix_orderentry_nnfdirect_v1_12.server_message_data.dissect(buffer, index, packet, parent)
+  end
+
+  -- Resume the original buffer after the converted Server Message Data
+  if server_message_data_conversion then
+    buffer = server_message_data_source_buffer
+    index = server_message_data_source_buffer:len()
+  end
 
   return index
 end
@@ -15882,8 +16006,32 @@ nse_nseix_orderentry_nnfdirect_v1_12.client_session_packet.fields = function(buf
   -- Checksum: 16 Byte
   index, checksum = nse_nseix_orderentry_nnfdirect_v1_12.checksum.dissect(buffer, index, packet, parent)
 
-  -- Client Message Data: Struct of 2 fields
-  index, client_message_data = nse_nseix_orderentry_nnfdirect_v1_12.client_message_data.dissect(buffer, index, packet, parent)
+  local client_message_data_conversion = true
+
+  local client_message_data_source_buffer = buffer
+  local client_message_data_source_index = index
+  local client_message_data_encrypted = false
+  if client_message_data_conversion then
+    local decrypted = aes256_gcm_stream_decrypt(buffer(index, buffer:len() - index), packet, nse_nseix_orderentry_nnfdirect_v1_12.decrypt, "cryptographickey", "cryptographiciv")
+    if decrypted == nil then
+      client_message_data_encrypted = true
+      parent:add(omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.client_message_data_encrypted, buffer(index, buffer:len() - index))
+    else
+      buffer = decrypted
+      index = 0
+    end
+  end
+  if not client_message_data_encrypted then
+
+    -- Client Message Data: Struct of 2 fields
+    index, client_message_data = nse_nseix_orderentry_nnfdirect_v1_12.client_message_data.dissect(buffer, index, packet, parent)
+  end
+
+  -- Resume the original buffer after the converted Client Message Data
+  if client_message_data_conversion then
+    buffer = client_message_data_source_buffer
+    index = client_message_data_source_buffer:len()
+  end
 
   return index
 end
@@ -16104,6 +16252,7 @@ end
 
 -- Initialize Dissector
 function omi_nse_nseix_orderentry_nnfdirect_v1_12.init()
+  aes256_gcm_stream_reset(nse_nseix_orderentry_nnfdirect_v1_12.key_file)
 end
 
 -- Connection roles for Nse NseIx OrderEntry NnfDirect 1.12: Client is the initiator, Server is the acceptor
@@ -16133,7 +16282,7 @@ end
 
 
 -- Connection role of the frame's sender
-nse_nseix_orderentry_nnfdirect_v1_12.role = function(packet)
+nse_nseix_orderentry_nnfdirect_v1_12.role = function(packet, buffer)
   if omi_nse_nseix_orderentry_nnfdirect_v1_12.prefs.assume_role == 1 then
     return "initiator"
   end
@@ -16157,6 +16306,11 @@ nse_nseix_orderentry_nnfdirect_v1_12.role = function(packet)
 
   if initiators[key] == nil then
     initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not nse_nseix_orderentry_nnfdirect_v1_12.client_packet.fingerprint(buffer) and nse_nseix_orderentry_nnfdirect_v1_12.server_packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
   end
 
   local sender_initiated = initiators[key] == sender
@@ -16191,7 +16345,7 @@ function omi_nse_nseix_orderentry_nnfdirect_v1_12.dissector(buffer, packet, pare
 
   -- Dissect protocol
   local protocol = parent:add(omi_nse_nseix_orderentry_nnfdirect_v1_12, buffer(), omi_nse_nseix_orderentry_nnfdirect_v1_12.description, "("..buffer:len().." Bytes)")
-  local role = nse_nseix_orderentry_nnfdirect_v1_12.role(packet)
+  local role = nse_nseix_orderentry_nnfdirect_v1_12.role(packet, buffer)
 
   if role == "initiator" then
     return nse_nseix_orderentry_nnfdirect_v1_12.client_packet.dissect(buffer, packet, protocol)
