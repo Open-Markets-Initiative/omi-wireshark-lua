@@ -2096,7 +2096,7 @@ nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_1.display = function(value)
     return "Time Stamp 1: No Value"
   end
   if value == UInt64(0x30303030, 0x30303030) then
-    return "Time Stamp 1: No Value"
+    return "Time Stamp 1: Zero Digits"
   end
 
   return "Time Stamp 1: "..value
@@ -2127,7 +2127,7 @@ nse_nsecom_dropcopy_nnfdirect_v1_5.time_stamp_2.display = function(value)
     return "Time Stamp 2: No Value"
   end
   if value == UInt64(0x30303030, 0x30303030) then
-    return "Time Stamp 2: No Value"
+    return "Time Stamp 2: Zero Digits"
   end
 
   return "Time Stamp 2: "..value

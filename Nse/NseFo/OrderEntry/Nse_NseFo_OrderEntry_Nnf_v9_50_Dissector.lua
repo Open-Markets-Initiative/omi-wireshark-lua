@@ -101,9 +101,12 @@ omi_nse_nsefo_orderentry_nnf_v9_50.fields.disclosed_vol_remaining_2 = ProtoField
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.disclosed_volume = ProtoField.new("Disclosed Volume", "nse.nsefo.orderentry.nnf.v9.50.disclosedvolume", ftypes.INT32, nil, nil, nil, "Quantity disclosed to the market")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.disclosed_volume_remaining = ProtoField.new("Disclosed Volume Remaining", "nse.nsefo.orderentry.nnf.v9.50.disclosedvolumeremaining", ftypes.INT32, nil, nil, nil, "Disclosed quantity still outstanding")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_header = ProtoField.new("Download Header", "nse.nsefo.orderentry.nnf.v9.50.downloadheader", ftypes.STRING, nil, nil, nil, "MESSAGE_HEADER of the downloaded message")
+omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_logon_payload = ProtoField.new("Download Logon Payload", "nse.nsefo.orderentry.nnf.v9.50.downloadlogonpayload", ftypes.BYTES, nil, nil, nil, "The rest of the host's sign on or sign off record, in a layout no structure states")
+omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_logon_record = ProtoField.new("Download Logon Record", "nse.nsefo.orderentry.nnf.v9.50.downloadlogonrecord", ftypes.STRING, nil, nil, nil, "Downloaded sign on or sign off response: the trader's User Id, then the host's record as it stands")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_payload = ProtoField.new("Download Payload", "nse.nsefo.orderentry.nnf.v9.50.downloadpayload", ftypes.BYTES, nil, nil, nil, "Downloaded record body, any transaction code, opaque")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_record_bytes = ProtoField.new("Download Record Bytes", "nse.nsefo.orderentry.nnf.v9.50.downloadrecordbytes", ftypes.STRING, nil, nil, nil, "Downloaded record body no structure reads, as it stands")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_reference_price = ProtoField.new("Download Reference Price", "nse.nsefo.orderentry.nnf.v9.50.downloadreferenceprice", ftypes.STRING, nil, nil, nil, "BCAST_CAS_REF_PRICE as a downloaded record keeps it, little endian")
+omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_user_id = ProtoField.new("Download User Id", "nse.nsefo.orderentry.nnf.v9.50.downloaduserid", ftypes.INT32, nil, nil, nil, "Id of the user signed on or off, little endian as the host keeps it")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.dynamic_cryptographic_iv = ProtoField.new("Dynamic Cryptographic Iv", "nse.nsefo.orderentry.nnf.v9.50.dynamiccryptographiciv", ftypes.INT64, nil, nil, nil, "Varying half of the initialisation vector")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.eligible_aon = ProtoField.new("Eligible Aon", "nse.nsefo.orderentry.nnf.v9.50.eligibleaon", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000, "Eligible for all or none orders")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.end_alpha_1 = ProtoField.new("End Alpha 1", "nse.nsefo.orderentry.nnf.v9.50.endalpha1", ftypes.STRING, nil, nil, nil, "End of the alpha range")
@@ -291,6 +294,7 @@ omi_nse_nsefo_orderentry_nnf_v9_50.fields.order_type_2 = ProtoField.new("Order T
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.order_val_limit = ProtoField.new("Order Val Limit", "nse.nsefo.orderentry.nnf.v9.50.ordervallimit", ftypes.DOUBLE, nil, nil, nil, "Maximum order value")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.org_scope = ProtoField.new("Org Scope", "nse.nsefo.orderentry.nnf.v9.50.orgscope", ftypes.STRING, nil, nil, nil, "Reserved for future use")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.original_volume = ProtoField.new("Original Volume", "nse.nsefo.orderentry.nnf.v9.50.originalvolume", ftypes.INT32, nil, nil, nil, "Original quantity of the order")
+omi_nse_nsefo_orderentry_nnf_v9_50.fields.outage_status = ProtoField.new("Outage Status", "nse.nsefo.orderentry.nnf.v9.50.outagestatus", ftypes.INT16, nil, nil, nil, "Whether the outage is starting or ending")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.pan = ProtoField.new("Pan", "nse.nsefo.orderentry.nnf.v9.50.pan", ftypes.STRING, nil, nil, nil, "Permanent account number")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.participant = ProtoField.new("Participant", "nse.nsefo.orderentry.nnf.v9.50.participant", ftypes.STRING, nil, nil, nil, "Participant the trade is for")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.participant_type = ProtoField.new("Participant Type", "nse.nsefo.orderentry.nnf.v9.50.participanttype", ftypes.STRING, nil, nil, nil, "Type of participant the order belongs to")
@@ -401,7 +405,6 @@ omi_nse_nsefo_orderentry_nnf_v9_50.fields.st_stock_eligible_indicators = ProtoFi
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.start = ProtoField.new("Start", "nse.nsefo.orderentry.nnf.v9.50.start", ftypes.INT32, nil, nil, nil, "Index at start")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.start_alpha_1 = ProtoField.new("Start Alpha 1", "nse.nsefo.orderentry.nnf.v9.50.startalpha1", ftypes.STRING, nil, nil, nil, "Start of the alpha range")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.static_cryptographic_iv = ProtoField.new("Static Cryptographic Iv", "nse.nsefo.orderentry.nnf.v9.50.staticcryptographiciv", ftypes.STRING, nil, nil, nil, "Fixed half of the initialisation vector")
-omi_nse_nsefo_orderentry_nnf_v9_50.fields.status = ProtoField.new("Status", "nse.nsefo.orderentry.nnf.v9.50.status", ftypes.INT16, nil, nil, nil, "Whether the outage is starting or ending")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.stpc = ProtoField.new("Stpc", "nse.nsefo.orderentry.nnf.v9.50.stpc", ftypes.UINT8, {[0]="Cancel Order Resulting In Self Trade By Exchange Default", [1]="Cancel Active Order Resulting In Self Trade"}, base.DEC, 0x10, "Self trade prevention check")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.stream_number = ProtoField.new("Stream Number", "nse.nsefo.orderentry.nnf.v9.50.streamnumber", ftypes.INT16, nil, nil, nil, "Impacted stream number, or zero when all streams are impacted")
 omi_nse_nsefo_orderentry_nnf_v9_50.fields.strike_price = ProtoField.new("Strike Price", "nse.nsefo.orderentry.nnf.v9.50.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Strike price of an option contract")
@@ -1027,7 +1030,6 @@ nse_nsefo_orderentry_nnf_v9_50.book_type.labels = {
   [5] = "Book Type: Odd Lot Order (5)",
   [6] = "Book Type: Spot Order (6)",
   [7] = "Book Type: Auction Order (7)",
-  [3] = "Book Type: Stop Loss Or Mit Order (3)",
 }
 
 nse_nsefo_orderentry_nnf_v9_50.book_type.display = function(value)
@@ -2351,6 +2353,25 @@ nse_nsefo_orderentry_nnf_v9_50.disclosed_volume_remaining.dissect = function(buf
   return offset + length, value
 end
 
+-- Download Logon Payload
+nse_nsefo_orderentry_nnf_v9_50.download_logon_payload = {}
+
+-- Display: Download Logon Payload
+nse_nsefo_orderentry_nnf_v9_50.download_logon_payload.display = function(value)
+  return "Download Logon Payload: "..value
+end
+
+-- Dissect runtime sized field: Download Logon Payload
+nse_nsefo_orderentry_nnf_v9_50.download_logon_payload.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
+  local value = range:bytes():tohex(false, " ")
+  local display = nse_nsefo_orderentry_nnf_v9_50.download_logon_payload.display(value, packet, parent, size)
+
+  parent:add(omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_logon_payload, range, range:raw(), display)
+
+  return offset + size, value
+end
+
 -- Download Payload
 nse_nsefo_orderentry_nnf_v9_50.download_payload = {}
 
@@ -2368,6 +2389,29 @@ nse_nsefo_orderentry_nnf_v9_50.download_payload.dissect = function(buffer, offse
   parent:add(omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_payload, range, range:raw(), display)
 
   return offset + size, value
+end
+
+-- Download User Id
+nse_nsefo_orderentry_nnf_v9_50.download_user_id = {}
+
+-- Size: Download User Id
+nse_nsefo_orderentry_nnf_v9_50.download_user_id.size = 4
+
+-- Display: Download User Id
+nse_nsefo_orderentry_nnf_v9_50.download_user_id.display = function(value)
+  return "Download User Id: "..value
+end
+
+-- Dissect: Download User Id
+nse_nsefo_orderentry_nnf_v9_50.download_user_id.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnf_v9_50.download_user_id.size
+  local range = buffer(offset, length)
+  local value = range:le_int()
+  local display = nse_nsefo_orderentry_nnf_v9_50.download_user_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_user_id, range, value, display)
+
+  return offset + length, value
 end
 
 -- Dynamic Cryptographic Iv
@@ -4489,7 +4533,7 @@ nse_nsefo_orderentry_nnf_v9_50.inner_time_stamp_1.display = function(value)
     return "Inner Time Stamp 1: No Value"
   end
   if value == UInt64(0x30303030, 0x30303030) then
-    return "Inner Time Stamp 1: No Value"
+    return "Inner Time Stamp 1: Zero Digits"
   end
 
   return "Inner Time Stamp 1: "..value
@@ -4520,7 +4564,7 @@ nse_nsefo_orderentry_nnf_v9_50.inner_time_stamp_2.display = function(value)
     return "Inner Time Stamp 2: No Value"
   end
   if value == UInt64(0x30303030, 0x30303030) then
-    return "Inner Time Stamp 2: No Value"
+    return "Inner Time Stamp 2: Zero Digits"
   end
 
   return "Inner Time Stamp 2: "..value
@@ -6721,6 +6765,34 @@ nse_nsefo_orderentry_nnf_v9_50.original_volume.dissect = function(buffer, offset
   return offset + length, value
 end
 
+-- Outage Status
+nse_nsefo_orderentry_nnf_v9_50.outage_status = {}
+
+-- Size: Outage Status
+nse_nsefo_orderentry_nnf_v9_50.outage_status.size = 2
+
+-- Display: Outage Status
+nse_nsefo_orderentry_nnf_v9_50.outage_status.labels = {
+  [0] = "Outage Status: End Of Outage (0)",
+  [1] = "Outage Status: Start Of Outage (1)",
+}
+
+nse_nsefo_orderentry_nnf_v9_50.outage_status.display = function(value)
+  return nse_nsefo_orderentry_nnf_v9_50.outage_status.labels[value] or "Outage Status: Unknown("..value..")"
+end
+
+-- Dissect: Outage Status
+nse_nsefo_orderentry_nnf_v9_50.outage_status.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsefo_orderentry_nnf_v9_50.outage_status.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsefo_orderentry_nnf_v9_50.outage_status.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsefo_orderentry_nnf_v9_50.fields.outage_status, range, value, display)
+
+  return offset + length, value
+end
+
 -- Pan
 nse_nsefo_orderentry_nnf_v9_50.pan = {}
 
@@ -7514,12 +7586,22 @@ nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price = {}
 nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price.size = 4
 
 -- Display: Reference Price Strike Price
-nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price.display = function(value)
+nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == -1 then
+    return "Reference Price Strike Price: No Value"
+  end
+
   return "Reference Price Strike Price: "..value
 end
 
 -- Translate: Reference Price Strike Price
 nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == -1 then
+    return 0/0
+  end
+
   return raw/100
 end
 
@@ -7529,7 +7611,7 @@ nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price.dissect = function(b
   local range = buffer(offset, length)
   local raw = range:le_int()
   local value = nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price.translate(raw)
-  local display = nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price.display(value, buffer, offset, packet, parent)
+  local display = nse_nsefo_orderentry_nnf_v9_50.reference_price_strike_price.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnf_v9_50.fields.reference_price_strike_price, range, value, display)
 
@@ -8765,40 +8847,6 @@ nse_nsefo_orderentry_nnf_v9_50.static_cryptographic_iv.dissect = function(buffer
   return offset + length, value
 end
 
--- Status
-nse_nsefo_orderentry_nnf_v9_50.status = {}
-
--- Size: Status
-nse_nsefo_orderentry_nnf_v9_50.status.size = 2
-
--- Display: Status
-nse_nsefo_orderentry_nnf_v9_50.status.labels = {
-  [1] = "Status: Pre Open (1)",
-  [2] = "Status: Open (2)",
-  [3] = "Status: Suspended (3)",
-  [4] = "Status: Pre Open Extended (4)",
-  [5] = "Status: Stock Open With Market (5)",
-  [6] = "Status: Price Discovery (6)",
-  [0] = "Status: End Of Outage (0)",
-  [1] = "Status: Start Of Outage (1)",
-}
-
-nse_nsefo_orderentry_nnf_v9_50.status.display = function(value)
-  return nse_nsefo_orderentry_nnf_v9_50.status.labels[value] or "Status: Unknown("..value..")"
-end
-
--- Dissect: Status
-nse_nsefo_orderentry_nnf_v9_50.status.dissect = function(buffer, offset, packet, parent)
-  local length = nse_nsefo_orderentry_nnf_v9_50.status.size
-  local range = buffer(offset, length)
-  local value = range:int()
-  local display = nse_nsefo_orderentry_nnf_v9_50.status.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_nse_nsefo_orderentry_nnf_v9_50.fields.status, range, value, display)
-
-  return offset + length, value
-end
-
 -- Stream Number
 nse_nsefo_orderentry_nnf_v9_50.stream_number = {}
 
@@ -9060,7 +9108,7 @@ nse_nsefo_orderentry_nnf_v9_50.time_stamp_1.display = function(value)
     return "Time Stamp 1: No Value"
   end
   if value == UInt64(0x30303030, 0x30303030) then
-    return "Time Stamp 1: No Value"
+    return "Time Stamp 1: Zero Digits"
   end
 
   return "Time Stamp 1: "..value
@@ -9091,7 +9139,7 @@ nse_nsefo_orderentry_nnf_v9_50.time_stamp_2.display = function(value)
     return "Time Stamp 2: No Value"
   end
   if value == UInt64(0x30303030, 0x30303030) then
-    return "Time Stamp 2: No Value"
+    return "Time Stamp 2: Zero Digits"
   end
 
   return "Time Stamp 2: "..value
@@ -11577,7 +11625,7 @@ nse_nsefo_orderentry_nnf_v9_50.contingency_broadcast_message = {}
 -- Size: Contingency Broadcast Message
 nse_nsefo_orderentry_nnf_v9_50.contingency_broadcast_message.size =
   nse_nsefo_orderentry_nnf_v9_50.stream_number.size + 
-  nse_nsefo_orderentry_nnf_v9_50.status.size + 
+  nse_nsefo_orderentry_nnf_v9_50.outage_status.size + 
   nse_nsefo_orderentry_nnf_v9_50.reserved_200.size
 
 -- Display: Contingency Broadcast Message
@@ -11592,8 +11640,8 @@ nse_nsefo_orderentry_nnf_v9_50.contingency_broadcast_message.fields = function(b
   -- Stream Number: SHORT
   index, stream_number = nse_nsefo_orderentry_nnf_v9_50.stream_number.dissect(buffer, index, packet, parent)
 
-  -- Status: SHORT
-  index, status = nse_nsefo_orderentry_nnf_v9_50.status.dissect(buffer, index, packet, parent)
+  -- Outage Status: SHORT
+  index, outage_status = nse_nsefo_orderentry_nnf_v9_50.outage_status.dissect(buffer, index, packet, parent)
 
   -- Reserved 200: CHAR
   if show.padding then
@@ -13867,6 +13915,59 @@ nse_nsefo_orderentry_nnf_v9_50.download_record_bytes.dissect = function(buffer, 
   end
 end
 
+-- Download Logon Record
+nse_nsefo_orderentry_nnf_v9_50.download_logon_record = {}
+
+-- Size: Download Logon Record
+nse_nsefo_orderentry_nnf_v9_50.download_logon_record.size = function(buffer, offset)
+  local index = 0
+
+  return buffer:len() - (offset + index)
+end
+
+-- Display: Download Logon Record
+nse_nsefo_orderentry_nnf_v9_50.download_logon_record.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Download Logon Record
+nse_nsefo_orderentry_nnf_v9_50.download_logon_record.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Download User Id: LONG
+  index, download_user_id = nse_nsefo_orderentry_nnf_v9_50.download_user_id.dissect(buffer, index, packet, parent)
+
+  -- Dependency for Download Logon Payload
+  local end_of_payload = buffer:len()
+
+  -- Download Logon Payload: 0 Byte
+  local message_index = 0
+  while index < end_of_payload do
+    message_index = message_index + 1
+    index, download_logon_payload = nse_nsefo_orderentry_nnf_v9_50.download_logon_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+  end
+
+  return index
+end
+
+-- Dissect: Download Logon Record
+nse_nsefo_orderentry_nnf_v9_50.download_logon_record.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnf_v9_50.fields.download_logon_record, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnf_v9_50.download_logon_record.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnf_v9_50.download_logon_record.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnf_v9_50.download_logon_record.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Reference Price Contract
 nse_nsefo_orderentry_nnf_v9_50.reference_price_contract = {}
 
@@ -14306,6 +14407,8 @@ nse_nsefo_orderentry_nnf_v9_50.download_record.dispatch = {
   [6531] = nse_nsefo_orderentry_nnf_v9_50.turnover_vct_messages_body.dissect,
   [6571] = nse_nsefo_orderentry_nnf_v9_50.turnover_vct_messages_body.dissect,
   [7338] = nse_nsefo_orderentry_nnf_v9_50.download_reference_price.dissect,
+  [2301] = nse_nsefo_orderentry_nnf_v9_50.download_logon_record.dissect,
+  [2321] = nse_nsefo_orderentry_nnf_v9_50.download_logon_record.dissect,
 }
 
 -- Dissect: Download Record
@@ -14334,7 +14437,7 @@ nse_nsefo_orderentry_nnf_v9_50.message_download_data.fields = function(buffer, o
   -- Dependency element: Inner Transaction Code
   local inner_transaction_code = buffer(offset - 40, 2):int()
 
-  -- Download Record: Runtime Type with 4 branches
+  -- Download Record: Runtime Type with 5 branches
   index = nse_nsefo_orderentry_nnf_v9_50.download_record.dissect(buffer, index, packet, parent, inner_transaction_code)
 
   return index
@@ -18072,6 +18175,16 @@ nse_nsefo_orderentry_nnf_v9_50.server_packet.fingerprint = function(buffer)
 
     -- Download Reference Price
     if inner_transaction_code == 7338 then
+      return true
+    end
+
+    -- Download Logon Record
+    if inner_transaction_code == 2301 then
+      return true
+    end
+
+    -- Download Logon Record
+    if inner_transaction_code == 2321 then
       return true
     end
 

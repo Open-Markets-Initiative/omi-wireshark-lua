@@ -183,14 +183,14 @@ omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_auct
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_exposition_message = ProtoField.new("Complex Order Exposition Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.complexorderexpositionmessage", ftypes.STRING, nil, nil, nil, "Complex Order Exposition")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_trade_cancel_message = ProtoField.new("Complex Order Trade Cancel Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.complexordertradecancelmessage", ftypes.STRING, nil, nil, nil, "Complex Order Trade Cancel")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.complex_order_trade_message = ProtoField.new("Complex Order Trade Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.complexordertrademessage", ftypes.STRING, nil, nil, nil, "Complex Order Trade")
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.end_of_transmission_message = ProtoField.new("End Of Transmission Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.endoftransmissionmessage", ftypes.BYTES)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.end_of_transmission_message = ProtoField.new("End Of Transmission Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.endoftransmissionmessage", ftypes.BYTES, nil, nil, nil, "This message will be sent to indicate that the day's transmission is complete.")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_message = ProtoField.new("Error Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.errormessage", ftypes.STRING, nil, nil, nil, "This message will be sent to indicate an error.")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.flex_option_instrument_message = ProtoField.new("Flex Option Instrument Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.flexoptioninstrumentmessage", ftypes.STRING, nil, nil, nil, "FLEX Option Instrument")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.heartbeatmessage", ftypes.STRING, nil, nil, nil, "The Heartbeat message is sent out if no messages are sent by BOX for more than one second after the broadcast has started.")
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.login_acknowledgement_message = ProtoField.new("Login Acknowledgement Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.loginacknowledgementmessage", ftypes.BYTES)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.login_acknowledgement_message = ProtoField.new("Login Acknowledgement Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.loginacknowledgementmessage", ftypes.BYTES, nil, nil, nil, "On successful login, BOX returns an acknowledgement to the Data Recipient.")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.login_message = ProtoField.new("Login Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.loginmessage", ftypes.STRING, nil, nil, nil, "This message is used by Data Recipients to login to the TCP Retransmission Service.")
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.logout_acknowledgement_message = ProtoField.new("Logout Acknowledgement Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.logoutacknowledgementmessage", ftypes.BYTES)
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.logout_message = ProtoField.new("Logout Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.logoutmessage", ftypes.BYTES)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.logout_acknowledgement_message = ProtoField.new("Logout Acknowledgement Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.logoutacknowledgementmessage", ftypes.BYTES, nil, nil, nil, "This message acknowledges the successful logout of Data Recipient from the TCP Retransmission Service.")
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.logout_message = ProtoField.new("Logout Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.logoutmessage", ftypes.BYTES, nil, nil, nil, "This message is used by Data Recipients to logout from the TCP Retransmission Service.")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.non_flex_option_instrument_message = ProtoField.new("Non Flex Option Instrument Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.nonflexoptioninstrumentmessage", ftypes.STRING, nil, nil, nil, "Non-FLEX Option Instrument")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_1_sided_quote_long_message = ProtoField.new("Option 1 Sided Quote Long Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.option1sidedquotelongmessage", ftypes.STRING, nil, nil, nil, "Option 1-Sided Quote Long")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_1_sided_quote_short_message = ProtoField.new("Option 1 Sided Quote Short Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.option1sidedquoteshortmessage", ftypes.STRING, nil, nil, nil, "Option 1-Sided Quote Short")
@@ -204,8 +204,8 @@ omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_opening_pri
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_request_for_quote_message = ProtoField.new("Option Request For Quote Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.optionrequestforquotemessage", ftypes.STRING, nil, nil, nil, "This message is sent out to Data Recipients to request a quote on a given Product ID.")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_trade_cancel_message = ProtoField.new("Option Trade Cancel Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.optiontradecancelmessage", ftypes.STRING, nil, nil, nil, "Option Trade Cancel")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_trade_message = ProtoField.new("Option Trade Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.optiontrademessage", ftypes.STRING, nil, nil, nil, "Option Trade")
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_begin_message = ProtoField.new("Retransmission Begin Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.retransmissionbeginmessage", ftypes.BYTES)
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_end_message = ProtoField.new("Retransmission End Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.retransmissionendmessage", ftypes.BYTES)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_begin_message = ProtoField.new("Retransmission Begin Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.retransmissionbeginmessage", ftypes.BYTES, nil, nil, nil, "This message is to inform Data Recipients about the beginning of a Retransmission.")
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_end_message = ProtoField.new("Retransmission End Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.retransmissionendmessage", ftypes.BYTES, nil, nil, nil, "This message is to inform Data Recipients about the End of a Retransmission.")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_line_status_message = ProtoField.new("Retransmission Line Status Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.retransmissionlinestatusmessage", ftypes.STRING, nil, nil, nil, "Indicates the last message number sent for each line of that trading slice.")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.retransmission_request_message = ProtoField.new("Retransmission Request Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.retransmissionrequestmessage", ftypes.STRING, nil, nil, nil, "This message is used by Data Recipient to request retransmission of messages by Retransmission Request Types.")
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trading_status_message = ProtoField.new("Trading Status Message", "box.boxoptions.binaryretransmission.boxbinary.v1.0.tradingstatusmessage", ftypes.STRING, nil, nil, nil, "The trading status of Options on a given Underlying.")
@@ -5639,6 +5639,23 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message.dissect = funct
   end
 end
 
+-- End Of Transmission Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.end_of_transmission_message = {}
+
+-- Display: End Of Transmission Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.end_of_transmission_message.display = function(packet, parent, length)
+  return "End Of Transmission Message"
+end
+
+
+-- Dissect: End Of Transmission Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.end_of_transmission_message.dissect = function(buffer, offset, packet, parent)
+  local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_of_transmission_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
 -- Heartbeat Message
 box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message = {}
 
@@ -5800,6 +5817,40 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_me
   end
 end
 
+-- Retransmission End Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_end_message = {}
+
+-- Display: Retransmission End Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_end_message.display = function(packet, parent, length)
+  return "Retransmission End Message"
+end
+
+
+-- Dissect: Retransmission End Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_end_message.dissect = function(buffer, offset, packet, parent)
+  local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_end_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Retransmission Begin Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_begin_message = {}
+
+-- Display: Retransmission Begin Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_begin_message.display = function(packet, parent, length)
+  return "Retransmission Begin Message"
+end
+
+
+-- Dissect: Retransmission Begin Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_begin_message.dissect = function(buffer, offset, packet, parent)
+  local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_begin_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
 -- Retransmission Request Message
 box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_message = {}
 
@@ -5856,6 +5907,57 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_messag
   end
 end
 
+-- Logout Acknowledgement Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_acknowledgement_message = {}
+
+-- Display: Logout Acknowledgement Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_acknowledgement_message.display = function(packet, parent, length)
+  return "Logout Acknowledgement Message"
+end
+
+
+-- Dissect: Logout Acknowledgement Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_acknowledgement_message.dissect = function(buffer, offset, packet, parent)
+  local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_acknowledgement_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Logout Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_message = {}
+
+-- Display: Logout Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_message.display = function(packet, parent, length)
+  return "Logout Message"
+end
+
+
+-- Dissect: Logout Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_message.dissect = function(buffer, offset, packet, parent)
+  local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Login Acknowledgement Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.login_acknowledgement_message = {}
+
+-- Display: Login Acknowledgement Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.login_acknowledgement_message.display = function(packet, parent, length)
+  return "Login Acknowledgement Message"
+end
+
+
+-- Dissect: Login Acknowledgement Message
+box_boxoptions_binaryretransmission_boxbinary_v1_0.login_acknowledgement_message.dissect = function(buffer, offset, packet, parent)
+  local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.login_acknowledgement_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
 -- Login Message
 box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message = {}
 
@@ -5903,147 +6005,50 @@ end
 -- Payload
 box_boxoptions_binaryretransmission_boxbinary_v1_0.payload = {}
 
+-- Dispatch: Payload
+box_boxoptions_binaryretransmission_boxbinary_v1_0.payload.dispatch = {
+  [1] = box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message.dissect,
+  [2] = box_boxoptions_binaryretransmission_boxbinary_v1_0.login_acknowledgement_message.dissect,
+  [3] = box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_message.dissect,
+  [4] = box_boxoptions_binaryretransmission_boxbinary_v1_0.logout_acknowledgement_message.dissect,
+  [5] = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_message.dissect,
+  [6] = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_begin_message.dissect,
+  [7] = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_end_message.dissect,
+  [8] = box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_message.dissect,
+  [9] = box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message.dissect,
+  [11] = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_of_transmission_message.dissect,
+  [12] = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message.dissect,
+  [20] = box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_message.dissect,
+  [21] = box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_message.dissect,
+  [25] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_message.dissect,
+  [26] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_message.dissect,
+  [58] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_opening_price_message.dissect,
+  [30] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_message.dissect,
+  [40] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_message.dissect,
+  [32] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_message.dissect,
+  [50] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_message.dissect,
+  [60] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_message.dissect,
+  [52] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_message.dissect,
+  [70] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_message.dissect,
+  [80] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_message.dissect,
+  [72] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_message.dissect,
+  [59] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_request_for_quote_message.dissect,
+  [90] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message.dissect,
+  [91] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message.dissect,
+  [95] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message.dissect,
+  [96] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_message.dissect,
+  [100] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message.dissect,
+  [101] = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message.dissect,
+  [105] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message.dissect,
+  [106] = box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_message.dissect,
+  [110] = box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message.dissect,
+}
+
 -- Dissect: Payload
 box_boxoptions_binaryretransmission_boxbinary_v1_0.payload.dissect = function(buffer, offset, packet, parent, message_type)
-  -- Dissect Login Message
-  if message_type == 1 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.login_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Login Acknowledgement Message
-  if message_type == 2 then
-    return offset
-  end
-  -- Dissect Logout Message
-  if message_type == 3 then
-    return offset
-  end
-  -- Dissect Logout Acknowledgement Message
-  if message_type == 4 then
-    return offset
-  end
-  -- Dissect Retransmission Request Message
-  if message_type == 5 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_request_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Retransmission Begin Message
-  if message_type == 6 then
-    return offset
-  end
-  -- Dissect Retransmission End Message
-  if message_type == 7 then
-    return offset
-  end
-  -- Dissect Retransmission Line Status Message
-  if message_type == 8 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.retransmission_line_status_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Heartbeat Message
-  if message_type == 9 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.heartbeat_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect End Of Transmission Message
-  if message_type == 11 then
-    return offset
-  end
-  -- Dissect Error Message
-  if message_type == 12 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.error_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Non Flex Option Instrument Message
-  if message_type == 20 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.non_flex_option_instrument_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Flex Option Instrument Message
-  if message_type == 21 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.flex_option_instrument_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex Non Flex Instrument Message
-  if message_type == 25 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_non_flex_instrument_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex Flex Instrument Message
-  if message_type == 26 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_flex_instrument_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option Opening Price Message
-  if message_type == 58 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_opening_price_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option Market Depth Long Message
-  if message_type == 30 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_long_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex Market Depth Long Message
-  if message_type == 40 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_market_depth_long_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option Market Depth Short Message
-  if message_type == 32 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_market_depth_short_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option 2 Sided Quote Long Message
-  if message_type == 50 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_long_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex 2 Sided Quote Long Message
-  if message_type == 60 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_2_sided_quote_long_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option 2 Sided Quote Short Message
-  if message_type == 52 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_2_sided_quote_short_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option 1 Sided Quote Long Message
-  if message_type == 70 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_long_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex 1 Sided Quote Long Message
-  if message_type == 80 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_1_sided_quote_long_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option 1 Sided Quote Short Message
-  if message_type == 72 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_1_sided_quote_short_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option Request For Quote Message
-  if message_type == 59 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_request_for_quote_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option Trade Message
-  if message_type == 90 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option Trade Cancel Message
-  if message_type == 91 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_trade_cancel_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex Order Trade Message
-  if message_type == 95 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex Order Trade Cancel Message
-  if message_type == 96 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_trade_cancel_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option Auction Message
-  if message_type == 100 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_auction_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Option Exposition Message
-  if message_type == 101 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.option_exposition_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex Order Auction Message
-  if message_type == 105 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_auction_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Complex Order Exposition Message
-  if message_type == 106 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.complex_order_exposition_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Trading Status Message
-  if message_type == 110 then
-    return box_boxoptions_binaryretransmission_boxbinary_v1_0.trading_status_message.dissect(buffer, offset, packet, parent)
+  local dissect = box_boxoptions_binaryretransmission_boxbinary_v1_0.payload.dispatch[message_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
   end
 
   return offset

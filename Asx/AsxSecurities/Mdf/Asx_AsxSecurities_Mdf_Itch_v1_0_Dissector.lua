@@ -205,7 +205,7 @@ omi_asx_asxsecurities_mdf_itch_v1_0.fields.packet_header = ProtoField.new("Packe
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.business_date_message = ProtoField.new("Business Date Message", "asx.asxsecurities.mdf.itch.v1.0.businessdatemessage", ftypes.STRING, nil, nil, nil, "Relays information on the current business date.")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.combination_order_book_leg_directory_message = ProtoField.new("Combination Order Book Leg Directory Message", "asx.asxsecurities.mdf.itch.v1.0.combinationorderbooklegdirectorymessage", ftypes.STRING, nil, nil, nil, "Provides a mapping between a combination order book and one of the combination leg order books.")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.corporate_action_entry_message = ProtoField.new("Corporate Action Entry Message", "asx.asxsecurities.mdf.itch.v1.0.corporateactionentrymessage", ftypes.STRING, nil, nil, nil, "Displays the entries of assigned Corporate Action Codes to Order Books.")
-omi_asx_asxsecurities_mdf_itch_v1_0.fields.end_of_recovery_message = ProtoField.new("End Of Recovery Message", "asx.asxsecurities.mdf.itch.v1.0.endofrecoverymessage", ftypes.BYTES)
+omi_asx_asxsecurities_mdf_itch_v1_0.fields.end_of_recovery_message = ProtoField.new("End Of Recovery Message", "asx.asxsecurities.mdf.itch.v1.0.endofrecoverymessage", ftypes.BYTES, nil, nil, nil, "Received when a recovery is done and it has reached the end.")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.end_of_snapshot_message = ProtoField.new("End Of Snapshot Message", "asx.asxsecurities.mdf.itch.v1.0.endofsnapshotmessage", ftypes.STRING, nil, nil, nil, "Returns the current MDF sequence number to be used when connecting to the MDF feed (Glimpse).")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.equilibrium_price_message = ProtoField.new("Equilibrium Price Message", "asx.asxsecurities.mdf.itch.v1.0.equilibriumpricemessage", ftypes.STRING, nil, nil, nil, "Used when auctions occur; provides the changes in equilibrium price.")
 omi_asx_asxsecurities_mdf_itch_v1_0.fields.exchange_directory_message = ProtoField.new("Exchange Directory Message", "asx.asxsecurities.mdf.itch.v1.0.exchangedirectorymessage", ftypes.STRING, nil, nil, nil, "Disseminated at the start of each trading day for all active Exchanges in the system.")
@@ -5873,6 +5873,23 @@ asx_asxsecurities_mdf_itch_v1_0.instrument_status_message.dissect = function(buf
   end
 end
 
+-- End Of Recovery Message
+asx_asxsecurities_mdf_itch_v1_0.end_of_recovery_message = {}
+
+-- Display: End Of Recovery Message
+asx_asxsecurities_mdf_itch_v1_0.end_of_recovery_message.display = function(packet, parent, length)
+  return "End Of Recovery Message"
+end
+
+
+-- Dissect: End Of Recovery Message
+asx_asxsecurities_mdf_itch_v1_0.end_of_recovery_message.dissect = function(buffer, offset, packet, parent)
+  local display = asx_asxsecurities_mdf_itch_v1_0.end_of_recovery_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
 -- Business Date Message
 asx_asxsecurities_mdf_itch_v1_0.business_date_message = {}
 
@@ -6735,99 +6752,38 @@ end
 -- Payload
 asx_asxsecurities_mdf_itch_v1_0.payload = {}
 
+-- Dispatch: Payload
+asx_asxsecurities_mdf_itch_v1_0.payload.dispatch = {
+  ["T"] = asx_asxsecurities_mdf_itch_v1_0.seconds_message.dissect,
+  ["R"] = asx_asxsecurities_mdf_itch_v1_0.order_book_directory_message.dissect,
+  ["e"] = asx_asxsecurities_mdf_itch_v1_0.exchange_directory_message.dissect,
+  ["m"] = asx_asxsecurities_mdf_itch_v1_0.market_directory_message.dissect,
+  ["M"] = asx_asxsecurities_mdf_itch_v1_0.combination_order_book_leg_directory_message.dissect,
+  ["L"] = asx_asxsecurities_mdf_itch_v1_0.tick_size_table_entry_message.dissect,
+  ["C"] = asx_asxsecurities_mdf_itch_v1_0.corporate_action_entry_message.dissect,
+  ["f"] = asx_asxsecurities_mdf_itch_v1_0.order_book_directory_extension_message.dissect,
+  ["S"] = asx_asxsecurities_mdf_itch_v1_0.system_event_message.dissect,
+  ["O"] = asx_asxsecurities_mdf_itch_v1_0.order_book_state_message.dissect,
+  ["B"] = asx_asxsecurities_mdf_itch_v1_0.business_date_message.dissect,
+  ["g"] = asx_asxsecurities_mdf_itch_v1_0.end_of_recovery_message.dissect,
+  ["t"] = asx_asxsecurities_mdf_itch_v1_0.instrument_status_message.dissect,
+  ["Z"] = asx_asxsecurities_mdf_itch_v1_0.equilibrium_price_message.dissect,
+  ["b"] = asx_asxsecurities_mdf_itch_v1_0.market_by_price_message.dissect,
+  ["I"] = asx_asxsecurities_mdf_itch_v1_0.trade_statistics_message.dissect,
+  ["Q"] = asx_asxsecurities_mdf_itch_v1_0.reference_price_message.dissect,
+  ["J"] = asx_asxsecurities_mdf_itch_v1_0.index_message.dissect,
+  ["h"] = asx_asxsecurities_mdf_itch_v1_0.open_interest_message.dissect,
+  ["i"] = asx_asxsecurities_mdf_itch_v1_0.trade_ticker_message.dissect,
+  ["k"] = asx_asxsecurities_mdf_itch_v1_0.price_limits_message.dissect,
+  ["N"] = asx_asxsecurities_mdf_itch_v1_0.market_announcement_message.dissect,
+  ["G"] = asx_asxsecurities_mdf_itch_v1_0.end_of_snapshot_message.dissect,
+}
+
 -- Dissect: Payload
 asx_asxsecurities_mdf_itch_v1_0.payload.dissect = function(buffer, offset, packet, parent, message_type)
-  -- Dissect Seconds Message
-  if message_type == "T" then
-    return asx_asxsecurities_mdf_itch_v1_0.seconds_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Order Book Directory Message
-  if message_type == "R" then
-    return asx_asxsecurities_mdf_itch_v1_0.order_book_directory_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Exchange Directory Message
-  if message_type == "e" then
-    return asx_asxsecurities_mdf_itch_v1_0.exchange_directory_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Market Directory Message
-  if message_type == "m" then
-    return asx_asxsecurities_mdf_itch_v1_0.market_directory_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Combination Order Book Leg Directory Message
-  if message_type == "M" then
-    return asx_asxsecurities_mdf_itch_v1_0.combination_order_book_leg_directory_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Tick Size Table Entry Message
-  if message_type == "L" then
-    return asx_asxsecurities_mdf_itch_v1_0.tick_size_table_entry_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Corporate Action Entry Message
-  if message_type == "C" then
-    return asx_asxsecurities_mdf_itch_v1_0.corporate_action_entry_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Order Book Directory Extension Message
-  if message_type == "f" then
-    return asx_asxsecurities_mdf_itch_v1_0.order_book_directory_extension_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect System Event Message
-  if message_type == "S" then
-    return asx_asxsecurities_mdf_itch_v1_0.system_event_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Order Book State Message
-  if message_type == "O" then
-    return asx_asxsecurities_mdf_itch_v1_0.order_book_state_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Business Date Message
-  if message_type == "B" then
-    return asx_asxsecurities_mdf_itch_v1_0.business_date_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect End Of Recovery Message
-  if message_type == "g" then
-    return offset
-  end
-  -- Dissect Instrument Status Message
-  if message_type == "t" then
-    return asx_asxsecurities_mdf_itch_v1_0.instrument_status_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Equilibrium Price Message
-  if message_type == "Z" then
-    return asx_asxsecurities_mdf_itch_v1_0.equilibrium_price_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Market By Price Message
-  if message_type == "b" then
-    return asx_asxsecurities_mdf_itch_v1_0.market_by_price_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Trade Statistics Message
-  if message_type == "I" then
-    return asx_asxsecurities_mdf_itch_v1_0.trade_statistics_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Reference Price Message
-  if message_type == "Q" then
-    return asx_asxsecurities_mdf_itch_v1_0.reference_price_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Index Message
-  if message_type == "J" then
-    return asx_asxsecurities_mdf_itch_v1_0.index_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Open Interest Message
-  if message_type == "h" then
-    return asx_asxsecurities_mdf_itch_v1_0.open_interest_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Trade Ticker Message
-  if message_type == "i" then
-    return asx_asxsecurities_mdf_itch_v1_0.trade_ticker_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Price Limits Message
-  if message_type == "k" then
-    return asx_asxsecurities_mdf_itch_v1_0.price_limits_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect Market Announcement Message
-  if message_type == "N" then
-    return asx_asxsecurities_mdf_itch_v1_0.market_announcement_message.dissect(buffer, offset, packet, parent)
-  end
-  -- Dissect End Of Snapshot Message
-  if message_type == "G" then
-    return asx_asxsecurities_mdf_itch_v1_0.end_of_snapshot_message.dissect(buffer, offset, packet, parent)
+  local dissect = asx_asxsecurities_mdf_itch_v1_0.payload.dispatch[message_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
   end
 
   return offset

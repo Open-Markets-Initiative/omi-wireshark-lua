@@ -8,7 +8,9 @@
 | Division | [Protocol][Omi.Txse.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Txse.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [TxseEquities][TxseEquities.Exchange] | [Bale][Txse.TxseEquities.Bale] | [Rake][Omi.Encoding.Rake] | [1.0][Txse.TxseEquities.Bale.Rake.v1.0.Dissector] | 6/12/2026 | 2401 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Bale.Rake.v1.0.Url] - [pdf][Txse.TxseEquities.Bale.Rake.v1.0.Pdf] |
+| [TxseEquities][TxseEquities.Exchange] | [Bale][Txse.TxseEquities.Bale] | [Rake][Omi.Encoding.Rake] | [1.1][Txse.TxseEquities.Bale.Rake.v1.1.Dissector] | 10/25/2026 | 2403 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Bale.Rake.v1.1.Url] - [pdf][Txse.TxseEquities.Bale.Rake.v1.1.Pdf] |
 | [TxseEquities][TxseEquities.Exchange] | [Feed][Txse.TxseEquities.Feed] | [Rake][Omi.Encoding.Rake] | [1.0][Txse.TxseEquities.Feed.Rake.v1.0.Dissector] | 6/12/2026 | 2832 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Feed.Rake.v1.0.Url] - [pdf][Txse.TxseEquities.Feed.Rake.v1.0.Pdf] |
+| [TxseEquities][TxseEquities.Exchange] | [Feed][Txse.TxseEquities.Feed] | [Rake][Omi.Encoding.Rake] | [1.1][Txse.TxseEquities.Feed.Rake.v1.1.Dissector] | 10/25/2026 | 2834 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Txse.TxseEquities.Feed.Rake.v1.1.Url] - [pdf][Txse.TxseEquities.Feed.Rake.v1.1.Pdf] |
 
 
 ### Order Entry
@@ -57,9 +59,15 @@
 [Txse.TxseEquities.Bale.Rake.v1.0.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Txse/TxseEquities/Bale/Txse_TxseEquities_Bale_Rake_v1_0_Dissector.lua "Txse TxseEquities Bale Rake v1.0 Wireshark Dissector"
 [Txse.TxseEquities.Bale.Rake.v1.0.Url]: https://www.txse.com "Texas Stock Exchange 1.0 Url"
 [Txse.TxseEquities.Bale.Rake.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Bale/Txse.TxseEquities.MarketData.Bale.v1.0.pdf "Texas Stock Exchange 1.0 Pdf"
+[Txse.TxseEquities.Bale.Rake.v1.1.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Txse/TxseEquities/Bale/Txse_TxseEquities_Bale_Rake_v1_1_Dissector.lua "Txse TxseEquities Bale Rake v1.1 Wireshark Dissector"
+[Txse.TxseEquities.Bale.Rake.v1.1.Url]: https://www.txse.com "Texas Stock Exchange 1.1 Url"
+[Txse.TxseEquities.Bale.Rake.v1.1.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Bale/Txse.TxseEquities.MarketData.Bale.v1.1.pdf "Texas Stock Exchange 1.1 Pdf"
 [Txse.TxseEquities.Feed.Rake.v1.0.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Txse/TxseEquities/Feed/Txse_TxseEquities_Feed_Rake_v1_0_Dissector.lua "Txse TxseEquities Feed Rake v1.0 Wireshark Dissector"
 [Txse.TxseEquities.Feed.Rake.v1.0.Url]: https://www.txse.com "Texas Stock Exchange 1.0 Url"
 [Txse.TxseEquities.Feed.Rake.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Feed/Txse.TxseEquities.MarketData.Feed.v1.0.pdf "Texas Stock Exchange 1.0 Pdf"
+[Txse.TxseEquities.Feed.Rake.v1.1.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Txse/TxseEquities/Feed/Txse_TxseEquities_Feed_Rake_v1_1_Dissector.lua "Txse TxseEquities Feed Rake v1.1 Wireshark Dissector"
+[Txse.TxseEquities.Feed.Rake.v1.1.Url]: https://www.txse.com "Texas Stock Exchange 1.1 Url"
+[Txse.TxseEquities.Feed.Rake.v1.1.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Feed/Txse.TxseEquities.MarketData.Feed.v1.1.pdf "Texas Stock Exchange 1.1 Pdf"
 [Txse.TxseEquities.Framing.Tcp.v1.0.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Txse/TxseEquities/Framing/Txse_TxseEquities_Framing_Tcp_v1_0_Dissector.lua "Txse TxseEquities Framing Tcp v1.0 Wireshark Dissector"
 [Txse.TxseEquities.Framing.Tcp.v1.0.Url]: https://www.txse.com "Texas Stock Exchange 1.0 Url"
 [Txse.TxseEquities.Framing.Tcp.v1.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Txse/Specifications/Common/Headers/Txse.TxseEquities.Rake.v1.0.pdf "Texas Stock Exchange 1.0 Pdf"
