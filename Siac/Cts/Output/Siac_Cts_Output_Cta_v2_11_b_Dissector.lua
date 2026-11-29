@@ -6663,8 +6663,8 @@ siac_cts_output_cta_v2_11_b.prior_day_trade_date_and_time.size =
 -- Display: Prior Day Trade Date and Time
 siac_cts_output_cta_v2_11_b.prior_day_trade_date_and_time.display = function(packet, parent, value)
   -- Check null value
-  if value == nil then
-    return "No Value"
+  if value == nil or value == UInt64(0) then
+    return "Not Applicable"
 
   end
 
@@ -6704,7 +6704,13 @@ siac_cts_output_cta_v2_11_b.prior_day_trade_date_and_time.dissect = function(buf
     -- protocol declares one per base and the preference picks between them
     local field = omi_siac_cts_output_cta_v2_11_b.fields.prior_day_trade_date_and_time_utc
     if siac_cts_output_cta_v2_11_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_11_b.fields.prior_day_trade_date_and_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    if seconds == 0 and nanoseconds == 0 then
+      -- Null: the field keeps its type, and the line says so instead
+      parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
+      parent:set_text("Prior Day Trade Date and Time: Not Applicable")
+    else
+      parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    end
     local index = siac_cts_output_cta_v2_11_b.prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -6929,8 +6935,8 @@ siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.size =
 -- Display: Original Prior Day Trade Date and Time
 siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.display = function(packet, parent, value)
   -- Check null value
-  if value == nil then
-    return "No Value"
+  if value == nil or value == UInt64(0) then
+    return "Not Applicable"
 
   end
 
@@ -6970,7 +6976,13 @@ siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.dissect = fun
     -- protocol declares one per base and the preference picks between them
     local field = omi_siac_cts_output_cta_v2_11_b.fields.original_prior_day_trade_date_and_time_utc
     if siac_cts_output_cta_v2_11_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_11_b.fields.original_prior_day_trade_date_and_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    if seconds == 0 and nanoseconds == 0 then
+      -- Null: the field keeps its type, and the line says so instead
+      parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
+      parent:set_text("Original Prior Day Trade Date and Time: Not Applicable")
+    else
+      parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    end
     local index = siac_cts_output_cta_v2_11_b.original_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
 
     return index, parent
@@ -6991,8 +7003,8 @@ siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.size =
 -- Display: Corrected Prior Day Trade Date and Time
 siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.display = function(packet, parent, value)
   -- Check null value
-  if value == nil then
-    return "No Value"
+  if value == nil or value == UInt64(0) then
+    return "Not Applicable"
 
   end
 
@@ -7032,7 +7044,13 @@ siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.dissect = fu
     -- protocol declares one per base and the preference picks between them
     local field = omi_siac_cts_output_cta_v2_11_b.fields.corrected_prior_day_trade_date_and_time_utc
     if siac_cts_output_cta_v2_11_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_11_b.fields.corrected_prior_day_trade_date_and_time end
-    parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    if seconds == 0 and nanoseconds == 0 then
+      -- Null: the field keeps its type, and the line says so instead
+      parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
+      parent:set_text("Corrected Prior Day Trade Date and Time: Not Applicable")
+    else
+      parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
+    end
     local index = siac_cts_output_cta_v2_11_b.corrected_prior_day_trade_date_and_time.fields(buffer, offset, packet, parent)
 
     return index, parent
