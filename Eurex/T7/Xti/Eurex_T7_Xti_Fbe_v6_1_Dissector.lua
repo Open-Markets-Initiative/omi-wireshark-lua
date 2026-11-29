@@ -620,6 +620,11 @@ eurex_t7_xti_fbe_v6_1.appl_beg_msg_id.size = 16
 
 -- Display: Appl Beg Msg Id
 eurex_t7_xti_fbe_v6_1.appl_beg_msg_id.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Appl Beg Msg Id: No Value"
+  end
+
   return "Appl Beg Msg Id: "..value
 end
 
@@ -671,6 +676,11 @@ eurex_t7_xti_fbe_v6_1.appl_end_msg_id.size = 16
 
 -- Display: Appl End Msg Id
 eurex_t7_xti_fbe_v6_1.appl_end_msg_id.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Appl End Msg Id: No Value"
+  end
+
   return "Appl End Msg Id: "..value
 end
 
@@ -797,6 +807,11 @@ eurex_t7_xti_fbe_v6_1.appl_msg_id.size = 16
 
 -- Display: Appl Msg Id
 eurex_t7_xti_fbe_v6_1.appl_msg_id.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Appl Msg Id: No Value"
+  end
+
   return "Appl Msg Id: "..value
 end
 
@@ -2673,6 +2688,11 @@ eurex_t7_xti_fbe_v6_1.last_entity_processed.size = 16
 
 -- Display: Last Entity Processed
 eurex_t7_xti_fbe_v6_1.last_entity_processed.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Last Entity Processed: No Value"
+  end
+
   return "Last Entity Processed: "..value
 end
 
@@ -5749,6 +5769,11 @@ eurex_t7_xti_fbe_v6_1.ref_appl_last_msg_id.size = 16
 
 -- Display: Ref Appl Last Msg Id
 eurex_t7_xti_fbe_v6_1.ref_appl_last_msg_id.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Ref Appl Last Msg Id: No Value"
+  end
+
   return "Ref Appl Last Msg Id: "..value
 end
 
@@ -9134,7 +9159,7 @@ eurex_t7_xti_fbe_v6_1.rbc_header_me_comp.fields = function(buffer, offset, packe
   -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
   index, partition_id = eurex_t7_xti_fbe_v6_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Msg Id: 16 Byte
+  -- Appl Msg Id: 16 Byte Nullable
   index, appl_msg_id = eurex_t7_xti_fbe_v6_1.appl_msg_id.dissect(buffer, index, packet, parent)
 
   -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
@@ -9321,7 +9346,7 @@ eurex_t7_xti_fbe_v6_1.trading_session_status_broadcast.fields = function(buffer,
   -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
   index, trad_ses_event = eurex_t7_xti_fbe_v6_1.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Msg Id: 16 Byte
+  -- Ref Appl Last Msg Id: 16 Byte Nullable
   index, ref_appl_last_msg_id = eurex_t7_xti_fbe_v6_1.ref_appl_last_msg_id.dissect(buffer, index, packet, parent)
 
   -- Pad7: 7 Byte
@@ -10156,10 +10181,10 @@ eurex_t7_xti_fbe_v6_1.retransmit_me_message_response.fields = function(buffer, o
   -- Appl Total Message Count: 2 Byte Unsigned Fixed Width Integer Nullable
   index, appl_total_message_count = eurex_t7_xti_fbe_v6_1.appl_total_message_count.dissect(buffer, index, packet, parent)
 
-  -- Appl End Msg Id: 16 Byte
+  -- Appl End Msg Id: 16 Byte Nullable
   index, appl_end_msg_id = eurex_t7_xti_fbe_v6_1.appl_end_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Msg Id: 16 Byte
+  -- Ref Appl Last Msg Id: 16 Byte Nullable
   index, ref_appl_last_msg_id = eurex_t7_xti_fbe_v6_1.ref_appl_last_msg_id.dissect(buffer, index, packet, parent)
 
   -- Pad6: 6 Byte
@@ -11171,7 +11196,7 @@ eurex_t7_xti_fbe_v6_1.response_header_me_comp.fields = function(buffer, offset, 
   -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
   index, appl_id = eurex_t7_xti_fbe_v6_1.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Msg Id: 16 Byte
+  -- Appl Msg Id: 16 Byte Nullable
   index, appl_msg_id = eurex_t7_xti_fbe_v6_1.appl_msg_id.dissect(buffer, index, packet, parent)
 
   -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
@@ -12671,7 +12696,7 @@ eurex_t7_xti_fbe_v6_1.inquire_user_response.fields = function(buffer, offset, pa
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_xti_fbe_v6_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Entity Processed: 16 Byte
+  -- Last Entity Processed: 16 Byte Nullable
   index, last_entity_processed = eurex_t7_xti_fbe_v6_1.last_entity_processed.dissect(buffer, index, packet, parent)
 
   -- No Party Details: 2 Byte Unsigned Fixed Width Integer Nullable
@@ -12946,7 +12971,7 @@ eurex_t7_xti_fbe_v6_1.inquire_enrichment_rule_id_list_response.fields = function
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_xti_fbe_v6_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Entity Processed: 16 Byte
+  -- Last Entity Processed: 16 Byte Nullable
   index, last_entity_processed = eurex_t7_xti_fbe_v6_1.last_entity_processed.dissect(buffer, index, packet, parent)
 
   -- No Enrichment Rules: 2 Byte Unsigned Fixed Width Integer Nullable
@@ -15417,10 +15442,10 @@ eurex_t7_xti_fbe_v6_1.retransmit_me_message_request.fields = function(buffer, of
   -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
   index, ref_appl_id = eurex_t7_xti_fbe_v6_1.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Beg Msg Id: 16 Byte
+  -- Appl Beg Msg Id: 16 Byte Nullable
   index, appl_beg_msg_id = eurex_t7_xti_fbe_v6_1.appl_beg_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Appl End Msg Id: 16 Byte
+  -- Appl End Msg Id: 16 Byte Nullable
   index, appl_end_msg_id = eurex_t7_xti_fbe_v6_1.appl_end_msg_id.dissect(buffer, index, packet, parent)
 
   -- Pad1: 1 Byte
@@ -16627,7 +16652,7 @@ eurex_t7_xti_fbe_v6_1.inquire_user_request.fields = function(buffer, offset, pac
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_xti_fbe_v6_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Entity Processed: 16 Byte
+  -- Last Entity Processed: 16 Byte Nullable
   index, last_entity_processed = eurex_t7_xti_fbe_v6_1.last_entity_processed.dissect(buffer, index, packet, parent)
 
   return index
@@ -16750,7 +16775,7 @@ eurex_t7_xti_fbe_v6_1.inquire_enrichment_rule_id_list_request.fields = function(
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_xti_fbe_v6_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Entity Processed: 16 Byte
+  -- Last Entity Processed: 16 Byte Nullable
   index, last_entity_processed = eurex_t7_xti_fbe_v6_1.last_entity_processed.dissect(buffer, index, packet, parent)
 
   return index
