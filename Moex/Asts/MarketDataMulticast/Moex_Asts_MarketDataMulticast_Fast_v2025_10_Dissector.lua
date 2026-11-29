@@ -160,39 +160,39 @@ omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.low_limit = ProtoField.ne
 omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.num_of_days_to_maturity = ProtoField.new("Num Of Days To Maturity", "moex.asts.marketdatamulticast.fast.v2025.10.numofdaystomaturity", ftypes.INT32)
 
 -- Moex Asts MarketDataMulticast Fast 2025.10 Messages
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.a = ProtoField.new("A Message", "moex.asts.marketdatamulticast.fast.v2025.10.a", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields._5 = ProtoField.new("5 Message", "moex.asts.marketdatamulticast.fast.v2025.10.5", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.w_generic = ProtoField.new("W- Generic Message", "moex.asts.marketdatamulticast.fast.v2025.10.wgeneric", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.w_generic_group_md_entries = ProtoField.new("W- Generic Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.wgenericgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.x_generic = ProtoField.new("X- Generic Message", "moex.asts.marketdatamulticast.fast.v2025.10.xgeneric", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.x_generic_group_md_entries = ProtoField.new("X- Generic Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.xgenericgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wolsfond = ProtoField.new("W-OLS-FOND Message", "moex.asts.marketdatamulticast.fast.v2025.10.wolsfond", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wolsfond_group_md_entries = ProtoField.new("W-OLS-FOND Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.wolsfondgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wolscurr = ProtoField.new("W-OLS-CURR Message", "moex.asts.marketdatamulticast.fast.v2025.10.wolscurr", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wolscurr_group_md_entries = ProtoField.new("W-OLS-CURR Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.wolscurrgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wtlsfond = ProtoField.new("W-TLS-FOND Message", "moex.asts.marketdatamulticast.fast.v2025.10.wtlsfond", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wtlsfond_group_md_entries = ProtoField.new("W-TLS-FOND Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.wtlsfondgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wtlscurr = ProtoField.new("W-TLS-CURR Message", "moex.asts.marketdatamulticast.fast.v2025.10.wtlscurr", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wtlscurr_group_md_entries = ProtoField.new("W-TLS-CURR Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.wtlscurrgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xmsrfond = ProtoField.new("X-MSR-FOND Message", "moex.asts.marketdatamulticast.fast.v2025.10.xmsrfond", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xmsrfond_group_md_entries = ProtoField.new("X-MSR-FOND Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.xmsrfondgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xmsrcurr = ProtoField.new("X-MSR-CURR Message", "moex.asts.marketdatamulticast.fast.v2025.10.xmsrcurr", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xmsrcurr_group_md_entries = ProtoField.new("X-MSR-CURR Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.xmsrcurrgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xolrfond = ProtoField.new("X-OLR-FOND Message", "moex.asts.marketdatamulticast.fast.v2025.10.xolrfond", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xolrfond_group_md_entries = ProtoField.new("X-OLR-FOND Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.xolrfondgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xolrcurr = ProtoField.new("X-OLR-CURR Message", "moex.asts.marketdatamulticast.fast.v2025.10.xolrcurr", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xolrcurr_group_md_entries = ProtoField.new("X-OLR-CURR Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.xolrcurrgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xtlrfond = ProtoField.new("X-TLR-FOND Message", "moex.asts.marketdatamulticast.fast.v2025.10.xtlrfond", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xtlrfond_group_md_entries = ProtoField.new("X-TLR-FOND Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.xtlrfondgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xtlrcurr = ProtoField.new("X-TLR-CURR Message", "moex.asts.marketdatamulticast.fast.v2025.10.xtlrcurr", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xtlrcurr_group_md_entries = ProtoField.new("X-TLR-CURR Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.xtlrcurrgroupmdentries", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.d = ProtoField.new("D Message", "moex.asts.marketdatamulticast.fast.v2025.10.d", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.logon = ProtoField.new("Logon Message", "moex.asts.marketdatamulticast.fast.v2025.10.logon", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.logout = ProtoField.new("Logout Message", "moex.asts.marketdatamulticast.fast.v2025.10.logout", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_generic = ProtoField.new("Market Data Snapshot Full Refresh Generic Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshgeneric", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_generic_group_md_entries = ProtoField.new("Market Data Snapshot Full Refresh Generic Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshgenericgroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_generic = ProtoField.new("Market Data Incremental Refresh Generic Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshgeneric", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_generic_group_md_entries = ProtoField.new("Market Data Incremental Refresh Generic Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshgenericgroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_orders_list_equities = ProtoField.new("Market Data Snapshot Full Refresh Orders List Equities Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshorderslistequities", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_orders_list_equities_group_md_entries = ProtoField.new("Market Data Snapshot Full Refresh Orders List Equities Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshorderslistequitiesgroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_orders_list_currency = ProtoField.new("Market Data Snapshot Full Refresh Orders List Currency Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshorderslistcurrency", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_orders_list_currency_group_md_entries = ProtoField.new("Market Data Snapshot Full Refresh Orders List Currency Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshorderslistcurrencygroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_trades_list_equities = ProtoField.new("Market Data Snapshot Full Refresh Trades List Equities Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshtradeslistequities", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_trades_list_equities_group_md_entries = ProtoField.new("Market Data Snapshot Full Refresh Trades List Equities Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshtradeslistequitiesgroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_trades_list_currency = ProtoField.new("Market Data Snapshot Full Refresh Trades List Currency Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshtradeslistcurrency", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_trades_list_currency_group_md_entries = ProtoField.new("Market Data Snapshot Full Refresh Trades List Currency Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdatasnapshotfullrefreshtradeslistcurrencygroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_market_statistics_equities = ProtoField.new("Market Data Incremental Refresh Market Statistics Equities Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshmarketstatisticsequities", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_market_statistics_equities_group_md_entries = ProtoField.new("Market Data Incremental Refresh Market Statistics Equities Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshmarketstatisticsequitiesgroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_market_statistics_currency = ProtoField.new("Market Data Incremental Refresh Market Statistics Currency Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshmarketstatisticscurrency", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_market_statistics_currency_group_md_entries = ProtoField.new("Market Data Incremental Refresh Market Statistics Currency Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshmarketstatisticscurrencygroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_orders_list_equities = ProtoField.new("Market Data Incremental Refresh Orders List Equities Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshorderslistequities", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_orders_list_equities_group_md_entries = ProtoField.new("Market Data Incremental Refresh Orders List Equities Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshorderslistequitiesgroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_orders_list_currency = ProtoField.new("Market Data Incremental Refresh Orders List Currency Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshorderslistcurrency", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_orders_list_currency_group_md_entries = ProtoField.new("Market Data Incremental Refresh Orders List Currency Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshorderslistcurrencygroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_trades_list_equities = ProtoField.new("Market Data Incremental Refresh Trades List Equities Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshtradeslistequities", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_trades_list_equities_group_md_entries = ProtoField.new("Market Data Incremental Refresh Trades List Equities Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshtradeslistequitiesgroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_trades_list_currency = ProtoField.new("Market Data Incremental Refresh Trades List Currency Message", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshtradeslistcurrency", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_trades_list_currency_group_md_entries = ProtoField.new("Market Data Incremental Refresh Trades List Currency Group MD Entries", "moex.asts.marketdatamulticast.fast.v2025.10.marketdataincrementalrefreshtradeslistcurrencygroupmdentries", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.security_definition = ProtoField.new("Security Definition Message", "moex.asts.marketdatamulticast.fast.v2025.10.securitydefinition", ftypes.NONE)
 omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.group_instr_attrib = ProtoField.new("Group Instr Attrib", "moex.asts.marketdatamulticast.fast.v2025.10.groupinstrattrib", ftypes.NONE)
 omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_segment_grp = ProtoField.new("Market Segment Grp", "moex.asts.marketdatamulticast.fast.v2025.10.marketsegmentgrp", ftypes.NONE)
 omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.trading_session_rules_grp = ProtoField.new("Trading Session Rules Grp", "moex.asts.marketdatamulticast.fast.v2025.10.tradingsessionrulesgrp", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.f = ProtoField.new("F Message", "moex.asts.marketdatamulticast.fast.v2025.10.f", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.h = ProtoField.new("H Message", "moex.asts.marketdatamulticast.fast.v2025.10.h", ftypes.NONE)
-omi_moex_asts_marketdatamulticast_fast_v2025_10.fields._0 = ProtoField.new("0 Message", "moex.asts.marketdatamulticast.fast.v2025.10.0", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.security_status = ProtoField.new("Security Status Message", "moex.asts.marketdatamulticast.fast.v2025.10.securitystatus", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.trading_session_status = ProtoField.new("Trading Session Status Message", "moex.asts.marketdatamulticast.fast.v2025.10.tradingsessionstatus", ftypes.NONE)
+omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.heartbeat = ProtoField.new("Heartbeat Message", "moex.asts.marketdatamulticast.fast.v2025.10.heartbeat", ftypes.NONE)
 
 -----------------------------------------------------------------------
 -- Protocol Functions
@@ -6362,13 +6362,13 @@ end
 -- Dissect Moex Asts MarketDataMulticast Fast 2025.10
 -----------------------------------------------------------------------
 
--- 0 Message
-moex_asts_marketdatamulticast_fast_v2025_10._0 = {}
+-- Heartbeat Message
+moex_asts_marketdatamulticast_fast_v2025_10.heartbeat = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10._0.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields._0
+moex_asts_marketdatamulticast_fast_v2025_10.heartbeat.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.heartbeat
 
--- Dissect Fields: 0 Message
-moex_asts_marketdatamulticast_fast_v2025_10._0.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Heartbeat Message
+moex_asts_marketdatamulticast_fast_v2025_10.heartbeat.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -6390,23 +6390,23 @@ moex_asts_marketdatamulticast_fast_v2025_10._0.fields = function(buffer, offset,
   return index
 end
 
--- Dissect: 0 Message
-moex_asts_marketdatamulticast_fast_v2025_10._0.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Heartbeat Message
+moex_asts_marketdatamulticast_fast_v2025_10.heartbeat.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10._0.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.heartbeat.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- H Message
-moex_asts_marketdatamulticast_fast_v2025_10.h = {}
+-- Trading Session Status Message
+moex_asts_marketdatamulticast_fast_v2025_10.trading_session_status = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.h.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.h
+moex_asts_marketdatamulticast_fast_v2025_10.trading_session_status.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.trading_session_status
 
--- Dissect Fields: H Message
-moex_asts_marketdatamulticast_fast_v2025_10.h.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Trading Session Status Message
+moex_asts_marketdatamulticast_fast_v2025_10.trading_session_status.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -6440,23 +6440,23 @@ moex_asts_marketdatamulticast_fast_v2025_10.h.fields = function(buffer, offset, 
   return index
 end
 
--- Dissect: H Message
-moex_asts_marketdatamulticast_fast_v2025_10.h.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Trading Session Status Message
+moex_asts_marketdatamulticast_fast_v2025_10.trading_session_status.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.h.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.trading_session_status.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- F Message
-moex_asts_marketdatamulticast_fast_v2025_10.f = {}
+-- Security Status Message
+moex_asts_marketdatamulticast_fast_v2025_10.security_status = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.f.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.f
+moex_asts_marketdatamulticast_fast_v2025_10.security_status.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.security_status
 
--- Dissect Fields: F Message
-moex_asts_marketdatamulticast_fast_v2025_10.f.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Security Status Message
+moex_asts_marketdatamulticast_fast_v2025_10.security_status.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -6496,12 +6496,12 @@ moex_asts_marketdatamulticast_fast_v2025_10.f.fields = function(buffer, offset, 
   return index
 end
 
--- Dissect: F Message
-moex_asts_marketdatamulticast_fast_v2025_10.f.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Security Status Message
+moex_asts_marketdatamulticast_fast_v2025_10.security_status.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.f.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.security_status.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
@@ -6620,17 +6620,17 @@ moex_asts_marketdatamulticast_fast_v2025_10.group_instr_attrib.dissect = functio
   return index
 end
 
--- D Message
-moex_asts_marketdatamulticast_fast_v2025_10.d = {}
+-- Security Definition Message
+moex_asts_marketdatamulticast_fast_v2025_10.security_definition = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.d.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.d
-moex_asts_marketdatamulticast_fast_v2025_10.d.presence = {
+moex_asts_marketdatamulticast_fast_v2025_10.security_definition.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.security_definition
+moex_asts_marketdatamulticast_fast_v2025_10.security_definition.presence = {
   [2] = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.presence_msg_seq_num,
   [3] = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.presence_message_encoding,
 }
 
--- Dissect Fields: D Message
-moex_asts_marketdatamulticast_fast_v2025_10.d.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Security Definition Message
+moex_asts_marketdatamulticast_fast_v2025_10.security_definition.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -6820,21 +6820,21 @@ moex_asts_marketdatamulticast_fast_v2025_10.d.fields = function(buffer, offset, 
   return index
 end
 
--- Dissect: D Message
-moex_asts_marketdatamulticast_fast_v2025_10.d.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Security Definition Message
+moex_asts_marketdatamulticast_fast_v2025_10.security_definition.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.d.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.security_definition.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- X-TLR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr_group_md_entries = {}
+-- Market Data Incremental Refresh Trades List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency_group_md_entries = {}
 
--- Dissect Fields: X-TLR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Trades List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -6913,9 +6913,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr_group_md_entries.fields = f
   return index
 end
 
--- Dissect: X-TLR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xtlrcurr_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Incremental Refresh Trades List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_trades_list_currency_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -6923,19 +6923,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr_group_md_entries.dissect = 
     subtree:append_text(" "..iteration)
   end
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- X-TLR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr = {}
+-- Market Data Incremental Refresh Trades List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xtlrcurr
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_trades_list_currency
 
--- Dissect Fields: X-TLR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Trades List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -6962,28 +6962,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for xtlrcurr_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, xtlrcurr_group_md_entries_index)
+  for market_data_incremental_refresh_trades_list_currency_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_incremental_refresh_trades_list_currency_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: X-TLR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Incremental Refresh Trades List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- X-TLR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond_group_md_entries = {}
+-- Market Data Incremental Refresh Trades List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities_group_md_entries = {}
 
--- Dissect Fields: X-TLR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Trades List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7077,9 +7077,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond_group_md_entries.fields = f
   return index
 end
 
--- Dissect: X-TLR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xtlrfond_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Incremental Refresh Trades List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_trades_list_equities_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -7093,19 +7093,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond_group_md_entries.dissect = 
   presence_map = entry_map
   base = 1
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- X-TLR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond = {}
+-- Market Data Incremental Refresh Trades List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xtlrfond
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_trades_list_equities
 
--- Dissect Fields: X-TLR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Trades List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7132,28 +7132,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for xtlrfond_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, xtlrfond_group_md_entries_index)
+  for market_data_incremental_refresh_trades_list_equities_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_incremental_refresh_trades_list_equities_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: X-TLR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Incremental Refresh Trades List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- X-OLR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr_group_md_entries = {}
+-- Market Data Incremental Refresh Orders List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency_group_md_entries = {}
 
--- Dissect Fields: X-OLR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Orders List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7205,9 +7205,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr_group_md_entries.fields = f
   return index
 end
 
--- Dissect: X-OLR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xolrcurr_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Incremental Refresh Orders List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_orders_list_currency_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -7221,19 +7221,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr_group_md_entries.dissect = 
   presence_map = entry_map
   base = 1
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- X-OLR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr = {}
+-- Market Data Incremental Refresh Orders List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xolrcurr
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_orders_list_currency
 
--- Dissect Fields: X-OLR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Orders List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7260,28 +7260,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for xolrcurr_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, xolrcurr_group_md_entries_index)
+  for market_data_incremental_refresh_orders_list_currency_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_incremental_refresh_orders_list_currency_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: X-OLR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Incremental Refresh Orders List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- X-OLR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xolrfond_group_md_entries = {}
+-- Market Data Incremental Refresh Orders List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities_group_md_entries = {}
 
--- Dissect Fields: X-OLR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xolrfond_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Orders List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7348,9 +7348,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.xolrfond_group_md_entries.fields = f
   return index
 end
 
--- Dissect: X-OLR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xolrfond_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xolrfond_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Incremental Refresh Orders List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_orders_list_equities_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -7364,19 +7364,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.xolrfond_group_md_entries.dissect = 
   presence_map = entry_map
   base = 1
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xolrfond_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- X-OLR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xolrfond = {}
+-- Market Data Incremental Refresh Orders List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.xolrfond.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xolrfond
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_orders_list_equities
 
--- Dissect Fields: X-OLR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xolrfond.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Orders List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7403,28 +7403,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.xolrfond.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for xolrfond_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.xolrfond_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, xolrfond_group_md_entries_index)
+  for market_data_incremental_refresh_orders_list_equities_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_incremental_refresh_orders_list_equities_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: X-OLR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xolrfond.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Incremental Refresh Orders List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xolrfond.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- X-MSR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr_group_md_entries = {}
+-- Market Data Incremental Refresh Market Statistics Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency_group_md_entries = {}
 
--- Dissect Fields: X-MSR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Market Statistics Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7530,9 +7530,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr_group_md_entries.fields = f
   return index
 end
 
--- Dissect: X-MSR-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xmsrcurr_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Incremental Refresh Market Statistics Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_market_statistics_currency_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -7540,19 +7540,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr_group_md_entries.dissect = 
     subtree:append_text(" "..iteration)
   end
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- X-MSR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr = {}
+-- Market Data Incremental Refresh Market Statistics Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xmsrcurr
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_market_statistics_currency
 
--- Dissect Fields: X-MSR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Market Statistics Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7582,28 +7582,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for xmsrcurr_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, xmsrcurr_group_md_entries_index)
+  for market_data_incremental_refresh_market_statistics_currency_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_incremental_refresh_market_statistics_currency_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: X-MSR-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Incremental Refresh Market Statistics Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- X-MSR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond_group_md_entries = {}
+-- Market Data Incremental Refresh Market Statistics Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities_group_md_entries = {}
 
--- Dissect Fields: X-MSR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Market Statistics Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7730,9 +7730,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond_group_md_entries.fields = f
   return index
 end
 
--- Dissect: X-MSR-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xmsrfond_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Incremental Refresh Market Statistics Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_market_statistics_equities_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -7740,19 +7740,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond_group_md_entries.dissect = 
     subtree:append_text(" "..iteration)
   end
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- X-MSR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond = {}
+-- Market Data Incremental Refresh Market Statistics Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.xmsrfond
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_market_statistics_equities
 
--- Dissect Fields: X-MSR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Market Statistics Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7782,28 +7782,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for xmsrfond_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, xmsrfond_group_md_entries_index)
+  for market_data_incremental_refresh_market_statistics_equities_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_incremental_refresh_market_statistics_equities_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: X-MSR-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Incremental Refresh Market Statistics Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- W-TLS-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr_group_md_entries = {}
+-- Market Data Snapshot Full Refresh Trades List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency_group_md_entries = {}
 
--- Dissect Fields: W-TLS-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Trades List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7870,9 +7870,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr_group_md_entries.fields = f
   return index
 end
 
--- Dissect: W-TLS-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wtlscurr_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Snapshot Full Refresh Trades List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_trades_list_currency_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -7886,19 +7886,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr_group_md_entries.dissect = 
   presence_map = entry_map
   base = 1
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- W-TLS-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr = {}
+-- Market Data Snapshot Full Refresh Trades List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wtlscurr
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_trades_list_currency
 
--- Dissect Fields: W-TLS-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Trades List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -7949,28 +7949,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for wtlscurr_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, wtlscurr_group_md_entries_index)
+  for market_data_snapshot_full_refresh_trades_list_currency_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_snapshot_full_refresh_trades_list_currency_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: W-TLS-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Snapshot Full Refresh Trades List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- W-TLS-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond_group_md_entries = {}
+-- Market Data Snapshot Full Refresh Trades List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities_group_md_entries = {}
 
--- Dissect Fields: W-TLS-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Trades List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8052,9 +8052,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond_group_md_entries.fields = f
   return index
 end
 
--- Dissect: W-TLS-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wtlsfond_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Snapshot Full Refresh Trades List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_trades_list_equities_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -8068,19 +8068,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond_group_md_entries.dissect = 
   presence_map = entry_map
   base = 1
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- W-TLS-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond = {}
+-- Market Data Snapshot Full Refresh Trades List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wtlsfond
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_trades_list_equities
 
--- Dissect Fields: W-TLS-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Trades List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8134,28 +8134,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for wtlsfond_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, wtlsfond_group_md_entries_index)
+  for market_data_snapshot_full_refresh_trades_list_equities_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_snapshot_full_refresh_trades_list_equities_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: W-TLS-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Snapshot Full Refresh Trades List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- W-OLS-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wolscurr_group_md_entries = {}
+-- Market Data Snapshot Full Refresh Orders List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency_group_md_entries = {}
 
--- Dissect Fields: W-OLS-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wolscurr_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Orders List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8195,9 +8195,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.wolscurr_group_md_entries.fields = f
   return index
 end
 
--- Dissect: W-OLS-CURR Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wolscurr_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wolscurr_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Snapshot Full Refresh Orders List Currency Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_orders_list_currency_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -8211,19 +8211,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.wolscurr_group_md_entries.dissect = 
   presence_map = entry_map
   base = 1
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.wolscurr_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- W-OLS-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.wolscurr = {}
+-- Market Data Snapshot Full Refresh Orders List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.wolscurr.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wolscurr
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_orders_list_currency
 
--- Dissect Fields: W-OLS-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.wolscurr.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Orders List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8274,28 +8274,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.wolscurr.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for wolscurr_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.wolscurr_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, wolscurr_group_md_entries_index)
+  for market_data_snapshot_full_refresh_orders_list_currency_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_snapshot_full_refresh_orders_list_currency_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: W-OLS-CURR Message
-moex_asts_marketdatamulticast_fast_v2025_10.wolscurr.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Snapshot Full Refresh Orders List Currency Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.wolscurr.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- W-OLS-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wolsfond_group_md_entries = {}
+-- Market Data Snapshot Full Refresh Orders List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities_group_md_entries = {}
 
--- Dissect Fields: W-OLS-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wolsfond_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Orders List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8350,9 +8350,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.wolsfond_group_md_entries.fields = f
   return index
 end
 
--- Dissect: W-OLS-FOND Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.wolsfond_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wolsfond_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Snapshot Full Refresh Orders List Equities Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_orders_list_equities_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -8366,19 +8366,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.wolsfond_group_md_entries.dissect = 
   presence_map = entry_map
   base = 1
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.wolsfond_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- W-OLS-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.wolsfond = {}
+-- Market Data Snapshot Full Refresh Orders List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.wolsfond.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.wolsfond
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_orders_list_equities
 
--- Dissect Fields: W-OLS-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.wolsfond.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Orders List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8432,28 +8432,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.wolsfond.fields = function(buffer, o
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for wolsfond_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.wolsfond_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, wolsfond_group_md_entries_index)
+  for market_data_snapshot_full_refresh_orders_list_equities_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_snapshot_full_refresh_orders_list_equities_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: W-OLS-FOND Message
-moex_asts_marketdatamulticast_fast_v2025_10.wolsfond.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Snapshot Full Refresh Orders List Equities Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.wolsfond.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- X- Generic Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.x_generic_group_md_entries = {}
+-- Market Data Incremental Refresh Generic Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic_group_md_entries = {}
 
--- Dissect Fields: X- Generic Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.x_generic_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Generic Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8616,9 +8616,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.x_generic_group_md_entries.fields = 
   return index
 end
 
--- Dissect: X- Generic Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.x_generic_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.x_generic_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Incremental Refresh Generic Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_generic_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -8632,19 +8632,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.x_generic_group_md_entries.dissect =
   presence_map = entry_map
   base = 1
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.x_generic_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- X- Generic Message
-moex_asts_marketdatamulticast_fast_v2025_10.x_generic = {}
+-- Market Data Incremental Refresh Generic Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.x_generic.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.x_generic
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_incremental_refresh_generic
 
--- Dissect Fields: X- Generic Message
-moex_asts_marketdatamulticast_fast_v2025_10.x_generic.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Incremental Refresh Generic Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8671,28 +8671,28 @@ moex_asts_marketdatamulticast_fast_v2025_10.x_generic.fields = function(buffer, 
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for x_generic_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.x_generic_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, x_generic_group_md_entries_index)
+  for market_data_incremental_refresh_generic_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_incremental_refresh_generic_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: X- Generic Message
-moex_asts_marketdatamulticast_fast_v2025_10.x_generic.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Incremental Refresh Generic Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.x_generic.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- W- Generic Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.w_generic_group_md_entries = {}
+-- Market Data Snapshot Full Refresh Generic Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic_group_md_entries = {}
 
--- Dissect Fields: W- Generic Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.w_generic_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Generic Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic_group_md_entries.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8840,9 +8840,9 @@ moex_asts_marketdatamulticast_fast_v2025_10.w_generic_group_md_entries.fields = 
   return index
 end
 
--- Dissect: W- Generic Group MD Entries
-moex_asts_marketdatamulticast_fast_v2025_10.w_generic_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
-  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.w_generic_group_md_entries, buffer(offset, 0))
+-- Dissect: Market Data Snapshot Full Refresh Generic Group MD Entries
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic_group_md_entries.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+  local subtree = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_generic_group_md_entries, buffer(offset, 0))
   local index = offset
 
   -- an entry of its own carries which repetition it is
@@ -8850,19 +8850,19 @@ moex_asts_marketdatamulticast_fast_v2025_10.w_generic_group_md_entries.dissect =
     subtree:append_text(" "..iteration)
   end
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.w_generic_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic_group_md_entries.fields(buffer, index, packet, subtree, presence_map, base, state)
   subtree:set_len(index - offset)
 
   return index
 end
 
--- W- Generic Message
-moex_asts_marketdatamulticast_fast_v2025_10.w_generic = {}
+-- Market Data Snapshot Full Refresh Generic Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.w_generic.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.w_generic
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_data_snapshot_full_refresh_generic
 
--- Dissect Fields: W- Generic Message
-moex_asts_marketdatamulticast_fast_v2025_10.w_generic.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Market Data Snapshot Full Refresh Generic Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8922,30 +8922,30 @@ moex_asts_marketdatamulticast_fast_v2025_10.w_generic.fields = function(buffer, 
 
   -- Group MD Entries: No MD Entries entries
   local count = value or 0
-  for w_generic_group_md_entries_index = 1, count do
-    index = moex_asts_marketdatamulticast_fast_v2025_10.w_generic_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, w_generic_group_md_entries_index)
+  for market_data_snapshot_full_refresh_generic_group_md_entries_index = 1, count do
+    index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic_group_md_entries.dissect(buffer, index, packet, parent, presence_map, base, state, market_data_snapshot_full_refresh_generic_group_md_entries_index)
   end
 
   return index
 end
 
--- Dissect: W- Generic Message
-moex_asts_marketdatamulticast_fast_v2025_10.w_generic.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Market Data Snapshot Full Refresh Generic Message
+moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.w_generic.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- 5 Message
-moex_asts_marketdatamulticast_fast_v2025_10._5 = {}
+-- Logout Message
+moex_asts_marketdatamulticast_fast_v2025_10.logout = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10._5.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields._5
+moex_asts_marketdatamulticast_fast_v2025_10.logout.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.logout
 
--- Dissect Fields: 5 Message
-moex_asts_marketdatamulticast_fast_v2025_10._5.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Logout Message
+moex_asts_marketdatamulticast_fast_v2025_10.logout.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -8973,23 +8973,23 @@ moex_asts_marketdatamulticast_fast_v2025_10._5.fields = function(buffer, offset,
   return index
 end
 
--- Dissect: 5 Message
-moex_asts_marketdatamulticast_fast_v2025_10._5.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Logout Message
+moex_asts_marketdatamulticast_fast_v2025_10.logout.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10._5.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.logout.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
 
--- A Message
-moex_asts_marketdatamulticast_fast_v2025_10.a = {}
+-- Logon Message
+moex_asts_marketdatamulticast_fast_v2025_10.logon = {}
 
-moex_asts_marketdatamulticast_fast_v2025_10.a.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.a
+moex_asts_marketdatamulticast_fast_v2025_10.logon.node = omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.logon
 
--- Dissect Fields: A Message
-moex_asts_marketdatamulticast_fast_v2025_10.a.fields = function(buffer, offset, packet, parent, presence_map, base, state)
+-- Dissect Fields: Logon Message
+moex_asts_marketdatamulticast_fast_v2025_10.logon.fields = function(buffer, offset, packet, parent, presence_map, base, state)
   local index = offset
   local value = nil
 
@@ -9026,12 +9026,12 @@ moex_asts_marketdatamulticast_fast_v2025_10.a.fields = function(buffer, offset, 
   return index
 end
 
--- Dissect: A Message
-moex_asts_marketdatamulticast_fast_v2025_10.a.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
+-- Dissect: Logon Message
+moex_asts_marketdatamulticast_fast_v2025_10.logon.dissect = function(buffer, offset, packet, parent, presence_map, base, state, iteration)
   local subtree = parent
   local index = offset
 
-  index = moex_asts_marketdatamulticast_fast_v2025_10.a.fields(buffer, index, packet, subtree, presence_map, base, state)
+  index = moex_asts_marketdatamulticast_fast_v2025_10.logon.fields(buffer, index, packet, subtree, presence_map, base, state)
 
   return index
 end
@@ -9043,24 +9043,24 @@ end
 
 -- Moex Asts MarketDataMulticast Fast 2025.10 Message Dispatch
 moex_asts_marketdatamulticast_fast_v2025_10.templates = {
-  [2101] = moex_asts_marketdatamulticast_fast_v2025_10.a,
-  [2102] = moex_asts_marketdatamulticast_fast_v2025_10._5,
-  [2803] = moex_asts_marketdatamulticast_fast_v2025_10.w_generic,
-  [2704] = moex_asts_marketdatamulticast_fast_v2025_10.x_generic,
-  [2910] = moex_asts_marketdatamulticast_fast_v2025_10.wolsfond,
-  [3700] = moex_asts_marketdatamulticast_fast_v2025_10.wolscurr,
-  [2811] = moex_asts_marketdatamulticast_fast_v2025_10.wtlsfond,
-  [3701] = moex_asts_marketdatamulticast_fast_v2025_10.wtlscurr,
-  [2823] = moex_asts_marketdatamulticast_fast_v2025_10.xmsrfond,
-  [3813] = moex_asts_marketdatamulticast_fast_v2025_10.xmsrcurr,
-  [2920] = moex_asts_marketdatamulticast_fast_v2025_10.xolrfond,
-  [3710] = moex_asts_marketdatamulticast_fast_v2025_10.xolrcurr,
-  [2821] = moex_asts_marketdatamulticast_fast_v2025_10.xtlrfond,
-  [3711] = moex_asts_marketdatamulticast_fast_v2025_10.xtlrcurr,
-  [2915] = moex_asts_marketdatamulticast_fast_v2025_10.d,
-  [2106] = moex_asts_marketdatamulticast_fast_v2025_10.f,
-  [2107] = moex_asts_marketdatamulticast_fast_v2025_10.h,
-  [2108] = moex_asts_marketdatamulticast_fast_v2025_10._0,
+  [2101] = moex_asts_marketdatamulticast_fast_v2025_10.logon,
+  [2102] = moex_asts_marketdatamulticast_fast_v2025_10.logout,
+  [2803] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_generic,
+  [2704] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_generic,
+  [2910] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_equities,
+  [3700] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_orders_list_currency,
+  [2811] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_equities,
+  [3701] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_snapshot_full_refresh_trades_list_currency,
+  [2823] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_equities,
+  [3813] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_market_statistics_currency,
+  [2920] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_equities,
+  [3710] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_orders_list_currency,
+  [2821] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_equities,
+  [3711] = moex_asts_marketdatamulticast_fast_v2025_10.market_data_incremental_refresh_trades_list_currency,
+  [2915] = moex_asts_marketdatamulticast_fast_v2025_10.security_definition,
+  [2106] = moex_asts_marketdatamulticast_fast_v2025_10.security_status,
+  [2107] = moex_asts_marketdatamulticast_fast_v2025_10.trading_session_status,
+  [2108] = moex_asts_marketdatamulticast_fast_v2025_10.heartbeat,
 }
 
 -- Moex Asts MarketDataMulticast Fast 2025.10 Template Names
@@ -9069,58 +9069,58 @@ moex_asts_marketdatamulticast_fast_v2025_10.template_id = {}
 -- Display: Template Id
 moex_asts_marketdatamulticast_fast_v2025_10.template_id.display = function(value)
   if value == 2101 then
-    return "Template Id: A (2101)"
+    return "Template Id: Logon (2101)"
   end
   if value == 2102 then
-    return "Template Id: 5 (2102)"
+    return "Template Id: Logout (2102)"
   end
   if value == 2803 then
-    return "Template Id: W-Generic (2803)"
+    return "Template Id: MarketDataSnapshotFullRefreshGeneric (2803)"
   end
   if value == 2704 then
-    return "Template Id: X-Generic (2704)"
+    return "Template Id: MarketDataIncrementalRefreshGeneric (2704)"
   end
   if value == 2910 then
-    return "Template Id: W-OLS-FOND (2910)"
+    return "Template Id: MarketDataSnapshotFullRefreshOrdersListEquities (2910)"
   end
   if value == 3700 then
-    return "Template Id: W-OLS-CURR (3700)"
+    return "Template Id: MarketDataSnapshotFullRefreshOrdersListCurrency (3700)"
   end
   if value == 2811 then
-    return "Template Id: W-TLS-FOND (2811)"
+    return "Template Id: MarketDataSnapshotFullRefreshTradesListEquities (2811)"
   end
   if value == 3701 then
-    return "Template Id: W-TLS-CURR (3701)"
+    return "Template Id: MarketDataSnapshotFullRefreshTradesListCurrency (3701)"
   end
   if value == 2823 then
-    return "Template Id: X-MSR-FOND (2823)"
+    return "Template Id: MarketDataIncrementalRefreshMarketStatisticsEquities (2823)"
   end
   if value == 3813 then
-    return "Template Id: X-MSR-CURR (3813)"
+    return "Template Id: MarketDataIncrementalRefreshMarketStatisticsCurrency (3813)"
   end
   if value == 2920 then
-    return "Template Id: X-OLR-FOND (2920)"
+    return "Template Id: MarketDataIncrementalRefreshOrdersListEquities (2920)"
   end
   if value == 3710 then
-    return "Template Id: X-OLR-CURR (3710)"
+    return "Template Id: MarketDataIncrementalRefreshOrdersListCurrency (3710)"
   end
   if value == 2821 then
-    return "Template Id: X-TLR-FOND (2821)"
+    return "Template Id: MarketDataIncrementalRefreshTradesListEquities (2821)"
   end
   if value == 3711 then
-    return "Template Id: X-TLR-CURR (3711)"
+    return "Template Id: MarketDataIncrementalRefreshTradesListCurrency (3711)"
   end
   if value == 2915 then
-    return "Template Id: d (2915)"
+    return "Template Id: SecurityDefinition (2915)"
   end
   if value == 2106 then
-    return "Template Id: f (2106)"
+    return "Template Id: SecurityStatus (2106)"
   end
   if value == 2107 then
-    return "Template Id: h (2107)"
+    return "Template Id: TradingSessionStatus (2107)"
   end
   if value == 2108 then
-    return "Template Id: 0 (2108)"
+    return "Template Id: Heartbeat (2108)"
   end
 
   return "Template Id: Unknown("..value..")"
@@ -9129,58 +9129,58 @@ end
 -- Name: Template Id
 moex_asts_marketdatamulticast_fast_v2025_10.template_id.name = function(value)
   if value == 2101 then
-    return "A"
+    return "Logon"
   end
   if value == 2102 then
-    return "5"
+    return "Logout"
   end
   if value == 2803 then
-    return "W-Generic"
+    return "MarketDataSnapshotFullRefreshGeneric"
   end
   if value == 2704 then
-    return "X-Generic"
+    return "MarketDataIncrementalRefreshGeneric"
   end
   if value == 2910 then
-    return "W-OLS-FOND"
+    return "MarketDataSnapshotFullRefreshOrdersListEquities"
   end
   if value == 3700 then
-    return "W-OLS-CURR"
+    return "MarketDataSnapshotFullRefreshOrdersListCurrency"
   end
   if value == 2811 then
-    return "W-TLS-FOND"
+    return "MarketDataSnapshotFullRefreshTradesListEquities"
   end
   if value == 3701 then
-    return "W-TLS-CURR"
+    return "MarketDataSnapshotFullRefreshTradesListCurrency"
   end
   if value == 2823 then
-    return "X-MSR-FOND"
+    return "MarketDataIncrementalRefreshMarketStatisticsEquities"
   end
   if value == 3813 then
-    return "X-MSR-CURR"
+    return "MarketDataIncrementalRefreshMarketStatisticsCurrency"
   end
   if value == 2920 then
-    return "X-OLR-FOND"
+    return "MarketDataIncrementalRefreshOrdersListEquities"
   end
   if value == 3710 then
-    return "X-OLR-CURR"
+    return "MarketDataIncrementalRefreshOrdersListCurrency"
   end
   if value == 2821 then
-    return "X-TLR-FOND"
+    return "MarketDataIncrementalRefreshTradesListEquities"
   end
   if value == 3711 then
-    return "X-TLR-CURR"
+    return "MarketDataIncrementalRefreshTradesListCurrency"
   end
   if value == 2915 then
-    return "d"
+    return "SecurityDefinition"
   end
   if value == 2106 then
-    return "f"
+    return "SecurityStatus"
   end
   if value == 2107 then
-    return "h"
+    return "TradingSessionStatus"
   end
   if value == 2108 then
-    return "0"
+    return "Heartbeat"
   end
 
   return "Unknown"
@@ -9251,7 +9251,7 @@ omi_moex_asts_marketdatamulticast_fast_v2025_10.dissector = function(buffer, pac
     header:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.template_id, buffer(identified, offset - identified), template_id, moex_asts_marketdatamulticast_fast_v2025_10.template_id.display(template_id))
 
     if template == nil then
-      message_tree:add_expert_info(PI_UNDECODED, PI_WARN, "This dissector reads: 2101 (A), 2102 (5), 2803 (W-Generic), 2704 (X-Generic), 2910 (W-OLS-FOND), 3700 (W-OLS-CURR), 2811 (W-TLS-FOND), 3701 (W-TLS-CURR), 2823 (X-MSR-FOND), 3813 (X-MSR-CURR), 2920 (X-OLR-FOND), 3710 (X-OLR-CURR), 2821 (X-TLR-FOND), 3711 (X-TLR-CURR), 2915 (d), 2106 (f), 2107 (h), 2108 (0)")
+      message_tree:add_expert_info(PI_UNDECODED, PI_WARN, "This dissector reads: 2101 (Logon), 2102 (Logout), 2803 (MarketDataSnapshotFullRefreshGeneric), 2704 (MarketDataIncrementalRefreshGeneric), 2910 (MarketDataSnapshotFullRefreshOrdersListEquities), 3700 (MarketDataSnapshotFullRefreshOrdersListCurrency), 2811 (MarketDataSnapshotFullRefreshTradesListEquities), 3701 (MarketDataSnapshotFullRefreshTradesListCurrency), 2823 (MarketDataIncrementalRefreshMarketStatisticsEquities), 3813 (MarketDataIncrementalRefreshMarketStatisticsCurrency), 2920 (MarketDataIncrementalRefreshOrdersListEquities), 3710 (MarketDataIncrementalRefreshOrdersListCurrency), 2821 (MarketDataIncrementalRefreshTradesListEquities), 3711 (MarketDataIncrementalRefreshTradesListCurrency), 2915 (SecurityDefinition), 2106 (SecurityStatus), 2107 (TradingSessionStatus), 2108 (Heartbeat)")
       message_tree:set_len(offset - start)
       return
     end

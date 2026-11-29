@@ -808,6 +808,11 @@ bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.size = 16
 
 -- Display: Appl Beg Msg Id
 bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Appl Beg Msg Id: No Value"
+  end
+
   return "Appl Beg Msg Id: "..value
 end
 
@@ -859,6 +864,11 @@ bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.size = 16
 
 -- Display: Appl End Msg Id
 bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Appl End Msg Id: No Value"
+  end
+
   return "Appl End Msg Id: "..value
 end
 
@@ -991,6 +1001,11 @@ bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.size = 16
 
 -- Display: Appl Msg Id
 bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Appl Msg Id: No Value"
+  end
+
   return "Appl Msg Id: "..value
 end
 
@@ -6543,6 +6558,11 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.size = 16
 
 -- Display: Ref Appl Last Msg Id
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.display = function(value)
+  -- Check if field has value
+  if value == 0x00000000000000000000000000000000 then
+    return "Ref Appl Last Msg Id: No Value"
+  end
+
   return "Ref Appl Last Msg Id: "..value
 end
 
@@ -9938,7 +9958,7 @@ bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.fields = function(buffer, offset
   -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
   index, partition_id = bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Msg Id: 16 Byte
+  -- Appl Msg Id: 16 Byte Nullable
   index, appl_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.dissect(buffer, index, packet, parent)
 
   -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
@@ -10019,7 +10039,7 @@ bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast.fields = function(
   -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
   index, trad_ses_event = bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Msg Id: 16 Byte
+  -- Ref Appl Last Msg Id: 16 Byte Nullable
   index, ref_appl_last_msg_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.dissect(buffer, index, packet, parent)
 
   -- Pad7: 7 Byte
@@ -11496,10 +11516,10 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response.fields = function(bu
   -- Appl Total Message Count: 2 Byte Unsigned Fixed Width Integer Nullable
   index, appl_total_message_count = bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count.dissect(buffer, index, packet, parent)
 
-  -- Appl End Msg Id: 16 Byte
+  -- Appl End Msg Id: 16 Byte Nullable
   index, appl_end_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Msg Id: 16 Byte
+  -- Ref Appl Last Msg Id: 16 Byte Nullable
   index, ref_appl_last_msg_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.dissect(buffer, index, packet, parent)
 
   -- Pad6: 6 Byte
@@ -12257,7 +12277,7 @@ bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.fields = function(buffer, o
   -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
   index, appl_id = bse_bseindia_eti_fbe_v1_6_14.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Msg Id: 16 Byte
+  -- Appl Msg Id: 16 Byte Nullable
   index, appl_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.dissect(buffer, index, packet, parent)
 
   -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
@@ -16855,10 +16875,10 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request.fields = function(buf
   -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
   index, ref_appl_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Beg Msg Id: 16 Byte
+  -- Appl Beg Msg Id: 16 Byte Nullable
   index, appl_beg_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Appl End Msg Id: 16 Byte
+  -- Appl End Msg Id: 16 Byte Nullable
   index, appl_end_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.dissect(buffer, index, packet, parent)
 
   -- Pad1: 1 Byte

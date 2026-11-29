@@ -6026,6 +6026,9 @@ nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.size = 1
 
 -- Display: Modified Cancelled By
 nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.display = function(value)
+  if value == " " then
+    return "Modified Cancelled By: No Value (<whitespace>)"
+  end
   if value == "T" then
     return "Modified Cancelled By: Trader (T)"
   end
@@ -6037,9 +6040,6 @@ nse_nsefo_orderentry_nnfdirect_v9_50.modified_cancelled_by.display = function(va
   end
   if value == "C" then
     return "Modified Cancelled By: Exchange (C)"
-  end
-  if value == " " then
-    return "Modified Cancelled By: No Value (<whitespace>)"
   end
 
   return "Modified Cancelled By: Unknown("..value..")"
@@ -7509,6 +7509,9 @@ nse_nsefo_orderentry_nnfdirect_v9_50.reason_code.size = 2
 
 -- Display: Reason Code
 nse_nsefo_orderentry_nnfdirect_v9_50.reason_code.display = function(value)
+  if value == 0 then
+    return "Reason Code: No Value"
+  end
   if value == 2 then
     return "Reason Code: Exercise (2)"
   end
@@ -7556,9 +7559,6 @@ nse_nsefo_orderentry_nnfdirect_v9_50.reason_code.display = function(value)
   end
   if value == 30 then
     return "Reason Code: Exercise Mode Mismatch (30)"
-  end
-  if value == 0 then
-    return "Reason Code: No Value"
   end
 
   return "Reason Code: Unknown("..value..")"

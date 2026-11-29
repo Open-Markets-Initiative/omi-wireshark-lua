@@ -158,7 +158,8 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.listing_date = ProtoField.new("Li
 omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.local_database_data = ProtoField.new("Local Database Data", "nse.nsecm.orderentry.nnfdirect.v6.6.localdatabasedata", ftypes.STRING, nil, nil, nil, "Record body selected by Inner Transaction Code")
 omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.local_update_date_time_utc = ProtoField.new("Local Update Date Time", "nse.nsecm.orderentry.nnfdirect.v6.6.localupdatedatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "This field contains the local database update date and time")
 omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.local_update_date_time = ProtoField.new("Local Update Date Time", "nse.nsecm.orderentry.nnfdirect.v6.6.localupdatedatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "This field contains the local database update date and time")
-omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.log_time = ProtoField.new("Log Time", "nse.nsecm.orderentry.nnfdirect.v6.6.logtime", ftypes.INT32, nil, nil, nil, "Time the message was logged, seconds from midnight January 1 1980")
+omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.log_time_utc = ProtoField.new("Log Time", "nse.nsecm.orderentry.nnfdirect.v6.6.logtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message was logged, seconds from midnight January 1 1980")
+omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.log_time = ProtoField.new("Log Time", "nse.nsecm.orderentry.nnfdirect.v6.6.logtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message was logged, seconds from midnight January 1 1980")
 omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.market_index = ProtoField.new("Market Index", "nse.nsecm.orderentry.nnfdirect.v6.6.marketindex", ftypes.INT32, nil, nil, nil, "This field contains the current market index")
 omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.market_type = ProtoField.new("Market Type", "nse.nsecm.orderentry.nnfdirect.v6.6.markettype", ftypes.INT16, nil, nil, nil, "This field should contain the value to denote the type of market, • ‘1’ for Normal Market")
 omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.matched_ind = ProtoField.new("Matched Ind", "nse.nsecm.orderentry.nnfdirect.v6.6.matchedind", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0080, "Order has been matched")
@@ -3122,24 +3123,36 @@ nse_nsecm_orderentry_nnfdirect_v6_6.log_time = {}
 -- Size: Log Time
 nse_nsecm_orderentry_nnfdirect_v6_6.log_time.size = 4
 
--- Display: Log Time
-nse_nsecm_orderentry_nnfdirect_v6_6.log_time.display = function(value)
-  -- Check if field has value
-  if value == 0 then
-    return "Log Time: No Value"
-  end
-
-  return "Log Time: "..value
-end
-
 -- Dissect: Log Time
 nse_nsecm_orderentry_nnfdirect_v6_6.log_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_orderentry_nnfdirect_v6_6.log_time.size
   local range = buffer(offset, length)
   local value = range:int()
-  local display = nse_nsecm_orderentry_nnfdirect_v6_6.log_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.log_time, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.log_time
+  if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.log_time_utc end
+
+  if value == 0 then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Log Time: No Value")
+    return offset + length, value
+  end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 4 then
+    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    item:set_text("Log Time: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_6.zone_offset, 0))
 
   return offset + length, value
 end

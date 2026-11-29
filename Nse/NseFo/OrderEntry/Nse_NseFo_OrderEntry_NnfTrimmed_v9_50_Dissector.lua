@@ -821,6 +821,11 @@ nse_nsefo_orderentry_nnftrimmed_v9_50.modified_cancelled_by.size = 1
 
 -- Display: Modified Cancelled By
 nse_nsefo_orderentry_nnftrimmed_v9_50.modified_cancelled_by.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Modified Cancelled By: No Value"
+  end
+
   return "Modified Cancelled By: "..value
 end
 
@@ -828,7 +833,15 @@ end
 nse_nsefo_orderentry_nnftrimmed_v9_50.modified_cancelled_by.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_orderentry_nnftrimmed_v9_50.modified_cancelled_by.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsefo_orderentry_nnftrimmed_v9_50.modified_cancelled_by.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.modified_cancelled_by, range, value, display)
@@ -1057,6 +1070,11 @@ nse_nsefo_orderentry_nnftrimmed_v9_50.reason_code.size = 2
 
 -- Display: Reason Code
 nse_nsefo_orderentry_nnftrimmed_v9_50.reason_code.display = function(value)
+  -- Check if field has value
+  if value == 0 then
+    return "Reason Code: No Value"
+  end
+
   return "Reason Code: "..value
 end
 
