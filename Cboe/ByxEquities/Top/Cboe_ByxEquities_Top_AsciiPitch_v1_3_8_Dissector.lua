@@ -653,8 +653,16 @@ cboe_byxequities_top_asciipitch_v1_3_8.halt_status = {}
 cboe_byxequities_top_asciipitch_v1_3_8.halt_status.size = 1
 
 -- Display: Halt Status
+cboe_byxequities_top_asciipitch_v1_3_8.halt_status.labels = {
+  ["A"] = "Halt Status: Accepting Orders For Queuing (A)",
+  ["H"] = "Halt Status: Halted (H)",
+  ["Q"] = "Halt Status: Quote Only Cboe Listings (Q)",
+  ["S"] = "Halt Status: Exchange Specific Suspension (S)",
+  ["T"] = "Halt Status: Trading (T)",
+}
+
 cboe_byxequities_top_asciipitch_v1_3_8.halt_status.display = function(value)
-  return "Halt Status: "..value
+  return cboe_byxequities_top_asciipitch_v1_3_8.halt_status.labels[value] or "Halt Status: Unknown("..value..")"
 end
 
 -- Dissect: Halt Status

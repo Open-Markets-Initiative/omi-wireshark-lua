@@ -272,8 +272,16 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.halt_status = {}
 cboe_edgaequities_summarydepth_csdp_v1_0_7.halt_status.size = 1
 
 -- Display: Halt Status
+cboe_edgaequities_summarydepth_csdp_v1_0_7.halt_status.labels = {
+  ["A"] = "Halt Status: Accepting Orders For Queuing (A)",
+  ["H"] = "Halt Status: Halted (H)",
+  ["Q"] = "Halt Status: Quote Only (Q)",
+  ["S"] = "Halt Status: Exchange Specific Suspension (S)",
+  ["T"] = "Halt Status: Trading (T)",
+}
+
 cboe_edgaequities_summarydepth_csdp_v1_0_7.halt_status.display = function(value)
-  return "Halt Status: "..value
+  return cboe_edgaequities_summarydepth_csdp_v1_0_7.halt_status.labels[value] or "Halt Status: Unknown("..value..")"
 end
 
 -- Dissect: Halt Status
@@ -803,8 +811,13 @@ cboe_edgaequities_summarydepth_csdp_v1_0_7.side = {}
 cboe_edgaequities_summarydepth_csdp_v1_0_7.side.size = 1
 
 -- Display: Side
+cboe_edgaequities_summarydepth_csdp_v1_0_7.side.labels = {
+  ["B"] = "Side: Buy Side (B)",
+  ["S"] = "Side: Sell Side (S)",
+}
+
 cboe_edgaequities_summarydepth_csdp_v1_0_7.side.display = function(value)
-  return "Side: "..value
+  return cboe_edgaequities_summarydepth_csdp_v1_0_7.side.labels[value] or "Side: Unknown("..value..")"
 end
 
 -- Dissect: Side
