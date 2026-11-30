@@ -1427,7 +1427,17 @@ siac_cqs_output_cta_v1_91.luld_indicator.size = 1
 
 -- Display: Luld Indicator
 siac_cqs_output_cta_v1_91.luld_indicator.display = function(value)
-  return "Luld Indicator: "..value
+  if value == " " then
+    return "Luld Indicator: Limit Up Limit Down Not Applicable (<whitespace>)"
+  end
+  if value == "A" then
+    return "Luld Indicator: Bid Is Non Executable (A)"
+  end
+  if value == "B" then
+    return "Luld Indicator: Offer Is Non Executable (B)"
+  end
+
+  return "Luld Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Luld Indicator

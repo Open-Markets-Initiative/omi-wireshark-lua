@@ -65,7 +65,7 @@ omi_siac_opra_output_obi_v6_2.fields.message_indicator = ProtoField.new("Message
 omi_siac_opra_output_obi_v6_2.fields.messages_in_block = ProtoField.new("Messages In Block", "siac.opra.output.obi.v6.2.messagesinblock", ftypes.UINT8, nil, nil, nil, "The number of messages contained in the block data of the transmission block.")
 omi_siac_opra_output_obi_v6_2.fields.nanoseconds = ProtoField.new("Nanoseconds", "siac.opra.output.obi.v6.2.nanoseconds", ftypes.UINT32, nil, nil, nil, "the nanosecond portion of the time currently rounded to the nearest microsecond")
 omi_siac_opra_output_obi_v6_2.fields.net_change = ProtoField.new("Net Change", "siac.opra.output.obi.v6.2.netchange", ftypes.INT32, nil, nil, nil, "Represents the change in the price of an option from the closing price of one day to the closing price on the next day on which the option is traded.")
-omi_siac_opra_output_obi_v6_2.fields.offer_index_value = ProtoField.new("Offer Index Value", "siac.opra.output.obi.v6.2.offerindexvalue", ftypes.INT64, nil, nil, nil, "The Offer Index Value represents the value of the index’s calculation formula using the current Offer values of the component securities.")
+omi_siac_opra_output_obi_v6_2.fields.offer_index_value = ProtoField.new("Offer Index Value", "siac.opra.output.obi.v6.2.offerindexvalue", ftypes.INT32, nil, nil, nil, "The Offer Index Value represents the value of the index’s calculation formula using the current Offer values of the component securities.")
 omi_siac_opra_output_obi_v6_2.fields.offer_price = ProtoField.new("Offer Price", "siac.opra.output.obi.v6.2.offerprice", ftypes.INT32, nil, nil, nil, "Represents the price at which a seller is offering to sell an option.")
 omi_siac_opra_output_obi_v6_2.fields.offer_price_short = ProtoField.new("Offer Price Short", "siac.opra.output.obi.v6.2.offerpriceshort", ftypes.DOUBLE, nil, nil, nil, "Represents the price at which a seller is offering to sell an option.")
 omi_siac_opra_output_obi_v6_2.fields.offer_size = ProtoField.new("Offer Size", "siac.opra.output.obi.v6.2.offersize", ftypes.UINT32, nil, nil, nil, "The Offer Size identifies the number of contracts for sale for an option at the Offer Price.")
@@ -122,7 +122,16 @@ omi_siac_opra_output_obi_v6_2.fields.message_index = ProtoField.new("Message Ind
 omi_siac_opra_output_obi_v6_2.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "siac.opra.output.obi.v6.2.messagesequencenumber", ftypes.UINT64)
 omi_siac_opra_output_obi_v6_2.fields.scaled_best_bid = ProtoField.new("Scaled Best Bid", "siac.opra.output.obi.v6.2.scaledbestbid", ftypes.DOUBLE)
 omi_siac_opra_output_obi_v6_2.fields.scaled_best_offer = ProtoField.new("Scaled Best Offer", "siac.opra.output.obi.v6.2.scaledbestoffer", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_bid_index_value = ProtoField.new("Scaled Bid Index Value", "siac.opra.output.obi.v6.2.scaledbidindexvalue", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_bid_price = ProtoField.new("Scaled Bid Price", "siac.opra.output.obi.v6.2.scaledbidprice", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_high_price = ProtoField.new("Scaled High Price", "siac.opra.output.obi.v6.2.scaledhighprice", ftypes.DOUBLE)
 omi_siac_opra_output_obi_v6_2.fields.scaled_index_value = ProtoField.new("Scaled Index Value", "siac.opra.output.obi.v6.2.scaledindexvalue", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_last_price = ProtoField.new("Scaled Last Price", "siac.opra.output.obi.v6.2.scaledlastprice", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_low_price = ProtoField.new("Scaled Low Price", "siac.opra.output.obi.v6.2.scaledlowprice", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_net_change = ProtoField.new("Scaled Net Change", "siac.opra.output.obi.v6.2.scalednetchange", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_offer_index_value = ProtoField.new("Scaled Offer Index Value", "siac.opra.output.obi.v6.2.scaledofferindexvalue", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_offer_price = ProtoField.new("Scaled Offer Price", "siac.opra.output.obi.v6.2.scaledofferprice", ftypes.DOUBLE)
+omi_siac_opra_output_obi_v6_2.fields.scaled_open_price = ProtoField.new("Scaled Open Price", "siac.opra.output.obi.v6.2.scaledopenprice", ftypes.DOUBLE)
 omi_siac_opra_output_obi_v6_2.fields.scaled_premium_price = ProtoField.new("Scaled Premium Price", "siac.opra.output.obi.v6.2.scaledpremiumprice", ftypes.DOUBLE)
 omi_siac_opra_output_obi_v6_2.fields.scaled_strike_price = ProtoField.new("Scaled Strike Price", "siac.opra.output.obi.v6.2.scaledstrikeprice", ftypes.DOUBLE)
 omi_siac_opra_output_obi_v6_2.fields.scaled_underlying_price = ProtoField.new("Scaled Underlying Price", "siac.opra.output.obi.v6.2.scaledunderlyingprice", ftypes.DOUBLE)
@@ -1429,7 +1438,7 @@ end
 siac_opra_output_obi_v6_2.offer_index_value = {}
 
 -- Size: Offer Index Value
-siac_opra_output_obi_v6_2.offer_index_value.size = 8
+siac_opra_output_obi_v6_2.offer_index_value.size = 4
 
 -- Display: Offer Index Value
 siac_opra_output_obi_v6_2.offer_index_value.display = function(value)
@@ -1440,7 +1449,7 @@ end
 siac_opra_output_obi_v6_2.offer_index_value.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_output_obi_v6_2.offer_index_value.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = range:int()
   local display = siac_opra_output_obi_v6_2.offer_index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_output_obi_v6_2.fields.offer_index_value, range, value, display)
@@ -2388,6 +2397,189 @@ siac_opra_output_obi_v6_2.scaled_best_offer.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
+-- Scaled Bid Index Value
+siac_opra_output_obi_v6_2.scaled_bid_index_value = {}
+
+-- Display: Scaled Bid Index Value
+siac_opra_output_obi_v6_2.scaled_bid_index_value.display = function(value)
+  return "Scaled Bid Index Value: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Bid Index Value with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_bid_index_value.display_uncoded = function(value)
+  return "Scaled Bid Index Value: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Bid Index Value
+siac_opra_output_obi_v6_2.scaled_bid_index_value.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.bid_index_value.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if index_value_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display(value)
+  elseif index_value_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display(value)
+  elseif index_value_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display(value)
+  elseif index_value_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display(value)
+  elseif index_value_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display(value)
+  elseif index_value_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display(value)
+  elseif index_value_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display(value)
+  elseif index_value_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_bid_index_value.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_bid_index_value, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.bid_index_value.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.bid_index_value, range, mantissa, mantissa_display)
+
+  local index_value_denominator_code_entry = field_tree:add("Index Value Denominator Code: " .. tostring(index_value_denominator_code))
+  index_value_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Bid Price
+siac_opra_output_obi_v6_2.scaled_bid_price = {}
+
+-- Display: Scaled Bid Price
+siac_opra_output_obi_v6_2.scaled_bid_price.display = function(value)
+  return "Scaled Bid Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Bid Price with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_bid_price.display_uncoded = function(value)
+  return "Scaled Bid Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Bid Price
+siac_opra_output_obi_v6_2.scaled_bid_price.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.bid_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if premium_price_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display(value)
+  elseif premium_price_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display(value)
+  elseif premium_price_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display(value)
+  elseif premium_price_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display(value)
+  elseif premium_price_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display(value)
+  elseif premium_price_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display(value)
+  elseif premium_price_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display(value)
+  elseif premium_price_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_bid_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_bid_price, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.bid_price.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.bid_price, range, mantissa, mantissa_display)
+
+  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  premium_price_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled High Price
+siac_opra_output_obi_v6_2.scaled_high_price = {}
+
+-- Display: Scaled High Price
+siac_opra_output_obi_v6_2.scaled_high_price.display = function(value)
+  return "Scaled High Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled High Price with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_high_price.display_uncoded = function(value)
+  return "Scaled High Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled High Price
+siac_opra_output_obi_v6_2.scaled_high_price.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.high_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if premium_price_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display(value)
+  elseif premium_price_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display(value)
+  elseif premium_price_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display(value)
+  elseif premium_price_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display(value)
+  elseif premium_price_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display(value)
+  elseif premium_price_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display(value)
+  elseif premium_price_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display(value)
+  elseif premium_price_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_high_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_high_price, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.high_price.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.high_price, range, mantissa, mantissa_display)
+
+  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  premium_price_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
 -- Scaled Index Value
 siac_opra_output_obi_v6_2.scaled_index_value = {}
 
@@ -2445,6 +2637,372 @@ siac_opra_output_obi_v6_2.scaled_index_value.dissect = function(buffer, offset, 
 
   local index_value_denominator_code_entry = field_tree:add("Index Value Denominator Code: " .. tostring(index_value_denominator_code))
   index_value_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Last Price
+siac_opra_output_obi_v6_2.scaled_last_price = {}
+
+-- Display: Scaled Last Price
+siac_opra_output_obi_v6_2.scaled_last_price.display = function(value)
+  return "Scaled Last Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Last Price with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_last_price.display_uncoded = function(value)
+  return "Scaled Last Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Last Price
+siac_opra_output_obi_v6_2.scaled_last_price.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.last_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if premium_price_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display(value)
+  elseif premium_price_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display(value)
+  elseif premium_price_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display(value)
+  elseif premium_price_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display(value)
+  elseif premium_price_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display(value)
+  elseif premium_price_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display(value)
+  elseif premium_price_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display(value)
+  elseif premium_price_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_last_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_last_price, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.last_price.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.last_price, range, mantissa, mantissa_display)
+
+  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  premium_price_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Low Price
+siac_opra_output_obi_v6_2.scaled_low_price = {}
+
+-- Display: Scaled Low Price
+siac_opra_output_obi_v6_2.scaled_low_price.display = function(value)
+  return "Scaled Low Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Low Price with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_low_price.display_uncoded = function(value)
+  return "Scaled Low Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Low Price
+siac_opra_output_obi_v6_2.scaled_low_price.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.low_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if premium_price_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display(value)
+  elseif premium_price_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display(value)
+  elseif premium_price_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display(value)
+  elseif premium_price_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display(value)
+  elseif premium_price_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display(value)
+  elseif premium_price_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display(value)
+  elseif premium_price_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display(value)
+  elseif premium_price_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_low_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_low_price, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.low_price.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.low_price, range, mantissa, mantissa_display)
+
+  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  premium_price_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Net Change
+siac_opra_output_obi_v6_2.scaled_net_change = {}
+
+-- Display: Scaled Net Change
+siac_opra_output_obi_v6_2.scaled_net_change.display = function(value)
+  return "Scaled Net Change: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Net Change with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_net_change.display_uncoded = function(value)
+  return "Scaled Net Change: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Net Change
+siac_opra_output_obi_v6_2.scaled_net_change.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.net_change.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if premium_price_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display(value)
+  elseif premium_price_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display(value)
+  elseif premium_price_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display(value)
+  elseif premium_price_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display(value)
+  elseif premium_price_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display(value)
+  elseif premium_price_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display(value)
+  elseif premium_price_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display(value)
+  elseif premium_price_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_net_change.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_net_change, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.net_change.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.net_change, range, mantissa, mantissa_display)
+
+  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  premium_price_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Offer Index Value
+siac_opra_output_obi_v6_2.scaled_offer_index_value = {}
+
+-- Display: Scaled Offer Index Value
+siac_opra_output_obi_v6_2.scaled_offer_index_value.display = function(value)
+  return "Scaled Offer Index Value: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Offer Index Value with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_offer_index_value.display_uncoded = function(value)
+  return "Scaled Offer Index Value: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Offer Index Value
+siac_opra_output_obi_v6_2.scaled_offer_index_value.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.offer_index_value.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if index_value_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display(value)
+  elseif index_value_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display(value)
+  elseif index_value_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display(value)
+  elseif index_value_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display(value)
+  elseif index_value_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display(value)
+  elseif index_value_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display(value)
+  elseif index_value_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display(value)
+  elseif index_value_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_offer_index_value.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_offer_index_value, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.offer_index_value.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.offer_index_value, range, mantissa, mantissa_display)
+
+  local index_value_denominator_code_entry = field_tree:add("Index Value Denominator Code: " .. tostring(index_value_denominator_code))
+  index_value_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Offer Price
+siac_opra_output_obi_v6_2.scaled_offer_price = {}
+
+-- Display: Scaled Offer Price
+siac_opra_output_obi_v6_2.scaled_offer_price.display = function(value)
+  return "Scaled Offer Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Offer Price with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_offer_price.display_uncoded = function(value)
+  return "Scaled Offer Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Offer Price
+siac_opra_output_obi_v6_2.scaled_offer_price.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.offer_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if premium_price_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display(value)
+  elseif premium_price_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display(value)
+  elseif premium_price_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display(value)
+  elseif premium_price_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display(value)
+  elseif premium_price_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display(value)
+  elseif premium_price_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display(value)
+  elseif premium_price_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display(value)
+  elseif premium_price_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_offer_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_offer_price, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.offer_price.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.offer_price, range, mantissa, mantissa_display)
+
+  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  premium_price_denominator_code_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Open Price
+siac_opra_output_obi_v6_2.scaled_open_price = {}
+
+-- Display: Scaled Open Price
+siac_opra_output_obi_v6_2.scaled_open_price.display = function(value)
+  return "Scaled Open Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Open Price with an unrecognised code
+siac_opra_output_obi_v6_2.scaled_open_price.display_uncoded = function(value)
+  return "Scaled Open Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Open Price
+siac_opra_output_obi_v6_2.scaled_open_price.dissect = function(buffer, offset, packet, parent)
+  local length = siac_opra_output_obi_v6_2.open_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  local value
+  local display
+  if premium_price_denominator_code == "A" then
+    value = mantissa / (10 ^ 1)
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display(value)
+  elseif premium_price_denominator_code == "B" then
+    value = mantissa / (10 ^ 2)
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display(value)
+  elseif premium_price_denominator_code == "C" then
+    value = mantissa / (10 ^ 3)
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display(value)
+  elseif premium_price_denominator_code == "D" then
+    value = mantissa / (10 ^ 4)
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display(value)
+  elseif premium_price_denominator_code == "E" then
+    value = mantissa / (10 ^ 5)
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display(value)
+  elseif premium_price_denominator_code == "F" then
+    value = mantissa / (10 ^ 6)
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display(value)
+  elseif premium_price_denominator_code == "G" then
+    value = mantissa / (10 ^ 7)
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display(value)
+  elseif premium_price_denominator_code == "I" then
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display(value)
+  else
+    value = mantissa
+    display = siac_opra_output_obi_v6_2.scaled_open_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_siac_opra_output_obi_v6_2.fields.scaled_open_price, range, value, display)
+  local mantissa_display = siac_opra_output_obi_v6_2.open_price.display(mantissa)
+
+  field_tree:add(omi_siac_opra_output_obi_v6_2.fields.open_price, range, mantissa, mantissa_display)
+
+  local premium_price_denominator_code_entry = field_tree:add("Premium Price Denominator Code: " .. tostring(premium_price_denominator_code))
+  premium_price_denominator_code_entry:set_generated()
 
   return offset + length, value
 end
@@ -2680,10 +3238,10 @@ siac_opra_output_obi_v6_2.underlying_value_bid_and_offer_message.fields = functi
   index, index_value_denominator_code = siac_opra_output_obi_v6_2.index_value_denominator_code.dissect(buffer, index, packet, parent)
 
   -- Bid Index Value: signed integer
-  index, bid_index_value = siac_opra_output_obi_v6_2.bid_index_value.dissect(buffer, index, packet, parent)
+  index, bid_index_value = siac_opra_output_obi_v6_2.scaled_bid_index_value.dissect(buffer, index, packet, parent)
 
   -- Offer Index Value: signed integer
-  index, offer_index_value = siac_opra_output_obi_v6_2.offer_index_value.dissect(buffer, index, packet, parent)
+  index, offer_index_value = siac_opra_output_obi_v6_2.scaled_offer_index_value.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -3376,13 +3934,13 @@ siac_opra_output_obi_v6_2.long_equity_and_index_quote_message.fields = function(
   index, premium_price_denominator_code = siac_opra_output_obi_v6_2.premium_price_denominator_code.dissect(buffer, index, packet, parent)
 
   -- Bid Price: signed integer
-  index, bid_price = siac_opra_output_obi_v6_2.bid_price.dissect(buffer, index, packet, parent)
+  index, bid_price = siac_opra_output_obi_v6_2.scaled_bid_price.dissect(buffer, index, packet, parent)
 
   -- Bid Size: unsigned integer
   index, bid_size = siac_opra_output_obi_v6_2.bid_size.dissect(buffer, index, packet, parent)
 
   -- Offer Price: signed integer
-  index, offer_price = siac_opra_output_obi_v6_2.offer_price.dissect(buffer, index, packet, parent)
+  index, offer_price = siac_opra_output_obi_v6_2.scaled_offer_price.dissect(buffer, index, packet, parent)
 
   -- Offer Size: unsigned integer
   index, offer_size = siac_opra_output_obi_v6_2.offer_size.dissect(buffer, index, packet, parent)
@@ -3574,19 +4132,19 @@ siac_opra_output_obi_v6_2.equity_and_index_end_of_day_summary_message.fields = f
   index, premium_price_denominator_code = siac_opra_output_obi_v6_2.premium_price_denominator_code.dissect(buffer, index, packet, parent)
 
   -- Open Price: signed integer
-  index, open_price = siac_opra_output_obi_v6_2.open_price.dissect(buffer, index, packet, parent)
+  index, open_price = siac_opra_output_obi_v6_2.scaled_open_price.dissect(buffer, index, packet, parent)
 
   -- High Price: signed integer
-  index, high_price = siac_opra_output_obi_v6_2.high_price.dissect(buffer, index, packet, parent)
+  index, high_price = siac_opra_output_obi_v6_2.scaled_high_price.dissect(buffer, index, packet, parent)
 
   -- Low Price: signed integer
-  index, low_price = siac_opra_output_obi_v6_2.low_price.dissect(buffer, index, packet, parent)
+  index, low_price = siac_opra_output_obi_v6_2.scaled_low_price.dissect(buffer, index, packet, parent)
 
   -- Last Price: signed integer
-  index, last_price = siac_opra_output_obi_v6_2.last_price.dissect(buffer, index, packet, parent)
+  index, last_price = siac_opra_output_obi_v6_2.scaled_last_price.dissect(buffer, index, packet, parent)
 
   -- Net Change: signed integer
-  index, net_change = siac_opra_output_obi_v6_2.net_change.dissect(buffer, index, packet, parent)
+  index, net_change = siac_opra_output_obi_v6_2.scaled_net_change.dissect(buffer, index, packet, parent)
 
   -- Underlying Price Denominator Code: alphabetic
   index, underlying_price_denominator_code = siac_opra_output_obi_v6_2.underlying_price_denominator_code.dissect(buffer, index, packet, parent)
@@ -3595,10 +4153,10 @@ siac_opra_output_obi_v6_2.equity_and_index_end_of_day_summary_message.fields = f
   index, underlying_price = siac_opra_output_obi_v6_2.scaled_underlying_price.dissect(buffer, index, packet, parent)
 
   -- Bid Price: signed integer
-  index, bid_price = siac_opra_output_obi_v6_2.bid_price.dissect(buffer, index, packet, parent)
+  index, bid_price = siac_opra_output_obi_v6_2.scaled_bid_price.dissect(buffer, index, packet, parent)
 
   -- Offer Price: signed integer
-  index, offer_price = siac_opra_output_obi_v6_2.offer_price.dissect(buffer, index, packet, parent)
+  index, offer_price = siac_opra_output_obi_v6_2.scaled_offer_price.dissect(buffer, index, packet, parent)
 
   return index
 end

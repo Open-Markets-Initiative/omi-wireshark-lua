@@ -56,7 +56,6 @@ omi_siac_cqs_output_cta_v2_9.fields.finra_best_offer_price = ProtoField.new("Fin
 omi_siac_cqs_output_cta_v2_9.fields.finra_best_offer_quote_condition = ProtoField.new("Finra Best Offer Quote Condition", "siac.cqs.output.cta.v2.9.finrabestofferquotecondition", ftypes.STRING, nil, nil, nil, "Contains the FINRA ADF provided FINRA Best Offer Quote Condition associated with the Best FINRA Offer Price that had the FINRA Best Offer")
 omi_siac_cqs_output_cta_v2_9.fields.finra_best_offer_size = ProtoField.new("Finra Best Offer Size", "siac.cqs.output.cta.v2.9.finrabestoffersize", ftypes.UINT32, nil, nil, nil, "Contains the FINRA ADF provided FINRA Best Offer Size associated with the FINRA Best Offer Price that had the FINRA Best Offer")
 omi_siac_cqs_output_cta_v2_9.fields.finra_market_maker_id = ProtoField.new("Finra Market Maker Id", "siac.cqs.output.cta.v2.9.finramarketmakerid", ftypes.STRING, nil, nil, nil, "Contains the FINRA Market Maker ID of the quoting participant on FINRA's Alternative Display Facility (ADF) or the FINRA ADF Identifier")
-omi_siac_cqs_output_cta_v2_9.fields.future = ProtoField.new("Future", "siac.cqs.output.cta.v2.9.future", ftypes.STRING, nil, nil, nil, "Field is reserved for future use.")
 omi_siac_cqs_output_cta_v2_9.fields.instrument_type = ProtoField.new("Instrument Type", "siac.cqs.output.cta.v2.9.instrumenttype", ftypes.STRING, nil, nil, nil, "Identifies the instrument type relevant to the quote")
 omi_siac_cqs_output_cta_v2_9.fields.luld_indicator = ProtoField.new("Luld Indicator", "siac.cqs.output.cta.v2.9.luldindicator", ftypes.STRING, nil, nil, nil, "Indicates the affect the Quote has on the Limit Up-Limit Down Price Band range.")
 omi_siac_cqs_output_cta_v2_9.fields.market_condition = ProtoField.new("Market Condition", "siac.cqs.output.cta.v2.9.marketcondition", ftypes.STRING, nil, nil, nil, "Identifies the market condition of a quote for a security.")
@@ -92,6 +91,7 @@ omi_siac_cqs_output_cta_v2_9.fields.quote_condition = ProtoField.new("Quote Cond
 omi_siac_cqs_output_cta_v2_9.fields.quote_message = ProtoField.new("Quote Message", "siac.cqs.output.cta.v2.9.quotemessage", ftypes.STRING, nil, nil, nil, "Quote Messages")
 omi_siac_cqs_output_cta_v2_9.fields.quote_message_type = ProtoField.new("Quote Message Type", "siac.cqs.output.cta.v2.9.quotemessagetype", ftypes.STRING)
 omi_siac_cqs_output_cta_v2_9.fields.reserved = ProtoField.new("Reserved", "siac.cqs.output.cta.v2.9.reserved", ftypes.BYTES, nil, nil, nil, "Field is reserved for future use.")
+omi_siac_cqs_output_cta_v2_9.fields.reserved_62 = ProtoField.new("Reserved 62", "siac.cqs.output.cta.v2.9.reserved62", ftypes.BYTES, nil, nil, nil, "Field is reserved for future use.")
 omi_siac_cqs_output_cta_v2_9.fields.retail_interest_indicator = ProtoField.new("Retail Interest Indicator", "siac.cqs.output.cta.v2.9.retailinterestindicator", ftypes.STRING, nil, nil, nil, "When Retail Price Improvement (RPI) interest is priced better than the Protected Best Bid or Offer (PBBO) by a minimum of $0.001, an indication of interest on the Bid, Offer, or both the Bid and Offer will identify that interest will be eligible to interact with incoming Retail Order interest.")
 omi_siac_cqs_output_cta_v2_9.fields.retransmission_indicator = ProtoField.new("Retransmission Indicator", "siac.cqs.output.cta.v2.9.retransmissionindicator", ftypes.STRING, nil, nil, nil, "Indicates an original message or a retransmitted block")
 omi_siac_cqs_output_cta_v2_9.fields.seconds_utc = ProtoField.new("Seconds", "siac.cqs.output.cta.v2.9.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "contains the number of seconds from Epoch 1/1/1970, 00:00:00 UTC")
@@ -1477,29 +1477,6 @@ siac_cqs_output_cta_v2_9.finra_market_maker_id.dissect = function(buffer, offset
   return offset + length, value
 end
 
--- Future
-siac_cqs_output_cta_v2_9.future = {}
-
--- Size: Future
-siac_cqs_output_cta_v2_9.future.size = 1
-
--- Display: Future
-siac_cqs_output_cta_v2_9.future.display = function(value)
-  return "Future: "..value
-end
-
--- Dissect: Future
-siac_cqs_output_cta_v2_9.future.dissect = function(buffer, offset, packet, parent)
-  local length = siac_cqs_output_cta_v2_9.future.size
-  local range = buffer(offset, length)
-  local value = range:string()
-  local display = siac_cqs_output_cta_v2_9.future.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_siac_cqs_output_cta_v2_9.fields.future, range, value, display)
-
-  return offset + length, value
-end
-
 -- Instrument Type
 siac_cqs_output_cta_v2_9.instrument_type = {}
 
@@ -2442,6 +2419,29 @@ siac_cqs_output_cta_v2_9.reserved.dissect = function(buffer, offset, packet, par
   local display = siac_cqs_output_cta_v2_9.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_output_cta_v2_9.fields.reserved, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-- Reserved 62
+siac_cqs_output_cta_v2_9.reserved_62 = {}
+
+-- Size: Reserved 62
+siac_cqs_output_cta_v2_9.reserved_62.size = 62
+
+-- Display: Reserved 62
+siac_cqs_output_cta_v2_9.reserved_62.display = function(value)
+  return "Reserved 62: "..value
+end
+
+-- Dissect: Reserved 62
+siac_cqs_output_cta_v2_9.reserved_62.dissect = function(buffer, offset, packet, parent)
+  local length = siac_cqs_output_cta_v2_9.reserved_62.size
+  local range = buffer(offset, length)
+  local value = range:bytes():tohex(false, " ")
+  local display = siac_cqs_output_cta_v2_9.reserved_62.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_siac_cqs_output_cta_v2_9.fields.reserved_62, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -3841,7 +3841,7 @@ siac_cqs_output_cta_v2_9.auction_status_message.size =
   siac_cqs_output_cta_v2_9.short_sale_restriction_indicator.size + 
   siac_cqs_output_cta_v2_9.primary_listing_market_participant_id.size + 
   siac_cqs_output_cta_v2_9.financial_status_indicator.size + 
-  siac_cqs_output_cta_v2_9.future.size
+  siac_cqs_output_cta_v2_9.reserved_62.size
 
 -- Display: Auction Status Message
 siac_cqs_output_cta_v2_9.auction_status_message.display = function(packet, parent, length)
@@ -3894,8 +3894,12 @@ siac_cqs_output_cta_v2_9.auction_status_message.fields = function(buffer, offset
   -- Financial Status Indicator: Char
   index, financial_status_indicator = siac_cqs_output_cta_v2_9.financial_status_indicator.dissect(buffer, index, packet, parent)
 
-  -- Future: Char[]
-  index, future = siac_cqs_output_cta_v2_9.future.dissect(buffer, index, packet, parent)
+  -- Reserved 62: Char[]
+  if show.padding then
+    index, reserved_62 = siac_cqs_output_cta_v2_9.reserved_62.dissect(buffer, index, packet, parent)
+  else
+    index = index + siac_cqs_output_cta_v2_9.reserved_62.size
+  end
 
   return index
 end
