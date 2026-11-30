@@ -57,6 +57,7 @@ omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_month = ProtoField.new("End Mon
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_year = ProtoField.new("End Year", "ice.icefutures.mdf.impact.v1.1.51.endyear", ftypes.INT16, nil, nil, nil, "4 digit year")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.endex_status = ProtoField.new("Endex Status", "ice.icefutures.mdf.impact.v1.1.51.endexstatus", ftypes.STRING, nil, nil, nil, "Endex Only Values")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.eur_price = ProtoField.new("Eur Price", "ice.icefutures.mdf.impact.v1.1.51.eurprice", ftypes.INT64, nil, nil, nil, "Obsolete. The price will be published via the Fixing Indicative Price Message.")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.event_code = ProtoField.new("Event Code", "ice.icefutures.mdf.impact.v1.1.51.eventcode", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.event_type = ProtoField.new("Event Type", "ice.icefutures.mdf.impact.v1.1.51.eventtype", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.exchange_silo = ProtoField.new("Exchange Silo", "ice.icefutures.mdf.impact.v1.1.51.exchangesilo", ftypes.STRING, nil, nil, nil, "Exchange silo code for the market.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.extra_data = ProtoField.new("Extra Data", "ice.icefutures.mdf.impact.v1.1.51.extradata", ftypes.BYTES, nil, nil, nil, "Message bytes past the fields this version decodes")
@@ -260,6 +261,7 @@ omi_ice_icefutures_mdf_impact_v1_1_51.fields.tick_value = ProtoField.new("Tick V
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.timestamp_utc = ProtoField.new("Timestamp", "ice.icefutures.mdf.impact.v1.1.51.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp of last update used to derive the price level message")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.timestamp = ProtoField.new("Timestamp", "ice.icefutures.mdf.impact.v1.1.51.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp of last update used to derive the price level message")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.total_length = ProtoField.new("Total Length", "ice.icefutures.mdf.impact.v1.1.51.totallength", ftypes.INT16, nil, nil, nil, "The total length of the fragmented message.")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.total_volume = ProtoField.new("Total Volume", "ice.icefutures.mdf.impact.v1.1.51.totalvolume", ftypes.INT32, nil, nil, nil, "N/A if set to -1")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.trade_flags = ProtoField.new("Trade Flags", "ice.icefutures.mdf.impact.v1.1.51.tradeflags", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.trade_id = ProtoField.new("Trade Id", "ice.icefutures.mdf.impact.v1.1.51.tradeid", ftypes.INT64, nil, nil, nil, "Unique identifier of the trade message, unique per market.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.trade_transaction_id = ProtoField.new("Trade Transaction Id", "ice.icefutures.mdf.impact.v1.1.51.tradetransactionid", ftypes.INT64, nil, nil, nil, "The value used to associate bundles of the same transaction. This value will be 0 when the transaction has no trade. The value will be -1 if the channel does not support sub-bundling.")
@@ -315,6 +317,7 @@ omi_ice_icefutures_mdf_impact_v1_1_51.fields.new_expiry_message = ProtoField.new
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.new_futures_strategy_definition_message = ProtoField.new("New Futures Strategy Definition Message", "ice.icefutures.mdf.impact.v1.1.51.newfuturesstrategydefinitionmessage", ftypes.STRING, nil, nil, nil, "New Futures Strategy Definition messages will be sent out when new UDS markets for futures are created.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.new_options_market_definition_message = ProtoField.new("New Options Market Definition Message", "ice.icefutures.mdf.impact.v1.1.51.newoptionsmarketdefinitionmessage", ftypes.STRING, nil, nil, nil, "New Options Market Definition messages will be sent out when new options markets are created.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.new_options_strategy_definition_message = ProtoField.new("New Options Strategy Definition Message", "ice.icefutures.mdf.impact.v1.1.51.newoptionsstrategydefinitionmessage", ftypes.STRING, nil, nil, nil, "New Options Strategy Definition messages will be sent out when new UDS markets for options are created.")
+omi_ice_icefutures_mdf_impact_v1_1_51.fields.old_style_options_trade_and_market_stats_message = ProtoField.new("Old Style Options Trade And Market Stats Message", "ice.icefutures.mdf.impact.v1.1.51.oldstyleoptionstradeandmarketstatsmessage", ftypes.STRING, nil, nil, nil, "Old style options markets are not pre-defined and do not have their own market IDs.")
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.open_interest_message = ProtoField.new("Open Interest Message", "ice.icefutures.mdf.impact.v1.1.51.openinterestmessage", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.open_price_message = ProtoField.new("Open Price Message", "ice.icefutures.mdf.impact.v1.1.51.openpricemessage", ftypes.STRING)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.option_open_interest_message = ProtoField.new("Option Open Interest Message", "ice.icefutures.mdf.impact.v1.1.51.optionopeninterestmessage", ftypes.STRING)
@@ -1554,6 +1557,52 @@ ice_icefutures_mdf_impact_v1_1_51.eur_price.dissect = function(buffer, offset, p
   local display = ice_icefutures_mdf_impact_v1_1_51.eur_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.eur_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Event Code
+ice_icefutures_mdf_impact_v1_1_51.event_code = {}
+
+-- Size: Event Code
+ice_icefutures_mdf_impact_v1_1_51.event_code.size = 1
+
+-- Display: Event Code
+ice_icefutures_mdf_impact_v1_1_51.event_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Event Code: No Value"
+  end
+
+  if value == "0" then
+    return "Event Code: Normal Trade (0)"
+  end
+  if value == "1" then
+    return "Event Code: Cancelled Trade (1)"
+  end
+  if value == "2" then
+    return "Event Code: Adjusted Trade (2)"
+  end
+
+  return "Event Code: Unknown("..value..")"
+end
+
+-- Dissect: Event Code
+ice_icefutures_mdf_impact_v1_1_51.event_code.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_51.event_code.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ice_icefutures_mdf_impact_v1_1_51.event_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.event_code, range, value, display)
 
   return offset + length, value
 end
@@ -4312,6 +4361,7 @@ ice_icefutures_mdf_impact_v1_1_51.message_type.labels = {
   ["s"] = "Message Type: Change Price Level Message (s)",
   ["r"] = "Message Type: Delete Price Level Message (r)",
   ["k"] = "Message Type: Rfq Message (k)",
+  ["W"] = "Message Type: Old Style Options Trade And Market Stats Message (W)",
 }
 
 ice_icefutures_mdf_impact_v1_1_51.message_type.display = function(value)
@@ -7111,6 +7161,29 @@ ice_icefutures_mdf_impact_v1_1_51.total_length.dissect = function(buffer, offset
   return offset + length, value
 end
 
+-- Total Volume
+ice_icefutures_mdf_impact_v1_1_51.total_volume = {}
+
+-- Size: Total Volume
+ice_icefutures_mdf_impact_v1_1_51.total_volume.size = 4
+
+-- Display: Total Volume
+ice_icefutures_mdf_impact_v1_1_51.total_volume.display = function(value)
+  return "Total Volume: "..value
+end
+
+-- Dissect: Total Volume
+ice_icefutures_mdf_impact_v1_1_51.total_volume.dissect = function(buffer, offset, packet, parent)
+  local length = ice_icefutures_mdf_impact_v1_1_51.total_volume.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = ice_icefutures_mdf_impact_v1_1_51.total_volume.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.total_volume, range, value, display)
+
+  return offset + length, value
+end
+
 -- Trade Id
 ice_icefutures_mdf_impact_v1_1_51.trade_id = {}
 
@@ -7565,6 +7638,106 @@ end
 -----------------------------------------------------------------------
 -- Dissect Ice IceFutures Mdf iMpact 1.1.51
 -----------------------------------------------------------------------
+
+-- Old Style Options Trade And Market Stats Message
+ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message = {}
+
+-- Size: Old Style Options Trade And Market Stats Message
+ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message.size =
+  ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.size + 
+  ice_icefutures_mdf_impact_v1_1_51.trade_id.size + 
+  ice_icefutures_mdf_impact_v1_1_51.price.size + 
+  ice_icefutures_mdf_impact_v1_1_51.quantity.size + 
+  ice_icefutures_mdf_impact_v1_1_51.old_off_market_trade_type.size + 
+  ice_icefutures_mdf_impact_v1_1_51.transact_date_time.size + 
+  ice_icefutures_mdf_impact_v1_1_51.option_type.size + 
+  ice_icefutures_mdf_impact_v1_1_51.strike_price.size + 
+  ice_icefutures_mdf_impact_v1_1_51.event_code.size + 
+  ice_icefutures_mdf_impact_v1_1_51.total_volume.size + 
+  ice_icefutures_mdf_impact_v1_1_51.block_volume.size + 
+  ice_icefutures_mdf_impact_v1_1_51.efs_volume.size + 
+  ice_icefutures_mdf_impact_v1_1_51.efp_volume.size + 
+  ice_icefutures_mdf_impact_v1_1_51.high.size + 
+  ice_icefutures_mdf_impact_v1_1_51.low.size + 
+  ice_icefutures_mdf_impact_v1_1_51.vwap.size
+
+-- Display: Old Style Options Trade And Market Stats Message
+ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Old Style Options Trade And Market Stats Message
+ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Underlying Market Id: Numeric
+  index, underlying_market_id = ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Id: Numeric
+  index, trade_id = ice_icefutures_mdf_impact_v1_1_51.trade_id.dissect(buffer, index, packet, parent)
+
+  -- Price: Numeric
+  index, price = ice_icefutures_mdf_impact_v1_1_51.price.dissect(buffer, index, packet, parent)
+
+  -- Quantity: Numeric
+  index, quantity = ice_icefutures_mdf_impact_v1_1_51.quantity.dissect(buffer, index, packet, parent)
+
+  -- Old Off Market Trade Type: Alpha
+  index, old_off_market_trade_type = ice_icefutures_mdf_impact_v1_1_51.old_off_market_trade_type.dissect(buffer, index, packet, parent)
+
+  -- Transact Date Time: Numeric
+  index, transact_date_time = ice_icefutures_mdf_impact_v1_1_51.transact_date_time.dissect(buffer, index, packet, parent)
+
+  -- Option Type: Alpha
+  index, option_type = ice_icefutures_mdf_impact_v1_1_51.option_type.dissect(buffer, index, packet, parent)
+
+  -- Strike Price: Numeric
+  index, strike_price = ice_icefutures_mdf_impact_v1_1_51.strike_price.dissect(buffer, index, packet, parent)
+
+  -- Event Code: Alpha
+  index, event_code = ice_icefutures_mdf_impact_v1_1_51.event_code.dissect(buffer, index, packet, parent)
+
+  -- Total Volume: Numeric
+  index, total_volume = ice_icefutures_mdf_impact_v1_1_51.total_volume.dissect(buffer, index, packet, parent)
+
+  -- Block Volume: Numeric
+  index, block_volume = ice_icefutures_mdf_impact_v1_1_51.block_volume.dissect(buffer, index, packet, parent)
+
+  -- Efs Volume: Numeric
+  index, efs_volume = ice_icefutures_mdf_impact_v1_1_51.efs_volume.dissect(buffer, index, packet, parent)
+
+  -- Efp Volume: Numeric
+  index, efp_volume = ice_icefutures_mdf_impact_v1_1_51.efp_volume.dissect(buffer, index, packet, parent)
+
+  -- High: Numeric
+  index, high = ice_icefutures_mdf_impact_v1_1_51.high.dissect(buffer, index, packet, parent)
+
+  -- Low: Numeric
+  index, low = ice_icefutures_mdf_impact_v1_1_51.low.dissect(buffer, index, packet, parent)
+
+  -- Vwap: Numeric
+  index, vwap = ice_icefutures_mdf_impact_v1_1_51.vwap.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Old Style Options Trade And Market Stats Message
+ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.old_style_options_trade_and_market_stats_message, buffer(offset, 0))
+    local index = ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message.fields(buffer, offset, packet, parent)
+  end
+end
 
 -- Rfq Message
 ice_icefutures_mdf_impact_v1_1_51.rfq_message = {}
@@ -11446,6 +11619,7 @@ ice_icefutures_mdf_impact_v1_1_51.payload.dispatch = {
   ["s"] = ice_icefutures_mdf_impact_v1_1_51.change_price_level_message.dissect,
   ["r"] = ice_icefutures_mdf_impact_v1_1_51.delete_price_level_message.dissect,
   ["k"] = ice_icefutures_mdf_impact_v1_1_51.rfq_message.dissect,
+  ["W"] = ice_icefutures_mdf_impact_v1_1_51.old_style_options_trade_and_market_stats_message.dissect,
 }
 
 -- Dissect: Payload
@@ -11475,7 +11649,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Type: 1 Byte Ascii String Enum with 38 values
+  -- Message Type: 1 Byte Ascii String Enum with 39 values
   index, message_type = ice_icefutures_mdf_impact_v1_1_51.message_type.dissect(buffer, index, packet, parent)
 
   -- Length: 2 Byte Unsigned Fixed Width Integer
@@ -11526,7 +11700,7 @@ ice_icefutures_mdf_impact_v1_1_51.message.fields = function(buffer, offset, pack
   -- Dependency element: Message Type
   local message_type = buffer(index - 3, 1):string()
 
-  -- Payload: Runtime Type with 38 branches
+  -- Payload: Runtime Type with 39 branches
   index = ice_icefutures_mdf_impact_v1_1_51.payload.dissect(buffer, index, packet, parent, message_type)
 
   -- Runtime Size Of: Extra Data

@@ -141,8 +141,8 @@ omi_txse_txseequities_seed_rake_v1_0.fields.has_symbol_status_operational_halt_r
 omi_txse_txseequities_seed_rake_v1_0.fields.has_symbol_status_regulatory_halt_reason = ProtoField.new("Has Symbol Status Regulatory Halt Reason", "txse.txseequities.seed.rake.v1.0.hassymbolstatusregulatoryhaltreason", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Set when symbolStatusRegulatoryHaltReason is present.")
 omi_txse_txseequities_seed_rake_v1_0.fields.has_trading_session_status_operational_halt_reason = ProtoField.new("Has Trading Session Status Operational Halt Reason", "txse.txseequities.seed.rake.v1.0.hastradingsessionstatusoperationalhaltreason", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Set when tradingSessionStatusOperationalHaltReason is present.")
 omi_txse_txseequities_seed_rake_v1_0.fields.has_trading_session_status_regulatory_halt_reason = ProtoField.new("Has Trading Session Status Regulatory Halt Reason", "txse.txseequities.seed.rake.v1.0.hastradingsessionstatusregulatoryhaltreason", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Set when tradingSessionStatusRegulatoryHaltReason is present.")
-omi_txse_txseequities_seed_rake_v1_0.fields.highest_known_sequence_number = ProtoField.new("Highest Known Sequence Number", "txse.txseequities.seed.rake.v1.0.highestknownsequencenumber", ftypes.UINT64, nil, nil, nil, "The highest sequence number the server knows at the time of logon")
-omi_txse_txseequities_seed_rake_v1_0.fields.instance = ProtoField.new("Instance", "txse.txseequities.seed.rake.v1.0.instance", ftypes.UINT32, nil, nil, nil, "Informational only. A unique ID for this RAKE server instance. Differs between primary and backup; a change on successive intra-day connections indicates the server has been restarted.")
+omi_txse_txseequities_seed_rake_v1_0.fields.highest_known_sequence_number = ProtoField.new("Highest Known Sequence Number", "txse.txseequities.seed.rake.v1.0.highestknownsequencenumber", ftypes.INT64, nil, nil, nil, "The highest sequence number the server knows at the time of logon")
+omi_txse_txseequities_seed_rake_v1_0.fields.instance = ProtoField.new("Instance", "txse.txseequities.seed.rake.v1.0.instance", ftypes.INT32, nil, nil, nil, "Informational only. A unique ID for this RAKE server instance. Differs between primary and backup; a change on successive intra-day connections indicates the server has been restarted.")
 omi_txse_txseequities_seed_rake_v1_0.fields.is_hidden = ProtoField.new("Is Hidden", "txse.txseequities.seed.rake.v1.0.ishidden", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00001000, "True if any of the order quantity is hidden, false for order quantity to be displayed.")
 omi_txse_txseequities_seed_rake_v1_0.fields.is_iso = ProtoField.new("Is Iso", "txse.txseequities.seed.rake.v1.0.isiso", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000800, "True for Reg NMS Intermarket sweep orders, false otherwise.")
 omi_txse_txseequities_seed_rake_v1_0.fields.is_locate_required = ProtoField.new("Is Locate Required", "txse.txseequities.seed.rake.v1.0.islocaterequired", ftypes.UINT32, {[0]="No", [1]="Yes"}, base.DEC, 0x00000008, "True if a locate is required for short-sale, false otherwise.")
@@ -203,7 +203,7 @@ omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_user_data = ProtoField.n
 omi_txse_txseequities_seed_rake_v1_0.fields.liquidity_indicator = ProtoField.new("Liquidity Indicator", "txse.txseequities.seed.rake.v1.0.liquidityindicator", ftypes.INT8, nil, nil, nil, "Enum LiquidityIndicator. Added in 0.14.draft; absent in pre-0.14 senders, so it is a length-tolerant trailing field - present only when the frame extends past the preceding fields.")
 omi_txse_txseequities_seed_rake_v1_0.fields.listing_market = ProtoField.new("Listing Market", "txse.txseequities.seed.rake.v1.0.listingmarket", ftypes.INT8, nil, nil, nil, "Enum ListingMarket. Added in 0.20.draft; absent in pre-0.20 senders, so it is a length-tolerant trailing field - present only when the frame extends past lotSize.")
 omi_txse_txseequities_seed_rake_v1_0.fields.logon_request_packet = ProtoField.new("Logon Request Packet", "txse.txseequities.seed.rake.v1.0.logonrequestpacket", ftypes.STRING, nil, nil, nil, "Must be the first message a Member sends to the Exchange after establishing a TCP/IP connection")
-omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_code = ProtoField.new("Logon Response Code", "txse.txseequities.seed.rake.v1.0.logonresponsecode", ftypes.UINT8, nil, nil, nil, "Success or failure code from a Logon Request")
+omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_code = ProtoField.new("Logon Response Code", "txse.txseequities.seed.rake.v1.0.logonresponsecode", ftypes.INT8, nil, nil, nil, "Success or failure code from a Logon Request")
 omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_message = ProtoField.new("Logon Response Message", "txse.txseequities.seed.rake.v1.0.logonresponsemessage", ftypes.STRING, nil, nil, nil, "Response to a logon request")
 omi_txse_txseequities_seed_rake_v1_0.fields.lot_size = ProtoField.new("Lot Size", "txse.txseequities.seed.rake.v1.0.lotsize", ftypes.INT32, nil, nil, nil, "The number of shares constituting one round lot.")
 omi_txse_txseequities_seed_rake_v1_0.fields.market_hours_state = ProtoField.new("Market Hours State", "txse.txseequities.seed.rake.v1.0.markethoursstate", ftypes.INT8, nil, nil, nil, "Enum MarketHoursState.")
@@ -257,8 +257,8 @@ omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_request_id = ProtoField.
 omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_scope = ProtoField.new("Mass Cancel Scope", "txse.txseequities.seed.rake.v1.0.masscancelscope", ftypes.INT8, nil, nil, nil, "Enum MassCancelScope.")
 omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_sender_comp = ProtoField.new("Mass Cancel Sender Comp", "txse.txseequities.seed.rake.v1.0.masscancelsendercomp", ftypes.STRING, nil, nil, nil, "Narrows the cancel to orders entered on the specified order entry port (SenderComp).")
 omi_txse_txseequities_seed_rake_v1_0.fields.matching_engine_id = ProtoField.new("Matching Engine Id", "txse.txseequities.seed.rake.v1.0.matchingengineid", ftypes.INT8, nil, nil, nil, "The matching engine to which this symbol is assigned for the trading session.")
-omi_txse_txseequities_seed_rake_v1_0.fields.message_length = ProtoField.new("Message Length", "txse.txseequities.seed.rake.v1.0.messagelength", ftypes.UINT16, nil, nil, nil, "Length of rake message not including this field")
-omi_txse_txseequities_seed_rake_v1_0.fields.message_type = ProtoField.new("Message Type", "txse.txseequities.seed.rake.v1.0.messagetype", ftypes.UINT8, nil, nil, nil, "Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific.")
+omi_txse_txseequities_seed_rake_v1_0.fields.message_length = ProtoField.new("Message Length", "txse.txseequities.seed.rake.v1.0.messagelength", ftypes.INT16, nil, nil, nil, "Length of rake message not including this field")
+omi_txse_txseequities_seed_rake_v1_0.fields.message_type = ProtoField.new("Message Type", "txse.txseequities.seed.rake.v1.0.messagetype", ftypes.INT8, nil, nil, nil, "Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific.")
 omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_bit_fields = ProtoField.new("Modify Order Bit Fields", "txse.txseequities.seed.rake.v1.0.modifyorderbitfields", ftypes.STRING, nil, nil, nil, "Bitfield used in ModifyOrder, OrderModified, and ModifyRejected messages.")
 omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_locate_broker = ProtoField.new("Modify Order Locate Broker", "txse.txseequities.seed.rake.v1.0.modifyorderlocatebroker", ftypes.STRING, nil, nil, nil, "Identifies the broker that has loaned the stock to settle the short sale.")
 omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_order_qty = ProtoField.new("Modify Order Order Qty", "txse.txseequities.seed.rake.v1.0.modifyorderorderqty", ftypes.INT32, nil, nil, nil, "Quantity can remain the same or decrease. Quantity cannot increase.")
@@ -268,8 +268,8 @@ omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_locate_broker = Prot
 omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_order_qty = ProtoField.new("Modify Rejected Order Qty", "txse.txseequities.seed.rake.v1.0.modifyrejectedorderqty", ftypes.INT32, nil, nil, nil, "Quantity can remain the same or decrease.")
 omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_presence_bits = ProtoField.new("Modify Rejected Presence Bits", "txse.txseequities.seed.rake.v1.0.modifyrejectedpresencebits", ftypes.STRING, nil, nil, nil, "Presence bit flags for optional fields in the enclosing message.")
 omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_reason = ProtoField.new("Modify Rejected Reason", "txse.txseequities.seed.rake.v1.0.modifyrejectedreason", ftypes.INT8, nil, nil, nil, "Enum ModifyRejectedReason.")
-omi_txse_txseequities_seed_rake_v1_0.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "txse.txseequities.seed.rake.v1.0.nextsequencenumber", ftypes.UINT64, nil, nil, nil, "1-based numbering. Use 0 to skip currently stored messages; use 1 to replay all messages; otherwise send the next sequence number expected to receive from the Exchange to recover from a disconnection")
-omi_txse_txseequities_seed_rake_v1_0.fields.number_stream_ids = ProtoField.new("Number Stream Ids", "txse.txseequities.seed.rake.v1.0.numberstreamids", ftypes.UINT8, nil, nil, nil, "The total number of stream ids that will be used in this trading session")
+omi_txse_txseequities_seed_rake_v1_0.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "txse.txseequities.seed.rake.v1.0.nextsequencenumber", ftypes.INT64, nil, nil, nil, "1-based numbering. Use 0 to skip currently stored messages; use 1 to replay all messages; otherwise send the next sequence number expected to receive from the Exchange to recover from a disconnection")
+omi_txse_txseequities_seed_rake_v1_0.fields.number_stream_ids = ProtoField.new("Number Stream Ids", "txse.txseequities.seed.rake.v1.0.numberstreamids", ftypes.INT8, nil, nil, nil, "The total number of stream ids that will be used in this trading session")
 omi_txse_txseequities_seed_rake_v1_0.fields.order_capacity = ProtoField.new("Order Capacity", "txse.txseequities.seed.rake.v1.0.ordercapacity", ftypes.UINT32, {[1]="Agency", [2]="Principal", [3]="Riskless Principal"}, base.DEC, 0x00000700, "Enum OrderCapacity.")
 omi_txse_txseequities_seed_rake_v1_0.fields.order_id = ProtoField.new("Order Id", "txse.txseequities.seed.rake.v1.0.orderid", ftypes.INT64, nil, nil, nil, "Exchange-assigned order identifier.")
 omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_bit_fields = ProtoField.new("Order Modified Bit Fields", "txse.txseequities.seed.rake.v1.0.ordermodifiedbitfields", ftypes.STRING, nil, nil, nil, "Bitfield used in ModifyOrder, OrderModified, and ModifyRejected messages.")
@@ -293,7 +293,7 @@ omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_display_price = Proto
 omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_presence_bits = ProtoField.new("Order Restated Presence Bits", "txse.txseequities.seed.rake.v1.0.orderrestatedpresencebits", ftypes.STRING, nil, nil, nil, "Presence bit flags for optional fields in the enclosing message.")
 omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_rank_price = ProtoField.new("Order Restated Rank Price", "txse.txseequities.seed.rake.v1.0.orderrestatedrankprice", ftypes.DOUBLE, nil, nil, nil, "The rank price. Only present on re-priced orders.")
 omi_txse_txseequities_seed_rake_v1_0.fields.orig_cl_ord_id = ProtoField.new("Orig Cl Ord Id", "txse.txseequities.seed.rake.v1.0.origclordid", ftypes.INT64, nil, nil, nil, "The ClOrdId of the order to be canceled.")
-omi_txse_txseequities_seed_rake_v1_0.fields.packet_type = ProtoField.new("Packet Type", "txse.txseequities.seed.rake.v1.0.packettype", ftypes.UINT8, nil, nil, nil, "Code identifying this packet type")
+omi_txse_txseequities_seed_rake_v1_0.fields.packet_type = ProtoField.new("Packet Type", "txse.txseequities.seed.rake.v1.0.packettype", ftypes.INT8, nil, nil, nil, "Code identifying this packet type")
 omi_txse_txseequities_seed_rake_v1_0.fields.price = ProtoField.new("Price", "txse.txseequities.seed.rake.v1.0.price", ftypes.DOUBLE, nil, nil, nil, "Limit price.")
 omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_bit_fields = ProtoField.new("Replace Order Bit Fields", "txse.txseequities.seed.rake.v1.0.replaceorderbitfields", ftypes.STRING, nil, nil, nil, "Bitfield used in ReplaceOrder, OrderReplaced, and ReplaceRejected messages.")
 omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_locate_broker = ProtoField.new("Replace Order Locate Broker", "txse.txseequities.seed.rake.v1.0.replaceorderlocatebroker", ftypes.STRING, nil, nil, nil, "Identifies the broker that has loaned the stock to settle the short sale.")
@@ -327,11 +327,11 @@ omi_txse_txseequities_seed_rake_v1_0.fields.reserved_8 = ProtoField.new("Reserve
 omi_txse_txseequities_seed_rake_v1_0.fields.reserved_9 = ProtoField.new("Reserved 9", "txse.txseequities.seed.rake.v1.0.reserved9", ftypes.UINT16, nil, base.DEC, 0xFF80, "Reserved for future use.")
 omi_txse_txseequities_seed_rake_v1_0.fields.restatement_reason = ProtoField.new("Restatement Reason", "txse.txseequities.seed.rake.v1.0.restatementreason", ftypes.INT8, nil, nil, nil, "Enum RestatementReason.")
 omi_txse_txseequities_seed_rake_v1_0.fields.sender_comp = ProtoField.new("Sender Comp", "txse.txseequities.seed.rake.v1.0.sendercomp", ftypes.STRING, nil, nil, nil, "Unique id of the sender, assigned by exchange")
-omi_txse_txseequities_seed_rake_v1_0.fields.session = ProtoField.new("Session", "txse.txseequities.seed.rake.v1.0.session", ftypes.UINT64, nil, nil, nil, "The currently active trading session")
+omi_txse_txseequities_seed_rake_v1_0.fields.session = ProtoField.new("Session", "txse.txseequities.seed.rake.v1.0.session", ftypes.INT64, nil, nil, nil, "The currently active trading session")
 omi_txse_txseequities_seed_rake_v1_0.fields.session_trading_state = ProtoField.new("Session Trading State", "txse.txseequities.seed.rake.v1.0.sessiontradingstate", ftypes.INT8, nil, nil, nil, "Enum SessionTradingState.")
 omi_txse_txseequities_seed_rake_v1_0.fields.short_sale_restriction_state = ProtoField.new("Short Sale Restriction State", "txse.txseequities.seed.rake.v1.0.shortsalerestrictionstate", ftypes.INT8, nil, nil, nil, "Enum ShortSaleRestrictionState.")
 omi_txse_txseequities_seed_rake_v1_0.fields.side = ProtoField.new("Side", "txse.txseequities.seed.rake.v1.0.side", ftypes.UINT32, {[0]="Buy", [1]="Long Sell", [2]="Short Sell", [3]="Short Exempt"}, base.DEC, 0x00000007, "Enum Side.")
-omi_txse_txseequities_seed_rake_v1_0.fields.stream_id = ProtoField.new("Stream Id", "txse.txseequities.seed.rake.v1.0.streamid", ftypes.UINT8, nil, nil, nil, "The internal exchange stream id that created this message")
+omi_txse_txseequities_seed_rake_v1_0.fields.stream_id = ProtoField.new("Stream Id", "txse.txseequities.seed.rake.v1.0.streamid", ftypes.INT8, nil, nil, nil, "The internal exchange stream id that created this message")
 omi_txse_txseequities_seed_rake_v1_0.fields.suffix = ProtoField.new("Suffix", "txse.txseequities.seed.rake.v1.0.suffix", ftypes.STRING, nil, nil, nil, "Security identifier suffix represented in CMS format.")
 omi_txse_txseequities_seed_rake_v1_0.fields.symbol = ProtoField.new("Symbol", "txse.txseequities.seed.rake.v1.0.symbol", ftypes.STRING, nil, nil, nil, "Security identifier root represented in CMS format.")
 omi_txse_txseequities_seed_rake_v1_0.fields.symbol_id = ProtoField.new("Symbol Id", "txse.txseequities.seed.rake.v1.0.symbolid", ftypes.INT16, nil, nil, nil, "Symbol identifier.")
@@ -769,7 +769,7 @@ end
 txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.highest_known_sequence_number, range, value, display)
@@ -792,7 +792,7 @@ end
 txse_txseequities_seed_rake_v1_0.instance.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.instance.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = range:le_int()
   local display = txse_txseequities_seed_rake_v1_0.instance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.instance, range, value, display)
@@ -1977,7 +1977,7 @@ end
 txse_txseequities_seed_rake_v1_0.logon_response_code.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.logon_response_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_seed_rake_v1_0.logon_response_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_code, range, value, display)
@@ -3054,7 +3054,7 @@ end
 txse_txseequities_seed_rake_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = range:le_int()
   local display = txse_txseequities_seed_rake_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.message_length, range, value, display)
@@ -3105,7 +3105,7 @@ end
 txse_txseequities_seed_rake_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_seed_rake_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.message_type, range, value, display)
@@ -3285,7 +3285,7 @@ end
 txse_txseequities_seed_rake_v1_0.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = txse_txseequities_seed_rake_v1_0.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.next_sequence_number, range, value, display)
@@ -3308,7 +3308,7 @@ end
 txse_txseequities_seed_rake_v1_0.number_stream_ids.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.number_stream_ids.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_seed_rake_v1_0.number_stream_ids.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.number_stream_ids, range, value, display)
@@ -3779,7 +3779,7 @@ end
 txse_txseequities_seed_rake_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_seed_rake_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.packet_type, range, value, display)
@@ -4360,7 +4360,7 @@ end
 txse_txseequities_seed_rake_v1_0.session.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.session.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = txse_txseequities_seed_rake_v1_0.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.session, range, value, display)
@@ -4443,7 +4443,7 @@ end
 txse_txseequities_seed_rake_v1_0.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.stream_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_seed_rake_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.stream_id, range, value, display)
@@ -9054,7 +9054,7 @@ txse_txseequities_seed_rake_v1_0.tcp_sequenced_message.size = function(buffer, o
   local index = offset
 
   -- Dependency element: Message Length
-  local message_length = buffer(offset - 3, 2):le_uint()
+  local message_length = buffer(offset - 3, 2):le_int()
 
   return message_length - 1
 end
@@ -9068,7 +9068,7 @@ end
 txse_txseequities_seed_rake_v1_0.tcp_sequenced_message.fields = function(buffer, offset, packet, parent, size_of_tcp_sequenced_message)
   local index = offset
 
-  -- Stream Id: 1 Byte Unsigned Fixed Width Integer
+  -- Stream Id: 1 Byte Signed Fixed Width Integer
   index, stream_id = txse_txseequities_seed_rake_v1_0.stream_id.dissect(buffer, index, packet, parent)
 
   -- Message Type: Byte
@@ -9187,7 +9187,7 @@ txse_txseequities_seed_rake_v1_0.debug_message.size = function(buffer, offset)
   local index = 0
 
   -- Parse runtime size of: Text
-  local message_length = buffer(offset + index - 3, 2):le_uint()
+  local message_length = buffer(offset + index - 3, 2):le_int()
   index = index + message_length - 1
 
   return index
@@ -9203,7 +9203,7 @@ txse_txseequities_seed_rake_v1_0.debug_message.fields = function(buffer, offset,
   local index = offset
 
   -- Dependency element: Message Length
-  local message_length = buffer(offset - 3, 2):le_uint()
+  local message_length = buffer(offset - 3, 2):le_int()
 
   -- Runtime Size Of: Text
   local size_of_text = message_length - 1
@@ -9270,10 +9270,10 @@ end
 txse_txseequities_seed_rake_v1_0.rake_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Length: 2 Byte Unsigned Fixed Width Integer
+  -- Message Length: 2 Byte Signed Fixed Width Integer
   index, message_length = txse_txseequities_seed_rake_v1_0.message_length.dissect(buffer, index, packet, parent)
 
-  -- Packet Type: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Packet Type: 1 Byte Signed Fixed Width Integer Enum with 8 values
   index, packet_type = txse_txseequities_seed_rake_v1_0.packet_type.dissect(buffer, index, packet, parent)
 
   return index
@@ -9313,7 +9313,7 @@ txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.fields = function(buffe
   index, rake_message_header = txse_txseequities_seed_rake_v1_0.rake_message_header.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Packet Type
-  local packet_type = buffer(index - 1, 1):uint()
+  local packet_type = buffer(index - 1, 1):int()
 
   -- Server Payload: Runtime Type with 4 branches
   index = txse_txseequities_seed_rake_v1_0.server_payload.dissect(buffer, index, packet, parent, packet_type)
@@ -9362,7 +9362,7 @@ local server_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   end
 
   -- Parse runtime size
-  local current = buffer(index, 2):le_uint() + 2
+  local current = buffer(index, 2):le_int() + 2
 
   -- Check if enough bytes remain
   if remaining < current then
@@ -11043,7 +11043,7 @@ txse_txseequities_seed_rake_v1_0.tcp_unsequenced_message.size = function(buffer,
   local index = offset
 
   -- Dependency element: Message Length
-  local message_length = buffer(offset - 3, 2):le_uint()
+  local message_length = buffer(offset - 3, 2):le_int()
 
   return message_length - 1
 end
@@ -11175,7 +11175,7 @@ txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.fields = function(buffe
   index, rake_message_header = txse_txseequities_seed_rake_v1_0.rake_message_header.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Packet Type
-  local packet_type = buffer(index - 1, 1):uint()
+  local packet_type = buffer(index - 1, 1):int()
 
   -- Client Payload: Runtime Type with 2 branches
   index = txse_txseequities_seed_rake_v1_0.client_payload.dissect(buffer, index, packet, parent, packet_type)
@@ -11224,7 +11224,7 @@ local client_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   end
 
   -- Parse runtime size
-  local current = buffer(index, 2):le_uint() + 2
+  local current = buffer(index, 2):le_int() + 2
 
   -- Check if enough bytes remain
   if remaining < current then
@@ -11391,7 +11391,7 @@ txse_txseequities_seed_rake_v1_0.client_packet.fingerprint = function(buffer)
     return false
   end
 
-  local packet_type = buffer(2, 1):uint()
+  local packet_type = buffer(2, 1):int()
 
   -- Logon Request Packet
   if packet_type == 53 then
@@ -11404,7 +11404,7 @@ txse_txseequities_seed_rake_v1_0.client_packet.fingerprint = function(buffer)
       return false
     end
 
-    local message_type = buffer(3, 1):uint()
+    local message_type = buffer(3, 1):int()
 
     -- Limit Order Message
     if message_type == 76 then
@@ -11448,7 +11448,7 @@ txse_txseequities_seed_rake_v1_0.server_packet.fingerprint = function(buffer)
     return false
   end
 
-  local packet_type = buffer(2, 1):uint()
+  local packet_type = buffer(2, 1):int()
 
   -- Debug Message
   if packet_type == 48 then

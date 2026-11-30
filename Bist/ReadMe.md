@@ -16,6 +16,7 @@
 | Division | [Protocol][Omi.Bist.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Bist.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
 | [BorsaIstanbul][BorsaIstanbul.Exchange] | [GeniumInet][Bist.BorsaIstanbul.GeniumInet] | [Ouch][Omi.Encoding.Ouch] | [2025.0206][Bist.BorsaIstanbul.GeniumInet.Ouch.v2025.0206.Dissector] | 2/6/2025 | 3760 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bist.BorsaIstanbul.GeniumInet.Ouch.v2025.0206.Url] - [pdf][Bist.BorsaIstanbul.GeniumInet.Ouch.v2025.0206.Pdf] |
+| [BorsaIstanbul][BorsaIstanbul.Exchange] | [GeniumInet][Bist.BorsaIstanbul.GeniumInet] | [Ouch][Omi.Encoding.Ouch] | [2026.0917][Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917.Dissector] | 9/17/2026 | 3761 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917.Url] - [pdf][Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917.Pdf] |
 
 
 ### Protocols
@@ -61,6 +62,9 @@
 [Bist.BorsaIstanbul.GeniumInet.Ouch.v2025.0206.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Bist/BorsaIstanbul/GeniumInet/Bist_BorsaIstanbul_GeniumInet_Ouch_v2025_0206_Dissector.lua "Bist BorsaIstanbul GeniumInet Ouch v2025.0206 Wireshark Dissector"
 [Bist.BorsaIstanbul.GeniumInet.Ouch.v2025.0206.Url]: https://www.borsaistanbul.com/en/technical-resources/technical-documents "Borsa İstanbul A.Ş. 2025.0206 Url"
 [Bist.BorsaIstanbul.GeniumInet.Ouch.v2025.0206.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bist/Specifications/Ouch/Bist.BorsaIstanbul.GeniumInet.Ouch.v2025.0206.pdf "Borsa İstanbul A.Ş. 2025.0206 Pdf"
+[Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Bist/BorsaIstanbul/GeniumInet/Bist_BorsaIstanbul_GeniumInet_Ouch_v2026_0917_Dissector.lua "Bist BorsaIstanbul GeniumInet Ouch v2026.0917 Wireshark Dissector"
+[Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917.Url]: https://www.borsaistanbul.com/en/technical-resources/technical-documents "Borsa İstanbul A.Ş. 2026.0917 Url"
+[Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bist/Specifications/Ouch/Bist.BorsaIstanbul.GeniumInet.Ouch.v2026.0917.pdf "Borsa İstanbul A.Ş. 2026.0917 Pdf"
 [Bist.BorsaIstanbul.MarketInfo.Tip.v2.2.8.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Bist/BorsaIstanbul/MarketInfo/Bist_BorsaIstanbul_MarketInfo_Tip_v2_2_8_Dissector.lua "Bist BorsaIstanbul MarketInfo Tip v2.2.8 Wireshark Dissector"
 [Bist.BorsaIstanbul.MarketInfo.Tip.v2.2.8.Url]: https://www.borsaistanbul.com/en/technical-resources/technical-documents "Borsa İstanbul A.Ş. 2.2.8 Url"
 [Bist.BorsaIstanbul.MarketInfo.Tip.v2.2.8.Html]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Bist/Specifications/Tip/Bist.BorsaIstanbul.MarketInfo.Tip.v2.2.8.html "Borsa İstanbul A.Ş. 2.2.8 Html"

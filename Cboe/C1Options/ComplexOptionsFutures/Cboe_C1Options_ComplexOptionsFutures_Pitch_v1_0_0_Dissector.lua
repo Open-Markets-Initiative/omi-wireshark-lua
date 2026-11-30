@@ -4037,7 +4037,7 @@ udp_table:add_for_decode_as(omi_cboe_c1options_complexoptionsfutures_pitch_v1_0_
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.0.0
 --   Date: Wednesday, September 16, 2026
---   Specification: technical-specifications-cboe-titanium-us-options-complex-multicast-futures-options-order-type-pitch-specification.pdf
+--   Specification: technical-specifications-cboe-titanium-u-s-options-complex-multicast-futures-options-order-type-pitch-specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

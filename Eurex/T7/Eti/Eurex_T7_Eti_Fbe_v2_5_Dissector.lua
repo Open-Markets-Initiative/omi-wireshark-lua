@@ -615,7 +615,7 @@ eurex_t7_eti_fbe_v2_5.appl_beg_msg_id.size = 16
 -- Display: Appl Beg Msg Id
 eurex_t7_eti_fbe_v2_5.appl_beg_msg_id.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Appl Beg Msg Id: No Value"
   end
 
@@ -671,7 +671,7 @@ eurex_t7_eti_fbe_v2_5.appl_end_msg_id.size = 16
 -- Display: Appl End Msg Id
 eurex_t7_eti_fbe_v2_5.appl_end_msg_id.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Appl End Msg Id: No Value"
   end
 
@@ -802,7 +802,7 @@ eurex_t7_eti_fbe_v2_5.appl_msg_id.size = 16
 -- Display: Appl Msg Id
 eurex_t7_eti_fbe_v2_5.appl_msg_id.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Appl Msg Id: No Value"
   end
 
@@ -2529,7 +2529,7 @@ eurex_t7_eti_fbe_v2_5.last_entity_processed.size = 16
 -- Display: Last Entity Processed
 eurex_t7_eti_fbe_v2_5.last_entity_processed.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Last Entity Processed: No Value"
   end
 
@@ -6184,7 +6184,7 @@ eurex_t7_eti_fbe_v2_5.ref_appl_last_msg_id.size = 16
 -- Display: Ref Appl Last Msg Id
 eurex_t7_eti_fbe_v2_5.ref_appl_last_msg_id.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Ref Appl Last Msg Id: No Value"
   end
 

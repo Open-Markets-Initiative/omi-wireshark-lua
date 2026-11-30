@@ -21,7 +21,7 @@ omi_iex_iexequities_tops_iextp_v1_56.fields.bid_price = ProtoField.new("Bid Pric
 omi_iex_iexequities_tops_iextp_v1_56.fields.bid_size = ProtoField.new("Bid Size", "iex.iexequities.tops.iextp.v1.56.bidsize", ftypes.UINT32, nil, nil, nil, "Aggregate quoted best bid size")
 omi_iex_iexequities_tops_iextp_v1_56.fields.channel_id = ProtoField.new("Channel Id", "iex.iexequities.tops.iextp.v1.56.channelid", ftypes.UINT32, nil, nil, nil, "Identifies the stream of bytes sequenced messages")
 omi_iex_iexequities_tops_iextp_v1_56.fields.extended_hours = ProtoField.new("Extended Hours", "iex.iexequities.tops.iextp.v1.56.extendedhours", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Extended Hours Trade")
-omi_iex_iexequities_tops_iextp_v1_56.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.tops.iextp.v1.56.firstmessagesequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence of the first message in the segment")
+omi_iex_iexequities_tops_iextp_v1_56.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.tops.iextp.v1.56.firstmessagesequencenumber", ftypes.INT64, nil, nil, nil, "Sequence of the first message in the segment")
 omi_iex_iexequities_tops_iextp_v1_56.fields.intermarket_sweep = ProtoField.new("Intermarket Sweep", "iex.iexequities.tops.iextp.v1.56.intermarketsweep", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Intermarket Sweep Order")
 omi_iex_iexequities_tops_iextp_v1_56.fields.market_session = ProtoField.new("Market Session", "iex.iexequities.tops.iextp.v1.56.marketsession", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Market Session Flag")
 omi_iex_iexequities_tops_iextp_v1_56.fields.message_count = ProtoField.new("Message Count", "iex.iexequities.tops.iextp.v1.56.messagecount", ftypes.UINT16, nil, nil, nil, "Number of messages in the payload")
@@ -39,12 +39,12 @@ omi_iex_iexequities_tops_iextp_v1_56.fields.send_time_utc = ProtoField.new("Send
 omi_iex_iexequities_tops_iextp_v1_56.fields.send_time = ProtoField.new("Send Time", "iex.iexequities.tops.iextp.v1.56.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Send time of segment")
 omi_iex_iexequities_tops_iextp_v1_56.fields.session_id = ProtoField.new("Session Id", "iex.iexequities.tops.iextp.v1.56.sessionid", ftypes.UINT32, nil, nil, nil, "Identifies the session")
 omi_iex_iexequities_tops_iextp_v1_56.fields.size = ProtoField.new("Size", "iex.iexequities.tops.iextp.v1.56.size", ftypes.UINT32, nil, nil, nil, "Trade volume")
-omi_iex_iexequities_tops_iextp_v1_56.fields.stream_offset = ProtoField.new("Stream Offset", "iex.iexequities.tops.iextp.v1.56.streamoffset", ftypes.UINT64, nil, nil, nil, "Byte offset of the data stream")
+omi_iex_iexequities_tops_iextp_v1_56.fields.stream_offset = ProtoField.new("Stream Offset", "iex.iexequities.tops.iextp.v1.56.streamoffset", ftypes.INT64, nil, nil, nil, "Byte offset of the data stream")
 omi_iex_iexequities_tops_iextp_v1_56.fields.symbol = ProtoField.new("Symbol", "iex.iexequities.tops.iextp.v1.56.symbol", ftypes.STRING, nil, nil, nil, "Security identifier")
 omi_iex_iexequities_tops_iextp_v1_56.fields.symbol_availability = ProtoField.new("Symbol Availability", "iex.iexequities.tops.iextp.v1.56.symbolavailability", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Symbol is halted, paused, or otherwise not available for trading on IEX")
 omi_iex_iexequities_tops_iextp_v1_56.fields.timestamp_utc = ProtoField.new("Timestamp", "iex.iexequities.tops.iextp.v1.56.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time stamp of the system event")
 omi_iex_iexequities_tops_iextp_v1_56.fields.timestamp = ProtoField.new("Timestamp", "iex.iexequities.tops.iextp.v1.56.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time stamp of the system event")
-omi_iex_iexequities_tops_iextp_v1_56.fields.trade_id = ProtoField.new("Trade Id", "iex.iexequities.tops.iextp.v1.56.tradeid", ftypes.UINT64, nil, nil, nil, "IEX Generated Identifier. Trade ID is also")
+omi_iex_iexequities_tops_iextp_v1_56.fields.trade_id = ProtoField.new("Trade Id", "iex.iexequities.tops.iextp.v1.56.tradeid", ftypes.INT64, nil, nil, nil, "IEX Generated Identifier. Trade ID is also")
 omi_iex_iexequities_tops_iextp_v1_56.fields.trade_through_exempt = ProtoField.new("Trade Through Exempt", "iex.iexequities.tops.iextp.v1.56.tradethroughexempt", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Trade is not subject to Rule 611")
 omi_iex_iexequities_tops_iextp_v1_56.fields.unused_4 = ProtoField.new("Unused 4", "iex.iexequities.tops.iextp.v1.56.unused4", ftypes.UINT8, nil, base.DEC, 0x0F, "Unused")
 omi_iex_iexequities_tops_iextp_v1_56.fields.unused_6 = ProtoField.new("Unused 6", "iex.iexequities.tops.iextp.v1.56.unused6", ftypes.UINT8, nil, base.DEC, 0x3F, "Unused")
@@ -293,7 +293,7 @@ end
 iex_iexequities_tops_iextp_v1_56.first_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_56.first_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_tops_iextp_v1_56.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_56.fields.first_message_sequence_number, range, value, display)
@@ -586,7 +586,7 @@ end
 iex_iexequities_tops_iextp_v1_56.stream_offset.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_56.stream_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_tops_iextp_v1_56.stream_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_56.fields.stream_offset, range, value, display)
@@ -656,7 +656,7 @@ end
 iex_iexequities_tops_iextp_v1_56.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_56.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_tops_iextp_v1_56.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_56.fields.trade_id, range, value, display)
@@ -1238,10 +1238,10 @@ iex_iexequities_tops_iextp_v1_56.iextp_header.fields = function(buffer, offset, 
   -- Message Count: 2 Byte Unsigned Fixed Width Integer
   index, message_count = iex_iexequities_tops_iextp_v1_56.message_count.dissect(buffer, index, packet, parent)
 
-  -- Stream Offset: 8 Byte Unsigned Fixed Width Integer
+  -- Stream Offset: 8 Byte Signed Fixed Width Integer
   index, stream_offset = iex_iexequities_tops_iextp_v1_56.stream_offset.dissect(buffer, index, packet, parent)
 
-  -- First Message Sequence Number: 8 Byte Unsigned Fixed Width Integer
+  -- First Message Sequence Number: 8 Byte Signed Fixed Width Integer
   index, first_message_sequence_number = iex_iexequities_tops_iextp_v1_56.first_message_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Send Time: 8 Byte Unsigned Fixed Width Integer

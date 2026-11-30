@@ -16,7 +16,7 @@ grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.sideindicator" Cboe.B
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.quantity" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderExpandedMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.symbollong" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderExpandedMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.price" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderExpandedMessage.json
-grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.addorderflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderExpandedMessage.json
+grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.addflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderExpandedMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.participantid" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderExpandedMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.customerindicator" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderExpandedMessage.json
 runuser -u tester -- tshark \
@@ -32,7 +32,7 @@ grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.sideindicator" Cboe.B
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.quantity" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderLongMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.symbolshort" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderLongMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.price" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderLongMessage.json
-grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.addorderflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderLongMessage.json
+grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.addflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderLongMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29/AddOrderShortMessage.pcap" \
   -X "lua_script:Cboe/BzxEquities/MulticastDepthOfBook/Cboe_BzxEquities_MulticastDepthOfBook_Pitch_v2_41_29_Dissector.lua" \
@@ -46,7 +46,7 @@ grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.sideindicator" Cboe.B
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.quantityshort" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderShortMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.symbolshort" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderShortMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.priceshort" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderShortMessage.json
-grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.addorderflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderShortMessage.json
+grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.addflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.AddOrderShortMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29/AuctionSummaryMessage.pcap" \
   -X "lua_script:Cboe/BzxEquities/MulticastDepthOfBook/Cboe_BzxEquities_MulticastDepthOfBook_Pitch_v2_41_29_Dissector.lua" \
@@ -94,7 +94,7 @@ grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.timeoffset" Cboe.BzxE
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.orderid" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderLongMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.quantity" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderLongMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.price" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderLongMessage.json
-grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.modifyorderflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderLongMessage.json
+grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.modifyflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderLongMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29/ModifyOrderShortMessage.pcap" \
   -X "lua_script:Cboe/BzxEquities/MulticastDepthOfBook/Cboe_BzxEquities_MulticastDepthOfBook_Pitch_v2_41_29_Dissector.lua" \
@@ -106,7 +106,7 @@ grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.timeoffset" Cboe.BzxE
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.orderid" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderShortMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.quantityshort" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderShortMessage.json
 grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.priceshort" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderShortMessage.json
-grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.modifyorderflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderShortMessage.json
+grep "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.29.modifyflags" Cboe.BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29.ModifyOrderShortMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Cboe/BzxEquities.MulticastDepthOfBook.Pitch.v2.41.29/OrderExecutedAtPriceSizeMessage.pcap" \
   -X "lua_script:Cboe/BzxEquities/MulticastDepthOfBook/Cboe_BzxEquities_MulticastDepthOfBook_Pitch_v2_41_29_Dissector.lua" \

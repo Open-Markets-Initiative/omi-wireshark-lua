@@ -131,7 +131,7 @@ omi_nasdaq_utp_input_utp_v4_0.fields.trade_time = ProtoField.new("Trade Time", "
 omi_nasdaq_utp_input_utp_v4_0.fields.trcond = ProtoField.new("Trcond", "nasdaq.utp.input.utp.v4.0.trcond", ftypes.STRING, nil, nil, nil, "Sale Condition (4-byte positional)")
 omi_nasdaq_utp_input_utp_v4_0.fields.tt_exempt = ProtoField.new("Tt Exempt", "nasdaq.utp.input.utp.v4.0.ttexempt", ftypes.STRING, nil, nil, nil, "Trade Through Exempt Flag")
 omi_nasdaq_utp_input_utp_v4_0.fields.username = ProtoField.new("Username", "nasdaq.utp.input.utp.v4.0.username", ftypes.STRING, nil, nil, nil, "The SoupBinTCP login username, padded on the right with spaces")
-omi_nasdaq_utp_input_utp_v4_0.fields.version = ProtoField.new("Version", "nasdaq.utp.input.utp.v4.0.version", ftypes.UINT8, nil, nil, nil, "UTP Participant Input protocol version")
+omi_nasdaq_utp_input_utp_v4_0.fields.version = ProtoField.new("Version", "nasdaq.utp.input.utp.v4.0.version", ftypes.STRING, nil, nil, nil, "UTP Participant Input protocol version, a one-byte alpha field (\"1\")")
 omi_nasdaq_utp_input_utp_v4_0.fields.volume = ProtoField.new("Volume", "nasdaq.utp.input.utp.v4.0.volume", ftypes.UINT32, nil, nil, nil, "Trade Volume")
 omi_nasdaq_utp_input_utp_v4_0.fields.volume_fractional = ProtoField.new("Volume Fractional", "nasdaq.utp.input.utp.v4.0.volumefractional", ftypes.DOUBLE, nil, nil, nil, "Trade Volume (implied 6 decimals)")
 omi_nasdaq_utp_input_utp_v4_0.fields.warning_code = ProtoField.new("Warning Code", "nasdaq.utp.input.utp.v4.0.warningcode", ftypes.UINT16, nil, nil, nil, "Warning Code (typically 101 for excess odd-lot levels)")
@@ -2920,7 +2920,7 @@ end
 nasdaq_utp_input_utp_v4_0.version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:string()
   local display = nasdaq_utp_input_utp_v4_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0.fields.version, range, value, display)

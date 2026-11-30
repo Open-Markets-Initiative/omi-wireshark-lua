@@ -129,6 +129,22 @@ end
 
 
 -----------------------------------------------------------------------
+-- Protocol Functions
+-----------------------------------------------------------------------
+
+-- trim trailing spaces
+trim_right_spaces = function(str)
+  local finish = str:len()
+
+  while finish > 0 and str:byte(finish) == 0x20 do
+    finish = finish - 1
+  end
+
+  return str:sub(1, finish)
+end
+
+
+-----------------------------------------------------------------------
 -- Moex Asts OrderListSnapshot Simba 1.2 Fields
 -----------------------------------------------------------------------
 
@@ -175,18 +191,7 @@ end
 moex_asts_orderlistsnapshot_simba_v1_2.board.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_orderlistsnapshot_simba_v1_2.board.size
   local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
+  local value = trim_right_spaces(range:string())
   local display = moex_asts_orderlistsnapshot_simba_v1_2.board.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_orderlistsnapshot_simba_v1_2.fields.board, range, value, display)
@@ -528,18 +533,7 @@ end
 moex_asts_orderlistsnapshot_simba_v1_2.symbol.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_orderlistsnapshot_simba_v1_2.symbol.size
   local range = buffer(offset, length)
-
-  -- parse last octet
-  local last = buffer(offset + length - 1, 1):uint()
-
-  -- read full string or up to first zero
-  local value = ''
-  if last == 0 then
-    value = range:stringz()
-  else
-    value = range:string()
-  end
-
+  local value = trim_right_spaces(range:string())
   local display = moex_asts_orderlistsnapshot_simba_v1_2.symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_orderlistsnapshot_simba_v1_2.fields.symbol, range, value, display)

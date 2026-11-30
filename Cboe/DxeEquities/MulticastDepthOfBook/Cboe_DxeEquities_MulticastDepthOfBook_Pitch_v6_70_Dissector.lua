@@ -105,6 +105,7 @@ omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.reduce_size_long_me
 omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.reduce_size_short_message = ProtoField.new("Reduce Size Short Message", "cboe.dxeequities.multicastdepthofbook.pitch.v6.70.reducesizeshortmessage", ftypes.STRING, nil, nil, nil, "Reduce Size messages are sent when a visible order on the Cboe book is partially reduced")
 omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.statistics_message = ProtoField.new("Statistics Message", "cboe.dxeequities.multicastdepthofbook.pitch.v6.70.statisticsmessage", ftypes.STRING, nil, nil, nil, "The Statistics Message is used to disseminate the statistics prices: opening, closing, high, low")
 omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.time_message = ProtoField.new("Time Message", "cboe.dxeequities.multicastdepthofbook.pitch.v6.70.timemessage", ftypes.STRING, nil, nil, nil, "A Time message is immediately generated and sent when there is a PITCH event for a given clock second")
+omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.trade_break_message = ProtoField.new("Trade Break Message", "cboe.dxeequities.multicastdepthofbook.pitch.v6.70.tradebreakmessage", ftypes.STRING, nil, nil, nil, "Trade Break. Laid out by the Trade Break message example (Appendix): 14 bytes, Time Offset then Execution Id")
 omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.trade_extended_message = ProtoField.new("Trade Extended Message", "cboe.dxeequities.multicastdepthofbook.pitch.v6.70.tradeextendedmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of complex order auctions on the Cboe complex book.")
 omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.trade_long_message = ProtoField.new("Trade Long Message", "cboe.dxeequities.multicastdepthofbook.pitch.v6.70.tradelongmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of complex order auctions on the Cboe complex book.")
 omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.trade_short_message = ProtoField.new("Trade Short Message", "cboe.dxeequities.multicastdepthofbook.pitch.v6.70.tradeshortmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of non-displayed orders on the Cboe book and routed executions to other trading centers.")
@@ -928,6 +929,9 @@ cboe_dxeequities_multicastdepthofbook_pitch_v6_70.message_type.display = functio
   end
   if value == 0x35 then
     return "Message Type: Trade Unknown Symbol Message (0x35)"
+  end
+  if value == 0x2C then
+    return "Message Type: Trade Break Message (0x2C)"
   end
   if value == 0x2D then
     return "Message Type: End Of Session (0x2D)"
@@ -2342,6 +2346,50 @@ cboe_dxeequities_multicastdepthofbook_pitch_v6_70.end_of_session.dissect = funct
   end
 end
 
+-- Trade Break Message
+cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message = {}
+
+-- Size: Trade Break Message
+cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message.size =
+  cboe_dxeequities_multicastdepthofbook_pitch_v6_70.time_offset.size + 
+  cboe_dxeequities_multicastdepthofbook_pitch_v6_70.execution_id.size
+
+-- Display: Trade Break Message
+cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trade Break Message
+cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Binary
+  index, time_offset = cboe_dxeequities_multicastdepthofbook_pitch_v6_70.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Execution Id: Binary
+  index, execution_id = cboe_dxeequities_multicastdepthofbook_pitch_v6_70.execution_id.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trade Break Message
+cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_cboe_dxeequities_multicastdepthofbook_pitch_v6_70.fields.trade_break_message, buffer(offset, 0))
+    local index = cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Extended Trade Flags
 cboe_dxeequities_multicastdepthofbook_pitch_v6_70.extended_trade_flags = {}
 
@@ -3584,6 +3632,10 @@ cboe_dxeequities_multicastdepthofbook_pitch_v6_70.payload.dissect = function(buf
   if message_type == 0x35 then
     return cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_unknown_symbol_message.dissect(buffer, offset, packet, parent)
   end
+  -- Dissect Trade Break Message
+  if message_type == 0x2C then
+    return cboe_dxeequities_multicastdepthofbook_pitch_v6_70.trade_break_message.dissect(buffer, offset, packet, parent)
+  end
   -- Dissect End Of Session
   if message_type == 0x2D then
     return cboe_dxeequities_multicastdepthofbook_pitch_v6_70.end_of_session.dissect(buffer, offset, packet, parent)
@@ -3636,7 +3688,7 @@ cboe_dxeequities_multicastdepthofbook_pitch_v6_70.message_header.fields = functi
   -- Message Length: 1 Byte Unsigned Fixed Width Integer
   index, message_length = cboe_dxeequities_multicastdepthofbook_pitch_v6_70.message_length.dissect(buffer, index, packet, parent)
 
-  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 23 values
+  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 24 values
   index, message_type = cboe_dxeequities_multicastdepthofbook_pitch_v6_70.message_type.dissect(buffer, index, packet, parent)
 
   return index
@@ -3700,7 +3752,7 @@ cboe_dxeequities_multicastdepthofbook_pitch_v6_70.message.fields = function(buff
   -- Dependency element: Message Type
   local message_type = buffer(index - 1, 1):uint()
 
-  -- Payload: Runtime Type with 23 branches
+  -- Payload: Runtime Type with 24 branches
   index = cboe_dxeequities_multicastdepthofbook_pitch_v6_70.payload.dissect(buffer, index, packet, parent, message_type)
 
   return index

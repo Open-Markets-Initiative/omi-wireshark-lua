@@ -21,7 +21,7 @@ omi_iex_iexequities_deepplus_snap_v1_06.fields.channel_id = ProtoField.new("Chan
 omi_iex_iexequities_deepplus_snap_v1_06.fields.detail = ProtoField.new("Detail", "iex.iexequities.deepplus.snap.v1.06.detail", ftypes.STRING, nil, nil, nil, "Detail of the Reg. SHO short sale price test restriction status")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.etp = ProtoField.new("Etp", "iex.iexequities.deepplus.snap.v1.06.etp", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "Symbol is an ETP")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.extended_hours = ProtoField.new("Extended Hours", "iex.iexequities.deepplus.snap.v1.06.extendedhours", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Extended Hours Trade")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.deepplus.snap.v1.06.firstmessagesequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence of the first message in the segment")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.deepplus.snap.v1.06.firstmessagesequencenumber", ftypes.INT64, nil, nil, nil, "Sequence of the first message in the segment")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.iex_tp_message_block_length = ProtoField.new("Iex Tp Message Block Length", "iex.iexequities.deepplus.snap.v1.06.iextpmessageblocklength", ftypes.UINT16, nil, nil, nil, "Length in bytes of the IexTp message block that follows this field: the IexTp Message Length field and the message")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.iex_tp_message_length = ProtoField.new("Iex Tp Message Length", "iex.iexequities.deepplus.snap.v1.06.iextpmessagelength", ftypes.UINT16, nil, nil, nil, "Length of the wrapped Deep Plus message in bytes not including this field")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.iex_tp_message_type = ProtoField.new("Iex Tp Message Type", "iex.iexequities.deepplus.snap.v1.06.iextpmessagetype", ftypes.STRING, nil, nil, nil, "Code identifying the wrapped Deep Plus message type")
@@ -32,12 +32,12 @@ omi_iex_iexequities_deepplus_snap_v1_06.fields.message_count = ProtoField.new("M
 omi_iex_iexequities_deepplus_snap_v1_06.fields.message_length = ProtoField.new("Message Length", "iex.iexequities.deepplus.snap.v1.06.messagelength", ftypes.UINT16, nil, nil, nil, "Length of message in bytes not including this field")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.message_protocol_id = ProtoField.new("Message Protocol Id", "iex.iexequities.deepplus.snap.v1.06.messageprotocolid", ftypes.UINT16, nil, nil, nil, "Unique identifier of the higher layer protocol")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.message_type = ProtoField.new("Message Type", "iex.iexequities.deepplus.snap.v1.06.messagetype", ftypes.STRING, nil, nil, nil, "Code identifying this message type")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.minimum_sequence_number = ProtoField.new("Minimum Sequence Number", "iex.iexequities.deepplus.snap.v1.06.minimumsequencenumber", ftypes.UINT64, nil, nil, nil, "Minimum sequence number useable by the client, zero returns the latest snapshot available")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.minimum_sequence_number = ProtoField.new("Minimum Sequence Number", "iex.iexequities.deepplus.snap.v1.06.minimumsequencenumber", ftypes.INT64, nil, nil, nil, "Minimum sequence number useable by the client, zero returns the latest snapshot available")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.modify_flags = ProtoField.new("Modify Flags", "iex.iexequities.deepplus.snap.v1.06.modifyflags", ftypes.STRING)
 omi_iex_iexequities_deepplus_snap_v1_06.fields.odd_lot = ProtoField.new("Odd Lot", "iex.iexequities.deepplus.snap.v1.06.oddlot", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20)
 omi_iex_iexequities_deepplus_snap_v1_06.fields.operational_halt_status = ProtoField.new("Operational Halt Status", "iex.iexequities.deepplus.snap.v1.06.operationalhaltstatus", ftypes.STRING, nil, nil, nil, "Operational halt status identifier")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.order_id = ProtoField.new("Order Id", "iex.iexequities.deepplus.snap.v1.06.orderid", ftypes.UINT64, nil, nil, nil, "Order ID of new order")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.order_id_reference = ProtoField.new("Order Id Reference", "iex.iexequities.deepplus.snap.v1.06.orderidreference", ftypes.UINT64, nil, nil, nil, "Order ID of the referenced order")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.order_id = ProtoField.new("Order Id", "iex.iexequities.deepplus.snap.v1.06.orderid", ftypes.INT64, nil, nil, nil, "Order ID of new order")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.order_id_reference = ProtoField.new("Order Id Reference", "iex.iexequities.deepplus.snap.v1.06.orderidreference", ftypes.INT64, nil, nil, nil, "Order ID of the referenced order")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.payload_length = ProtoField.new("Payload Length", "iex.iexequities.deepplus.snap.v1.06.payloadlength", ftypes.UINT16, nil, nil, nil, "Byte length of the payload")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.price = ProtoField.new("Price", "iex.iexequities.deepplus.snap.v1.06.price", ftypes.DOUBLE, nil, nil, nil, "Booking price on the IEX Order Book")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.priority = ProtoField.new("Priority", "iex.iexequities.deepplus.snap.v1.06.priority", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Order Priority")
@@ -57,15 +57,15 @@ omi_iex_iexequities_deepplus_snap_v1_06.fields.short_sale_price_test_status = Pr
 omi_iex_iexequities_deepplus_snap_v1_06.fields.side = ProtoField.new("Side", "iex.iexequities.deepplus.snap.v1.06.side", ftypes.STRING, nil, nil, nil, "Side of order")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.single_price_cross_trade = ProtoField.new("Single Price Cross Trade", "iex.iexequities.deepplus.snap.v1.06.singlepricecrosstrade", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "Trade resulting from a single-price cross")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.size = ProtoField.new("Size", "iex.iexequities.deepplus.snap.v1.06.size", ftypes.UINT32, nil, nil, nil, "Quoted size")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.snapshot_length = ProtoField.new("Snapshot Length", "iex.iexequities.deepplus.snap.v1.06.snapshotlength", ftypes.UINT64, nil, nil, nil, "Length in bytes of the complete Snapshot Response including the Snapshot Start message, all Snapshot Data messages, and the Snapshot End message")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.snapshot_sequence_number = ProtoField.new("Snapshot Sequence Number", "iex.iexequities.deepplus.snap.v1.06.snapshotsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence at which the snapshot was created")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.stream_offset = ProtoField.new("Stream Offset", "iex.iexequities.deepplus.snap.v1.06.streamoffset", ftypes.UINT64, nil, nil, nil, "Byte offset of the data stream")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.snapshot_length = ProtoField.new("Snapshot Length", "iex.iexequities.deepplus.snap.v1.06.snapshotlength", ftypes.INT64, nil, nil, nil, "Length in bytes of the complete Snapshot Response including the Snapshot Start message, all Snapshot Data messages, and the Snapshot End message")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.snapshot_sequence_number = ProtoField.new("Snapshot Sequence Number", "iex.iexequities.deepplus.snap.v1.06.snapshotsequencenumber", ftypes.INT64, nil, nil, nil, "Sequence at which the snapshot was created")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.stream_offset = ProtoField.new("Stream Offset", "iex.iexequities.deepplus.snap.v1.06.streamoffset", ftypes.INT64, nil, nil, nil, "Byte offset of the data stream")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.symbol = ProtoField.new("Symbol", "iex.iexequities.deepplus.snap.v1.06.symbol", ftypes.STRING, nil, nil, nil, "Security identifier")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.system_event = ProtoField.new("System Event", "iex.iexequities.deepplus.snap.v1.06.systemevent", ftypes.STRING, nil, nil, nil, "System event identifier")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.test_security = ProtoField.new("Test Security", "iex.iexequities.deepplus.snap.v1.06.testsecurity", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Symbol is a test security")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.timestamp_utc = ProtoField.new("Timestamp", "iex.iexequities.deepplus.snap.v1.06.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time stamp of the system event")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.timestamp = ProtoField.new("Timestamp", "iex.iexequities.deepplus.snap.v1.06.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time stamp of the system event")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.trade_id = ProtoField.new("Trade Id", "iex.iexequities.deepplus.snap.v1.06.tradeid", ftypes.UINT64, nil, nil, nil, "IEX Generated Identifier")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.trade_id = ProtoField.new("Trade Id", "iex.iexequities.deepplus.snap.v1.06.tradeid", ftypes.INT64, nil, nil, nil, "IEX Generated Identifier")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.trade_through_exempt = ProtoField.new("Trade Through Exempt", "iex.iexequities.deepplus.snap.v1.06.tradethroughexempt", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Trade is not subject to Rule 611")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.trading_status = ProtoField.new("Trading Status", "iex.iexequities.deepplus.snap.v1.06.tradingstatus", ftypes.STRING, nil, nil, nil, "Trading status identifier")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.unused_3 = ProtoField.new("Unused 3", "iex.iexequities.deepplus.snap.v1.06.unused3", ftypes.UINT8, nil, base.DEC, 0x07, "Unused")
@@ -318,7 +318,7 @@ end
 iex_iexequities_deepplus_snap_v1_06.first_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deepplus_snap_v1_06.first_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deepplus_snap_v1_06.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.first_message_sequence_number, range, value, display)
@@ -556,7 +556,7 @@ end
 iex_iexequities_deepplus_snap_v1_06.minimum_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deepplus_snap_v1_06.minimum_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deepplus_snap_v1_06.minimum_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.minimum_sequence_number, range, value, display)
@@ -607,7 +607,7 @@ end
 iex_iexequities_deepplus_snap_v1_06.order_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deepplus_snap_v1_06.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deepplus_snap_v1_06.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.order_id, range, value, display)
@@ -630,7 +630,7 @@ end
 iex_iexequities_deepplus_snap_v1_06.order_id_reference.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deepplus_snap_v1_06.order_id_reference.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deepplus_snap_v1_06.order_id_reference.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.order_id_reference, range, value, display)
@@ -1020,7 +1020,7 @@ end
 iex_iexequities_deepplus_snap_v1_06.snapshot_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deepplus_snap_v1_06.snapshot_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deepplus_snap_v1_06.snapshot_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.snapshot_length, range, value, display)
@@ -1043,7 +1043,7 @@ end
 iex_iexequities_deepplus_snap_v1_06.snapshot_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deepplus_snap_v1_06.snapshot_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deepplus_snap_v1_06.snapshot_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.snapshot_sequence_number, range, value, display)
@@ -1066,7 +1066,7 @@ end
 iex_iexequities_deepplus_snap_v1_06.stream_offset.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deepplus_snap_v1_06.stream_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deepplus_snap_v1_06.stream_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.stream_offset, range, value, display)
@@ -1168,7 +1168,7 @@ end
 iex_iexequities_deepplus_snap_v1_06.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deepplus_snap_v1_06.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deepplus_snap_v1_06.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.trade_id, range, value, display)
@@ -2290,10 +2290,10 @@ iex_iexequities_deepplus_snap_v1_06.iextp_header.fields = function(buffer, offse
   -- Message Count: 2 Byte Unsigned Fixed Width Integer
   index, message_count = iex_iexequities_deepplus_snap_v1_06.message_count.dissect(buffer, index, packet, parent)
 
-  -- Stream Offset: 8 Byte Unsigned Fixed Width Integer
+  -- Stream Offset: 8 Byte Signed Fixed Width Integer
   index, stream_offset = iex_iexequities_deepplus_snap_v1_06.stream_offset.dissect(buffer, index, packet, parent)
 
-  -- First Message Sequence Number: 8 Byte Unsigned Fixed Width Integer
+  -- First Message Sequence Number: 8 Byte Signed Fixed Width Integer
   index, first_message_sequence_number = iex_iexequities_deepplus_snap_v1_06.first_message_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Send Time: 8 Byte Signed Fixed Width Integer

@@ -18,6 +18,7 @@ local nasdaq_ntxequities_orders_ouch_v4_2 = {}
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.accepted_sequence_number = ProtoField.new("Accepted Sequence Number", "nasdaq.ntxequities.orders.ouch.v4.2.acceptedsequencenumber", ftypes.UINT64, nil, nil, nil, "The sequence number in ASCII of the next Sequenced Message to be sent. Left padded with spaces.")
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.accepted_session = ProtoField.new("Accepted Session", "nasdaq.ntxequities.orders.ouch.v4.2.acceptedsession", ftypes.STRING, nil, nil, nil, "The session ID of the session that is now logged into. Left padded with spaces.")
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.aiq_canceled_reason = ProtoField.new("Aiq Canceled Reason", "nasdaq.ntxequities.orders.ouch.v4.2.aiqcanceledreason", ftypes.STRING, nil, nil, nil, "Reason the order was reduced or canceled. For AIQ Cancel message, this value will be “Q”.")
+omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.aiq_strategy = ProtoField.new("Aiq Strategy", "nasdaq.ntxequities.orders.ouch.v4.2.aiqstrategy", ftypes.STRING, nil, nil, nil, "AIQ strategy used on the cancelled order")
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.bbo_weight_indicator = ProtoField.new("Bbo Weight Indicator", "nasdaq.ntxequities.orders.ouch.v4.2.bboweightindicator", ftypes.STRING)
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.broken_trade_reason = ProtoField.new("Broken Trade Reason", "nasdaq.ntxequities.orders.ouch.v4.2.brokentradereason", ftypes.STRING, nil, nil, nil, "The reason the trade was broken. See currently supported Broken Trade Reasons table below. Clients should anticipate additions to this list and thus support all capital letters of the English alphabet.")
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.buy_sell_indicator = ProtoField.new("Buy Sell Indicator", "nasdaq.ntxequities.orders.ouch.v4.2.buysellindicator", ftypes.STRING, nil, nil, nil, "Buy/Sell Indicator")
@@ -69,7 +70,7 @@ omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.server_soup_bin_tcp_packet = Prot
 
 -- Nasdaq NtxEquities Orders 4.2 Application Messages
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.accepted_message = ProtoField.new("Accepted Message", "nasdaq.ntxequities.orders.ouch.v4.2.acceptedmessage", ftypes.STRING)
-omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.aiq_canceled_message = ProtoField.new("Aiq Canceled Message", "nasdaq.ntxequities.orders.ouch.v4.2.aiqcanceledmessage", ftypes.STRING)
+omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.aiq_cancelled_message = ProtoField.new("Aiq Cancelled Message", "nasdaq.ntxequities.orders.ouch.v4.2.aiqcancelledmessage", ftypes.STRING)
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.broken_trade_message = ProtoField.new("Broken Trade Message", "nasdaq.ntxequities.orders.ouch.v4.2.brokentrademessage", ftypes.STRING)
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.cancel_order_message = ProtoField.new("Cancel Order Message", "nasdaq.ntxequities.orders.ouch.v4.2.cancelordermessage", ftypes.STRING)
 omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.cancel_pending_message = ProtoField.new("Cancel Pending Message", "nasdaq.ntxequities.orders.ouch.v4.2.cancelpendingmessage", ftypes.STRING)
@@ -330,6 +331,29 @@ nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_reason.dissect = function(buffe
   local display = nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.aiq_canceled_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-- Aiq Strategy
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy = {}
+
+-- Size: Aiq Strategy
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy.size = 1
+
+-- Display: Aiq Strategy
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy.display = function(value)
+  return "Aiq Strategy: "..value
+end
+
+-- Dissect: Aiq Strategy
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.aiq_strategy, range, value, display)
 
   return offset + length, value
 end
@@ -1234,7 +1258,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.sequenced_message_type.labels = {
   ["A"] = "Sequenced Message Type: Accepted Message (A)",
   ["U"] = "Sequenced Message Type: Replaced Message (U)",
   ["C"] = "Sequenced Message Type: Canceled Message (C)",
-  ["D"] = "Sequenced Message Type: Aiq Canceled Message (D)",
+  ["D"] = "Sequenced Message Type: Aiq Cancelled Message (D)",
   ["E"] = "Sequenced Message Type: Executed Message (E)",
   ["B"] = "Sequenced Message Type: Broken Trade Message (B)",
   ["J"] = "Sequenced Message Type: Rejected Message (J)",
@@ -1833,26 +1857,27 @@ nasdaq_ntxequities_orders_ouch_v4_2.executed_message.dissect = function(buffer, 
   end
 end
 
--- Aiq Canceled Message
-nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message = {}
+-- Aiq Cancelled Message
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message = {}
 
--- Size: Aiq Canceled Message
-nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.size =
+-- Size: Aiq Cancelled Message
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.size =
   nasdaq_ntxequities_orders_ouch_v4_2.timestamp.size + 
   nasdaq_ntxequities_orders_ouch_v4_2.order_token.size + 
   nasdaq_ntxequities_orders_ouch_v4_2.decrement_shares.size + 
   nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_reason.size + 
   nasdaq_ntxequities_orders_ouch_v4_2.quantity_prevented_from_trading.size + 
   nasdaq_ntxequities_orders_ouch_v4_2.execution_price.size + 
-  nasdaq_ntxequities_orders_ouch_v4_2.liquidity_flag.size
+  nasdaq_ntxequities_orders_ouch_v4_2.liquidity_flag.size + 
+  nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy.size
 
--- Display: Aiq Canceled Message
-nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.display = function(packet, parent, length)
+-- Display: Aiq Cancelled Message
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Aiq Canceled Message
-nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Aiq Cancelled Message
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Timestamp: 8 Byte Unsigned Fixed Width Integer
@@ -1876,24 +1901,27 @@ nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.fields = function(buffe
   -- Liquidity Flag: 1 Byte Ascii String Enum with 13 values
   index, liquidity_flag = nasdaq_ntxequities_orders_ouch_v4_2.liquidity_flag.dissect(buffer, index, packet, parent)
 
+  -- Aiq Strategy: 1 Byte Ascii String
+  index, aiq_strategy = nasdaq_ntxequities_orders_ouch_v4_2.aiq_strategy.dissect(buffer, index, packet, parent)
+
   return index
 end
 
--- Dissect: Aiq Canceled Message
-nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Aiq Cancelled Message
+nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.aiq_canceled_message, buffer(offset, 0))
-    local index = nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.fields(buffer, offset, packet, parent)
+    parent = parent:add(omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.aiq_cancelled_message, buffer(offset, 0))
+    local index = nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.display(packet, parent, length)
+    local display = nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.fields(buffer, offset, packet, parent)
+    return nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -2206,7 +2234,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.sequenced_message.dispatch = {
   ["A"] = nasdaq_ntxequities_orders_ouch_v4_2.accepted_message.dissect,
   ["U"] = nasdaq_ntxequities_orders_ouch_v4_2.replaced_message.dissect,
   ["C"] = nasdaq_ntxequities_orders_ouch_v4_2.canceled_message.dissect,
-  ["D"] = nasdaq_ntxequities_orders_ouch_v4_2.aiq_canceled_message.dissect,
+  ["D"] = nasdaq_ntxequities_orders_ouch_v4_2.aiq_cancelled_message.dissect,
   ["E"] = nasdaq_ntxequities_orders_ouch_v4_2.executed_message.dissect,
   ["B"] = nasdaq_ntxequities_orders_ouch_v4_2.broken_trade_message.dissect,
   ["J"] = nasdaq_ntxequities_orders_ouch_v4_2.rejected_message.dissect,

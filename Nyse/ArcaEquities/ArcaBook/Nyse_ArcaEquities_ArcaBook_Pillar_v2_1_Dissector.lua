@@ -23,7 +23,7 @@ omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delivery_flag = ProtoField.new
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.firm_id = ProtoField.new("Firm Id", "nyse.arcaequities.arcabook.pillar.v2.1.firmid", ftypes.BYTES, nil, nil, nil, "This field provides market participant's firm ID")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.imbalance_side = ProtoField.new("Imbalance Side", "nyse.arcaequities.arcabook.pillar.v2.1.imbalanceside", ftypes.STRING, nil, nil, nil, "Not supported, defaulted to 0.")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.indicative_match_price = ProtoField.new("Indicative Match Price", "nyse.arcaequities.arcabook.pillar.v2.1.indicativematchprice", ftypes.UINT32, nil, nil, nil, "The best price at which the maximum volume of shares is executable in the applicable auction, subject to Auction Collars.")
-omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.market_imbalance_qty = ProtoField.new("Market Imbalance Qty", "nyse.arcaequities.arcabook.pillar.v2.1.marketimbalanceqty", ftypes.UINT32, nil, nil, nil, "The total market order imbalance at the Indicative Match Price. If the value is negative, the imbalance is on the Sell side, otherwise, the Buy side.")
+omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.market_imbalance_qty = ProtoField.new("Market Imbalance Qty", "nyse.arcaequities.arcabook.pillar.v2.1.marketimbalanceqty", ftypes.INT32, nil, nil, nil, "The total market order imbalance at the Indicative Match Price. If the value is negative, the imbalance is on the Sell side, otherwise, the Buy side.")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_size = ProtoField.new("Message Size", "nyse.arcaequities.arcabook.pillar.v2.1.messagesize", ftypes.UINT16, nil, nil, nil, "The size of this message in bytes")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_type = ProtoField.new("Message Type", "nyse.arcaequities.arcabook.pillar.v2.1.messagetype", ftypes.UINT16, nil, nil, nil, "The type of this message")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.nanoseconds = ProtoField.new("Nanoseconds", "nyse.arcaequities.arcabook.pillar.v2.1.nanoseconds", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the Send Time")
@@ -46,7 +46,7 @@ omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time_ns = ProtoField.ne
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.ssr_filing_price = ProtoField.new("Ssr Filing Price", "nyse.arcaequities.arcabook.pillar.v2.1.ssrfilingprice", ftypes.UINT32, nil, nil, nil, "Not supported, defaulted to 0.")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.symbol_index = ProtoField.new("Symbol Index", "nyse.arcaequities.arcabook.pillar.v2.1.symbolindex", ftypes.UINT32, nil, nil, nil, "This field identifies the numerical representation of the symbol.")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.symbol_seq_num = ProtoField.new("Symbol Seq Num", "nyse.arcaequities.arcabook.pillar.v2.1.symbolseqnum", ftypes.UINT32, nil, nil, nil, "This field contains the symbol sequence number")
-omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.total_imbalance_qty = ProtoField.new("Total Imbalance Qty", "nyse.arcaequities.arcabook.pillar.v2.1.totalimbalanceqty", ftypes.UINT32, nil, nil, nil, "The total imbalance quantity at the Indicative Match Price. If the value is negative, the imbalance is on the Sell side, otherwise, the Buy side.")
+omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.total_imbalance_qty = ProtoField.new("Total Imbalance Qty", "nyse.arcaequities.arcabook.pillar.v2.1.totalimbalanceqty", ftypes.INT32, nil, nil, nil, "The total imbalance quantity at the Indicative Match Price. If the value is negative, the imbalance is on the Sell side, otherwise, the Buy side.")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.trade_id = ProtoField.new("Trade Id", "nyse.arcaequities.arcabook.pillar.v2.1.tradeid", ftypes.UINT32, nil, nil, nil, "The TradeID identifies a unique transaction in the matching engine and allows clients to correlate execution reports to the last sale.")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.trade_session = ProtoField.new("Trade Session", "nyse.arcaequities.arcabook.pillar.v2.1.tradesession", ftypes.UINT8, nil, nil, nil, "Trade session indicator")
 omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.volume = ProtoField.new("Volume", "nyse.arcaequities.arcabook.pillar.v2.1.volume", ftypes.UINT32, nil, nil, nil, "This field contains the order quantity in shares.")
@@ -426,7 +426,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = range:le_int()
   local display = nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.market_imbalance_qty, range, value, display)
@@ -914,7 +914,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = range:le_int()
   local display = nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.total_imbalance_qty, range, value, display)

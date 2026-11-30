@@ -25,7 +25,7 @@ omi_iex_iexequities_deep_iextp_v1_08.fields.etp = ProtoField.new("Etp", "iex.iex
 omi_iex_iexequities_deep_iextp_v1_08.fields.event_flags = ProtoField.new("Event Flags", "iex.iexequities.deep.iextp.v1.08.eventflags", ftypes.UINT8, nil, nil, nil, "Identifies event processing by the System")
 omi_iex_iexequities_deep_iextp_v1_08.fields.extended_hours = ProtoField.new("Extended Hours", "iex.iexequities.deep.iextp.v1.08.extendedhours", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Extended Hours Trade")
 omi_iex_iexequities_deep_iextp_v1_08.fields.extension_number = ProtoField.new("Extension Number", "iex.iexequities.deep.iextp.v1.08.extensionnumber", ftypes.STRING, nil, nil, nil, "Number of extensions an auction received")
-omi_iex_iexequities_deep_iextp_v1_08.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.deep.iextp.v1.08.firstmessagesequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence of the first message in the segment")
+omi_iex_iexequities_deep_iextp_v1_08.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.deep.iextp.v1.08.firstmessagesequencenumber", ftypes.INT64, nil, nil, nil, "Sequence of the first message in the segment")
 omi_iex_iexequities_deep_iextp_v1_08.fields.imbalance_shares = ProtoField.new("Imbalance Shares", "iex.iexequities.deep.iextp.v1.08.imbalanceshares", ftypes.UINT32, nil, nil, nil, "Number of unpaired shares at the Reference Price using orders on the Auction Book")
 omi_iex_iexequities_deep_iextp_v1_08.fields.imbalance_side = ProtoField.new("Imbalance Side", "iex.iexequities.deep.iextp.v1.08.imbalanceside", ftypes.STRING, nil, nil, nil, "Side of the unpaired shares at the Reference Price using orders on the Auction Book")
 omi_iex_iexequities_deep_iextp_v1_08.fields.indicative_clearing_price = ProtoField.new("Indicative Clearing Price", "iex.iexequities.deep.iextp.v1.08.indicativeclearingprice", ftypes.DOUBLE, nil, nil, nil, "Clearing price using Eligible Auction Orders")
@@ -59,13 +59,13 @@ omi_iex_iexequities_deep_iextp_v1_08.fields.session_id = ProtoField.new("Session
 omi_iex_iexequities_deep_iextp_v1_08.fields.short_sale_price_test_status = ProtoField.new("Short Sale Price Test Status", "iex.iexequities.deep.iextp.v1.08.shortsalepriceteststatus", ftypes.UINT8, nil, nil, nil, "Reg. SHO short sale price test restriction status")
 omi_iex_iexequities_deep_iextp_v1_08.fields.single_price_cross_trade = ProtoField.new("Single Price Cross Trade", "iex.iexequities.deep.iextp.v1.08.singlepricecrosstrade", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "Trade resulting from a single-price cross")
 omi_iex_iexequities_deep_iextp_v1_08.fields.size = ProtoField.new("Size", "iex.iexequities.deep.iextp.v1.08.size", ftypes.UINT32, nil, nil, nil, "Aggregate quoted size")
-omi_iex_iexequities_deep_iextp_v1_08.fields.stream_offset = ProtoField.new("Stream Offset", "iex.iexequities.deep.iextp.v1.08.streamoffset", ftypes.UINT64, nil, nil, nil, "Byte offset of the data stream")
+omi_iex_iexequities_deep_iextp_v1_08.fields.stream_offset = ProtoField.new("Stream Offset", "iex.iexequities.deep.iextp.v1.08.streamoffset", ftypes.INT64, nil, nil, nil, "Byte offset of the data stream")
 omi_iex_iexequities_deep_iextp_v1_08.fields.symbol = ProtoField.new("Symbol", "iex.iexequities.deep.iextp.v1.08.symbol", ftypes.STRING, nil, nil, nil, "Security identifier")
 omi_iex_iexequities_deep_iextp_v1_08.fields.system_event = ProtoField.new("System Event", "iex.iexequities.deep.iextp.v1.08.systemevent", ftypes.STRING, nil, nil, nil, "System event identifier")
 omi_iex_iexequities_deep_iextp_v1_08.fields.test_security = ProtoField.new("Test Security", "iex.iexequities.deep.iextp.v1.08.testsecurity", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Symbol is a test security")
 omi_iex_iexequities_deep_iextp_v1_08.fields.timestamp_utc = ProtoField.new("Timestamp", "iex.iexequities.deep.iextp.v1.08.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time stamp of the system event")
 omi_iex_iexequities_deep_iextp_v1_08.fields.timestamp = ProtoField.new("Timestamp", "iex.iexequities.deep.iextp.v1.08.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time stamp of the system event")
-omi_iex_iexequities_deep_iextp_v1_08.fields.trade_id = ProtoField.new("Trade Id", "iex.iexequities.deep.iextp.v1.08.tradeid", ftypes.UINT64, nil, nil, nil, "IEX Generated Identifier. Trade ID is also")
+omi_iex_iexequities_deep_iextp_v1_08.fields.trade_id = ProtoField.new("Trade Id", "iex.iexequities.deep.iextp.v1.08.tradeid", ftypes.INT64, nil, nil, nil, "IEX Generated Identifier. Trade ID is also")
 omi_iex_iexequities_deep_iextp_v1_08.fields.trade_through_exempt = ProtoField.new("Trade Through Exempt", "iex.iexequities.deep.iextp.v1.08.tradethroughexempt", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Trade is not subject to Rule 611")
 omi_iex_iexequities_deep_iextp_v1_08.fields.trading_status = ProtoField.new("Trading Status", "iex.iexequities.deep.iextp.v1.08.tradingstatus", ftypes.STRING, nil, nil, nil, "Trading status identifier")
 omi_iex_iexequities_deep_iextp_v1_08.fields.unused_3 = ProtoField.new("Unused 3", "iex.iexequities.deep.iextp.v1.08.unused3", ftypes.UINT8, nil, base.DEC, 0x07, "Unused")
@@ -435,7 +435,7 @@ end
 iex_iexequities_deep_iextp_v1_08.first_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deep_iextp_v1_08.first_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deep_iextp_v1_08.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deep_iextp_v1_08.fields.first_message_sequence_number, range, value, display)
@@ -1153,7 +1153,7 @@ end
 iex_iexequities_deep_iextp_v1_08.stream_offset.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deep_iextp_v1_08.stream_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deep_iextp_v1_08.stream_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deep_iextp_v1_08.fields.stream_offset, range, value, display)
@@ -1255,7 +1255,7 @@ end
 iex_iexequities_deep_iextp_v1_08.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_deep_iextp_v1_08.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_deep_iextp_v1_08.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_deep_iextp_v1_08.fields.trade_id, range, value, display)
@@ -2448,10 +2448,10 @@ iex_iexequities_deep_iextp_v1_08.iextp_header.fields = function(buffer, offset, 
   -- Message Count: 2 Byte Unsigned Fixed Width Integer
   index, message_count = iex_iexequities_deep_iextp_v1_08.message_count.dissect(buffer, index, packet, parent)
 
-  -- Stream Offset: 8 Byte Unsigned Fixed Width Integer
+  -- Stream Offset: 8 Byte Signed Fixed Width Integer
   index, stream_offset = iex_iexequities_deep_iextp_v1_08.stream_offset.dissect(buffer, index, packet, parent)
 
-  -- First Message Sequence Number: 8 Byte Unsigned Fixed Width Integer
+  -- First Message Sequence Number: 8 Byte Signed Fixed Width Integer
   index, first_message_sequence_number = iex_iexequities_deep_iextp_v1_08.first_message_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Send Time: 8 Byte Unsigned Fixed Width Integer

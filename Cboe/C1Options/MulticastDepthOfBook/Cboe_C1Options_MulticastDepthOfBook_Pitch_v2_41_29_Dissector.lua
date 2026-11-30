@@ -15,7 +15,7 @@ local cboe_c1options_multicastdepthofbook_pitch_v2_41_29 = {}
 -----------------------------------------------------------------------
 
 -- Cboe C1Options MulticastDepthOfBook Pitch 2.41.29 Fields
-omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.add_order_flags = ProtoField.new("Add Order Flags", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.addorderflags", ftypes.STRING)
+omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.add_flags = ProtoField.new("Add Flags", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.addflags", ftypes.STRING)
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.aon = ProtoField.new("Aon", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.aon", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "All or none")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.auction_end_offset = ProtoField.new("Auction End Offset", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.auctionendoffset", ftypes.UINT32, nil, nil, nil, "Nanosecond offset from last timestamp")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.auction_id = ProtoField.new("Auction Id", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.auctionid", ftypes.UINT64, nil, nil, nil, "Day specific identifier assigned to this auction.")
@@ -46,7 +46,7 @@ omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.message_length = P
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.message_type = ProtoField.new("Message Type", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.midnight_reference_utc = ProtoField.new("Midnight Reference", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.midnightreference.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Midnight Eastern Time reference time for subsequent Time messages, expressed as number of whole seconds since the Epoch")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.midnight_reference = ProtoField.new("Midnight Reference", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.midnightreference", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Midnight Eastern Time reference time for subsequent Time messages, expressed as number of whole seconds since the Epoch")
-omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.modify_order_flags = ProtoField.new("Modify Order Flags", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.modifyorderflags", ftypes.STRING)
+omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.modify_flags = ProtoField.new("Modify Flags", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.modifyflags", ftypes.STRING)
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.modify_reserved_flags = ProtoField.new("Modify Reserved Flags", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.modifyreservedflags", ftypes.UINT8, nil, base.DEC, 0xFC, "Reserved 2-7 Bits")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.multiplier = ProtoField.new("Multiplier", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.multiplier", ftypes.DOUBLE, nil, nil, nil, "Width multiplier")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.opening_condition = ProtoField.new("Opening Condition", "cboe.c1options.multicastdepthofbook.pitch.v2.41.29.openingcondition", ftypes.STRING, nil, nil, nil, "Opening Condition Values")
@@ -155,16 +155,16 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.zone_offset = 0
 local show = {}
 
 -- Cboe C1Options MulticastDepthOfBook Pitch 2.41.29 Element Dissection Options
-show.application_messages = true
 show.structs = true
+show.application_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
 show.sequences = true
 
 -- Register Cboe C1Options MulticastDepthOfBook Pitch 2.41.29 Show Options
-omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -2876,14 +2876,14 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.delete_order_message.dissect 
   end
 end
 
--- Modify Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags = {}
+-- Modify Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags = {}
 
--- Size: Modify Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.size = 1
+-- Size: Modify Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.size = 1
 
--- Display: Modify Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.display = function(range, value, packet, parent)
+-- Display: Modify Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.display = function(range, value, packet, parent)
   local flags = {}
 
   -- Is Display flag set?
@@ -2898,8 +2898,8 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.display = 
   return table.concat(flags, "|")
 end
 
--- Dissect Bit Fields: Modify Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.bits = function(range, value, packet, parent)
+-- Dissect Bit Fields: Modify Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.bits = function(range, value, packet, parent)
 
   -- Display: 1 Bit
   parent:add(omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.display, range, value)
@@ -2911,16 +2911,16 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.bits = fun
   parent:add(omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.modify_reserved_flags, range, value)
 end
 
--- Dissect: Modify Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.dissect = function(buffer, offset, packet, parent)
-  local size = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.size
+-- Dissect: Modify Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.dissect = function(buffer, offset, packet, parent)
+  local size = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.size
   local range = buffer(offset, size)
   local value = range:le_uint()
-  local display = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.modify_order_flags, range, display)
+  local display = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.display(range, value, packet, parent)
+  local element = parent:add(omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.modify_flags, range, display)
 
   if show.structs then
-    cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.bits(range, value, packet, element)
+    cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.bits(range, value, packet, element)
   end
 
   return offset + size, value
@@ -2935,7 +2935,7 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_short_message.si
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.order_id.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.quantity_short.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price_short.size + 
-  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.size
+  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.size
 
 -- Display: Modify Order Short Message
 cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_short_message.display = function(packet, parent, length)
@@ -2958,8 +2958,8 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_short_message.fi
   -- Price Short: Binary Short Price
   index, price_short = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price_short.dissect(buffer, index, packet, parent)
 
-  -- Modify Order Flags: Struct of 3 fields
-  index, modify_order_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.dissect(buffer, index, packet, parent)
+  -- Modify Flags: Struct of 3 fields
+  index, modify_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2991,7 +2991,7 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_long_message.siz
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.order_id.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.quantity.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price.size + 
-  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.size
+  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.size
 
 -- Display: Modify Order Long Message
 cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_long_message.display = function(packet, parent, length)
@@ -3014,8 +3014,8 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_long_message.fie
   -- Price: Binary Long Price
   index, price = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price.dissect(buffer, index, packet, parent)
 
-  -- Modify Order Flags: Struct of 3 fields
-  index, modify_order_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_order_flags.dissect(buffer, index, packet, parent)
+  -- Modify Flags: Struct of 3 fields
+  index, modify_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.modify_flags.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -3254,14 +3254,14 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.order_executed_message.dissec
   end
 end
 
--- Add Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags = {}
+-- Add Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags = {}
 
--- Size: Add Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.size = 1
+-- Size: Add Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.size = 1
 
--- Display: Add Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.display = function(range, value, packet, parent)
+-- Display: Add Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.display = function(range, value, packet, parent)
   local flags = {}
 
   -- Is Display flag set?
@@ -3276,8 +3276,8 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.display = fun
   return table.concat(flags, "|")
 end
 
--- Dissect Bit Fields: Add Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.bits = function(range, value, packet, parent)
+-- Dissect Bit Fields: Add Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.bits = function(range, value, packet, parent)
 
   -- Display: 1 Bit
   parent:add(omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.display, range, value)
@@ -3295,16 +3295,16 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.bits = functi
   parent:add(omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.reserved_flags, range, value)
 end
 
--- Dissect: Add Order Flags
-cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.dissect = function(buffer, offset, packet, parent)
-  local size = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.size
+-- Dissect: Add Flags
+cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.dissect = function(buffer, offset, packet, parent)
+  local size = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.size
   local range = buffer(offset, size)
   local value = range:le_uint()
-  local display = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.add_order_flags, range, display)
+  local display = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.display(range, value, packet, parent)
+  local element = parent:add(omi_cboe_c1options_multicastdepthofbook_pitch_v2_41_29.fields.add_flags, range, display)
 
   if show.structs then
-    cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.bits(range, value, packet, element)
+    cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.bits(range, value, packet, element)
   end
 
   return offset + size, value
@@ -3321,7 +3321,7 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_expanded_message.si
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.quantity.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.symbol_extended.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price.size + 
-  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.size + 
+  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.participant_id.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.customer_indicator.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.client_id.size
@@ -3353,8 +3353,8 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_expanded_message.fi
   -- Price: Binary Long Price
   index, price = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price.dissect(buffer, index, packet, parent)
 
-  -- Add Order Flags: Struct of 5 fields
-  index, add_order_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.dissect(buffer, index, packet, parent)
+  -- Add Flags: Struct of 5 fields
+  index, add_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.dissect(buffer, index, packet, parent)
 
   -- Participant Id: Alphanumeric
   index, participant_id = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.participant_id.dissect(buffer, index, packet, parent)
@@ -3397,7 +3397,7 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_short_message.size 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.quantity_short.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.symbol.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price_short.size + 
-  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.size
+  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.size
 
 -- Display: Add Order Short Message
 cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_short_message.display = function(packet, parent, length)
@@ -3426,8 +3426,8 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_short_message.field
   -- Price Short: Binary Short Price
   index, price_short = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price_short.dissect(buffer, index, packet, parent)
 
-  -- Add Order Flags: Struct of 5 fields
-  index, add_order_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.dissect(buffer, index, packet, parent)
+  -- Add Flags: Struct of 5 fields
+  index, add_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -3461,7 +3461,7 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_long_message.size =
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.quantity.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.symbol.size + 
   cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price.size + 
-  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.size
+  cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.size
 
 -- Display: Add Order Long Message
 cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_long_message.display = function(packet, parent, length)
@@ -3490,8 +3490,8 @@ cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_long_message.fields
   -- Price: Binary Long Price
   index, price = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.price.dissect(buffer, index, packet, parent)
 
-  -- Add Order Flags: Struct of 5 fields
-  index, add_order_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_order_flags.dissect(buffer, index, packet, parent)
+  -- Add Flags: Struct of 5 fields
+  index, add_flags = cboe_c1options_multicastdepthofbook_pitch_v2_41_29.add_flags.dissect(buffer, index, packet, parent)
 
   return index
 end

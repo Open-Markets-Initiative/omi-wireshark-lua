@@ -125,7 +125,7 @@ grep "nasdaq.nsmequities.totalview.itch.v5.0.2026.stocklocate" Nasdaq.NsmEquitie
 grep "nasdaq.nsmequities.totalview.itch.v5.0.2026.trackingnumber" Nasdaq.NsmEquities.TotalView.Itch.v5.0.2026.OrderCancelMessage.json
 grep "nasdaq.nsmequities.totalview.itch.v5.0.2026.timestamp" Nasdaq.NsmEquities.TotalView.Itch.v5.0.2026.OrderCancelMessage.json
 grep "nasdaq.nsmequities.totalview.itch.v5.0.2026.orderreferencenumber" Nasdaq.NsmEquities.TotalView.Itch.v5.0.2026.OrderCancelMessage.json
-grep "nasdaq.nsmequities.totalview.itch.v5.0.2026.canceledshares" Nasdaq.NsmEquities.TotalView.Itch.v5.0.2026.OrderCancelMessage.json
+grep "nasdaq.nsmequities.totalview.itch.v5.0.2026.cancelledshares" Nasdaq.NsmEquities.TotalView.Itch.v5.0.2026.OrderCancelMessage.json
 runuser -u tester -- tshark \
   -r "omi-data-packets/Nasdaq/NsmEquities.TotalView.Itch.v5.0.2026/OrderDeleteMessage.pcap" \
   -X "lua_script:Nasdaq/NsmEquities/TotalView/Nasdaq_NsmEquities_TotalView_Itch_v5_0_2026_Dissector.lua" \

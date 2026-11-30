@@ -15,14 +15,14 @@ local txse_txseequities_framing_udp_v1_0 = {}
 -----------------------------------------------------------------------
 
 -- Txse TxseEquities Framing Udp 1.0 Fields
-omi_txse_txseequities_framing_udp_v1_0.fields.message_count = ProtoField.new("Message Count", "txse.txseequities.framing.udp.v1.0.messagecount", ftypes.UINT16, nil, nil, nil, "The number of messages in the payload.")
-omi_txse_txseequities_framing_udp_v1_0.fields.message_length = ProtoField.new("Message Length", "txse.txseequities.framing.udp.v1.0.messagelength", ftypes.UINT16, nil, nil, nil, "Length of the message, exclusive of the length field itself. Note: inclusive of the streamId byte.")
-omi_txse_txseequities_framing_udp_v1_0.fields.message_type = ProtoField.new("Message Type", "txse.txseequities.framing.udp.v1.0.messagetype", ftypes.UINT8, nil, nil, nil, "Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific.")
-omi_txse_txseequities_framing_udp_v1_0.fields.packet_type = ProtoField.new("Packet Type", "txse.txseequities.framing.udp.v1.0.packettype", ftypes.UINT8, nil, nil, nil, "Enum RakeUdpPacketType. Identifies the Rake Udp packet variant. Informational only.")
+omi_txse_txseequities_framing_udp_v1_0.fields.message_count = ProtoField.new("Message Count", "txse.txseequities.framing.udp.v1.0.messagecount", ftypes.INT16, nil, nil, nil, "The number of messages in the payload.")
+omi_txse_txseequities_framing_udp_v1_0.fields.message_length = ProtoField.new("Message Length", "txse.txseequities.framing.udp.v1.0.messagelength", ftypes.INT16, nil, nil, nil, "Length of the message, exclusive of the length field itself. Note: inclusive of the streamId byte.")
+omi_txse_txseequities_framing_udp_v1_0.fields.message_type = ProtoField.new("Message Type", "txse.txseequities.framing.udp.v1.0.messagetype", ftypes.INT8, nil, nil, nil, "Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific.")
+omi_txse_txseequities_framing_udp_v1_0.fields.packet_type = ProtoField.new("Packet Type", "txse.txseequities.framing.udp.v1.0.packettype", ftypes.INT8, nil, nil, nil, "Enum RakeUdpPacketType. Identifies the Rake Udp packet variant. Informational only.")
 omi_txse_txseequities_framing_udp_v1_0.fields.payload = ProtoField.new("Payload", "txse.txseequities.framing.udp.v1.0.payload", ftypes.BYTES, nil, nil, nil, "Raw application payload bytes carried by a Udp Sequenced Message.")
-omi_txse_txseequities_framing_udp_v1_0.fields.sequence = ProtoField.new("Sequence", "txse.txseequities.framing.udp.v1.0.sequence", ftypes.UINT64, nil, nil, nil, "The message sequence number of the first message in the payload. Members should increment their message sequence based on the number of messages in the payload.")
-omi_txse_txseequities_framing_udp_v1_0.fields.session = ProtoField.new("Session", "txse.txseequities.framing.udp.v1.0.session", ftypes.UINT64, nil, nil, nil, "The currently active trading session. Changes daily and matches the trading session fields on other protocols.")
-omi_txse_txseequities_framing_udp_v1_0.fields.stream_id = ProtoField.new("Stream Id", "txse.txseequities.framing.udp.v1.0.streamid", ftypes.UINT8, nil, nil, nil, "The internal Exchange StreamID that created this message.")
+omi_txse_txseequities_framing_udp_v1_0.fields.sequence = ProtoField.new("Sequence", "txse.txseequities.framing.udp.v1.0.sequence", ftypes.INT64, nil, nil, nil, "The message sequence number of the first message in the payload. Members should increment their message sequence based on the number of messages in the payload.")
+omi_txse_txseequities_framing_udp_v1_0.fields.session = ProtoField.new("Session", "txse.txseequities.framing.udp.v1.0.session", ftypes.INT64, nil, nil, nil, "The currently active trading session. Changes daily and matches the trading session fields on other protocols.")
+omi_txse_txseequities_framing_udp_v1_0.fields.stream_id = ProtoField.new("Stream Id", "txse.txseequities.framing.udp.v1.0.streamid", ftypes.INT8, nil, nil, nil, "The internal Exchange StreamID that created this message.")
 
 -- Txse TxseEquities Framing Udp 1.0 Framing
 omi_txse_txseequities_framing_udp_v1_0.fields.packet = ProtoField.new("Packet", "txse.txseequities.framing.udp.v1.0.packet", ftypes.STRING, nil, nil, nil, "Rake Udp Packet: UdpHeader followed by MessageCount UdpSequencedMessage(s)")
@@ -101,7 +101,7 @@ end
 txse_txseequities_framing_udp_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = range:le_int()
   local display = txse_txseequities_framing_udp_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_count, range, value, display)
@@ -124,7 +124,7 @@ end
 txse_txseequities_framing_udp_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = range:le_int()
   local display = txse_txseequities_framing_udp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_length, range, value, display)
@@ -147,7 +147,7 @@ end
 txse_txseequities_framing_udp_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_framing_udp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_type, range, value, display)
@@ -179,7 +179,7 @@ end
 txse_txseequities_framing_udp_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_framing_udp_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.packet_type, range, value, display)
@@ -221,7 +221,7 @@ end
 txse_txseequities_framing_udp_v1_0.sequence.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = txse_txseequities_framing_udp_v1_0.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.sequence, range, value, display)
@@ -244,7 +244,7 @@ end
 txse_txseequities_framing_udp_v1_0.session.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.session.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = txse_txseequities_framing_udp_v1_0.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.session, range, value, display)
@@ -267,7 +267,7 @@ end
 txse_txseequities_framing_udp_v1_0.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.stream_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_framing_udp_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.stream_id, range, value, display)
@@ -414,13 +414,13 @@ txse_txseequities_framing_udp_v1_0.packet.dissect = function(buffer, packet, par
   index, udp_header = txse_txseequities_framing_udp_v1_0.udp_header.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Message Count
-  local message_count = buffer(index - 3, 2):le_uint()
+  local message_count = buffer(index - 3, 2):le_int()
 
   -- Repeating: Udp Sequenced Message
   for udp_sequenced_message_index = 1, message_count do
 
     -- Dependency element: Message Length
-    local message_length = buffer(index, 2):le_uint()
+    local message_length = buffer(index, 2):le_int()
 
     -- Runtime Size Of: Udp Sequenced Message
     local size_of_udp_sequenced_message = message_length + 2

@@ -16,20 +16,20 @@ local txse_txseequities_framing_tcp_v1_0 = {}
 
 -- Txse TxseEquities Framing Tcp 1.0 Fields
 omi_txse_txseequities_framing_tcp_v1_0.fields.debug_message = ProtoField.new("Debug Message", "txse.txseequities.framing.tcp.v1.0.debugmessage", ftypes.STRING, nil, nil, nil, "human readable debug message")
-omi_txse_txseequities_framing_tcp_v1_0.fields.highest_known_sequence_number = ProtoField.new("Highest Known Sequence Number", "txse.txseequities.framing.tcp.v1.0.highestknownsequencenumber", ftypes.UINT64, nil, nil, nil, "The highest sequence number the server knows at the time of logon")
-omi_txse_txseequities_framing_tcp_v1_0.fields.instance = ProtoField.new("Instance", "txse.txseequities.framing.tcp.v1.0.instance", ftypes.UINT32, nil, nil, nil, "Informational only. A unique ID for this RAKE server instance. Differs between primary and backup; a change on successive intra-day connections indicates the server has been restarted.")
+omi_txse_txseequities_framing_tcp_v1_0.fields.highest_known_sequence_number = ProtoField.new("Highest Known Sequence Number", "txse.txseequities.framing.tcp.v1.0.highestknownsequencenumber", ftypes.INT64, nil, nil, nil, "The highest sequence number the server knows at the time of logon")
+omi_txse_txseequities_framing_tcp_v1_0.fields.instance = ProtoField.new("Instance", "txse.txseequities.framing.tcp.v1.0.instance", ftypes.INT32, nil, nil, nil, "Informational only. A unique ID for this RAKE server instance. Differs between primary and backup; a change on successive intra-day connections indicates the server has been restarted.")
 omi_txse_txseequities_framing_tcp_v1_0.fields.logon_request_packet = ProtoField.new("Logon Request Packet", "txse.txseequities.framing.tcp.v1.0.logonrequestpacket", ftypes.STRING, nil, nil, nil, "Must be the first message a Member sends to the Exchange after establishing a TCP/IP connection")
-omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_code = ProtoField.new("Logon Response Code", "txse.txseequities.framing.tcp.v1.0.logonresponsecode", ftypes.UINT8, nil, nil, nil, "Success or failure code from a Logon Request")
+omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_code = ProtoField.new("Logon Response Code", "txse.txseequities.framing.tcp.v1.0.logonresponsecode", ftypes.INT8, nil, nil, nil, "Success or failure code from a Logon Request")
 omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_message = ProtoField.new("Logon Response Message", "txse.txseequities.framing.tcp.v1.0.logonresponsemessage", ftypes.STRING, nil, nil, nil, "Response to a logon request")
-omi_txse_txseequities_framing_tcp_v1_0.fields.message_length = ProtoField.new("Message Length", "txse.txseequities.framing.tcp.v1.0.messagelength", ftypes.UINT16, nil, nil, nil, "Length of rake message not including this field")
-omi_txse_txseequities_framing_tcp_v1_0.fields.message_type = ProtoField.new("Message Type", "txse.txseequities.framing.tcp.v1.0.messagetype", ftypes.UINT8, nil, nil, nil, "Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific.")
-omi_txse_txseequities_framing_tcp_v1_0.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "txse.txseequities.framing.tcp.v1.0.nextsequencenumber", ftypes.UINT64, nil, nil, nil, "1-based numbering. Use 0 to skip currently stored messages; use 1 to replay all messages; otherwise send the next sequence number expected to receive from the Exchange to recover from a disconnection")
-omi_txse_txseequities_framing_tcp_v1_0.fields.number_stream_ids = ProtoField.new("Number Stream Ids", "txse.txseequities.framing.tcp.v1.0.numberstreamids", ftypes.UINT8, nil, nil, nil, "The total number of stream ids that will be used in this trading session")
-omi_txse_txseequities_framing_tcp_v1_0.fields.packet_type = ProtoField.new("Packet Type", "txse.txseequities.framing.tcp.v1.0.packettype", ftypes.UINT8, nil, nil, nil, "Code identifying this packet type")
+omi_txse_txseequities_framing_tcp_v1_0.fields.message_length = ProtoField.new("Message Length", "txse.txseequities.framing.tcp.v1.0.messagelength", ftypes.INT16, nil, nil, nil, "Length of rake message not including this field")
+omi_txse_txseequities_framing_tcp_v1_0.fields.message_type = ProtoField.new("Message Type", "txse.txseequities.framing.tcp.v1.0.messagetype", ftypes.INT8, nil, nil, nil, "Higher-level protocol message type code identifying the payload that follows. Interpretation is protocol-specific.")
+omi_txse_txseequities_framing_tcp_v1_0.fields.next_sequence_number = ProtoField.new("Next Sequence Number", "txse.txseequities.framing.tcp.v1.0.nextsequencenumber", ftypes.INT64, nil, nil, nil, "1-based numbering. Use 0 to skip currently stored messages; use 1 to replay all messages; otherwise send the next sequence number expected to receive from the Exchange to recover from a disconnection")
+omi_txse_txseequities_framing_tcp_v1_0.fields.number_stream_ids = ProtoField.new("Number Stream Ids", "txse.txseequities.framing.tcp.v1.0.numberstreamids", ftypes.INT8, nil, nil, nil, "The total number of stream ids that will be used in this trading session")
+omi_txse_txseequities_framing_tcp_v1_0.fields.packet_type = ProtoField.new("Packet Type", "txse.txseequities.framing.tcp.v1.0.packettype", ftypes.INT8, nil, nil, nil, "Code identifying this packet type")
 omi_txse_txseequities_framing_tcp_v1_0.fields.sender_comp = ProtoField.new("Sender Comp", "txse.txseequities.framing.tcp.v1.0.sendercomp", ftypes.STRING, nil, nil, nil, "Unique id of the sender, assigned by exchange")
 omi_txse_txseequities_framing_tcp_v1_0.fields.sequenced_message = ProtoField.new("Sequenced Message", "txse.txseequities.framing.tcp.v1.0.sequencedmessage", ftypes.BYTES, nil, nil, nil, "Raw sequenced message bytes")
-omi_txse_txseequities_framing_tcp_v1_0.fields.session = ProtoField.new("Session", "txse.txseequities.framing.tcp.v1.0.session", ftypes.UINT64, nil, nil, nil, "The currently active trading session")
-omi_txse_txseequities_framing_tcp_v1_0.fields.stream_id = ProtoField.new("Stream Id", "txse.txseequities.framing.tcp.v1.0.streamid", ftypes.UINT8, nil, nil, nil, "The internal exchange stream id that created this message")
+omi_txse_txseequities_framing_tcp_v1_0.fields.session = ProtoField.new("Session", "txse.txseequities.framing.tcp.v1.0.session", ftypes.INT64, nil, nil, nil, "The currently active trading session")
+omi_txse_txseequities_framing_tcp_v1_0.fields.stream_id = ProtoField.new("Stream Id", "txse.txseequities.framing.tcp.v1.0.streamid", ftypes.INT8, nil, nil, nil, "The internal exchange stream id that created this message")
 omi_txse_txseequities_framing_tcp_v1_0.fields.tcp_sequenced_message = ProtoField.new("Tcp Sequenced Message", "txse.txseequities.framing.tcp.v1.0.tcpsequencedmessage", ftypes.STRING, nil, nil, nil, "A sequenced message from the exchange")
 omi_txse_txseequities_framing_tcp_v1_0.fields.tcp_unsequenced_message = ProtoField.new("Tcp Unsequenced Message", "txse.txseequities.framing.tcp.v1.0.tcpunsequencedmessage", ftypes.STRING, nil, nil, nil, "Send message from member to higher level protocol at exchange")
 omi_txse_txseequities_framing_tcp_v1_0.fields.text = ProtoField.new("Text", "txse.txseequities.framing.tcp.v1.0.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
@@ -133,7 +133,7 @@ end
 txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.highest_known_sequence_number, range, value, display)
@@ -156,7 +156,7 @@ end
 txse_txseequities_framing_tcp_v1_0.instance.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.instance.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = range:le_int()
   local display = txse_txseequities_framing_tcp_v1_0.instance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.instance, range, value, display)
@@ -188,7 +188,7 @@ end
 txse_txseequities_framing_tcp_v1_0.logon_response_code.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.logon_response_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_framing_tcp_v1_0.logon_response_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_code, range, value, display)
@@ -211,7 +211,7 @@ end
 txse_txseequities_framing_tcp_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = range:le_int()
   local display = txse_txseequities_framing_tcp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.message_length, range, value, display)
@@ -234,7 +234,7 @@ end
 txse_txseequities_framing_tcp_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_framing_tcp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.message_type, range, value, display)
@@ -257,7 +257,7 @@ end
 txse_txseequities_framing_tcp_v1_0.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = txse_txseequities_framing_tcp_v1_0.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.next_sequence_number, range, value, display)
@@ -280,7 +280,7 @@ end
 txse_txseequities_framing_tcp_v1_0.number_stream_ids.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.number_stream_ids.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_framing_tcp_v1_0.number_stream_ids.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.number_stream_ids, range, value, display)
@@ -314,7 +314,7 @@ end
 txse_txseequities_framing_tcp_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_framing_tcp_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.packet_type, range, value, display)
@@ -379,7 +379,7 @@ end
 txse_txseequities_framing_tcp_v1_0.session.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.session.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = txse_txseequities_framing_tcp_v1_0.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.session, range, value, display)
@@ -402,7 +402,7 @@ end
 txse_txseequities_framing_tcp_v1_0.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.stream_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = txse_txseequities_framing_tcp_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.stream_id, range, value, display)
@@ -484,7 +484,7 @@ txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message.size = function(buffer,
   local index = offset
 
   -- Dependency element: Message Length
-  local message_length = buffer(offset - 3, 2):le_uint()
+  local message_length = buffer(offset - 3, 2):le_int()
 
   return message_length - 1
 end
@@ -498,14 +498,14 @@ end
 txse_txseequities_framing_tcp_v1_0.tcp_sequenced_message.fields = function(buffer, offset, packet, parent, size_of_tcp_sequenced_message)
   local index = offset
 
-  -- Stream Id: 1 Byte Unsigned Fixed Width Integer
+  -- Stream Id: 1 Byte Signed Fixed Width Integer
   index, stream_id = txse_txseequities_framing_tcp_v1_0.stream_id.dissect(buffer, index, packet, parent)
 
   -- Message Type: Byte
   index, message_type = txse_txseequities_framing_tcp_v1_0.message_type.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Message Length
-  local message_length = buffer(offset - 3, 2):le_uint()
+  local message_length = buffer(offset - 3, 2):le_int()
 
   -- Runtime Size Of: Sequenced Message
   local size_of_sequenced_message = message_length - 3
@@ -623,7 +623,7 @@ txse_txseequities_framing_tcp_v1_0.debug_message.size = function(buffer, offset)
   local index = 0
 
   -- Parse runtime size of: Text
-  local message_length = buffer(offset + index - 3, 2):le_uint()
+  local message_length = buffer(offset + index - 3, 2):le_int()
   index = index + message_length - 1
 
   return index
@@ -639,7 +639,7 @@ txse_txseequities_framing_tcp_v1_0.debug_message.fields = function(buffer, offse
   local index = offset
 
   -- Dependency element: Message Length
-  local message_length = buffer(offset - 3, 2):le_uint()
+  local message_length = buffer(offset - 3, 2):le_int()
 
   -- Runtime Size Of: Text
   local size_of_text = message_length - 1
@@ -706,10 +706,10 @@ end
 txse_txseequities_framing_tcp_v1_0.rake_message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Message Length: 2 Byte Unsigned Fixed Width Integer
+  -- Message Length: 2 Byte Signed Fixed Width Integer
   index, message_length = txse_txseequities_framing_tcp_v1_0.message_length.dissect(buffer, index, packet, parent)
 
-  -- Packet Type: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Packet Type: 1 Byte Signed Fixed Width Integer Enum with 8 values
   index, packet_type = txse_txseequities_framing_tcp_v1_0.packet_type.dissect(buffer, index, packet, parent)
 
   return index
@@ -749,7 +749,7 @@ txse_txseequities_framing_tcp_v1_0.server_rake_tcp_message.fields = function(buf
   index, rake_message_header = txse_txseequities_framing_tcp_v1_0.rake_message_header.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Packet Type
-  local packet_type = buffer(index - 1, 1):uint()
+  local packet_type = buffer(index - 1, 1):int()
 
   -- Server Payload: Runtime Type with 4 branches
   index = txse_txseequities_framing_tcp_v1_0.server_payload.dissect(buffer, index, packet, parent, packet_type)
@@ -798,7 +798,7 @@ local server_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   end
 
   -- Parse runtime size
-  local current = buffer(index, 2):le_uint() + 2
+  local current = buffer(index, 2):le_int() + 2
 
   -- Check if enough bytes remain
   if remaining < current then
@@ -854,7 +854,7 @@ txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message.size = function(buffe
   local index = offset
 
   -- Dependency element: Message Length
-  local message_length = buffer(offset - 3, 2):le_uint()
+  local message_length = buffer(offset - 3, 2):le_int()
 
   return message_length - 1
 end
@@ -872,7 +872,7 @@ txse_txseequities_framing_tcp_v1_0.tcp_unsequenced_message.fields = function(buf
   index, message_type = txse_txseequities_framing_tcp_v1_0.message_type.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Message Length
-  local message_length = buffer(offset - 3, 2):le_uint()
+  local message_length = buffer(offset - 3, 2):le_int()
 
   -- Runtime Size Of: Unsequenced Message
   local size_of_unsequenced_message = message_length - 2
@@ -992,7 +992,7 @@ txse_txseequities_framing_tcp_v1_0.client_rake_tcp_message.fields = function(buf
   index, rake_message_header = txse_txseequities_framing_tcp_v1_0.rake_message_header.dissect(buffer, index, packet, parent)
 
   -- Dependency element: Packet Type
-  local packet_type = buffer(index - 1, 1):uint()
+  local packet_type = buffer(index - 1, 1):int()
 
   -- Client Payload: Runtime Type with 2 branches
   index = txse_txseequities_framing_tcp_v1_0.client_payload.dissect(buffer, index, packet, parent, packet_type)
@@ -1041,7 +1041,7 @@ local client_rake_tcp_message_bytes_remaining = function(buffer, index, availabl
   end
 
   -- Parse runtime size
-  local current = buffer(index, 2):le_uint() + 2
+  local current = buffer(index, 2):le_int() + 2
 
   -- Check if enough bytes remain
   if remaining < current then
@@ -1208,7 +1208,7 @@ txse_txseequities_framing_tcp_v1_0.client_packet.fingerprint = function(buffer)
     return false
   end
 
-  local packet_type = buffer(2, 1):uint()
+  local packet_type = buffer(2, 1):int()
 
   -- Logon Request Packet
   if packet_type == 53 then
@@ -1229,7 +1229,7 @@ txse_txseequities_framing_tcp_v1_0.server_packet.fingerprint = function(buffer)
     return false
   end
 
-  local packet_type = buffer(2, 1):uint()
+  local packet_type = buffer(2, 1):int()
 
   -- Debug Message
   if packet_type == 48 then

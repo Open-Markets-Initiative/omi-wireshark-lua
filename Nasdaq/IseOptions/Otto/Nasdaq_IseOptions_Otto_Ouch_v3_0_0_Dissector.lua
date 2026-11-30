@@ -8530,7 +8530,7 @@ tcp_table:add_for_decode_as(omi_nasdaq_iseoptions_otto_ouch_v3_0_0)
 --   Version: 3.0.0
 --   Date: Monday, August 17, 2026
 --   Specification: Options_OTTO.pdf
---   Specification: Options_ETH_OTTO.pdf
+--   Specification: Options_ETH_OTTO (2026-11-28).pdf
 --
 -- Script:
 --   Compiler: 2.0

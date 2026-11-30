@@ -270,7 +270,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.ask_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.ask_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.ask_price_long.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.ask_price_long.display(value, buffer, offset, packet, parent)
 
@@ -299,7 +299,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.ask_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.ask_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.ask_price_short.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.ask_price_short.display(value, buffer, offset, packet, parent)
 
@@ -374,7 +374,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.bid_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.bid_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.bid_price_long.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.bid_price_long.display(value, buffer, offset, packet, parent)
 
@@ -403,7 +403,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.bid_price_short.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -529,7 +529,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.close_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.close_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.close_price.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.close_price.display(value, buffer, offset, packet, parent)
 
@@ -792,7 +792,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.high_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.high_price.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.high_price.display(value, buffer, offset, packet, parent)
 
@@ -1050,7 +1050,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.low_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.low_price.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.low_price.display(value, buffer, offset, packet, parent)
 
@@ -1277,7 +1277,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.open_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.open_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.open_price.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.open_price.display(value, buffer, offset, packet, parent)
 
@@ -1401,7 +1401,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.price_long.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.price_long.display(value, buffer, offset, packet, parent)
 
@@ -1430,7 +1430,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.price_short.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.price_short.display(value, buffer, offset, packet, parent)
 
@@ -1597,7 +1597,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.settlement_price.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.settlement_price.display(value, buffer, offset, packet, parent)
 
@@ -1683,7 +1683,7 @@ end
 cboe_cfefutures_oofmulticasttop_spin_v1_0_8.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.strike_price.translate(raw)
   local display = cboe_cfefutures_oofmulticasttop_spin_v1_0_8.strike_price.display(value, buffer, offset, packet, parent)
 

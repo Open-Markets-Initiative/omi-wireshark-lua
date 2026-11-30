@@ -1331,26 +1331,57 @@ nse_nseix_orderentry_nnftrimmed_v1_12.reason_code = {}
 nse_nseix_orderentry_nnftrimmed_v1_12.reason_code.size = 2
 
 -- Display: Reason Code
-nse_nseix_orderentry_nnftrimmed_v1_12.reason_code.labels = {
-  [2] = "Reason Code: Exercise (2)",
-  [3] = "Reason Code: Position Liquidation (3)",
-  [5] = "Reason Code: Security (5)",
-  [6] = "Reason Code: Broker (6)",
-  [7] = "Reason Code: Branch (7)",
-  [8] = "Reason Code: User (8)",
-  [9] = "Reason Code: Participant (9)",
-  [10] = "Reason Code: Counter Party (10)",
-  [11] = "Reason Code: Order Number (11)",
-  [15] = "Reason Code: Auction Number (15)",
-  [17] = "Reason Code: Price Freeze (17)",
-  [18] = "Reason Code: Quantity Freeze (18)",
-  [29] = "Reason Code: Invalid Expl (29)",
-  [30] = "Reason Code: Exercise Mode Mismatch (30)",
-  [31] = "Reason Code: Ex Pl Number (31)",
-}
-
 nse_nseix_orderentry_nnftrimmed_v1_12.reason_code.display = function(value)
-  return nse_nseix_orderentry_nnftrimmed_v1_12.reason_code.labels[value] or "Reason Code: Unknown("..value..")"
+  if value == 2 then
+    return "Reason Code: Exercise (2)"
+  end
+  if value == 3 then
+    return "Reason Code: Position Liquidation (3)"
+  end
+  if value == 5 then
+    return "Reason Code: Security (5)"
+  end
+  if value == 6 then
+    return "Reason Code: Broker (6)"
+  end
+  if value == 7 then
+    return "Reason Code: Branch (7)"
+  end
+  if value == 8 then
+    return "Reason Code: User (8)"
+  end
+  if value == 9 then
+    return "Reason Code: Participant (9)"
+  end
+  if value == 10 then
+    return "Reason Code: Counter Party (10)"
+  end
+  if value == 11 then
+    return "Reason Code: Order Number (11)"
+  end
+  if value == 15 then
+    return "Reason Code: Auction Number (15)"
+  end
+  if value == 17 then
+    return "Reason Code: Price Freeze (17)"
+  end
+  if value == 18 then
+    return "Reason Code: Quantity Freeze (18)"
+  end
+  if value == 29 then
+    return "Reason Code: Invalid Expl (29)"
+  end
+  if value == 30 then
+    return "Reason Code: Exercise Mode Mismatch (30)"
+  end
+  if value == 31 then
+    return "Reason Code: Ex Pl Number (31)"
+  end
+  if value == 0 then
+    return "Reason Code: No Value"
+  end
+
+  return "Reason Code: Unknown("..value..")"
 end
 
 -- Dissect: Reason Code

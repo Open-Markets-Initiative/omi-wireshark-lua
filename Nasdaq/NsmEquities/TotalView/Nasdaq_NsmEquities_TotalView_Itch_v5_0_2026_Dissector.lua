@@ -23,7 +23,7 @@ omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.auction_collar_reference_
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.authenticity = ProtoField.new("Authenticity", "nasdaq.nsmequities.totalview.itch.v5.0.2026.authenticity", ftypes.STRING, nil, nil, nil, "Denotes if an issue or quoting participant record is set-up in NASDAQ systems in a live/production, test, or demo state")
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.breached_level = ProtoField.new("Breached Level", "nasdaq.nsmequities.totalview.itch.v5.0.2026.breachedlevel", ftypes.STRING, nil, nil, nil, "Denotes the MWCB Level that was breached")
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.buy_sell_indicator = ProtoField.new("Buy Sell Indicator", "nasdaq.nsmequities.totalview.itch.v5.0.2026.buysellindicator", ftypes.STRING, nil, nil, nil, "The type of order being added")
-omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.canceled_shares = ProtoField.new("Canceled Shares", "nasdaq.nsmequities.totalview.itch.v5.0.2026.canceledshares", ftypes.UINT32, nil, nil, nil, "The number of shares being removed from the display size of the order as the result of a cancellation")
+omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.cancelled_shares = ProtoField.new("Cancelled Shares", "nasdaq.nsmequities.totalview.itch.v5.0.2026.cancelledshares", ftypes.UINT32, nil, nil, nil, "The number of shares being removed from the display size of the order as the result of a cancellation")
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.client_packet_type = ProtoField.new("Packet Type", "nasdaq.nsmequities.totalview.itch.v5.0.2026.clientpackettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type sent by the client")
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.cross_price = ProtoField.new("Cross Price", "nasdaq.nsmequities.totalview.itch.v5.0.2026.crossprice", ftypes.DOUBLE, nil, nil, nil, "The price at which the cross occurred")
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.cross_shares = ProtoField.new("Cross Shares", "nasdaq.nsmequities.totalview.itch.v5.0.2026.crossshares", ftypes.UINT64, nil, nil, nil, "The number of shares matched in the Nasdaq Cross")
@@ -565,25 +565,25 @@ nasdaq_nsmequities_totalview_itch_v5_0_2026.buy_sell_indicator.dissect = functio
   return offset + length, value
 end
 
--- Canceled Shares
-nasdaq_nsmequities_totalview_itch_v5_0_2026.canceled_shares = {}
+-- Cancelled Shares
+nasdaq_nsmequities_totalview_itch_v5_0_2026.cancelled_shares = {}
 
--- Size: Canceled Shares
-nasdaq_nsmequities_totalview_itch_v5_0_2026.canceled_shares.size = 4
+-- Size: Cancelled Shares
+nasdaq_nsmequities_totalview_itch_v5_0_2026.cancelled_shares.size = 4
 
--- Display: Canceled Shares
-nasdaq_nsmequities_totalview_itch_v5_0_2026.canceled_shares.display = function(value)
-  return "Canceled Shares: "..value
+-- Display: Cancelled Shares
+nasdaq_nsmequities_totalview_itch_v5_0_2026.cancelled_shares.display = function(value)
+  return "Cancelled Shares: "..value
 end
 
--- Dissect: Canceled Shares
-nasdaq_nsmequities_totalview_itch_v5_0_2026.canceled_shares.dissect = function(buffer, offset, packet, parent)
-  local length = nasdaq_nsmequities_totalview_itch_v5_0_2026.canceled_shares.size
+-- Dissect: Cancelled Shares
+nasdaq_nsmequities_totalview_itch_v5_0_2026.cancelled_shares.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_nsmequities_totalview_itch_v5_0_2026.cancelled_shares.size
   local range = buffer(offset, length)
   local value = range:uint()
-  local display = nasdaq_nsmequities_totalview_itch_v5_0_2026.canceled_shares.display(value, buffer, offset, packet, parent)
+  local display = nasdaq_nsmequities_totalview_itch_v5_0_2026.cancelled_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.canceled_shares, range, value, display)
+  parent:add(omi_nasdaq_nsmequities_totalview_itch_v5_0_2026.fields.cancelled_shares, range, value, display)
 
   return offset + length, value
 end
@@ -3854,7 +3854,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2026.order_cancel_message.size =
   nasdaq_nsmequities_totalview_itch_v5_0_2026.tracking_number.size + 
   nasdaq_nsmequities_totalview_itch_v5_0_2026.timestamp.size + 
   nasdaq_nsmequities_totalview_itch_v5_0_2026.order_reference_number.size + 
-  nasdaq_nsmequities_totalview_itch_v5_0_2026.canceled_shares.size
+  nasdaq_nsmequities_totalview_itch_v5_0_2026.cancelled_shares.size
 
 -- Display: Order Cancel Message
 nasdaq_nsmequities_totalview_itch_v5_0_2026.order_cancel_message.display = function(packet, parent, length)
@@ -3877,8 +3877,8 @@ nasdaq_nsmequities_totalview_itch_v5_0_2026.order_cancel_message.fields = functi
   -- Order Reference Number: Integer
   index, order_reference_number = nasdaq_nsmequities_totalview_itch_v5_0_2026.order_reference_number.dissect(buffer, index, packet, parent)
 
-  -- Canceled Shares: Integer
-  index, canceled_shares = nasdaq_nsmequities_totalview_itch_v5_0_2026.canceled_shares.dissect(buffer, index, packet, parent)
+  -- Cancelled Shares: Integer
+  index, cancelled_shares = nasdaq_nsmequities_totalview_itch_v5_0_2026.cancelled_shares.dissect(buffer, index, packet, parent)
 
   return index
 end

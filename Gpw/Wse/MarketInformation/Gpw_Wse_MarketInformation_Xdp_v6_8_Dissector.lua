@@ -266,7 +266,7 @@ omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_block_trades = ProtoField.ne
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_block_trades_scale_code = ProtoField.new("Value Block Trades Scale Code", "gpw.wse.marketinformation.xdp.v6.8.valueblocktradesscalecode", ftypes.UINT8, nil, nil, nil, "Applicable to the value of the block trades")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_short_selling_trades = ProtoField.new("Value Short Selling Trades", "gpw.wse.marketinformation.xdp.v6.8.valueshortsellingtrades", ftypes.UINT32, nil, nil, nil, "Field should be ignored")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_short_selling_trades_scale_code = ProtoField.new("Value Short Selling Trades Scale Code", "gpw.wse.marketinformation.xdp.v6.8.valueshortsellingtradesscalecode", ftypes.UINT8, nil, nil, nil, "Field should be ignored")
-omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation = ProtoField.new("Variation", "gpw.wse.marketinformation.xdp.v6.8.variation", ftypes.UINT32, nil, nil, nil, "Percentage variation of the last IMP against the previous day's reference price for the stock concerned, ie the last known (signed) price can be the last adjusted closing price or the last price indication (valuation trade).(To be calculated with the VariationScaleCode)")
+omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation = ProtoField.new("Variation", "gpw.wse.marketinformation.xdp.v6.8.variation", ftypes.INT32, nil, nil, nil, "Percentage variation of the last IMP against the previous day's reference price for the stock concerned, ie the last known (signed) price can be the last adjusted closing price or the last price indication (valuation trade).(To be calculated with the VariationScaleCode)")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation_scale_code = ProtoField.new("Variation Scale Code", "gpw.wse.marketinformation.xdp.v6.8.variationscalecode", ftypes.UINT8, nil, nil, nil, "To be combined with Variation")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.vega = ProtoField.new("Vega", "gpw.wse.marketinformation.xdp.v6.8.vega", ftypes.UINT32, nil, nil, nil, "Value of vega indicator from the current session")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.vega_scale_code = ProtoField.new("Vega Scale Code", "gpw.wse.marketinformation.xdp.v6.8.vegascalecode", ftypes.UINT8, nil, nil, nil, "Applicable to the vega")
@@ -6728,7 +6728,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.variation.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.variation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = gpw_wse_marketinformation_xdp_v6_8.variation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation, range, value, display)

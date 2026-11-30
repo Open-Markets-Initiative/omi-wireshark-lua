@@ -9342,7 +9342,7 @@ end
 cboe_cedxderivatives_binaryorderentry_boe_v2_30.trade_capture_last_px.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_binaryorderentry_boe_v2_30.trade_capture_last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_binaryorderentry_boe_v2_30.trade_capture_last_px.translate(raw)
   local display = cboe_cedxderivatives_binaryorderentry_boe_v2_30.trade_capture_last_px.display(value, buffer, offset, packet, parent)
 

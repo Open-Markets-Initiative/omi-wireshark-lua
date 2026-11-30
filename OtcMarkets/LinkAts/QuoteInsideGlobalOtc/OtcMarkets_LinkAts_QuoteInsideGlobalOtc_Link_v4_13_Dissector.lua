@@ -1,0 +1,2662 @@
+-----------------------------------------------------------------------
+-- Lua Script Wireshark Dissector
+--
+-- Please see end of file for rules and regulations
+-----------------------------------------------------------------------
+
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 Protocol
+local omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13 = Proto("Omi.OtcMarkets.LinkAts.QuoteInsideGlobalOtc.Link.v4.13", "OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13")
+
+-- Protocol table
+local otcmarkets_linkats_quoteinsideglobalotc_link_v4_13 = {}
+
+-----------------------------------------------------------------------
+-- Declare Protocol Fields
+-----------------------------------------------------------------------
+
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 Fields
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_num_priced_mp = ProtoField.new("Ask Num Priced Mp", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.asknumpricedmp", ftypes.UINT8, nil, nil, nil, "Number of market participants at the ask inside price level.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_price = ProtoField.new("Ask Price", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.askprice", ftypes.DOUBLE, nil, nil, nil, "Ask price with 6 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_priced = ProtoField.new("Ask Priced", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.askpriced", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08)
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_size_overflow = ProtoField.new("Ask Size Overflow", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.asksizeoverflow", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Ask aggregated size exceeds 2B")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_size_unsigned_integer_4 = ProtoField.new("Ask Size Unsigned Integer 4", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.asksizeunsignedinteger4", ftypes.UINT32, nil, nil, nil, "Number of shares at the ask.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_size_unsigned_integer_8 = ProtoField.new("Ask Size Unsigned Integer 8", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.asksizeunsignedinteger8", ftypes.DOUBLE, nil, nil, nil, "Number of shares, 8 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_time_milli_utc = ProtoField.new("Ask Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.asktimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Ask timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_time_milli = ProtoField.new("Ask Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.asktimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Ask timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.asset_class = ProtoField.new("Asset Class", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.assetclass", ftypes.UINT8, nil, nil, nil, "Asset class of the security.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_num_priced_mp = ProtoField.new("Bid Num Priced Mp", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.bidnumpricedmp", ftypes.UINT8, nil, nil, nil, "Number of market participants at the bid inside price level.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_price = ProtoField.new("Bid Price", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.bidprice", ftypes.DOUBLE, nil, nil, nil, "Bid price with 6 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_priced = ProtoField.new("Bid Priced", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.bidpriced", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Bid Priced Actual")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_size_overflow = ProtoField.new("Bid Size Overflow", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.bidsizeoverflow", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Bid aggregated size exceeds 2B")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_size_unsigned_integer_4 = ProtoField.new("Bid Size Unsigned Integer 4", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.bidsizeunsignedinteger4", ftypes.UINT32, nil, nil, nil, "Number of shares at the bid.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_size_unsigned_integer_8 = ProtoField.new("Bid Size Unsigned Integer 8", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.bidsizeunsignedinteger8", ftypes.DOUBLE, nil, nil, nil, "Number of shares, 8 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_time_milli_utc = ProtoField.new("Bid Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.bidtimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Bid timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_time_milli = ProtoField.new("Bid Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.bidtimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Bid timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.caveat_emptor_warning = ProtoField.new("Caveat Emptor Warning", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.caveatemptorwarning", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Indicates whether a Caveat Emptor warning has been applied.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.channel_seq_num = ProtoField.new("Channel Seq Num", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.channelseqnum", ftypes.UINT32, nil, nil, nil, "Monotonically increasing message sequence number at the channel level.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_ask_price = ProtoField.new("Fractional Ask Price", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.fractionalaskprice", ftypes.DOUBLE, nil, nil, nil, "Ask price with 6 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_bid_price = ProtoField.new("Fractional Bid Price", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.fractionalbidprice", ftypes.DOUBLE, nil, nil, nil, "Bid price with 6 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_price = ProtoField.new("Fractional Price", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.fractionalprice", ftypes.DOUBLE, nil, nil, nil, "Price with 6 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.heartbeat = ProtoField.new("Heartbeat", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.heartbeat", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "A Heartbeat is sent if no business level message has been published for more than a second")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_action = ProtoField.new("Inside Action", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.insideaction", ftypes.UINT8, nil, nil, nil, "Inside action indicator (Add, Delete, Spin).")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_id = ProtoField.new("Inside Id", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.insideid", ftypes.UINT32, nil, nil, nil, "Unique inside quote identifier.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_time_milli_utc = ProtoField.new("Inside Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.insidetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_time_milli = ProtoField.new("Inside Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.insidetimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Timestamp in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.last_update_milli_utc = ProtoField.new("Last Update Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.lastupdatemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.last_update_milli = ProtoField.new("Last Update Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.lastupdatemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close_utc = ProtoField.new("Market Close", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketclose.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Anticipated market close time in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close = ProtoField.new("Market Close", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketclose", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Anticipated market close time in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close_time_milli_utc = ProtoField.new("Market Close Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketclosetimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Market close time in milliseconds since UTC epoch midnight.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close_time_milli = ProtoField.new("Market Close Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketclosetimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Market close time in milliseconds since UTC epoch midnight.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_msg_ct = ProtoField.new("Market Msg Ct", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketmsgct", ftypes.UINT32, nil, nil, nil, "Total day message count.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_open_utc = ProtoField.new("Market Open", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketopen.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Market open time in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_open = ProtoField.new("Market Open", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketopen", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Market open time in milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_count = ProtoField.new("Message Count", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.messagecount", ftypes.UINT8, nil, nil, nil, "Number of messages in packet")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_size = ProtoField.new("Message Size", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.messagesize", ftypes.UINT16, nil, nil, nil, "Size of message in bytes")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_type = ProtoField.new("Message Type", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.messagetype", ftypes.UINT8, nil, nil, nil, "Code identifying this message type")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.min_notional_value = ProtoField.new("Min Notional Value", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.minnotionalvalue", ftypes.UINT32, nil, nil, nil, "Notional value below which quotes and trade messages cannot be entered.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.min_quote_size = ProtoField.new("Min Quote Size", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.minquotesize", ftypes.UINT32, nil, nil, nil, "Minimum size that can be entered on a quote. Zero means any size can be entered, even fractions below 1.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.multiplier_flag = ProtoField.new("Multiplier Flag", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.multiplierflag", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Indicates if multiplier applies to security quote.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.num_priced_mp = ProtoField.new("Num Priced Mp", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.numpricedmp", ftypes.UINT8, nil, nil, nil, "Number of market participants at the inside price level.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.otc_link_ecn_eligible = ProtoField.new("Otc Link Ecn Eligible", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.otclinkecneligible", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "OTC Link ECN eligible.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.otc_link_messaging_disabled = ProtoField.new("Otc Link Messaging Disabled", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.otclinkmessagingdisabled", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "OTC Link Messaging Disabled.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet_flag = ProtoField.new("Packet Flag", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.packetflag", ftypes.STRING, nil, nil, nil, "Packet Flags")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet_milli = ProtoField.new("Packet Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.packetmilli", ftypes.UINT32, nil, nil, nil, "Milliseconds since local time midnight (EST/EDT)")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet_size = ProtoField.new("Packet Size", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.packetsize", ftypes.UINT16, nil, nil, nil, "Size of packet in bytes")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.price = ProtoField.new("Price", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.price", ftypes.DOUBLE, nil, nil, nil, "Price with 6 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.proprietary_quote_eligible = ProtoField.new("Proprietary Quote Eligible", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.proprietaryquoteeligible", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Security is eligible for proprietary quoting under SEC Rule 15c-211.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.qualified_institutional_buyers_only = ProtoField.new("Qualified Institutional Buyers Only", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.qualifiedinstitutionalbuyersonly", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "Indicates if the security is restricted to Qualified Institutional Buyers.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.quote_flags = ProtoField.new("Quote Flags", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.quoteflags", ftypes.STRING, nil, nil, nil, "Inside Quote Information")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.replay = ProtoField.new("Replay", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.replay", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Packet contains replay messages")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.reporting_status = ProtoField.new("Reporting Status", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.reportingstatus", ftypes.STRING, nil, nil, nil, "Reporting status of the issuer.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.reserved_1 = ProtoField.new("Reserved 1", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.reserved1", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "Reserved")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.reserved_4 = ProtoField.new("Reserved 4", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.reserved4", ftypes.UINT8, nil, base.DEC, 0x3C)
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.saturation_eligible = ProtoField.new("Saturation Eligible", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.saturationeligible", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Indicates if a security is eligible to have their quotes saturated.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.second_reserved_1 = ProtoField.new("Second Reserved 1", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.secondreserved1", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "Reserved")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_action = ProtoField.new("Security Action", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.securityaction", ftypes.UINT8, nil, nil, nil, "Security action indicator.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_flags = ProtoField.new("Security Flags", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.securityflags", ftypes.STRING, nil, nil, nil, "Notes security level attributes")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_id = ProtoField.new("Security Id", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.securityid", ftypes.UINT32, nil, nil, nil, "Unique security ID issued by OTC Markets.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_status = ProtoField.new("Security Status", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.securitystatus", ftypes.STRING, nil, nil, nil, "Current security status.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.seq_num = ProtoField.new("Seq Num", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.seqnum", ftypes.UINT32, nil, nil, nil, "Channel specific Sequence number of packet")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.seq_num_reset = ProtoField.new("Seq Num Reset", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.seqnumreset", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "indicates that the channel sequence numbers are being reset to 1")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.size_unsigned_integer_4 = ProtoField.new("Size Unsigned Integer 4", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.sizeunsignedinteger4", ftypes.UINT32, nil, nil, nil, "Number of shares at the inside price level.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.size_unsigned_integer_8 = ProtoField.new("Size Unsigned Integer 8", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.sizeunsignedinteger8", ftypes.DOUBLE, nil, nil, nil, "Number of shares, 8 decimal places assumed.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_end_time_milli_utc = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.spinendtimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_end_time_milli = ProtoField.new("Spin End Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.spinendtimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_last_seq_num = ProtoField.new("Spin Last Seq Num", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.spinlastseqnum", ftypes.UINT32, nil, nil, nil, "Last sequence number applied to this spin.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_msg_ct = ProtoField.new("Spin Msg Ct", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.spinmsgct", ftypes.UINT32, nil, nil, nil, "Total number of messages in the spin.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_start_time_milli_utc = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.spinstarttimemilli.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_start_time_milli = ProtoField.new("Spin Start Time Milli", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.spinstarttimemilli", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Milliseconds since UTC epoch.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_type = ProtoField.new("Spin Type", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.spintype", ftypes.UINT8)
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.state = ProtoField.new("State", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.state", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Open or Closed")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.symbol = ProtoField.new("Symbol", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.symbol", ftypes.STRING, nil, nil, nil, "Ticker symbol. Fixed income symbols may not have a symbol. For these securities, the SecurityID or CUSIP (Reference Data Security Message) must be used as an identifier.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.test = ProtoField.new("Test", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.test", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Packet contains test messages")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.tier = ProtoField.new("Tier", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.tier", ftypes.UINT8, nil, nil, nil, "Market tier assigned by OTC Markets Group.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.unsolicited_only = ProtoField.new("Unsolicited Only", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.unsolicitedonly", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "Indicates if the security may only be quoted unsolicited.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.update_side = ProtoField.new("Update Side", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.updateside", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Ask or Bid")
+
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 Framing
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message = ProtoField.new("Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.message", ftypes.STRING)
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_header = ProtoField.new("Message Header", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.messageheader", ftypes.STRING, nil, nil, nil, "Otc Udp Message Header")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet = ProtoField.new("Packet", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.packet", ftypes.STRING, nil, nil, nil, "Otc Udp Packet")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet_header = ProtoField.new("Packet Header", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.packetheader", ftypes.STRING)
+
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc 4.13 Application Messages
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.end_of_spin_message = ProtoField.new("End Of Spin Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.endofspinmessage", ftypes.STRING, nil, nil, nil, "This message appears on all quote channels and indicates the end of a spin message cycle.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_inside_message = ProtoField.new("Fractional Inside Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.fractionalinsidemessage", ftypes.STRING, nil, nil, nil, "This message is sent on the Quote Inside Channel and the Quote Inside with Global OTC data channel.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_inside_update_message = ProtoField.new("Fractional Inside Update Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.fractionalinsideupdatemessage", ftypes.STRING, nil, nil, nil, "Quote update information for the Quote Inside channel and the Quote Inside with Global OTC data channel.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_security_message = ProtoField.new("Fractional Security Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.fractionalsecuritymessage", ftypes.STRING, nil, nil, nil, "The Security Message is included in all the quote channels and provides basic security attribute information.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_message = ProtoField.new("Inside Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.insidemessage", ftypes.STRING, nil, nil, nil, "This message is sent on the Quote Inside Channel and the Quote Inside with Global OTC data channel.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_update_message = ProtoField.new("Inside Update Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.insideupdatemessage", ftypes.STRING, nil, nil, nil, "Quote update information for the Quote Inside channel and the Quote Inside with Global OTC data channel.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close_message = ProtoField.new("Market Close Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketclosemessage", ftypes.STRING, nil, nil, nil, "This message is sent out at 5 PM on all channels. The message can also be sent mid-day if a technical outage causes a temporary closure of the market.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_open_message = ProtoField.new("Market Open Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.marketopenmessage", ftypes.STRING, nil, nil, nil, "This message is sent out at 6 AM on all channels. The message can also be sent mid-day if a technical outage caused a temporary closure of the market.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_message = ProtoField.new("Security Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.securitymessage", ftypes.STRING, nil, nil, nil, "The Security Message is included in all quote channels and provides basic security attribute information.")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.start_of_spin_message = ProtoField.new("Start Of Spin Message", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.startofspinmessage", ftypes.STRING, nil, nil, nil, "This message appears on all quote channels and indicates the beginning of a spin message cycle.")
+
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc 4.13 Session Messages
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.heartbeat_packet = ProtoField.new("Heartbeat Packet", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.heartbeatpacket", ftypes.BYTES, nil, nil, nil, "Otc Markets heartbeat, a packet header with no messages behind it")
+
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 Generated Fields
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_index = ProtoField.new("Message Index", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.messageindex", ftypes.UINT16)
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "otcmarkets.linkats.quoteinsideglobalotc.link.v4.13.messagesequencenumber", ftypes.UINT64)
+
+-----------------------------------------------------------------------
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "Raw", 0 },
+  { 2, "Time of Day", 1 },
+  { 3, "DateTime Local", 2 },
+  { 4, "DateTime Utc", 3 },
+  { 5, "DateTime America/New York", 4 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format = 3
+
+
+-----------------------------------------------------------------------
+-- Declare Dissection Options
+-----------------------------------------------------------------------
+
+local show = {}
+
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 Element Dissection Options
+show.application_messages = true
+show.structs = true
+show.headers = true
+show.indexes = true
+show.sequences = true
+
+-- Register OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 Show Options
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
+-- Handle changed preferences
+function omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs_changed()
+
+  -- Check if preferences have changed
+  if show.application_messages ~= omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_application_messages then
+    show.application_messages = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_application_messages
+  end
+  if show.headers ~= omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_headers then
+    show.headers = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_headers
+  end
+  if show.structs ~= omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_structs then
+    show.structs = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_structs
+  end
+  if show.indexes ~= omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_indexes then
+    show.indexes = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_indexes
+  end
+  if show.sequences ~= omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_sequences then
+    show.sequences = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.show_sequences
+  end
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format ~= omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.timestamp_format then
+    otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.prefs.timestamp_format
+  end
+end
+
+
+-----------------------------------------------------------------------
+-- OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 Fields
+-----------------------------------------------------------------------
+
+-- Ask Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp = {}
+
+-- Size: Ask Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.size = 1
+
+-- Display: Ask Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.display = function(value)
+  return "Ask Num Priced Mp: "..value
+end
+
+-- Dissect: Ask Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_num_priced_mp, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price = {}
+
+-- Size: Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.size = 8
+
+-- Display: Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.display = function(value)
+  return "Ask Price: "..value
+end
+
+-- Translate: Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ask Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_4 = {}
+
+-- Size: Ask Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_4.size = 4
+
+-- Display: Ask Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_4.display = function(value)
+  return "Ask Size Unsigned Integer 4: "..value
+end
+
+-- Dissect: Ask Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_4.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_4.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_4.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_size_unsigned_integer_4, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ask Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8 = {}
+
+-- Size: Ask Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.size = 8
+
+-- Display: Ask Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.display = function(value)
+  return "Ask Size Unsigned Integer 8: "..value
+end
+
+-- Translate: Ask Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.translate = function(raw)
+  return raw:tonumber()/100000000
+end
+
+-- Dissect: Ask Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_size_unsigned_integer_8, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ask Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_time_milli = {}
+
+-- Size: Ask Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_time_milli.size = 8
+
+-- Dissect: Ask Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_time_milli.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_time_milli.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_time_milli
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Asset Class
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class = {}
+
+-- Size: Asset Class
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.size = 1
+
+-- Display: Asset Class
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.labels = {
+  [1] = "Asset Class: Equity (1)",
+  [2] = "Asset Class: Fixed Income (2)",
+}
+
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.display = function(value)
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.labels[value] or "Asset Class: Unknown("..value..")"
+end
+
+-- Dissect: Asset Class
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.asset_class, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bid Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp = {}
+
+-- Size: Bid Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.size = 1
+
+-- Display: Bid Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.display = function(value)
+  return "Bid Num Priced Mp: "..value
+end
+
+-- Dissect: Bid Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_num_priced_mp, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price = {}
+
+-- Size: Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.size = 8
+
+-- Display: Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.display = function(value)
+  return "Bid Price: "..value
+end
+
+-- Translate: Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bid Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_4 = {}
+
+-- Size: Bid Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_4.size = 4
+
+-- Display: Bid Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_4.display = function(value)
+  return "Bid Size Unsigned Integer 4: "..value
+end
+
+-- Dissect: Bid Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_4.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_4.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_4.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_size_unsigned_integer_4, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bid Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8 = {}
+
+-- Size: Bid Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.size = 8
+
+-- Display: Bid Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.display = function(value)
+  return "Bid Size Unsigned Integer 8: "..value
+end
+
+-- Translate: Bid Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.translate = function(raw)
+  return raw:tonumber()/100000000
+end
+
+-- Dissect: Bid Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_size_unsigned_integer_8, range, value, display)
+
+  return offset + length, value
+end
+
+-- Bid Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_time_milli = {}
+
+-- Size: Bid Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_time_milli.size = 8
+
+-- Dissect: Bid Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_time_milli.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_time_milli.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_time_milli
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Channel Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num = {}
+
+-- Size: Channel Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size = 4
+
+-- Display: Channel Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.display = function(value)
+  return "Channel Seq Num: "..value
+end
+
+-- Dissect: Channel Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.channel_seq_num, range, value, display)
+
+  return offset + length, value
+end
+
+-- Fractional Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price = {}
+
+-- Size: Fractional Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.size = 8
+
+-- Display: Fractional Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.display = function(value)
+  return "Fractional Ask Price: "..value
+end
+
+-- Translate: Fractional Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.translate = function(raw)
+  return raw:tonumber()/100000000
+end
+
+-- Dissect: Fractional Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_ask_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Fractional Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price = {}
+
+-- Size: Fractional Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.size = 8
+
+-- Display: Fractional Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.display = function(value)
+  return "Fractional Bid Price: "..value
+end
+
+-- Translate: Fractional Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.translate = function(raw)
+  return raw:tonumber()/100000000
+end
+
+-- Dissect: Fractional Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_bid_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Fractional Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price = {}
+
+-- Size: Fractional Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.size = 8
+
+-- Display: Fractional Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.display = function(value)
+  return "Fractional Price: "..value
+end
+
+-- Translate: Fractional Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.translate = function(raw)
+  return raw:tonumber()/100000000
+end
+
+-- Dissect: Fractional Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Inside Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action = {}
+
+-- Size: Inside Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.size = 1
+
+-- Display: Inside Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.labels = {
+  [2] = "Inside Action: Add (2)",
+  [3] = "Inside Action: Delete (3)",
+  [4] = "Inside Action: Spin (4)",
+}
+
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.display = function(value)
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.labels[value] or "Inside Action: Unknown("..value..")"
+end
+
+-- Dissect: Inside Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_action, range, value, display)
+
+  return offset + length, value
+end
+
+-- Inside Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id = {}
+
+-- Size: Inside Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.size = 4
+
+-- Display: Inside Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.display = function(value)
+  return "Inside Id: "..value
+end
+
+-- Dissect: Inside Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Inside Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_time_milli = {}
+
+-- Size: Inside Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_time_milli.size = 8
+
+-- Dissect: Inside Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_time_milli.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_time_milli.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_time_milli
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Last Update Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.last_update_milli = {}
+
+-- Size: Last Update Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.last_update_milli.size = 8
+
+-- Dissect: Last Update Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.last_update_milli.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.last_update_milli.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.last_update_milli
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.last_update_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Market Close
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close = {}
+
+-- Size: Market Close
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close.size = 8
+
+-- Dissect: Market Close
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Market Close Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_time_milli = {}
+
+-- Size: Market Close Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_time_milli.size = 8
+
+-- Dissect: Market Close Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_time_milli.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_time_milli.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close_time_milli
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Market Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_msg_ct = {}
+
+-- Size: Market Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_msg_ct.size = 4
+
+-- Display: Market Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_msg_ct.display = function(value)
+  return "Market Msg Ct: "..value
+end
+
+-- Dissect: Market Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_msg_ct.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_msg_ct.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_msg_ct.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_msg_ct, range, value, display)
+
+  return offset + length, value
+end
+
+-- Market Open
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open = {}
+
+-- Size: Market Open
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open.size = 8
+
+-- Dissect: Market Open
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_open
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_open_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Message Count
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_count = {}
+
+-- Size: Message Count
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_count.size = 1
+
+-- Display: Message Count
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_count.display = function(value)
+  return "Message Count: "..value
+end
+
+-- Dissect: Message Count
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_count.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_count.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_count.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_count, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_size = {}
+
+-- Size: Message Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_size.size = 2
+
+-- Display: Message Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_size.display = function(value)
+  return "Message Size: "..value
+end
+
+-- Dissect: Message Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_size.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_size.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type = {}
+
+-- Size: Message Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.size = 1
+
+-- Display: Message Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.labels = {
+  [11] = "Message Type: Start Of Spin Message (11)",
+  [12] = "Message Type: End Of Spin Message (12)",
+  [13] = "Message Type: Market Open Message (13)",
+  [14] = "Message Type: Market Close Message (14)",
+  [9] = "Message Type: Security Message (9)",
+  [3] = "Message Type: Inside Message (3)",
+  [4] = "Message Type: Inside Update Message (4)",
+  [21] = "Message Type: Fractional Inside Message (21)",
+  [22] = "Message Type: Fractional Inside Update Message (22)",
+  [23] = "Message Type: Fractional Security Message (23)",
+}
+
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.display = function(value)
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.labels[value] or "Message Type: Unknown("..value..")"
+end
+
+-- Dissect: Message Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Min Notional Value
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_notional_value = {}
+
+-- Size: Min Notional Value
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_notional_value.size = 4
+
+-- Display: Min Notional Value
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_notional_value.display = function(value)
+  return "Min Notional Value: "..value
+end
+
+-- Dissect: Min Notional Value
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_notional_value.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_notional_value.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_notional_value.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.min_notional_value, range, value, display)
+
+  return offset + length, value
+end
+
+-- Min Quote Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_quote_size = {}
+
+-- Size: Min Quote Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_quote_size.size = 4
+
+-- Display: Min Quote Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_quote_size.display = function(value)
+  return "Min Quote Size: "..value
+end
+
+-- Dissect: Min Quote Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_quote_size.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_quote_size.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_quote_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.min_quote_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp = {}
+
+-- Size: Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.size = 1
+
+-- Display: Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.display = function(value)
+  return "Num Priced Mp: "..value
+end
+
+-- Dissect: Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.num_priced_mp, range, value, display)
+
+  return offset + length, value
+end
+
+-- Packet Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_milli = {}
+
+-- Size: Packet Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_milli.size = 4
+
+-- Display: Packet Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_milli.display = function(value, buffer, offset, packet, parent)
+  -- Raw display mode
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 0 then
+    return "Packet Milli: "..value
+  end
+
+  -- Parse milliseconds since midnight
+  local seconds = math.floor(value / 1000)
+  local milliseconds = value % 1000
+
+  -- Full datetime mode (the day the frame that carried it settled on)
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format >= 2 and packet then
+    local capture_time = type(packet.abs_ts) == "number" and packet.abs_ts or packet.abs_ts:tonumber()
+
+    -- A frame a file handler read states no instant and reads as the epoch
+    if capture_time >= 86400 then
+      -- The venue's midnight: the frame's instant less the time of day it states
+      local settled = math.floor((capture_time - seconds) / 900 + 0.5) * 900
+
+      -- The zone's own date and clock, in the zone it keeps
+      if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 4 then
+        local day = math.floor(settled / 86400 + 0.5) * 86400
+
+        return "Packet Milli: "..os.date("!%Y-%m-%d %H:%M:%S.", day + seconds)..string.format("%03d", milliseconds).." America/New York"
+      end
+
+      local format = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 and "!%Y-%m-%d %H:%M:%S." or "%Y-%m-%d %H:%M:%S."
+      return "Packet Milli: "..os.date(format, settled + seconds)..string.format("%03d", milliseconds)
+    end
+  end
+
+  -- Time of day mode
+  return "Packet Milli: "..os.date("!%H:%M:%S.", seconds)..string.format("%03d", milliseconds)
+end
+
+-- Dissect: Packet Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_milli.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_milli.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_milli.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet_milli, range, value, display)
+
+  return offset + length, value
+end
+
+-- Packet Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_size = {}
+
+-- Size: Packet Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_size.size = 2
+
+-- Display: Packet Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_size.display = function(value)
+  return "Packet Size: "..value
+end
+
+-- Dissect: Packet Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_size.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_size.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_size.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet_size, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price = {}
+
+-- Size: Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.size = 8
+
+-- Display: Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.display = function(value)
+  return "Price: "..value
+end
+
+-- Translate: Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Reporting Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status = {}
+
+-- Size: Reporting Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.size = 1
+
+-- Display: Reporting Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.labels = {
+  ["A"] = "Reporting Status: Alternative Reporting (A)",
+  ["B"] = "Reporting Status: Bank Thrift (B)",
+  ["C"] = "Reporting Status: Sec Reporting Reg Cf (C)",
+  ["F"] = "Reporting Status: Sec Reporting (F)",
+  ["G"] = "Reporting Status: International Reporting (G)",
+  ["I"] = "Reporting Status: Insurance Company (I)",
+  ["N"] = "Reporting Status: No Reporting (N)",
+  ["O"] = "Reporting Status: Other Reporting (O)",
+  ["R"] = "Reporting Status: Finra Reporting (R)",
+  ["V"] = "Reporting Status: Sec Investment Company (V)",
+  ["W"] = "Reporting Status: Sec Reporting Reg A (W)",
+}
+
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.display = function(value)
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.labels[value] or "Reporting Status: Unknown("..value..")"
+end
+
+-- Dissect: Reporting Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.size
+  local range = buffer(offset, length)
+  local value = range:string(ENC_UTF_8)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.reporting_status, range, value, display)
+
+  return offset + length, value
+end
+
+-- Security Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action = {}
+
+-- Size: Security Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.size = 1
+
+-- Display: Security Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.labels = {
+  [1] = "Security Action: Update (1)",
+  [2] = "Security Action: Add (2)",
+  [3] = "Security Action: Delete (3)",
+  [4] = "Security Action: Spin (4)",
+}
+
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.display = function(value)
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.labels[value] or "Security Action: Unknown("..value..")"
+end
+
+-- Dissect: Security Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_action, range, value, display)
+
+  return offset + length, value
+end
+
+-- Security Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id = {}
+
+-- Size: Security Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.size = 4
+
+-- Display: Security Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.display = function(value)
+  return "Security Id: "..value
+end
+
+-- Dissect: Security Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Security Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status = {}
+
+-- Size: Security Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.size = 1
+
+-- Display: Security Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.labels = {
+  ["A"] = "Security Status: Active (A)",
+  ["Q"] = "Security Status: Quote Only (Q)",
+  ["S"] = "Security Status: Suspended (S)",
+  ["H"] = "Security Status: Halted (H)",
+  ["I"] = "Security Status: Internal Halt (I)",
+  ["R"] = "Security Status: Revoked (R)",
+  ["D"] = "Security Status: Deleted (D)",
+}
+
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.display = function(value)
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.labels[value] or "Security Status: Unknown("..value..")"
+end
+
+-- Dissect: Security Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.size
+  local range = buffer(offset, length)
+  local value = range:string(ENC_UTF_8)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_status, range, value, display)
+
+  return offset + length, value
+end
+
+-- Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.seq_num = {}
+
+-- Size: Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.seq_num.size = 4
+
+-- Display: Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.seq_num.display = function(value)
+  return "Seq Num: "..value
+end
+
+-- Dissect: Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.seq_num.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.seq_num.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.seq_num.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.seq_num, range, value, display)
+
+  return offset + length, value
+end
+
+-- Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_4 = {}
+
+-- Size: Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_4.size = 4
+
+-- Display: Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_4.display = function(value)
+  return "Size Unsigned Integer 4: "..value
+end
+
+-- Dissect: Size Unsigned Integer 4
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_4.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_4.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_4.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.size_unsigned_integer_4, range, value, display)
+
+  return offset + length, value
+end
+
+-- Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8 = {}
+
+-- Size: Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.size = 8
+
+-- Display: Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.display = function(value)
+  return "Size Unsigned Integer 8: "..value
+end
+
+-- Translate: Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.translate = function(raw)
+  return raw:tonumber()/100000000
+end
+
+-- Dissect: Size Unsigned Integer 8
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.translate(raw)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.size_unsigned_integer_8, range, value, display)
+
+  return offset + length, value
+end
+
+-- Spin End Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_end_time_milli = {}
+
+-- Size: Spin End Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_end_time_milli.size = 8
+
+-- Dissect: Spin End Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_end_time_milli.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_end_time_milli.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_end_time_milli
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_end_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Spin Last Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num = {}
+
+-- Size: Spin Last Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.size = 4
+
+-- Display: Spin Last Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.display = function(value)
+  return "Spin Last Seq Num: "..value
+end
+
+-- Dissect: Spin Last Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_last_seq_num, range, value, display)
+
+  return offset + length, value
+end
+
+-- Spin Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_msg_ct = {}
+
+-- Size: Spin Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_msg_ct.size = 4
+
+-- Display: Spin Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_msg_ct.display = function(value)
+  return "Spin Msg Ct: "..value
+end
+
+-- Dissect: Spin Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_msg_ct.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_msg_ct.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_msg_ct.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_msg_ct, range, value, display)
+
+  return offset + length, value
+end
+
+-- Spin Start Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_start_time_milli = {}
+
+-- Size: Spin Start Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_start_time_milli.size = 8
+
+-- Dissect: Spin Start Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_start_time_milli.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_start_time_milli.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_start_time_milli
+  if otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_start_time_milli_utc end
+
+  local seconds = (value / UInt64(1000)):tonumber()
+  local nanos = (value % UInt64(1000)):tonumber() * 1000000
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Spin Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type = {}
+
+-- Size: Spin Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.size = 1
+
+-- Display: Spin Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.labels = {
+  [1] = "Spin Type: Reference (1)",
+  [2] = "Spin Type: Market Data (2)",
+  [3] = "Spin Type: Opening (3)",
+}
+
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.display = function(value)
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.labels[value] or "Spin Type: Unknown("..value..")"
+end
+
+-- Dissect: Spin Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.spin_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Symbol
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol = {}
+
+-- Size: Symbol
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.size = 10
+
+-- Display: Symbol
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.display = function(value)
+  return "Symbol: "..value
+end
+
+-- Dissect: Symbol
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.size
+  local range = buffer(offset, length)
+  local value = range:string(ENC_UTF_8)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-- Tier
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier = {}
+
+-- Size: Tier
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.size = 1
+
+-- Display: Tier
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.labels = {
+  [0] = "Tier: No Tier (0)",
+  [1] = "Tier: Otcqxus Premier (1)",
+  [2] = "Tier: Otcqxus (2)",
+  [5] = "Tier: Otcqx International Premier (5)",
+  [6] = "Tier: Otcqx International (6)",
+  [10] = "Tier: Otcqb (10)",
+  [11] = "Tier: Otcbb Only (11)",
+  [20] = "Tier: Pink Current (20)",
+  [21] = "Tier: Pink Limited (21)",
+  [22] = "Tier: Pink No Information (22)",
+  [30] = "Tier: Grey Market (30)",
+  [40] = "Tier: Expert Market (40)",
+  [50] = "Tier: Otc Bonds (50)",
+}
+
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.display = function(value)
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.labels[value] or "Tier: Unknown("..value..")"
+end
+
+-- Dissect: Tier
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.dissect = function(buffer, offset, packet, parent)
+  local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.tier, range, value, display)
+
+  return offset + length, value
+end
+
+
+-----------------------------------------------------------------------
+-- Dissect OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13
+-----------------------------------------------------------------------
+
+-- Security Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags = {}
+
+-- Size: Security Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.size = 1
+
+-- Display: Security Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Proprietary Quote Eligible flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Proprietary Quote Eligible"
+  end
+  -- Is Caveat Emptor Warning flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Caveat Emptor Warning"
+  end
+  -- Is Qualified Institutional Buyers Only flag set?
+  if bit.band(value, 0x04) ~= 0 then
+    flags[#flags + 1] = "Qualified Institutional Buyers Only"
+  end
+  -- Is Unsolicited Only flag set?
+  if bit.band(value, 0x08) ~= 0 then
+    flags[#flags + 1] = "Unsolicited Only"
+  end
+  -- Is Multiplier Flag flag set?
+  if bit.band(value, 0x10) ~= 0 then
+    flags[#flags + 1] = "Multiplier Flag"
+  end
+  -- Is Otc Link Ecn Eligible flag set?
+  if bit.band(value, 0x20) ~= 0 then
+    flags[#flags + 1] = "Otc Link Ecn Eligible"
+  end
+  -- Is Otc Link Messaging Disabled flag set?
+  if bit.band(value, 0x40) ~= 0 then
+    flags[#flags + 1] = "Otc Link Messaging Disabled"
+  end
+  -- Is Saturation Eligible flag set?
+  if bit.band(value, 0x80) ~= 0 then
+    flags[#flags + 1] = "Saturation Eligible"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Security Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.bits = function(range, value, packet, parent)
+
+  -- Proprietary Quote Eligible: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.proprietary_quote_eligible, range, value)
+
+  -- Caveat Emptor Warning: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.caveat_emptor_warning, range, value)
+
+  -- Qualified Institutional Buyers Only: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.qualified_institutional_buyers_only, range, value)
+
+  -- Unsolicited Only: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.unsolicited_only, range, value)
+
+  -- Multiplier Flag: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.multiplier_flag, range, value)
+
+  -- Otc Link Ecn Eligible: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.otc_link_ecn_eligible, range, value)
+
+  -- Otc Link Messaging Disabled: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.otc_link_messaging_disabled, range, value)
+
+  -- Saturation Eligible: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.saturation_eligible, range, value)
+end
+
+-- Dissect: Security Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.dissect = function(buffer, offset, packet, parent)
+  local size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.display(range, value, packet, parent)
+  local element = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_flags, range, display)
+
+  if show.structs then
+    otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Fractional Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message = {}
+
+-- Size: Fractional Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.last_update_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_notional_value.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_quote_size.size
+
+-- Display: Fractional Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Fractional Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Symbol: UTF-8
+  index, symbol = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.dissect(buffer, index, packet, parent)
+
+  -- Last Update Milli: Unsigned Integer
+  index, last_update_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.last_update_milli.dissect(buffer, index, packet, parent)
+
+  -- Security Action: Unsigned Integer
+  index, security_action = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.dissect(buffer, index, packet, parent)
+
+  -- Asset Class: Unsigned Integer
+  index, asset_class = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.dissect(buffer, index, packet, parent)
+
+  -- Security Id: Unsigned Integer
+  index, security_id = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.dissect(buffer, index, packet, parent)
+
+  -- Security Flags: Struct of 8 fields
+  index, security_flags = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.dissect(buffer, index, packet, parent)
+
+  -- Tier: Unsigned Integer
+  index, tier = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.dissect(buffer, index, packet, parent)
+
+  -- Reporting Status: UTF-8
+  index, reporting_status = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.dissect(buffer, index, packet, parent)
+
+  -- Security Status: UTF-8
+  index, security_status = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.dissect(buffer, index, packet, parent)
+
+  -- Min Notional Value: Unsigned Integer
+  index, min_notional_value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_notional_value.dissect(buffer, index, packet, parent)
+
+  -- Min Quote Size: Unsigned Integer
+  index, min_quote_size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.min_quote_size.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Fractional Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_security_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Quote Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags = {}
+
+-- Size: Quote Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.size = 1
+
+-- Display: Quote Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Update Side flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Update Side"
+  end
+  -- Is State flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "State"
+  end
+  -- Is Ask Priced flag set?
+  if bit.band(value, 0x08) ~= 0 then
+    flags[#flags + 1] = "Ask Priced"
+  end
+  -- Is Ask Size Overflow flag set?
+  if bit.band(value, 0x10) ~= 0 then
+    flags[#flags + 1] = "Ask Size Overflow"
+  end
+  -- Is Bid Priced flag set?
+  if bit.band(value, 0x40) ~= 0 then
+    flags[#flags + 1] = "Bid Priced"
+  end
+  -- Is Bid Size Overflow flag set?
+  if bit.band(value, 0x80) ~= 0 then
+    flags[#flags + 1] = "Bid Size Overflow"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Quote Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.bits = function(range, value, packet, parent)
+
+  -- Update Side: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.update_side, range, value)
+
+  -- State: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.state, range, value)
+
+  -- Reserved 1: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.reserved_1, range, value)
+
+  -- Ask Priced: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_priced, range, value)
+
+  -- Ask Size Overflow: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.ask_size_overflow, range, value)
+
+  -- Second Reserved 1: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.second_reserved_1, range, value)
+
+  -- Bid Priced: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_priced, range, value)
+
+  -- Bid Size Overflow: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.bid_size_overflow, range, value)
+end
+
+-- Dissect: Quote Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.dissect = function(buffer, offset, packet, parent)
+  local size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.display(range, value, packet, parent)
+  local element = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.quote_flags, range, display)
+
+  if show.structs then
+    otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Fractional Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message = {}
+
+-- Size: Fractional Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.size
+
+-- Display: Fractional Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Fractional Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Inside Id: Unsigned Integer
+  index, inside_id = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.dissect(buffer, index, packet, parent)
+
+  -- Quote Flags: Struct of 8 fields
+  index, quote_flags = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.dissect(buffer, index, packet, parent)
+
+  -- Fractional Price: Unsigned Integer
+  index, fractional_price = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_price.dissect(buffer, index, packet, parent)
+
+  -- Size Unsigned Integer 8: Unsigned Integer
+  index, size_unsigned_integer_8 = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_8.dissect(buffer, index, packet, parent)
+
+  -- Inside Time Milli: Unsigned Integer
+  index, inside_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Num Priced Mp: Unsigned Integer
+  index, num_priced_mp = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Fractional Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_inside_update_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Fractional Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message = {}
+
+-- Size: Fractional Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.size
+
+-- Display: Fractional Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Fractional Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Inside Id: Unsigned Integer
+  index, inside_id = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.dissect(buffer, index, packet, parent)
+
+  -- Inside Action: Unsigned Integer
+  index, inside_action = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.dissect(buffer, index, packet, parent)
+
+  -- Quote Flags: Struct of 8 fields
+  index, quote_flags = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.dissect(buffer, index, packet, parent)
+
+  -- Security Id: Unsigned Integer
+  index, security_id = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.dissect(buffer, index, packet, parent)
+
+  -- Fractional Ask Price: Unsigned Integer
+  index, fractional_ask_price = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_ask_price.dissect(buffer, index, packet, parent)
+
+  -- Ask Size Unsigned Integer 8: Unsigned Integer
+  index, ask_size_unsigned_integer_8 = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_8.dissect(buffer, index, packet, parent)
+
+  -- Ask Time Milli: Unsigned Integer
+  index, ask_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Fractional Bid Price: Unsigned Integer
+  index, fractional_bid_price = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_bid_price.dissect(buffer, index, packet, parent)
+
+  -- Bid Size Unsigned Integer 8: Unsigned Integer
+  index, bid_size_unsigned_integer_8 = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_8.dissect(buffer, index, packet, parent)
+
+  -- Bid Time Milli: Unsigned Integer
+  index, bid_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Ask Num Priced Mp: Unsigned Integer
+  index, ask_num_priced_mp = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.dissect(buffer, index, packet, parent)
+
+  -- Bid Num Priced Mp: Unsigned Integer
+  index, bid_num_priced_mp = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Fractional Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.fractional_inside_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message = {}
+
+-- Size: Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_4.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.size
+
+-- Display: Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Inside Id: Unsigned Integer
+  index, inside_id = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.dissect(buffer, index, packet, parent)
+
+  -- Quote Flags: Struct of 8 fields
+  index, quote_flags = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.dissect(buffer, index, packet, parent)
+
+  -- Price: Unsigned Integer
+  index, price = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.price.dissect(buffer, index, packet, parent)
+
+  -- Size Unsigned Integer 4: Unsigned Integer
+  index, size_unsigned_integer_4 = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.size_unsigned_integer_4.dissect(buffer, index, packet, parent)
+
+  -- Inside Time Milli: Unsigned Integer
+  index, inside_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Num Priced Mp: Unsigned Integer
+  index, num_priced_mp = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.num_priced_mp.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Inside Update Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_update_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message = {}
+
+-- Size: Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_4.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_4.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.size
+
+-- Display: Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Inside Id: Unsigned Integer
+  index, inside_id = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_id.dissect(buffer, index, packet, parent)
+
+  -- Inside Action: Unsigned Integer
+  index, inside_action = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_action.dissect(buffer, index, packet, parent)
+
+  -- Quote Flags: Struct of 8 fields
+  index, quote_flags = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.quote_flags.dissect(buffer, index, packet, parent)
+
+  -- Security Id: Unsigned Integer
+  index, security_id = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.dissect(buffer, index, packet, parent)
+
+  -- Ask Price: Unsigned Integer
+  index, ask_price = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_price.dissect(buffer, index, packet, parent)
+
+  -- Ask Size Unsigned Integer 4: Unsigned Integer
+  index, ask_size_unsigned_integer_4 = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_size_unsigned_integer_4.dissect(buffer, index, packet, parent)
+
+  -- Ask Time Milli: Unsigned Integer
+  index, ask_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Bid Price: Unsigned Integer
+  index, bid_price = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_price.dissect(buffer, index, packet, parent)
+
+  -- Bid Size Unsigned Integer 4: Unsigned Integer
+  index, bid_size_unsigned_integer_4 = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_size_unsigned_integer_4.dissect(buffer, index, packet, parent)
+
+  -- Bid Time Milli: Unsigned Integer
+  index, bid_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Ask Num Priced Mp: Unsigned Integer
+  index, ask_num_priced_mp = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.ask_num_priced_mp.dissect(buffer, index, packet, parent)
+
+  -- Bid Num Priced Mp: Unsigned Integer
+  index, bid_num_priced_mp = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.bid_num_priced_mp.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Inside Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.inside_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message = {}
+
+-- Size: Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.last_update_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.size
+
+-- Display: Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Symbol: UTF-8
+  index, symbol = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.symbol.dissect(buffer, index, packet, parent)
+
+  -- Last Update Milli: Unsigned Integer
+  index, last_update_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.last_update_milli.dissect(buffer, index, packet, parent)
+
+  -- Security Action: Unsigned Integer
+  index, security_action = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_action.dissect(buffer, index, packet, parent)
+
+  -- Asset Class: Unsigned Integer
+  index, asset_class = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.asset_class.dissect(buffer, index, packet, parent)
+
+  -- Security Id: Unsigned Integer
+  index, security_id = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_id.dissect(buffer, index, packet, parent)
+
+  -- Security Flags: Struct of 8 fields
+  index, security_flags = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_flags.dissect(buffer, index, packet, parent)
+
+  -- Tier: Unsigned Integer
+  index, tier = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.tier.dissect(buffer, index, packet, parent)
+
+  -- Reporting Status: UTF-8
+  index, reporting_status = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.reporting_status.dissect(buffer, index, packet, parent)
+
+  -- Security Status: UTF-8
+  index, security_status = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_status.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Security Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.security_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Close Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message = {}
+
+-- Size: Market Close Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_msg_ct.size
+
+-- Display: Market Close Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Close Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Market Close Time Milli: Unsigned Integer
+  index, market_close_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Market Msg Ct: Unsigned Integer
+  index, market_msg_ct = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_msg_ct.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Close Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_close_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Open Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message = {}
+
+-- Size: Market Open Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close.size
+
+-- Display: Market Open Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Open Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Market Open: Unsigned Integer
+  index, market_open = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open.dissect(buffer, index, packet, parent)
+
+  -- Market Close: Unsigned Integer
+  index, market_close = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Open Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.market_open_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- End Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message = {}
+
+-- Size: End Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_msg_ct.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_end_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.size
+
+-- Display: End Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: End Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Spin Type: Unsigned Byte
+  index, spin_type = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.dissect(buffer, index, packet, parent)
+
+  -- Spin Msg Ct: Unsigned Integer
+  index, spin_msg_ct = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_msg_ct.dissect(buffer, index, packet, parent)
+
+  -- Spin End Time Milli: Unsigned Integer
+  index, spin_end_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_end_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Spin Last Seq Num: Unsigned Integer
+  index, spin_last_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: End Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.end_of_spin_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Start Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message = {}
+
+-- Size: Start Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_start_time_milli.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.size
+
+-- Display: Start Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Start Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Channel Seq Num: Unsigned Integer
+  index, channel_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.channel_seq_num.dissect(buffer, index, packet, parent)
+
+  -- Spin Type: Unsigned Byte
+  index, spin_type = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_type.dissect(buffer, index, packet, parent)
+
+  -- Spin Start Time Milli: Unsigned Integer
+  index, spin_start_time_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_start_time_milli.dissect(buffer, index, packet, parent)
+
+  -- Spin Last Seq Num: Unsigned Integer
+  index, spin_last_seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.spin_last_seq_num.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Start Of Spin Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.start_of_spin_message, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Payload
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.payload = {}
+
+-- Dispatch: Payload
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.payload.dispatch = {
+  [11] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.start_of_spin_message.dissect,
+  [12] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.end_of_spin_message.dissect,
+  [13] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_open_message.dissect,
+  [14] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.market_close_message.dissect,
+  [9] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.security_message.dissect,
+  [3] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_message.dissect,
+  [4] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.inside_update_message.dissect,
+  [21] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_message.dissect,
+  [22] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_inside_update_message.dissect,
+  [23] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fractional_security_message.dissect,
+}
+
+-- Dissect: Payload
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.payload.dissect = function(buffer, offset, packet, parent, message_type)
+  local dissect = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.payload.dispatch[message_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Message Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header = {}
+
+-- Size: Message Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_size.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.size
+
+-- Display: Message Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Size: 2 Byte Unsigned Fixed Width Integer
+  index, message_size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_size.dissect(buffer, index, packet, parent)
+
+  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  index, message_type = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_type.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Message Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_header, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message = {}
+
+-- Read runtime size of: Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.size = function(buffer, offset)
+  local index = offset
+
+  -- Dependency element: Message Size
+  local message_size = buffer(offset, 2):uint()
+
+  return message_size
+end
+
+-- Display: Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.fields = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local index = offset
+
+  -- Implicit Message Index
+  if message_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_index, message_index)
+    iteration:set_generated()
+  end
+
+  -- Implicit Message Sequence Number
+  if message_index ~= nil and show.sequences and otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_sequence ~= nil then
+    local sequence = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message_sequence_number, UInt64.new(otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_sequence))
+    sequence:set_generated()
+  end
+
+  -- Message Header: Struct of 2 fields
+  index, message_header = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Message Type
+  local message_type = buffer(index - 1, 1):uint()
+
+  -- Payload: Runtime Type with 10 branches
+  index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.payload.dissect(buffer, index, packet, parent, message_type)
+
+  return index
+end
+
+-- Dissect: Message
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.dissect = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local size_of_message = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.size(buffer, offset)
+  local index = offset + size_of_message
+
+  -- Optionally add group/struct element to protocol tree
+  if show.structs then
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.message, buffer(offset, 0))
+    local current = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
+    parent:set_len(size_of_message)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.display(buffer, packet, parent)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.fields(buffer, offset, packet, parent, size_of_message, message_index)
+
+    return index
+  end
+end
+
+-- Heartbeat Packet
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.heartbeat_packet = {}
+
+-- Display: Heartbeat Packet
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.heartbeat_packet.display = function(packet, parent, length)
+  return "Heartbeat Packet"
+end
+
+
+-- Dissect: Heartbeat Packet
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.heartbeat_packet.dissect = function(buffer, offset, packet, parent)
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.heartbeat_packet.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Message Block
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_block = {}
+
+-- Dispatch: Message Block
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_block.dispatch = {
+  [1] = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.heartbeat_packet.dissect,
+}
+
+-- Dissect: Message Block
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_block.dissect = function(buffer, offset, packet, parent, packet_flag)
+  local dissect = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_block.dispatch[bit.band(packet_flag, 0x01)]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  -- Repeating: Message
+  for message_index = 1, message_count do
+
+    -- Dependency element: Message Size
+    local message_size = buffer(offset, 2):uint()
+
+    -- Message: Struct of 2 fields
+    offset = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message.dissect(buffer, offset, packet, parent, size_of_message, message_index)
+  end
+end
+
+-- Packet Flag
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag = {}
+
+-- Size: Packet Flag
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.size = 1
+
+-- Display: Packet Flag
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Heartbeat flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Heartbeat"
+  end
+  -- Is Seq Num Reset flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Seq Num Reset"
+  end
+  -- Is Replay flag set?
+  if bit.band(value, 0x40) ~= 0 then
+    flags[#flags + 1] = "Replay"
+  end
+  -- Is Test flag set?
+  if bit.band(value, 0x80) ~= 0 then
+    flags[#flags + 1] = "Test"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Packet Flag
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.bits = function(range, value, packet, parent)
+
+  -- Heartbeat: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.heartbeat, range, value)
+
+  -- Seq Num Reset: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.seq_num_reset, range, value)
+
+  -- Reserved 4: 4 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.reserved_4, range, value)
+
+  -- Replay: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.replay, range, value)
+
+  -- Test: 1 Bit
+  parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.test, range, value)
+end
+
+-- Dissect: Packet Flag
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.dissect = function(buffer, offset, packet, parent)
+  local size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.display(range, value, packet, parent)
+  local element = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet_flag, range, display)
+
+  if show.structs then
+    otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Packet Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header = {}
+
+-- Size: Packet Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.size =
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_size.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.seq_num.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_count.size + 
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_milli.size
+
+-- Display: Packet Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Packet Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Packet Size: 2 Byte Unsigned Fixed Width Integer
+  index, packet_size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_size.dissect(buffer, index, packet, parent)
+
+  -- Seq Num: 4 Byte Unsigned Fixed Width Integer
+  index, seq_num = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.seq_num.dissect(buffer, index, packet, parent)
+
+  -- Packet Flag: Struct of 5 fields
+  index, packet_flag = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_flag.dissect(buffer, index, packet, parent)
+
+  -- Message Count: 1 Byte Unsigned Fixed Width Integer
+  index, message_count = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_count.dissect(buffer, index, packet, parent)
+
+  -- Packet Milli: 4 Byte Unsigned Fixed Width Integer
+  index, packet_milli = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_milli.dissect(buffer, index, packet, parent)
+
+  -- Sequence base for the packet's messages
+  otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_sequence = seq_num
+
+  return index
+end
+
+-- Dissect: Packet Header
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.fields.packet_header, buffer(offset, 0))
+    local index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Packet
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet = {}
+
+-- Verify required size of Udp packet
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet.requiredsize = function(buffer)
+  return buffer:len() >= otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.size
+end
+
+-- Dissect Packet
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet.dissect = function(buffer, packet, parent)
+  local index = 0
+
+  -- Packet Header: Struct of 5 fields
+  index, packet_header = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet_header.dissect(buffer, index, packet, parent)
+
+  -- Message Block: Runtime Type with 2 branches
+  index = otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.message_block.dissect(buffer, index, packet, parent, packet_flag)
+
+  return index
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Dissector and Components
+-----------------------------------------------------------------------
+
+-- Initialize Dissector
+function omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.init()
+end
+
+-- Dissector for OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13
+function omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.dissector(buffer, packet, parent)
+  -- Set protocol name
+  packet.cols.protocol = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.name
+
+  -- Dissect protocol
+  local protocol = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13, buffer(), omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.description, "("..buffer:len().." Bytes)")
+  return otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet.dissect(buffer, packet, protocol)
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Heuristics
+-----------------------------------------------------------------------
+
+-- Dissector Heuristic for OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 (Udp)
+local function omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13_udp_heuristic(buffer, packet, parent)
+  -- Verify packet length
+  if not otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.packet.requiredsize(buffer) then return false end
+
+  -- Protocol is valid, set conversation and dissect this packet
+  packet.conversation = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13
+  omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13.dissector(buffer, packet, parent)
+
+  return true
+end
+
+-- Register Heuristic for OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13
+omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13:register_heuristic("udp", omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13_udp_heuristic)
+
+-- Register OtcMarkets LinkAts QuoteInsideGlobalOtc Link 4.13 for Decode As
+local udp_table = DissectorTable.get("udp.port")
+udp_table:add_for_decode_as(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_13)
+
+-----------------------------------------------------------------------
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify. Enjoy.
+-----------------------------------------------------------------------
+--
+-- Protocol:
+--   Organization: OTC Markets Group
+--   Version: 4.13
+--   Date: Tuesday, September 22, 2026
+--   Specification: OTC Markets Multicast Data Feeds v4.13.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
+-----------------------------------------------------------------------

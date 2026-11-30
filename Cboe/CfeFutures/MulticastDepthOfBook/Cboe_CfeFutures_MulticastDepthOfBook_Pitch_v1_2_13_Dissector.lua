@@ -374,7 +374,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.close_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.close_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.close_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.close_price.display(value, buffer, offset, packet, parent)
 
@@ -617,7 +617,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.high_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.high_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.high_price.display(value, buffer, offset, packet, parent)
 
@@ -820,7 +820,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.low_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.low_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.low_price.display(value, buffer, offset, packet, parent)
 
@@ -849,7 +849,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.lower_price_limit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.lower_price_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.lower_price_limit.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.lower_price_limit.display(value, buffer, offset, packet, parent)
 
@@ -1134,7 +1134,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.open_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.open_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.open_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.open_price.display(value, buffer, offset, packet, parent)
 
@@ -1186,7 +1186,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_increment.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_increment.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_increment.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_increment.display(value, buffer, offset, packet, parent)
 
@@ -1215,7 +1215,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_long.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_long.display(value, buffer, offset, packet, parent)
 
@@ -1244,7 +1244,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_short.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.price_short.display(value, buffer, offset, packet, parent)
 
@@ -1434,7 +1434,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.settlement_price.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.settlement_price.display(value, buffer, offset, packet, parent)
 
@@ -1738,7 +1738,7 @@ end
 cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.upper_price_limit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.upper_price_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.upper_price_limit.translate(raw)
   local display = cboe_cfefutures_multicastdepthofbook_pitch_v1_2_13.upper_price_limit.display(value, buffer, offset, packet, parent)
 

@@ -404,7 +404,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.auction_only_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.auction_only_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.auction_only_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.auction_only_price.display(value, buffer, offset, packet, parent)
 
@@ -693,7 +693,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.composite_market_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.composite_market_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.composite_market_bid_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.composite_market_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -722,7 +722,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.composite_market_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.composite_market_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.composite_market_offer_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.composite_market_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -1163,7 +1163,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.indicative_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.indicative_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.indicative_price.display(value, buffer, offset, packet, parent)
 
@@ -1846,7 +1846,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_increment.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_increment.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_increment.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_increment.display(value, buffer, offset, packet, parent)
 
@@ -1875,7 +1875,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_level.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_level.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_level.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_level.display(value, buffer, offset, packet, parent)
 
@@ -1927,7 +1927,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_long.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_long.display(value, buffer, offset, packet, parent)
 
@@ -1956,7 +1956,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_short.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.price_short.display(value, buffer, offset, packet, parent)
 
@@ -2087,7 +2087,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.reference_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -2343,7 +2343,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.strike_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_01.strike_price.display(value, buffer, offset, packet, parent)
 

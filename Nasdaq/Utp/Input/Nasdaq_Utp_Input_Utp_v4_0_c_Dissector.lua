@@ -131,7 +131,7 @@ omi_nasdaq_utp_input_utp_v4_0_c.fields.trade_time = ProtoField.new("Trade Time",
 omi_nasdaq_utp_input_utp_v4_0_c.fields.trcond = ProtoField.new("Trcond", "nasdaq.utp.input.utp.v4.0.c.trcond", ftypes.STRING, nil, nil, nil, "Sale Condition (4-byte positional)")
 omi_nasdaq_utp_input_utp_v4_0_c.fields.tt_exempt = ProtoField.new("Tt Exempt", "nasdaq.utp.input.utp.v4.0.c.ttexempt", ftypes.STRING, nil, nil, nil, "Trade Through Exempt Flag")
 omi_nasdaq_utp_input_utp_v4_0_c.fields.username = ProtoField.new("Username", "nasdaq.utp.input.utp.v4.0.c.username", ftypes.STRING, nil, nil, nil, "The SoupBinTCP login username, padded on the right with spaces")
-omi_nasdaq_utp_input_utp_v4_0_c.fields.version = ProtoField.new("Version", "nasdaq.utp.input.utp.v4.0.c.version", ftypes.UINT8, nil, nil, nil, "UTP Participant Input protocol version")
+omi_nasdaq_utp_input_utp_v4_0_c.fields.version = ProtoField.new("Version", "nasdaq.utp.input.utp.v4.0.c.version", ftypes.STRING, nil, nil, nil, "UTP Participant Input protocol version, a one-byte alpha field (\"1\")")
 omi_nasdaq_utp_input_utp_v4_0_c.fields.volume = ProtoField.new("Volume", "nasdaq.utp.input.utp.v4.0.c.volume", ftypes.UINT32, nil, nil, nil, "Trade Volume")
 omi_nasdaq_utp_input_utp_v4_0_c.fields.volume_fractional = ProtoField.new("Volume Fractional", "nasdaq.utp.input.utp.v4.0.c.volumefractional", ftypes.DOUBLE, nil, nil, nil, "Trade Volume (implied 6 decimals)")
 omi_nasdaq_utp_input_utp_v4_0_c.fields.warning_code = ProtoField.new("Warning Code", "nasdaq.utp.input.utp.v4.0.c.warningcode", ftypes.UINT16, nil, nil, nil, "Warning Code (typically 101 for excess odd-lot levels)")
@@ -2884,7 +2884,7 @@ end
 nasdaq_utp_input_utp_v4_0_c.version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_c.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:string()
   local display = nasdaq_utp_input_utp_v4_0_c.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_c.fields.version, range, value, display)

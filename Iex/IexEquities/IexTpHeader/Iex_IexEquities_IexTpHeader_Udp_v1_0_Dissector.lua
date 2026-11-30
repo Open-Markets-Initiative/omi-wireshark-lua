@@ -16,7 +16,7 @@ local iex_iexequities_iextpheader_udp_v1_0 = {}
 
 -- Iex IexEquities IexTpHeader Udp 1.0 Fields
 omi_iex_iexequities_iextpheader_udp_v1_0.fields.channel_id = ProtoField.new("Channel Id", "iex.iexequities.iextpheader.udp.v1.0.channelid", ftypes.UINT32, nil, nil, nil, "Identifies the stream of bytes sequenced messages")
-omi_iex_iexequities_iextpheader_udp_v1_0.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.iextpheader.udp.v1.0.firstmessagesequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence of the first message in the segment")
+omi_iex_iexequities_iextpheader_udp_v1_0.fields.first_message_sequence_number = ProtoField.new("First Message Sequence Number", "iex.iexequities.iextpheader.udp.v1.0.firstmessagesequencenumber", ftypes.INT64, nil, nil, nil, "Sequence of the first message in the segment")
 omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_count = ProtoField.new("Message Count", "iex.iexequities.iextpheader.udp.v1.0.messagecount", ftypes.UINT16, nil, nil, nil, "Number of messages in the payload")
 omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_data = ProtoField.new("Message Data", "iex.iexequities.iextpheader.udp.v1.0.messagedata", ftypes.BYTES, nil, nil, nil, "Raw message bytes")
 omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_length = ProtoField.new("Message Length", "iex.iexequities.iextpheader.udp.v1.0.messagelength", ftypes.UINT16, nil, nil, nil, "Length of the message")
@@ -27,7 +27,7 @@ omi_iex_iexequities_iextpheader_udp_v1_0.fields.reserved = ProtoField.new("Reser
 omi_iex_iexequities_iextpheader_udp_v1_0.fields.send_time_utc = ProtoField.new("Send Time", "iex.iexequities.iextpheader.udp.v1.0.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Send time of segment")
 omi_iex_iexequities_iextpheader_udp_v1_0.fields.send_time = ProtoField.new("Send Time", "iex.iexequities.iextpheader.udp.v1.0.sendtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Send time of segment")
 omi_iex_iexequities_iextpheader_udp_v1_0.fields.session_id = ProtoField.new("Session Id", "iex.iexequities.iextpheader.udp.v1.0.sessionid", ftypes.UINT32, nil, nil, nil, "Identifies the session")
-omi_iex_iexequities_iextpheader_udp_v1_0.fields.stream_offset = ProtoField.new("Stream Offset", "iex.iexequities.iextpheader.udp.v1.0.streamoffset", ftypes.UINT64, nil, nil, nil, "Byte offset of the data stream")
+omi_iex_iexequities_iextpheader_udp_v1_0.fields.stream_offset = ProtoField.new("Stream Offset", "iex.iexequities.iextpheader.udp.v1.0.streamoffset", ftypes.INT64, nil, nil, nil, "Byte offset of the data stream")
 omi_iex_iexequities_iextpheader_udp_v1_0.fields.version = ProtoField.new("Version", "iex.iexequities.iextpheader.udp.v1.0.version", ftypes.UINT8, nil, nil, nil, "Version of transport specification")
 
 -- Iex IexEquities IexTpHeader Udp 1.0 Framing
@@ -137,7 +137,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.first_message_sequence_number, range, value, display)
@@ -364,7 +364,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.stream_offset.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.stream_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = range:le_int64()
   local display = iex_iexequities_iextpheader_udp_v1_0.stream_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.stream_offset, range, value, display)
@@ -605,10 +605,10 @@ iex_iexequities_iextpheader_udp_v1_0.iextp_header.fields = function(buffer, offs
   -- Message Count: 2 Byte Unsigned Fixed Width Integer
   index, message_count = iex_iexequities_iextpheader_udp_v1_0.message_count.dissect(buffer, index, packet, parent)
 
-  -- Stream Offset: 8 Byte Unsigned Fixed Width Integer
+  -- Stream Offset: 8 Byte Signed Fixed Width Integer
   index, stream_offset = iex_iexequities_iextpheader_udp_v1_0.stream_offset.dissect(buffer, index, packet, parent)
 
-  -- First Message Sequence Number: 8 Byte Unsigned Fixed Width Integer
+  -- First Message Sequence Number: 8 Byte Signed Fixed Width Integer
   index, first_message_sequence_number = iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.dissect(buffer, index, packet, parent)
 
   -- Send Time: 8 Byte Unsigned Fixed Width Integer

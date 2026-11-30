@@ -15,25 +15,31 @@ local bruceats_bruceequities_depthofbook_itch_v1_0 = {}
 -----------------------------------------------------------------------
 
 -- BruceAts BruceEquities DepthOfBook Itch 1.0 Fields
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.authenticity = ProtoField.new("Authenticity", "bruceats.bruceequities.depthofbook.itch.v1.0.authenticity", ftypes.STRING, nil, nil, nil, "Flags whether the issue is treated by the Bruce ATS as a live/production symbol or a test symbol")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.best_bid_price = ProtoField.new("Best Bid Price", "bruceats.bruceequities.depthofbook.itch.v1.0.bestbidprice", ftypes.DOUBLE, nil, nil, nil, "The current best bid price for the buy orders posted in the Bruce ATS")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.best_bid_size = ProtoField.new("Best Bid Size", "bruceats.bruceequities.depthofbook.itch.v1.0.bestbidsize", ftypes.UINT32, nil, nil, nil, "Aggregated number of shares available for buy orders posted on the Bruce ATS Best Bid Price")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.best_offer_price = ProtoField.new("Best Offer Price", "bruceats.bruceequities.depthofbook.itch.v1.0.bestofferprice", ftypes.DOUBLE, nil, nil, nil, "The current best offer price for the sell orders posted in the Bruce ATS")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.best_offer_size = ProtoField.new("Best Offer Size", "bruceats.bruceequities.depthofbook.itch.v1.0.bestoffersize", ftypes.UINT32, nil, nil, nil, "Aggregated number of shares available for sell orders posted on the Bruce ATS Best Offer Price")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.authenticity = ProtoField.new("Authenticity", "bruceats.bruceequities.depthofbook.itch.v1.0.authenticity", ftypes.STRING, nil, nil, nil, "Flags whether an issue is treated by Bruce ATS as a live/production symbol or a test symbol")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.buy_sell_indicator = ProtoField.new("Buy Sell Indicator", "bruceats.bruceequities.depthofbook.itch.v1.0.buysellindicator", ftypes.STRING, nil, nil, nil, "The type of order being added.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.cancelled_shares = ProtoField.new("Cancelled Shares", "bruceats.bruceequities.depthofbook.itch.v1.0.cancelledshares", ftypes.UINT32, nil, nil, nil, "The number of shares being removed from the order")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.event_code = ProtoField.new("Event Code", "bruceats.bruceequities.depthofbook.itch.v1.0.eventcode", ftypes.STRING, nil, nil, nil, "Denotes the type of event for which the message is being generated.")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.market_category = ProtoField.new("Market Category", "bruceats.bruceequities.depthofbook.itch.v1.0.marketcategory", ftypes.STRING, nil, nil, nil, "Indicates Listing market for the issue")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.executed_shares = ProtoField.new("Executed Shares", "bruceats.bruceequities.depthofbook.itch.v1.0.executedshares", ftypes.UINT32, nil, nil, nil, "The number of shares executed")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.market_category = ProtoField.new("Market Category", "bruceats.bruceequities.depthofbook.itch.v1.0.marketcategory", ftypes.STRING, nil, nil, nil, "Indicates Listing market or listing market tier for the issue")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.match_number = ProtoField.new("Match Number", "bruceats.bruceequities.depthofbook.itch.v1.0.matchnumber", ftypes.UINT64, nil, nil, nil, "The Bruce generated day unique Match Number of this execution.")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_count = ProtoField.new("Message Count", "bruceats.bruceequities.depthofbook.itch.v1.0.messagecount", ftypes.UINT16, nil, nil, nil, "Number of messages to follow this header")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_length = ProtoField.new("Message Length", "bruceats.bruceequities.depthofbook.itch.v1.0.messagelength", ftypes.UINT16, nil, nil, nil, "Length of data message not including this field")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_type = ProtoField.new("Message Type", "bruceats.bruceequities.depthofbook.itch.v1.0.messagetype", ftypes.STRING, nil, nil, nil, "Code identifying this message type")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_match_number = ProtoField.new("New Match Number", "bruceats.bruceequities.depthofbook.itch.v1.0.newmatchnumber", ftypes.UINT64, nil, nil, nil, "The Bruce match number assigned to the adjusted execution")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_order_reference_number = ProtoField.new("New Order Reference Number", "bruceats.bruceequities.depthofbook.itch.v1.0.neworderreferencenumber", ftypes.UINT64, nil, nil, nil, "The new reference number for this order at time of replacement")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_reference_number = ProtoField.new("Order Reference Number", "bruceats.bruceequities.depthofbook.itch.v1.0.orderreferencenumber", ftypes.UINT64, nil, nil, nil, "The unique reference number assigned to the new order at the time of receipt.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.original_order_reference_number = ProtoField.new("Original Order Reference Number", "bruceats.bruceequities.depthofbook.itch.v1.0.originalorderreferencenumber", ftypes.UINT64, nil, nil, nil, "The original order reference number of the order being replaced")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.price = ProtoField.new("Price", "bruceats.bruceequities.depthofbook.itch.v1.0.price", ftypes.DOUBLE, nil, nil, nil, "The display price of the new order")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.reg_sho_action = ProtoField.new("Reg Sho Action", "bruceats.bruceequities.depthofbook.itch.v1.0.regshoaction", ftypes.STRING, nil, nil, nil, "Denotes the Reg SHO Short Sale Price Test Restriction status for the issue at the time of the message dissemination.")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.round_lot_size = ProtoField.new("Round Lot Size", "bruceats.bruceequities.depthofbook.itch.v1.0.roundlotsize", ftypes.UINT32, nil, nil, nil, "Indicates the number of shares that represent a round lot for the issue")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.round_lot_size = ProtoField.new("Round Lot Size", "bruceats.bruceequities.depthofbook.itch.v1.0.roundlotsize", ftypes.UINT32, nil, nil, nil, "Denotes the number of shares that represent a round lot for the issue")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.sequence_number = ProtoField.new("Sequence Number", "bruceats.bruceequities.depthofbook.itch.v1.0.sequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first message to follow this header")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.session = ProtoField.new("Session", "bruceats.bruceequities.depthofbook.itch.v1.0.session", ftypes.STRING, nil, nil, nil, "Identity of the multicast session")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.shares = ProtoField.new("Shares", "bruceats.bruceequities.depthofbook.itch.v1.0.shares", ftypes.UINT32, nil, nil, nil, "The total number of shares associated with the order being added to the book.")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock = ProtoField.new("Stock", "bruceats.bruceequities.depthofbook.itch.v1.0.stock", ftypes.STRING, nil, nil, nil, "Denotes the security symbol for the issue in the execution system.")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_locate = ProtoField.new("Stock Locate", "bruceats.bruceequities.depthofbook.itch.v1.0.stocklocate", ftypes.UINT16, nil, nil, nil, "Alway 0")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.timestamp_utc = ProtoField.new("Timestamp", "bruceats.bruceequities.depthofbook.itch.v1.0.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The system time when the outbound message was generated")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.timestamp = ProtoField.new("Timestamp", "bruceats.bruceequities.depthofbook.itch.v1.0.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "The system time when the outbound message was generated")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.trading_state = ProtoField.new("Trading State", "bruceats.bruceequities.depthofbook.itch.v1.0.tradingstate", ftypes.STRING, nil, nil, nil, "The current trading state for the issue.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_locate = ProtoField.new("Stock Locate", "bruceats.bruceequities.depthofbook.itch.v1.0.stocklocate", ftypes.UINT16, nil, nil, nil, "Always 0")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.timestamp_utc = ProtoField.new("Timestamp", "bruceats.bruceequities.depthofbook.itch.v1.0.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time stamp")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.timestamp = ProtoField.new("Timestamp", "bruceats.bruceequities.depthofbook.itch.v1.0.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time stamp")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.trading_state = ProtoField.new("Trading State", "bruceats.bruceequities.depthofbook.itch.v1.0.tradingstate", ftypes.STRING, nil, nil, nil, "Indicates the current trading state for the stock.")
 
 -- BruceAts BruceEquities DepthOfBook Itch 1.0 Framing
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message = ProtoField.new("Message", "bruceats.bruceequities.depthofbook.itch.v1.0.message", ftypes.STRING, nil, nil, nil, "Mold Udp64 Message")
@@ -41,16 +47,22 @@ omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_header = ProtoFi
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.packet = ProtoField.new("Packet", "bruceats.bruceequities.depthofbook.itch.v1.0.packet", ftypes.STRING, nil, nil, nil, "Itch Mold Udp 64 Packet")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.packet_header = ProtoField.new("Packet Header", "bruceats.bruceequities.depthofbook.itch.v1.0.packetheader", ftypes.STRING, nil, nil, nil, "Itch Mold Udp 64 Packet Header")
 
+-- BruceAts BruceEquities DepthOfBook 1.0 Application Messages
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.add_order_message = ProtoField.new("Add Order Message", "bruceats.bruceequities.depthofbook.itch.v1.0.addordermessage", ftypes.STRING, nil, nil, nil, "This message will be generated for orders accepted by the Bruce ATS system and added to the book.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_cancel_message = ProtoField.new("Order Cancel Message", "bruceats.bruceequities.depthofbook.itch.v1.0.ordercancelmessage", ftypes.STRING, nil, nil, nil, "This message is sent whenever an order on the book is modified as a result of a partial cancellation.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_delete_message = ProtoField.new("Order Delete Message", "bruceats.bruceequities.depthofbook.itch.v1.0.orderdeletemessage", ftypes.STRING, nil, nil, nil, "This message is sent whenever an order on the book is being cancelled.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_executed_message = ProtoField.new("Order Executed Message", "bruceats.bruceequities.depthofbook.itch.v1.0.orderexecutedmessage", ftypes.STRING, nil, nil, nil, "This message is sent whenever an order on the book is executed in whole or in part.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_replace_message = ProtoField.new("Order Replace Message", "bruceats.bruceequities.depthofbook.itch.v1.0.orderreplacemessage", ftypes.STRING, nil, nil, nil, "This message is sent whenever an order on the book has been cancel-replaced.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.reg_sho_short_sale_price_test_restricted_indicator_message = ProtoField.new("Reg Sho Short Sale Price Test Restricted Indicator Message", "bruceats.bruceequities.depthofbook.itch.v1.0.regshoshortsalepricetestrestrictedindicatormessage", ftypes.STRING, nil, nil, nil, "For all exchange-listed issues, Bruce relays the Reg SHO Short Sale Price Test Restricted Indicator message when it receives an update from the primary listing exchange.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_directory_message = ProtoField.new("Stock Directory Message", "bruceats.bruceequities.depthofbook.itch.v1.0.stockdirectorymessage", ftypes.STRING, nil, nil, nil, "At the start of each trading day, Bruce disseminates stock directory messages for all active symbols in its trading system.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_trading_action_message = ProtoField.new("Stock Trading Action Message", "bruceats.bruceequities.depthofbook.itch.v1.0.stocktradingactionmessage", ftypes.STRING, nil, nil, nil, "Bruce uses this administrative message to indicate the current trading status of a security to the trading community.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.system_event_message = ProtoField.new("System Event Message", "bruceats.bruceequities.depthofbook.itch.v1.0.systemeventmessage", ftypes.STRING, nil, nil, nil, "The System Event message is used to communicate key market or data feed handler events.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.trade_break_message = ProtoField.new("Trade Break Message", "bruceats.bruceequities.depthofbook.itch.v1.0.tradebreakmessage", ftypes.STRING, nil, nil, nil, "The Broken Trade Message is sent whenever an execution on the Bruce ATS is broken.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.trade_correction_message = ProtoField.new("Trade Correction Message", "bruceats.bruceequities.depthofbook.itch.v1.0.tradecorrectionmessage", ftypes.STRING, nil, nil, nil, "In the rare case that an adjustment to previously communicated trade / order execution, the Trade Correction Message will be used to communicate the required updates.")
+
 -- BruceAts BruceEquities DepthOfBook 1.0 Session Messages
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.end_of_session = ProtoField.new("End Of Session", "bruceats.bruceequities.depthofbook.itch.v1.0.endofsession", ftypes.BYTES, nil, nil, nil, "Mold Udp64 end of session")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.heartbeat = ProtoField.new("Heartbeat", "bruceats.bruceequities.depthofbook.itch.v1.0.heartbeat", ftypes.BYTES, nil, nil, nil, "Mold Udp64 heartbeat")
-
--- BruceAts BruceEquities DepthOfBook 1.0 Application Messages
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.quotation_message = ProtoField.new("Quotation Message", "bruceats.bruceequities.depthofbook.itch.v1.0.quotationmessage", ftypes.STRING, nil, nil, nil, "BBBO will broadcast a real-time update every time that the system's best bid and offer quote is updated during the trading day.")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.reg_sho_short_sale_price_test_restricted_indicator = ProtoField.new("Reg Sho Short Sale Price Test Restricted Indicator", "bruceats.bruceequities.depthofbook.itch.v1.0.regshoshortsalepricetestrestrictedindicator", ftypes.STRING, nil, nil, nil, "For all exchange-listed issues, Bruce relays the Reg SHO Short Sale Price Test Restricted Indicator message when it receives an update from the primary listing exchange.")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_directory = ProtoField.new("Stock Directory", "bruceats.bruceequities.depthofbook.itch.v1.0.stockdirectory", ftypes.STRING, nil, nil, nil, "At the start of each trading day, Bruce disseminates stock directory messages for all active symbols in its trading system.")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_trading_action = ProtoField.new("Stock Trading Action", "bruceats.bruceequities.depthofbook.itch.v1.0.stocktradingaction", ftypes.STRING, nil, nil, nil, "Bruce uses this administrative message to indicate the current trading status of a security to the trading community.")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.system_event_message = ProtoField.new("System Event Message", "bruceats.bruceequities.depthofbook.itch.v1.0.systemeventmessage", ftypes.STRING, nil, nil, nil, "The System Event message is used to communicate key market or data feed control events.")
 
 -- BruceAts BruceEquities DepthOfBook Itch 1.0 Generated Fields
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_index = ProtoField.new("Message Index", "bruceats.bruceequities.depthofbook.itch.v1.0.messageindex", ftypes.UINT16)
@@ -77,16 +89,16 @@ bruceats_bruceequities_depthofbook_itch_v1_0.timestamp_format = 3
 local show = {}
 
 -- BruceAts BruceEquities DepthOfBook Itch 1.0 Element Dissection Options
+show.application_messages = true
 show.structs = true
 show.headers = true
-show.application_messages = true
 show.indexes = true
 show.sequences = true
 
 -- Register BruceAts BruceEquities DepthOfBook Itch 1.0 Show Options
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
 
@@ -165,106 +177,53 @@ bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.dissect = function(buf
   return offset + length, value
 end
 
--- Best Bid Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price = {}
+-- Buy Sell Indicator
+bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator = {}
 
--- Size: Best Bid Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.size = 8
+-- Size: Buy Sell Indicator
+bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.size = 1
 
--- Display: Best Bid Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.display = function(value)
-  return "Best Bid Price: "..value
+-- Display: Buy Sell Indicator
+bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.labels = {
+  ["B"] = "Buy Sell Indicator: Buy (B)",
+  ["S"] = "Buy Sell Indicator: Sell (S)",
+}
+
+bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.display = function(value)
+  return bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.labels[value] or "Buy Sell Indicator: Unknown("..value..")"
 end
 
--- Translate: Best Bid Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.translate = function(raw)
-  return raw:tonumber()/10000
-end
-
--- Dissect: Best Bid Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.dissect = function(buffer, offset, packet, parent)
-  local length = bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.size
+-- Dissect: Buy Sell Indicator
+bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
-  local value = bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.translate(raw)
-  local display = bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.display(value, buffer, offset, packet, parent)
+  local value = range:string()
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.best_bid_price, range, value, display)
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.buy_sell_indicator, range, value, display)
 
   return offset + length, value
 end
 
--- Best Bid Size
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_size = {}
+-- Cancelled Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares = {}
 
--- Size: Best Bid Size
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_size.size = 4
+-- Size: Cancelled Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.size = 4
 
--- Display: Best Bid Size
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_size.display = function(value)
-  return "Best Bid Size: "..value
+-- Display: Cancelled Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.display = function(value)
+  return "Cancelled Shares: "..value
 end
 
--- Dissect: Best Bid Size
-bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_size.dissect = function(buffer, offset, packet, parent)
-  local length = bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_size.size
+-- Dissect: Cancelled Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.size
   local range = buffer(offset, length)
   local value = range:uint()
-  local display = bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_size.display(value, buffer, offset, packet, parent)
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.best_bid_size, range, value, display)
-
-  return offset + length, value
-end
-
--- Best Offer Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price = {}
-
--- Size: Best Offer Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.size = 8
-
--- Display: Best Offer Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.display = function(value)
-  return "Best Offer Price: "..value
-end
-
--- Translate: Best Offer Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.translate = function(raw)
-  return raw:tonumber()/10000
-end
-
--- Dissect: Best Offer Price
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.dissect = function(buffer, offset, packet, parent)
-  local length = bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.size
-  local range = buffer(offset, length)
-  local raw = range:uint64()
-  local value = bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.translate(raw)
-  local display = bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.best_offer_price, range, value, display)
-
-  return offset + length, value
-end
-
--- Best Offer Size
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_size = {}
-
--- Size: Best Offer Size
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_size.size = 4
-
--- Display: Best Offer Size
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_size.display = function(value)
-  return "Best Offer Size: "..value
-end
-
--- Dissect: Best Offer Size
-bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_size.dissect = function(buffer, offset, packet, parent)
-  local length = bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_size.size
-  local range = buffer(offset, length)
-  local value = range:uint()
-  local display = bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_size.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.best_offer_size, range, value, display)
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.cancelled_shares, range, value, display)
 
   return offset + length, value
 end
@@ -277,7 +236,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.event_code.size = 1
 
 -- Display: Event Code
 bruceats_bruceequities_depthofbook_itch_v1_0.event_code.labels = {
-  ["O"] = "Event Code: Start Of Transmissions (O)",
+  ["O"] = "Event Code: Start Of Transmission (O)",
   ["S"] = "Event Code: Start Of System Hours (S)",
   ["Q"] = "Event Code: Start Of Market Hours (Q)",
   ["M"] = "Event Code: End Of Market Hours (M)",
@@ -297,6 +256,29 @@ bruceats_bruceequities_depthofbook_itch_v1_0.event_code.dissect = function(buffe
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.event_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Executed Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares = {}
+
+-- Size: Executed Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.size = 4
+
+-- Display: Executed Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.display = function(value)
+  return "Executed Shares: "..value
+end
+
+-- Dissect: Executed Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.executed_shares, range, value, display)
 
   return offset + length, value
 end
@@ -325,7 +307,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.market_category.display = function(
     return "Market Category: Investors Exchange Llc (V)"
   end
   if value == "Z" then
-    return "Market Category: Cboe Bzx (Z)"
+    return "Market Category: Cboe Bzx Exchange (Z)"
   end
   if value == " " then
     return "Market Category: Not Available (<whitespace>)"
@@ -342,6 +324,29 @@ bruceats_bruceequities_depthofbook_itch_v1_0.market_category.dissect = function(
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.market_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.market_category, range, value, display)
+
+  return offset + length, value
+end
+
+-- Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.match_number = {}
+
+-- Size: Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.match_number.size = 8
+
+-- Display: Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.match_number.display = function(value)
+  return "Match Number: "..value
+end
+
+-- Dissect: Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.match_number.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.match_number.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.match_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.match_number, range, value, display)
 
   return offset + length, value
 end
@@ -401,10 +406,16 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_type.size = 1
 -- Display: Message Type
 bruceats_bruceequities_depthofbook_itch_v1_0.message_type.labels = {
   ["S"] = "Message Type: System Event Message (S)",
-  ["R"] = "Message Type: Stock Directory (R)",
-  ["H"] = "Message Type: Stock Trading Action (H)",
-  ["Y"] = "Message Type: Reg Sho Short Sale Price Test Restricted Indicator (Y)",
-  ["Q"] = "Message Type: Quotation Message (Q)",
+  ["R"] = "Message Type: Stock Directory Message (R)",
+  ["H"] = "Message Type: Stock Trading Action Message (H)",
+  ["Y"] = "Message Type: Reg Sho Short Sale Price Test Restricted Indicator Message (Y)",
+  ["A"] = "Message Type: Add Order Message (A)",
+  ["E"] = "Message Type: Order Executed Message (E)",
+  ["X"] = "Message Type: Order Cancel Message (X)",
+  ["D"] = "Message Type: Order Delete Message (D)",
+  ["U"] = "Message Type: Order Replace Message (U)",
+  ["C"] = "Message Type: Trade Correction Message (C)",
+  ["B"] = "Message Type: Trade Break Message (B)",
 }
 
 bruceats_bruceequities_depthofbook_itch_v1_0.message_type.display = function(value)
@@ -419,6 +430,127 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_type.dissect = function(buf
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- New Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number = {}
+
+-- Size: New Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.size = 8
+
+-- Display: New Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.display = function(value)
+  return "New Match Number: "..value
+end
+
+-- Dissect: New Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_match_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- New Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number = {}
+
+-- Size: New Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.size = 8
+
+-- Display: New Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.display = function(value)
+  return "New Order Reference Number: "..value
+end
+
+-- Dissect: New Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_order_reference_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number = {}
+
+-- Size: Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.size = 8
+
+-- Display: Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.display = function(value)
+  return "Order Reference Number: "..value
+end
+
+-- Dissect: Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_reference_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number = {}
+
+-- Size: Original Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.size = 8
+
+-- Display: Original Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.display = function(value)
+  return "Original Order Reference Number: "..value
+end
+
+-- Dissect: Original Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.original_order_reference_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- Price
+bruceats_bruceequities_depthofbook_itch_v1_0.price = {}
+
+-- Size: Price
+bruceats_bruceequities_depthofbook_itch_v1_0.price.size = 8
+
+-- Display: Price
+bruceats_bruceequities_depthofbook_itch_v1_0.price.display = function(value)
+  return "Price: "..value
+end
+
+-- Translate: Price
+bruceats_bruceequities_depthofbook_itch_v1_0.price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
+-- Dissect: Price
+bruceats_bruceequities_depthofbook_itch_v1_0.price.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.price.size
+  local range = buffer(offset, length)
+  local raw = range:uint64()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.price.translate(raw)
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.price, range, value, display)
 
   return offset + length, value
 end
@@ -537,6 +669,29 @@ bruceats_bruceequities_depthofbook_itch_v1_0.session.dissect = function(buffer, 
   return offset + length, value
 end
 
+-- Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.shares = {}
+
+-- Size: Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.shares.size = 4
+
+-- Display: Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.shares.display = function(value)
+  return "Shares: "..value
+end
+
+-- Dissect: Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.shares.dissect = function(buffer, offset, packet, parent)
+  local length = bruceats_bruceequities_depthofbook_itch_v1_0.shares.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = bruceats_bruceequities_depthofbook_itch_v1_0.shares.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.shares, range, value, display)
+
+  return offset + length, value
+end
+
 -- Stock
 bruceats_bruceequities_depthofbook_itch_v1_0.stock = {}
 
@@ -640,26 +795,22 @@ end
 -- Dissect BruceAts BruceEquities DepthOfBook Itch 1.0
 -----------------------------------------------------------------------
 
--- Quotation Message
-bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message = {}
+-- Trade Break Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message = {}
 
--- Size: Quotation Message
-bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.size =
+-- Size: Trade Break Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.size =
   bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
-  bruceats_bruceequities_depthofbook_itch_v1_0.stock.size + 
-  bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.size + 
-  bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_size.size + 
-  bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.size + 
-  bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_size.size
+  bruceats_bruceequities_depthofbook_itch_v1_0.match_number.size
 
--- Display: Quotation Message
-bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.display = function(packet, parent, length)
+-- Display: Trade Break Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Quotation Message
-bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Trade Break Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Stock Locate: Integer
@@ -668,59 +819,387 @@ bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.fields = function
   -- Timestamp: Timestamp
   index, timestamp = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Stock: Alphanumeric
-  index, stock = bruceats_bruceequities_depthofbook_itch_v1_0.stock.dissect(buffer, index, packet, parent)
-
-  -- Best Bid Price: Price (4)
-  index, best_bid_price = bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_price.dissect(buffer, index, packet, parent)
-
-  -- Best Bid Size: Integer
-  index, best_bid_size = bruceats_bruceequities_depthofbook_itch_v1_0.best_bid_size.dissect(buffer, index, packet, parent)
-
-  -- Best Offer Price: Price (4)
-  index, best_offer_price = bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_price.dissect(buffer, index, packet, parent)
-
-  -- Best Offer Size: Integer
-  index, best_offer_size = bruceats_bruceequities_depthofbook_itch_v1_0.best_offer_size.dissect(buffer, index, packet, parent)
+  -- Match Number: Integer
+  index, match_number = bruceats_bruceequities_depthofbook_itch_v1_0.match_number.dissect(buffer, index, packet, parent)
 
   return index
 end
 
--- Dissect: Quotation Message
-bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Trade Break Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.quotation_message, buffer(offset, 0))
-    local index = bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.fields(buffer, offset, packet, parent)
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.trade_break_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.display(packet, parent, length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.fields(buffer, offset, packet, parent)
+    return bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.fields(buffer, offset, packet, parent)
   end
 end
 
--- Reg Sho Short Sale Price Test Restricted Indicator
-bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator = {}
+-- Trade Correction Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message = {}
 
--- Size: Reg Sho Short Sale Price Test Restricted Indicator
-bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.size =
+-- Size: Trade Correction Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.size =
+  bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.match_number.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.shares.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.price.size
+
+-- Display: Trade Correction Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trade Correction Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stock Locate: Integer
+  index, stock_locate = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.dissect(buffer, index, packet, parent)
+
+  -- Timestamp: Timestamp
+  index, timestamp = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Match Number: Integer
+  index, match_number = bruceats_bruceequities_depthofbook_itch_v1_0.match_number.dissect(buffer, index, packet, parent)
+
+  -- New Match Number: Integer
+  index, new_match_number = bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.dissect(buffer, index, packet, parent)
+
+  -- Shares: Integer
+  index, shares = bruceats_bruceequities_depthofbook_itch_v1_0.shares.dissect(buffer, index, packet, parent)
+
+  -- Price: Price (4)
+  index, price = bruceats_bruceequities_depthofbook_itch_v1_0.price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trade Correction Message
+bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.trade_correction_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Order Replace Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message = {}
+
+-- Size: Order Replace Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.size =
+  bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.shares.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.price.size
+
+-- Display: Order Replace Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Order Replace Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stock Locate: Integer
+  index, stock_locate = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.dissect(buffer, index, packet, parent)
+
+  -- Timestamp: Timestamp
+  index, timestamp = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Original Order Reference Number: Integer
+  index, original_order_reference_number = bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.dissect(buffer, index, packet, parent)
+
+  -- New Order Reference Number: Integer
+  index, new_order_reference_number = bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.dissect(buffer, index, packet, parent)
+
+  -- Shares: Integer
+  index, shares = bruceats_bruceequities_depthofbook_itch_v1_0.shares.dissect(buffer, index, packet, parent)
+
+  -- Price: Price (4)
+  index, price = bruceats_bruceequities_depthofbook_itch_v1_0.price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Order Replace Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_replace_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Order Delete Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message = {}
+
+-- Size: Order Delete Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.size =
+  bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.size
+
+-- Display: Order Delete Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Order Delete Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stock Locate: Integer
+  index, stock_locate = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.dissect(buffer, index, packet, parent)
+
+  -- Timestamp: Timestamp
+  index, timestamp = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Reference Number: Integer
+  index, order_reference_number = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Order Delete Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_delete_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Order Cancel Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message = {}
+
+-- Size: Order Cancel Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.size =
+  bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.size
+
+-- Display: Order Cancel Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Order Cancel Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stock Locate: Integer
+  index, stock_locate = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.dissect(buffer, index, packet, parent)
+
+  -- Timestamp: Timestamp
+  index, timestamp = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Reference Number: Integer
+  index, order_reference_number = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.dissect(buffer, index, packet, parent)
+
+  -- Cancelled Shares: Integer
+  index, cancelled_shares = bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Order Cancel Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_cancel_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Order Executed Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message = {}
+
+-- Size: Order Executed Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.size =
+  bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.match_number.size
+
+-- Display: Order Executed Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Order Executed Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stock Locate: Integer
+  index, stock_locate = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.dissect(buffer, index, packet, parent)
+
+  -- Timestamp: Timestamp
+  index, timestamp = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Reference Number: Integer
+  index, order_reference_number = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.dissect(buffer, index, packet, parent)
+
+  -- Executed Shares: Integer
+  index, executed_shares = bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.dissect(buffer, index, packet, parent)
+
+  -- Match Number: Integer
+  index, match_number = bruceats_bruceequities_depthofbook_itch_v1_0.match_number.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Order Executed Message
+bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_executed_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Add Order Message
+bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message = {}
+
+-- Size: Add Order Message
+bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.size =
+  bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.shares.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.stock.size + 
+  bruceats_bruceequities_depthofbook_itch_v1_0.price.size
+
+-- Display: Add Order Message
+bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Add Order Message
+bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stock Locate: Integer
+  index, stock_locate = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.dissect(buffer, index, packet, parent)
+
+  -- Timestamp: Timestamp
+  index, timestamp = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Order Reference Number: Integer
+  index, order_reference_number = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell Indicator: Alphanumeric
+  index, buy_sell_indicator = bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.dissect(buffer, index, packet, parent)
+
+  -- Shares: Integer
+  index, shares = bruceats_bruceequities_depthofbook_itch_v1_0.shares.dissect(buffer, index, packet, parent)
+
+  -- Stock: Alphanumeric
+  index, stock = bruceats_bruceequities_depthofbook_itch_v1_0.stock.dissect(buffer, index, packet, parent)
+
+  -- Price: Price (4)
+  index, price = bruceats_bruceequities_depthofbook_itch_v1_0.price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Add Order Message
+bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.add_order_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Reg Sho Short Sale Price Test Restricted Indicator Message
+bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message = {}
+
+-- Size: Reg Sho Short Sale Price Test Restricted Indicator Message
+bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message.size =
   bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.stock.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.size
 
--- Display: Reg Sho Short Sale Price Test Restricted Indicator
-bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.display = function(packet, parent, length)
+-- Display: Reg Sho Short Sale Price Test Restricted Indicator Message
+bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Reg Sho Short Sale Price Test Restricted Indicator
-bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Reg Sho Short Sale Price Test Restricted Indicator Message
+bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Stock Locate: Integer
@@ -738,41 +1217,41 @@ bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restr
   return index
 end
 
--- Dissect: Reg Sho Short Sale Price Test Restricted Indicator
-bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Reg Sho Short Sale Price Test Restricted Indicator Message
+bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.reg_sho_short_sale_price_test_restricted_indicator, buffer(offset, 0))
-    local index = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.fields(buffer, offset, packet, parent)
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.reg_sho_short_sale_price_test_restricted_indicator_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.display(packet, parent, length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.fields(buffer, offset, packet, parent)
+    return bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message.fields(buffer, offset, packet, parent)
   end
 end
 
--- Stock Trading Action
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action = {}
+-- Stock Trading Action Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message = {}
 
--- Size: Stock Trading Action
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.size =
+-- Size: Stock Trading Action Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.size =
   bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.stock.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.trading_state.size
 
--- Display: Stock Trading Action
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.display = function(packet, parent, length)
+-- Display: Stock Trading Action Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Stock Trading Action
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Stock Trading Action Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Stock Locate: Integer
@@ -790,29 +1269,29 @@ bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.fields = funct
   return index
 end
 
--- Dissect: Stock Trading Action
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Stock Trading Action Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_trading_action, buffer(offset, 0))
-    local index = bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.fields(buffer, offset, packet, parent)
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_trading_action_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.display(packet, parent, length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.fields(buffer, offset, packet, parent)
+    return bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.fields(buffer, offset, packet, parent)
   end
 end
 
--- Stock Directory
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory = {}
+-- Stock Directory Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message = {}
 
--- Size: Stock Directory
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.size =
+-- Size: Stock Directory Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.size =
   bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.stock.size + 
@@ -820,13 +1299,13 @@ bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.size =
   bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.size + 
   bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.size
 
--- Display: Stock Directory
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.display = function(packet, parent, length)
+-- Display: Stock Directory Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Stock Directory
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Stock Directory Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
   -- Stock Locate: Integer
@@ -850,21 +1329,21 @@ bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.fields = function(b
   return index
 end
 
--- Dissect: Stock Directory
-bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Stock Directory Message
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.dissect = function(buffer, offset, packet, parent)
   if show.application_messages then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_directory, buffer(offset, 0))
-    local index = bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.fields(buffer, offset, packet, parent)
+    parent = parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_directory_message, buffer(offset, 0))
+    local index = bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.display(packet, parent, length)
+    local display = bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.fields(buffer, offset, packet, parent)
+    return bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -922,10 +1401,16 @@ bruceats_bruceequities_depthofbook_itch_v1_0.payload = {}
 -- Dispatch: Payload
 bruceats_bruceequities_depthofbook_itch_v1_0.payload.dispatch = {
   ["S"] = bruceats_bruceequities_depthofbook_itch_v1_0.system_event_message.dissect,
-  ["R"] = bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory.dissect,
-  ["H"] = bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action.dissect,
-  ["Y"] = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator.dissect,
-  ["Q"] = bruceats_bruceequities_depthofbook_itch_v1_0.quotation_message.dissect,
+  ["R"] = bruceats_bruceequities_depthofbook_itch_v1_0.stock_directory_message.dissect,
+  ["H"] = bruceats_bruceequities_depthofbook_itch_v1_0.stock_trading_action_message.dissect,
+  ["Y"] = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_short_sale_price_test_restricted_indicator_message.dissect,
+  ["A"] = bruceats_bruceequities_depthofbook_itch_v1_0.add_order_message.dissect,
+  ["E"] = bruceats_bruceequities_depthofbook_itch_v1_0.order_executed_message.dissect,
+  ["X"] = bruceats_bruceequities_depthofbook_itch_v1_0.order_cancel_message.dissect,
+  ["D"] = bruceats_bruceequities_depthofbook_itch_v1_0.order_delete_message.dissect,
+  ["U"] = bruceats_bruceequities_depthofbook_itch_v1_0.order_replace_message.dissect,
+  ["C"] = bruceats_bruceequities_depthofbook_itch_v1_0.trade_correction_message.dissect,
+  ["B"] = bruceats_bruceequities_depthofbook_itch_v1_0.trade_break_message.dissect,
 }
 
 -- Dissect: Payload
@@ -958,7 +1443,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_header.fields = function(bu
   -- Message Length: 2 Byte Unsigned Fixed Width Integer
   index, message_length = bruceats_bruceequities_depthofbook_itch_v1_0.message_length.dissect(buffer, index, packet, parent)
 
-  -- Message Type: 1 Byte Ascii String Enum with 5 values
+  -- Message Type: 1 Byte Ascii String Enum with 11 values
   index, message_type = bruceats_bruceequities_depthofbook_itch_v1_0.message_type.dissect(buffer, index, packet, parent)
 
   return index
@@ -1022,7 +1507,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message.fields = function(buffer, o
   -- Dependency element: Message Type
   local message_type = buffer(index - 1, 1):string()
 
-  -- Payload: Runtime Type with 5 branches
+  -- Payload: Runtime Type with 11 branches
   index = bruceats_bruceequities_depthofbook_itch_v1_0.payload.dissect(buffer, index, packet, parent, message_type)
 
   return index

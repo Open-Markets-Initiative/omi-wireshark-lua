@@ -8215,7 +8215,7 @@ tcp_table:add_for_decode_as(omi_nasdaq_mrxoptions_quoting_sqf_v9_0)
 --   Version: 9.0
 --   Date: Tuesday, September 22, 2026
 --   Specification: Options_SQF.pdf
---   Specification: Options_ETH_SQF.pdf
+--   Specification: Options_ETH_SQF (2026-11-28).pdf
 --   Specification: SoupBinTCP41.pdf
 --
 -- Script:

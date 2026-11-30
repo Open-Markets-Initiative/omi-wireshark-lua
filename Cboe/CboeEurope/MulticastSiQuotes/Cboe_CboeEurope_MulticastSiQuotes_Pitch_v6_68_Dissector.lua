@@ -15,13 +15,13 @@ local cboe_cboeeurope_multicastsiquotes_pitch_v6_68 = {}
 -----------------------------------------------------------------------
 
 -- Cboe CboeEurope MulticastSiQuotes Pitch 6.68 Fields
-omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.add_order_flags = ProtoField.new("Add Order Flags", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.addorderflags", ftypes.STRING)
+omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.add_flags = ProtoField.new("Add Flags", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.addflags", ftypes.STRING)
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.algorithmic_indicator = ProtoField.new("Algorithmic Indicator", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.algorithmicindicator", ftypes.STRING, nil, nil, nil, "MMT Level 3.9")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.algorithmic_trade = ProtoField.new("Algorithmic Trade", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.algorithmictrade", ftypes.STRING, nil, nil, nil, "MMT Level 3.9")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.auction_type = ProtoField.new("Auction Type", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.auctiontype", ftypes.STRING)
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.benchmark_reference_price_indicator = ProtoField.new("Benchmark Reference Price Indicator", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.benchmarkreferencepriceindicator", ftypes.STRING, nil, nil, nil, "MMT Level 3.5")
-omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.canceled_shares_long = ProtoField.new("Canceled Shares Long", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.canceledshareslong", ftypes.UINT32, nil, nil, nil, "Number of shares canceled")
-omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.canceled_shares_short = ProtoField.new("Canceled Shares Short", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.canceledsharesshort", ftypes.UINT16, nil, nil, nil, "Number of shares canceled")
+omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.cancelled_shares_long = ProtoField.new("Cancelled Shares Long", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.cancelledshareslong", ftypes.UINT32, nil, nil, nil, "Number of shares cancelled")
+omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.cancelled_shares_short = ProtoField.new("Cancelled Shares Short", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.cancelledsharesshort", ftypes.UINT16, nil, nil, nil, "Number of shares cancelled")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.cboe_trade_flags = ProtoField.new("Cboe Trade Flags", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.cboetradeflags", ftypes.STRING)
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.contracts_short = ProtoField.new("Contracts Short", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.contractsshort", ftypes.UINT16, nil, nil, nil, "Incremental number of contracts executed")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.crossing_trade = ProtoField.new("Crossing Trade", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.crossingtrade", ftypes.STRING, nil, nil, nil, "MMT Level 3.3")
@@ -99,7 +99,7 @@ omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.add_order_long_message 
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.add_order_short_message = ProtoField.new("Add Order Short Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.addordershortmessage", ftypes.STRING, nil, nil, nil, "An Add Order message represents a newly accepted visible order on the Cboe book.")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.auction_summary_message = ProtoField.new("Auction Summary Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.auctionsummarymessage", ftypes.STRING, nil, nil, nil, "Auction Summary messages are used to disseminate the results of an auction in a Cboe auction eligible security")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.auction_update_message = ProtoField.new("Auction Update Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.auctionupdatemessage", ftypes.STRING, nil, nil, nil, "Auction Update messages are used to disseminate indicative price and size information during auctions for Cboe auction eligible securities")
-omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.delete_order_message = ProtoField.new("Delete Order Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.deleteordermessage", ftypes.STRING, nil, nil, nil, "The Delete Order message is sent whenever an open order is completely canceled. The Order Id refers to the Order Id of the original Add Order message.")
+omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.delete_order_message = ProtoField.new("Delete Order Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.deleteordermessage", ftypes.STRING, nil, nil, nil, "The Delete Order message is sent whenever an open order is completely cancelled. The Order Id refers to the Order Id of the original Add Order message.")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.end_of_session = ProtoField.new("End Of Session", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.endofsession", ftypes.STRING, nil, nil, nil, "The End of Session message is sent for each unit when the unit shuts down")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.index_quote_edsp_message = ProtoField.new("Index Quote Edsp Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.indexquoteedspmessage", ftypes.STRING, nil, nil, nil, "Index Quote EDSP Messages are sent at end of day")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.index_quote_message = ProtoField.new("Index Quote Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.indexquotemessage", ftypes.STRING, nil, nil, nil, "Index Quote Messages are sent every second")
@@ -111,6 +111,7 @@ omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.reduce_size_long_messag
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.reduce_size_short_message = ProtoField.new("Reduce Size Short Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.reducesizeshortmessage", ftypes.STRING, nil, nil, nil, "Reduce Size messages are sent when a visible order on the Cboe book is partially reduced")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.statistics_message = ProtoField.new("Statistics Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.statisticsmessage", ftypes.STRING, nil, nil, nil, "The Statistics Message is used to disseminate the statistics prices: opening, closing, high, low")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.time_message = ProtoField.new("Time Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.timemessage", ftypes.STRING, nil, nil, nil, "A Time message is immediately generated and sent when there is a PITCH event for a given clock second")
+omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.trade_break_message = ProtoField.new("Trade Break Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.tradebreakmessage", ftypes.STRING, nil, nil, nil, "Trade Break. Laid out by the Trade Break message example (Appendix): 14 bytes, Time Offset then Execution Id")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.trade_extended_message = ProtoField.new("Trade Extended Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.tradeextendedmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of complex order auctions on the Cboe complex book.")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.trade_long_message = ProtoField.new("Trade Long Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.tradelongmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of complex order auctions on the Cboe complex book.")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.trade_short_message = ProtoField.new("Trade Short Message", "cboe.cboeeurope.multicastsiquotes.pitch.v6.68.tradeshortmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of non-displayed orders on the Cboe book and routed executions to other trading centers.")
@@ -149,16 +150,16 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.timestamp_format = 3
 local show = {}
 
 -- Cboe CboeEurope MulticastSiQuotes Pitch 6.68 Element Dissection Options
-show.application_messages = true
 show.structs = true
+show.application_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
 show.sequences = true
 
 -- Register Cboe CboeEurope MulticastSiQuotes Pitch 6.68 Show Options
-omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
@@ -366,48 +367,48 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.benchmark_reference_price_indicato
   return offset + length, value
 end
 
--- Canceled Shares Long
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_long = {}
+-- Cancelled Shares Long
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_long = {}
 
--- Size: Canceled Shares Long
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_long.size = 4
+-- Size: Cancelled Shares Long
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_long.size = 4
 
--- Display: Canceled Shares Long
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_long.display = function(value)
-  return "Canceled Shares Long: "..value
+-- Display: Cancelled Shares Long
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_long.display = function(value)
+  return "Cancelled Shares Long: "..value
 end
 
--- Dissect: Canceled Shares Long
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_long.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_long.size
+-- Dissect: Cancelled Shares Long
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_long.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_long.size
   local range = buffer(offset, length)
   local value = range:le_uint()
-  local display = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_long.display(value, buffer, offset, packet, parent)
+  local display = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.canceled_shares_long, range, value, display)
+  parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.cancelled_shares_long, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Shares Short
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_short = {}
+-- Cancelled Shares Short
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_short = {}
 
--- Size: Canceled Shares Short
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_short.size = 2
+-- Size: Cancelled Shares Short
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_short.size = 2
 
--- Display: Canceled Shares Short
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_short.display = function(value)
-  return "Canceled Shares Short: "..value
+-- Display: Cancelled Shares Short
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_short.display = function(value)
+  return "Cancelled Shares Short: "..value
 end
 
--- Dissect: Canceled Shares Short
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_short.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_short.size
+-- Dissect: Cancelled Shares Short
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_short.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_short.size
   local range = buffer(offset, length)
   local value = range:le_uint()
-  local display = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_short.display(value, buffer, offset, packet, parent)
+  local display = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.canceled_shares_short, range, value, display)
+  parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.cancelled_shares_short, range, value, display)
 
   return offset + length, value
 end
@@ -1070,6 +1071,9 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.message_type.display = function(va
   end
   if value == 0x35 then
     return "Message Type: Trade Unknown Symbol Message (0x35)"
+  end
+  if value == 0x2C then
+    return "Message Type: Trade Break Message (0x2C)"
   end
   if value == 0x2D then
     return "Message Type: End Of Session (0x2D)"
@@ -2590,6 +2594,50 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.end_of_session.dissect = function(
   end
 end
 
+-- Trade Break Message
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message = {}
+
+-- Size: Trade Break Message
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message.size =
+  cboe_cboeeurope_multicastsiquotes_pitch_v6_68.time_offset.size + 
+  cboe_cboeeurope_multicastsiquotes_pitch_v6_68.execution_id.size
+
+-- Display: Trade Break Message
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trade Break Message
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Time Offset: Binary
+  index, time_offset = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Execution Id: Binary
+  index, execution_id = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.execution_id.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trade Break Message
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.trade_break_message, buffer(offset, 0))
+    local index = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Extended Trade Flags
 cboe_cboeeurope_multicastsiquotes_pitch_v6_68.extended_trade_flags = {}
 
@@ -3181,7 +3229,7 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.reduce_size_short_message = {}
 cboe_cboeeurope_multicastsiquotes_pitch_v6_68.reduce_size_short_message.size =
   cboe_cboeeurope_multicastsiquotes_pitch_v6_68.time_offset.size + 
   cboe_cboeeurope_multicastsiquotes_pitch_v6_68.order_id.size + 
-  cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_short.size
+  cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_short.size
 
 -- Display: Reduce Size Short Message
 cboe_cboeeurope_multicastsiquotes_pitch_v6_68.reduce_size_short_message.display = function(packet, parent, length)
@@ -3198,8 +3246,8 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.reduce_size_short_message.fields =
   -- Order Id: Binary
   index, order_id = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.order_id.dissect(buffer, index, packet, parent)
 
-  -- Canceled Shares Short: Binary
-  index, canceled_shares_short = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_short.dissect(buffer, index, packet, parent)
+  -- Cancelled Shares Short: Binary
+  index, cancelled_shares_short = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_short.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -3229,7 +3277,7 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.reduce_size_long_message = {}
 cboe_cboeeurope_multicastsiquotes_pitch_v6_68.reduce_size_long_message.size =
   cboe_cboeeurope_multicastsiquotes_pitch_v6_68.time_offset.size + 
   cboe_cboeeurope_multicastsiquotes_pitch_v6_68.order_id.size + 
-  cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_long.size
+  cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_long.size
 
 -- Display: Reduce Size Long Message
 cboe_cboeeurope_multicastsiquotes_pitch_v6_68.reduce_size_long_message.display = function(packet, parent, length)
@@ -3246,8 +3294,8 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.reduce_size_long_message.fields = 
   -- Order Id: Binary
   index, order_id = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.order_id.dissect(buffer, index, packet, parent)
 
-  -- Canceled Shares Long: Binary
-  index, canceled_shares_long = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.canceled_shares_long.dissect(buffer, index, packet, parent)
+  -- Cancelled Shares Long: Binary
+  index, cancelled_shares_long = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.cancelled_shares_long.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -3442,14 +3490,14 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.order_executed_message.dissect = f
   end
 end
 
--- Add Order Flags
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags = {}
+-- Add Flags
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags = {}
 
--- Size: Add Order Flags
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.size = 1
+-- Size: Add Flags
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.size = 1
 
--- Display: Add Order Flags
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.display = function(range, value, packet, parent)
+-- Display: Add Flags
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.display = function(range, value, packet, parent)
   local flags = {}
 
   -- Is Si Quote flag set?
@@ -3460,8 +3508,8 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.display = function
   return table.concat(flags, "|")
 end
 
--- Dissect Bit Fields: Add Order Flags
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.bits = function(range, value, packet, parent)
+-- Dissect Bit Fields: Add Flags
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.bits = function(range, value, packet, parent)
 
   -- Unused 1: 1 Bit
   parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.unused_1, range, value)
@@ -3473,16 +3521,16 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.bits = function(ra
   parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.unused_6, range, value)
 end
 
--- Dissect: Add Order Flags
-cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.dissect = function(buffer, offset, packet, parent)
-  local size = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.size
+-- Dissect: Add Flags
+cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.dissect = function(buffer, offset, packet, parent)
+  local size = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.size
   local range = buffer(offset, size)
   local value = range:le_uint()
-  local display = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.display(range, value, packet, parent)
-  local element = parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.add_order_flags, range, display)
+  local display = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.display(range, value, packet, parent)
+  local element = parent:add(omi_cboe_cboeeurope_multicastsiquotes_pitch_v6_68.fields.add_flags, range, display)
 
   if show.structs then
-    cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.bits(range, value, packet, element)
+    cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.bits(range, value, packet, element)
   end
 
   return offset + size, value
@@ -3499,7 +3547,7 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_expanded_message.size =
   cboe_cboeeurope_multicastsiquotes_pitch_v6_68.quantity.size + 
   cboe_cboeeurope_multicastsiquotes_pitch_v6_68.symbol_long.size + 
   cboe_cboeeurope_multicastsiquotes_pitch_v6_68.price_long.size + 
-  cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.size + 
+  cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.size + 
   cboe_cboeeurope_multicastsiquotes_pitch_v6_68.participant_id.size
 
 -- Display: Add Order Expanded Message
@@ -3529,8 +3577,8 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_expanded_message.fields 
   -- Price Long: Binary Long Price
   index, price_long = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.price_long.dissect(buffer, index, packet, parent)
 
-  -- Add Order Flags: Struct of 3 fields
-  index, add_order_flags = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_order_flags.dissect(buffer, index, packet, parent)
+  -- Add Flags: Struct of 3 fields
+  index, add_flags = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.add_flags.dissect(buffer, index, packet, parent)
 
   -- Participant Id: Alphanumeric
   index, participant_id = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.participant_id.dissect(buffer, index, packet, parent)
@@ -3832,6 +3880,10 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.payload.dissect = function(buffer,
   if message_type == 0x35 then
     return cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_unknown_symbol_message.dissect(buffer, offset, packet, parent)
   end
+  -- Dissect Trade Break Message
+  if message_type == 0x2C then
+    return cboe_cboeeurope_multicastsiquotes_pitch_v6_68.trade_break_message.dissect(buffer, offset, packet, parent)
+  end
   -- Dissect End Of Session
   if message_type == 0x2D then
     return cboe_cboeeurope_multicastsiquotes_pitch_v6_68.end_of_session.dissect(buffer, offset, packet, parent)
@@ -3892,7 +3944,7 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.message_header.fields = function(b
   -- Message Length: 1 Byte Unsigned Fixed Width Integer
   index, message_length = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.message_length.dissect(buffer, index, packet, parent)
 
-  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 25 values
+  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 26 values
   index, message_type = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.message_type.dissect(buffer, index, packet, parent)
 
   return index
@@ -3956,7 +4008,7 @@ cboe_cboeeurope_multicastsiquotes_pitch_v6_68.message.fields = function(buffer, 
   -- Dependency element: Message Type
   local message_type = buffer(index - 1, 1):uint()
 
-  -- Payload: Runtime Type with 25 branches
+  -- Payload: Runtime Type with 26 branches
   index = cboe_cboeeurope_multicastsiquotes_pitch_v6_68.payload.dissect(buffer, index, packet, parent, message_type)
 
   return index

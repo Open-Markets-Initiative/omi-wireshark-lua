@@ -1,0 +1,3023 @@
+-----------------------------------------------------------------------
+-- Lua Script Wireshark Dissector
+--
+-- Please see end of file for rules and regulations
+-----------------------------------------------------------------------
+
+-- Ltse LtseEquities MemoirLastSale Sbe 2.0.a Protocol
+local omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a = Proto("Omi.Ltse.LtseEquities.MemoirLastSale.Sbe.v2.0.a", "Ltse LtseEquities MemoirLastSale Sbe 2.0.a")
+
+-- Protocol table
+local ltse_ltseequities_memoirlastsale_sbe_v2_0_a = {}
+
+-----------------------------------------------------------------------
+-- Declare Protocol Fields
+-----------------------------------------------------------------------
+
+-- Ltse LtseEquities MemoirLastSale Sbe 2.0.a Fields
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_id = ProtoField.new("Auction Id", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.auctionid", ftypes.UINT64, nil, nil, nil, "AuctionID")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_price = ProtoField.new("Auction Price", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.auctionprice", ftypes.DOUBLE, nil, nil, nil, "AuctionPrice")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_quantity = ProtoField.new("Auction Quantity", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.auctionquantity", ftypes.UINT64, nil, nil, nil, "AuctionQuantity")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_type = ProtoField.new("Auction Type", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.auctiontype", ftypes.STRING, nil, nil, nil, "AuctionType")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.block_length = ProtoField.new("Block Length", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.blocklength", ftypes.UINT16, nil, nil, nil, "Memx Udp Block length")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_auction_price = ProtoField.new("Corrected Auction Price", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedauctionprice", ftypes.DOUBLE, nil, nil, nil, "CorrectedAuctionPrice")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_auction_quantity = ProtoField.new("Corrected Auction Quantity", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedauctionquantity", ftypes.UINT64, nil, nil, nil, "CorrectedAuctionQuantity")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_sale_condition_1 = ProtoField.new("Corrected Sale Condition 1", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedsalecondition1", ftypes.STRING, nil, nil, nil, "CorrectedSaleCondition1")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_sale_condition_2 = ProtoField.new("Corrected Sale Condition 2", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedsalecondition2", ftypes.STRING, nil, nil, nil, "CorrectedSaleCondition2")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_sale_condition_3 = ProtoField.new("Corrected Sale Condition 3", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedsalecondition3", ftypes.STRING, nil, nil, nil, "CorrectedSaleCondition3")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_sale_condition_4 = ProtoField.new("Corrected Sale Condition 4", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedsalecondition4", ftypes.STRING, nil, nil, nil, "CorrectedSaleCondition4")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_trade_price = ProtoField.new("Corrected Trade Price", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedtradeprice", ftypes.DOUBLE, nil, nil, nil, "CorrectedTradePrice")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_trade_qty = ProtoField.new("Corrected Trade Qty", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedtradeqty", ftypes.UINT32, nil, nil, nil, "CorrectedTradeQty")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.halt_reason = ProtoField.new("Halt Reason", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.haltreason", ftypes.UINT8, nil, nil, nil, "HaltReason")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.header_length = ProtoField.new("Header Length", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.headerlength", ftypes.UINT8, nil, nil, nil, "Total bytes in this header")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.is_test_symbol = ProtoField.new("Is Test Symbol", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.istestsymbol", ftypes.UINT8, nil, nil, nil, "IsTestSymbol")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.last_price = ProtoField.new("Last Price", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.lastprice", ftypes.DOUBLE, nil, nil, nil, "LastPrice")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message = ProtoField.new("Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.message", ftypes.STRING, nil, nil, nil, "Memx Udp Message")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_count = ProtoField.new("Message Count", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.messagecount", ftypes.UINT16, nil, nil, nil, "Number of messages in this packet")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_length = ProtoField.new("Message Length", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.messagelength", ftypes.UINT16, nil, nil, nil, "Number of bytes in the following message")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_type = ProtoField.new("Message Type", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.messagetype", ftypes.UINT8, nil, nil, nil, "Memx Udp Message Type")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_auction_price = ProtoField.new("Original Auction Price", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.originalauctionprice", ftypes.DOUBLE, nil, nil, nil, "OriginalAuctionPrice")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_auction_quantity = ProtoField.new("Original Auction Quantity", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.originalauctionquantity", ftypes.UINT64, nil, nil, nil, "OriginalAuctionQuantity")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_sale_condition_1 = ProtoField.new("Original Sale Condition 1", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.originalsalecondition1", ftypes.STRING, nil, nil, nil, "OriginalSaleCondition1")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_sale_condition_2 = ProtoField.new("Original Sale Condition 2", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.originalsalecondition2", ftypes.STRING, nil, nil, nil, "OriginalSaleCondition2")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_sale_condition_3 = ProtoField.new("Original Sale Condition 3", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.originalsalecondition3", ftypes.STRING, nil, nil, nil, "OriginalSaleCondition3")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_sale_condition_4 = ProtoField.new("Original Sale Condition 4", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.originalsalecondition4", ftypes.STRING, nil, nil, nil, "OriginalSaleCondition4")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_trade_price = ProtoField.new("Original Trade Price", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.originaltradeprice", ftypes.DOUBLE, nil, nil, nil, "OriginalTradePrice")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_trade_qty = ProtoField.new("Original Trade Qty", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.originaltradeqty", ftypes.UINT32, nil, nil, nil, "OriginalTradeQty")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.round_lot = ProtoField.new("Round Lot", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.roundlot", ftypes.UINT32, nil, nil, nil, "RoundLot")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sale_condition_1 = ProtoField.new("Sale Condition 1", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.salecondition1", ftypes.STRING, nil, nil, nil, "SaleCondition1")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sale_condition_2 = ProtoField.new("Sale Condition 2", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.salecondition2", ftypes.STRING, nil, nil, nil, "SaleCondition2")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sale_condition_3 = ProtoField.new("Sale Condition 3", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.salecondition3", ftypes.STRING, nil, nil, nil, "SaleCondition3")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sale_condition_4 = ProtoField.new("Sale Condition 4", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.salecondition4", ftypes.STRING, nil, nil, nil, "SaleCondition4")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.schema_id = ProtoField.new("Schema Id", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.schemaid", ftypes.UINT8, nil, nil, nil, "The identifier of a message schema")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.security_id = ProtoField.new("Security Id", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.securityid", ftypes.UINT16, nil, nil, nil, "SecurityID")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.security_trading_status = ProtoField.new("Security Trading Status", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.securitytradingstatus", ftypes.STRING, nil, nil, nil, "SecurityTradingStatus")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.security_trading_status_reason = ProtoField.new("Security Trading Status Reason", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.securitytradingstatusreason", ftypes.STRING, nil, nil, nil, "SecurityTradingStatusReason")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sequence_number = ProtoField.new("Sequence Number", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.sequencenumber", ftypes.UINT64)
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sequenced_message = ProtoField.new("Sequenced Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.sequencedmessage", ftypes.STRING, nil, nil, nil, "Memx Udp Sequenced Message")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.session_id = ProtoField.new("Session Id", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.sessionid", ftypes.UINT64, nil, nil, nil, "session identifier")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.short_sale_restriction = ProtoField.new("Short Sale Restriction", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.shortsalerestriction", ftypes.UINT8, nil, nil, nil, "ShortSaleRestriction")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.symbol = ProtoField.new("Symbol", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.symbol", ftypes.STRING)
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.symbol_sfx = ProtoField.new("Symbol Sfx", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.symbolsfx", ftypes.STRING, nil, nil, nil, "SymbolSfx")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.template_id = ProtoField.new("Template Id", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.templateid", ftypes.UINT8, nil, nil, nil, "T8 Identifier of the message template")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.timestamp_utc = ProtoField.new("Timestamp", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.timestamp = ProtoField.new("Timestamp", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_id = ProtoField.new("Trade Id", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.tradeid", ftypes.UINT64, nil, nil, nil, "TradeID")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_price = ProtoField.new("Trade Price", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.tradeprice", ftypes.DOUBLE, nil, nil, nil, "TradePrice")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_qty = ProtoField.new("Trade Qty", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.tradeqty", ftypes.UINT32, nil, nil, nil, "TradeQty")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trading_session = ProtoField.new("Trading Session", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.tradingsession", ftypes.STRING, nil, nil, nil, "TradingSession")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.version = ProtoField.new("Version", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.version", ftypes.UINT16, nil, nil, nil, "The version number of the message schema that was used to encode a message")
+
+-- Ltse LtseEquities MemoirLastSale Sbe 2.0.a Framing
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.common_header = ProtoField.new("Common Header", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.commonheader", ftypes.STRING, nil, nil, nil, "Memx Udp Common Header")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.packet = ProtoField.new("Packet", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.packet", ftypes.STRING, nil, nil, nil, "Memx Udp Packet")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sbe_header = ProtoField.new("Sbe Header", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.sbeheader", ftypes.STRING)
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sbe_message = ProtoField.new("Sbe Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.sbemessage", ftypes.STRING)
+
+-- Ltse LtseEquities MemoirLastSale 2.0.a Application Messages
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_trade_message = ProtoField.new("Auction Trade Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.auctiontrademessage", ftypes.STRING, nil, nil, nil, "AuctionTradeMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.broken_auction_trade_message = ProtoField.new("Broken Auction Trade Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.brokenauctiontrademessage", ftypes.STRING, nil, nil, nil, "BrokenAuctionTradeMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_auction_trade_message = ProtoField.new("Corrected Auction Trade Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.correctedauctiontrademessage", ftypes.STRING, nil, nil, nil, "CorrectedAuctionTradeMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.instrument_directory_message = ProtoField.new("Instrument Directory Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.instrumentdirectorymessage", ftypes.STRING, nil, nil, nil, "InstrumentDirectoryMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.reg_sho_restriction_message = ProtoField.new("Reg Sho Restriction Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.regshorestrictionmessage", ftypes.STRING, nil, nil, nil, "RegSHORestrictionMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.security_trading_status_message = ProtoField.new("Security Trading Status Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.securitytradingstatusmessage", ftypes.STRING, nil, nil, nil, "SecurityTradingStatusMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_cancel_message = ProtoField.new("Trade Cancel Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.tradecancelmessage", ftypes.STRING, nil, nil, nil, "TradeCancelMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_correct_message = ProtoField.new("Trade Correct Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.tradecorrectmessage", ftypes.STRING, nil, nil, nil, "TradeCorrectMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_report_message = ProtoField.new("Trade Report Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.tradereportmessage", ftypes.STRING, nil, nil, nil, "TradeReportMessage")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trading_session_status_message = ProtoField.new("Trading Session Status Message", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.tradingsessionstatusmessage", ftypes.STRING, nil, nil, nil, "TradingSessionStatusMessage")
+
+-- Ltse LtseEquities MemoirLastSale 2.0.a Session Messages
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.heartbeat = ProtoField.new("Heartbeat", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.heartbeat", ftypes.BYTES, nil, nil, nil, "Memx Udp heartbeat: the session is alive and no sequenced message follows the header")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.session_shutdown = ProtoField.new("Session Shutdown", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.sessionshutdown", ftypes.BYTES, nil, nil, nil, "Memx Udp session shutdown: no further sequenced message will be sent for this session id")
+
+-- Ltse LtseEquities MemoirLastSale Sbe 2.0.a Generated Fields
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_index = ProtoField.new("Message Index", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.messageindex", ftypes.UINT16)
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "ltse.ltseequities.memoirlastsale.sbe.v2.0.a.messagesequencenumber", ftypes.UINT64)
+
+-- Ltse LtseEquities MemoirLastSale Sbe 2.0.a Expert Info
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.experts = {}
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.experts.undecoded = ProtoExpert.new("ltse.ltseequities.memoirlastsale.sbe.v2.0.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.experts = { ltse_ltseequities_memoirlastsale_sbe_v2_0_a.experts.undecoded }
+
+-----------------------------------------------------------------------
+-- Ltse LtseEquities MemoirLastSale Sbe 2.0.a Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "DateTime Local", 2 },
+  { 2, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp_format = 3
+
+
+-----------------------------------------------------------------------
+-- Declare Dissection Options
+-----------------------------------------------------------------------
+
+local show = {}
+
+-- Ltse LtseEquities MemoirLastSale Sbe 2.0.a Element Dissection Options
+show.application_messages = true
+show.headers = true
+show.structs = true
+show.indexes = true
+show.sequences = true
+
+-- Register Ltse LtseEquities MemoirLastSale Sbe 2.0.a Show Options
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
+-- Handle changed preferences
+function omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs_changed()
+
+  -- Check if preferences have changed
+  if show.application_messages ~= omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_application_messages then
+    show.application_messages = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_application_messages
+  end
+  if show.headers ~= omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_headers then
+    show.headers = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_headers
+  end
+  if show.structs ~= omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_structs then
+    show.structs = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_structs
+  end
+  if show.indexes ~= omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_indexes then
+    show.indexes = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_indexes
+  end
+  if show.sequences ~= omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_sequences then
+    show.sequences = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.show_sequences
+  end
+  if ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp_format ~= omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.timestamp_format then
+    ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp_format = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.prefs.timestamp_format
+  end
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Functions
+-----------------------------------------------------------------------
+
+
+-- Mark a sized group whose fields read past its end; raise any other failure as it was
+local function undecoded(failure, parent, expert, text)
+  if not string.find(tostring(failure), "Range is out of bounds", 1, true) then
+    error(failure, 0)
+  end
+
+  parent:add_proto_expert_info(expert, text)
+end
+-----------------------------------------------------------------------
+-- Ltse LtseEquities MemoirLastSale Sbe 2.0.a Fields
+-----------------------------------------------------------------------
+
+-- Auction Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id = {}
+
+-- Size: Auction Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.size = 8
+
+-- Display: Auction Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.display = function(value)
+  return "Auction Id: "..value
+end
+
+-- Dissect: Auction Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price = {}
+
+-- Size: Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.size = 8
+
+-- Display: Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.display = function(value)
+  return "Auction Price: "..value
+end
+
+-- Translate: Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.size
+  local range = buffer(offset, length)
+  local raw = range:int64()
+  local value = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.translate(raw)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_quantity = {}
+
+-- Size: Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_quantity.size = 8
+
+-- Display: Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_quantity.display = function(value)
+  return "Auction Quantity: "..value
+end
+
+-- Dissect: Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_quantity.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_quantity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-- Auction Type
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_type = {}
+
+-- Size: Auction Type
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_type.size = 1
+
+-- Display: Auction Type
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Auction Type: No Value"
+  end
+
+  if value == " " then
+    return "Auction Type: Unknown (<whitespace>)"
+  end
+  if value == "O" then
+    return "Auction Type: Opening (O)"
+  end
+  if value == "C" then
+    return "Auction Type: Closing (C)"
+  end
+  if value == "H" then
+    return "Auction Type: Halt (H)"
+  end
+  if value == "I" then
+    return "Auction Type: Ipo (I)"
+  end
+  if value == "P" then
+    return "Auction Type: Pause (P)"
+  end
+
+  return "Auction Type: Unknown("..value..")"
+end
+
+-- Dissect: Auction Type
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_type.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_type.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Block Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.block_length = {}
+
+-- Size: Block Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.block_length.size = 2
+
+-- Display: Block Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.block_length.display = function(value)
+  return "Block Length: "..value
+end
+
+-- Dissect: Block Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.block_length.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.block_length.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.block_length.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.block_length, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corrected Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price = {}
+
+-- Size: Corrected Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.size = 8
+
+-- Display: Corrected Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.display = function(value)
+  return "Corrected Auction Price: "..value
+end
+
+-- Translate: Corrected Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Corrected Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.size
+  local range = buffer(offset, length)
+  local raw = range:int64()
+  local value = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.translate(raw)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_auction_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corrected Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_quantity = {}
+
+-- Size: Corrected Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_quantity.size = 8
+
+-- Display: Corrected Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_quantity.display = function(value)
+  return "Corrected Auction Quantity: "..value
+end
+
+-- Dissect: Corrected Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_quantity.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_quantity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_auction_quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corrected Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1 = {}
+
+-- Size: Corrected Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.size = 1
+
+-- Display: Corrected Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Corrected Sale Condition 1: No Value"
+  end
+
+  if value == "@" then
+    return "Corrected Sale Condition 1: Regular Trade (@)"
+  end
+
+  return "Corrected Sale Condition 1: Unknown("..value..")"
+end
+
+-- Dissect: Corrected Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_sale_condition_1, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corrected Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2 = {}
+
+-- Size: Corrected Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.size = 1
+
+-- Display: Corrected Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Corrected Sale Condition 2: No Value"
+  end
+
+  if value == "F" then
+    return "Corrected Sale Condition 2: Intermarket Sweep (F)"
+  end
+  if value == "O" then
+    return "Corrected Sale Condition 2: Market Center Opening Trade (O)"
+  end
+  if value == "5" then
+    return "Corrected Sale Condition 2: Market Center Reopening Trade (5)"
+  end
+  if value == "6" then
+    return "Corrected Sale Condition 2: Market Center Closing Trade (6)"
+  end
+  if value == " " then
+    return "Corrected Sale Condition 2: Not Applicable (<whitespace>)"
+  end
+
+  return "Corrected Sale Condition 2: Unknown("..value..")"
+end
+
+-- Dissect: Corrected Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_sale_condition_2, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corrected Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3 = {}
+
+-- Size: Corrected Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.size = 1
+
+-- Display: Corrected Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Corrected Sale Condition 3: No Value"
+  end
+
+  if value == "T" then
+    return "Corrected Sale Condition 3: Form T (T)"
+  end
+  if value == " " then
+    return "Corrected Sale Condition 3: Not Applicable (<whitespace>)"
+  end
+
+  return "Corrected Sale Condition 3: Unknown("..value..")"
+end
+
+-- Dissect: Corrected Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_sale_condition_3, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corrected Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4 = {}
+
+-- Size: Corrected Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.size = 1
+
+-- Display: Corrected Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Corrected Sale Condition 4: No Value"
+  end
+
+  if value == "H" then
+    return "Corrected Sale Condition 4: Price Variation (H)"
+  end
+  if value == "I" then
+    return "Corrected Sale Condition 4: Odd Lot (I)"
+  end
+  if value == "X" then
+    return "Corrected Sale Condition 4: Auction Trade (X)"
+  end
+  if value == " " then
+    return "Corrected Sale Condition 4: Not Applicable (<whitespace>)"
+  end
+
+  return "Corrected Sale Condition 4: Unknown("..value..")"
+end
+
+-- Dissect: Corrected Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_sale_condition_4, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corrected Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price = {}
+
+-- Size: Corrected Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.size = 8
+
+-- Display: Corrected Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.display = function(value)
+  return "Corrected Trade Price: "..value
+end
+
+-- Translate: Corrected Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Corrected Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.size
+  local range = buffer(offset, length)
+  local raw = range:int64()
+  local value = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.translate(raw)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_trade_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corrected Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_qty = {}
+
+-- Size: Corrected Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_qty.size = 4
+
+-- Display: Corrected Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_qty.display = function(value)
+  return "Corrected Trade Qty: "..value
+end
+
+-- Dissect: Corrected Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_qty.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_qty.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_qty.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_trade_qty, range, value, display)
+
+  return offset + length, value
+end
+
+-- Halt Reason
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason = {}
+
+-- Size: Halt Reason
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.size = 1
+
+-- Display: Halt Reason
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.labels = {
+  [0] = "Halt Reason: Unknown (0)",
+  [1] = "Halt Reason: Admin (1)",
+  [2] = "Halt Reason: Additional Info Requested (2)",
+  [3] = "Halt Reason: Regulatory Concern (3)",
+  [4] = "Halt Reason: News Released (4)",
+  [5] = "Halt Reason: Merger Effective (5)",
+  [6] = "Halt Reason: Etf Component Prices Not Available (6)",
+  [7] = "Halt Reason: Order Imbalance (7)",
+  [8] = "Halt Reason: Luld Trading Pause (8)",
+  [9] = "Halt Reason: Corporate Action (9)",
+  [10] = "Halt Reason: New Security Offering (10)",
+  [11] = "Halt Reason: News Pending (11)",
+  [12] = "Halt Reason: Intraday Indicative Value Not Available (12)",
+  [13] = "Halt Reason: Operational (13)",
+  [14] = "Halt Reason: Sub Penny Trading (14)",
+  [15] = "Halt Reason: Market Wide Circuit Breaker Level 1 (15)",
+  [16] = "Halt Reason: Market Wide Circuit Breaker Level 2 (16)",
+  [17] = "Halt Reason: Market Wide Circuit Breaker Level 3 (17)",
+}
+
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.display = function(value)
+  return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.labels[value] or "Halt Reason: Unknown("..value..")"
+end
+
+-- Dissect: Halt Reason
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.halt_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-- Header Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.header_length = {}
+
+-- Size: Header Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.header_length.size = 1
+
+-- Display: Header Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.header_length.display = function(value)
+  return "Header Length: "..value
+end
+
+-- Dissect: Header Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.header_length.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.header_length.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.header_length.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.header_length, range, value, display)
+
+  return offset + length, value
+end
+
+-- Is Test Symbol
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol = {}
+
+-- Size: Is Test Symbol
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.size = 1
+
+-- Display: Is Test Symbol
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.labels = {
+  [0] = "Is Test Symbol: False (0)",
+  [1] = "Is Test Symbol: True (1)",
+}
+
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.display = function(value)
+  return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.labels[value] or "Is Test Symbol: Unknown("..value..")"
+end
+
+-- Dissect: Is Test Symbol
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.is_test_symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-- Last Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price = {}
+
+-- Size: Last Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.size = 8
+
+-- Display: Last Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.display = function(value)
+  return "Last Price: "..value
+end
+
+-- Translate: Last Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Last Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.size
+  local range = buffer(offset, length)
+  local raw = range:int64()
+  local value = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.translate(raw)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.last_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Count
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_count = {}
+
+-- Size: Message Count
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_count.size = 2
+
+-- Display: Message Count
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_count.display = function(value)
+  return "Message Count: "..value
+end
+
+-- Dissect: Message Count
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_count.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_count.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_count.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_count, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_length = {}
+
+-- Size: Message Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_length.size = 2
+
+-- Display: Message Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_length.display = function(value)
+  return "Message Length: "..value
+end
+
+-- Dissect: Message Length
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_length.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_length.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_length.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_length, range, value, display)
+
+  return offset + length, value
+end
+
+-- Message Type
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type = {}
+
+-- Size: Message Type
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.size = 1
+
+-- Display: Message Type
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.labels = {
+  [0] = "Message Type: Heartbeat Message (0)",
+  [1] = "Message Type: Session Shutdown Message (1)",
+  [2] = "Message Type: Sequenced Message (2)",
+}
+
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.display = function(value)
+  return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.labels[value] or "Message Type: Unknown("..value..")"
+end
+
+-- Dissect: Message Type
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price = {}
+
+-- Size: Original Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.size = 8
+
+-- Display: Original Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.display = function(value)
+  return "Original Auction Price: "..value
+end
+
+-- Translate: Original Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Original Auction Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.size
+  local range = buffer(offset, length)
+  local raw = range:int64()
+  local value = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.translate(raw)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_auction_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity = {}
+
+-- Size: Original Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.size = 8
+
+-- Display: Original Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.display = function(value)
+  return "Original Auction Quantity: "..value
+end
+
+-- Dissect: Original Auction Quantity
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_auction_quantity, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1 = {}
+
+-- Size: Original Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.size = 1
+
+-- Display: Original Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Original Sale Condition 1: No Value"
+  end
+
+  if value == "@" then
+    return "Original Sale Condition 1: Regular Trade (@)"
+  end
+
+  return "Original Sale Condition 1: Unknown("..value..")"
+end
+
+-- Dissect: Original Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_sale_condition_1, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2 = {}
+
+-- Size: Original Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.size = 1
+
+-- Display: Original Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Original Sale Condition 2: No Value"
+  end
+
+  if value == "F" then
+    return "Original Sale Condition 2: Intermarket Sweep (F)"
+  end
+  if value == "O" then
+    return "Original Sale Condition 2: Market Center Opening Trade (O)"
+  end
+  if value == "5" then
+    return "Original Sale Condition 2: Market Center Reopening Trade (5)"
+  end
+  if value == "6" then
+    return "Original Sale Condition 2: Market Center Closing Trade (6)"
+  end
+  if value == " " then
+    return "Original Sale Condition 2: Not Applicable (<whitespace>)"
+  end
+
+  return "Original Sale Condition 2: Unknown("..value..")"
+end
+
+-- Dissect: Original Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_sale_condition_2, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3 = {}
+
+-- Size: Original Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.size = 1
+
+-- Display: Original Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Original Sale Condition 3: No Value"
+  end
+
+  if value == "T" then
+    return "Original Sale Condition 3: Form T (T)"
+  end
+  if value == " " then
+    return "Original Sale Condition 3: Not Applicable (<whitespace>)"
+  end
+
+  return "Original Sale Condition 3: Unknown("..value..")"
+end
+
+-- Dissect: Original Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_sale_condition_3, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4 = {}
+
+-- Size: Original Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.size = 1
+
+-- Display: Original Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Original Sale Condition 4: No Value"
+  end
+
+  if value == "H" then
+    return "Original Sale Condition 4: Price Variation (H)"
+  end
+  if value == "I" then
+    return "Original Sale Condition 4: Odd Lot (I)"
+  end
+  if value == "X" then
+    return "Original Sale Condition 4: Auction Trade (X)"
+  end
+  if value == " " then
+    return "Original Sale Condition 4: Not Applicable (<whitespace>)"
+  end
+
+  return "Original Sale Condition 4: Unknown("..value..")"
+end
+
+-- Dissect: Original Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_sale_condition_4, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price = {}
+
+-- Size: Original Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.size = 8
+
+-- Display: Original Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.display = function(value)
+  return "Original Trade Price: "..value
+end
+
+-- Translate: Original Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Original Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.size
+  local range = buffer(offset, length)
+  local raw = range:int64()
+  local value = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.translate(raw)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_trade_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Original Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_qty = {}
+
+-- Size: Original Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_qty.size = 4
+
+-- Display: Original Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_qty.display = function(value)
+  return "Original Trade Qty: "..value
+end
+
+-- Dissect: Original Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_qty.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_qty.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_qty.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.original_trade_qty, range, value, display)
+
+  return offset + length, value
+end
+
+-- Round Lot
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.round_lot = {}
+
+-- Size: Round Lot
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.round_lot.size = 4
+
+-- Display: Round Lot
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.round_lot.display = function(value)
+  return "Round Lot: "..value
+end
+
+-- Dissect: Round Lot
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.round_lot.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.round_lot.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.round_lot.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.round_lot, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1 = {}
+
+-- Size: Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.size = 1
+
+-- Display: Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Sale Condition 1: No Value"
+  end
+
+  if value == "@" then
+    return "Sale Condition 1: Regular Trade (@)"
+  end
+
+  return "Sale Condition 1: Unknown("..value..")"
+end
+
+-- Dissect: Sale Condition 1
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sale_condition_1, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2 = {}
+
+-- Size: Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.size = 1
+
+-- Display: Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Sale Condition 2: No Value"
+  end
+
+  if value == "F" then
+    return "Sale Condition 2: Intermarket Sweep (F)"
+  end
+  if value == "O" then
+    return "Sale Condition 2: Market Center Opening Trade (O)"
+  end
+  if value == "5" then
+    return "Sale Condition 2: Market Center Reopening Trade (5)"
+  end
+  if value == "6" then
+    return "Sale Condition 2: Market Center Closing Trade (6)"
+  end
+  if value == " " then
+    return "Sale Condition 2: Not Applicable (<whitespace>)"
+  end
+
+  return "Sale Condition 2: Unknown("..value..")"
+end
+
+-- Dissect: Sale Condition 2
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sale_condition_2, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3 = {}
+
+-- Size: Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.size = 1
+
+-- Display: Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Sale Condition 3: No Value"
+  end
+
+  if value == "T" then
+    return "Sale Condition 3: Form T (T)"
+  end
+  if value == " " then
+    return "Sale Condition 3: Not Applicable (<whitespace>)"
+  end
+
+  return "Sale Condition 3: Unknown("..value..")"
+end
+
+-- Dissect: Sale Condition 3
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sale_condition_3, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4 = {}
+
+-- Size: Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.size = 1
+
+-- Display: Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Sale Condition 4: No Value"
+  end
+
+  if value == "H" then
+    return "Sale Condition 4: Price Variation (H)"
+  end
+  if value == "I" then
+    return "Sale Condition 4: Odd Lot (I)"
+  end
+  if value == "X" then
+    return "Sale Condition 4: Auction Trade (X)"
+  end
+  if value == " " then
+    return "Sale Condition 4: Not Applicable (<whitespace>)"
+  end
+
+  return "Sale Condition 4: Unknown("..value..")"
+end
+
+-- Dissect: Sale Condition 4
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sale_condition_4, range, value, display)
+
+  return offset + length, value
+end
+
+-- Schema Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.schema_id = {}
+
+-- Size: Schema Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.schema_id.size = 1
+
+-- Display: Schema Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.schema_id.display = function(value)
+  if value == 4 then
+    return "Schema Id: Com Memx Us Equities Memoir Lastsale Sbe V2 (4)"
+  end
+
+  return "Schema Id: Unknown("..value..")"
+end
+
+-- Dissect: Schema Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.schema_id.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.schema_id.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.schema_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.schema_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Security Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id = {}
+
+-- Size: Security Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size = 2
+
+-- Display: Security Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.display = function(value)
+  return "Security Id: "..value
+end
+
+-- Dissect: Security Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.security_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Security Trading Status
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status = {}
+
+-- Size: Security Trading Status
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status.size = 1
+
+-- Display: Security Trading Status
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Security Trading Status: No Value"
+  end
+
+  if value == "H" then
+    return "Security Trading Status: Halted (H)"
+  end
+  if value == "P" then
+    return "Security Trading Status: Paused (P)"
+  end
+  if value == "Q" then
+    return "Security Trading Status: Quoting (Q)"
+  end
+  if value == "T" then
+    return "Security Trading Status: Trading (T)"
+  end
+
+  return "Security Trading Status: Unknown("..value..")"
+end
+
+-- Dissect: Security Trading Status
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.security_trading_status, range, value, display)
+
+  return offset + length, value
+end
+
+-- Security Trading Status Reason
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_reason = {}
+
+-- Size: Security Trading Status Reason
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_reason.size = 1
+
+-- Display: Security Trading Status Reason
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_reason.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Security Trading Status Reason: No Value"
+  end
+
+  if value == "X" then
+    return "Security Trading Status Reason: None (X)"
+  end
+  if value == "R" then
+    return "Security Trading Status Reason: Regulatory (R)"
+  end
+  if value == "A" then
+    return "Security Trading Status Reason: Administrative (A)"
+  end
+
+  return "Security Trading Status Reason: Unknown("..value..")"
+end
+
+-- Dissect: Security Trading Status Reason
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_reason.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_reason.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_reason.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.security_trading_status_reason, range, value, display)
+
+  return offset + length, value
+end
+
+-- Sequence Number
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequence_number = {}
+
+-- Size: Sequence Number
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequence_number.size = 8
+
+-- Display: Sequence Number
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequence_number.display = function(value)
+  return "Sequence Number: "..value
+end
+
+-- Dissect: Sequence Number
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequence_number.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequence_number.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequence_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sequence_number, range, value, display)
+
+  return offset + length, value
+end
+
+-- Session Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_id = {}
+
+-- Size: Session Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_id.size = 8
+
+-- Display: Session Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_id.display = function(value)
+  return "Session Id: "..value
+end
+
+-- Dissect: Session Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_id.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_id.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.session_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Short Sale Restriction
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction = {}
+
+-- Size: Short Sale Restriction
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.size = 1
+
+-- Display: Short Sale Restriction
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.labels = {
+  [0] = "Short Sale Restriction: False (0)",
+  [1] = "Short Sale Restriction: True (1)",
+}
+
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.display = function(value)
+  return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.labels[value] or "Short Sale Restriction: Unknown("..value..")"
+end
+
+-- Dissect: Short Sale Restriction
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.short_sale_restriction, range, value, display)
+
+  return offset + length, value
+end
+
+-- Symbol
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol = {}
+
+-- Size: Symbol
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol.size = 6
+
+-- Display: Symbol
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Symbol: No Value"
+  end
+
+  return "Symbol: "..value
+end
+
+-- Dissect: Symbol
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-- Symbol Sfx
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol_sfx = {}
+
+-- Size: Symbol Sfx
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol_sfx.size = 6
+
+-- Display: Symbol Sfx
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol_sfx.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Symbol Sfx: No Value"
+  end
+
+  return "Symbol Sfx: "..value
+end
+
+-- Dissect: Symbol Sfx
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol_sfx.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol_sfx.size
+  local range = buffer(offset, length)
+
+  -- parse last octet
+  local last = buffer(offset + length - 1, 1):uint()
+
+  -- read full string or up to first zero
+  local value = ''
+  if last == 0 then
+    value = range:stringz()
+  else
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol_sfx.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.symbol_sfx, range, value, display)
+
+  return offset + length, value
+end
+
+-- Template Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id = {}
+
+-- Size: Template Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.size = 1
+
+-- Display: Template Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.labels = {
+  [1] = "Template Id: Instrument Directory Message (1)",
+  [2] = "Template Id: Reg Sho Restriction Message (2)",
+  [3] = "Template Id: Security Trading Status Message (3)",
+  [5] = "Template Id: Trading Session Status Message (5)",
+  [10] = "Template Id: Trade Report Message (10)",
+  [11] = "Template Id: Trade Cancel Message (11)",
+  [12] = "Template Id: Trade Correct Message (12)",
+  [13] = "Template Id: Auction Trade Message (13)",
+  [14] = "Template Id: Broken Auction Trade Message (14)",
+  [15] = "Template Id: Corrected Auction Trade Message (15)",
+}
+
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.display = function(value)
+  return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.labels[value] or "Template Id: Unknown("..value..")"
+end
+
+-- Dissect: Template Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.template_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Timestamp
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp = {}
+
+-- Size: Timestamp
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size = 8
+
+-- Dissect: Timestamp
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.timestamp
+  if ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp_format == 3 then field = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.timestamp_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
+
+  return offset + length, value
+end
+
+-- Trade Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id = {}
+
+-- Size: Trade Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.size = 8
+
+-- Display: Trade Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.display = function(value)
+  return "Trade Id: "..value
+end
+
+-- Dissect: Trade Id
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.size
+  local range = buffer(offset, length)
+  local value = range:uint64()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_id, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price = {}
+
+-- Size: Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.size = 8
+
+-- Display: Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.display = function(value)
+  return "Trade Price: "..value
+end
+
+-- Translate: Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
+-- Dissect: Trade Price
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.size
+  local range = buffer(offset, length)
+  local raw = range:int64()
+  local value = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.translate(raw)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty = {}
+
+-- Size: Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.size = 4
+
+-- Display: Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.display = function(value)
+  return "Trade Qty: "..value
+end
+
+-- Dissect: Trade Qty
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_qty, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trading Session
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session = {}
+
+-- Size: Trading Session
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session.size = 1
+
+-- Display: Trading Session
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Trading Session: No Value"
+  end
+
+  if value == "0" then
+    return "Trading Session: Overnight (0)"
+  end
+  if value == "1" then
+    return "Trading Session: Opening (1)"
+  end
+  if value == "2" then
+    return "Trading Session: Trading (2)"
+  end
+  if value == "3" then
+    return "Trading Session: Post Trading (3)"
+  end
+  if value == "4" then
+    return "Trading Session: Closed (4)"
+  end
+
+  return "Trading Session: Unknown("..value..")"
+end
+
+-- Dissect: Trading Session
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trading_session, range, value, display)
+
+  return offset + length, value
+end
+
+-- Version
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.version = {}
+
+-- Size: Version
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.version.size = 2
+
+-- Display: Version
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.version.display = function(value)
+  if value == 512 then
+    return "Version: 512"
+  end
+
+  return "Version: Unknown("..value..")"
+end
+
+-- Dissect: Version
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.version.dissect = function(buffer, offset, packet, parent)
+  local length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.version.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.version.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.version, range, value, display)
+
+  return offset + length, value
+end
+
+
+-----------------------------------------------------------------------
+-- Dissect Ltse LtseEquities MemoirLastSale Sbe 2.0.a
+-----------------------------------------------------------------------
+
+-- Corrected Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message = {}
+
+-- Size: Corrected Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_quantity.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.size
+
+-- Display: Corrected Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Corrected Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Auction Id: uint64
+  index, auction_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Id: uint64
+  index, trade_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.dissect(buffer, index, packet, parent)
+
+  -- Original Auction Quantity: uint64
+  index, original_auction_quantity = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.dissect(buffer, index, packet, parent)
+
+  -- Original Auction Price: Price
+  index, original_auction_price = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.dissect(buffer, index, packet, parent)
+
+  -- Original Sale Condition 1: SCSettlementType
+  index, original_sale_condition_1 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.dissect(buffer, index, packet, parent)
+
+  -- Original Sale Condition 2: SCTradeThroughExemptionType
+  index, original_sale_condition_2 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.dissect(buffer, index, packet, parent)
+
+  -- Original Sale Condition 3: SCExtendedHoursOrSoldType
+  index, original_sale_condition_3 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.dissect(buffer, index, packet, parent)
+
+  -- Original Sale Condition 4: SCSROTradeDetailType
+  index, original_sale_condition_4 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.dissect(buffer, index, packet, parent)
+
+  -- Corrected Auction Quantity: uint64
+  index, corrected_auction_quantity = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_quantity.dissect(buffer, index, packet, parent)
+
+  -- Corrected Auction Price: Price
+  index, corrected_auction_price = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_price.dissect(buffer, index, packet, parent)
+
+  -- Corrected Sale Condition 1: SCSettlementType
+  index, corrected_sale_condition_1 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.dissect(buffer, index, packet, parent)
+
+  -- Corrected Sale Condition 2: SCTradeThroughExemptionType
+  index, corrected_sale_condition_2 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.dissect(buffer, index, packet, parent)
+
+  -- Corrected Sale Condition 3: SCExtendedHoursOrSoldType
+  index, corrected_sale_condition_3 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.dissect(buffer, index, packet, parent)
+
+  -- Corrected Sale Condition 4: SCSROTradeDetailType
+  index, corrected_sale_condition_4 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Corrected Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.corrected_auction_trade_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Broken Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message = {}
+
+-- Size: Broken Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.size
+
+-- Display: Broken Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Broken Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Auction Id: uint64
+  index, auction_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Id: uint64
+  index, trade_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.dissect(buffer, index, packet, parent)
+
+  -- Original Auction Quantity: uint64
+  index, original_auction_quantity = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_quantity.dissect(buffer, index, packet, parent)
+
+  -- Original Auction Price: Price
+  index, original_auction_price = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_auction_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Broken Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.broken_auction_trade_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message = {}
+
+-- Size: Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_type.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_quantity.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.size
+
+-- Display: Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Auction Id: uint64
+  index, auction_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_id.dissect(buffer, index, packet, parent)
+
+  -- Auction Type: AuctionType
+  index, auction_type = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_type.dissect(buffer, index, packet, parent)
+
+  -- Auction Quantity: uint64
+  index, auction_quantity = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_quantity.dissect(buffer, index, packet, parent)
+
+  -- Auction Price: Price
+  index, auction_price = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_price.dissect(buffer, index, packet, parent)
+
+  -- Trade Id: uint64
+  index, trade_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 1: SCSettlementType
+  index, sale_condition_1 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 2: SCTradeThroughExemptionType
+  index, sale_condition_2 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 3: SCExtendedHoursOrSoldType
+  index, sale_condition_3 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 4: SCSROTradeDetailType
+  index, sale_condition_4 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Auction Trade Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.auction_trade_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Trade Correct Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message = {}
+
+-- Size: Trade Correct Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_qty.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_qty.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.size
+
+-- Display: Trade Correct Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trade Correct Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Id: uint64
+  index, trade_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.dissect(buffer, index, packet, parent)
+
+  -- Original Trade Qty: uint32
+  index, original_trade_qty = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_qty.dissect(buffer, index, packet, parent)
+
+  -- Original Trade Price: Price
+  index, original_trade_price = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_trade_price.dissect(buffer, index, packet, parent)
+
+  -- Original Sale Condition 1: SCSettlementType
+  index, original_sale_condition_1 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_1.dissect(buffer, index, packet, parent)
+
+  -- Original Sale Condition 2: SCTradeThroughExemptionType
+  index, original_sale_condition_2 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_2.dissect(buffer, index, packet, parent)
+
+  -- Original Sale Condition 3: SCExtendedHoursOrSoldType
+  index, original_sale_condition_3 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_3.dissect(buffer, index, packet, parent)
+
+  -- Original Sale Condition 4: SCSROTradeDetailType
+  index, original_sale_condition_4 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.original_sale_condition_4.dissect(buffer, index, packet, parent)
+
+  -- Corrected Trade Qty: uint32
+  index, corrected_trade_qty = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_qty.dissect(buffer, index, packet, parent)
+
+  -- Corrected Trade Price: Price
+  index, corrected_trade_price = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_trade_price.dissect(buffer, index, packet, parent)
+
+  -- Corrected Sale Condition 1: SCSettlementType
+  index, corrected_sale_condition_1 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_1.dissect(buffer, index, packet, parent)
+
+  -- Corrected Sale Condition 2: SCTradeThroughExemptionType
+  index, corrected_sale_condition_2 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_2.dissect(buffer, index, packet, parent)
+
+  -- Corrected Sale Condition 3: SCExtendedHoursOrSoldType
+  index, corrected_sale_condition_3 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_3.dissect(buffer, index, packet, parent)
+
+  -- Corrected Sale Condition 4: SCSROTradeDetailType
+  index, corrected_sale_condition_4 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_sale_condition_4.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trade Correct Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_correct_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Trade Cancel Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message = {}
+
+-- Size: Trade Cancel Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.size
+
+-- Display: Trade Cancel Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trade Cancel Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Id: uint64
+  index, trade_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Qty: uint32
+  index, trade_qty = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.dissect(buffer, index, packet, parent)
+
+  -- Last Price: Price
+  index, last_price = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.last_price.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 1: SCSettlementType
+  index, sale_condition_1 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 2: SCTradeThroughExemptionType
+  index, sale_condition_2 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 3: SCExtendedHoursOrSoldType
+  index, sale_condition_3 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 4: SCSROTradeDetailType
+  index, sale_condition_4 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trade Cancel Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_cancel_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Trade Report Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message = {}
+
+-- Size: Trade Report Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.size
+
+-- Display: Trade Report Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trade Report Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Id: uint64
+  index, trade_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_id.dissect(buffer, index, packet, parent)
+
+  -- Trade Qty: uint32
+  index, trade_qty = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_qty.dissect(buffer, index, packet, parent)
+
+  -- Trade Price: Price
+  index, trade_price = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_price.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 1: SCSettlementType
+  index, sale_condition_1 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_1.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 2: SCTradeThroughExemptionType
+  index, sale_condition_2 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_2.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 3: SCExtendedHoursOrSoldType
+  index, sale_condition_3 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_3.dissect(buffer, index, packet, parent)
+
+  -- Sale Condition 4: SCSROTradeDetailType
+  index, sale_condition_4 = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sale_condition_4.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trade Report Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trade_report_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Trading Session Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message = {}
+
+-- Size: Trading Session Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session.size
+
+-- Display: Trading Session Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Trading Session Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Trading Session: TradingSessionType
+  index, trading_session = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Trading Session Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.trading_session_status_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Security Trading Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message = {}
+
+-- Size: Security Trading Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_reason.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.size
+
+-- Display: Security Trading Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Security Trading Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Security Trading Status: SecurityTradingStatusType
+  index, security_trading_status = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status.dissect(buffer, index, packet, parent)
+
+  -- Security Trading Status Reason: SecurityTradingStatusReasonType
+  index, security_trading_status_reason = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_reason.dissect(buffer, index, packet, parent)
+
+  -- Halt Reason: HaltReasonType
+  index, halt_reason = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.halt_reason.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Security Trading Status Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.security_trading_status_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Reg Sho Restriction Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message = {}
+
+-- Size: Reg Sho Restriction Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.size
+
+-- Display: Reg Sho Restriction Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Reg Sho Restriction Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Short Sale Restriction: BooleanType
+  index, short_sale_restriction = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.short_sale_restriction.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Reg Sho Restriction Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.reg_sho_restriction_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Instrument Directory Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message = {}
+
+-- Size: Instrument Directory Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol_sfx.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.round_lot.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.size
+
+-- Display: Instrument Directory Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Instrument Directory Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Timestamp: UTCTimestampNanos
+  index, timestamp = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.timestamp.dissect(buffer, index, packet, parent)
+
+  -- Security Id: uint16
+  index, security_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_id.dissect(buffer, index, packet, parent)
+
+  -- Symbol: InstrumentDirectorySymbol
+  index, symbol = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol.dissect(buffer, index, packet, parent)
+
+  -- Symbol Sfx: InstrumentDirectorySymbolSfx
+  index, symbol_sfx = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.symbol_sfx.dissect(buffer, index, packet, parent)
+
+  -- Round Lot: uint32
+  index, round_lot = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.round_lot.dissect(buffer, index, packet, parent)
+
+  -- Is Test Symbol: BooleanType
+  index, is_test_symbol = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.is_test_symbol.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Instrument Directory Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.instrument_directory_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Payload
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.payload = {}
+
+-- Dispatch: Payload
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.payload.dispatch = {
+  [1] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.instrument_directory_message.dissect,
+  [2] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.reg_sho_restriction_message.dissect,
+  [3] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.security_trading_status_message.dissect,
+  [5] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trading_session_status_message.dissect,
+  [10] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_report_message.dissect,
+  [11] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_cancel_message.dissect,
+  [12] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.trade_correct_message.dissect,
+  [13] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.auction_trade_message.dissect,
+  [14] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.broken_auction_trade_message.dissect,
+  [15] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.corrected_auction_trade_message.dissect,
+}
+
+-- Dissect: Payload
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.payload.dissect = function(buffer, offset, packet, parent, template_id)
+  local dissect = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.payload.dispatch[template_id]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Sbe Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header = {}
+
+-- Size: Sbe Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.block_length.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.schema_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.version.size
+
+-- Display: Sbe Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Sbe Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Block Length: 2 Byte Unsigned Fixed Width Integer
+  index, block_length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.block_length.dissect(buffer, index, packet, parent)
+
+  -- Template Id: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  index, template_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.template_id.dissect(buffer, index, packet, parent)
+
+  -- Schema Id: 1 Byte Unsigned Fixed Width Integer Static
+  index, schema_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.schema_id.dissect(buffer, index, packet, parent)
+
+  -- Version: 2 Byte Unsigned Fixed Width Integer Static
+  index, version = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.version.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Sbe Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sbe_header, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Sbe Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_message = {}
+
+-- Display: Sbe Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Sbe Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_message.fields = function(buffer, offset, packet, parent, size_of_sbe_message)
+  local index = offset
+
+  -- Sbe Header: Struct of 4 fields
+  index, sbe_header = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Template Id
+  local template_id = buffer(index - 4, 1):uint()
+
+  -- Payload: Runtime Type with 10 branches
+  index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.payload.dissect(buffer, index, packet, parent, template_id)
+
+  return index
+end
+
+-- Dissect: Sbe Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_message.dissect = function(buffer, offset, packet, parent, size_of_sbe_message)
+  local index = offset + size_of_sbe_message
+
+  -- Its fields read only its own bytes: a layout running past them is marked, not raised
+  local bounded = buffer(0, math.min(index, buffer:len())):tvb()
+
+  -- Optionally add group/struct element to protocol tree
+  if show.structs then
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sbe_message, buffer(offset, 0))
+    local decoded, failure = pcall(ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
+    if not decoded then
+      undecoded(failure, parent, ltse_ltseequities_memoirlastsale_sbe_v2_0_a.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    end
+    parent:set_len(size_of_sbe_message)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_message.display(buffer, packet, parent)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    local decoded, failure = pcall(ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
+    if not decoded then
+      undecoded(failure, parent, ltse_ltseequities_memoirlastsale_sbe_v2_0_a.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    end
+
+    return index
+  end
+end
+
+-- Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message = {}
+
+-- Display: Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message.fields = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local index = offset
+
+  -- Implicit Message Index
+  if message_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_index, message_index)
+    iteration:set_generated()
+  end
+
+  -- Implicit Message Sequence Number
+  if message_index ~= nil and show.sequences and ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet_sequence ~= nil then
+    local sequence = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message_sequence_number, UInt64.new(ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet_sequence + message_index - 1))
+    sequence:set_generated()
+  end
+
+  -- Message Length: 2 Byte Unsigned Fixed Width Integer
+  index, message_length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_length.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Block Length
+  local block_length = buffer(index, 2):uint()
+
+  -- Runtime Size Of: Sbe Message
+  local size_of_sbe_message = block_length + 6
+
+  -- Sbe Message: Struct of 2 fields
+  index, sbe_message = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sbe_message.dissect(buffer, index, packet, parent, size_of_sbe_message)
+
+  return index
+end
+
+-- Dissect: Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message.dissect = function(buffer, offset, packet, parent, size_of_message, message_index)
+  local index = offset + size_of_message
+
+  -- Its fields read only its own bytes: a layout running past them is marked, not raised
+  local bounded = buffer(0, math.min(index, buffer:len())):tvb()
+
+  -- Optionally add group/struct element to protocol tree
+  if show.structs then
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.message, buffer(offset, 0))
+    local decoded, failure = pcall(ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
+    if not decoded then
+      undecoded(failure, parent, ltse_ltseequities_memoirlastsale_sbe_v2_0_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    end
+    parent:set_len(size_of_message)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message.display(buffer, packet, parent)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    local decoded, failure = pcall(ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
+    if not decoded then
+      undecoded(failure, parent, ltse_ltseequities_memoirlastsale_sbe_v2_0_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    end
+
+    return index
+  end
+end
+
+-- Sequenced Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message = {}
+
+-- Calculate size of: Sequenced Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_count.size
+
+  -- Parse runtime size of: Message
+  local message_length = buffer(offset + index - 0, 2):uint()
+  index = index + message_length + 2
+
+  return index
+end
+
+-- Display: Sequenced Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Sequenced Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Count: 2 Byte Unsigned Fixed Width Integer
+  index, message_count = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_count.dissect(buffer, index, packet, parent)
+
+  -- Repeating: Message
+  for message_index = 1, message_count do
+
+    -- Dependency element: Message Length
+    local message_length = buffer(index, 2):uint()
+
+    -- Runtime Size Of: Message
+    local size_of_message = message_length + 2
+
+    -- Message: Struct of 2 fields
+    index, message = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message.dissect(buffer, index, packet, parent, size_of_message, message_index)
+  end
+
+  return index
+end
+
+-- Dissect: Sequenced Message
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.sequenced_message, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Session Shutdown
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_shutdown = {}
+
+-- Display: Session Shutdown
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_shutdown.display = function(packet, parent, length)
+  return "Session Shutdown"
+end
+
+
+-- Dissect: Session Shutdown
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_shutdown.dissect = function(buffer, offset, packet, parent)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_shutdown.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Heartbeat
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.heartbeat = {}
+
+-- Display: Heartbeat
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.heartbeat.display = function(packet, parent, length)
+  return "Heartbeat"
+end
+
+
+-- Dissect: Heartbeat
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.heartbeat.dissect = function(buffer, offset, packet, parent)
+  local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.heartbeat.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Sequenced Messages
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_messages = {}
+
+-- Dispatch: Sequenced Messages
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_messages.dispatch = {
+  [0] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.heartbeat.dissect,
+  [1] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_shutdown.dissect,
+  [2] = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_message.dissect,
+}
+
+-- Dissect: Sequenced Messages
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_messages.dissect = function(buffer, offset, packet, parent, message_type)
+  local dissect = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_messages.dispatch[message_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Common Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header = {}
+
+-- Size: Common Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.size =
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.header_length.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_id.size + 
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequence_number.size
+
+-- Display: Common Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Common Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  index, message_type = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.message_type.dissect(buffer, index, packet, parent)
+
+  -- Header Length: 1 Byte Unsigned Fixed Width Integer
+  index, header_length = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.header_length.dissect(buffer, index, packet, parent)
+
+  -- Session Id: 8 Byte Unsigned Fixed Width Integer
+  index, session_id = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.session_id.dissect(buffer, index, packet, parent)
+
+  -- Sequence Number: 8 Byte Unsigned Fixed Width Integer
+  index, sequence_number = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequence_number.dissect(buffer, index, packet, parent)
+
+  -- Sequence base for the packet's messages
+  ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet_sequence = sequence_number
+
+  return index
+end
+
+-- Dissect: Common Header
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.dissect = function(buffer, offset, packet, parent)
+  if show.headers then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.fields.common_header, buffer(offset, 0))
+    local index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Packet
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet = {}
+
+-- Verify required size of Udp packet
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet.requiredsize = function(buffer)
+  return buffer:len() >= ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.size
+end
+
+-- Dissect Packet
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet.dissect = function(buffer, packet, parent)
+  local index = 0
+
+  -- Common Header: Struct of 4 fields
+  index, common_header = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.common_header.dissect(buffer, index, packet, parent)
+
+  -- Dependency element: Message Type
+  local message_type = buffer(index - 18, 1):uint()
+
+  -- Sequenced Messages: Runtime Type with 3 branches
+  index = ltse_ltseequities_memoirlastsale_sbe_v2_0_a.sequenced_messages.dissect(buffer, index, packet, parent, message_type)
+
+  return index
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Dissector and Components
+-----------------------------------------------------------------------
+
+-- Initialize Dissector
+function omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.init()
+end
+
+-- Dissector for Ltse LtseEquities MemoirLastSale Sbe 2.0.a
+function omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.dissector(buffer, packet, parent)
+  -- Set protocol name
+  packet.cols.protocol = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.name
+
+  -- Dissect protocol
+  local protocol = parent:add(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a, buffer(), omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.description, "("..buffer:len().." Bytes)")
+  return ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet.dissect(buffer, packet, protocol)
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Fingerprints
+-----------------------------------------------------------------------
+
+-- Fingerprint of Packet: would its message dispatch accept this frame?
+ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet.fingerprint = function(buffer)
+  if buffer:len() < 1 then
+    return false
+  end
+
+  local message_type = buffer(0, 1):uint()
+
+  -- Heartbeat
+  if message_type == 0 then
+    return true
+  end
+
+  -- Session Shutdown
+  if message_type == 1 then
+    return true
+  end
+
+  -- Sequenced Message
+  if message_type == 2 then
+    return true
+  end
+
+  return false
+end
+
+
+-----------------------------------------------------------------------
+-- Protocol Heuristics
+-----------------------------------------------------------------------
+
+-- Dissector Heuristic for Ltse LtseEquities MemoirLastSale Sbe 2.0.a (Udp)
+local function omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a_udp_heuristic(buffer, packet, parent)
+  -- Verify packet length
+  if not ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet.requiredsize(buffer) then return false end
+
+  -- Verify the frame matches this udp packet message dispatch
+  if not ltse_ltseequities_memoirlastsale_sbe_v2_0_a.packet.fingerprint(buffer) then return false end
+
+  -- Protocol is valid, set conversation and dissect this packet
+  packet.conversation = omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a
+  omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a.dissector(buffer, packet, parent)
+
+  return true
+end
+
+-- Register Heuristic for Ltse LtseEquities MemoirLastSale Sbe 2.0.a
+omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a:register_heuristic("udp", omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a_udp_heuristic)
+
+-- Register Ltse LtseEquities MemoirLastSale Sbe 2.0.a for Decode As
+local udp_table = DissectorTable.get("udp.port")
+udp_table:add_for_decode_as(omi_ltse_ltseequities_memoirlastsale_sbe_v2_0_a)
+
+-----------------------------------------------------------------------
+-- Lua dissectors are an easily edited and modified cross-platform dissection solution.
+-- Feel free to modify. Enjoy.
+-----------------------------------------------------------------------
+--
+-- Protocol:
+--   Organization: Long-Term Stock Exchange
+--   Version: 2.0.a
+--   Date: Tuesday, August 4, 2026
+--   Specification: MEMOIR Last Sale Feed for LTSE-v2.0a.pdf
+--
+-- Script:
+--   Compiler: 2.0
+--   License: GPL-2.0-or-later
+--   Authors: Omi Developers
+--
+-- Copyright (c) 2026 Scaled Sources LLC.
+--   https://www.scaledsources.com
+--
+-- This dissector code is contributed to The Open Markets Initiative under
+-- the license noted above.
+--   https://openmarketsinitiative.com
+--
+-- Protocol Compiler technologies used to produce this file are
+-- the subject of patents owned by Scaled Sources LLC.  Those patent
+-- rights are retained and are not transferred by this contribution:
+--   https://patents.google.com/patent/US12101388B2/en
+--   https://patents.google.com/patent/US20240419416A1/en
+--   https://patents.google.com/patent/US20260368281A1/en
+--
+-----------------------------------------------------------------------

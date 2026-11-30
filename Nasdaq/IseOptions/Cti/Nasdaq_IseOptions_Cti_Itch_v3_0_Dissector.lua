@@ -5576,7 +5576,7 @@ tcp_table:add_for_decode_as(omi_nasdaq_iseoptions_cti_itch_v3_0)
 --   Version: 3.0
 --   Date: Monday, August 3, 2026
 --   Specification: Options_CTI.pdf
---   Specification: Options_ETH_CTI.pdf
+--   Specification: Options_ETH_CTI (2026-11-28).pdf
 --   Specification: soupbintcp.pdf
 --   Specification: soupbintcp.pdf
 --

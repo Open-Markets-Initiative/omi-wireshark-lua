@@ -809,7 +809,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.size = 16
 -- Display: Appl Beg Msg Id
 bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Appl Beg Msg Id: No Value"
   end
 
@@ -865,7 +865,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.size = 16
 -- Display: Appl End Msg Id
 bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Appl End Msg Id: No Value"
   end
 
@@ -1002,7 +1002,7 @@ bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.size = 16
 -- Display: Appl Msg Id
 bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Appl Msg Id: No Value"
   end
 
@@ -6559,7 +6559,7 @@ bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.size = 16
 -- Display: Ref Appl Last Msg Id
 bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.display = function(value)
   -- Check if field has value
-  if value == 0x00000000000000000000000000000000 then
+  if value == "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00" then
     return "Ref Appl Last Msg Id: No Value"
   end
 

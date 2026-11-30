@@ -26,8 +26,8 @@ omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.benchmark_refer
 omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.block_volume = ProtoField.new("Block Volume", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.blockvolume", ftypes.UINT32, nil, nil, nil, "Total number of block contracts traded")
 omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.buy_contracts = ProtoField.new("Buy Contracts", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.buycontracts", ftypes.UINT32, nil, nil, nil, "Cumulative buy contracts at the Reference Price and above")
 omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.call_put = ProtoField.new("Call Put", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.callput", ftypes.STRING, nil, nil, nil, "Call/Put")
-omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.canceled_contracts_long = ProtoField.new("Canceled Contracts Long", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.canceledcontractslong", ftypes.UINT32, nil, nil, nil, "Number of contracts canceled")
-omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.canceled_contracts_short = ProtoField.new("Canceled Contracts Short", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.canceledcontractsshort", ftypes.UINT16, nil, nil, nil, "Number of contracts canceled")
+omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_long = ProtoField.new("Cancelled Contracts Long", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.cancelledcontractslong", ftypes.UINT32, nil, nil, nil, "Number of contracts cancelled")
+omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_short = ProtoField.new("Cancelled Contracts Short", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.cancelledcontractsshort", ftypes.UINT16, nil, nil, nil, "Number of contracts cancelled")
 omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cboe_trade_flags = ProtoField.new("Cboe Trade Flags", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.cboetradeflags", ftypes.STRING)
 omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.close_price = ProtoField.new("Close Price", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.closeprice", ftypes.DOUBLE, nil, nil, nil, "For futures represents a calculated price based upon VWAP, last traded or mid-point price. For options represents a price provided by an external vendor")
 omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.complex_instrument_id = ProtoField.new("Complex Instrument Id", "cboe.cedxderivatives.multicastdepthofbook.pitch.v1.11.complexinstrumentid", ftypes.STRING)
@@ -409,7 +409,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.display(value, buffer, offset, packet, parent)
 
@@ -573,48 +573,48 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.dissect = functio
   return offset + length, value
 end
 
--- Canceled Contracts Long
-cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_long = {}
+-- Cancelled Contracts Long
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long = {}
 
--- Size: Canceled Contracts Long
-cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_long.size = 4
+-- Size: Cancelled Contracts Long
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.size = 4
 
--- Display: Canceled Contracts Long
-cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_long.display = function(value)
-  return "Canceled Contracts Long: "..value
+-- Display: Cancelled Contracts Long
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.display = function(value)
+  return "Cancelled Contracts Long: "..value
 end
 
--- Dissect: Canceled Contracts Long
-cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_long.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_long.size
+-- Dissect: Cancelled Contracts Long
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.size
   local range = buffer(offset, length)
   local value = range:le_uint()
-  local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_long.display(value, buffer, offset, packet, parent)
+  local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.canceled_contracts_long, range, value, display)
+  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_long, range, value, display)
 
   return offset + length, value
 end
 
--- Canceled Contracts Short
-cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_short = {}
+-- Cancelled Contracts Short
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short = {}
 
--- Size: Canceled Contracts Short
-cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_short.size = 2
+-- Size: Cancelled Contracts Short
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.size = 2
 
--- Display: Canceled Contracts Short
-cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_short.display = function(value)
-  return "Canceled Contracts Short: "..value
+-- Display: Cancelled Contracts Short
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.display = function(value)
+  return "Cancelled Contracts Short: "..value
 end
 
--- Dissect: Canceled Contracts Short
-cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_short.dissect = function(buffer, offset, packet, parent)
-  local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_short.size
+-- Dissect: Cancelled Contracts Short
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.dissect = function(buffer, offset, packet, parent)
+  local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.size
   local range = buffer(offset, length)
   local value = range:le_uint()
-  local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_short.display(value, buffer, offset, packet, parent)
+  local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.canceled_contracts_short, range, value, display)
+  parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_short, range, value, display)
 
   return offset + length, value
 end
@@ -721,7 +721,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -750,7 +750,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -1191,7 +1191,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.display(value, buffer, offset, packet, parent)
 
@@ -1875,7 +1875,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.display(value, buffer, offset, packet, parent)
 
@@ -1934,7 +1934,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.display(value, buffer, offset, packet, parent)
 
@@ -1963,7 +1963,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.display(value, buffer, offset, packet, parent)
 
@@ -2015,7 +2015,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.display(value, buffer, offset, packet, parent)
 
@@ -2169,7 +2169,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -2425,7 +2425,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -4710,7 +4710,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message 
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message.size =
   cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.size + 
   cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.size + 
-  cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_short.size
+  cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.size
 
 -- Display: Reduce Size Short Message
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message.display = function(packet, parent, length)
@@ -4727,8 +4727,8 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_short_message.
   -- Order Id: Binary
   index, order_id = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.dissect(buffer, index, packet, parent)
 
-  -- Canceled Contracts Short: Binary
-  index, canceled_contracts_short = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_short.dissect(buffer, index, packet, parent)
+  -- Cancelled Contracts Short: Binary
+  index, cancelled_contracts_short = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -4758,7 +4758,7 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message =
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message.size =
   cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.size + 
   cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.size + 
-  cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_long.size
+  cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.size
 
 -- Display: Reduce Size Long Message
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message.display = function(packet, parent, length)
@@ -4775,8 +4775,8 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reduce_size_long_message.f
   -- Order Id: Binary
   index, order_id = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.dissect(buffer, index, packet, parent)
 
-  -- Canceled Contracts Long: Binary
-  index, canceled_contracts_long = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.canceled_contracts_long.dissect(buffer, index, packet, parent)
+  -- Cancelled Contracts Long: Binary
+  index, cancelled_contracts_long = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.dissect(buffer, index, packet, parent)
 
   return index
 end

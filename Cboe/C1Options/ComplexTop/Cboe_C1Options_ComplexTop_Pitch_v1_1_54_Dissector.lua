@@ -318,7 +318,7 @@ end
 cboe_c1options_complextop_pitch_v1_1_54.ask_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_complextop_pitch_v1_1_54.ask_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_c1options_complextop_pitch_v1_1_54.ask_price_long.translate(raw)
   local display = cboe_c1options_complextop_pitch_v1_1_54.ask_price_long.display(value, buffer, offset, packet, parent)
 
@@ -347,7 +347,7 @@ end
 cboe_c1options_complextop_pitch_v1_1_54.ask_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_complextop_pitch_v1_1_54.ask_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_c1options_complextop_pitch_v1_1_54.ask_price_short.translate(raw)
   local display = cboe_c1options_complextop_pitch_v1_1_54.ask_price_short.display(value, buffer, offset, packet, parent)
 
@@ -526,7 +526,7 @@ end
 cboe_c1options_complextop_pitch_v1_1_54.bid_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_complextop_pitch_v1_1_54.bid_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_c1options_complextop_pitch_v1_1_54.bid_price_long.translate(raw)
   local display = cboe_c1options_complextop_pitch_v1_1_54.bid_price_long.display(value, buffer, offset, packet, parent)
 
@@ -555,7 +555,7 @@ end
 cboe_c1options_complextop_pitch_v1_1_54.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_complextop_pitch_v1_1_54.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_c1options_complextop_pitch_v1_1_54.bid_price_short.translate(raw)
   local display = cboe_c1options_complextop_pitch_v1_1_54.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -1372,7 +1372,7 @@ end
 cboe_c1options_complextop_pitch_v1_1_54.price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_complextop_pitch_v1_1_54.price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_c1options_complextop_pitch_v1_1_54.price_long.translate(raw)
   local display = cboe_c1options_complextop_pitch_v1_1_54.price_long.display(value, buffer, offset, packet, parent)
 
@@ -1401,7 +1401,7 @@ end
 cboe_c1options_complextop_pitch_v1_1_54.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_complextop_pitch_v1_1_54.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = range:le_int()
   local value = cboe_c1options_complextop_pitch_v1_1_54.price_short.translate(raw)
   local display = cboe_c1options_complextop_pitch_v1_1_54.price_short.display(value, buffer, offset, packet, parent)
 
@@ -1476,7 +1476,7 @@ end
 cboe_c1options_complextop_pitch_v1_1_54.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_complextop_pitch_v1_1_54.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = range:le_int64()
   local value = cboe_c1options_complextop_pitch_v1_1_54.reference_price.translate(raw)
   local display = cboe_c1options_complextop_pitch_v1_1_54.reference_price.display(value, buffer, offset, packet, parent)
 
