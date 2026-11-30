@@ -190,6 +190,27 @@ trim_right_spaces = function(str)
   return str:sub(1, finish)
 end
 
+-- an integer whose top bit is its sign and the rest its magnitude
+sign_magnitude = function(range, little)
+  if range:len() > 4 then
+    local bits = little and range:le_uint64() or range:uint64()
+    local high = bits:higher()
+    local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len() - 4]
+    local magnitude = Int64.new(bits:lower(), high % top)
+    if high >= top then
+      return -magnitude
+    end
+    return magnitude
+  end
+
+  local bits = little and range:le_uint() or range:uint()
+  local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len()]
+  if bits >= top then
+    return -(bits - top)
+  end
+  return bits
+end
+
 
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
@@ -330,7 +351,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.average_daily_turnover_adt.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.average_daily_turnover_adt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.average_daily_turnover_adt.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.average_daily_turnover_adt.display(value, buffer, offset, packet, parent)
 
@@ -410,7 +431,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.dynamic_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.dynamic_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1039,7 +1060,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.price.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.price.display(value, buffer, offset, packet, parent)
 
@@ -1417,7 +1438,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.static_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.static_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1446,7 +1467,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.statistic_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.statistic_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.statistic_price.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.statistic_price.display(value, buffer, offset, packet, parent)
 
@@ -1848,7 +1869,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.turnover.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.turnover.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.turnover.display(value, buffer, offset, packet, parent)
 
@@ -1877,7 +1898,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.turnover_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.turnover_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.turnover_on_book_only.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
@@ -2023,7 +2044,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.vwap.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.vwap.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.vwap.display(value, buffer, offset, packet, parent)
 
@@ -2052,7 +2073,7 @@ end
 lseg_lse_level2mbo_gtp_v27_3.vwap_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_level2mbo_gtp_v27_3.vwap_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_level2mbo_gtp_v27_3.vwap_on_book_only.translate(raw)
   local display = lseg_lse_level2mbo_gtp_v27_3.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 

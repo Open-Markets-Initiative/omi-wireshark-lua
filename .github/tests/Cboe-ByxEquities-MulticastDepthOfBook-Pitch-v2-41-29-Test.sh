@@ -136,6 +136,14 @@ grep "cboe.byxequities.multicastdepthofbook.pitch.v2.41.29.timeoffset" Cboe.ByxE
 grep "cboe.byxequities.multicastdepthofbook.pitch.v2.41.29.symbollong" Cboe.ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29.RetailPriceImprovementMessage.json
 grep "cboe.byxequities.multicastdepthofbook.pitch.v2.41.29.retailpriceimprovement" Cboe.ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29.RetailPriceImprovementMessage.json
 runuser -u tester -- tshark \
+  -r "omi-data-packets/Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/TimeMessage.pcap" \
+  -X "lua_script:Cboe/ByxEquities/MulticastDepthOfBook/Cboe_ByxEquities_MulticastDepthOfBook_Pitch_v2_41_29_Dissector.lua" \
+  -T json \
+  > Cboe.ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29.TimeMessage.json 2> Cboe.ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29.TimeMessage.json.stderr \
+  || { echo "--- tshark FAILED (TimeMessage) ---"; cat Cboe.ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29.TimeMessage.json.stderr; exit 1; }
+
+grep "cboe.byxequities.multicastdepthofbook.pitch.v2.41.29.time" Cboe.ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29.TimeMessage.json
+runuser -u tester -- tshark \
   -r "omi-data-packets/Cboe/ByxEquities.MulticastDepthOfBook.Pitch.v2.41.29/TradeLongMessage.pcap" \
   -X "lua_script:Cboe/ByxEquities/MulticastDepthOfBook/Cboe_ByxEquities_MulticastDepthOfBook_Pitch_v2_41_29_Dissector.lua" \
   -T json \

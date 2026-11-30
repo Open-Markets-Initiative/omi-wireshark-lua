@@ -43,8 +43,8 @@ omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.opening_time = ProtoField.new("Opening
 omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.opening_trade = ProtoField.new("Opening Trade", "tmx.tsxalpha.level1.qrtmd.v2.1.openingtrade", ftypes.STRING, nil, nil, nil, "An indicator as to whether the trade occurred at the opening or was the first board lot trade of the day.")
 omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.original_trade_id = ProtoField.new("Original Trade Id", "tmx.tsxalpha.level1.qrtmd.v2.1.originaltradeid", ftypes.UINT32, nil, nil, nil, "Trade number.")
 omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.product_type = ProtoField.new("Product Type", "tmx.tsxalpha.level1.qrtmd.v2.1.producttype", ftypes.STRING, nil, nil, nil, "The product type for a symbol.")
-omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.qrtmd_etx = ProtoField.new("Qrtmd Etx", "tmx.tsxalpha.level1.qrtmd.v2.1.qrtmdetx", ftypes.INT8, nil, nil, nil, "End of Qrtmd message")
-omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.qrtmd_stx = ProtoField.new("Qrtmd Stx", "tmx.tsxalpha.level1.qrtmd.v2.1.qrtmdstx", ftypes.INT8, nil, nil, nil, "Start of Qrtmd message")
+omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.qrtmd_etx = ProtoField.new("Qrtmd Etx", "tmx.tsxalpha.level1.qrtmd.v2.1.qrtmdetx", ftypes.UINT8, nil, nil, nil, "End of Qrtmd message")
+omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.qrtmd_stx = ProtoField.new("Qrtmd Stx", "tmx.tsxalpha.level1.qrtmd.v2.1.qrtmdstx", ftypes.UINT8, nil, nil, nil, "Start of Qrtmd message")
 omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.retransmission_identifier = ProtoField.new("Retransmission Identifier", "tmx.tsxalpha.level1.qrtmd.v2.1.retransmissionidentifier", ftypes.STRING, nil, nil, nil, "Marks a normal transmission, and is always blank on a heartbeat")
 omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.seller_id = ProtoField.new("Seller Id", "tmx.tsxalpha.level1.qrtmd.v2.1.sellerid", ftypes.UINT16, nil, nil, nil, "Identifies the selling broker.")
 omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.sequence_number = ProtoField.new("Sequence Number", "tmx.tsxalpha.level1.qrtmd.v2.1.sequencenumber", ftypes.UINT32, nil, nil, nil, "Assigned at service broadcast from 000000001 to 999999999, blank on a heartbeat")
@@ -1062,7 +1062,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.qrtmd_etx, range, value, display)
@@ -1089,7 +1089,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.qrtmd_stx, range, value, display)
@@ -2418,7 +2418,7 @@ tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 2 then
     return true

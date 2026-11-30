@@ -55,7 +55,7 @@ omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.shares_extended = Pr
 omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.shares_long = ProtoField.new("Shares Long", "cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.shareslong", ftypes.UINT64, nil, nil, nil, "Number of shares being added to the book.")
 omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.shares_short = ProtoField.new("Shares Short", "cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.sharesshort", ftypes.UINT24, nil, nil, nil, "Number of shares being added to the book.")
 omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.side_indicator = ProtoField.new("Side Indicator", "cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.sideindicator", ftypes.STRING, nil, nil, nil, "B = Buy, S = Sell")
-omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.statistic_type = ProtoField.new("Statistic Type", "cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.statistictype", ftypes.STRING, nil, nil, nil, "C=Closing H=High L=Low O=Opening P=Previous Closing Price")
 omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.status = ProtoField.new("Status", "cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.status", ftypes.STRING, nil, nil, nil, "T=Trading R=Off-Book Reporting C=Closed S=Suspended N=No Reference Price V=Volatility(Static Collar) I=Volatility Auction O=Opening Auction E=Closing Auction H=Halt M=Market Order Imbalance P=Price Monitoring Extension U=Cboe Closing Cross Y=Halt Auction")
 omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.symbol_extended = ProtoField.new("Symbol Extended", "cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.symbolextended", ftypes.STRING, nil, nil, nil, "Symbol in ISIN.")
@@ -1241,7 +1241,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.soup_lf, range, value, display)
@@ -2891,7 +2891,7 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.frame.fields = function(buffer,
   -- Payload: Runtime Type with 6 branches
   index = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.payload.dissect(buffer, index, packet, parent, packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

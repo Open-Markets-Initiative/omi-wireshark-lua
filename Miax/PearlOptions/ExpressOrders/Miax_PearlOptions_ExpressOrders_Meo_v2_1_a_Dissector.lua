@@ -4396,7 +4396,7 @@ miax_pearloptions_expressorders_meo_v2_1_a.bulk_liquidity_message_response.size 
   index = index + miax_pearloptions_expressorders_meo_v2_1_a.order_ack_time.size
 
   -- Calculate field size from count
-  local order_response_count = buffer(offset + index - 9, 1):uint()
+  local order_response_count = buffer(offset + index - 10, 1):uint()
   index = index + order_response_count * 13
 
   return index
@@ -4427,7 +4427,7 @@ miax_pearloptions_expressorders_meo_v2_1_a.bulk_liquidity_message_response.field
   index, order_ack_time = miax_pearloptions_expressorders_meo_v2_1_a.order_ack_time.dissect(buffer, index, packet, parent)
 
   -- Repeating: Order Response
-  for order_response_index = 1, invalid_order_count do
+  for order_response_index = 1, order_count do
     index, order_response = miax_pearloptions_expressorders_meo_v2_1_a.order_response.dissect(buffer, index, packet, parent, order_response_index)
   end
 

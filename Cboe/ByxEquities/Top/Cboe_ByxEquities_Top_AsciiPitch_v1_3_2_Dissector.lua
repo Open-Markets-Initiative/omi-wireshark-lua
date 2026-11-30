@@ -46,7 +46,7 @@ omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_expanded = ProtoField.n
 omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_long = ProtoField.new("Symbol Long", "cboe.byxequities.top.asciipitch.v1.3.2.symbollong", ftypes.STRING, nil, nil, nil, "Symbol")
 omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.symbol_short = ProtoField.new("Symbol Short", "cboe.byxequities.top.asciipitch.v1.3.2.symbolshort", ftypes.STRING, nil, nil, nil, "Symbol")
 omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.timestamp = ProtoField.new("Timestamp", "cboe.byxequities.top.asciipitch.v1.3.2.timestamp", ftypes.UINT32, nil, nil, nil, "Time of top of book update; milliseconds since midnight, Eastern time")
-omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.top_lf = ProtoField.new("Top Lf", "cboe.byxequities.top.asciipitch.v1.3.2.toplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character (0x0A)")
+omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.top_lf = ProtoField.new("Top Lf", "cboe.byxequities.top.asciipitch.v1.3.2.toplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character (0x0A)")
 omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.username = ProtoField.new("Username", "cboe.byxequities.top.asciipitch.v1.3.2.username", ftypes.STRING, nil, nil, nil, "Username, assigned by Cboe")
 
 -- Cboe ByxEquities Top AsciiPitch 1.3.2 Framing
@@ -1314,7 +1314,7 @@ end
 cboe_byxequities_top_asciipitch_v1_3_2.top_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_byxequities_top_asciipitch_v1_3_2.top_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = cboe_byxequities_top_asciipitch_v1_3_2.top_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.top_lf, range, value, display)
@@ -2403,7 +2403,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.frame.fields = function(buffer, offset, p
   -- Payload: Runtime Type with 22 branches
   index = cboe_byxequities_top_asciipitch_v1_3_2.payload.dissect(buffer, index, packet, parent, message_type)
 
-  -- Top Lf: 1 Byte Fixed Width Integer Static
+  -- Top Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, top_lf = cboe_byxequities_top_asciipitch_v1_3_2.top_lf.dissect(buffer, index, packet, parent)
 
   return index

@@ -123,8 +123,8 @@ omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.reserved = ProtoField.new("Res
 omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.root_symbol = ProtoField.new("Root Symbol", "box.boxoptions.solamulticast.hsvf.v2.2.rootsymbol", ftypes.STRING, nil, nil, nil, "Root of the instrument group")
 omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.scheduled_time = ProtoField.new("Scheduled Time", "box.boxoptions.solamulticast.hsvf.v2.2.scheduledtime", ftypes.UINT24, nil, nil, nil, "Opening time of the instrument group (HHMMSS)")
 omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sequence_number = ProtoField.new("Sequence Number", "box.boxoptions.solamulticast.hsvf.v2.2.sequencenumber", ftypes.UINT32, nil, nil, nil, "Sequence numbers will range from ascii decimal 000000001 to 999999999")
-omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sola_message_end = ProtoField.new("Sola Message End", "box.boxoptions.solamulticast.hsvf.v2.2.solamessageend", ftypes.INT8, nil, nil, nil, "End of Hsvf message")
-omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sola_message_start = ProtoField.new("Sola Message Start", "box.boxoptions.solamulticast.hsvf.v2.2.solamessagestart", ftypes.INT8, nil, nil, nil, "Start of Hsvf message")
+omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sola_message_end = ProtoField.new("Sola Message End", "box.boxoptions.solamulticast.hsvf.v2.2.solamessageend", ftypes.UINT8, nil, nil, nil, "End of Hsvf message")
+omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sola_message_start = ProtoField.new("Sola Message Start", "box.boxoptions.solamulticast.hsvf.v2.2.solamessagestart", ftypes.UINT8, nil, nil, nil, "Start of Hsvf message")
 omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.strike_price = ProtoField.new("Strike Price", "box.boxoptions.solamulticast.hsvf.v2.2.strikeprice", ftypes.UINT24, nil, nil, nil, "Strike Price of the option in full")
 omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.strike_price_currency = ProtoField.new("Strike Price Currency", "box.boxoptions.solamulticast.hsvf.v2.2.strikepricecurrency", ftypes.STRING, nil, nil, nil, "Currency used for the Option Strike Price")
 omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.strike_price_fraction_indicator = ProtoField.new("Strike Price Fraction Indicator", "box.boxoptions.solamulticast.hsvf.v2.2.strikepricefractionindicator", ftypes.STRING, nil, nil, nil, "Defines the number of decimal places or fraction positions")
@@ -3521,7 +3521,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sola_message_end, range, value, display)
@@ -3548,7 +3548,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sola_message_start, range, value, display)
@@ -8627,7 +8627,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.verify = function(buff
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 2 then
     return true

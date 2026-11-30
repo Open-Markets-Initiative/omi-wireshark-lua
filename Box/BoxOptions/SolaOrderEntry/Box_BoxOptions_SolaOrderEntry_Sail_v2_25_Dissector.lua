@@ -50,7 +50,7 @@ omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_no
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.disconnection_instruction_occurrence = ProtoField.new("Disconnection Instruction Occurrence", "box.boxoptions.solaorderentry.sail.v2.25.disconnectioninstructionoccurrence", ftypes.STRING, nil, nil, nil, "The guide states this block as 1 to 99 occurrences.")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.duration_type = ProtoField.new("Duration Type", "box.boxoptions.solaorderentry.sail.v2.25.durationtype", ftypes.STRING, nil, nil, nil, "A: Auction or Kill D: Order is Valid until GTD date (GTD) E: Immediate order, cannot be booked (FAK) F: Valid until instrument expiration (GTC) J: Valid for the current Day only (Day) W: Valid for the current session order only")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.enabled_y_yes_n_no = ProtoField.new("Enabled Y Yes N No", "box.boxoptions.solaorderentry.sail.v2.25.enabledyyesnno", ftypes.STRING, nil, nil, nil, "Y: Yes N: No")
-omi_box_boxoptions_solaorderentry_sail_v2_25.fields.end_of_text = ProtoField.new("End Of Text", "box.boxoptions.solaorderentry.sail.v2.25.endoftext", ftypes.INT8, nil, nil, nil, "End of text, a byte of binary 3, closing every Sail message")
+omi_box_boxoptions_solaorderentry_sail_v2_25.fields.end_of_text = ProtoField.new("End Of Text", "box.boxoptions.solaorderentry.sail.v2.25.endoftext", ftypes.UINT8, nil, nil, nil, "End of text, a byte of binary 3, closing every Sail message")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.ended_session_id = ProtoField.new("Ended Session Id", "box.boxoptions.solaorderentry.sail.v2.25.endedsessionid", ftypes.STRING, nil, nil, nil, "Identifies current session ID If set to blank spaces, this means the Participant wants to connect to the current session ID.")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_code = ProtoField.new("Error Code", "box.boxoptions.solaorderentry.sail.v2.25.errorcode", ftypes.UINT16, nil, nil, nil, "Refer to Error Codes for error code definitions.")
 omi_box_boxoptions_solaorderentry_sail_v2_25.fields.error_description = ProtoField.new("Error Description", "box.boxoptions.solaorderentry.sail.v2.25.errordescription", ftypes.STRING, nil, nil, nil, "Stated inline as String (100)")
@@ -1125,7 +1125,7 @@ end
 box_boxoptions_solaorderentry_sail_v2_25.end_of_text.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solaorderentry_sail_v2_25.end_of_text.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = box_boxoptions_solaorderentry_sail_v2_25.end_of_text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25.fields.end_of_text, range, value, display)

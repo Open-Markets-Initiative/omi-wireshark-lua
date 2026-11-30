@@ -240,6 +240,27 @@ format_decimal_text = function(str)
   return sign..text
 end
 
+-- an integer whose top bit is its sign and the rest its magnitude
+sign_magnitude = function(range, little)
+  if range:len() > 4 then
+    local bits = little and range:le_uint64() or range:uint64()
+    local high = bits:higher()
+    local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len() - 4]
+    local magnitude = Int64.new(bits:lower(), high % top)
+    if high >= top then
+      return -magnitude
+    end
+    return magnitude
+  end
+
+  local bits = little and range:le_uint() or range:uint()
+  local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len()]
+  if bits >= top then
+    return -(bits - top)
+  end
+  return bits
+end
+
 
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
@@ -311,7 +332,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.average_daily_turnover_adt.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.average_daily_turnover_adt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.average_daily_turnover_adt.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.average_daily_turnover_adt.display(value, buffer, offset, packet, parent)
 
@@ -452,7 +473,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.dynamic_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.dynamic_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -778,7 +799,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.last_price_in_preceding_session.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.last_price_in_preceding_session.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.last_price_in_preceding_session.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.last_price_in_preceding_session.display(value, buffer, offset, packet, parent)
 
@@ -1241,7 +1262,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.previous_days_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.previous_days_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.previous_days_closing_price.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.previous_days_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -1618,7 +1639,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.security_maximum_spread.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.security_maximum_spread.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.security_maximum_spread.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.security_maximum_spread.display(value, buffer, offset, packet, parent)
 
@@ -1860,7 +1881,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.static_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.static_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1889,7 +1910,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.strike_price.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.strike_price.display(value, buffer, offset, packet, parent)
 

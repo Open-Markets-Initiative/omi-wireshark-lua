@@ -38,7 +38,7 @@ omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.reserved_1 = ProtoField.new(
 omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Sequenced Data Packets act as an envelope to carry the actual sequenced data messages that are transferred from the server to the client. Each Sequenced Data Packet carries one message from the higher-lever protocol.")
 omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.server_packet_type = ProtoField.new("Server Packet Type", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.serverpackettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type")
 omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.shares = ProtoField.new("Shares", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.shares", ftypes.UINT24, nil, nil, nil, "Total number of shares being added to the book (may be less than the number of shares entered because part of the order may trade before being posted to the book).")
-omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.stock = ProtoField.new("Stock", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.stock", ftypes.STRING, nil, nil, nil, "Stock symbol")
 omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.text = ProtoField.new("Text", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.timestamp = ProtoField.new("Timestamp", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.timestamp", ftypes.UINT32, nil, nil, nil, "Milliseconds past midnight Eastern the message was generated")
@@ -920,7 +920,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.soup_lf, range, value, display)
@@ -1674,7 +1674,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_frame.fields = function(buffer, 
   -- Server Payload: Runtime Type with 4 branches
   index = nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_payload.dissect(buffer, index, packet, parent, server_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.soup_lf.dissect(buffer, index, packet, parent)
 
   return index
@@ -1953,7 +1953,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_frame.fields = function(buffer, 
   -- Client Payload: Runtime Type with 3 branches
   index = nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_payload.dissect(buffer, index, packet, parent, client_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

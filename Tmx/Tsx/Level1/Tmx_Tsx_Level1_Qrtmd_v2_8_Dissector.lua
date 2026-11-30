@@ -62,8 +62,8 @@ omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume = ProtoField.new("Paired Volu
 omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_marker = ProtoField.new("Price Marker", "tmx.tsx.level1.qrtmd.v2.8.pricemarker", ftypes.STRING, nil, nil, nil, "Identifies the price type.")
 omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation = ProtoField.new("Price Variation", "tmx.tsx.level1.qrtmd.v2.8.pricevariation", ftypes.DOUBLE, nil, nil, nil, "The absolute value of the percentage of deviation of the Near Indicative Closing Price from the Reference Price.")
 omi_tmx_tsx_level1_qrtmd_v2_8.fields.product_type = ProtoField.new("Product Type", "tmx.tsx.level1.qrtmd.v2.8.producttype", ftypes.STRING, nil, nil, nil, "The product type for a symbol.")
-omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_etx = ProtoField.new("Qrtmd Etx", "tmx.tsx.level1.qrtmd.v2.8.qrtmdetx", ftypes.INT8, nil, nil, nil, "End of Qrtmd message")
-omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_stx = ProtoField.new("Qrtmd Stx", "tmx.tsx.level1.qrtmd.v2.8.qrtmdstx", ftypes.INT8, nil, nil, nil, "Start of Qrtmd message")
+omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_etx = ProtoField.new("Qrtmd Etx", "tmx.tsx.level1.qrtmd.v2.8.qrtmdetx", ftypes.UINT8, nil, nil, nil, "End of Qrtmd message")
+omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_stx = ProtoField.new("Qrtmd Stx", "tmx.tsx.level1.qrtmd.v2.8.qrtmdstx", ftypes.UINT8, nil, nil, nil, "Start of Qrtmd message")
 omi_tmx_tsx_level1_qrtmd_v2_8.fields.retransmission_identifier = ProtoField.new("Retransmission Identifier", "tmx.tsx.level1.qrtmd.v2.8.retransmissionidentifier", ftypes.STRING, nil, nil, nil, "Marks a normal transmission, and is always blank on a heartbeat")
 omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity = ProtoField.new("Sell Maximum Quantity", "tmx.tsx.level1.qrtmd.v2.8.sellmaximumquantity", ftypes.UINT32, nil, nil, nil, "The maximum quantity of a mutual fund allowed to sell.")
 omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity = ProtoField.new("Sell Minimum Quantity", "tmx.tsx.level1.qrtmd.v2.8.sellminimumquantity", ftypes.UINT32, nil, nil, nil, "The minimum quantity of a mutual fund required to sell.")
@@ -1744,7 +1744,7 @@ end
 tmx_tsx_level1_qrtmd_v2_8.qrtmd_etx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_level1_qrtmd_v2_8.qrtmd_etx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_tsx_level1_qrtmd_v2_8.qrtmd_etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_etx, range, value, display)
@@ -1771,7 +1771,7 @@ end
 tmx_tsx_level1_qrtmd_v2_8.qrtmd_stx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_level1_qrtmd_v2_8.qrtmd_stx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_tsx_level1_qrtmd_v2_8.qrtmd_stx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.qrtmd_stx, range, value, display)
@@ -3742,7 +3742,7 @@ tmx_tsx_level1_qrtmd_v2_8.qrtmd_stx.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 2 then
     return true

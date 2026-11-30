@@ -20,7 +20,7 @@ omi_currenex_currenexforex_orderservice_cbp_v26.fields.aggressor_flag = ProtoFie
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.begin_seq_no = ProtoField.new("Begin Seq No", "currenex.currenexforex.orderservice.cbp.v26.beginseqno", ftypes.INT32, nil, nil, nil, "First sequence number to resend")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.cl_order_id = ProtoField.new("Cl Order Id", "currenex.currenexforex.orderservice.cbp.v26.clorderid", ftypes.INT32, nil, nil, nil, "Client order ID")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.error_code = ProtoField.new("Error Code", "currenex.currenexforex.orderservice.cbp.v26.errorcode", ftypes.INT16, nil, nil, nil, "Reject error code")
-omi_currenex_currenexforex_orderservice_cbp_v26.fields.etx = ProtoField.new("Etx", "currenex.currenexforex.orderservice.cbp.v26.etx", ftypes.INT8, nil, nil, nil, "End of Currenex message")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.etx = ProtoField.new("Etx", "currenex.currenexforex.orderservice.cbp.v26.etx", ftypes.UINT8, nil, nil, nil, "End of Currenex message")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.exec_broker = ProtoField.new("Exec Broker", "currenex.currenexforex.orderservice.cbp.v26.execbroker", ftypes.STRING, nil, nil, nil, "Broker code")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.exec_type = ProtoField.new("Exec Type", "currenex.currenexforex.orderservice.cbp.v26.exectype", ftypes.STRING, nil, nil, nil, "Execution Type")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.execution_id = ProtoField.new("Execution Id", "currenex.currenexforex.orderservice.cbp.v26.executionid", ftypes.STRING, nil, nil, nil, "Trade identifier")
@@ -50,7 +50,7 @@ omi_currenex_currenexforex_orderservice_cbp_v26.fields.settle_date = ProtoField.
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.settlement_date = ProtoField.new("Settlement Date", "currenex.currenexforex.orderservice.cbp.v26.settlementdate", ftypes.INT64, nil, nil, nil, "Epoch ms settlement date")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.show_amt = ProtoField.new("Show Amt", "currenex.currenexforex.orderservice.cbp.v26.showamt", ftypes.DOUBLE, nil, nil, nil, "Displayed iceberg amount")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.side = ProtoField.new("Side", "currenex.currenexforex.orderservice.cbp.v26.side", ftypes.STRING, nil, nil, nil, "B=Buy,S=Sell")
-omi_currenex_currenexforex_orderservice_cbp_v26.fields.soh = ProtoField.new("Soh", "currenex.currenexforex.orderservice.cbp.v26.soh", ftypes.INT8, nil, nil, nil, "Start of Currenex message")
+omi_currenex_currenexforex_orderservice_cbp_v26.fields.soh = ProtoField.new("Soh", "currenex.currenexforex.orderservice.cbp.v26.soh", ftypes.UINT8, nil, nil, nil, "Start of Currenex message")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.status = ProtoField.new("Status", "currenex.currenexforex.orderservice.cbp.v26.status", ftypes.STRING, nil, nil, nil, "P=Replaced,C=Cancelled,R=Rejected")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.timestamp = ProtoField.new("Timestamp", "currenex.currenexforex.orderservice.cbp.v26.timestamp", ftypes.UINT32, nil, nil, nil, "Time in milliseconds since midnight GMT")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date = ProtoField.new("Trade Date", "currenex.currenexforex.orderservice.cbp.v26.tradedate", ftypes.INT64, nil, nil, nil, "Trade date timestamp ms")
@@ -319,7 +319,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.etx.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.etx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = currenex_currenexforex_orderservice_cbp_v26.etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.etx, range, value, display)
@@ -1193,7 +1193,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.soh.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.soh.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = currenex_currenexforex_orderservice_cbp_v26.soh.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.soh, range, value, display)
@@ -2454,7 +2454,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.frame.fields = function(buffer, offset, packet, parent, size_of_frame)
   local index = offset
 
-  -- Soh: 1 Byte Fixed Width Integer Static
+  -- Soh: 1 Byte Unsigned Fixed Width Integer Static
   index, soh = currenex_currenexforex_orderservice_cbp_v26.soh.dissect(buffer, index, packet, parent)
 
   -- Message Header: Struct of 3 fields
@@ -2466,7 +2466,7 @@ currenex_currenexforex_orderservice_cbp_v26.frame.fields = function(buffer, offs
   -- Message Body: Runtime Type with 18 branches
   index = currenex_currenexforex_orderservice_cbp_v26.message_body.dissect(buffer, index, packet, parent, message_type)
 
-  -- Etx: 1 Byte Fixed Width Integer
+  -- Etx: 1 Byte Unsigned Fixed Width Integer
   index, etx = currenex_currenexforex_orderservice_cbp_v26.etx.dissect(buffer, index, packet, parent)
 
   return index
@@ -2599,7 +2599,7 @@ currenex_currenexforex_orderservice_cbp_v26.soh.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 1 then
     return true

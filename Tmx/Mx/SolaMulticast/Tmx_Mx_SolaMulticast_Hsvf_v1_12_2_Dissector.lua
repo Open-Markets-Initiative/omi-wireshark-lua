@@ -338,8 +338,8 @@ omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.settlement_price_negative_ten_thous
 omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.settlement_price_negative_thousand_pair = ProtoField.new("Settlement Price Negative Thousand Pair", "tmx.mx.solamulticast.hsvf.v1.12.2.settlementpricenegativethousandpair", ftypes.STRING)
 omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.settlement_price_negative_whole_pair = ProtoField.new("Settlement Price Negative Whole Pair", "tmx.mx.solamulticast.hsvf.v1.12.2.settlementpricenegativewholepair", ftypes.STRING)
 omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.settlement_price_numeric_pair = ProtoField.new("Settlement Price Numeric Pair", "tmx.mx.solamulticast.hsvf.v1.12.2.settlementpricenumericpair", ftypes.STRING)
-omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.sola_message_end = ProtoField.new("Sola Message End", "tmx.mx.solamulticast.hsvf.v1.12.2.solamessageend", ftypes.INT8, nil, nil, nil, "End of Hsvf message")
-omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.sola_message_start = ProtoField.new("Sola Message Start", "tmx.mx.solamulticast.hsvf.v1.12.2.solamessagestart", ftypes.INT8, nil, nil, nil, "Start of Hsvf message")
+omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.sola_message_end = ProtoField.new("Sola Message End", "tmx.mx.solamulticast.hsvf.v1.12.2.solamessageend", ftypes.UINT8, nil, nil, nil, "End of Hsvf message")
+omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.sola_message_start = ProtoField.new("Sola Message Start", "tmx.mx.solamulticast.hsvf.v1.12.2.solamessagestart", ftypes.UINT8, nil, nil, nil, "Start of Hsvf message")
 omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.special_bulletin_contents = ProtoField.new("Special Bulletin Contents", "tmx.mx.solamulticast.hsvf.v1.12.2.specialbulletincontents", ftypes.STRING)
 omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.special_text_bulletin = ProtoField.new("Special Text Bulletin", "tmx.mx.solamulticast.hsvf.v1.12.2.specialtextbulletin", ftypes.STRING, nil, nil, nil, "This bulletin type will be used for bulletins relating to a specific trading instrument.")
 omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.strategy_allow_implied = ProtoField.new("Strategy Allow Implied", "tmx.mx.solamulticast.hsvf.v1.12.2.strategyallowimplied", ftypes.STRING)
@@ -4844,7 +4844,7 @@ end
 tmx_mx_solamulticast_hsvf_v1_12_2.sola_message_end.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solamulticast_hsvf_v1_12_2.sola_message_end.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_mx_solamulticast_hsvf_v1_12_2.sola_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.sola_message_end, range, value, display)
@@ -4871,7 +4871,7 @@ end
 tmx_mx_solamulticast_hsvf_v1_12_2.sola_message_start.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solamulticast_hsvf_v1_12_2.sola_message_start.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_mx_solamulticast_hsvf_v1_12_2.sola_message_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solamulticast_hsvf_v1_12_2.fields.sola_message_start, range, value, display)
@@ -23946,7 +23946,7 @@ tmx_mx_solamulticast_hsvf_v1_12_2.sola_message_start.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 2 then
     return true

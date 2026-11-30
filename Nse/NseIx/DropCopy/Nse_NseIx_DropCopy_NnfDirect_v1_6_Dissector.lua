@@ -196,7 +196,8 @@ omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.stpc = ProtoField.new("Stpc", "nse.
 omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.strike_price = ProtoField.new("Strike Price", "nse.nseix.dropcopy.nnfdirect.v1.6.strikeprice", ftypes.INT32, nil, nil, nil, "Valid strike for an options contract, and -1 for a futures contract")
 omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.symbol = ProtoField.new("Symbol", "nse.nseix.dropcopy.nnfdirect.v1.6.symbol", ftypes.STRING, nil, nil, nil, "Contract name")
 omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.third_reserved_1 = ProtoField.new("Third Reserved 1", "nse.nseix.dropcopy.nnfdirect.v1.6.thirdreserved1", ftypes.BYTES, nil, nil, nil, "Reserved")
-omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nseix.dropcopy.nnfdirect.v1.6.timestamp1", ftypes.UINT64, nil, nil, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
+omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_1_utc = ProtoField.new("Time Stamp 1", "nse.nseix.dropcopy.nnfdirect.v1.6.timestamp1.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
+omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_1 = ProtoField.new("Time Stamp 1", "nse.nseix.dropcopy.nnfdirect.v1.6.timestamp1", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message arrived at the trading system host, in jiffies; zero when sent to the host")
 omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_2 = ProtoField.new("Time Stamp 2", "nse.nseix.dropcopy.nnfdirect.v1.6.timestamp2", ftypes.UINT64, nil, nil, nil, "Stream number the packet comes from; zero when sent to the host")
 omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.token = ProtoField.new("Token", "nse.nseix.dropcopy.nnfdirect.v1.6.token", ftypes.INT32, nil, nil, nil, "Token number of the contract")
 omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.token_1 = ProtoField.new("Token 1", "nse.nseix.dropcopy.nnfdirect.v1.6.token1", ftypes.INT32, nil, nil, nil, "Token number of the first leg's contract, or -1 when only the contract descriptor is validated")
@@ -4338,27 +4339,45 @@ nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_1 = {}
 -- Size: Time Stamp 1
 nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_1.size = 8
 
--- Display: Time Stamp 1
-nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_1.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0x00000000, 0x00000000) then
-    return "Time Stamp 1: No Value"
-  end
-  if value == UInt64(0x30303030, 0x30303030) then
-    return "Time Stamp 1: Zero Digits"
-  end
-
-  return "Time Stamp 1: "..value
-end
-
 -- Dissect: Time Stamp 1
 nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_1.size
   local range = buffer(offset, length)
   local value = range:uint64()
-  local display = nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_1, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_1
+  if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_1_utc end
+
+  if value == UInt64(0x00000000, 0x00000000) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Time Stamp 1: No Value")
+    return offset + length, value
+  end
+
+  if value == UInt64(0x30303030, 0x30303030) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Time Stamp 1: Zero Digits")
+    return offset + length, value
+  end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one;
+  -- a jiffy is a 65536th of a second, its remainder scaled to nanoseconds
+  local seconds = (value / 65536):tonumber() + 315532800
+  local nanos = math.floor((value % 65536):tonumber() * 1000000000 / 65536)
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 4 then
+    local item = parent:add(field, range, NSTime.new(seconds, nanos))
+    item:set_text("Time Stamp 1: "..os.date("!%Y-%m-%d %H:%M:%S.", seconds)..string.format("%09d", nanos).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  parent:add(field, range, NSTime.new(seconds - nse_nseix_dropcopy_nnfdirect_v1_6.zone_offset, nanos))
 
   return offset + length, value
 end

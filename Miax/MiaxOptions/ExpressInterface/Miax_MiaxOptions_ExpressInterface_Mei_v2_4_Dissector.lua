@@ -4756,7 +4756,7 @@ miax_miaxoptions_expressinterface_mei_v2_4.simple_bulk_quote_response.size = fun
   index = index + miax_miaxoptions_expressinterface_mei_v2_4.quote_ack_time.size
 
   -- Calculate field size from count
-  local single_side_quote_response_count = buffer(offset + index - 9, 1):uint()
+  local single_side_quote_response_count = buffer(offset + index - 10, 1):uint()
   index = index + single_side_quote_response_count * 9
 
   return index
@@ -4790,7 +4790,7 @@ miax_miaxoptions_expressinterface_mei_v2_4.simple_bulk_quote_response.fields = f
   index, quote_ack_time = miax_miaxoptions_expressinterface_mei_v2_4.quote_ack_time.dissect(buffer, index, packet, parent)
 
   -- Repeating: Single Side Quote Response
-  for single_side_quote_response_index = 1, invalid_quote_count do
+  for single_side_quote_response_index = 1, quote_count do
     index, single_side_quote_response = miax_miaxoptions_expressinterface_mei_v2_4.single_side_quote_response.dissect(buffer, index, packet, parent, single_side_quote_response_index)
   end
 

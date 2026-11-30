@@ -40,7 +40,7 @@ omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.second = ProtoField.new("Se
 omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "nasdaq.nsmequities.totalview.glimpse.v3.1.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Sequenced Data Packets act as an envelope to carry the actual sequenced data messages that are transferred from the server to the client. Each Sequenced Data Packet carries one message from the higher-lever protocol.")
 omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.server_packet_type = ProtoField.new("Server Packet Type", "nasdaq.nsmequities.totalview.glimpse.v3.1.serverpackettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type")
 omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.shares = ProtoField.new("Shares", "nasdaq.nsmequities.totalview.glimpse.v3.1.shares", ftypes.UINT24, nil, nil, nil, "The total number of shares associated with the order being added to the book.")
-omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.nsmequities.totalview.glimpse.v3.1.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.nsmequities.totalview.glimpse.v3.1.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.stock = ProtoField.new("Stock", "nasdaq.nsmequities.totalview.glimpse.v3.1.stock", ftypes.STRING, nil, nil, nil, "The security symbol for which the order is being added.")
 omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.text = ProtoField.new("Text", "nasdaq.nsmequities.totalview.glimpse.v3.1.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.trading_state = ProtoField.new("Trading State", "nasdaq.nsmequities.totalview.glimpse.v3.1.tradingstate", ftypes.STRING, nil, nil, nil, "Indicates the current trading state for the stock.")
@@ -1003,7 +1003,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_1.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_1.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = nasdaq_nsmequities_totalview_glimpse_v3_1.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_1.fields.soup_lf, range, value, display)
@@ -1851,7 +1851,7 @@ nasdaq_nsmequities_totalview_glimpse_v3_1.server_frame.fields = function(buffer,
   -- Server Payload: Runtime Type with 4 branches
   index = nasdaq_nsmequities_totalview_glimpse_v3_1.server_payload.dissect(buffer, index, packet, parent, server_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_nsmequities_totalview_glimpse_v3_1.soup_lf.dissect(buffer, index, packet, parent)
 
   return index
@@ -2130,7 +2130,7 @@ nasdaq_nsmequities_totalview_glimpse_v3_1.client_frame.fields = function(buffer,
   -- Client Payload: Runtime Type with 3 branches
   index = nasdaq_nsmequities_totalview_glimpse_v3_1.client_payload.dissect(buffer, index, packet, parent, client_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_nsmequities_totalview_glimpse_v3_1.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

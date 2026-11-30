@@ -40,7 +40,7 @@ omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.requested_session = ProtoField
 omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.sequenced_data_packet = ProtoField.new("Sequenced Data Packet", "nasdaq.nsmequities.drop.asciidrop.v2.2.sequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Sequenced Data Packets act as an envelope to carry the actual sequenced data messages that are transferred from the server to the client. Each Sequenced Data Packet carries one message from the higher-lever protocol.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.server_packet_type = ProtoField.new("Server Packet Type", "nasdaq.nsmequities.drop.asciidrop.v2.2.serverpackettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.shares = ProtoField.new("Shares", "nasdaq.nsmequities.drop.asciidrop.v2.2.shares", ftypes.UINT24, nil, nil, nil, "For a new order accept, the total number of shares entered; for a cancel, the incremental number of shares canceled; for an execution, the incremental number of shares executed in this trade; for a broken execution, the number of shares in the previously transmitted execution.")
-omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.nsmequities.drop.asciidrop.v2.2.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.nsmequities.drop.asciidrop.v2.2.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.source = ProtoField.new("Source", "nasdaq.nsmequities.drop.asciidrop.v2.2.source", ftypes.STRING, nil, nil, nil, "The source of the order. Typically the account of the OUCH port used to enter the order, but can also have the special value \"$PHON \" for orders received via the phone desk.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.stock = ProtoField.new("Stock", "nasdaq.nsmequities.drop.asciidrop.v2.2.stock", ftypes.STRING, nil, nil, nil, "The stock symbol.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.text = ProtoField.new("Text", "nasdaq.nsmequities.drop.asciidrop.v2.2.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
@@ -916,7 +916,7 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_2.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_drop_asciidrop_v2_2.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = nasdaq_nsmequities_drop_asciidrop_v2_2.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_2.fields.soup_lf, range, value, display)
@@ -2525,7 +2525,7 @@ nasdaq_nsmequities_drop_asciidrop_v2_2.server_frame.fields = function(buffer, of
   -- Server Payload: Runtime Type with 4 branches
   index = nasdaq_nsmequities_drop_asciidrop_v2_2.server_payload.dissect(buffer, index, packet, parent, server_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_nsmequities_drop_asciidrop_v2_2.soup_lf.dissect(buffer, index, packet, parent)
 
   return index
@@ -2804,7 +2804,7 @@ nasdaq_nsmequities_drop_asciidrop_v2_2.client_frame.fields = function(buffer, of
   -- Client Payload: Runtime Type with 3 branches
   index = nasdaq_nsmequities_drop_asciidrop_v2_2.client_payload.dissect(buffer, index, packet, parent, client_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_nsmequities_drop_asciidrop_v2_2.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

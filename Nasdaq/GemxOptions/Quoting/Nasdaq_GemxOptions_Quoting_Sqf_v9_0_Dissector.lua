@@ -4027,7 +4027,7 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_block_reply_message.size = fu
   index = index + nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.size
 
   -- Calculate field size from count
-  local detailed_quote_responses_count = buffer(offset + index - 2, 2):uint()
+  local detailed_quote_responses_count = buffer(offset + index - 4, 2):uint()
   index = index + detailed_quote_responses_count * 25
 
   return index
@@ -4061,7 +4061,7 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_block_reply_message.fields = 
   index, valid_quote_count = nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.dissect(buffer, index, packet, parent)
 
   -- Repeating: Detailed Quote Responses
-  for detailed_quote_responses_index = 1, valid_quote_count do
+  for detailed_quote_responses_index = 1, quote_count do
     index, detailed_quote_responses = nasdaq_gemxoptions_quoting_sqf_v9_0.detailed_quote_responses.dissect(buffer, index, packet, parent, detailed_quote_responses_index)
   end
 
@@ -4156,7 +4156,7 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_block_reply_message.size = function(bu
   index = index + nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.size
 
   -- Calculate field size from count
-  local quote_responses_count = buffer(offset + index - 2, 2):uint()
+  local quote_responses_count = buffer(offset + index - 4, 2):uint()
   index = index + quote_responses_count * 9
 
   return index
@@ -4190,7 +4190,7 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_block_reply_message.fields = function(
   index, valid_quote_count = nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.dissect(buffer, index, packet, parent)
 
   -- Repeating: Quote Responses
-  for quote_responses_index = 1, valid_quote_count do
+  for quote_responses_index = 1, quote_count do
     index, quote_responses = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_responses.dissect(buffer, index, packet, parent, quote_responses_index)
   end
 

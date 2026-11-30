@@ -308,6 +308,27 @@ format_decimal_text = function(str)
   return sign..text
 end
 
+-- an integer whose top bit is its sign and the rest its magnitude
+sign_magnitude = function(range, little)
+  if range:len() > 4 then
+    local bits = little and range:le_uint64() or range:uint64()
+    local high = bits:higher()
+    local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len() - 4]
+    local magnitude = Int64.new(bits:lower(), high % top)
+    if high >= top then
+      return -magnitude
+    end
+    return magnitude
+  end
+
+  local bits = little and range:le_uint() or range:uint()
+  local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len()]
+  if bits >= top then
+    return -(bits - top)
+  end
+  return bits
+end
+
 
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
@@ -479,7 +500,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.best_closing_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.best_closing_ask_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.best_closing_ask_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.best_closing_ask_price.display(value, buffer, offset, packet, parent)
 
@@ -537,7 +558,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.best_closing_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.best_closing_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.best_closing_bid_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.best_closing_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -868,7 +889,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -897,7 +918,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.dynamic_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.dynamic_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.dynamic_reference_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.dynamic_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -1075,7 +1096,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.fifty_two_week_trade_high.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.fifty_two_week_trade_high.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.fifty_two_week_trade_high.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.fifty_two_week_trade_high.display(value, buffer, offset, packet, parent)
 
@@ -1104,7 +1125,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.fifty_two_week_trade_low.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.fifty_two_week_trade_low.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.fifty_two_week_trade_low.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.fifty_two_week_trade_low.display(value, buffer, offset, packet, parent)
 
@@ -1236,7 +1257,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.iau_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.iau_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.iau_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.iau_price.display(value, buffer, offset, packet, parent)
 
@@ -1449,7 +1470,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.last_price_in_preceding_session.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.last_price_in_preceding_session.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.last_price_in_preceding_session.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.last_price_in_preceding_session.display(value, buffer, offset, packet, parent)
 
@@ -1510,7 +1531,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.last_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.last_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.last_trade_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.last_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -2368,7 +2389,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.official_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.official_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.official_closing_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.official_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -2397,7 +2418,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.official_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.official_opening_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.official_opening_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.official_opening_price.display(value, buffer, offset, packet, parent)
 
@@ -2590,7 +2611,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.previous_days_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.previous_days_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.previous_days_closing_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.previous_days_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -3327,7 +3348,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.security_maximum_spread.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.security_maximum_spread.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.security_maximum_spread.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.security_maximum_spread.display(value, buffer, offset, packet, parent)
 
@@ -3623,7 +3644,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.static_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.static_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -3652,7 +3673,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.static_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.static_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.static_reference_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.static_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -3681,7 +3702,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.strike_price.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -3836,7 +3857,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_high.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_high.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_high.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_high.display(value, buffer, offset, packet, parent)
 
@@ -3865,7 +3886,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_high_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_high_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_high_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_high_on_book_only.display(value, buffer, offset, packet, parent)
 
@@ -3894,7 +3915,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_low.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_low.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_low.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_low.display(value, buffer, offset, packet, parent)
 
@@ -3923,7 +3944,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_low_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_low_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_low_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.trade_low_on_book_only.display(value, buffer, offset, packet, parent)
 
@@ -4252,7 +4273,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.turnover.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.turnover.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.turnover.display(value, buffer, offset, packet, parent)
 
@@ -4281,7 +4302,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.turnover_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.turnover_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.turnover_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
@@ -4452,7 +4473,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.vwap.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.vwap.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.vwap.display(value, buffer, offset, packet, parent)
 
@@ -4481,7 +4502,7 @@ end
 lseg_lse_mifid2posttraderecovery_gtp_v26_2.vwap_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_mifid2posttraderecovery_gtp_v26_2.vwap_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_mifid2posttraderecovery_gtp_v26_2.vwap_on_book_only.translate(raw)
   local display = lseg_lse_mifid2posttraderecovery_gtp_v26_2.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 

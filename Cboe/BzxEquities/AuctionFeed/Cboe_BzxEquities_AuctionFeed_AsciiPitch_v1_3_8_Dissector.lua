@@ -41,7 +41,7 @@ omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.sequenced_message_head
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.sequencedmessagetype", ftypes.STRING)
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.session = ProtoField.new("Session", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.session", ftypes.STRING, nil, nil, nil, "The session ID of the session that is now logged into. Left padded with spaces.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.shares = ProtoField.new("Shares", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.shares", ftypes.UINT64, nil, nil, nil, "Cumulative number of shares executed during the auction or CMC matching session.")
-omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.stock_symbol = ProtoField.new("Stock Symbol", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.stocksymbol", ftypes.STRING, nil, nil, nil, "Stock symbol right padded with spaces.")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.text = ProtoField.new("Text", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.timestamp = ProtoField.new("Timestamp", "cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.timestamp", ftypes.UINT32)
@@ -846,7 +846,7 @@ end
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.soup_lf, range, value, display)
@@ -1635,7 +1635,7 @@ cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.frame.fields = function(buffer, o
   -- Payload: Runtime Type with 6 branches
   index = cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.payload.dissect(buffer, index, packet, parent, packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

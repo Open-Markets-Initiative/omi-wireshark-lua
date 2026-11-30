@@ -61,7 +61,7 @@ omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.server_packet_type = ProtoFiel
 omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.shares = ProtoField.new("Shares", "nasdaq.ntxequities.rash.asciirash.v1.0.shares", ftypes.UINT24, nil, nil, nil, "Specify zero to cancel the order; otherwise the new intended order size.")
 omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.shares_order_qty = ProtoField.new("Shares Order Qty", "nasdaq.ntxequities.rash.asciirash.v1.0.sharesorderqty", ftypes.UINT24, nil, nil, nil, "Total number of shares entered. Must be greater than zero.")
 omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.side = ProtoField.new("Side", "nasdaq.ntxequities.rash.asciirash.v1.0.side", ftypes.STRING, nil, nil, nil, "B/S/T/E: Buy, Sell, Short, Short Exempt. For sell short and sell short exempt, the subscriber affirms the ability to borrow securities in good deliverable form for delivery within three business days.")
-omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.ntxequities.rash.asciirash.v1.0.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.ntxequities.rash.asciirash.v1.0.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.stock_symbol = ProtoField.new("Stock Symbol", "nasdaq.ntxequities.rash.asciirash.v1.0.stocksymbol", ftypes.STRING, nil, nil, nil, "Stock symbol.")
 omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.text = ProtoField.new("Text", "nasdaq.ntxequities.rash.asciirash.v1.0.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.time_in_force = ProtoField.new("Time In Force", "nasdaq.ntxequities.rash.asciirash.v1.0.timeinforce", ftypes.UINT24, nil, nil, nil, "The number of seconds that this order should live before being automatically canceled; special values (0 = Immediate or Cancel, 99998 = Market Day, 99999 = system day and the others the document lists) are listed in section 2.1.1.")
@@ -1592,7 +1592,7 @@ end
 nasdaq_ntxequities_rash_asciirash_v1_0.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_rash_asciirash_v1_0.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = nasdaq_ntxequities_rash_asciirash_v1_0.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.soup_lf, range, value, display)
@@ -2625,7 +2625,7 @@ nasdaq_ntxequities_rash_asciirash_v1_0.server_frame.fields = function(buffer, of
   -- Server Payload: Runtime Type with 4 branches
   index = nasdaq_ntxequities_rash_asciirash_v1_0.server_payload.dissect(buffer, index, packet, parent, server_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_ntxequities_rash_asciirash_v1_0.soup_lf.dissect(buffer, index, packet, parent)
 
   return index
@@ -3228,7 +3228,7 @@ nasdaq_ntxequities_rash_asciirash_v1_0.client_frame.fields = function(buffer, of
   -- Client Payload: Runtime Type with 3 branches
   index = nasdaq_ntxequities_rash_asciirash_v1_0.client_payload.dissect(buffer, index, packet, parent, client_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_ntxequities_rash_asciirash_v1_0.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

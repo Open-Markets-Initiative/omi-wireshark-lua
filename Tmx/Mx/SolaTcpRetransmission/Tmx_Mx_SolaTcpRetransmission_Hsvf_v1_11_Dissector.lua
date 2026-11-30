@@ -537,8 +537,8 @@ omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.settlement_price_negative_ten
 omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.settlement_price_negative_thousand_pair = ProtoField.new("Settlement Price Negative Thousand Pair", "tmx.mx.solatcpretransmission.hsvf.v1.11.settlementpricenegativethousandpair", ftypes.STRING)
 omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.settlement_price_negative_whole_pair = ProtoField.new("Settlement Price Negative Whole Pair", "tmx.mx.solatcpretransmission.hsvf.v1.11.settlementpricenegativewholepair", ftypes.STRING)
 omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.settlement_price_numeric_pair = ProtoField.new("Settlement Price Numeric Pair", "tmx.mx.solatcpretransmission.hsvf.v1.11.settlementpricenumericpair", ftypes.STRING)
-omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.sola_message_end = ProtoField.new("Sola Message End", "tmx.mx.solatcpretransmission.hsvf.v1.11.solamessageend", ftypes.INT8, nil, nil, nil, "End of Hsvf message")
-omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.sola_message_start = ProtoField.new("Sola Message Start", "tmx.mx.solatcpretransmission.hsvf.v1.11.solamessagestart", ftypes.INT8, nil, nil, nil, "Start of Hsvf message")
+omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.sola_message_end = ProtoField.new("Sola Message End", "tmx.mx.solatcpretransmission.hsvf.v1.11.solamessageend", ftypes.UINT8, nil, nil, nil, "End of Hsvf message")
+omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.sola_message_start = ProtoField.new("Sola Message Start", "tmx.mx.solatcpretransmission.hsvf.v1.11.solamessagestart", ftypes.UINT8, nil, nil, nil, "Start of Hsvf message")
 omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.special_bulletin_contents = ProtoField.new("Special Bulletin Contents", "tmx.mx.solatcpretransmission.hsvf.v1.11.specialbulletincontents", ftypes.STRING, nil, nil, nil, "Bulletin in textual form")
 omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.special_text_bulletin = ProtoField.new("Special Text Bulletin", "tmx.mx.solatcpretransmission.hsvf.v1.11.specialtextbulletin", ftypes.STRING, nil, nil, nil, "This bulletin type will be used for bulletins relating to a specific trading instrument. Any continuation records will also contain the symbol as the first 30 bytes of the bulletin field.")
 omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.start = ProtoField.new("Start", "tmx.mx.solatcpretransmission.hsvf.v1.11.start", ftypes.UINT32, nil, nil, nil, "Starting message number")
@@ -7129,7 +7129,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.sola_message_end, range, value, display)
@@ -7156,7 +7156,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.sola_message_start, range, value, display)
@@ -35918,7 +35918,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.client_packet_verify 
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 2 then
     return true
@@ -35935,7 +35935,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.server_packet_verify 
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 2 then
     return true

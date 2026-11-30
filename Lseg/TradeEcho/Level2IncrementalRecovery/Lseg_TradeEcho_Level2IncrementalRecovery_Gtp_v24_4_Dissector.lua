@@ -174,6 +174,27 @@ trim_right_spaces = function(str)
   return str:sub(1, finish)
 end
 
+-- an integer whose top bit is its sign and the rest its magnitude
+sign_magnitude = function(range, little)
+  if range:len() > 4 then
+    local bits = little and range:le_uint64() or range:uint64()
+    local high = bits:higher()
+    local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len() - 4]
+    local magnitude = Int64.new(bits:lower(), high % top)
+    if high >= top then
+      return -magnitude
+    end
+    return magnitude
+  end
+
+  local bits = little and range:le_uint() or range:uint()
+  local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len()]
+  if bits >= top then
+    return -(bits - top)
+  end
+  return bits
+end
+
 
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
@@ -207,7 +228,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.average_daily_turnover.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.average_daily_turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.average_daily_turnover.translate(raw)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.average_daily_turnover.display(value, buffer, offset, packet, parent)
 
@@ -287,7 +308,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.dynamic_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.dynamic_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -780,7 +801,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.price.translate(raw)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.price.display(value, buffer, offset, packet, parent)
 
@@ -809,7 +830,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.price_band_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.price_band_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.price_band_tolerances.translate(raw)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.price_band_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1371,7 +1392,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.static_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.static_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1608,7 +1629,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.yield.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.yield.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.yield.translate(raw)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v24_4.yield.display(value, buffer, offset, packet, parent)
 

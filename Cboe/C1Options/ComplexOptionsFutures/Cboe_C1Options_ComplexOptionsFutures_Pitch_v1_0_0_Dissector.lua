@@ -3381,7 +3381,7 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.complex_options_futures_instru
   index = index + cboe_c1options_complexoptionsfutures_pitch_v1_0_0.futures_price_leg_count.size
 
   -- Calculate field size from count
-  local complex_leg_count = buffer(offset + index - 1, 1):uint()
+  local complex_leg_count = buffer(offset + index - 2, 1):uint()
   index = index + complex_leg_count * 11
 
   -- Calculate field size from count
@@ -3426,7 +3426,7 @@ cboe_c1options_complexoptionsfutures_pitch_v1_0_0.complex_options_futures_instru
   index, futures_price_leg_count = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.futures_price_leg_count.dissect(buffer, index, packet, parent)
 
   -- Repeating: Complex Leg
-  for complex_leg_index = 1, futures_price_leg_count do
+  for complex_leg_index = 1, leg_count do
     index, complex_leg = cboe_c1options_complexoptionsfutures_pitch_v1_0_0.complex_leg.dissect(buffer, index, packet, parent, complex_leg_index)
   end
 

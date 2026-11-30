@@ -204,6 +204,27 @@ trim_right_spaces = function(str)
   return str:sub(1, finish)
 end
 
+-- an integer whose top bit is its sign and the rest its magnitude
+sign_magnitude = function(range, little)
+  if range:len() > 4 then
+    local bits = little and range:le_uint64() or range:uint64()
+    local high = bits:higher()
+    local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len() - 4]
+    local magnitude = Int64.new(bits:lower(), high % top)
+    if high >= top then
+      return -magnitude
+    end
+    return magnitude
+  end
+
+  local bits = little and range:le_uint() or range:uint()
+  local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len()]
+  if bits >= top then
+    return -(bits - top)
+  end
+  return bits
+end
+
 
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
@@ -317,7 +338,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.average_daily_turnover_adt.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.average_daily_turnover_adt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.average_daily_turnover_adt.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.average_daily_turnover_adt.display(value, buffer, offset, packet, parent)
 
@@ -346,7 +367,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.best_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.best_bid_price.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.best_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -375,7 +396,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.best_bid_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.best_bid_size.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.best_bid_size.display(value, buffer, offset, packet, parent)
 
@@ -404,7 +425,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.best_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.best_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.best_offer_price.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.best_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -433,7 +454,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.best_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.best_offer_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.best_offer_size.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.best_offer_size.display(value, buffer, offset, packet, parent)
 
@@ -575,7 +596,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -676,7 +697,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.far_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.far_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.far_price.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.far_price.display(value, buffer, offset, packet, parent)
 
@@ -998,7 +1019,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.new_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.new_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.new_price.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.new_price.display(value, buffer, offset, packet, parent)
 
@@ -1239,7 +1260,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.previous_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.previous_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.previous_price.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.previous_price.display(value, buffer, offset, packet, parent)
 
@@ -1297,7 +1318,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.price.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.price.display(value, buffer, offset, packet, parent)
 
@@ -1326,7 +1347,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.price_band_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.price_band_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.price_band_tolerances.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.price_band_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1725,7 +1746,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1754,7 +1775,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.statistic_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.statistic_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.statistic_price.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.statistic_price.display(value, buffer, offset, packet, parent)
 
@@ -2155,7 +2176,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.turnover.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.turnover.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.turnover.display(value, buffer, offset, packet, parent)
 
@@ -2184,7 +2205,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.turnover_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.turnover_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.turnover_on_book_only.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
@@ -2299,7 +2320,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.vwap.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.vwap.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.vwap.display(value, buffer, offset, packet, parent)
 
@@ -2328,7 +2349,7 @@ end
 lseg_turquoise_level2incremental_gtp_v24_4.vwap_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_level2incremental_gtp_v24_4.vwap_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_turquoise_level2incremental_gtp_v24_4.vwap_on_book_only.translate(raw)
   local display = lseg_turquoise_level2incremental_gtp_v24_4.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 

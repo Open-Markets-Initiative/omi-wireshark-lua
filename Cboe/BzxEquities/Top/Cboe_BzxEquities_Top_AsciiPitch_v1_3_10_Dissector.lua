@@ -54,7 +54,7 @@ omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.symbol_long = ProtoField.new(
 omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.symbol_short = ProtoField.new("Symbol Short", "cboe.bzxequities.top.asciipitch.v1.3.10.symbolshort", ftypes.STRING, nil, nil, nil, "Symbol")
 omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.time = ProtoField.new("Time", "cboe.bzxequities.top.asciipitch.v1.3.10.time", ftypes.UINT64, nil, nil, nil, "Number of whole seconds elapsed since the start of the current Eastern Time calendar day, derived by converting the current Eastern wall clock time (HH:MM:SS) to seconds.")
 omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.timestamp = ProtoField.new("Timestamp", "cboe.bzxequities.top.asciipitch.v1.3.10.timestamp", ftypes.UINT32, nil, nil, nil, "Time of top of book update; milliseconds since midnight, Eastern time")
-omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.top_lf = ProtoField.new("Top Lf", "cboe.bzxequities.top.asciipitch.v1.3.10.toplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character (0x0A)")
+omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.top_lf = ProtoField.new("Top Lf", "cboe.bzxequities.top.asciipitch.v1.3.10.toplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character (0x0A)")
 omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.trade_date = ProtoField.new("Trade Date", "cboe.bzxequities.top.asciipitch.v1.3.10.tradedate", ftypes.UINT32, nil, nil, nil, "Current Trade Date as represented by YYYYMMDD")
 omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.username = ProtoField.new("Username", "cboe.bzxequities.top.asciipitch.v1.3.10.username", ftypes.STRING, nil, nil, nil, "Username, assigned by Cboe")
 
@@ -1632,7 +1632,7 @@ end
 cboe_bzxequities_top_asciipitch_v1_3_10.top_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_top_asciipitch_v1_3_10.top_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = cboe_bzxequities_top_asciipitch_v1_3_10.top_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bzxequities_top_asciipitch_v1_3_10.fields.top_lf, range, value, display)
@@ -3102,7 +3102,7 @@ cboe_bzxequities_top_asciipitch_v1_3_10.frame.fields = function(buffer, offset, 
   -- Payload: Runtime Type with 28 branches
   index = cboe_bzxequities_top_asciipitch_v1_3_10.payload.dissect(buffer, index, packet, parent, message_type)
 
-  -- Top Lf: 1 Byte Fixed Width Integer Static
+  -- Top Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, top_lf = cboe_bzxequities_top_asciipitch_v1_3_10.top_lf.dissect(buffer, index, packet, parent)
 
   return index

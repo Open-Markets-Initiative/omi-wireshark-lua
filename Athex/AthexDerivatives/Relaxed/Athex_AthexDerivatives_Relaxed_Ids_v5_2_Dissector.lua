@@ -19,7 +19,7 @@ omi_athex_athexderivatives_relaxed_ids_v5_2.fields.coaf = ProtoField.new("Coaf",
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.datf = ProtoField.new("Datf", "athex.athexderivatives.relaxed.ids.v5.2.datf", ftypes.STRING, nil, nil, nil, "Mifid II deferral flag DATF")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.deferral_indicator = ProtoField.new("Deferral Indicator", "athex.athexderivatives.relaxed.ids.v5.2.deferralindicator", ftypes.STRING, nil, nil, nil, "Whether publication of the trade is deferred")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.delivery_type = ProtoField.new("Delivery Type", "athex.athexderivatives.relaxed.ids.v5.2.deliverytype", ftypes.STRING, nil, nil, nil, "How the instrument settles. Conditionally required.")
-omi_athex_athexderivatives_relaxed_ids_v5_2.fields.etx = ProtoField.new("Etx", "athex.athexderivatives.relaxed.ids.v5.2.etx", ftypes.INT8, nil, nil, nil, "Signals the end of the packet's text")
+omi_athex_athexderivatives_relaxed_ids_v5_2.fields.etx = ProtoField.new("Etx", "athex.athexderivatives.relaxed.ids.v5.2.etx", ftypes.UINT8, nil, nil, nil, "Signals the end of the packet's text")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.event_time_utc = ProtoField.new("Event Time", "athex.athexderivatives.relaxed.ids.v5.2.eventtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the event was processed, expressed as Utc, which may be prior to the current trading date")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.event_time = ProtoField.new("Event Time", "athex.athexderivatives.relaxed.ids.v5.2.eventtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the event was processed, expressed as Utc, which may be prior to the current trading date")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.expiry_date = ProtoField.new("Expiry Date", "athex.athexderivatives.relaxed.ids.v5.2.expirydate", ftypes.STRING, nil, nil, nil, "Expiry date of the instrument. Conditionally required.")
@@ -34,7 +34,7 @@ omi_athex_athexderivatives_relaxed_ids_v5_2.fields.instrument_full_name = ProtoF
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.instrument_id = ProtoField.new("Instrument Id", "athex.athexderivatives.relaxed.ids.v5.2.instrumentid", ftypes.STRING, nil, nil, nil, "Isin code of the instrument, as Iso 6166 defines it. Conditionally required.")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.instrument_id_type = ProtoField.new("Instrument Id Type", "athex.athexderivatives.relaxed.ids.v5.2.instrumentidtype", ftypes.STRING, nil, nil, nil, "Whether an Isin is available for the instrument")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.lmtf = ProtoField.new("Lmtf", "athex.athexderivatives.relaxed.ids.v5.2.lmtf", ftypes.STRING, nil, nil, nil, "Mifid II deferral flag LMTF")
-omi_athex_athexderivatives_relaxed_ids_v5_2.fields.lrc = ProtoField.new("Lrc", "athex.athexderivatives.relaxed.ids.v5.2.lrc", ftypes.INT8, nil, nil, nil, "Longitudinal Redundancy Check character signalling the packet's end, the exclusive or of all message bytes from the header up to and including the Etx")
+omi_athex_athexderivatives_relaxed_ids_v5_2.fields.lrc = ProtoField.new("Lrc", "athex.athexderivatives.relaxed.ids.v5.2.lrc", ftypes.UINT8, nil, nil, nil, "Longitudinal Redundancy Check character signalling the packet's end, the exclusive or of all message bytes from the header up to and including the Etx")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.maturity_date = ProtoField.new("Maturity Date", "athex.athexderivatives.relaxed.ids.v5.2.maturitydate", ftypes.STRING, nil, nil, nil, "Maturity date of the instrument. Conditionally required.")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.message_category = ProtoField.new("Message Category", "athex.athexderivatives.relaxed.ids.v5.2.messagecategory", ftypes.STRING, nil, nil, nil, "Identifies the category of the transmitted message, and selects the Message Text that follows the header")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "athex.athexderivatives.relaxed.ids.v5.2.messagesequencenumber", ftypes.UINT24, nil, nil, nil, "Sequence number of the packet. The first message sent has a sequence number of zero and every message thereafter increments it by one, except a Line Verification control message, which repeats the number of the last message sent. A vendor asks the Ids to retransmit by naming the first and last sequence numbers to send, and a retransmitted packet carries its original number")
@@ -58,7 +58,7 @@ omi_athex_athexderivatives_relaxed_ids_v5_2.fields.quote_id = ProtoField.new("Qu
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.quote_liquidity = ProtoField.new("Quote Liquidity", "athex.athexderivatives.relaxed.ids.v5.2.quoteliquidity", ftypes.STRING, nil, nil, nil, "Whether the market for the instrument is liquid")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.quote_type = ProtoField.new("Quote Type", "athex.athexderivatives.relaxed.ids.v5.2.quotetype", ftypes.STRING, nil, nil, nil, "Which side of the market the quote is")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.report_status = ProtoField.new("Report Status", "athex.athexderivatives.relaxed.ids.v5.2.reportstatus", ftypes.STRING, nil, nil, nil, "Whether the report is new or a cancellation")
-omi_athex_athexderivatives_relaxed_ids_v5_2.fields.soh = ProtoField.new("Soh", "athex.athexderivatives.relaxed.ids.v5.2.soh", ftypes.INT8, nil, nil, nil, "First character of every message packet, signalling the beginning of the packet")
+omi_athex_athexderivatives_relaxed_ids_v5_2.fields.soh = ProtoField.new("Soh", "athex.athexderivatives.relaxed.ids.v5.2.soh", ftypes.UINT8, nil, nil, nil, "First character of every message packet, signalling the beginning of the packet")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.strike_price = ProtoField.new("Strike Price", "athex.athexderivatives.relaxed.ids.v5.2.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Thirteen fraction digits when the price is a monetary value, ten when it is a percentage or a yield, and seventeen when it is basis points Conditionally required.")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.strike_price_currency = ProtoField.new("Strike Price Currency", "athex.athexderivatives.relaxed.ids.v5.2.strikepricecurrency", ftypes.STRING, nil, nil, nil, "Currency the strike price is expressed in. Conditionally required.")
 omi_athex_athexderivatives_relaxed_ids_v5_2.fields.strike_price_notation = ProtoField.new("Strike Price Notation", "athex.athexderivatives.relaxed.ids.v5.2.strikepricenotation", ftypes.STRING, nil, nil, nil, "How the strike price is expressed. Conditionally required.")
@@ -342,7 +342,7 @@ end
 athex_athexderivatives_relaxed_ids_v5_2.etx.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_relaxed_ids_v5_2.etx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = athex_athexderivatives_relaxed_ids_v5_2.etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_relaxed_ids_v5_2.fields.etx, range, value, display)
@@ -735,7 +735,7 @@ end
 athex_athexderivatives_relaxed_ids_v5_2.lrc.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_relaxed_ids_v5_2.lrc.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = athex_athexderivatives_relaxed_ids_v5_2.lrc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_relaxed_ids_v5_2.fields.lrc, range, value, display)
@@ -1468,7 +1468,7 @@ end
 athex_athexderivatives_relaxed_ids_v5_2.soh.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_relaxed_ids_v5_2.soh.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = athex_athexderivatives_relaxed_ids_v5_2.soh.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_relaxed_ids_v5_2.fields.soh, range, value, display)
@@ -2512,7 +2512,7 @@ athex_athexderivatives_relaxed_ids_v5_2.soh.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 1 then
     return true

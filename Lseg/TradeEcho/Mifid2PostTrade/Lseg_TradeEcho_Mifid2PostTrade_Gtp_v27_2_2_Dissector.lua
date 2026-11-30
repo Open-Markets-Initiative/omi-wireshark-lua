@@ -283,6 +283,27 @@ format_decimal_text = function(str)
   return sign..text
 end
 
+-- an integer whose top bit is its sign and the rest its magnitude
+sign_magnitude = function(range, little)
+  if range:len() > 4 then
+    local bits = little and range:le_uint64() or range:uint64()
+    local high = bits:higher()
+    local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len() - 4]
+    local magnitude = Int64.new(bits:lower(), high % top)
+    if high >= top then
+      return -magnitude
+    end
+    return magnitude
+  end
+
+  local bits = little and range:le_uint() or range:uint()
+  local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len()]
+  if bits >= top then
+    return -(bits - top)
+  end
+  return bits
+end
+
 
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
@@ -489,7 +510,7 @@ end
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.average_daily_turnover_adt.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.average_daily_turnover_adt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.average_daily_turnover_adt.translate(raw)
   local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.average_daily_turnover_adt.display(value, buffer, offset, packet, parent)
 
@@ -888,7 +909,7 @@ end
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.dynamic_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.dynamic_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -2385,7 +2406,7 @@ end
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.price_band_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.price_band_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.price_band_tolerances.translate(raw)
   local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.price_band_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -3193,7 +3214,7 @@ end
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.static_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.static_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -3654,7 +3675,7 @@ end
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.turnover.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.turnover.translate(raw)
   local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.turnover.display(value, buffer, offset, packet, parent)
 
@@ -3683,7 +3704,7 @@ end
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.turnover_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.turnover_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.turnover_on_book_only.translate(raw)
   local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.turnover_on_book_only.display(value, buffer, offset, packet, parent)
 
@@ -4034,7 +4055,7 @@ end
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.vwap.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.vwap.translate(raw)
   local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.vwap.display(value, buffer, offset, packet, parent)
 
@@ -4063,7 +4084,7 @@ end
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.vwap_on_book_only.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.vwap_on_book_only.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.vwap_on_book_only.translate(raw)
   local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.vwap_on_book_only.display(value, buffer, offset, packet, parent)
 

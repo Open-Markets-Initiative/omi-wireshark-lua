@@ -30,8 +30,8 @@ omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.net_change = ProtoField.new("Net Change
 omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.open_level = ProtoField.new("Open Level", "tmx.tsx.indexfeed.qrtmd.v1.19.openlevel", ftypes.DOUBLE, nil, nil, nil, "Level of the index at the first calculation of the day.")
 omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.pe = ProtoField.new("Pe", "tmx.tsx.indexfeed.qrtmd.v1.19.pe", ftypes.DOUBLE, nil, nil, nil, "Price/Earnings ratio for the index.")
 omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.percent_trading = ProtoField.new("Percent Trading", "tmx.tsx.indexfeed.qrtmd.v1.19.percenttrading", ftypes.DOUBLE, nil, nil, nil, "Percentage of the index constituents that are open.")
-omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.qrtmd_etx = ProtoField.new("Qrtmd Etx", "tmx.tsx.indexfeed.qrtmd.v1.19.qrtmdetx", ftypes.INT8, nil, nil, nil, "End of Qrtmd message")
-omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.qrtmd_stx = ProtoField.new("Qrtmd Stx", "tmx.tsx.indexfeed.qrtmd.v1.19.qrtmdstx", ftypes.INT8, nil, nil, nil, "Start of Qrtmd message")
+omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.qrtmd_etx = ProtoField.new("Qrtmd Etx", "tmx.tsx.indexfeed.qrtmd.v1.19.qrtmdetx", ftypes.UINT8, nil, nil, nil, "End of Qrtmd message")
+omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.qrtmd_stx = ProtoField.new("Qrtmd Stx", "tmx.tsx.indexfeed.qrtmd.v1.19.qrtmdstx", ftypes.UINT8, nil, nil, nil, "Start of Qrtmd message")
 omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.retransmission_identifier = ProtoField.new("Retransmission Identifier", "tmx.tsx.indexfeed.qrtmd.v1.19.retransmissionidentifier", ftypes.STRING, nil, nil, nil, "Marks a normal transmission, and is always blank on a heartbeat")
 omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.sequence_number = ProtoField.new("Sequence Number", "tmx.tsx.indexfeed.qrtmd.v1.19.sequencenumber", ftypes.UINT32, nil, nil, nil, "Assigned at service broadcast from 000000001 to 999999999, blank on a heartbeat")
 omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.service_identifier = ProtoField.new("Service Identifier", "tmx.tsx.indexfeed.qrtmd.v1.19.serviceidentifier", ftypes.STRING, nil, nil, nil, "Service code identifying the market data service carried on the feed")
@@ -711,7 +711,7 @@ end
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.qrtmd_etx, range, value, display)
@@ -738,7 +738,7 @@ end
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.qrtmd_stx, range, value, display)
@@ -1313,7 +1313,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 2 then
     return true

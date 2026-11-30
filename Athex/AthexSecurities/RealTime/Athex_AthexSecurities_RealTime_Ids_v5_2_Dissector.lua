@@ -36,7 +36,7 @@ omi_athex_athexsecurities_realtime_ids_v5_2.fields.closing_price = ProtoField.ne
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.condition_volume = ProtoField.new("Condition Volume", "athex.athexsecurities.realtime.ids.v5.2.conditionvolume", ftypes.DOUBLE, nil, nil, nil, "The volume pertinent to a special condition of type M or O")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.dupl_flag = ProtoField.new("Dupl Flag", "athex.athexsecurities.realtime.ids.v5.2.duplflag", ftypes.STRING, nil, nil, nil, "Duplicative Trade reports flag. Y is flag on and any other value is flag off")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.english_notification_text = ProtoField.new("English Notification Text", "athex.athexsecurities.realtime.ids.v5.2.englishnotificationtext", ftypes.STRING, nil, nil, nil, "The notification Text written in the English language")
-omi_athex_athexsecurities_realtime_ids_v5_2.fields.etx = ProtoField.new("Etx", "athex.athexsecurities.realtime.ids.v5.2.etx", ftypes.INT8, nil, nil, nil, "Signals the end of the packet's text")
+omi_athex_athexsecurities_realtime_ids_v5_2.fields.etx = ProtoField.new("Etx", "athex.athexsecurities.realtime.ids.v5.2.etx", ftypes.UINT8, nil, nil, nil, "Signals the end of the packet's text")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.floor_price = ProtoField.new("Floor Price", "athex.athexsecurities.realtime.ids.v5.2.floorprice", ftypes.DOUBLE, nil, nil, nil, "The Instrument's floor price")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.free_text = ProtoField.new("Free Text", "athex.athexsecurities.realtime.ids.v5.2.freetext", ftypes.STRING, nil, nil, nil, "The actual message, of any size between one and four hundred characters, written in English")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.halt_suspend_reason = ProtoField.new("Halt Suspend Reason", "athex.athexsecurities.realtime.ids.v5.2.haltsuspendreason", ftypes.STRING, nil, nil, nil, "The Reason for Halting or Suspending the Instrument")
@@ -48,7 +48,7 @@ omi_athex_athexsecurities_realtime_ids_v5_2.fields.last = ProtoField.new("Last",
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.last_order_update_date = ProtoField.new("Last Order Update Date", "athex.athexsecurities.realtime.ids.v5.2.lastorderupdatedate", ftypes.STRING, nil, nil, nil, "The date of the last order update or modification")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.local_notification_text = ProtoField.new("Local Notification Text", "athex.athexsecurities.realtime.ids.v5.2.localnotificationtext", ftypes.STRING, nil, nil, nil, "The notification Text written in the Local language")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.low = ProtoField.new("Low", "athex.athexsecurities.realtime.ids.v5.2.low", ftypes.DOUBLE, nil, nil, nil, "The lowest price with which the given Instrument was traded, during the trading day")
-omi_athex_athexsecurities_realtime_ids_v5_2.fields.lrc = ProtoField.new("Lrc", "athex.athexsecurities.realtime.ids.v5.2.lrc", ftypes.INT8, nil, nil, nil, "Longitudinal Redundancy Check character signalling the packet's end, the exclusive or of all message bytes from the header up to and including the Etx")
+omi_athex_athexsecurities_realtime_ids_v5_2.fields.lrc = ProtoField.new("Lrc", "athex.athexsecurities.realtime.ids.v5.2.lrc", ftypes.UINT8, nil, nil, nil, "Longitudinal Redundancy Check character signalling the packet's end, the exclusive or of all message bytes from the header up to and including the Etx")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.market_id = ProtoField.new("Market Id", "athex.athexsecurities.realtime.ids.v5.2.marketid", ftypes.STRING, nil, nil, nil, "The Market's ID")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.market_status = ProtoField.new("Market Status", "athex.athexsecurities.realtime.ids.v5.2.marketstatus", ftypes.STRING, nil, nil, nil, "The Market status")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.matched_volume = ProtoField.new("Matched Volume", "athex.athexsecurities.realtime.ids.v5.2.matchedvolume", ftypes.DOUBLE, nil, nil, nil, "The portion of the order's Volume that has been matched thus far")
@@ -88,7 +88,7 @@ omi_athex_athexsecurities_realtime_ids_v5_2.fields.sell_order_type = ProtoField.
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.sell_waiver_indicator = ProtoField.new("Sell Waiver Indicator", "athex.athexsecurities.realtime.ids.v5.2.sellwaiverindicator", ftypes.STRING, nil, nil, nil, "Waiver flags for the sell side, a bit mask spelled as four numeric characters")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.side = ProtoField.new("Side", "athex.athexsecurities.realtime.ids.v5.2.side", ftypes.STRING, nil, nil, nil, "The order's side")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.size = ProtoField.new("Size", "athex.athexsecurities.realtime.ids.v5.2.size", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x00000010, "Above specified size waiver")
-omi_athex_athexsecurities_realtime_ids_v5_2.fields.soh = ProtoField.new("Soh", "athex.athexsecurities.realtime.ids.v5.2.soh", ftypes.INT8, nil, nil, nil, "First character of every message packet, signalling the beginning of the packet")
+omi_athex_athexsecurities_realtime_ids_v5_2.fields.soh = ProtoField.new("Soh", "athex.athexsecurities.realtime.ids.v5.2.soh", ftypes.UINT8, nil, nil, nil, "First character of every message packet, signalling the beginning of the packet")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.special_conditions = ProtoField.new("Special Conditions", "athex.athexsecurities.realtime.ids.v5.2.specialconditions", ftypes.STRING, nil, nil, nil, "The condition of the order if available")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.start_of_day_price = ProtoField.new("Start Of Day Price", "athex.athexsecurities.realtime.ids.v5.2.startofdayprice", ftypes.DOUBLE, nil, nil, nil, "Usually the previous day's closing price adjusted, if necessary, from various corporate actions")
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.symbol = ProtoField.new("Symbol", "athex.athexsecurities.realtime.ids.v5.2.symbol", ftypes.STRING, nil, nil, nil, "The Instrument's fifteen character symbol")
@@ -971,7 +971,7 @@ end
 athex_athexsecurities_realtime_ids_v5_2.etx.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_realtime_ids_v5_2.etx.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = athex_athexsecurities_realtime_ids_v5_2.etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.etx, range, value, display)
@@ -1312,7 +1312,7 @@ end
 athex_athexsecurities_realtime_ids_v5_2.lrc.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_realtime_ids_v5_2.lrc.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = athex_athexsecurities_realtime_ids_v5_2.lrc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.lrc, range, value, display)
@@ -2333,7 +2333,7 @@ end
 athex_athexsecurities_realtime_ids_v5_2.soh.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_realtime_ids_v5_2.soh.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = athex_athexsecurities_realtime_ids_v5_2.soh.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.soh, range, value, display)
@@ -4330,7 +4330,7 @@ athex_athexsecurities_realtime_ids_v5_2.soh.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 1 then
     return true

@@ -59,7 +59,7 @@ omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.sequenced_data_packet = Pro
 omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.sequenced_message_header = ProtoField.new("Sequenced Message Header", "cboe.bxeequities.lastsale.asciipitch.v1.7.sequencedmessageheader", ftypes.STRING)
 omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.sequenced_message_type = ProtoField.new("Sequenced Message Type", "cboe.bxeequities.lastsale.asciipitch.v1.7.sequencedmessagetype", ftypes.STRING, nil, nil, nil, "Alphanumeric")
 omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.session = ProtoField.new("Session", "cboe.bxeequities.lastsale.asciipitch.v1.7.session", ftypes.STRING, nil, nil, nil, "The session ID of the session that is now logged into. Left padded with spaces.")
-omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.bxeequities.lastsale.asciipitch.v1.7.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.bxeequities.lastsale.asciipitch.v1.7.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.special_dividend = ProtoField.new("Special Dividend", "cboe.bxeequities.lastsale.asciipitch.v1.7.specialdividend", ftypes.STRING, nil, nil, nil, "Corresponds to MMT v3 Level 3.6")
 omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.symbol = ProtoField.new("Symbol", "cboe.bxeequities.lastsale.asciipitch.v1.7.symbol", ftypes.STRING, nil, nil, nil, "ISIN Code that identifies the financial instrument")
 omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.text = ProtoField.new("Text", "cboe.bxeequities.lastsale.asciipitch.v1.7.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
@@ -1128,7 +1128,7 @@ end
 cboe_bxeequities_lastsale_asciipitch_v1_7.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_lastsale_asciipitch_v1_7.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = cboe_bxeequities_lastsale_asciipitch_v1_7.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_lastsale_asciipitch_v1_7.fields.soup_lf, range, value, display)
@@ -2109,7 +2109,7 @@ cboe_bxeequities_lastsale_asciipitch_v1_7.frame.fields = function(buffer, offset
   -- Payload: Runtime Type with 6 branches
   index = cboe_bxeequities_lastsale_asciipitch_v1_7.payload.dissect(buffer, index, packet, parent, packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = cboe_bxeequities_lastsale_asciipitch_v1_7.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

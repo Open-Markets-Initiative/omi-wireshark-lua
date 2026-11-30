@@ -168,6 +168,27 @@ trim_right_spaces = function(str)
   return str:sub(1, finish)
 end
 
+-- an integer whose top bit is its sign and the rest its magnitude
+sign_magnitude = function(range, little)
+  if range:len() > 4 then
+    local bits = little and range:le_uint64() or range:uint64()
+    local high = bits:higher()
+    local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len() - 4]
+    local magnitude = Int64.new(bits:lower(), high % top)
+    if high >= top then
+      return -magnitude
+    end
+    return magnitude
+  end
+
+  local bits = little and range:le_uint() or range:uint()
+  local top = ({ 0x80, 0x8000, 0x800000, 0x80000000 })[range:len()]
+  if bits >= top then
+    return -(bits - top)
+  end
+  return bits
+end
+
 
 -- Mark a sized group whose fields read past its end; raise any other failure as it was
 local function undecoded(failure, parent, expert, text)
@@ -201,7 +222,7 @@ end
 lseg_lse_analytics_gtp_v26_2.average_daily_turnover_adt.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_analytics_gtp_v26_2.average_daily_turnover_adt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_analytics_gtp_v26_2.average_daily_turnover_adt.translate(raw)
   local display = lseg_lse_analytics_gtp_v26_2.average_daily_turnover_adt.display(value, buffer, offset, packet, parent)
 
@@ -230,7 +251,7 @@ end
 lseg_lse_analytics_gtp_v26_2.bid_ask_spread.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_analytics_gtp_v26_2.bid_ask_spread.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_analytics_gtp_v26_2.bid_ask_spread.translate(raw)
   local display = lseg_lse_analytics_gtp_v26_2.bid_ask_spread.display(value, buffer, offset, packet, parent)
 
@@ -408,7 +429,7 @@ end
 lseg_lse_analytics_gtp_v26_2.dynamic_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_analytics_gtp_v26_2.dynamic_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_analytics_gtp_v26_2.dynamic_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_analytics_gtp_v26_2.dynamic_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1198,7 +1219,7 @@ end
 lseg_lse_analytics_gtp_v26_2.static_circuit_breaker_tolerances.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_analytics_gtp_v26_2.static_circuit_breaker_tolerances.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_analytics_gtp_v26_2.static_circuit_breaker_tolerances.translate(raw)
   local display = lseg_lse_analytics_gtp_v26_2.static_circuit_breaker_tolerances.display(value, buffer, offset, packet, parent)
 
@@ -1433,7 +1454,7 @@ end
 lseg_lse_analytics_gtp_v26_2.vwap_buy.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_analytics_gtp_v26_2.vwap_buy.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_analytics_gtp_v26_2.vwap_buy.translate(raw)
   local display = lseg_lse_analytics_gtp_v26_2.vwap_buy.display(value, buffer, offset, packet, parent)
 
@@ -1462,7 +1483,7 @@ end
 lseg_lse_analytics_gtp_v26_2.vwap_sell.dissect = function(buffer, offset, packet, parent)
   local length = lseg_lse_analytics_gtp_v26_2.vwap_sell.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = sign_magnitude(range, true)
   local value = lseg_lse_analytics_gtp_v26_2.vwap_sell.translate(raw)
   local display = lseg_lse_analytics_gtp_v26_2.vwap_sell.display(value, buffer, offset, packet, parent)
 

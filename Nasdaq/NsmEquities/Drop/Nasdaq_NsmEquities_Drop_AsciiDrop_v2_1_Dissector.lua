@@ -20,9 +20,9 @@ omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.cancel_reason = ProtoField.new
 omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.capacity = ProtoField.new("Capacity", "nasdaq.nsmequities.drop.asciidrop.v2.1.capacity", ftypes.STRING, nil, nil, nil, "The capacity as specified by the order entry firm.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.clearing_code = ProtoField.new("Clearing Code", "nasdaq.nsmequities.drop.asciidrop.v2.1.clearingcode", ftypes.STRING, nil, nil, nil, "The clearing path this trade will take.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.comma = ProtoField.new("Comma", "nasdaq.nsmequities.drop.asciidrop.v2.1.comma", ftypes.STRING, nil, nil, nil, "Field separator")
-omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.cr = ProtoField.new("Cr", "nasdaq.nsmequities.drop.asciidrop.v2.1.cr", ftypes.INT8, nil, nil, nil, "Carriage return ending the line")
+omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.cr = ProtoField.new("Cr", "nasdaq.nsmequities.drop.asciidrop.v2.1.cr", ftypes.UINT8, nil, nil, nil, "Carriage return ending the line")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.firm = ProtoField.new("Firm", "nasdaq.nsmequities.drop.asciidrop.v2.1.firm", ftypes.STRING, nil, nil, nil, "The order entry firm.")
-omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.lf = ProtoField.new("Lf", "nasdaq.nsmequities.drop.asciidrop.v2.1.lf", ftypes.INT8, nil, nil, nil, "Line feed ending the line")
+omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.lf = ProtoField.new("Lf", "nasdaq.nsmequities.drop.asciidrop.v2.1.lf", ftypes.UINT8, nil, nil, nil, "Line feed ending the line")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.liquidity_code = ProtoField.new("Liquidity Code", "nasdaq.nsmequities.drop.asciidrop.v2.1.liquiditycode", ftypes.STRING, nil, nil, nil, "For execution messages, the liquidity code value.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.match_number = ProtoField.new("Match Number", "nasdaq.nsmequities.drop.asciidrop.v2.1.matchnumber", ftypes.UINT64, nil, nil, nil, "The match number assigned by Nasdaq to this trade. Each match consists of an execution between a buy order and a sell order.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.message_type = ProtoField.new("Message Type", "nasdaq.nsmequities.drop.asciidrop.v2.1.messagetype", ftypes.STRING, nil, nil, nil, "The event the line reports")
@@ -312,7 +312,7 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.cr.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_drop_asciidrop_v2_1.cr.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.cr.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.cr, range, value, display)
@@ -362,7 +362,7 @@ end
 nasdaq_nsmequities_drop_asciidrop_v2_1.lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_drop_asciidrop_v2_1.lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = nasdaq_nsmequities_drop_asciidrop_v2_1.lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_1.fields.lf, range, value, display)
@@ -1671,10 +1671,10 @@ nasdaq_nsmequities_drop_asciidrop_v2_1.frame.fields = function(buffer, offset, p
   -- Message: Runtime Type with 6 branches
   index = nasdaq_nsmequities_drop_asciidrop_v2_1.message.dissect(buffer, index, packet, parent, message_type)
 
-  -- Cr: 1 Byte Fixed Width Integer Static
+  -- Cr: 1 Byte Unsigned Fixed Width Integer Static
   index, cr = nasdaq_nsmequities_drop_asciidrop_v2_1.cr.dissect(buffer, index, packet, parent)
 
-  -- Lf: 1 Byte Fixed Width Integer Static
+  -- Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, lf = nasdaq_nsmequities_drop_asciidrop_v2_1.lf.dissect(buffer, index, packet, parent)
 
   return index

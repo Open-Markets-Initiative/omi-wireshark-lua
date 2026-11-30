@@ -19,8 +19,8 @@ omi_currenex_currenexforex_esp_cbp_v9.fields.attributed = ProtoField.new("Attrib
 omi_currenex_currenexforex_esp_cbp_v9.fields.instrument_id = ProtoField.new("Instrument Id", "currenex.currenexforex.esp.cbp.v9.instrumentid", ftypes.STRING, nil, nil, nil, "Free form instrument definition string")
 omi_currenex_currenexforex_esp_cbp_v9.fields.instrument_index = ProtoField.new("Instrument Index", "currenex.currenexforex.esp.cbp.v9.instrumentindex", ftypes.INT16, nil, nil, nil, "Numeric identifier for currency pair identified by the instrument id")
 omi_currenex_currenexforex_esp_cbp_v9.fields.instrument_type = ProtoField.new("Instrument Type", "currenex.currenexforex.esp.cbp.v9.instrumenttype", ftypes.STRING, nil, nil, nil, "InstrumentType")
-omi_currenex_currenexforex_esp_cbp_v9.fields.itch_message_end = ProtoField.new("Itch Message End", "currenex.currenexforex.esp.cbp.v9.itchmessageend", ftypes.INT8, nil, nil, nil, "End of Currenex Itch message")
-omi_currenex_currenexforex_esp_cbp_v9.fields.itch_message_start = ProtoField.new("Itch Message Start", "currenex.currenexforex.esp.cbp.v9.itchmessagestart", ftypes.INT8, nil, nil, nil, "Start of Currenex Itch message")
+omi_currenex_currenexforex_esp_cbp_v9.fields.itch_message_end = ProtoField.new("Itch Message End", "currenex.currenexforex.esp.cbp.v9.itchmessageend", ftypes.UINT8, nil, nil, nil, "End of Currenex Itch message")
+omi_currenex_currenexforex_esp_cbp_v9.fields.itch_message_start = ProtoField.new("Itch Message Start", "currenex.currenexforex.esp.cbp.v9.itchmessagestart", ftypes.UINT8, nil, nil, nil, "Start of Currenex Itch message")
 omi_currenex_currenexforex_esp_cbp_v9.fields.max_amount = ProtoField.new("Max Amount", "currenex.currenexforex.esp.cbp.v9.maxamount", ftypes.DOUBLE, nil, nil, nil, "The maximum amount being offered at this Price")
 omi_currenex_currenexforex_esp_cbp_v9.fields.message_type = ProtoField.new("Message Type", "currenex.currenexforex.esp.cbp.v9.messagetype", ftypes.STRING, nil, nil, nil, "The type of message being sent")
 omi_currenex_currenexforex_esp_cbp_v9.fields.min_amount = ProtoField.new("Min Amount", "currenex.currenexforex.esp.cbp.v9.minamount", ftypes.DOUBLE, nil, nil, nil, "The minimum amount being offered at this Price")
@@ -289,7 +289,7 @@ end
 currenex_currenexforex_esp_cbp_v9.itch_message_end.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_esp_cbp_v9.itch_message_end.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = currenex_currenexforex_esp_cbp_v9.itch_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_esp_cbp_v9.fields.itch_message_end, range, value, display)
@@ -316,7 +316,7 @@ end
 currenex_currenexforex_esp_cbp_v9.itch_message_start.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_esp_cbp_v9.itch_message_start.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = currenex_currenexforex_esp_cbp_v9.itch_message_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_esp_cbp_v9.fields.itch_message_start, range, value, display)
@@ -1673,7 +1673,7 @@ end
 currenex_currenexforex_esp_cbp_v9.itch_frame.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Itch Message Start: 1 Byte Fixed Width Integer Static
+  -- Itch Message Start: 1 Byte Unsigned Fixed Width Integer Static
   if show.delimiters then
     index, itch_message_start = currenex_currenexforex_esp_cbp_v9.itch_message_start.dissect(buffer, index, packet, parent)
   else
@@ -1689,7 +1689,7 @@ currenex_currenexforex_esp_cbp_v9.itch_frame.fields = function(buffer, offset, p
   -- Message Body: Runtime Type with 11 branches
   index = currenex_currenexforex_esp_cbp_v9.message_body.dissect(buffer, index, packet, parent, message_type)
 
-  -- Itch Message End: 1 Byte Fixed Width Integer
+  -- Itch Message End: 1 Byte Unsigned Fixed Width Integer
   if show.delimiters then
     index, itch_message_end = currenex_currenexforex_esp_cbp_v9.itch_message_end.dissect(buffer, index, packet, parent)
   else
@@ -1774,7 +1774,7 @@ currenex_currenexforex_esp_cbp_v9.itch_message_start.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 1 then
     return true

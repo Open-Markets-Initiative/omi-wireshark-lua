@@ -48,7 +48,7 @@ omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.sequenced_data_packet 
 omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.server_packet_type = ProtoField.new("Server Packet Type", "nasdaq.nasdaqcanada.chixmd.asciiitch.v3.4.1.23.serverpackettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type")
 omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.settlement_terms = ProtoField.new("Settlement Terms", "nasdaq.nasdaqcanada.chixmd.asciiitch.v3.4.1.23.settlementterms", ftypes.STRING, nil, nil, nil, "T = Cash Today; D = Delayed Delivery")
 omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.shares = ProtoField.new("Shares", "nasdaq.nasdaqcanada.chixmd.asciiitch.v3.4.1.23.shares", ftypes.UINT24, nil, nil, nil, "Total number of shares being added to the book (may be less than the number of shares entered because part of the order may trade before being posted to the book).")
-omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.nasdaqcanada.chixmd.asciiitch.v3.4.1.23.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.soup_lf = ProtoField.new("Soup Lf", "nasdaq.nasdaqcanada.chixmd.asciiitch.v3.4.1.23.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.stock = ProtoField.new("Stock", "nasdaq.nasdaqcanada.chixmd.asciiitch.v3.4.1.23.stock", ftypes.STRING, nil, nil, nil, "Stock symbol right padded with spaces.")
 omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.text = ProtoField.new("Text", "nasdaq.nasdaqcanada.chixmd.asciiitch.v3.4.1.23.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
 omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.timestamp = ProtoField.new("Timestamp", "nasdaq.nasdaqcanada.chixmd.asciiitch.v3.4.1.23.timestamp", ftypes.UINT32, nil, nil, nil, "Milliseconds past midnight local time the message was generated")
@@ -1229,7 +1229,7 @@ end
 nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.fields.soup_lf, range, value, display)
@@ -2464,7 +2464,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_frame.fields = function(bu
   -- Server Payload: Runtime Type with 4 branches
   index = nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.server_payload.dissect(buffer, index, packet, parent, server_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.soup_lf.dissect(buffer, index, packet, parent)
 
   return index
@@ -2693,7 +2693,7 @@ nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_frame.fields = function(bu
   -- Client Payload: Runtime Type with 2 branches
   index = nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.client_payload.dissect(buffer, index, packet, parent, client_packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = nasdaq_nasdaqcanada_chixmd_asciiitch_v3_4_1_23.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

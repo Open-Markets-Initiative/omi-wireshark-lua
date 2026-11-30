@@ -27,8 +27,8 @@ omi_currenex_currenexforex_now_cbp_v10.fields.conf_factor_75 = ProtoField.new("C
 omi_currenex_currenexforex_now_cbp_v10.fields.instrument_id = ProtoField.new("Instrument Id", "currenex.currenexforex.now.cbp.v10.instrumentid", ftypes.STRING, nil, nil, nil, "Currency pair or metal code")
 omi_currenex_currenexforex_now_cbp_v10.fields.instrument_index = ProtoField.new("Instrument Index", "currenex.currenexforex.now.cbp.v10.instrumentindex", ftypes.INT16, nil, nil, nil, "Instrument numeric index")
 omi_currenex_currenexforex_now_cbp_v10.fields.instrument_type = ProtoField.new("Instrument Type", "currenex.currenexforex.now.cbp.v10.instrumenttype", ftypes.STRING, nil, nil, nil, "1=Foreign Exchange,2=Cash Metals")
-omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_end = ProtoField.new("Itch Message End", "currenex.currenexforex.now.cbp.v10.itchmessageend", ftypes.INT8, nil, nil, nil, "End of Currenex Itch message")
-omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_start = ProtoField.new("Itch Message Start", "currenex.currenexforex.now.cbp.v10.itchmessagestart", ftypes.INT8, nil, nil, nil, "Start of Currenex Itch message")
+omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_end = ProtoField.new("Itch Message End", "currenex.currenexforex.now.cbp.v10.itchmessageend", ftypes.UINT8, nil, nil, nil, "End of Currenex Itch message")
+omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_start = ProtoField.new("Itch Message Start", "currenex.currenexforex.now.cbp.v10.itchmessagestart", ftypes.UINT8, nil, nil, nil, "Start of Currenex Itch message")
 omi_currenex_currenexforex_now_cbp_v10.fields.level = ProtoField.new("Level", "currenex.currenexforex.now.cbp.v10.level", ftypes.STRING, nil, nil, nil, "Market level")
 omi_currenex_currenexforex_now_cbp_v10.fields.message_type = ProtoField.new("Message Type", "currenex.currenexforex.now.cbp.v10.messagetype", ftypes.STRING, nil, nil, nil, "The type of message being sent")
 omi_currenex_currenexforex_now_cbp_v10.fields.offer = ProtoField.new("Offer", "currenex.currenexforex.now.cbp.v10.offer", ftypes.STRING, nil, nil, nil, "Market level offer")
@@ -385,7 +385,7 @@ end
 currenex_currenexforex_now_cbp_v10.itch_message_end.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.itch_message_end.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = currenex_currenexforex_now_cbp_v10.itch_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_end, range, value, display)
@@ -412,7 +412,7 @@ end
 currenex_currenexforex_now_cbp_v10.itch_message_start.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.itch_message_start.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = currenex_currenexforex_now_cbp_v10.itch_message_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_start, range, value, display)
@@ -2206,7 +2206,7 @@ end
 currenex_currenexforex_now_cbp_v10.itch_frame.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Itch Message Start: 1 Byte Fixed Width Integer Static
+  -- Itch Message Start: 1 Byte Unsigned Fixed Width Integer Static
   if show.delimiters then
     index, itch_message_start = currenex_currenexforex_now_cbp_v10.itch_message_start.dissect(buffer, index, packet, parent)
   else
@@ -2222,7 +2222,7 @@ currenex_currenexforex_now_cbp_v10.itch_frame.fields = function(buffer, offset, 
   -- Message Body: Runtime Type with 14 branches
   index = currenex_currenexforex_now_cbp_v10.message_body.dissect(buffer, index, packet, parent, message_type)
 
-  -- Itch Message End: 1 Byte Fixed Width Integer
+  -- Itch Message End: 1 Byte Unsigned Fixed Width Integer
   if show.delimiters then
     index, itch_message_end = currenex_currenexforex_now_cbp_v10.itch_message_end.dissect(buffer, index, packet, parent)
   else
@@ -2307,7 +2307,7 @@ currenex_currenexforex_now_cbp_v10.itch_message_start.verify = function(buffer)
   end
 
   -- Attempt to read field
-  local value = buffer(0, 1):int()
+  local value = buffer(0, 1):uint()
 
   if value == 1 then
     return true

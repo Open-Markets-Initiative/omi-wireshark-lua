@@ -56,7 +56,7 @@ omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.session = ProtoFi
 omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long = ProtoField.new("Shares Long", "cboe.byxequities.tcpdepthofbook.asciipitch.v1.15.13.shareslong", ftypes.UINT64, nil, nil, nil, "Cumulative number of shares executed during the auction. Shares executed in the CMC match.")
 omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short = ProtoField.new("Shares Short", "cboe.byxequities.tcpdepthofbook.asciipitch.v1.15.13.sharesshort", ftypes.UINT24, nil, nil, nil, "Number of shares being added to the book (may be less than the number of shares entered).")
 omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.side_indicator = ProtoField.new("Side Indicator", "cboe.byxequities.tcpdepthofbook.asciipitch.v1.15.13.sideindicator", ftypes.STRING)
-omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.byxequities.tcpdepthofbook.asciipitch.v1.15.13.souplf", ftypes.INT8, nil, nil, nil, "Terminating line feed character")
+omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.soup_lf = ProtoField.new("Soup Lf", "cboe.byxequities.tcpdepthofbook.asciipitch.v1.15.13.souplf", ftypes.UINT8, nil, nil, nil, "Terminating line feed character")
 omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.stock_symbol_long = ProtoField.new("Stock Symbol Long", "cboe.byxequities.tcpdepthofbook.asciipitch.v1.15.13.stocksymbollong", ftypes.STRING, nil, nil, nil, "Stock symbol right padded with spaces.")
 omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.stock_symbol_short = ProtoField.new("Stock Symbol Short", "cboe.byxequities.tcpdepthofbook.asciipitch.v1.15.13.stocksymbolshort", ftypes.STRING, nil, nil, nil, "Stock symbol right padded with spaces.")
 omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.text = ProtoField.new("Text", "cboe.byxequities.tcpdepthofbook.asciipitch.v1.15.13.text", ftypes.STRING, nil, nil, nil, "Free form human readable text")
@@ -1321,7 +1321,7 @@ end
 cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = range:uint()
   local display = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.soup_lf, range, value, display)
@@ -2793,7 +2793,7 @@ cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.fields = function(buff
   -- Payload: Runtime Type with 6 branches
   index = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.payload.dissect(buffer, index, packet, parent, packet_type)
 
-  -- Soup Lf: 1 Byte Fixed Width Integer Static
+  -- Soup Lf: 1 Byte Unsigned Fixed Width Integer Static
   index, soup_lf = cboe_byxequities_tcpdepthofbook_asciipitch_v1_15_13.soup_lf.dissect(buffer, index, packet, parent)
 
   return index

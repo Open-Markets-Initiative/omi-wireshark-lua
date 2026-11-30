@@ -21,15 +21,16 @@ omi_nasdaq_utp_input_utp_v4_0_a.fields.action = ProtoField.new("Action", "nasdaq
 omi_nasdaq_utp_input_utp_v4_0_a.fields.action_sequence = ProtoField.new("Action Sequence", "nasdaq.utp.input.utp.v4.0.a.actionsequence", ftypes.UINT32, nil, nil, nil, "Trading Action Sequence Number — per-symbol sequence")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.action_time_utc = ProtoField.new("Action Time", "nasdaq.utp.input.utp.v4.0.a.actiontime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time Action occurred (may be prior day)")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.action_time = ProtoField.new("Action Time", "nasdaq.utp.input.utp.v4.0.a.actiontime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time Action occurred (may be prior day)")
+omi_nasdaq_utp_input_utp_v4_0_a.fields.adf_mpid_return_price_level_attachment = ProtoField.new("Adf Mpid Return Price Level Attachment", "nasdaq.utp.input.utp.v4.0.a.adfmpidreturnpricelevelattachment", ftypes.STRING, nil, nil, nil, "ADF MPID return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form.")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.ask_long = ProtoField.new("Ask Long", "nasdaq.utp.input.utp.v4.0.a.asklong", ftypes.DOUBLE, nil, nil, nil, "Ask Price (long form, implied 6 decimal precision)")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.ask_short = ProtoField.new("Ask Short", "nasdaq.utp.input.utp.v4.0.a.askshort", ftypes.DOUBLE, nil, nil, nil, "Ask Price (short form, implied 2 decimal precision)")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.ask_size_long = ProtoField.new("Ask Size Long", "nasdaq.utp.input.utp.v4.0.a.asksizelong", ftypes.UINT32, nil, nil, nil, "Ask Size (long form)")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.ask_size_short = ProtoField.new("Ask Size Short", "nasdaq.utp.input.utp.v4.0.a.asksizeshort", ftypes.UINT16, nil, nil, nil, "Ask Size (short form)")
-omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_ask = ProtoField.new("Bbo Ask", "nasdaq.utp.input.utp.v4.0.a.bboask", ftypes.UINT64, nil, nil, nil, "Best Ask Price")
+omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_ask = ProtoField.new("Bbo Ask", "nasdaq.utp.input.utp.v4.0.a.bboask", ftypes.DOUBLE, nil, nil, nil, "Best Ask Price")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_ask_mpid = ProtoField.new("Bbo Ask Mpid", "nasdaq.utp.input.utp.v4.0.a.bboaskmpid", ftypes.STRING, nil, nil, nil, "Best Ask Market Participant")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_ask_price = ProtoField.new("Bbo Ask Price", "nasdaq.utp.input.utp.v4.0.a.bboaskprice", ftypes.DOUBLE, nil, nil, nil, "ADF Best Protected Ask Price")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_ask_size = ProtoField.new("Bbo Ask Size", "nasdaq.utp.input.utp.v4.0.a.bboasksize", ftypes.UINT32, nil, nil, nil, "Best Ask Size")
-omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_bid = ProtoField.new("Bbo Bid", "nasdaq.utp.input.utp.v4.0.a.bbobid", ftypes.UINT64, nil, nil, nil, "Best Bid Price")
+omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_bid = ProtoField.new("Bbo Bid", "nasdaq.utp.input.utp.v4.0.a.bbobid", ftypes.DOUBLE, nil, nil, nil, "Best Bid Price")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_bid_mpid = ProtoField.new("Bbo Bid Mpid", "nasdaq.utp.input.utp.v4.0.a.bbobidmpid", ftypes.STRING, nil, nil, nil, "Best Bid Market Participant")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_bid_price = ProtoField.new("Bbo Bid Price", "nasdaq.utp.input.utp.v4.0.a.bbobidprice", ftypes.DOUBLE, nil, nil, nil, "ADF Best Protected Bid Price")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_bid_size = ProtoField.new("Bbo Bid Size", "nasdaq.utp.input.utp.v4.0.a.bbobidsize", ftypes.UINT32, nil, nil, nil, "Best Bid Size")
@@ -58,6 +59,7 @@ omi_nasdaq_utp_input_utp_v4_0_a.fields.inbound_quote_messages_message_type = Pro
 omi_nasdaq_utp_input_utp_v4_0_a.fields.inbound_trade_messages_message = ProtoField.new("Inbound Trade Messages Message", "nasdaq.utp.input.utp.v4.0.a.inboundtrademessagesmessage", ftypes.STRING, nil, nil, nil, "Inbound Trade Messages Participant→ Sip Trade Line Only Message Category T Uppercase")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.inbound_trade_messages_message_type = ProtoField.new("Inbound Trade Messages Message Type", "nasdaq.utp.input.utp.v4.0.a.inboundtrademessagesmessagetype", ftypes.STRING)
 omi_nasdaq_utp_input_utp_v4_0_a.fields.last_security = ProtoField.new("Last Security", "nasdaq.utp.input.utp.v4.0.a.lastsecurity", ftypes.STRING, nil, nil, nil, "Last Security symbol in range")
+omi_nasdaq_utp_input_utp_v4_0_a.fields.long_form_return_price_level_attachment = ProtoField.new("Long Form Return Price Level Attachment", "nasdaq.utp.input.utp.v4.0.a.longformreturnpricelevelattachment", ftypes.STRING, nil, nil, nil, "Long-form return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form.")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.message_category = ProtoField.new("Message Category", "nasdaq.utp.input.utp.v4.0.a.messagecategory", ftypes.STRING, nil, nil, nil, "UTP message category. Uppercase letters (A/C/Q/T) denote inbound messages (Participant → SIP); lowercase letters (a/c) denote return messages (SIP → Participant)")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.mpid = ProtoField.new("Mpid", "nasdaq.utp.input.utp.v4.0.a.mpid", ftypes.STRING, nil, nil, nil, "FINRA Market Participant identifier")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.new_price = ProtoField.new("New Price", "nasdaq.utp.input.utp.v4.0.a.newprice", ftypes.DOUBLE, nil, nil, nil, "Trade Price (new)")
@@ -80,6 +82,7 @@ omi_nasdaq_utp_input_utp_v4_0_a.fields.ol_attachment_count = ProtoField.new("Ol 
 omi_nasdaq_utp_input_utp_v4_0_a.fields.ol_bid_level_count = ProtoField.new("Ol Bid Level Count", "nasdaq.utp.input.utp.v4.0.a.olbidlevelcount", ftypes.UINT16, nil, nil, nil, "Number of Odd Lot Bid Levels Attached")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.ol_price_long = ProtoField.new("Ol Price Long", "nasdaq.utp.input.utp.v4.0.a.olpricelong", ftypes.DOUBLE, nil, nil, nil, "olPrice")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.ol_price_short = ProtoField.new("Ol Price Short", "nasdaq.utp.input.utp.v4.0.a.olpriceshort", ftypes.DOUBLE, nil, nil, nil, "olPrice")
+omi_nasdaq_utp_input_utp_v4_0_a.fields.ol_side = ProtoField.new("Ol Side", "nasdaq.utp.input.utp.v4.0.a.olside", ftypes.STRING, nil, nil, nil, "olSide")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.ol_size = ProtoField.new("Ol Size", "nasdaq.utp.input.utp.v4.0.a.olsize", ftypes.UINT16, nil, nil, nil, "olSize")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.orig = ProtoField.new("Orig", "nasdaq.utp.input.utp.v4.0.a.orig", ftypes.STRING, nil, nil, nil, "Originating Participant")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.orig_price = ProtoField.new("Orig Price", "nasdaq.utp.input.utp.v4.0.a.origprice", ftypes.DOUBLE, nil, nil, nil, "Original Trade Price")
@@ -106,6 +109,7 @@ omi_nasdaq_utp_input_utp_v4_0_a.fields.return_control_messages_message_type = Pr
 omi_nasdaq_utp_input_utp_v4_0_a.fields.reversal = ProtoField.new("Reversal", "nasdaq.utp.input.utp.v4.0.a.reversal", ftypes.STRING, nil, nil, nil, "Reversal Indicator (Y/N)")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.rii = ProtoField.new("Rii", "nasdaq.utp.input.utp.v4.0.a.rii", ftypes.STRING, nil, nil, nil, "Retail Interest Indicator code")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.server_packet_type = ProtoField.new("Packet Type", "nasdaq.utp.input.utp.v4.0.a.serverpackettype", ftypes.STRING, nil, nil, nil, "Code identifying the SoupBinTCP packet type sent by the server")
+omi_nasdaq_utp_input_utp_v4_0_a.fields.short_form_return_price_level_attachment = ProtoField.new("Short Form Return Price Level Attachment", "nasdaq.utp.input.utp.v4.0.a.shortformreturnpricelevelattachment", ftypes.STRING, nil, nil, nil, "Short-form return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form.")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.side = ProtoField.new("Side", "nasdaq.utp.input.utp.v4.0.a.side", ftypes.STRING, nil, nil, nil, "Side of execution")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.sip_state = ProtoField.new("Sip State", "nasdaq.utp.input.utp.v4.0.a.sipstate", ftypes.STRING, nil, nil, nil, "Present SIP State (N=Before SOD, S=After SOD, E=After EOD)")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.sip_time_utc = ProtoField.new("Sip Time", "nasdaq.utp.input.utp.v4.0.a.siptime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "SIP Timestamp")
@@ -162,7 +166,7 @@ omi_nasdaq_utp_input_utp_v4_0_a.fields.market_center_trading_action_message = Pr
 omi_nasdaq_utp_input_utp_v4_0_a.fields.market_closed_message = ProtoField.new("Market Closed Message", "nasdaq.utp.input.utp.v4.0.a.marketclosedmessage", ftypes.STRING, nil, nil, nil, "Market Closed Message (AY). Indicates the trading session is ready to close.")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.market_open_message = ProtoField.new("Market Open Message", "nasdaq.utp.input.utp.v4.0.a.marketopenmessage", ftypes.STRING, nil, nil, nil, "Market Open Message (AX). Indicates participant quotes should be marked as opened.")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.opening_reference_midpoint_price_message = ProtoField.new("Opening Reference Midpoint Price Message", "nasdaq.utp.input.utp.v4.0.a.openingreferencemidpointpricemessage", ftypes.STRING, nil, nil, nil, "Opening Reference Midpoint Price Message (AM). Listing market provides midpoint reference price for LULD calculations.")
-omi_nasdaq_utp_input_utp_v4_0_a.fields.participant_input_warning_message = ProtoField.new("Participant Input Warning Message", "nasdaq.utp.input.utp.v4.0.a.participantinputwarningmessage", ftypes.STRING, nil, nil, nil, "Participant Input Warning Message (aW). Sent when an inbound quote message would exceed odd-lot price-level limits. Carries the unprocessed price levels as attachments whose form is selected by olAttachmenType (2=Short, 3=Long, 5=ADF MPID). The attached price levels are not enumerated as Pdf.xml groups in this version — extend in a follow-up release when the loader's value-gated Optional rules are wired through Edits.xml.")
+omi_nasdaq_utp_input_utp_v4_0_a.fields.participant_input_warning_message = ProtoField.new("Participant Input Warning Message", "nasdaq.utp.input.utp.v4.0.a.participantinputwarningmessage", ftypes.STRING, nil, nil, nil, "Participant Input Warning Message (aW). Sent when an inbound quote message would exceed odd-lot price-level limits. Carries the unprocessed price levels as an array of olAttachmentCount attachments whose form is selected by olAttachmenType (2=Short, 3=Long, 5=ADF MPID).")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.protected_exchange_quote_message_long_form_message = ProtoField.new("Protected Exchange Quote Message Long Form Message", "nasdaq.utp.input.utp.v4.0.a.protectedexchangequotemessagelongformmessage", ftypes.STRING, nil, nil, nil, "Long-format Exchange Quotation Message (QL).")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.protected_exchange_quote_message_short_form_message = ProtoField.new("Protected Exchange Quote Message Short Form Message", "nasdaq.utp.input.utp.v4.0.a.protectedexchangequotemessageshortformmessage", ftypes.STRING, nil, nil, nil, "Short-format Exchange Quotation Message (QQ). Transmits Bid and Ask price and size from an Exchange to the SIP.")
 omi_nasdaq_utp_input_utp_v4_0_a.fields.reg_sho_short_sale_price_test_restricted_indicator_message = ProtoField.new("Reg Sho Short Sale Price Test Restricted Indicator Message", "nasdaq.utp.input.utp.v4.0.a.regshoshortsalepricetestrestrictedindicatormessage", ftypes.STRING, nil, nil, nil, "Reg SHO Short Sale Price Test Restricted Indicator Message (AV). Notifies that a security has breached the short sale price test threshold.")
@@ -196,12 +200,15 @@ omi_nasdaq_utp_input_utp_v4_0_a.fields.logout_request_packet = ProtoField.new("L
 omi_nasdaq_utp_input_utp_v4_0_a.fields.server_heartbeat_packet = ProtoField.new("Server Heartbeat Packet", "nasdaq.utp.input.utp.v4.0.a.serverheartbeatpacket", ftypes.BYTES, nil, nil, nil, "SoupBinTCP Server Heartbeat Packet")
 
 -- Nasdaq Utp Input Utp 4.0.a Generated Fields
+omi_nasdaq_utp_input_utp_v4_0_a.fields.adf_mpid_return_price_level_attachment_index = ProtoField.new("Adf Mpid Return Price Level Attachment Index", "nasdaq.utp.input.utp.v4.0.a.adfmpidreturnpricelevelattachmentindex", ftypes.UINT16)
+omi_nasdaq_utp_input_utp_v4_0_a.fields.long_form_return_price_level_attachment_index = ProtoField.new("Long Form Return Price Level Attachment Index", "nasdaq.utp.input.utp.v4.0.a.longformreturnpricelevelattachmentindex", ftypes.UINT16)
 omi_nasdaq_utp_input_utp_v4_0_a.fields.odd_lot_ask_adf_form_attachment_index = ProtoField.new("Odd Lot Ask Adf Form Attachment Index", "nasdaq.utp.input.utp.v4.0.a.oddlotaskadfformattachmentindex", ftypes.UINT16)
 omi_nasdaq_utp_input_utp_v4_0_a.fields.odd_lot_ask_long_form_attachment_index = ProtoField.new("Odd Lot Ask Long Form Attachment Index", "nasdaq.utp.input.utp.v4.0.a.oddlotasklongformattachmentindex", ftypes.UINT16)
 omi_nasdaq_utp_input_utp_v4_0_a.fields.odd_lot_ask_short_form_attachment_index = ProtoField.new("Odd Lot Ask Short Form Attachment Index", "nasdaq.utp.input.utp.v4.0.a.oddlotaskshortformattachmentindex", ftypes.UINT16)
 omi_nasdaq_utp_input_utp_v4_0_a.fields.odd_lot_bid_adf_form_attachment_index = ProtoField.new("Odd Lot Bid Adf Form Attachment Index", "nasdaq.utp.input.utp.v4.0.a.oddlotbidadfformattachmentindex", ftypes.UINT16)
 omi_nasdaq_utp_input_utp_v4_0_a.fields.odd_lot_bid_long_form_attachment_index = ProtoField.new("Odd Lot Bid Long Form Attachment Index", "nasdaq.utp.input.utp.v4.0.a.oddlotbidlongformattachmentindex", ftypes.UINT16)
 omi_nasdaq_utp_input_utp_v4_0_a.fields.odd_lot_bid_short_form_attachment_index = ProtoField.new("Odd Lot Bid Short Form Attachment Index", "nasdaq.utp.input.utp.v4.0.a.oddlotbidshortformattachmentindex", ftypes.UINT16)
+omi_nasdaq_utp_input_utp_v4_0_a.fields.short_form_return_price_level_attachment_index = ProtoField.new("Short Form Return Price Level Attachment Index", "nasdaq.utp.input.utp.v4.0.a.shortformreturnpricelevelattachmentindex", ftypes.UINT16)
 
 -- Nasdaq Utp Input Utp 4.0.a Expert Info
 nasdaq_utp_input_utp_v4_0_a.experts = {}
@@ -236,22 +243,22 @@ local role_enum = {
 local show = {}
 
 -- Nasdaq Utp Input Utp 4.0.a Element Dissection Options
+show.repeating_groups = true
 show.application_messages = true
 show.structs = true
 show.headers = true
 show.session_messages = true
-show.repeating_groups = true
 show.indexes = true
 
 -- Register Nasdaq Utp Input Utp 4.0.a Show Options
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.acceptor_port = Pref.uint("Acceptor Port", 0, "Port the acceptor listens on; 0 resolves each frame's role from its conversation")
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.assume_role = Pref.enum("Assume Role", 0, "Connection role assumed for every frame, for captures that start mid conversation", role_enum, false)
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.swap_sides = Pref.bool("Swap Sides", false, "The first frame seen of each conversation was the acceptor's, not the initiator's; for captures that start mid conversation")
+omi_nasdaq_utp_input_utp_v4_0_a.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
-omi_nasdaq_utp_input_utp_v4_0_a.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
 omi_nasdaq_utp_input_utp_v4_0_a.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -583,11 +590,17 @@ nasdaq_utp_input_utp_v4_0_a.bbo_ask.display = function(value)
   return "Bbo Ask: "..value
 end
 
+-- Translate: Bbo Ask
+nasdaq_utp_input_utp_v4_0_a.bbo_ask.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
 -- Dissect: Bbo Ask
 nasdaq_utp_input_utp_v4_0_a.bbo_ask.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_a.bbo_ask.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local raw = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_a.bbo_ask.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_a.bbo_ask.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_ask, range, value, display)
@@ -681,11 +694,17 @@ nasdaq_utp_input_utp_v4_0_a.bbo_bid.display = function(value)
   return "Bbo Bid: "..value
 end
 
+-- Translate: Bbo Bid
+nasdaq_utp_input_utp_v4_0_a.bbo_bid.translate = function(raw)
+  return raw:tonumber()/1000000
+end
+
 -- Dissect: Bbo Bid
 nasdaq_utp_input_utp_v4_0_a.bbo_bid.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_a.bbo_bid.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local raw = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_a.bbo_bid.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_a.bbo_bid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.bbo_bid, range, value, display)
@@ -1596,8 +1615,14 @@ nasdaq_utp_input_utp_v4_0_a.ol_attachmen_type = {}
 nasdaq_utp_input_utp_v4_0_a.ol_attachmen_type.size = 1
 
 -- Display: Ol Attachmen Type
+nasdaq_utp_input_utp_v4_0_a.ol_attachmen_type.labels = {
+  ["2"] = "Ol Attachmen Type: Short Form Odd Lot Price Levels Attached (2)",
+  ["3"] = "Ol Attachmen Type: Long Form Odd Lot Price Levels Attached (3)",
+  ["5"] = "Ol Attachmen Type: Adf Mpid Odd Lot Price Levels Attached (5)",
+}
+
 nasdaq_utp_input_utp_v4_0_a.ol_attachmen_type.display = function(value)
-  return "Ol Attachmen Type: "..value
+  return nasdaq_utp_input_utp_v4_0_a.ol_attachmen_type.labels[value] or "Ol Attachmen Type: Unknown("..value..")"
 end
 
 -- Dissect: Ol Attachmen Type
@@ -1712,6 +1737,34 @@ nasdaq_utp_input_utp_v4_0_a.ol_price_short.dissect = function(buffer, offset, pa
   local display = nasdaq_utp_input_utp_v4_0_a.ol_price_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.ol_price_short, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ol Side
+nasdaq_utp_input_utp_v4_0_a.ol_side = {}
+
+-- Size: Ol Side
+nasdaq_utp_input_utp_v4_0_a.ol_side.size = 1
+
+-- Display: Ol Side
+nasdaq_utp_input_utp_v4_0_a.ol_side.labels = {
+  ["B"] = "Ol Side: Represents An Update For The Bid Side (B)",
+  ["A"] = "Ol Side: Represents An Update For The Ask Side (A)",
+}
+
+nasdaq_utp_input_utp_v4_0_a.ol_side.display = function(value)
+  return nasdaq_utp_input_utp_v4_0_a.ol_side.labels[value] or "Ol Side: Unknown("..value..")"
+end
+
+-- Dissect: Ol Side
+nasdaq_utp_input_utp_v4_0_a.ol_side.dissect = function(buffer, offset, packet, parent)
+  local length = nasdaq_utp_input_utp_v4_0_a.ol_side.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nasdaq_utp_input_utp_v4_0_a.ol_side.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.ol_side, range, value, display)
 
   return offset + length, value
 end
@@ -2091,8 +2144,44 @@ nasdaq_utp_input_utp_v4_0_a.reason = {}
 nasdaq_utp_input_utp_v4_0_a.reason.size = 6
 
 -- Display: Reason
+nasdaq_utp_input_utp_v4_0_a.reason.labels = {
+  ["T1"] = "Reason: Halt News Pending (T1)",
+  ["T2"] = "Reason: Halt News Dissemination (T2)",
+  ["T5"] = "Reason: Single Stock Trading Pause In Affect (T5)",
+  ["T6"] = "Reason: Regulatory Halt Extraordinary Market Activity (T6)",
+  ["T8"] = "Reason: Halt Etf (T8)",
+  ["T12"] = "Reason: Trading Halted For Information Requested By Nasdaq (T12)",
+  ["H4"] = "Reason: Halt Non Compliance (H4)",
+  ["H9"] = "Reason: Halt Filings Not Current (H9)",
+  ["H10"] = "Reason: Halt Sec Trading Suspension (H10)",
+  ["H11"] = "Reason: Halt Regulatory Concern (H11)",
+  ["O1"] = "Reason: Operations Halt Contact Market Operations (O1)",
+  ["IPO1"] = "Reason: Ipo Issue Not Yet Trading (IPO1)",
+  ["M1"] = "Reason: Corporate Action (M1)",
+  ["M2"] = "Reason: Quotation Not Available (M2)",
+  ["LUDP"] = "Reason: Volatility Trading Pause (LUDP)",
+  ["LUDS"] = "Reason: Volatility Trading Pause Straddle Condition (LUDS)",
+  ["MWC1"] = "Reason: Market Wide Circuit Breaker Halt Level 1 (MWC1)",
+  ["MWC2"] = "Reason: Market Wide Circuit Breaker Halt Level 2 (MWC2)",
+  ["MWC3"] = "Reason: Market Wide Circuit Breaker Halt Level 3 (MWC3)",
+  ["MWC0"] = "Reason: Market Wide Circuit Breaker Halt Carry Over From Previous Day (MWC0)",
+  ["T3"] = "Reason: News And Resumption Times (T3)",
+  ["T7"] = "Reason: Single Stock Trading Pause Quotation Only Period (T7)",
+  ["R4"] = "Reason: Qualifications Issues Reviewed Resolved Quotations Trading To Resume (R4)",
+  ["R9"] = "Reason: Filing Requirements Satisfied Resolved Quotations Trading To Resume (R9)",
+  ["C3"] = "Reason: Issuer News Not Forthcoming Quotations Trading To Resume (C3)",
+  ["C4"] = "Reason: Qualifications Halt Ended Maint Req Met Resume (C4)",
+  ["C9"] = "Reason: Qualifications Halt Concluded Filings Met Quotes Trades To Resume (C9)",
+  ["C11"] = "Reason: Trade Halt Concluded By Other Regulatory Auth Quotes Trades Resume (C11)",
+  ["R1"] = "Reason: New Issue Available (R1)",
+  ["R2"] = "Reason: Issue Available (R2)",
+  ["IPOQ"] = "Reason: Ipo Security Released For Quotation (IPOQ)",
+  ["IPOE"] = "Reason: Ipo Security Positioning Window Extension (IPOE)",
+  ["MWCQ"] = "Reason: Market Wide Circuit Breaker Resumption (MWCQ)",
+}
+
 nasdaq_utp_input_utp_v4_0_a.reason.display = function(value)
-  return "Reason: "..value
+  return nasdaq_utp_input_utp_v4_0_a.reason.labels[value] or "Reason: Unknown("..value..")"
 end
 
 -- Dissect: Reason
@@ -3368,19 +3457,224 @@ nasdaq_utp_input_utp_v4_0_a.return_control_messages_message.dissect = function(b
   end
 end
 
+-- Adf Mpid Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment = {}
+
+-- Size: Adf Mpid Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment.size =
+  nasdaq_utp_input_utp_v4_0_a.ol_side.size + 
+  nasdaq_utp_input_utp_v4_0_a.ol_price_long.size + 
+  nasdaq_utp_input_utp_v4_0_a.ol_size.size + 
+  nasdaq_utp_input_utp_v4_0_a.mpid.size
+
+-- Display: Adf Mpid Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Adf Mpid Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment.fields = function(buffer, offset, packet, parent, adf_mpid_return_price_level_attachment_index)
+  local index = offset
+
+  -- Implicit Adf Mpid Return Price Level Attachment Index
+  if adf_mpid_return_price_level_attachment_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.adf_mpid_return_price_level_attachment_index, adf_mpid_return_price_level_attachment_index)
+    iteration:set_generated()
+  end
+
+  -- Ol Side: byte
+  index, ol_side = nasdaq_utp_input_utp_v4_0_a.ol_side.dissect(buffer, index, packet, parent)
+
+  -- Ol Price Long: long
+  index, ol_price_long = nasdaq_utp_input_utp_v4_0_a.ol_price_long.dissect(buffer, index, packet, parent)
+
+  -- Ol Size: short
+  index, ol_size = nasdaq_utp_input_utp_v4_0_a.ol_size.dissect(buffer, index, packet, parent)
+
+  -- Mpid: byte[]
+  index, mpid = nasdaq_utp_input_utp_v4_0_a.mpid.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Adf Mpid Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment.dissect = function(buffer, offset, packet, parent, adf_mpid_return_price_level_attachment_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.adf_mpid_return_price_level_attachment, buffer(offset, 0))
+    local index = nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment.fields(buffer, offset, packet, parent, adf_mpid_return_price_level_attachment_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment.fields(buffer, offset, packet, parent, adf_mpid_return_price_level_attachment_index)
+  end
+end
+
+-- Long Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment = {}
+
+-- Size: Long Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment.size =
+  nasdaq_utp_input_utp_v4_0_a.ol_side.size + 
+  nasdaq_utp_input_utp_v4_0_a.ol_price_long.size + 
+  nasdaq_utp_input_utp_v4_0_a.ol_size.size
+
+-- Display: Long Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Long Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment.fields = function(buffer, offset, packet, parent, long_form_return_price_level_attachment_index)
+  local index = offset
+
+  -- Implicit Long Form Return Price Level Attachment Index
+  if long_form_return_price_level_attachment_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.long_form_return_price_level_attachment_index, long_form_return_price_level_attachment_index)
+    iteration:set_generated()
+  end
+
+  -- Ol Side: byte
+  index, ol_side = nasdaq_utp_input_utp_v4_0_a.ol_side.dissect(buffer, index, packet, parent)
+
+  -- Ol Price Long: long
+  index, ol_price_long = nasdaq_utp_input_utp_v4_0_a.ol_price_long.dissect(buffer, index, packet, parent)
+
+  -- Ol Size: short
+  index, ol_size = nasdaq_utp_input_utp_v4_0_a.ol_size.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Long Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment.dissect = function(buffer, offset, packet, parent, long_form_return_price_level_attachment_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.long_form_return_price_level_attachment, buffer(offset, 0))
+    local index = nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment.fields(buffer, offset, packet, parent, long_form_return_price_level_attachment_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment.fields(buffer, offset, packet, parent, long_form_return_price_level_attachment_index)
+  end
+end
+
+-- Short Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment = {}
+
+-- Size: Short Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment.size =
+  nasdaq_utp_input_utp_v4_0_a.ol_side.size + 
+  nasdaq_utp_input_utp_v4_0_a.ol_price_short.size + 
+  nasdaq_utp_input_utp_v4_0_a.ol_size.size
+
+-- Display: Short Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Short Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment.fields = function(buffer, offset, packet, parent, short_form_return_price_level_attachment_index)
+  local index = offset
+
+  -- Implicit Short Form Return Price Level Attachment Index
+  if short_form_return_price_level_attachment_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.short_form_return_price_level_attachment_index, short_form_return_price_level_attachment_index)
+    iteration:set_generated()
+  end
+
+  -- Ol Side: byte
+  index, ol_side = nasdaq_utp_input_utp_v4_0_a.ol_side.dissect(buffer, index, packet, parent)
+
+  -- Ol Price Short: short
+  index, ol_price_short = nasdaq_utp_input_utp_v4_0_a.ol_price_short.dissect(buffer, index, packet, parent)
+
+  -- Ol Size: short
+  index, ol_size = nasdaq_utp_input_utp_v4_0_a.ol_size.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Short Form Return Price Level Attachment
+nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment.dissect = function(buffer, offset, packet, parent, short_form_return_price_level_attachment_index)
+  if show.repeating_groups then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.short_form_return_price_level_attachment, buffer(offset, 0))
+    local index = nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment.fields(buffer, offset, packet, parent, short_form_return_price_level_attachment_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment.fields(buffer, offset, packet, parent, short_form_return_price_level_attachment_index)
+  end
+end
+
 -- Participant Input Warning Message
 nasdaq_utp_input_utp_v4_0_a.participant_input_warning_message = {}
 
--- Size: Participant Input Warning Message
-nasdaq_utp_input_utp_v4_0_a.participant_input_warning_message.size =
-  nasdaq_utp_input_utp_v4_0_a.orig.size + 
-  nasdaq_utp_input_utp_v4_0_a.sip_time.size + 
-  nasdaq_utp_input_utp_v4_0_a.feed_sequence.size + 
-  nasdaq_utp_input_utp_v4_0_a.part_token.size + 
-  nasdaq_utp_input_utp_v4_0_a.warning_code.size + 
-  nasdaq_utp_input_utp_v4_0_a.symbol_long.size + 
-  nasdaq_utp_input_utp_v4_0_a.ol_attachmen_type.size + 
-  nasdaq_utp_input_utp_v4_0_a.ol_attachment_count.size
+-- Calculate size of: Participant Input Warning Message
+nasdaq_utp_input_utp_v4_0_a.participant_input_warning_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nasdaq_utp_input_utp_v4_0_a.orig.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_a.sip_time.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_a.feed_sequence.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_a.part_token.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_a.warning_code.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_a.symbol_long.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_a.ol_attachmen_type.size
+
+  index = index + nasdaq_utp_input_utp_v4_0_a.ol_attachment_count.size
+
+  local ol_attachmen_type = buffer(offset + 39, 1):string()
+
+  if ol_attachmen_type == "2" then
+    -- Calculate field size from count
+    local short_form_return_price_level_attachment_count = buffer(offset + index - 2, 2):uint()
+    index = index + short_form_return_price_level_attachment_count * 5
+
+  end
+
+  local ol_attachmen_type = buffer(offset + 39, 1):string()
+
+  if ol_attachmen_type == "3" then
+    -- Calculate field size from count
+    local long_form_return_price_level_attachment_count = buffer(offset + 40, 2):uint()
+    index = index + long_form_return_price_level_attachment_count * 11
+
+  end
+
+  local ol_attachmen_type = buffer(offset + 39, 1):string()
+
+  if ol_attachmen_type == "5" then
+    -- Calculate field size from count
+    local adf_mpid_return_price_level_attachment_count = buffer(offset + 40, 2):uint()
+    index = index + adf_mpid_return_price_level_attachment_count * 15
+
+  end
+
+  return index
+end
 
 -- Display: Participant Input Warning Message
 nasdaq_utp_input_utp_v4_0_a.participant_input_warning_message.display = function(packet, parent, length)
@@ -3414,6 +3708,45 @@ nasdaq_utp_input_utp_v4_0_a.participant_input_warning_message.fields = function(
 
   -- Ol Attachment Count: short
   index, ol_attachment_count = nasdaq_utp_input_utp_v4_0_a.ol_attachment_count.dissect(buffer, index, packet, parent)
+
+  -- Runtime optional field: Short Form Return Price Level Attachment
+  local short_form_return_price_level_attachment = nil
+
+  local short_form_return_price_level_attachment_exists = ol_attachmen_type == "2"
+
+  if short_form_return_price_level_attachment_exists then
+
+    -- Repeating: Short Form Return Price Level Attachment
+    for short_form_return_price_level_attachment_index = 1, ol_attachment_count do
+      index, short_form_return_price_level_attachment = nasdaq_utp_input_utp_v4_0_a.short_form_return_price_level_attachment.dissect(buffer, index, packet, parent, short_form_return_price_level_attachment_index)
+    end
+  end
+
+  -- Runtime optional field: Long Form Return Price Level Attachment
+  local long_form_return_price_level_attachment = nil
+
+  local long_form_return_price_level_attachment_exists = ol_attachmen_type == "3"
+
+  if long_form_return_price_level_attachment_exists then
+
+    -- Repeating: Long Form Return Price Level Attachment
+    for long_form_return_price_level_attachment_index = 1, ol_attachment_count do
+      index, long_form_return_price_level_attachment = nasdaq_utp_input_utp_v4_0_a.long_form_return_price_level_attachment.dissect(buffer, index, packet, parent, long_form_return_price_level_attachment_index)
+    end
+  end
+
+  -- Runtime optional field: Adf Mpid Return Price Level Attachment
+  local adf_mpid_return_price_level_attachment = nil
+
+  local adf_mpid_return_price_level_attachment_exists = ol_attachmen_type == "5"
+
+  if adf_mpid_return_price_level_attachment_exists then
+
+    -- Repeating: Adf Mpid Return Price Level Attachment
+    for adf_mpid_return_price_level_attachment_index = 1, ol_attachment_count do
+      index, adf_mpid_return_price_level_attachment = nasdaq_utp_input_utp_v4_0_a.adf_mpid_return_price_level_attachment.dissect(buffer, index, packet, parent, adf_mpid_return_price_level_attachment_index)
+    end
+  end
 
   return index
 end
