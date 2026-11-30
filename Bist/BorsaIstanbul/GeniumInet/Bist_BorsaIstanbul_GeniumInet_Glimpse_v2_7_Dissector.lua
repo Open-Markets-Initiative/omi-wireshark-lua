@@ -110,6 +110,12 @@ omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.unsequenced_data_packet = 
 -- Bist BorsaIstanbul GeniumInet Glimpse 2.7 Generated Fields
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "bist.borsaistanbul.geniuminet.glimpse.v2.7.sequenceddatapacketsequencenumber", ftypes.UINT64)
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.timestamp = ProtoField.new("Timestamp", "bist.borsaistanbul.geniuminet.glimpse.v2.7.timestamp", ftypes.UINT64)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_nominal_value = ProtoField.new("Scaled Nominal Value", "bist.borsaistanbul.geniuminet.glimpse.v2.7.scalednominalvalue", ftypes.DOUBLE)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price = ProtoField.new("Scaled Price", "bist.borsaistanbul.geniuminet.glimpse.v2.7.scaledprice", ftypes.DOUBLE)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price_from = ProtoField.new("Scaled Price From", "bist.borsaistanbul.geniuminet.glimpse.v2.7.scaledpricefrom", ftypes.DOUBLE)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price_to = ProtoField.new("Scaled Price To", "bist.borsaistanbul.geniuminet.glimpse.v2.7.scaledpriceto", ftypes.DOUBLE)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_strike_price = ProtoField.new("Scaled Strike Price", "bist.borsaistanbul.geniuminet.glimpse.v2.7.scaledstrikeprice", ftypes.DOUBLE)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_tick_size = ProtoField.new("Scaled Tick Size", "bist.borsaistanbul.geniuminet.glimpse.v2.7.scaledticksize", ftypes.DOUBLE)
 
 -- Bist BorsaIstanbul GeniumInet Glimpse 2.7 Expert Info
 bist_borsaistanbul_geniuminet_glimpse_v2_7.experts = {}
@@ -131,6 +137,9 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp_format = 3
 
+-- Scaled Nominal Value format (true = decimal-scaled, false = raw mantissa)
+bist_borsaistanbul_geniuminet_glimpse_v2_7.format_decimals = true
+
 -- assumed connection role
 local role_enum = {
   { 1, "Resolve from the conversation", 0 },
@@ -146,6 +155,7 @@ local role_enum = {
 local show = {}
 
 -- Bist BorsaIstanbul GeniumInet Glimpse 2.7 Element Dissection Options
+show.records = true
 show.application_messages = true
 show.structs = true
 show.headers = true
@@ -154,6 +164,7 @@ show.padding = false
 show.sequences = true
 
 -- Register Bist BorsaIstanbul GeniumInet Glimpse 2.7 Show Options
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.resolve_records = Pref.bool("Order Book Directory", show.records, "Cache records and resolve cross-packet lookups")
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.acceptor_port = Pref.uint("Acceptor Port", 0, "Port the acceptor listens on; 0 resolves each frame's role from its conversation")
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.assume_role = Pref.enum("Assume Role", 0, "Connection role assumed for every frame, for captures that start mid conversation", role_enum, false)
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.swap_sides = Pref.bool("Swap Sides", false, "The first frame seen of each conversation was the acceptor's, not the initiator's; for captures that start mid conversation")
@@ -163,6 +174,7 @@ omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.show_headers = Pref.bool("S
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -170,6 +182,9 @@ omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.timestamp_format = Pref.enu
 function omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.resolve_records then
+    show.records = omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.resolve_records
+  end
   if show.application_messages ~= omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.show_application_messages then
     show.application_messages = omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.show_application_messages
   end
@@ -187,6 +202,9 @@ function omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs_changed()
   end
   if show.sequences ~= omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.show_sequences then
     show.sequences = omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.show_sequences
+  end
+  if bist_borsaistanbul_geniuminet_glimpse_v2_7.format_decimals ~= omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.format_decimals then
+    bist_borsaistanbul_geniuminet_glimpse_v2_7.format_decimals = omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.format_decimals
   end
   if bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp_format ~= omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.timestamp_format then
     bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp_format = omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.prefs.timestamp_format
@@ -218,7 +236,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.data = function(packet)
   local key = bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.key(packet)
   local data = bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.flows[key]
   if data == nil then
-    data = { accepted_sequence_number = { last = nil, frames = {} }, second = { last = nil, frames = {} }, sequence = { next = nil, frames = {} } }
+    data = { accepted_sequence_number = { last = nil, frames = {} }, second = { last = nil, frames = {} }, order_book_directory = {}, sequence = { next = nil, frames = {} } }
     bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.flows[key] = data
   end
   return data
@@ -444,8 +462,21 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value = {}
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.size = 2
 
 -- Display: Decimals In Nominal Value
+bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.labels = {
+  [0] = "Decimals In Nominal Value: Zero Decimals (0)",
+  [1] = "Decimals In Nominal Value: One Decimals (1)",
+  [2] = "Decimals In Nominal Value: Two Decimals (2)",
+  [3] = "Decimals In Nominal Value: Three Decimals (3)",
+  [4] = "Decimals In Nominal Value: Four Decimals (4)",
+  [5] = "Decimals In Nominal Value: Five Decimals (5)",
+  [6] = "Decimals In Nominal Value: Six Decimals (6)",
+  [7] = "Decimals In Nominal Value: Seven Decimals (7)",
+  [8] = "Decimals In Nominal Value: Eight Decimals (8)",
+  [9] = "Decimals In Nominal Value: Nine Decimals (9)",
+}
+
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.display = function(value)
-  return "Decimals In Nominal Value: "..value
+  return bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.labels[value] or "Decimals In Nominal Value: Unknown("..value..")"
 end
 
 -- Dissect: Decimals In Nominal Value
@@ -490,8 +521,21 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price = {}
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.size = 2
 
 -- Display: Decimals In Strike Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.labels = {
+  [0] = "Decimals In Strike Price: Zero Decimals (0)",
+  [1] = "Decimals In Strike Price: One Decimals (1)",
+  [2] = "Decimals In Strike Price: Two Decimals (2)",
+  [3] = "Decimals In Strike Price: Three Decimals (3)",
+  [4] = "Decimals In Strike Price: Four Decimals (4)",
+  [5] = "Decimals In Strike Price: Five Decimals (5)",
+  [6] = "Decimals In Strike Price: Six Decimals (6)",
+  [7] = "Decimals In Strike Price: Seven Decimals (7)",
+  [8] = "Decimals In Strike Price: Eight Decimals (8)",
+  [9] = "Decimals In Strike Price: Nine Decimals (9)",
+}
+
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.display = function(value)
-  return "Decimals In Strike Price: "..value
+  return bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.labels[value] or "Decimals In Strike Price: Unknown("..value..")"
 end
 
 -- Dissect: Decimals In Strike Price
@@ -819,6 +863,43 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id = {}
 -- Size: Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.size = 4
 
+-- Lookup: Order Book Id
+bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.lookup = function(buffer, offset, packet, parent)
+  local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.current = nil
+    parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.order_book_id, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Order Book Directory record
+  local record = bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.current.order_book_directory[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.current = record
+
+  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.order_book_id, range, value, display)
+
+  if record ~= nil then
+    if record.decimals_in_price ~= nil then
+      local entry_decimals_in_price = field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.decimals_in_price, record.decimals_in_price)
+      entry_decimals_in_price:set_generated()
+    end
+  end
+
+  return offset + length, value, record
+end
+
 -- Display: Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.display = function(value)
   return "Order Book Id: "..value
@@ -936,6 +1017,11 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price.size = 4
 
 -- Display: Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price.display = function(value)
+  -- Check if field has value
+  if value == -2147483648 then
+    return "Price: No Value"
+  end
+
   return "Price: "..value
 end
 
@@ -959,6 +1045,11 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.size = 4
 
 -- Display: Price From
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.display = function(value)
+  -- Check if field has value
+  if value == -2147483648 then
+    return "Price From: No Value"
+  end
+
   return "Price From: "..value
 end
 
@@ -982,6 +1073,14 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.size = 4
 
 -- Display: Price To
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.display = function(value)
+  -- Check if field has value
+  if value == -2147483648 then
+    return "Price To: No Value"
+  end
+  if value == 0 then
+    return "Price To: Infinity"
+  end
+
   return "Price To: "..value
 end
 
@@ -1466,6 +1565,11 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.size = 4
 
 -- Display: Strike Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.display = function(value)
+  -- Check if field has value
+  if value == -2147483648 then
+    return "Strike Price: No Value"
+  end
+
   return "Strike Price: "..value
 end
 
@@ -1686,6 +1790,405 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp.dissect = function(buffer, 
   return bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.dissect(buffer, offset, packet, parent)
 end
 
+-- Scaled Nominal Value
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value = {}
+
+-- Display: Scaled Nominal Value
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display = function(value)
+  return "Scaled Nominal Value: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Nominal Value with an unrecognised code
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display_uncoded = function(value)
+  return "Scaled Nominal Value: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Nominal Value
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.dissect = function(buffer, offset, packet, parent)
+  local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint64()
+
+  local value
+  local display
+  if decimals_in_nominal_value == 0 then
+    value = mantissa:tonumber()
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 1 then
+    value = mantissa:tonumber() / (10 ^ 1)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 2 then
+    value = mantissa:tonumber() / (10 ^ 2)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 3 then
+    value = mantissa:tonumber() / (10 ^ 3)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 4 then
+    value = mantissa:tonumber() / (10 ^ 4)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 5 then
+    value = mantissa:tonumber() / (10 ^ 5)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 6 then
+    value = mantissa:tonumber() / (10 ^ 6)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 7 then
+    value = mantissa:tonumber() / (10 ^ 7)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 8 then
+    value = mantissa:tonumber() / (10 ^ 8)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  elseif decimals_in_nominal_value == 9 then
+    value = mantissa:tonumber() / (10 ^ 9)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display(value)
+  else
+    value = mantissa:tonumber()
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_nominal_value, range, value, display)
+  local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.display(mantissa)
+
+  field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.nominal_value, range, mantissa, mantissa_display)
+
+  local decimals_in_nominal_value_entry = field_tree:add("Decimals In Nominal Value: " .. tostring(decimals_in_nominal_value))
+  decimals_in_nominal_value_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price = {}
+
+-- Display: Scaled Price in fractions
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.display_fraction = function(value)
+  local text = string.format("%.8f", value)
+  text = text:gsub("0+$", "")
+  text = text:gsub("%.$", "")
+  return "Scaled Price: " .. text
+end
+
+-- Display: Scaled Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.display = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.composite = function(buffer, offset, record, packet, parent)
+  local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
+    local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price.display(mantissa)
+
+    field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+
+  local value
+  local display
+  if record.decimals_in_price == 256 then
+    value = mantissa / 256
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.display_fraction(value)
+  else
+    value = mantissa / (10 ^ record.decimals_in_price)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.display(value)
+  end
+
+  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price, range, value, display)
+  local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price.display(mantissa)
+
+  field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price, range, mantissa, mantissa_display)
+
+  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
+  decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.dissect = function(buffer, offset, packet, parent)
+  if bist_borsaistanbul_geniuminet_glimpse_v2_7.format_decimals then
+    local record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.current
+    if record ~= nil and record.decimals_in_price ~= nil then
+      return bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return bist_borsaistanbul_geniuminet_glimpse_v2_7.price.dissect(buffer, offset, packet, parent)
+end
+
+-- Scaled Price From
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from = {}
+
+-- Display: Scaled Price From in fractions
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.display_fraction = function(value)
+  local text = string.format("%.8f", value)
+  text = text:gsub("0+$", "")
+  text = text:gsub("%.$", "")
+  return "Scaled Price From: " .. text
+end
+
+-- Display: Scaled Price From
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.display = function(value)
+  return "Scaled Price From: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price From
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.composite = function(buffer, offset, record, packet, parent)
+  local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price_from, range, 0/0, "Scaled Price From: No Value")
+    local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.display(mantissa)
+
+    field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price_from, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+
+  local value
+  local display
+  if record.decimals_in_price == 256 then
+    value = mantissa / 256
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.display_fraction(value)
+  else
+    value = mantissa / (10 ^ record.decimals_in_price)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.display(value)
+  end
+
+  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price_from, range, value, display)
+  local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.display(mantissa)
+
+  field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price_from, range, mantissa, mantissa_display)
+
+  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
+  decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price From
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.dissect = function(buffer, offset, packet, parent)
+  if bist_borsaistanbul_geniuminet_glimpse_v2_7.format_decimals then
+    local record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.current
+    if record ~= nil and record.decimals_in_price ~= nil then
+      return bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.dissect(buffer, offset, packet, parent)
+end
+
+-- Scaled Price To
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to = {}
+
+-- Display: Scaled Price To in fractions
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.display_fraction = function(value)
+  local text = string.format("%.8f", value)
+  text = text:gsub("0+$", "")
+  text = text:gsub("%.$", "")
+  return "Scaled Price To: " .. text
+end
+
+-- Display: Scaled Price To
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.display = function(value)
+  return "Scaled Price To: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price To
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.composite = function(buffer, offset, record, packet, parent)
+  local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price_to, range, 0/0, "Scaled Price To: No Value")
+    local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.display(mantissa)
+
+    field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price_to, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  if mantissa == 0 then
+    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price_to, range, 0/0, "Scaled Price To: Infinity")
+    field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price_to, range, mantissa, bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.display(mantissa))
+
+    return offset + length, 0/0
+  end
+
+
+  local value
+  local display
+  if record.decimals_in_price == 256 then
+    value = mantissa / 256
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.display_fraction(value)
+  else
+    value = mantissa / (10 ^ record.decimals_in_price)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.display(value)
+  end
+
+  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_price_to, range, value, display)
+  local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.display(mantissa)
+
+  field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price_to, range, mantissa, mantissa_display)
+
+  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
+  decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price To
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.dissect = function(buffer, offset, packet, parent)
+  if bist_borsaistanbul_geniuminet_glimpse_v2_7.format_decimals then
+    local record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.current
+    if record ~= nil and record.decimals_in_price ~= nil then
+      return bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.dissect(buffer, offset, packet, parent)
+end
+
+-- Scaled Strike Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price = {}
+
+-- Display: Scaled Strike Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display = function(value)
+  return "Scaled Strike Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Strike Price with an unrecognised code
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display_uncoded = function(value)
+  return "Scaled Strike Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Strike Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.dissect = function(buffer, offset, packet, parent)
+  local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local decimals_in_strike_price = buffer(offset + length + bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.size, bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.size):uint()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_strike_price, range, 0/0, "Scaled Strike Price: No Value")
+    field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.strike_price, range, mantissa, bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.display(mantissa))
+
+    return offset + length, 0/0
+  end
+
+  local value
+  local display
+  if decimals_in_strike_price == 0 then
+    value = mantissa
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 1 then
+    value = mantissa / (10 ^ 1)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 2 then
+    value = mantissa / (10 ^ 2)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 3 then
+    value = mantissa / (10 ^ 3)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 4 then
+    value = mantissa / (10 ^ 4)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 5 then
+    value = mantissa / (10 ^ 5)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 6 then
+    value = mantissa / (10 ^ 6)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 7 then
+    value = mantissa / (10 ^ 7)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 8 then
+    value = mantissa / (10 ^ 8)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  elseif decimals_in_strike_price == 9 then
+    value = mantissa / (10 ^ 9)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display(value)
+  else
+    value = mantissa
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_strike_price, range, value, display)
+  local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.display(mantissa)
+
+  field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.strike_price, range, mantissa, mantissa_display)
+
+  local decimals_in_strike_price_entry = field_tree:add("Decimals In Strike Price: " .. tostring(decimals_in_strike_price))
+  decimals_in_strike_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Tick Size
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size = {}
+
+-- Display: Scaled Tick Size in fractions
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size.display_fraction = function(value)
+  local text = string.format("%.8f", value)
+  text = text:gsub("0+$", "")
+  text = text:gsub("%.$", "")
+  return "Scaled Tick Size: " .. text
+end
+
+-- Display: Scaled Tick Size
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size.display = function(value)
+  return "Scaled Tick Size: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Tick Size
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size.composite = function(buffer, offset, record, packet, parent)
+  local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint64()
+
+  local value
+  local display
+  if record.decimals_in_price == 256 then
+    value = mantissa:tonumber() / 256
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size.display_fraction(value)
+  else
+    value = mantissa:tonumber() / (10 ^ record.decimals_in_price)
+    display = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size.display(value)
+  end
+
+  local field_tree = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_tick_size, range, value, display)
+  local mantissa_display = bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.display(mantissa)
+
+  field_tree:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.tick_size, range, mantissa, mantissa_display)
+
+  local decimals_in_price_entry = field_tree:add("Decimals In Price: " .. tostring(record.decimals_in_price))
+  decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Tick Size
+bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size.dissect = function(buffer, offset, packet, parent)
+  if bist_borsaistanbul_geniuminet_glimpse_v2_7.format_decimals then
+    local record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.current
+    if record ~= nil and record.decimals_in_price ~= nil then
+      return bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.dissect(buffer, offset, packet, parent)
+end
+
 
 -----------------------------------------------------------------------
 -- Dissect Bist BorsaIstanbul GeniumInet Glimpse 2.7
@@ -1842,8 +2345,8 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.add_order_with_mpid_attribution.field
   -- Order Id: Numeric
   index, order_id = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = bist_borsaistanbul_geniuminet_glimpse_v2_7.side.dissect(buffer, index, packet, parent)
@@ -1859,7 +2362,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.add_order_with_mpid_attribution.field
   index, quantity = bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = bist_borsaistanbul_geniuminet_glimpse_v2_7.price.dissect(buffer, index, packet, parent)
+  index, price = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.dissect(buffer, index, packet, parent)
 
   -- Order Attributes: Struct of 3 fields
   index, order_attributes = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.dissect(buffer, index, packet, parent)
@@ -1922,8 +2425,8 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.add_order_no_mpid_attribution.fields 
   -- Order Id: Numeric
   index, order_id = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = bist_borsaistanbul_geniuminet_glimpse_v2_7.side.dissect(buffer, index, packet, parent)
@@ -1935,7 +2438,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.add_order_no_mpid_attribution.fields 
   index, quantity = bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = bist_borsaistanbul_geniuminet_glimpse_v2_7.price.dissect(buffer, index, packet, parent)
+  index, price = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price.dissect(buffer, index, packet, parent)
 
   -- Order Attributes: Struct of 3 fields
   index, order_attributes = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.dissect(buffer, index, packet, parent)
@@ -1988,8 +2491,8 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_state_message.fields = fun
   -- Nanoseconds: Numeric
   index, nanoseconds = bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.lookup(buffer, index, packet, parent)
 
   -- State Name: Alpha
   index, state_name = bist_borsaistanbul_geniuminet_glimpse_v2_7.state_name.dissect(buffer, index, packet, parent)
@@ -2036,8 +2539,8 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sell_status.fields = function(b
   -- Nanoseconds: Numeric
   index, nanoseconds = bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Short Sale Restriction: Numeric
   index, short_sale_restriction = bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.dissect(buffer, index, packet, parent)
@@ -2086,17 +2589,17 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size_table_entry.fields = functi
   -- Nanoseconds: Numeric
   index, nanoseconds = bist_borsaistanbul_geniuminet_glimpse_v2_7.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Tick Size: Numeric
-  index, tick_size = bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.dissect(buffer, index, packet, parent)
+  index, tick_size = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_tick_size.dissect(buffer, index, packet, parent)
 
   -- Price From: Price
-  index, price_from = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.dissect(buffer, index, packet, parent)
+  index, price_from = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_from.dissect(buffer, index, packet, parent)
 
   -- Price To: Price
-  index, price_to = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.dissect(buffer, index, packet, parent)
+  index, price_to = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_price_to.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2247,7 +2750,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.fields = functio
   index, block_lot_size = bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.dissect(buffer, index, packet, parent)
 
   -- Nominal Value: Numeric
-  index, nominal_value = bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.dissect(buffer, index, packet, parent)
+  index, nominal_value = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_nominal_value.dissect(buffer, index, packet, parent)
 
   -- Number Of Legs: Numeric
   index, number_of_legs = bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.dissect(buffer, index, packet, parent)
@@ -2256,7 +2759,7 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.fields = functio
   index, underlying_order_book_id = bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.dissect(buffer, index, packet, parent)
 
   -- Strike Price: Price
-  index, strike_price = bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.dissect(buffer, index, packet, parent)
+  index, strike_price = bist_borsaistanbul_geniuminet_glimpse_v2_7.scaled_strike_price.dissect(buffer, index, packet, parent)
 
   -- Expiration Date: Numeric
   index, expiration_date = bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.dissect(buffer, index, packet, parent)
@@ -2269,6 +2772,16 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_directory.fields = functio
 
   -- Ranking Type: Numeric
   index, ranking_type = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.dissect(buffer, index, packet, parent)
+
+  -- Cache Order Book Directory record by order_book_id
+  if show.records and not packet.visited then
+    bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.current.order_book_directory[order_book_id] = {
+      record_frame = packet.number,
+      record_previous = bist_borsaistanbul_geniuminet_glimpse_v2_7.conversation.current.order_book_directory[order_book_id],
+      order_book_id = order_book_id,
+      decimals_in_price = decimals_in_price,
+    }
+  end
 
   return index
 end

@@ -17,7 +17,7 @@ local bist_borsaistanbul_geniuminet_ouch_v2026_0917 = {}
 -- Bist BorsaIstanbul GeniumInet Ouch 2026.0917 Fields
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.accepted_sequence_number = ProtoField.new("Accepted Sequence Number", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.acceptedsequencenumber", ftypes.UINT64, nil, nil, nil, "The sequence number in ASCII of the next Sequenced Message to be sent. Left padded with spaces.")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.accepted_session = ProtoField.new("Accepted Session", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.acceptedsession", ftypes.STRING, nil, nil, nil, "The session ID of the session that is now logged into. Left padded with spaces.")
-omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.bid_price = ProtoField.new("Bid Price", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.bidprice", ftypes.DOUBLE, nil, nil, nil, "Bid price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH")
+omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.bid_price = ProtoField.new("Bid Price", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.bidprice", ftypes.INT32, nil, nil, nil, "Bid price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.bid_size = ProtoField.new("Bid Size", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.bidsize", ftypes.UINT64, nil, nil, nil, "Bid quantity")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.client_account = ProtoField.new("Client Account", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.clientaccount", ftypes.STRING, nil, nil, nil, "Pass-thru field. Mandatory for Fund orders (Agency/Fund Code). Account Info should use this field for the derivatives market")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.client_category = ProtoField.new("Client Category", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.clientcategory", ftypes.UINT8, nil, nil, nil, "Type of client. Not used by the derivatives market")
@@ -33,7 +33,7 @@ omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.nanoseconds_utc = Proto
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.nanoseconds = ProtoField.new("Nanoseconds", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.nanoseconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "UNIX time (number of nanoseconds since 1970-01-01 00:00:00 UTC)")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.no_quote_entries = ProtoField.new("No Quote Entries", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.noquoteentries", ftypes.UINT16, nil, nil, nil, "Number of double-sided quotes in the following QuoteSet repeating group. Currently restricted to a maximum of 5")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.off_hours = ProtoField.new("Off Hours", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.offhours", ftypes.UINT8, nil, nil, nil, "Off-hours indicator. Used by the derivatives market")
-omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.offer_price = ProtoField.new("Offer Price", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.offerprice", ftypes.DOUBLE, nil, nil, nil, "Offer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH")
+omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.offer_price = ProtoField.new("Offer Price", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.offerprice", ftypes.INT32, nil, nil, nil, "Offer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.offer_size = ProtoField.new("Offer Size", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.offersize", ftypes.UINT64, nil, nil, nil, "Offer quantity")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.open_close = ProtoField.new("Open Close", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.openclose", ftypes.UINT8, nil, nil, nil, "Position update for the account")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.order_book_id = ProtoField.new("Order Book Id", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.orderbookid", ftypes.UINT32, nil, nil, nil, "Order book identifier")
@@ -44,7 +44,7 @@ omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.packet_length = ProtoFi
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.password = ProtoField.new("Password", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.password", ftypes.STRING, nil, nil, nil, "Login password")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.pre_trade_quantity = ProtoField.new("Pre Trade Quantity", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.pretradequantity", ftypes.UINT64, nil, nil, nil, "Pre-trade quantity")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.previous_order_token = ProtoField.new("Previous Order Token", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.previousordertoken", ftypes.STRING, nil, nil, nil, "Order token of the order that was replaced")
-omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.price = ProtoField.new("Price", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.price", ftypes.DOUBLE, nil, nil, nil, "Signed integer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH")
+omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.price = ProtoField.new("Price", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.price", ftypes.INT32, nil, nil, nil, "Signed integer price. Number of decimals and allowed tick steps are given by the Order book Directory message in ITCH")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.quantity = ProtoField.new("Quantity", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.quantity", ftypes.UINT64, nil, nil, nil, "Order quantity. Must be a multiple of the Round Lot Size for the order book")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.quote_set = ProtoField.new("Quote Set", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.quoteset", ftypes.STRING, nil, nil, nil, "One double-sided quote entry in a repeating Mass Quote QuoteSet group. Repeats No Quote Entries times, up to a maximum of 5, within the containing Mass Quote message.")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.quote_side = ProtoField.new("Quote Side", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.quoteside", ftypes.STRING, nil, nil, nil, "Side of the acknowledged quote")
@@ -66,7 +66,7 @@ omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.smp_id = ProtoField.new
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.smp_level = ProtoField.new("Smp Level", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.smplevel", ftypes.UINT8, nil, nil, nil, "Indicates the scope of self-match prevention")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.smp_method = ProtoField.new("Smp Method", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.smpmethod", ftypes.UINT8, nil, nil, nil, "Indicates the action that should be undertaken by the trading system in case of a potential self-match")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.time_in_force = ProtoField.new("Time In Force", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.timeinforce", ftypes.UINT8)
-omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.trade_price = ProtoField.new("Trade Price", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.tradeprice", ftypes.DOUBLE, nil, nil, nil, "Signed integer trade price. Number of decimals is given by the Order book Directory message in ITCH")
+omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.trade_price = ProtoField.new("Trade Price", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.tradeprice", ftypes.INT32, nil, nil, nil, "Signed integer trade price. Number of decimals is given by the Order book Directory message in ITCH")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.traded_quantity = ProtoField.new("Traded Quantity", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.tradedquantity", ftypes.UINT64, nil, nil, nil, "Quantity executed in this trade")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Value identifying unsequenced message type")
 omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.username = ProtoField.new("Username", "bist.borsaistanbul.geniuminet.ouch.v2026.0917.username", ftypes.STRING, nil, nil, nil, "Session username")
@@ -354,17 +354,11 @@ bist_borsaistanbul_geniuminet_ouch_v2026_0917.bid_price.display = function(value
   return "Bid Price: "..value
 end
 
--- Translate: Bid Price
-bist_borsaistanbul_geniuminet_ouch_v2026_0917.bid_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Bid Price
 bist_borsaistanbul_geniuminet_ouch_v2026_0917.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_ouch_v2026_0917.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
-  local value = bist_borsaistanbul_geniuminet_ouch_v2026_0917.bid_price.translate(raw)
+  local value = range:int()
   local display = bist_borsaistanbul_geniuminet_ouch_v2026_0917.bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.bid_price, range, value, display)
@@ -725,17 +719,11 @@ bist_borsaistanbul_geniuminet_ouch_v2026_0917.offer_price.display = function(val
   return "Offer Price: "..value
 end
 
--- Translate: Offer Price
-bist_borsaistanbul_geniuminet_ouch_v2026_0917.offer_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Offer Price
 bist_borsaistanbul_geniuminet_ouch_v2026_0917.offer_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_ouch_v2026_0917.offer_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
-  local value = bist_borsaistanbul_geniuminet_ouch_v2026_0917.offer_price.translate(raw)
+  local value = range:int()
   local display = bist_borsaistanbul_geniuminet_ouch_v2026_0917.offer_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.offer_price, range, value, display)
@@ -997,17 +985,11 @@ bist_borsaistanbul_geniuminet_ouch_v2026_0917.price.display = function(value)
   return "Price: "..value
 end
 
--- Translate: Price
-bist_borsaistanbul_geniuminet_ouch_v2026_0917.price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Price
 bist_borsaistanbul_geniuminet_ouch_v2026_0917.price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_ouch_v2026_0917.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
-  local value = bist_borsaistanbul_geniuminet_ouch_v2026_0917.price.translate(raw)
+  local value = range:int()
   local display = bist_borsaistanbul_geniuminet_ouch_v2026_0917.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.price, range, value, display)
@@ -1620,17 +1602,11 @@ bist_borsaistanbul_geniuminet_ouch_v2026_0917.trade_price.display = function(val
   return "Trade Price: "..value
 end
 
--- Translate: Trade Price
-bist_borsaistanbul_geniuminet_ouch_v2026_0917.trade_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Trade Price
 bist_borsaistanbul_geniuminet_ouch_v2026_0917.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_ouch_v2026_0917.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
-  local value = bist_borsaistanbul_geniuminet_ouch_v2026_0917.trade_price.translate(raw)
+  local value = range:int()
   local display = bist_borsaistanbul_geniuminet_ouch_v2026_0917.trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_ouch_v2026_0917.fields.trade_price, range, value, display)
