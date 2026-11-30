@@ -21338,7 +21338,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_13_3.future_option_symbol.fields = function
   -- Expiry Day: N
   index, expiry_day = tmx_mx_solatcpretransmission_hsvf_v1_13_3.expiry_day.dissect(buffer, index, packet, parent)
 
-  -- Call Put Code: S
+  -- Call Put Code: A
   index, call_put_code = tmx_mx_solatcpretransmission_hsvf_v1_13_3.call_put_code.dissect(buffer, index, packet, parent)
 
   -- Strike Price Fraction Pair: Runtime Type with 8 branches

@@ -23517,7 +23517,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.future_options_summary_message.fields = 
   -- Expiry Day: N
   index, expiry_day = tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_day.dissect(buffer, index, packet, parent)
 
-  -- Call Put Code: S
+  -- Call Put Code: A
   index, call_put_code = tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.dissect(buffer, index, packet, parent)
 
   -- Strike Price Instrument Fraction Pair: Runtime Type with 8 branches
@@ -33358,7 +33358,7 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_schedule_notice_futures_optio
   -- Expiry Day: N
   index, expiry_day = tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_day.dissect(buffer, index, packet, parent)
 
-  -- Call Put Code: S
+  -- Call Put Code: A
   index, call_put_code = tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.dissect(buffer, index, packet, parent)
 
   -- Strike Price Instrument Fraction Pair: Runtime Type with 8 branches
