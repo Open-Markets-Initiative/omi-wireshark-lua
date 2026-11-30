@@ -115,7 +115,7 @@ omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.total_quantity = ProtoField.n
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.total_refresh_pkts = ProtoField.new("Total Refresh Pkts", "nyse.arcaoptions.deepfeed.pillar.v1.2.f.totalrefreshpkts", ftypes.UINT16, nil, nil, nil, "The total number of refresh packets you should expect in the update")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.total_volume = ProtoField.new("Total Volume", "nyse.arcaoptions.deepfeed.pillar.v1.2.f.totalvolume", ftypes.UINT32, nil, nil, nil, "The cumulative volume for the series throughout the day.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.trade_cond_1 = ProtoField.new("Trade Cond 1", "nyse.arcaoptions.deepfeed.pillar.v1.2.f.tradecond1", ftypes.STRING, nil, nil, nil, "Valid values:")
-omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.trade_id = ProtoField.new("Trade Id", "nyse.arcaoptions.deepfeed.pillar.v1.2.f.tradeid", ftypes.UINT32, nil, nil, nil, "Unique ID assigned by the matching engine to this trade event. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.")
+omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.trade_id = ProtoField.new("Trade Id", "nyse.arcaoptions.deepfeed.pillar.v1.2.f.tradeid", ftypes.UINT32, nil, nil, nil, "Unique ID assigned by the matching engine to this execution. Used by any subsequent Trade Cancel message to identify this execution. Can be matched to the Deal ID field in the gateway Execution Report.")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.type = ProtoField.new("Type", "nyse.arcaoptions.deepfeed.pillar.v1.2.f.type", ftypes.STRING, nil, nil, nil, "Order Type of CUBE/Bold/COA")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.underlying_index = ProtoField.new("Underlying Index", "nyse.arcaoptions.deepfeed.pillar.v1.2.f.underlyingindex", ftypes.UINT32, nil, nil, nil, "Underlying stock mapping index")
 omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "nyse.arcaoptions.deepfeed.pillar.v1.2.f.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Underlying symbol for options in NYSE symbology")
@@ -3593,6 +3593,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_outright_series_summary_message 
 
 -- Size: Options Outright Series Summary Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_outright_series_summary_message.size =
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time_ns.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_index.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.high_price.size + 
@@ -3609,6 +3610,16 @@ end
 -- Dissect Fields: Options Outright Series Summary Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_outright_series_summary_message.fields = function(buffer, offset, packet, parent)
   local index = offset
+
+  -- Source Time: Binary
+  index, source_time = nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.dissect(buffer, index, packet, parent)
+
+  -- Store Source Time Value
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = source_time
+
+  if not packet.visited then
+    nyse_arcaoptions_deepfeed_pillar_v1_2_f.conversation.current.source_time.last = source_time
+  end
 
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_arcaoptions_deepfeed_pillar_v1_2_f.timestamp.dissect(buffer, index, packet, parent)
@@ -3853,6 +3864,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_series_rfq_message = {}
 
 -- Size: Options Series Rfq Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_series_rfq_message.size =
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time_ns.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_index.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_seq_num.size + 
@@ -3873,6 +3885,16 @@ end
 -- Dissect Fields: Options Series Rfq Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_series_rfq_message.fields = function(buffer, offset, packet, parent)
   local index = offset
+
+  -- Source Time: Binary
+  index, source_time = nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.dissect(buffer, index, packet, parent)
+
+  -- Store Source Time Value
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = source_time
+
+  if not packet.visited then
+    nyse_arcaoptions_deepfeed_pillar_v1_2_f.conversation.current.source_time.last = source_time
+  end
 
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_arcaoptions_deepfeed_pillar_v1_2_f.timestamp.dissect(buffer, index, packet, parent)
@@ -3933,6 +3955,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_add_order_refresh_message = {}
 
 -- Size: Options Add Order Refresh Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_add_order_refresh_message.size =
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time_ns.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_index.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_seq_num.size + 
@@ -3952,6 +3975,16 @@ end
 -- Dissect Fields: Options Add Order Refresh Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_add_order_refresh_message.fields = function(buffer, offset, packet, parent)
   local index = offset
+
+  -- Source Time: Binary
+  index, source_time = nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.dissect(buffer, index, packet, parent)
+
+  -- Store Source Time Value
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = source_time
+
+  if not packet.visited then
+    nyse_arcaoptions_deepfeed_pillar_v1_2_f.conversation.current.source_time.last = source_time
+  end
 
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_arcaoptions_deepfeed_pillar_v1_2_f.timestamp.dissect(buffer, index, packet, parent)
@@ -4013,6 +4046,7 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_imbalance_message = {}
 
 -- Size: Options Imbalance Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_imbalance_message.size =
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time_ns.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_index.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_seq_num.size + 
@@ -4039,6 +4073,16 @@ end
 -- Dissect Fields: Options Imbalance Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_imbalance_message.fields = function(buffer, offset, packet, parent)
   local index = offset
+
+  -- Source Time: Binary
+  index, source_time = nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.dissect(buffer, index, packet, parent)
+
+  -- Store Source Time Value
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = source_time
+
+  if not packet.visited then
+    nyse_arcaoptions_deepfeed_pillar_v1_2_f.conversation.current.source_time.last = source_time
+  end
 
   -- Source Time Ns: Binary
   index, source_time_ns = nyse_arcaoptions_deepfeed_pillar_v1_2_f.timestamp.dissect(buffer, index, packet, parent)
@@ -4209,10 +4253,17 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_order_execution_message = {}
 
 -- Size: Options Order Execution Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_order_execution_message.size =
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time_ns.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_index.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_seq_num.size + 
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.order_id.size + 
-  nyse_arcaoptions_deepfeed_pillar_v1_2_f.reserved_1.size
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.trade_id.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.price.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.volume.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.printable_flag.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.reserved_1.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.trade_cond_1.size + 
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.reserved_3.size
 
 -- Display: Options Order Execution Message
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_order_execution_message.display = function(packet, parent, length)
@@ -4223,6 +4274,9 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_order_execution_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
+  -- Source Time Ns: Binary
+  index, source_time_ns = nyse_arcaoptions_deepfeed_pillar_v1_2_f.timestamp.dissect(buffer, index, packet, parent)
+
   -- Series Index: Binary
   index, series_index = nyse_arcaoptions_deepfeed_pillar_v1_2_f.series_index.dissect(buffer, index, packet, parent)
 
@@ -4232,11 +4286,33 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.options_order_execution_message.fields =
   -- Order Id: Binary
   index, order_id = nyse_arcaoptions_deepfeed_pillar_v1_2_f.order_id.dissect(buffer, index, packet, parent)
 
+  -- Trade Id: Binary
+  index, trade_id = nyse_arcaoptions_deepfeed_pillar_v1_2_f.trade_id.dissect(buffer, index, packet, parent)
+
+  -- Price: Signed Binary
+  index, price = nyse_arcaoptions_deepfeed_pillar_v1_2_f.price.dissect(buffer, index, packet, parent)
+
+  -- Volume: Binary
+  index, volume = nyse_arcaoptions_deepfeed_pillar_v1_2_f.volume.dissect(buffer, index, packet, parent)
+
+  -- Printable Flag: Binary
+  index, printable_flag = nyse_arcaoptions_deepfeed_pillar_v1_2_f.printable_flag.dissect(buffer, index, packet, parent)
+
   -- Reserved 1: Binary
   if show.padding then
     index, reserved_1 = nyse_arcaoptions_deepfeed_pillar_v1_2_f.reserved_1.dissect(buffer, index, packet, parent)
   else
     index = index + nyse_arcaoptions_deepfeed_pillar_v1_2_f.reserved_1.size
+  end
+
+  -- Trade Cond 1: ASCII
+  index, trade_cond_1 = nyse_arcaoptions_deepfeed_pillar_v1_2_f.trade_cond_1.dissect(buffer, index, packet, parent)
+
+  -- Reserved 3: Binary
+  if show.padding then
+    index, reserved_3 = nyse_arcaoptions_deepfeed_pillar_v1_2_f.reserved_3.dissect(buffer, index, packet, parent)
+  else
+    index = index + nyse_arcaoptions_deepfeed_pillar_v1_2_f.reserved_3.size
   end
 
   return index
@@ -5790,7 +5866,15 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.packet.dissect = function(buffer, packet
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
     data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
+    data.source_time.frames[packet.number] = data.source_time.last
   end
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = data.source_time.frames[packet.number]
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = data.source_time.frames[packet.number]
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = data.source_time.frames[packet.number]
+  nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = data.source_time.frames[packet.number]
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = data.source_time.frames[packet.number]
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = data.source_time.frames[packet.number]
   nyse_arcaoptions_deepfeed_pillar_v1_2_f.source_time.current = data.source_time.frames[packet.number]

@@ -75,6 +75,10 @@ omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_message = ProtoField.new("Log
 omi_nyse_nysebonds_trades_abp_v1_07_a.fields.logoff_message = ProtoField.new("Logoff Message", "nyse.nysebonds.trades.abp.v1.07.a.logoffmessage", ftypes.STRING, nil, nil, nil, "Closes the session. Carries only its type code and the terminator")
 omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_request_message = ProtoField.new("Test Request Message", "nyse.nysebonds.trades.abp.v1.07.a.testrequestmessage", ftypes.STRING, nil, nil, nil, "Signals or tests that the Tcp connection is open. Any text given is echoed back in a Test Response")
 
+-- Nyse NyseBonds Trades Abp 1.07.a Generated Fields
+omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_closing_price = ProtoField.new("Scaled Closing Price", "nyse.nysebonds.trades.abp.v1.07.a.scaledclosingprice", ftypes.DOUBLE)
+omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_price = ProtoField.new("Scaled Price", "nyse.nysebonds.trades.abp.v1.07.a.scaledprice", ftypes.DOUBLE)
+
 -- Nyse NyseBonds Trades Abp 1.07.a Expert Info
 nyse_nysebonds_trades_abp_v1_07_a.experts = {}
 nyse_nysebonds_trades_abp_v1_07_a.experts.undecoded = ProtoExpert.new("nyse.nysebonds.trades.abp.v1.07.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
@@ -94,6 +98,9 @@ local timestamp_format_enum = {
 
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 nyse_nysebonds_trades_abp_v1_07_a.timestamp_format = 3
+
+-- Scaled Price format (true = decimal-scaled, false = raw mantissa)
+nyse_nysebonds_trades_abp_v1_07_a.format_decimals = true
 
 -- assumed connection role
 local role_enum = {
@@ -123,6 +130,7 @@ omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.show_headers = Pref.bool("Show Heade
 omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
+omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -141,6 +149,9 @@ function omi_nyse_nysebonds_trades_abp_v1_07_a.prefs_changed()
   end
   if show.structs ~= omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.show_structs then
     show.structs = omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.show_structs
+  end
+  if nyse_nysebonds_trades_abp_v1_07_a.format_decimals ~= omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.format_decimals then
+    nyse_nysebonds_trades_abp_v1_07_a.format_decimals = omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.format_decimals
   end
   if nyse_nysebonds_trades_abp_v1_07_a.timestamp_format ~= omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.timestamp_format then
     nyse_nysebonds_trades_abp_v1_07_a.timestamp_format = omi_nyse_nysebonds_trades_abp_v1_07_a.prefs.timestamp_format
@@ -1305,6 +1316,124 @@ nyse_nysebonds_trades_abp_v1_07_a.version_id.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
+-- Scaled Closing Price
+nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price = {}
+
+-- Display: Scaled Closing Price
+nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display = function(value)
+  return "Scaled Closing Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Closing Price with an unrecognised code
+nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display_uncoded = function(value)
+  return "Scaled Closing Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Closing Price
+nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_nysebonds_trades_abp_v1_07_a.closing_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint()
+  local price_scale_code_range = buffer(offset + length, nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size)
+  local price_scale_code = price_scale_code_range:string()
+
+  local value
+  local display
+  if price_scale_code == "0" then
+    value = mantissa
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display(value)
+  elseif price_scale_code == "1" then
+    value = mantissa / (10 ^ 1)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display(value)
+  elseif price_scale_code == "2" then
+    value = mantissa / (10 ^ 2)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display(value)
+  elseif price_scale_code == "3" then
+    value = mantissa / (10 ^ 3)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display(value)
+  elseif price_scale_code == "4" then
+    value = mantissa / (10 ^ 4)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display(value)
+  elseif price_scale_code == "5" then
+    value = mantissa / (10 ^ 5)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display(value)
+  elseif price_scale_code == "6" then
+    value = mantissa / (10 ^ 6)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display(value)
+  else
+    value = mantissa
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_closing_price, buffer(offset, length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size), value, display)
+  local mantissa_display = nyse_nysebonds_trades_abp_v1_07_a.closing_price.display(mantissa)
+  local price_scale_code_display = nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.display(price_scale_code)
+
+  field_tree:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_price, range, mantissa, mantissa_display)
+  field_tree:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price_scale_code, price_scale_code_range, price_scale_code, price_scale_code_display)
+
+  return offset + length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size, value
+end
+
+-- Scaled Price
+nyse_nysebonds_trades_abp_v1_07_a.scaled_price = {}
+
+-- Display: Scaled Price
+nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Price with an unrecognised code
+nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display_uncoded = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Price
+nyse_nysebonds_trades_abp_v1_07_a.scaled_price.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_nysebonds_trades_abp_v1_07_a.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint()
+  local price_scale_code_range = buffer(offset + length, nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size)
+  local price_scale_code = price_scale_code_range:string()
+
+  local value
+  local display
+  if price_scale_code == "0" then
+    value = mantissa
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display(value)
+  elseif price_scale_code == "1" then
+    value = mantissa / (10 ^ 1)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display(value)
+  elseif price_scale_code == "2" then
+    value = mantissa / (10 ^ 2)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display(value)
+  elseif price_scale_code == "3" then
+    value = mantissa / (10 ^ 3)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display(value)
+  elseif price_scale_code == "4" then
+    value = mantissa / (10 ^ 4)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display(value)
+  elseif price_scale_code == "5" then
+    value = mantissa / (10 ^ 5)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display(value)
+  elseif price_scale_code == "6" then
+    value = mantissa / (10 ^ 6)
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display(value)
+  else
+    value = mantissa
+    display = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_price, buffer(offset, length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size), value, display)
+  local mantissa_display = nyse_nysebonds_trades_abp_v1_07_a.price.display(mantissa)
+  local price_scale_code_display = nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.display(price_scale_code)
+
+  field_tree:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price, range, mantissa, mantissa_display)
+  field_tree:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price_scale_code, price_scale_code_range, price_scale_code, price_scale_code_display)
+
+  return offset + length + nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.size, value
+end
+
 
 -----------------------------------------------------------------------
 -- Dissect Nyse NyseBonds Trades Abp 1.07.a
@@ -1640,10 +1769,9 @@ nyse_nysebonds_trades_abp_v1_07_a.nyse_bond_closing_price_message.fields = funct
   index, quantity = nyse_nysebonds_trades_abp_v1_07_a.quantity.dissect(buffer, index, packet, parent)
 
   -- Closing Price: Binary
-  index, closing_price = nyse_nysebonds_trades_abp_v1_07_a.closing_price.dissect(buffer, index, packet, parent)
+  index, closing_price = nyse_nysebonds_trades_abp_v1_07_a.scaled_closing_price.dissect(buffer, index, packet, parent)
 
-  -- Price Scale Code: ASCII
-  index, price_scale_code = nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.dissect(buffer, index, packet, parent)
+  -- Price Scale Code: ASCII (read by Closing Price)
 
   -- System Code: ASCII
   index, system_code = nyse_nysebonds_trades_abp_v1_07_a.system_code.dissect(buffer, index, packet, parent)
@@ -1729,10 +1857,9 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_bust_or_correction_message.fields = func
   index, quantity = nyse_nysebonds_trades_abp_v1_07_a.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Binary
-  index, price = nyse_nysebonds_trades_abp_v1_07_a.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.dissect(buffer, index, packet, parent)
 
-  -- Price Scale Code: ASCII
-  index, price_scale_code = nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.dissect(buffer, index, packet, parent)
+  -- Price Scale Code: ASCII (read by Price)
 
   -- System Code: ASCII
   index, system_code = nyse_nysebonds_trades_abp_v1_07_a.system_code.dissect(buffer, index, packet, parent)
@@ -1820,10 +1947,9 @@ nyse_nysebonds_trades_abp_v1_07_a.last_sale_message.fields = function(buffer, of
   index, quantity = nyse_nysebonds_trades_abp_v1_07_a.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Binary
-  index, price = nyse_nysebonds_trades_abp_v1_07_a.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_nysebonds_trades_abp_v1_07_a.scaled_price.dissect(buffer, index, packet, parent)
 
-  -- Price Scale Code: ASCII
-  index, price_scale_code = nyse_nysebonds_trades_abp_v1_07_a.price_scale_code.dissect(buffer, index, packet, parent)
+  -- Price Scale Code: ASCII (read by Price)
 
   -- System Code: ASCII
   index, system_code = nyse_nysebonds_trades_abp_v1_07_a.system_code.dissect(buffer, index, packet, parent)

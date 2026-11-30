@@ -85,6 +85,9 @@ omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.login_message = ProtoField.new
 omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.logoff_message = ProtoField.new("Logoff Message", "nyse.nysebonds.depthofbook.abp.v4.01.b.logoffmessage", ftypes.STRING, nil, nil, nil, "Closes the session. Carries only its type code and the terminator")
 omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.test_request_message = ProtoField.new("Test Request Message", "nyse.nysebonds.depthofbook.abp.v4.01.b.testrequestmessage", ftypes.STRING, nil, nil, nil, "Signals or tests that the Tcp connection is open. Any text given is echoed back in a Test Response")
 
+-- Nyse NyseBonds DepthOfBook Abp 4.01.b Generated Fields
+omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.scaled_price = ProtoField.new("Scaled Price", "nyse.nysebonds.depthofbook.abp.v4.01.b.scaledprice", ftypes.DOUBLE)
+
 -- Nyse NyseBonds DepthOfBook Abp 4.01.b Expert Info
 nyse_nysebonds_depthofbook_abp_v4_01_b.experts = {}
 nyse_nysebonds_depthofbook_abp_v4_01_b.experts.undecoded = ProtoExpert.new("nyse.nysebonds.depthofbook.abp.v4.01.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
@@ -104,6 +107,9 @@ local timestamp_format_enum = {
 
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 nyse_nysebonds_depthofbook_abp_v4_01_b.timestamp_format = 3
+
+-- Scaled Price format (true = decimal-scaled, false = raw mantissa)
+nyse_nysebonds_depthofbook_abp_v4_01_b.format_decimals = true
 
 -- assumed connection role
 local role_enum = {
@@ -133,6 +139,7 @@ omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.show_application_messages = Pre
 omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
+omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -151,6 +158,9 @@ function omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs_changed()
   end
   if show.structs ~= omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.show_structs then
     show.structs = omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.show_structs
+  end
+  if nyse_nysebonds_depthofbook_abp_v4_01_b.format_decimals ~= omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.format_decimals then
+    nyse_nysebonds_depthofbook_abp_v4_01_b.format_decimals = omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.format_decimals
   end
   if nyse_nysebonds_depthofbook_abp_v4_01_b.timestamp_format ~= omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.timestamp_format then
     nyse_nysebonds_depthofbook_abp_v4_01_b.timestamp_format = omi_nyse_nysebonds_depthofbook_abp_v4_01_b.prefs.timestamp_format
@@ -1592,6 +1602,65 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.version_id.dissect = function(buffer, off
   return offset + length, value
 end
 
+-- Scaled Price
+nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price = {}
+
+-- Display: Scaled Price
+nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Price with an unrecognised code
+nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display_uncoded = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Price
+nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_nysebonds_depthofbook_abp_v4_01_b.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint()
+  local price_scale_code_range = buffer(offset + length, nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code.size)
+  local price_scale_code = price_scale_code_range:string()
+
+  local value
+  local display
+  if price_scale_code == "0" then
+    value = mantissa
+    display = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display(value)
+  elseif price_scale_code == "1" then
+    value = mantissa / (10 ^ 1)
+    display = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display(value)
+  elseif price_scale_code == "2" then
+    value = mantissa / (10 ^ 2)
+    display = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display(value)
+  elseif price_scale_code == "3" then
+    value = mantissa / (10 ^ 3)
+    display = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display(value)
+  elseif price_scale_code == "4" then
+    value = mantissa / (10 ^ 4)
+    display = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display(value)
+  elseif price_scale_code == "5" then
+    value = mantissa / (10 ^ 5)
+    display = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display(value)
+  elseif price_scale_code == "6" then
+    value = mantissa / (10 ^ 6)
+    display = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display(value)
+  else
+    value = mantissa
+    display = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.scaled_price, buffer(offset, length + nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code.size), value, display)
+  local mantissa_display = nyse_nysebonds_depthofbook_abp_v4_01_b.price.display(mantissa)
+  local price_scale_code_display = nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code.display(price_scale_code)
+
+  field_tree:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.price, range, mantissa, mantissa_display)
+  field_tree:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.price_scale_code, price_scale_code_range, price_scale_code, price_scale_code_display)
+
+  return offset + length + nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code.size, value
+end
+
 
 -----------------------------------------------------------------------
 -- Dissect Nyse NyseBonds DepthOfBook Abp 4.01.b
@@ -1994,10 +2063,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.imbalance_message.fields = function(buffe
   index, market_imbalance = nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.dissect(buffer, index, packet, parent)
 
   -- Price: Binary
-  index, price = nyse_nysebonds_depthofbook_abp_v4_01_b.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.dissect(buffer, index, packet, parent)
 
-  -- Price Scale Code: ASCII
-  index, price_scale_code = nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code.dissect(buffer, index, packet, parent)
+  -- Price Scale Code: ASCII (read by Price)
 
   -- Exchange Code: ASCII
   index, exchange_code = nyse_nysebonds_depthofbook_abp_v4_01_b.exchange_code.dissect(buffer, index, packet, parent)
@@ -2184,10 +2252,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.modify_order_message.fields = function(bu
   index, quantity = nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Binary
-  index, price = nyse_nysebonds_depthofbook_abp_v4_01_b.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.dissect(buffer, index, packet, parent)
 
-  -- Price Scale Code: ASCII
-  index, price_scale_code = nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code.dissect(buffer, index, packet, parent)
+  -- Price Scale Code: ASCII (read by Price)
 
   -- Exchange Code: ASCII
   index, exchange_code = nyse_nysebonds_depthofbook_abp_v4_01_b.exchange_code.dissect(buffer, index, packet, parent)
@@ -2292,10 +2359,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.add_order_message.fields = function(buffe
   index, quantity = nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Binary
-  index, price = nyse_nysebonds_depthofbook_abp_v4_01_b.price.dissect(buffer, index, packet, parent)
+  index, price = nyse_nysebonds_depthofbook_abp_v4_01_b.scaled_price.dissect(buffer, index, packet, parent)
 
-  -- Price Scale Code: ASCII
-  index, price_scale_code = nyse_nysebonds_depthofbook_abp_v4_01_b.price_scale_code.dissect(buffer, index, packet, parent)
+  -- Price Scale Code: ASCII (read by Price)
 
   -- Exchange Code: ASCII
   index, exchange_code = nyse_nysebonds_depthofbook_abp_v4_01_b.exchange_code.dissect(buffer, index, packet, parent)

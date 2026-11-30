@@ -20,7 +20,7 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ack_status = ProtoF
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ack_type = ProtoField.new("Ack Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.acktype", ftypes.UINT8, nil, nil, nil, "Acknowledgement event type")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.allocation_pct = ProtoField.new("Allocation Pct", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.allocationpct", ftypes.UINT8, nil, nil, nil, "Percentage allocation the covered order is willing to surrender")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.appointment_status = ProtoField.new("Appointment Status", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.appointmentstatus", ftypes.UINT8, nil, nil, nil, "Indicates whether the market maker is appointed for the underlying symbol")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.attributed_quote = ProtoField.new("Attributed Quote", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.attributedquote", ftypes.UINT8, nil, nil, nil, "Attribution and BOLD behavior")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.attributed_quote = ProtoField.new("Attributed Quote", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.attributedquote", ftypes.UINT16, {[0]="Not Attributed"}, base.DEC, 0x0F80, "Attribution and BOLD behavior")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.auction_id = ProtoField.new("Auction Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.auctionid", ftypes.UINT64, nil, nil, nil, "CUBE auction identifier for GTX responses; zero if not used")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bitfield_flow_indicator = ProtoField.new("Bitfield Flow Indicator", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.bitfieldflowindicator", ftypes.STRING, nil, nil, nil, "Indicates whether the inbound message was throttled")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bitfield_order_instructions = ProtoField.new("Bitfield Order Instructions", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.bitfieldorderinstructions", ftypes.STRING, nil, nil, nil, "Order instructions, attributes, and modifiers for complex options")
@@ -32,7 +32,7 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.breach_action_reque
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.breach_action_response = ProtoField.new("Breach Action Response", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.breachactionresponse", ftypes.UINT8, nil, nil, nil, "Breach handling action applied.")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bulk_action = ProtoField.new("Bulk Action", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.bulkaction", ftypes.UINT8, nil, nil, nil, "Specifies cancel, block and cancel, or unblock action")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bust_correct_indicator = ProtoField.new("Bust Correct Indicator", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.bustcorrectindicator", ftypes.UINT8, nil, nil, nil, "BustCorrectIndicator enum")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cancel_instead_of_reprice = ProtoField.new("Cancel Instead Of Reprice", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.cancelinsteadofreprice", ftypes.UINT8, nil, nil, nil, "Cancel versus reprice behavior")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cancel_instead_of_reprice = ProtoField.new("Cancel Instead Of Reprice", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.cancelinsteadofreprice", ftypes.UINT8, {[0]="Not Applicable", [3]="Cancel For Any Reason", [4]="Reprice Once Then Cancel"}, base.DEC, 0x7C, "Cancel versus reprice behavior")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cancel_on_disconnect = ProtoField.new("Cancel On Disconnect", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.cancelondisconnect", ftypes.UINT8, nil, nil, nil, "Cancel on disconnect behavior for the session")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cancel_scope = ProtoField.new("Cancel Scope", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.cancelscope", ftypes.UINT8, nil, nil, nil, "Specifies whether orders, quotes, or both are affected")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.channel_id = ProtoField.new("Channel Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.channelid", ftypes.UINT8, nil, nil, nil, "Transaction channel identifier of the underlying")
@@ -61,15 +61,15 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.covered = ProtoFiel
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.covered_or_uncovered = ProtoField.new("Covered Or Uncovered", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.coveredoruncovered", ftypes.UINT8, nil, nil, nil, "Identifies exposed or covered side of this order")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cross_id = ProtoField.new("Cross Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.crossid", ftypes.UINT64, nil, nil, nil, "Client-assigned identifier for the cross order")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cum_qty = ProtoField.new("Cum Qty", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.cumqty", ftypes.UINT32, nil, nil, nil, "Total executed quantity for the order")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.customer_or_firm = ProtoField.new("Customer Or Firm", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.customerorfirm", ftypes.UINT8, nil, nil, nil, "Sender capacity")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.customer_or_firm = ProtoField.new("Customer Or Firm", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.customerorfirm", ftypes.UINT16, {[0]="Not Applicable", [1]="Customer", [2]="Options Firm", [3]="Options Broker", [4]="Options Market Maker", [5]="Options Away Market Maker", [6]="Prof Customer"}, base.DEC, 0x0F80, "Sender capacity")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.deal_id = ProtoField.new("Deal Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.dealid", ftypes.UINT64, nil, nil, nil, "Exchange-assigned transaction identifier for both sides of a trade")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.deliver_to_comp_id = ProtoField.new("Deliver To Comp Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.delivertocompid", ftypes.STRING, nil, nil, nil, "Market maker MPID for directed or PFOF orders, or override default routing")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.end_seq = ProtoField.new("End Seq", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.endseq", ftypes.UINT64, nil, nil, nil, "End sequence (ignored for write request)")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.exec_inst = ProtoField.new("Exec Inst", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.execinst", ftypes.UINT8, nil, nil, nil, "Execution instructions")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.exec_inst = ProtoField.new("Exec Inst", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.execinst", ftypes.UINT8, {[0]="None", [4]="Iso"}, base.DEC, 0x3E, "Execution instructions")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.exposed = ProtoField.new("Exposed", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.exposed", ftypes.STRING)
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.extended_exec_inst = ProtoField.new("Extended Exec Inst", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.extendedexecinst", ftypes.UINT8, nil, nil, nil, "Extended execution instructions")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.extended_exec_inst = ProtoField.new("Extended Exec Inst", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.extendedexecinst", ftypes.UINT16, {[0]="None", [8]="Imbalance Offset", [13]="Add Liquidity Only Non Taking", [17]="Complex Order Auction"}, base.DEC, 0x01F0, "Extended execution instructions")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.group_id = ProtoField.new("Group Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.groupid", ftypes.UINT32, nil, nil, nil, "User-defined takedown group applied to all quotes in the message")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.interest_type = ProtoField.new("Interest Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.interesttype", ftypes.UINT8, nil, nil, nil, "Market maker or special interest type")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.interest_type = ProtoField.new("Interest Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.interesttype", ftypes.UINT8, {[0]="None"}, base.DEC, 0x3E, "Market maker or special interest type")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ioc_attribution = ProtoField.new("Ioc Attribution", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.iocattribution", ftypes.UINT8, nil, nil, nil, "Controls inclusion or exclusion of IOC orders in activity-based calculations")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.last_px = ProtoField.new("Last Px", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.lastpx", ftypes.DOUBLE, nil, nil, nil, "Price of the current fill or partial fill")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.last_qty = ProtoField.new("Last Qty", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.lastqty", ftypes.UINT32, nil, nil, nil, "Quantity executed in this execution event")
@@ -83,7 +83,7 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.legal_width_multipl
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.liquidity_indicator = ProtoField.new("Liquidity Indicator", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.liquidityindicator", ftypes.STRING, nil, nil, nil, "Liquidity indicator for the execution")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.listed_mic = ProtoField.new("Listed Mic", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.listedmic", ftypes.STRING, nil, nil, nil, "Market Identifier Code of the primary market")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.locate_reqd = ProtoField.new("Locate Reqd", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.locatereqd", ftypes.UINT8, nil, nil, nil, "Locate requirement indicator")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.locate_reqd_bits = ProtoField.new("Locate Reqd Bits", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.locatereqdbits", ftypes.UINT8, nil, nil, nil, "Locate requirement indicator")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.locate_reqd_bits = ProtoField.new("Locate Reqd Bits", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.locatereqdbits", ftypes.UINT8, {[0]="No Locate Reqd"}, base.DEC, 0x03, "Locate requirement indicator")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.luldmpv = ProtoField.new("Luldmpv", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.luldmpv", ftypes.DOUBLE, nil, nil, nil, "Numeric value of the Minimum Price Variation for LULD bands for securities belonging to the MPVClass.")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.market_maker = ProtoField.new("Market Maker", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.marketmaker", ftypes.STRING, nil, nil, nil, "Market maker identifier required for market maker capacity")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.maturity_date = ProtoField.new("Maturity Date", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.maturitydate", ftypes.STRING, nil, nil, nil, "Maturity date of the option in YYYYMMDD format")
@@ -111,13 +111,13 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.next_seq = ProtoFie
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.nyse_symbol = ProtoField.new("Nyse Symbol", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.nysesymbol", ftypes.STRING, nil, nil, nil, "Pillar market data symbology")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.occ_symbol_root = ProtoField.new("Occ Symbol Root", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.occsymbolroot", ftypes.STRING, nil, nil, nil, "OCC root symbol for the option series")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.open_close = ProtoField.new("Open Close", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.openclose", ftypes.UINT8, nil, nil, nil, "Sender’s open/close position")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.open_close_bits = ProtoField.new("Open Close Bits", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.openclosebits", ftypes.UINT8, nil, nil, nil, "Open or close position")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.open_close_bits = ProtoField.new("Open Close Bits", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.openclosebits", ftypes.UINT8, {[0]="Not Applicable", [1]="Open", [2]="Close"}, base.DEC, 0x30, "Open or close position")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.optional_data = ProtoField.new("Optional Data", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.optionaldata", ftypes.STRING, nil, nil, nil, "Customer-defined clearing optional data with restricted ASCII characters")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.optional_data_covered = ProtoField.new("Optional Data Covered", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.optionaldatacovered", ftypes.STRING, nil, nil, nil, "Customer-defined clearing optional data for the covered side")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.optional_data_exposed = ProtoField.new("Optional Data Exposed", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.optionaldataexposed", ftypes.STRING, nil, nil, nil, "Customer-defined clearing optional data for the exposed side")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.optional_order_add_on = ProtoField.new("Optional Order Add On", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.optionalorderaddon", ftypes.STRING, nil, nil, nil, "OptionalOrderAddOn")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ord_type = ProtoField.new("Ord Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.ordtype", ftypes.UINT8, nil, nil, nil, "Order type")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_capacity = ProtoField.new("Order Capacity", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.ordercapacity", ftypes.UINT8)
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ord_type = ProtoField.new("Ord Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.ordtype", ftypes.UINT16, {[1]="Market", [2]="Limit", [5]="Stop", [6]="Stop Limit"}, base.DEC, 0x07C0, "Order type")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_capacity = ProtoField.new("Order Capacity", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.ordercapacity", ftypes.UINT16, {[0]="Not Applicable"}, base.DEC, 0x01F0)
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_entry_limit_price = ProtoField.new("Order Entry Limit Price", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.orderentrylimitprice", ftypes.DOUBLE, nil, nil, nil, "Order entry limit price range for this MPV level")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_id = ProtoField.new("Order Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.orderid", ftypes.UINT64, nil, nil, nil, "Exchange-assigned identifier of the most recent order")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_priority_update_ack_subscription = ProtoField.new("Order Priority Update Ack Subscription", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.orderpriorityupdateacksubscription", ftypes.UINT8, nil, nil, nil, "Subscription for unsolicited order priority update and repricing acknowledgements")
@@ -129,7 +129,7 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.percentage_limit = 
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.pre_liquidity_indicator = ProtoField.new("Pre Liquidity Indicator", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.preliquidityindicator", ftypes.STRING, nil, nil, nil, "Pre-liquidity status indicator")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.price = ProtoField.new("Price", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.price", ftypes.DOUBLE, nil, nil, nil, "Order price; net limit price for complex orders")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.price_scale = ProtoField.new("Price Scale", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.pricescale", ftypes.UINT8, nil, nil, nil, "Decimal scale applied to USD-based limits")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.proactive_if_locked = ProtoField.new("Proactive If Locked", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.proactiveiflocked", ftypes.UINT8, nil, nil, nil, "Proactive behavior when locked")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.proactive_if_locked = ProtoField.new("Proactive If Locked", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.proactiveiflocked", ftypes.UINT8, {[0]="None", [1]="Proactive Route"}, base.DEC, 0x1F, "Proactive behavior when locked")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.put_or_call = ProtoField.new("Put Or Call", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.putorcall", ftypes.UINT8, nil, nil, nil, "Indicates whether the option is a put or a call")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.quantity = ProtoField.new("Quantity", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.quantity", ftypes.UINT32, nil, nil, nil, "Quote quantity")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.quote_ack_group = ProtoField.new("Quote Ack Group", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.quoteackgroup", ftypes.STRING, nil, nil, nil, "Quote acknowledgment structure for Bulk Quote acknowledgments")
@@ -154,7 +154,7 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_200 = Prot
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_4 = ProtoField.new("Reserved 4", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.reserved4", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_49 = ProtoField.new("Reserved 49", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.reserved49", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_50 = ProtoField.new("Reserved 50", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.reserved50", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.retail_indicator = ProtoField.new("Retail Indicator", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.retailindicator", ftypes.UINT8, nil, nil, nil, "Retail order indicator")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.retail_indicator = ProtoField.new("Retail Indicator", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.retailindicator", ftypes.UINT8, {[0]="Not Retail"}, base.DEC, 0x7C, "Retail order indicator")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_ack_type = ProtoField.new("Risk Ack Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.riskacktype", ftypes.UINT8, nil, nil, nil, "RiskAckType enum")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_action_type = ProtoField.new("Risk Action Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.riskactiontype", ftypes.UINT8, nil, nil, nil, "Specifies the risk action to perform")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_control_activation = ProtoField.new("Risk Control Activation", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.riskcontrolactivation", ftypes.UINT8, nil, nil, nil, "Indicates whether the risk control is enabled or disabled")
@@ -163,12 +163,12 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_minimum_value 
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_range_id = ProtoField.new("Risk Range Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.riskrangeid", ftypes.UINT8, nil, nil, nil, "Quantity or price range identifier for the risk limit")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_user_crd = ProtoField.new("Risk User Crd", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.riskusercrd", ftypes.UINT32, nil, nil, nil, "CRD of the firm that owns the risk control")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_user_type = ProtoField.new("Risk User Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.riskusertype", ftypes.STRING, nil, nil, nil, "Type of firm that owns the risk control")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.routing_inst = ProtoField.new("Routing Inst", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.routinginst", ftypes.UINT8, nil, nil, nil, "Routing instructions for complex orders")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.routing_inst = ProtoField.new("Routing Inst", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.routinginst", ftypes.UINT16, {[0]="None", [1]="Non Routable", [2]="Routable", [9]="Complex Book Only"}, base.DEC, 0x0F80, "Routing instructions for complex orders")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.rpimpv = ProtoField.new("Rpimpv", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.rpimpv", ftypes.DOUBLE, nil, nil, nil, "Numeric value of the Minimum Price Variation for Retail Price Improvement (RPI) orders for securities belonging to the MPVClass.")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.security_type = ProtoField.new("Security Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.securitytype", ftypes.UINT8, nil, nil, nil, "Security type, complex options only")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.security_type = ProtoField.new("Security Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.securitytype", ftypes.UINT8, {[0]="Not Applicable", [1]="Opt", [2]="Mleg"}, base.DEC, 0x7C, "Security type, complex options only")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.self_trade_prevention = ProtoField.new("Self Trade Prevention", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.selftradeprevention", ftypes.UINT8, nil, nil, nil, "Session-level default self-trade prevention setting")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.self_trade_type = ProtoField.new("Self Trade Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.selftradetype", ftypes.UINT8, nil, nil, nil, "Self-trade prevention setting applied to all quotes in the message")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.self_trade_type_bits = ProtoField.new("Self Trade Type Bits", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.selftradetypebits", ftypes.UINT8, nil, nil, nil, "Self-trade prevention behavior")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.self_trade_type_bits = ProtoField.new("Self Trade Type Bits", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.selftradetypebits", ftypes.UINT16, {[0]="Use Session Configuration", [1]="No Self Trade Prevention", [2]="Cancel Newest", [3]="Cancel Oldest", [4]="Cancel Both"}, base.DEC, 0x03E0, "Self-trade prevention behavior")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.seq = ProtoField.new("Seq", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.seq", ftypes.UINT64, nil, nil, nil, "Sequence number, starting from 1")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.seq_msg_id = ProtoField.new("Seq Msg Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.seqmsgid", ftypes.STRING, nil, nil, nil, "Pillar Stream Sequenced Message Identifier")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.seq_msg_length = ProtoField.new("Seq Msg Length", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.seqmsglength", ftypes.UINT16, nil, nil, nil, "Length of sequenced data message including this field")
@@ -177,15 +177,15 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.series_index = Prot
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.series_type = ProtoField.new("Series Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.seriestype", ftypes.UINT8, nil, nil, nil, "Indicates whether the series is standard or another type")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sess = ProtoField.new("Sess", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.sess", ftypes.UINT32, nil, nil, nil, "32 bit session id (env_id[31:24], sess_num[23:0])")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.side = ProtoField.new("Side", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.side", ftypes.UINT8, nil, nil, nil, "Optional side change; zero indicates no change")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.side_bits = ProtoField.new("Side Bits", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.sidebits", ftypes.UINT8, nil, nil, nil, "Order side")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.special_ord_type = ProtoField.new("Special Ord Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.specialordtype", ftypes.UINT8, nil, nil, nil, "Special order or auction type")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.side_bits = ProtoField.new("Side Bits", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.sidebits", ftypes.UINT8, {[1]="Buy", [2]="Sell"}, base.DEC, 0xF8, "Order side")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.special_ord_type = ProtoField.new("Special Ord Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.specialordtype", ftypes.UINT8, {[0]="None", [10]="Qcc", [11]="Customer To Customer Cross"}, base.DEC, 0xF8, "Special order or auction type")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.start_seq = ProtoField.new("Start Seq", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.startseq", ftypes.UINT64, nil, nil, nil, "Start sequence number")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.status = ProtoField.new("Status", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.status", ftypes.UINT8, nil, nil, nil, "Pillar Status Code")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.stop_px = ProtoField.new("Stop Px", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.stoppx", ftypes.DOUBLE, nil, nil, nil, "Trigger price for stop and stop limit orders; must be zero for complex orders")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.stream_id = ProtoField.new("Stream Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.streamid", ftypes.STRING, nil, nil, nil, "Pillar Stream Protocol Stream Identifier")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.strike_price = ProtoField.new("Strike Price", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Strike price of the option series")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_id = ProtoField.new("Sub Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.subid", ftypes.STRING, nil, nil, nil, "Customer-defined sub-identifier applied to all repeating group entries for STP")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_id_indicator = ProtoField.new("Sub Id Indicator", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.subidindicator", ftypes.UINT8, nil, nil, nil, "MPSubID usage for risk and self-trade prevention")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_id_indicator = ProtoField.new("Sub Id Indicator", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.subidindicator", ftypes.UINT16, {[0]="Risk And Stp", [1]="Risk Only"}, base.DEC, 0x07C0, "MPSubID usage for risk and self-trade prevention")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_msg_length = ProtoField.new("Sub Msg Length", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.submsglength", ftypes.UINT16, nil, nil, nil, "Length of sub message including this field")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_msg_type = ProtoField.new("Sub Msg Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.submsgtype", ftypes.UINT16, nil, nil, nil, "Code identifying sub message type")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.symbol_eligibility = ProtoField.new("Symbol Eligibility", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.symboleligibility", ftypes.UINT8, nil, nil, nil, "Session-level permission controlling eligible symbol types")
@@ -198,17 +198,17 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.throttle_preference
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.throttle_threshold = ProtoField.new("Throttle Threshold", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.throttlethreshold", ftypes.UINT16, nil, nil, nil, "Maximum number of inbound messages allowed in the throttle window")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.throttle_window = ProtoField.new("Throttle Window", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.throttlewindow", ftypes.UINT16, nil, nil, nil, "Time window in milliseconds over which throttling is enforced")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.throttled = ProtoField.new("Throttled", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.throttled", ftypes.UINT8, {[0]="Not Throttled", [1]="Throttled"}, base.DEC, 0x01, "Indicates if inbound message was throttled")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.time_in_force = ProtoField.new("Time In Force", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.timeinforce", ftypes.UINT8, nil, nil, nil, "Order duration")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.time_in_force = ProtoField.new("Time In Force", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.timeinforce", ftypes.UINT8, {[1]="Day", [2]="Ioc", [3]="At The Opening", [5]="Gtx", [6]="Gtc"}, base.DEC, 0xF8, "Order duration")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.time_limit = ProtoField.new("Time Limit", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.timelimit", ftypes.INT32, nil, nil, nil, "Rolling time window in microseconds for activity-based risk controls")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.timestamp_utc = ProtoField.new("Timestamp", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Message timestamp")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.timestamp = ProtoField.new("Timestamp", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Message timestamp")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.trading_mpv = ProtoField.new("Trading Mpv", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.tradingmpv", ftypes.DOUBLE, nil, nil, nil, "Trading minimum price variation for this MPV level")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.trading_session_id = ProtoField.new("Trading Session Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.tradingsessionid", ftypes.UINT8, nil, nil, nil, "Eligible trading sessions")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.trading_session_id = ProtoField.new("Trading Session Id", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.tradingsessionid", ftypes.UINT16, {[2]="Core"}, base.DEC, 0x07C0, "Eligible trading sessions")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.transact_time_utc = ProtoField.new("Transact Time", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.transacttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Exchange application time")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.transact_time = ProtoField.new("Transact Time", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.transacttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Exchange application time")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.underlying_type = ProtoField.new("Underlying Type", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.underlyingtype", ftypes.STRING, nil, nil, nil, "Type of the underlying security")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.unused_3 = ProtoField.new("Unused 3", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.unused3", ftypes.UINT8, nil, base.DEC, 0xE0, "Reserved for future use")
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.unused_34 = ProtoField.new("Unused 34", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.unused34", ftypes.UINT64, nil, nil, nil, "Reserved for future use")
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.unused_34 = ProtoField.new("Unused 34", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.unused34", ftypes.UINT64, nil, base.DEC, 0x03FFFFFFFF, "Reserved for future use")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.unused_7 = ProtoField.new("Unused 7", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.unused7", ftypes.UINT8, nil, base.DEC, 0xFE, "Reserved for future use")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.usd_calculation_1 = ProtoField.new("Usd Calculation 1", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.usdcalculation1", ftypes.INT64, nil, nil, nil, "USD calculation – Open ALL orders.")
 omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.usd_calculation_2 = ProtoField.new("Usd Calculation 2", "nyse.arcaoptions.binarygateway.pillarstream.v3.25.usdcalculation2", ftypes.INT64, nil, nil, nil, "USD calculation – Open auction orders.")
@@ -6989,45 +6989,45 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.di
   local flags = {}
 
   -- Security Type: 5 Bits
-  flags[#flags + 1] = "Security Type: "..value:band(0x00000000000000000000007C00000000):rshift(34)
+  flags[#flags + 1] = "Security Type: "..bit.rshift(bit.band(value:range(4, 1):le_uint(), 0x7C), 2)
   -- Customer Or Firm: 5 Bits
-  flags[#flags + 1] = "Customer Or Firm: "..value:band(0x000000000000000000000F8000000000):rshift(39)
+  flags[#flags + 1] = "Customer Or Firm: "..bit.rshift(bit.band(value:range(4, 2):le_uint(), 0x0F80), 7)
   -- Open Close Bits: 2 Bits
-  flags[#flags + 1] = "Open Close Bits: "..value:band(0x00000000000000000000300000000000):rshift(44)
+  flags[#flags + 1] = "Open Close Bits: "..bit.rshift(bit.band(value:range(5, 1):le_uint(), 0x30), 4)
   -- Sub Id Indicator: 5 Bits
-  flags[#flags + 1] = "Sub Id Indicator: "..value:band(0x00000000000000000007C00000000000):rshift(46)
+  flags[#flags + 1] = "Sub Id Indicator: "..bit.rshift(bit.band(value:range(5, 2):le_uint(), 0x07C0), 6)
   -- Special Ord Type: 5 Bits
-  flags[#flags + 1] = "Special Ord Type: "..value:band(0x000000000000000000F8000000000000):rshift(51)
+  flags[#flags + 1] = "Special Ord Type: "..bit.rshift(bit.band(value:range(6, 1):le_uint(), 0xF8), 3)
   -- Locate Reqd Bits: 2 Bits
-  flags[#flags + 1] = "Locate Reqd Bits: "..value:band(0x00000000000000000300000000000000):rshift(56)
+  flags[#flags + 1] = "Locate Reqd Bits: "..bit.rshift(bit.band(value:range(7, 1):le_uint(), 0x03), 0)
   -- Retail Indicator: 5 Bits
-  flags[#flags + 1] = "Retail Indicator: "..value:band(0x00000000000000007C00000000000000):rshift(58)
+  flags[#flags + 1] = "Retail Indicator: "..bit.rshift(bit.band(value:range(7, 1):le_uint(), 0x7C), 2)
   -- Attributed Quote: 5 Bits
-  flags[#flags + 1] = "Attributed Quote: "..value:band(UInt64(0x00000000, 0x80000000)):rshift(63)
+  flags[#flags + 1] = "Attributed Quote: "..bit.rshift(bit.band(value:range(7, 2):le_uint(), 0x0F80), 7)
   -- Order Capacity: 5 Bits
-  flags[#flags + 1] = "Order Capacity: "..value:band(0x000000000000000000000000000001F0):rshift(68)
+  flags[#flags + 1] = "Order Capacity: "..bit.rshift(bit.band(value:range(8, 2):le_uint(), 0x01F0), 4)
   -- Interest Type: 5 Bits
-  flags[#flags + 1] = "Interest Type: "..value:band(0x00000000000000000000000000003E00):rshift(73)
+  flags[#flags + 1] = "Interest Type: "..bit.rshift(bit.band(value:range(9, 1):le_uint(), 0x3E), 1)
   -- Trading Session Id: 5 Bits
-  flags[#flags + 1] = "Trading Session Id: "..value:band(0x0000000000000000000000000007C000):rshift(78)
+  flags[#flags + 1] = "Trading Session Id: "..bit.rshift(bit.band(value:range(9, 2):le_uint(), 0x07C0), 6)
   -- Time In Force: 5 Bits
-  flags[#flags + 1] = "Time In Force: "..value:band(0x00000000000000000000000000F80000):rshift(83)
+  flags[#flags + 1] = "Time In Force: "..bit.rshift(bit.band(value:range(10, 1):le_uint(), 0xF8), 3)
   -- Proactive If Locked: 5 Bits
-  flags[#flags + 1] = "Proactive If Locked: "..value:band(0x0000000000000000000000001F000000):rshift(88)
+  flags[#flags + 1] = "Proactive If Locked: "..bit.rshift(bit.band(value:range(11, 1):le_uint(), 0x1F), 0)
   -- Self Trade Type Bits: 5 Bits
-  flags[#flags + 1] = "Self Trade Type Bits: "..value:band(0x000000000000000000000003E0000000):rshift(93)
+  flags[#flags + 1] = "Self Trade Type Bits: "..bit.rshift(bit.band(value:range(11, 2):le_uint(), 0x03E0), 5)
   -- Cancel Instead Of Reprice: 5 Bits
-  flags[#flags + 1] = "Cancel Instead Of Reprice: "..value:band(0x00000000000000000000007C00000000):rshift(98)
+  flags[#flags + 1] = "Cancel Instead Of Reprice: "..bit.rshift(bit.band(value:range(12, 1):le_uint(), 0x7C), 2)
   -- Routing Inst: 5 Bits
-  flags[#flags + 1] = "Routing Inst: "..value:band(0x000000000000000000000F8000000000):rshift(103)
+  flags[#flags + 1] = "Routing Inst: "..bit.rshift(bit.band(value:range(12, 2):le_uint(), 0x0F80), 7)
   -- Extended Exec Inst: 5 Bits
-  flags[#flags + 1] = "Extended Exec Inst: "..value:band(0x00000000000000000001F00000000000):rshift(108)
+  flags[#flags + 1] = "Extended Exec Inst: "..bit.rshift(bit.band(value:range(13, 2):le_uint(), 0x01F0), 4)
   -- Exec Inst: 5 Bits
-  flags[#flags + 1] = "Exec Inst: "..value:band(0x0000000000000000003E000000000000):rshift(113)
+  flags[#flags + 1] = "Exec Inst: "..bit.rshift(bit.band(value:range(14, 1):le_uint(), 0x3E), 1)
   -- Ord Type: 5 Bits
-  flags[#flags + 1] = "Ord Type: "..value:band(0x000000000000000007C0000000000000):rshift(118)
+  flags[#flags + 1] = "Ord Type: "..bit.rshift(bit.band(value:range(14, 2):le_uint(), 0x07C0), 6)
   -- Side Bits: 5 Bits
-  flags[#flags + 1] = "Side Bits: "..value:band(UInt64(0x00000000, 0xF8000000)):rshift(123)
+  flags[#flags + 1] = "Side Bits: "..bit.rshift(bit.band(value:range(15, 1):le_uint(), 0xF8), 3)
 
   return table.concat(flags, "|")
 end
@@ -7036,74 +7036,74 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.bits = function(range, value, packet, parent)
 
   -- Unused 34: 34 Bit
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.unused_34, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.unused_34, range:range(0, 5), value:range(0, 5):le_uint64())
 
   -- Security Type: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.security_type, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.security_type, range:range(4, 1), value:range(4, 1):le_uint())
 
   -- Customer Or Firm: 5 Bit Unsigned Fixed Width Integer Enum with 7 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.customer_or_firm, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.customer_or_firm, range:range(4, 2), value:range(4, 2):le_uint())
 
   -- Open Close Bits: 2 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.open_close_bits, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.open_close_bits, range:range(5, 1), value:range(5, 1):le_uint())
 
   -- Sub Id Indicator: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_id_indicator, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_id_indicator, range:range(5, 2), value:range(5, 2):le_uint())
 
   -- Special Ord Type: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.special_ord_type, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.special_ord_type, range:range(6, 1), value:range(6, 1):le_uint())
 
   -- Locate Reqd Bits: 2 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.locate_reqd_bits, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.locate_reqd_bits, range:range(7, 1), value:range(7, 1):le_uint())
 
   -- Retail Indicator: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.retail_indicator, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.retail_indicator, range:range(7, 1), value:range(7, 1):le_uint())
 
   -- Attributed Quote: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.attributed_quote, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.attributed_quote, range:range(7, 2), value:range(7, 2):le_uint())
 
   -- Order Capacity: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_capacity, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_capacity, range:range(8, 2), value:range(8, 2):le_uint())
 
   -- Interest Type: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.interest_type, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.interest_type, range:range(9, 1), value:range(9, 1):le_uint())
 
   -- Trading Session Id: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.trading_session_id, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.trading_session_id, range:range(9, 2), value:range(9, 2):le_uint())
 
   -- Time In Force: 5 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.time_in_force, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.time_in_force, range:range(10, 1), value:range(10, 1):le_uint())
 
   -- Proactive If Locked: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.proactive_if_locked, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.proactive_if_locked, range:range(11, 1), value:range(11, 1):le_uint())
 
   -- Self Trade Type Bits: 5 Bit Unsigned Fixed Width Integer Enum with 5 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.self_trade_type_bits, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.self_trade_type_bits, range:range(11, 2), value:range(11, 2):le_uint())
 
   -- Cancel Instead Of Reprice: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cancel_instead_of_reprice, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cancel_instead_of_reprice, range:range(12, 1), value:range(12, 1):le_uint())
 
   -- Routing Inst: 5 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.routing_inst, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.routing_inst, range:range(12, 2), value:range(12, 2):le_uint())
 
   -- Extended Exec Inst: 5 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.extended_exec_inst, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.extended_exec_inst, range:range(13, 2), value:range(13, 2):le_uint())
 
   -- Exec Inst: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.exec_inst, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.exec_inst, range:range(14, 1), value:range(14, 1):le_uint())
 
   -- Ord Type: 5 Bit Unsigned Fixed Width Integer Enum with 4 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ord_type, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ord_type, range:range(14, 2), value:range(14, 2):le_uint())
 
   -- Side Bits: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
-  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.side_bits, range, value)
+  parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.side_bits, range:range(15, 1), value:range(15, 1):le_uint())
 end
 
 -- Dissect: Bitfield Order Instructions
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.dissect = function(buffer, offset, packet, parent)
   local size = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = range:range()
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.display(range, value, packet, parent)
   local element = parent:add_le(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bitfield_order_instructions, range, display)
 

@@ -51,6 +51,9 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.mpv = ProtoField.new("Mpv", "nyse.ny
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.nanoseconds = ProtoField.new("Nanoseconds", "nyse.nyseequities.bqt.xdp.v1.7.a.nanoseconds", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the Send Time")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.next_source_seq_num = ProtoField.new("Next Source Seq Num", "nyse.nyseequities.bqt.xdp.v1.7.a.nextsourceseqnum", ftypes.UINT32, nil, nil, nil, "The sequence number in the next message for this symbol")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.num_close_prices = ProtoField.new("Num Close Prices", "nyse.nyseequities.bqt.xdp.v1.7.a.numcloseprices", ftypes.UINT8, nil, nil, nil, "The number of Market ID/Closing Price pairs. Values can be 0-3")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_late_hours = ProtoField.new("Ok For Late Hours", "nyse.nyseequities.bqt.xdp.v1.7.a.okforlatehours", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_morning_hours = ProtoField.new("Ok For Morning Hours", "nyse.nyseequities.bqt.xdp.v1.7.a.okformorninghours", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_national_hours_core = ProtoField.new("Ok For National Hours Core", "nyse.nyseequities.bqt.xdp.v1.7.a.okfornationalhourscore", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Ok for national hours (core)")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.open = ProtoField.new("Open", "nyse.nyseequities.bqt.xdp.v1.7.a.open", ftypes.UINT32, nil, nil, nil, "The Opening price of the stock for the day. Use the Price scale from the symbol mapping index.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.original_trade_id = ProtoField.new("Original Trade Id", "nyse.nyseequities.bqt.xdp.v1.7.a.originaltradeid", ftypes.UINT32, nil, nil, nil, "The ID of the Trade being corrected")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.packet_size = ProtoField.new("Packet Size", "nyse.nyseequities.bqt.xdp.v1.7.a.packetsize", ftypes.UINT16, nil, nil, nil, "The size of the packet in bytes, including this 16 byte packet header")
@@ -65,6 +68,7 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.product_id = ProtoField.new("Product
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.quote_condition = ProtoField.new("Quote Condition", "nyse.nyseequities.bqt.xdp.v1.7.a.quotecondition", ftypes.STRING, nil, nil, nil, "Quote Condition value")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reason = ProtoField.new("Reason", "nyse.nyseequities.bqt.xdp.v1.7.a.reason", ftypes.UINT8, nil, nil, nil, "Reason for this update")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.request_seq_num = ProtoField.new("Request Seq Num", "nyse.nyseequities.bqt.xdp.v1.7.a.requestseqnum", ftypes.UINT32, nil, nil, nil, "The sequence number of the request message sent by the client. This can be used by the client to couple this response with the original request message.")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved = ProtoField.new("Reserved", "nyse.nyseequities.bqt.xdp.v1.7.a.reserved", ftypes.UINT8, nil, base.DEC, 0xF8)
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved_1 = ProtoField.new("Reserved 1", "nyse.nyseequities.bqt.xdp.v1.7.a.reserved1", ftypes.BYTES, nil, nil, nil, "This field is reserved for future use")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved_2 = ProtoField.new("Reserved 2", "nyse.nyseequities.bqt.xdp.v1.7.a.reserved2", ftypes.BYTES, nil, nil, nil, "Reserved for future use. Disregard any content.")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.retail_pricing_indicator = ProtoField.new("Retail Pricing Indicator", "nyse.nyseequities.bqt.xdp.v1.7.a.retailpricingindicator", ftypes.UINT8)
@@ -101,7 +105,7 @@ omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_condition_2 = ProtoField.new("
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_condition_3 = ProtoField.new("Trade Condition 3", "nyse.nyseequities.bqt.xdp.v1.7.a.tradecondition3", ftypes.STRING, nil, nil, nil, "Extended hours/sequencing related conditions")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_condition_4 = ProtoField.new("Trade Condition 4", "nyse.nyseequities.bqt.xdp.v1.7.a.tradecondition4", ftypes.STRING, nil, nil, nil, "SRO Required Detail")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_id = ProtoField.new("Trade Id", "nyse.nyseequities.bqt.xdp.v1.7.a.tradeid", ftypes.UINT32, nil, nil, nil, "The unique Trade ID assigned by the source system")
-omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_session = ProtoField.new("Trade Session", "nyse.nyseequities.bqt.xdp.v1.7.a.tradesession", ftypes.UINT8, nil, nil, nil, "A trading session value")
+omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_session = ProtoField.new("Trade Session", "nyse.nyseequities.bqt.xdp.v1.7.a.tradesession", ftypes.STRING, nil, nil, nil, "A trading session value")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.unit_of_trade = ProtoField.new("Unit Of Trade", "nyse.nyseequities.bqt.xdp.v1.7.a.unitoftrade", ftypes.UINT16, nil, nil, nil, "This field specifies the security Unit of Trade in shares. Valid values are 1, 10, 50 and 100")
 omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.volume = ProtoField.new("Volume", "nyse.nyseequities.bqt.xdp.v1.7.a.volume", ftypes.UINT32, nil, nil, nil, "The order quantity in shares.")
 
@@ -2994,29 +2998,6 @@ nyse_nyseequities_bqt_xdp_v1_7_a.trade_id.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
--- Trade Session
-nyse_nyseequities_bqt_xdp_v1_7_a.trade_session = {}
-
--- Size: Trade Session
-nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.size = 1
-
--- Display: Trade Session
-nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.display = function(value)
-  return "Trade Session: "..value
-end
-
--- Dissect: Trade Session
-nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.size
-  local range = buffer(offset, length)
-  local value = range:uint()
-  local display = nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_session, range, value, display)
-
-  return offset + length, value
-end
-
 -- Unit Of Trade
 nyse_nyseequities_bqt_xdp_v1_7_a.unit_of_trade = {}
 
@@ -3928,6 +3909,63 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_security_status_message.dissect = 
   end
 end
 
+-- Trade Session
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_session = {}
+
+-- Size: Trade Session
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.size = 1
+
+-- Display: Trade Session
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Ok For Morning Hours flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Ok For Morning Hours"
+  end
+  -- Is Ok For National Hours Core flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Ok For National Hours Core"
+  end
+  -- Is Ok For Late Hours flag set?
+  if bit.band(value, 0x04) ~= 0 then
+    flags[#flags + 1] = "Ok For Late Hours"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Trade Session
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.bits = function(range, value, packet, parent)
+
+  -- Ok For Morning Hours: 1 Bit
+  parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_morning_hours, range, value)
+
+  -- Ok For National Hours Core: 1 Bit
+  parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_national_hours_core, range, value)
+
+  -- Ok For Late Hours: 1 Bit
+  parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ok_for_late_hours, range, value)
+
+  -- Reserved: 5 Bit
+  parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.reserved, range, value)
+end
+
+-- Dissect: Trade Session
+nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.dissect = function(buffer, offset, packet, parent)
+  local size = nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.display(range, value, packet, parent)
+  local element = parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.trade_session, range, display)
+
+  if show.structs then
+    nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
 -- Consolidated Trading Session Change Message
 nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trading_session_change_message = {}
 
@@ -3968,7 +4006,7 @@ nyse_nyseequities_bqt_xdp_v1_7_a.consolidated_trading_session_change_message.fie
   -- Symbol Seq Num: Binary
   index, symbol_seq_num = nyse_nyseequities_bqt_xdp_v1_7_a.symbol_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Trade Session: Binary
+  -- Trade Session: Struct of 4 fields
   index, trade_session = nyse_nyseequities_bqt_xdp_v1_7_a.trade_session.dissect(buffer, index, packet, parent)
 
   -- Market Id: Binary

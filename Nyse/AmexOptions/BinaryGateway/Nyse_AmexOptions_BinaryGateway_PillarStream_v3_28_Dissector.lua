@@ -20,9 +20,10 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ack_status = ProtoF
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ack_type = ProtoField.new("Ack Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.acktype", ftypes.UINT8, nil, nil, nil, "Acknowledgement event type")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.allocation_pct = ProtoField.new("Allocation Pct", "nyse.amexoptions.binarygateway.pillarstream.v3.28.allocationpct", ftypes.UINT8, nil, nil, nil, "Percentage allocation the covered order is willing to surrender")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.appointment_status = ProtoField.new("Appointment Status", "nyse.amexoptions.binarygateway.pillarstream.v3.28.appointmentstatus", ftypes.UINT8, nil, nil, nil, "Indicates whether the market maker is appointed for the underlying symbol")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.attributed_quote = ProtoField.new("Attributed Quote", "nyse.amexoptions.binarygateway.pillarstream.v3.28.attributedquote", ftypes.UINT16, {[0]="Not Attributed", [4]="Bold Expose Info Only", [5]="Bold Expose Info And Capacity", [6]="Bold Expose Info And Participant Id", [7]="Bold Expose Info Capacity And Participant Id", [8]="Do Not Bold"}, base.DEC, 0x0F80, "Controls attribution and BOLD exposure")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.auction_id = ProtoField.new("Auction Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.auctionid", ftypes.UINT64, nil, nil, nil, "CUBE auction identifier for GTX responses; zero if not used")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_flow_indicator = ProtoField.new("Bitfield Flow Indicator", "nyse.amexoptions.binarygateway.pillarstream.v3.28.bitfieldflowindicator", ftypes.STRING, nil, nil, nil, "Indicates whether the inbound message was throttled")
-omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_order_instructions = ProtoField.new("Bitfield Order Instructions", "nyse.amexoptions.binarygateway.pillarstream.v3.28.bitfieldorderinstructions", ftypes.BYTES, nil, nil, nil, "Bitfield containing order attributes and modifiers")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_order_instructions = ProtoField.new("Bitfield Order Instructions", "nyse.amexoptions.binarygateway.pillarstream.v3.28.bitfieldorderinstructions", ftypes.STRING, nil, nil, nil, "Order instructions, attributes, and modifiers for single-leg and complex options.")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_quote_inst = ProtoField.new("Bitfield Quote Inst", "nyse.amexoptions.binarygateway.pillarstream.v3.28.bitfieldquoteinst", ftypes.STRING, nil, nil, nil, "Quote instructions, attributes, and modifiers for market maker quotes")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.blocked_by_breach_indicator = ProtoField.new("Blocked By Breach Indicator", "nyse.amexoptions.binarygateway.pillarstream.v3.28.blockedbybreachindicator", ftypes.UINT8, nil, nil, nil, "Indicates breach-based blocking status.")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.blocked_by_kill_switch_indicator = ProtoField.new("Blocked By Kill Switch Indicator", "nyse.amexoptions.binarygateway.pillarstream.v3.28.blockedbykillswitchindicator", ftypes.UINT8, nil, nil, nil, "Indicates kill-switch blocking status.")
@@ -31,6 +32,7 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.breach_action_reque
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.breach_action_response = ProtoField.new("Breach Action Response", "nyse.amexoptions.binarygateway.pillarstream.v3.28.breachactionresponse", ftypes.UINT8, nil, nil, nil, "Breach handling action applied.")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bulk_action = ProtoField.new("Bulk Action", "nyse.amexoptions.binarygateway.pillarstream.v3.28.bulkaction", ftypes.UINT8, nil, nil, nil, "Specifies cancel, block and cancel, or unblock action")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bust_correct_indicator = ProtoField.new("Bust Correct Indicator", "nyse.amexoptions.binarygateway.pillarstream.v3.28.bustcorrectindicator", ftypes.UINT8, nil, nil, nil, "BustCorrectIndicator enum")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_instead_of_reprice = ProtoField.new("Cancel Instead Of Reprice", "nyse.amexoptions.binarygateway.pillarstream.v3.28.cancelinsteadofreprice", ftypes.UINT8, {[0]="Not Applicable", [3]="Cancel For Any Reason", [4]="Reprice Once Then Cancel"}, base.DEC, 0x7C, "Specifies cancel versus reprice behavior")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_on_disconnect = ProtoField.new("Cancel On Disconnect", "nyse.amexoptions.binarygateway.pillarstream.v3.28.cancelondisconnect", ftypes.UINT8, nil, nil, nil, "Cancel on disconnect behavior for the session")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_scope = ProtoField.new("Cancel Scope", "nyse.amexoptions.binarygateway.pillarstream.v3.28.cancelscope", ftypes.UINT8, nil, nil, nil, "Specifies whether orders, quotes, or both are affected")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.channel_id = ProtoField.new("Channel Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.channelid", ftypes.UINT8, nil, nil, nil, "Transaction channel identifier of the underlying")
@@ -59,11 +61,15 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.covered = ProtoFiel
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.covered_or_uncovered = ProtoField.new("Covered Or Uncovered", "nyse.amexoptions.binarygateway.pillarstream.v3.28.coveredoruncovered", ftypes.UINT8, nil, nil, nil, "Identifies exposed or covered side of this order")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cross_id = ProtoField.new("Cross Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.crossid", ftypes.UINT64, nil, nil, nil, "Client-assigned identifier for the cross order")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cum_qty = ProtoField.new("Cum Qty", "nyse.amexoptions.binarygateway.pillarstream.v3.28.cumqty", ftypes.UINT32, nil, nil, nil, "Total executed quantity for the order")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.customer_or_firm = ProtoField.new("Customer Or Firm", "nyse.amexoptions.binarygateway.pillarstream.v3.28.customerorfirm", ftypes.UINT16, {[0]="Not Applicable", [1]="Customer", [2]="Options Firm", [3]="Options Broker", [4]="Options Market Maker", [5]="Options Away Market Maker", [6]="Prof Customer"}, base.DEC, 0x0F80, "Indicates sender capacity")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.deal_id = ProtoField.new("Deal Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.dealid", ftypes.UINT64, nil, nil, nil, "Exchange-assigned transaction identifier for both sides of a trade")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.deliver_to_comp_id = ProtoField.new("Deliver To Comp Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.delivertocompid", ftypes.STRING, nil, nil, nil, "Market maker MPID for directed or PFOF orders, or override default routing")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.end_seq = ProtoField.new("End Seq", "nyse.amexoptions.binarygateway.pillarstream.v3.28.endseq", ftypes.UINT64, nil, nil, nil, "End sequence (ignored for write request)")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.exec_inst = ProtoField.new("Exec Inst", "nyse.amexoptions.binarygateway.pillarstream.v3.28.execinst", ftypes.UINT8, {[0]="None", [4]="Iso"}, base.DEC, 0x3E, "Defines execution instructions")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.exposed = ProtoField.new("Exposed", "nyse.amexoptions.binarygateway.pillarstream.v3.28.exposed", ftypes.STRING)
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.extended_exec_inst = ProtoField.new("Extended Exec Inst", "nyse.amexoptions.binarygateway.pillarstream.v3.28.extendedexecinst", ftypes.UINT16, {[0]="None", [8]="Imbalance Offset", [17]="Complex Order Auction"}, base.DEC, 0x01F0, "Specifies extended execution instructions")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.group_id = ProtoField.new("Group Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.groupid", ftypes.UINT32, nil, nil, nil, "User-defined takedown group applied to all quotes in the message")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.interest_type = ProtoField.new("Interest Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.interesttype", ftypes.UINT8, {[0]="None"}, base.DEC, 0x3E, "Specifies market maker or special interest type")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ioc_attribution = ProtoField.new("Ioc Attribution", "nyse.amexoptions.binarygateway.pillarstream.v3.28.iocattribution", ftypes.UINT8, nil, nil, nil, "Controls inclusion or exclusion of IOC and GTX orders in activity-based calculations and cancellations")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.last_px = ProtoField.new("Last Px", "nyse.amexoptions.binarygateway.pillarstream.v3.28.lastpx", ftypes.DOUBLE, nil, nil, nil, "Price of the current fill or partial fill")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.last_qty = ProtoField.new("Last Qty", "nyse.amexoptions.binarygateway.pillarstream.v3.28.lastqty", ftypes.UINT32, nil, nil, nil, "Quantity executed in this execution event")
@@ -76,6 +82,7 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_symbol_id = Pro
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.legal_width_multiplier = ProtoField.new("Legal Width Multiplier", "nyse.amexoptions.binarygateway.pillarstream.v3.28.legalwidthmultiplier", ftypes.UINT8, nil, nil, nil, "Multiplier applied to standard legal width auctions and quoting obligations")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.liquidity_indicator = ProtoField.new("Liquidity Indicator", "nyse.amexoptions.binarygateway.pillarstream.v3.28.liquidityindicator", ftypes.STRING, nil, nil, nil, "Liquidity indicator for the execution")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.listed_mic = ProtoField.new("Listed Mic", "nyse.amexoptions.binarygateway.pillarstream.v3.28.listedmic", ftypes.STRING, nil, nil, nil, "Market Identifier Code of the primary market")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.locate_reqd_2 = ProtoField.new("Locate Reqd 2", "nyse.amexoptions.binarygateway.pillarstream.v3.28.locatereqd2", ftypes.UINT8, nil, base.DEC, 0x03, "Indicates whether a locate is required")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.locate_reqd_u_81 = ProtoField.new("Locate Reqd U 81", "nyse.amexoptions.binarygateway.pillarstream.v3.28.locatereqdu81", ftypes.UINT8, nil, nil, nil, "Locate requirement indicator")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.luldmpv = ProtoField.new("Luldmpv", "nyse.amexoptions.binarygateway.pillarstream.v3.28.luldmpv", ftypes.DOUBLE, nil, nil, nil, "Numeric value of the Minimum Price Variation for LULD bands for securities belonging to the MPVClass.")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.market_maker = ProtoField.new("Market Maker", "nyse.amexoptions.binarygateway.pillarstream.v3.28.marketmaker", ftypes.STRING, nil, nil, nil, "Market maker identifier required for market maker capacity")
@@ -103,11 +110,14 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.multileg_reporting_
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.next_seq = ProtoField.new("Next Seq", "nyse.amexoptions.binarygateway.pillarstream.v3.28.nextseq", ftypes.UINT64, nil, nil, nil, "Next sequence number")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.nyse_symbol = ProtoField.new("Nyse Symbol", "nyse.amexoptions.binarygateway.pillarstream.v3.28.nysesymbol", ftypes.STRING, nil, nil, nil, "Pillar market data symbology")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.occ_symbol_root = ProtoField.new("Occ Symbol Root", "nyse.amexoptions.binarygateway.pillarstream.v3.28.occsymbolroot", ftypes.STRING, nil, nil, nil, "OCC root symbol for the option series")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_close_2 = ProtoField.new("Open Close 2", "nyse.amexoptions.binarygateway.pillarstream.v3.28.openclose2", ftypes.UINT8, nil, base.DEC, 0x30, "Indicates open or close position")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_close_u_81 = ProtoField.new("Open Close U 81", "nyse.amexoptions.binarygateway.pillarstream.v3.28.opencloseu81", ftypes.UINT8, nil, nil, nil, "Sender’s open/close position")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data = ProtoField.new("Optional Data", "nyse.amexoptions.binarygateway.pillarstream.v3.28.optionaldata", ftypes.STRING, nil, nil, nil, "Customer-defined clearing optional data with restricted ASCII characters")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data_covered = ProtoField.new("Optional Data Covered", "nyse.amexoptions.binarygateway.pillarstream.v3.28.optionaldatacovered", ftypes.STRING, nil, nil, nil, "Customer-defined clearing optional data for the covered side")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_data_exposed = ProtoField.new("Optional Data Exposed", "nyse.amexoptions.binarygateway.pillarstream.v3.28.optionaldataexposed", ftypes.STRING, nil, nil, nil, "Customer-defined clearing optional data for the exposed side")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.optional_order_add_on = ProtoField.new("Optional Order Add On", "nyse.amexoptions.binarygateway.pillarstream.v3.28.optionalorderaddon", ftypes.STRING, nil, nil, nil, "OptionalOrderAddOn")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ord_type = ProtoField.new("Ord Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.ordtype", ftypes.UINT16, {[1]="Market", [2]="Limit", [5]="Stop", [6]="Stop Limit", [9]="Auto Match Limit"}, base.DEC, 0x07C0, "Specifies order type")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_capacity = ProtoField.new("Order Capacity", "nyse.amexoptions.binarygateway.pillarstream.v3.28.ordercapacity", ftypes.UINT16, {[0]="Not Applicable"}, base.DEC, 0x01F0, "Defines order capacity")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_entry_limit_price = ProtoField.new("Order Entry Limit Price", "nyse.amexoptions.binarygateway.pillarstream.v3.28.orderentrylimitprice", ftypes.DOUBLE, nil, nil, nil, "Order entry limit price range for this MPV level")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_id = ProtoField.new("Order Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.orderid", ftypes.UINT64, nil, nil, nil, "Exchange-assigned identifier of the most recent order")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_priority_update_ack_subscription = ProtoField.new("Order Priority Update Ack Subscription", "nyse.amexoptions.binarygateway.pillarstream.v3.28.orderpriorityupdateacksubscription", ftypes.UINT8, nil, nil, nil, "Subscription for unsolicited order priority update and repricing acknowledgements")
@@ -119,6 +129,7 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.percentage_limit = 
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.pre_liquidity_indicator = ProtoField.new("Pre Liquidity Indicator", "nyse.amexoptions.binarygateway.pillarstream.v3.28.preliquidityindicator", ftypes.STRING, nil, nil, nil, "Pre-liquidity status indicator")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.price = ProtoField.new("Price", "nyse.amexoptions.binarygateway.pillarstream.v3.28.price", ftypes.DOUBLE, nil, nil, nil, "Order price; net limit price for complex orders")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.price_scale = ProtoField.new("Price Scale", "nyse.amexoptions.binarygateway.pillarstream.v3.28.pricescale", ftypes.UINT8, nil, nil, nil, "Decimal scale applied to USD-based limits")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.proactive_if_locked = ProtoField.new("Proactive If Locked", "nyse.amexoptions.binarygateway.pillarstream.v3.28.proactiveiflocked", ftypes.UINT8, {[0]="None", [1]="Proactive Route"}, base.DEC, 0x1F, "Controls proactive routing behavior")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.put_or_call = ProtoField.new("Put Or Call", "nyse.amexoptions.binarygateway.pillarstream.v3.28.putorcall", ftypes.UINT8, nil, nil, nil, "Indicates whether the option is a put or a call")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quantity = ProtoField.new("Quantity", "nyse.amexoptions.binarygateway.pillarstream.v3.28.quantity", ftypes.UINT32, nil, nil, nil, "Quote quantity")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_group = ProtoField.new("Quote Ack Group", "nyse.amexoptions.binarygateway.pillarstream.v3.28.quoteackgroup", ftypes.STRING, nil, nil, nil, "Quote acknowledgment structure for Bulk Quote acknowledgments")
@@ -142,6 +153,7 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_200 = Prot
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_4 = ProtoField.new("Reserved 4", "nyse.amexoptions.binarygateway.pillarstream.v3.28.reserved4", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_49 = ProtoField.new("Reserved 49", "nyse.amexoptions.binarygateway.pillarstream.v3.28.reserved49", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.reserved_50 = ProtoField.new("Reserved 50", "nyse.amexoptions.binarygateway.pillarstream.v3.28.reserved50", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.retail_indicator = ProtoField.new("Retail Indicator", "nyse.amexoptions.binarygateway.pillarstream.v3.28.retailindicator", ftypes.UINT8, {[0]="Not Retail"}, base.DEC, 0x7C, "Marks order as retail or non-retail")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_ack_type = ProtoField.new("Risk Ack Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.riskacktype", ftypes.UINT8, nil, nil, nil, "RiskAckType enum")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_action_type = ProtoField.new("Risk Action Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.riskactiontype", ftypes.UINT8, nil, nil, nil, "Specifies the risk action to perform")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_control_activation = ProtoField.new("Risk Control Activation", "nyse.amexoptions.binarygateway.pillarstream.v3.28.riskcontrolactivation", ftypes.UINT8, nil, nil, nil, "Indicates whether the risk control is enabled or disabled")
@@ -150,8 +162,11 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_minimum_value 
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_range_id = ProtoField.new("Risk Range Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.riskrangeid", ftypes.UINT8, nil, nil, nil, "Quantity or price range identifier for the risk limit")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_user_crd = ProtoField.new("Risk User Crd", "nyse.amexoptions.binarygateway.pillarstream.v3.28.riskusercrd", ftypes.UINT32, nil, nil, nil, "CRD of the firm that owns the risk control")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.risk_user_type = ProtoField.new("Risk User Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.riskusertype", ftypes.STRING, nil, nil, nil, "Type of firm that owns the risk control")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.routing_inst = ProtoField.new("Routing Inst", "nyse.amexoptions.binarygateway.pillarstream.v3.28.routinginst", ftypes.UINT16, {[0]="None", [1]="Non Routable", [2]="Routable", [9]="Complex Book Only"}, base.DEC, 0x0F80, "Defines routing instructions")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.rpimpv = ProtoField.new("Rpimpv", "nyse.amexoptions.binarygateway.pillarstream.v3.28.rpimpv", ftypes.DOUBLE, nil, nil, nil, "Numeric value of the Minimum Price Variation for Retail Price Improvement (RPI) orders for securities belonging to the MPVClass.")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.security_type = ProtoField.new("Security Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.securitytype", ftypes.UINT8, {[0]="Not Applicable", [1]="Opt", [2]="Mleg"}, base.DEC, 0x7C, "Identifies the security type")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_prevention = ProtoField.new("Self Trade Prevention", "nyse.amexoptions.binarygateway.pillarstream.v3.28.selftradeprevention", ftypes.UINT8, nil, nil, nil, "Session-level default self-trade prevention setting")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_type_5 = ProtoField.new("Self Trade Type 5", "nyse.amexoptions.binarygateway.pillarstream.v3.28.selftradetype5", ftypes.UINT16, nil, base.DEC, 0x03E0, "Defines self-trade prevention behavior")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_type_u_81 = ProtoField.new("Self Trade Type U 81", "nyse.amexoptions.binarygateway.pillarstream.v3.28.selftradetypeu81", ftypes.UINT8, nil, nil, nil, "Self-trade prevention setting applied to all quotes in the message")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq = ProtoField.new("Seq", "nyse.amexoptions.binarygateway.pillarstream.v3.28.seq", ftypes.UINT64, nil, nil, nil, "Sequence number, starting from 1")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.seq_msg_id = ProtoField.new("Seq Msg Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.seqmsgid", ftypes.STRING, nil, nil, nil, "Pillar Stream Sequenced Message Identifier")
@@ -161,13 +176,16 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.series_index = Prot
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.series_type = ProtoField.new("Series Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.seriestype", ftypes.UINT8, nil, nil, nil, "Indicates whether the series is standard or another type")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sess = ProtoField.new("Sess", "nyse.amexoptions.binarygateway.pillarstream.v3.28.sess", ftypes.UINT32, nil, nil, nil, "32 bit session id (env_id[31:24], sess_num[23:0])")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_2 = ProtoField.new("Side 2", "nyse.amexoptions.binarygateway.pillarstream.v3.28.side2", ftypes.UINT8, nil, base.DEC, 0x03, "Quote side")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_5 = ProtoField.new("Side 5", "nyse.amexoptions.binarygateway.pillarstream.v3.28.side5", ftypes.UINT8, nil, base.DEC, 0xF8, "Specifies order side")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_u_81 = ProtoField.new("Side U 81", "nyse.amexoptions.binarygateway.pillarstream.v3.28.sideu81", ftypes.UINT8, nil, nil, nil, "Optional side change; zero indicates no change")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.special_ord_type = ProtoField.new("Special Ord Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.specialordtype", ftypes.UINT8, {[0]="None", [5]="Price Improvement Cube", [7]="Aoncube", [10]="Qcc", [11]="Customer To Customer Cross"}, base.DEC, 0xF8, "Specifies special order handling or auction types")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.start_seq = ProtoField.new("Start Seq", "nyse.amexoptions.binarygateway.pillarstream.v3.28.startseq", ftypes.UINT64, nil, nil, nil, "Start sequence number")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.status = ProtoField.new("Status", "nyse.amexoptions.binarygateway.pillarstream.v3.28.status", ftypes.UINT8, nil, nil, nil, "Pillar Status Code")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.stop_px = ProtoField.new("Stop Px", "nyse.amexoptions.binarygateway.pillarstream.v3.28.stoppx", ftypes.DOUBLE, nil, nil, nil, "Trigger price for stop and stop limit orders; must be zero for complex orders")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.stream_id = ProtoField.new("Stream Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.streamid", ftypes.STRING, nil, nil, nil, "Pillar Stream Protocol Stream Identifier")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.strike_price = ProtoField.new("Strike Price", "nyse.amexoptions.binarygateway.pillarstream.v3.28.strikeprice", ftypes.DOUBLE, nil, nil, nil, "Strike price of the option series")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_id = ProtoField.new("Sub Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.subid", ftypes.STRING, nil, nil, nil, "Customer-defined sub-identifier applied to all repeating group entries for STP")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_id_indicator = ProtoField.new("Sub Id Indicator", "nyse.amexoptions.binarygateway.pillarstream.v3.28.subidindicator", ftypes.UINT16, {[0]="Risk And Stp", [1]="Risk Only"}, base.DEC, 0x07C0, "Controls MPSubID usage for risk and self-trade prevention")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_msg_length = ProtoField.new("Sub Msg Length", "nyse.amexoptions.binarygateway.pillarstream.v3.28.submsglength", ftypes.UINT16, nil, nil, nil, "Length of sub message including this field")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_msg_type = ProtoField.new("Sub Msg Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.submsgtype", ftypes.UINT16, nil, nil, nil, "Code identifying sub message type")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.symbol_eligibility = ProtoField.new("Symbol Eligibility", "nyse.amexoptions.binarygateway.pillarstream.v3.28.symboleligibility", ftypes.UINT8, nil, nil, nil, "Session-level permission controlling eligible symbol types")
@@ -180,15 +198,18 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_preference
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_threshold = ProtoField.new("Throttle Threshold", "nyse.amexoptions.binarygateway.pillarstream.v3.28.throttlethreshold", ftypes.UINT16, nil, nil, nil, "Maximum number of inbound messages allowed in the throttle window")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttle_window = ProtoField.new("Throttle Window", "nyse.amexoptions.binarygateway.pillarstream.v3.28.throttlewindow", ftypes.UINT16, nil, nil, nil, "Time window in milliseconds over which throttling is enforced")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.throttled = ProtoField.new("Throttled", "nyse.amexoptions.binarygateway.pillarstream.v3.28.throttled", ftypes.UINT8, {[0]="Not Throttled", [1]="Throttled"}, base.DEC, 0x01, "Indicates if inbound message was throttled")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.time_in_force = ProtoField.new("Time In Force", "nyse.amexoptions.binarygateway.pillarstream.v3.28.timeinforce", ftypes.UINT8, {[1]="Day", [2]="Ioc", [3]="At The Opening", [5]="Gtx", [6]="Gtc"}, base.DEC, 0xF8, "Defines order duration")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.time_limit = ProtoField.new("Time Limit", "nyse.amexoptions.binarygateway.pillarstream.v3.28.timelimit", ftypes.INT32, nil, nil, nil, "Rolling time window in microseconds for activity-based risk controls")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.timestamp_utc = ProtoField.new("Timestamp", "nyse.amexoptions.binarygateway.pillarstream.v3.28.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Message timestamp")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexoptions.binarygateway.pillarstream.v3.28.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Message timestamp")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trading_mpv = ProtoField.new("Trading Mpv", "nyse.amexoptions.binarygateway.pillarstream.v3.28.tradingmpv", ftypes.DOUBLE, nil, nil, nil, "Trading minimum price variation for this MPV level")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trading_session_id = ProtoField.new("Trading Session Id", "nyse.amexoptions.binarygateway.pillarstream.v3.28.tradingsessionid", ftypes.UINT16, {[2]="Core", [4]="Early And Core", [5]="Core And Late", [6]="Early Core And Late"}, base.DEC, 0x07C0, "Specifies eligible trading sessions")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.transact_time_timestamp_8_utc = ProtoField.new("Transact Time Timestamp 8", "nyse.amexoptions.binarygateway.pillarstream.v3.28.transacttimetimestamp8.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Exchange application time")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.transact_time_timestamp_8 = ProtoField.new("Transact Time Timestamp 8", "nyse.amexoptions.binarygateway.pillarstream.v3.28.transacttimetimestamp8", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Exchange application time")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.transact_time_u_648 = ProtoField.new("Transact Time U 648", "nyse.amexoptions.binarygateway.pillarstream.v3.28.transacttimeu648", ftypes.UINT64, nil, nil, nil, "Exchange application time")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.underlying_type = ProtoField.new("Underlying Type", "nyse.amexoptions.binarygateway.pillarstream.v3.28.underlyingtype", ftypes.STRING, nil, nil, nil, "Type of the underlying security")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_3 = ProtoField.new("Unused 3", "nyse.amexoptions.binarygateway.pillarstream.v3.28.unused3", ftypes.UINT8, nil, base.DEC, 0xE0, "Reserved for future use")
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_34 = ProtoField.new("Unused 34", "nyse.amexoptions.binarygateway.pillarstream.v3.28.unused34", ftypes.UINT64, nil, base.DEC, 0x03FFFFFFFF, "Reserved for future use")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_7 = ProtoField.new("Unused 7", "nyse.amexoptions.binarygateway.pillarstream.v3.28.unused7", ftypes.UINT8, nil, base.DEC, 0xFE, "Reserved for future use")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_1 = ProtoField.new("Usd Calculation 1", "nyse.amexoptions.binarygateway.pillarstream.v3.28.usdcalculation1", ftypes.INT64, nil, nil, nil, "USD calculation – Open ALL orders.")
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.usd_calculation_2 = ProtoField.new("Usd Calculation 2", "nyse.amexoptions.binarygateway.pillarstream.v3.28.usdcalculation2", ftypes.INT64, nil, nil, nil, "USD calculation – Open auction orders.")
@@ -523,29 +544,6 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.auction_id.dissect = function(
   local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.auction_id, range, value, display)
-
-  return offset + length, value
-end
-
--- Bitfield Order Instructions
-nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions = {}
-
--- Size: Bitfield Order Instructions
-nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.size = 16
-
--- Display: Bitfield Order Instructions
-nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.display = function(value)
-  return "Bitfield Order Instructions: "..value
-end
-
--- Dissect: Bitfield Order Instructions
-nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.size
-  local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
-  local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_order_instructions, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -7017,6 +7015,142 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.bulk_quote_acknowledgment_type
   end
 end
 
+-- Bitfield Order Instructions
+nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions = {}
+
+-- Size: Bitfield Order Instructions
+nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.size = 16
+
+-- Display: Bitfield Order Instructions
+nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Security Type: 5 Bits
+  flags[#flags + 1] = "Security Type: "..bit.rshift(bit.band(value:range(4, 1):le_uint(), 0x7C), 2)
+  -- Customer Or Firm: 5 Bits
+  flags[#flags + 1] = "Customer Or Firm: "..bit.rshift(bit.band(value:range(4, 2):le_uint(), 0x0F80), 7)
+  -- Open Close 2: 2 Bits
+  flags[#flags + 1] = "Open Close 2: "..bit.rshift(bit.band(value:range(5, 1):le_uint(), 0x30), 4)
+  -- Sub Id Indicator: 5 Bits
+  flags[#flags + 1] = "Sub Id Indicator: "..bit.rshift(bit.band(value:range(5, 2):le_uint(), 0x07C0), 6)
+  -- Special Ord Type: 5 Bits
+  flags[#flags + 1] = "Special Ord Type: "..bit.rshift(bit.band(value:range(6, 1):le_uint(), 0xF8), 3)
+  -- Locate Reqd 2: 2 Bits
+  flags[#flags + 1] = "Locate Reqd 2: "..bit.rshift(bit.band(value:range(7, 1):le_uint(), 0x03), 0)
+  -- Retail Indicator: 5 Bits
+  flags[#flags + 1] = "Retail Indicator: "..bit.rshift(bit.band(value:range(7, 1):le_uint(), 0x7C), 2)
+  -- Attributed Quote: 5 Bits
+  flags[#flags + 1] = "Attributed Quote: "..bit.rshift(bit.band(value:range(7, 2):le_uint(), 0x0F80), 7)
+  -- Order Capacity: 5 Bits
+  flags[#flags + 1] = "Order Capacity: "..bit.rshift(bit.band(value:range(8, 2):le_uint(), 0x01F0), 4)
+  -- Interest Type: 5 Bits
+  flags[#flags + 1] = "Interest Type: "..bit.rshift(bit.band(value:range(9, 1):le_uint(), 0x3E), 1)
+  -- Trading Session Id: 5 Bits
+  flags[#flags + 1] = "Trading Session Id: "..bit.rshift(bit.band(value:range(9, 2):le_uint(), 0x07C0), 6)
+  -- Time In Force: 5 Bits
+  flags[#flags + 1] = "Time In Force: "..bit.rshift(bit.band(value:range(10, 1):le_uint(), 0xF8), 3)
+  -- Proactive If Locked: 5 Bits
+  flags[#flags + 1] = "Proactive If Locked: "..bit.rshift(bit.band(value:range(11, 1):le_uint(), 0x1F), 0)
+  -- Self Trade Type 5: 5 Bits
+  flags[#flags + 1] = "Self Trade Type 5: "..bit.rshift(bit.band(value:range(11, 2):le_uint(), 0x03E0), 5)
+  -- Cancel Instead Of Reprice: 5 Bits
+  flags[#flags + 1] = "Cancel Instead Of Reprice: "..bit.rshift(bit.band(value:range(12, 1):le_uint(), 0x7C), 2)
+  -- Routing Inst: 5 Bits
+  flags[#flags + 1] = "Routing Inst: "..bit.rshift(bit.band(value:range(12, 2):le_uint(), 0x0F80), 7)
+  -- Extended Exec Inst: 5 Bits
+  flags[#flags + 1] = "Extended Exec Inst: "..bit.rshift(bit.band(value:range(13, 2):le_uint(), 0x01F0), 4)
+  -- Exec Inst: 5 Bits
+  flags[#flags + 1] = "Exec Inst: "..bit.rshift(bit.band(value:range(14, 1):le_uint(), 0x3E), 1)
+  -- Ord Type: 5 Bits
+  flags[#flags + 1] = "Ord Type: "..bit.rshift(bit.band(value:range(14, 2):le_uint(), 0x07C0), 6)
+  -- Side 5: 5 Bits
+  flags[#flags + 1] = "Side 5: "..bit.rshift(bit.band(value:range(15, 1):le_uint(), 0xF8), 3)
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Bitfield Order Instructions
+nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.bits = function(range, value, packet, parent)
+
+  -- Unused 34: 34 Bit
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.unused_34, range:range(0, 5), value:range(0, 5):le_uint64())
+
+  -- Security Type: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.security_type, range:range(4, 1), value:range(4, 1):le_uint())
+
+  -- Customer Or Firm: 5 Bit Unsigned Fixed Width Integer Enum with 7 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.customer_or_firm, range:range(4, 2), value:range(4, 2):le_uint())
+
+  -- Open Close 2: 2 Bit Unsigned Fixed Width Integer
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.open_close_2, range:range(5, 1), value:range(5, 1):le_uint())
+
+  -- Sub Id Indicator: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.sub_id_indicator, range:range(5, 2), value:range(5, 2):le_uint())
+
+  -- Special Ord Type: 5 Bit Unsigned Fixed Width Integer Enum with 5 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.special_ord_type, range:range(6, 1), value:range(6, 1):le_uint())
+
+  -- Locate Reqd 2: 2 Bit Unsigned Fixed Width Integer
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.locate_reqd_2, range:range(7, 1), value:range(7, 1):le_uint())
+
+  -- Retail Indicator: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.retail_indicator, range:range(7, 1), value:range(7, 1):le_uint())
+
+  -- Attributed Quote: 5 Bit Unsigned Fixed Width Integer Enum with 6 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.attributed_quote, range:range(7, 2), value:range(7, 2):le_uint())
+
+  -- Order Capacity: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.order_capacity, range:range(8, 2), value:range(8, 2):le_uint())
+
+  -- Interest Type: 5 Bit Unsigned Fixed Width Integer Enum with 1 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.interest_type, range:range(9, 1), value:range(9, 1):le_uint())
+
+  -- Trading Session Id: 5 Bit Unsigned Fixed Width Integer Enum with 4 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.trading_session_id, range:range(9, 2), value:range(9, 2):le_uint())
+
+  -- Time In Force: 5 Bit Unsigned Fixed Width Integer Enum with 5 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.time_in_force, range:range(10, 1), value:range(10, 1):le_uint())
+
+  -- Proactive If Locked: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.proactive_if_locked, range:range(11, 1), value:range(11, 1):le_uint())
+
+  -- Self Trade Type 5: 5 Bit Unsigned Fixed Width Integer
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.self_trade_type_5, range:range(11, 2), value:range(11, 2):le_uint())
+
+  -- Cancel Instead Of Reprice: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.cancel_instead_of_reprice, range:range(12, 1), value:range(12, 1):le_uint())
+
+  -- Routing Inst: 5 Bit Unsigned Fixed Width Integer Enum with 4 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.routing_inst, range:range(12, 2), value:range(12, 2):le_uint())
+
+  -- Extended Exec Inst: 5 Bit Unsigned Fixed Width Integer Enum with 3 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.extended_exec_inst, range:range(13, 2), value:range(13, 2):le_uint())
+
+  -- Exec Inst: 5 Bit Unsigned Fixed Width Integer Enum with 2 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.exec_inst, range:range(14, 1), value:range(14, 1):le_uint())
+
+  -- Ord Type: 5 Bit Unsigned Fixed Width Integer Enum with 5 values
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.ord_type, range:range(14, 2), value:range(14, 2):le_uint())
+
+  -- Side 5: 5 Bit Unsigned Fixed Width Integer
+  parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.side_5, range:range(15, 1), value:range(15, 1):le_uint())
+end
+
+-- Dissect: Bitfield Order Instructions
+nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.dissect = function(buffer, offset, packet, parent)
+  local size = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.size
+  local range = buffer(offset, size)
+  local value = range:range()
+  local display = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.display(range, value, packet, parent)
+  local element = parent:add_le(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.bitfield_order_instructions, range, display)
+
+  if show.structs then
+    nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
 -- Order And Cancel Replace Acknowledgement Message
 nyse_amexoptions_binarygateway_pillarstream_v3_28.order_and_cancel_replace_acknowledgement_message = {}
 
@@ -7057,7 +7191,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.order_and_cancel_replace_ackno
   -- Orig Cl Ord Id: u64
   index, orig_cl_ord_id = nyse_amexoptions_binarygateway_pillarstream_v3_28.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Bitfield Order Instructions: u128
+  -- Bitfield Order Instructions: Struct of 21 fields
   index, bitfield_order_instructions = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.dissect(buffer, index, packet, parent)
 
   -- Price: Price
@@ -8862,7 +8996,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.covered.fields = function(buff
   -- Orig Cl Ord Id: u64
   index, orig_cl_ord_id = nyse_amexoptions_binarygateway_pillarstream_v3_28.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Bitfield Order Instructions: u128
+  -- Bitfield Order Instructions: Struct of 21 fields
   index, bitfield_order_instructions = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.dissect(buffer, index, packet, parent)
 
   -- Price: Price
@@ -8954,7 +9088,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.exposed.fields = function(buff
   -- Orig Cl Ord Id: u64
   index, orig_cl_ord_id = nyse_amexoptions_binarygateway_pillarstream_v3_28.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Bitfield Order Instructions: u128
+  -- Bitfield Order Instructions: Struct of 21 fields
   index, bitfield_order_instructions = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.dissect(buffer, index, packet, parent)
 
   -- Price: Price
@@ -9501,7 +9635,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_order_message.fields = fun
   -- Orig Cl Ord Id: u64
   index, orig_cl_ord_id = nyse_amexoptions_binarygateway_pillarstream_v3_28.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Bitfield Order Instructions: u128
+  -- Bitfield Order Instructions: Struct of 21 fields
   index, bitfield_order_instructions = nyse_amexoptions_binarygateway_pillarstream_v3_28.bitfield_order_instructions.dissect(buffer, index, packet, parent)
 
   -- Price: Price

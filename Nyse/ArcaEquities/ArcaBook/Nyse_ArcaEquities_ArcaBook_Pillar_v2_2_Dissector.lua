@@ -19,13 +19,16 @@ omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.auction_time = ProtoField.new(
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.auction_type = ProtoField.new("Auction Type", "nyse.arcaequities.arcabook.pillar.v2.2.auctiontype", ftypes.STRING, nil, nil, nil, "Auction type indicator")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.closing_only_clearing_price = ProtoField.new("Closing Only Clearing Price", "nyse.arcaequities.arcabook.pillar.v2.2.closingonlyclearingprice", ftypes.UINT32, nil, nil, nil, "Not supported, defaulted to 0.")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.continuous_book_clearing_price = ProtoField.new("Continuous Book Clearing Price", "nyse.arcaequities.arcabook.pillar.v2.2.continuousbookclearingprice", ftypes.UINT32, nil, nil, nil, "Not supported, defaulted to 0.")
+omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.delete_reason_code = ProtoField.new("Delete Reason Code", "nyse.arcaequities.arcabook.pillar.v2.2.deletereasoncode", ftypes.UINT8, nil, nil, nil, "Delete Reason")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.delivery_flag = ProtoField.new("Delivery Flag", "nyse.arcaequities.arcabook.pillar.v2.2.deliveryflag", ftypes.UINT8, nil, nil, nil, "A flag that indicates whether this is an original, retransmitted, or 'replayed' message")
+omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.execution_reason_code = ProtoField.new("Execution Reason Code", "nyse.arcaequities.arcabook.pillar.v2.2.executionreasoncode", ftypes.UINT8, nil, nil, nil, "Execution Reason")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.firm_id = ProtoField.new("Firm Id", "nyse.arcaequities.arcabook.pillar.v2.2.firmid", ftypes.BYTES, nil, nil, nil, "This field provides market participant's firm ID")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.imbalance_side = ProtoField.new("Imbalance Side", "nyse.arcaequities.arcabook.pillar.v2.2.imbalanceside", ftypes.STRING, nil, nil, nil, "Not supported, defaulted to 0.")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.indicative_match_price = ProtoField.new("Indicative Match Price", "nyse.arcaequities.arcabook.pillar.v2.2.indicativematchprice", ftypes.UINT32, nil, nil, nil, "The best price at which the maximum volume of shares is executable in the applicable auction, subject to Auction Collars.")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.market_imbalance_qty = ProtoField.new("Market Imbalance Qty", "nyse.arcaequities.arcabook.pillar.v2.2.marketimbalanceqty", ftypes.INT32, nil, nil, nil, "The total market order imbalance at the Indicative Match Price. If the value is negative, the imbalance is on the Sell side, otherwise, the Buy side.")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.message_size = ProtoField.new("Message Size", "nyse.arcaequities.arcabook.pillar.v2.2.messagesize", ftypes.UINT16, nil, nil, nil, "The size of this message in bytes")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.message_type = ProtoField.new("Message Type", "nyse.arcaequities.arcabook.pillar.v2.2.messagetype", ftypes.UINT16, nil, nil, nil, "The type of this message")
+omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.modify_reason_code = ProtoField.new("Modify Reason Code", "nyse.arcaequities.arcabook.pillar.v2.2.modifyreasoncode", ftypes.UINT8, nil, nil, nil, "Modify Reason")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.nanoseconds = ProtoField.new("Nanoseconds", "nyse.arcaequities.arcabook.pillar.v2.2.nanoseconds", ftypes.UINT32, nil, nil, nil, "The nanosecond offset from the Send Time")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.number_msgs = ProtoField.new("Number Msgs", "nyse.arcaequities.arcabook.pillar.v2.2.numbermsgs", ftypes.UINT8, nil, nil, nil, "The number of messages in this packet")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.order_id = ProtoField.new("Order Id", "nyse.arcaequities.arcabook.pillar.v2.2.orderid", ftypes.UINT32, nil, nil, nil, "The Order ID identifies a unique order.")
@@ -33,7 +36,6 @@ omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.order_idgtc_indicator = ProtoF
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.paired_qty = ProtoField.new("Paired Qty", "nyse.arcaequities.arcabook.pillar.v2.2.pairedqty", ftypes.UINT32, nil, nil, nil, "The number of shares paired off at the Indicative Match Price.")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.pkt_size = ProtoField.new("Pkt Size", "nyse.arcaequities.arcabook.pillar.v2.2.pktsize", ftypes.UINT16, nil, nil, nil, "The size of the packet in bytes, including this 16 byte packet header")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.price = ProtoField.new("Price", "nyse.arcaequities.arcabook.pillar.v2.2.price", ftypes.UINT32, nil, nil, nil, "This field contains the price point. Use the Price scale from the symbol-mapping index.")
-omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.reason_code = ProtoField.new("Reason Code", "nyse.arcaequities.arcabook.pillar.v2.2.reasoncode", ftypes.UINT8, nil, nil, nil, "Modify Reason")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.seconds_utc = ProtoField.new("Seconds", "nyse.arcaequities.arcabook.pillar.v2.2.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds since Jan 1, 1970 00:00:00 UTC")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.seconds = ProtoField.new("Seconds", "nyse.arcaequities.arcabook.pillar.v2.2.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds since Jan 1, 1970 00:00:00 UTC")
 omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.send_time_utc = ProtoField.new("Send Time", "nyse.arcaequities.arcabook.pillar.v2.2.sendtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "The time when this packet was published to the multicast channel")
@@ -292,6 +294,36 @@ nyse_arcaequities_arcabook_pillar_v2_2.continuous_book_clearing_price.dissect = 
   return offset + length, value
 end
 
+-- Delete Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code = {}
+
+-- Size: Delete Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.size = 1
+
+-- Display: Delete Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.labels = {
+  [1] = "Delete Reason Code: User Cancel (1)",
+  [2] = "Delete Reason Code: Modify Taken Off Book Order Id May Add Again (2)",
+  [3] = "Delete Reason Code: Delete Filled (3)",
+  [0] = "Delete Reason Code: Default (0)",
+}
+
+nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.display = function(value)
+  return nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.labels[value] or "Delete Reason Code: Unknown("..value..")"
+end
+
+-- Dissect: Delete Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.delete_reason_code, range, value, display)
+
+  return offset + length, value
+end
+
 -- Delivery Flag
 nyse_arcaequities_arcabook_pillar_v2_2.delivery_flag = {}
 
@@ -325,6 +357,35 @@ nyse_arcaequities_arcabook_pillar_v2_2.delivery_flag.dissect = function(buffer, 
   local display = nyse_arcaequities_arcabook_pillar_v2_2.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.delivery_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-- Execution Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code = {}
+
+-- Size: Execution Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.size = 1
+
+-- Display: Execution Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.labels = {
+  [0] = "Execution Reason Code: Default (0)",
+  [3] = "Execution Reason Code: Filled (3)",
+  [7] = "Execution Reason Code: Partial Fill Did Not Lose Position (7)",
+}
+
+nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.display = function(value)
+  return nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.labels[value] or "Execution Reason Code: Unknown("..value..")"
+end
+
+-- Dissect: Execution Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.execution_reason_code, range, value, display)
 
   return offset + length, value
 end
@@ -491,6 +552,36 @@ nyse_arcaequities_arcabook_pillar_v2_2.message_type.dissect = function(buffer, o
   return offset + length, value
 end
 
+-- Modify Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code = {}
+
+-- Size: Modify Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.size = 1
+
+-- Display: Modify Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.labels = {
+  [5] = "Modify Reason Code: Change Lost Position In Book (5)",
+  [6] = "Modify Reason Code: Routed Keep Position In Book (6)",
+  [7] = "Modify Reason Code: Modify Fill Keep Position (7)",
+  [0] = "Modify Reason Code: Default (0)",
+}
+
+nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.display = function(value)
+  return nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.labels[value] or "Modify Reason Code: Unknown("..value..")"
+end
+
+-- Dissect: Modify Reason Code
+nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.dissect = function(buffer, offset, packet, parent)
+  local length = nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.modify_reason_code, range, value, display)
+
+  return offset + length, value
+end
+
 -- Nanoseconds
 nyse_arcaequities_arcabook_pillar_v2_2.nanoseconds = {}
 
@@ -653,29 +744,6 @@ nyse_arcaequities_arcabook_pillar_v2_2.price.dissect = function(buffer, offset, 
   local display = nyse_arcaequities_arcabook_pillar_v2_2.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.price, range, value, display)
-
-  return offset + length, value
-end
-
--- Reason Code
-nyse_arcaequities_arcabook_pillar_v2_2.reason_code = {}
-
--- Size: Reason Code
-nyse_arcaequities_arcabook_pillar_v2_2.reason_code.size = 1
-
--- Display: Reason Code
-nyse_arcaequities_arcabook_pillar_v2_2.reason_code.display = function(value)
-  return "Reason Code: "..value
-end
-
--- Dissect: Reason Code
-nyse_arcaequities_arcabook_pillar_v2_2.reason_code.dissect = function(buffer, offset, packet, parent)
-  local length = nyse_arcaequities_arcabook_pillar_v2_2.reason_code.size
-  local range = buffer(offset, length)
-  local value = range:uint()
-  local display = nyse_arcaequities_arcabook_pillar_v2_2.reason_code.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_2.fields.reason_code, range, value, display)
 
   return offset + length, value
 end
@@ -1412,7 +1480,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.execution_message.size =
   nyse_arcaequities_arcabook_pillar_v2_2.price.size + 
   nyse_arcaequities_arcabook_pillar_v2_2.volume.size + 
   nyse_arcaequities_arcabook_pillar_v2_2.order_idgtc_indicator.size + 
-  nyse_arcaequities_arcabook_pillar_v2_2.reason_code.size + 
+  nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.size + 
   nyse_arcaequities_arcabook_pillar_v2_2.trade_id.size
 
 -- Display: Execution Message
@@ -1445,8 +1513,8 @@ nyse_arcaequities_arcabook_pillar_v2_2.execution_message.fields = function(buffe
   -- Order Idgtc Indicator: Binary
   index, order_idgtc_indicator = nyse_arcaequities_arcabook_pillar_v2_2.order_idgtc_indicator.dissect(buffer, index, packet, parent)
 
-  -- Reason Code: Binary
-  index, reason_code = nyse_arcaequities_arcabook_pillar_v2_2.reason_code.dissect(buffer, index, packet, parent)
+  -- Execution Reason Code: Binary
+  index, execution_reason_code = nyse_arcaequities_arcabook_pillar_v2_2.execution_reason_code.dissect(buffer, index, packet, parent)
 
   -- Trade Id: Binary
   index, trade_id = nyse_arcaequities_arcabook_pillar_v2_2.trade_id.dissect(buffer, index, packet, parent)
@@ -1483,7 +1551,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.delete_order_message.size =
   nyse_arcaequities_arcabook_pillar_v2_2.order_id.size + 
   nyse_arcaequities_arcabook_pillar_v2_2.side.size + 
   nyse_arcaequities_arcabook_pillar_v2_2.order_idgtc_indicator.size + 
-  nyse_arcaequities_arcabook_pillar_v2_2.reason_code.size
+  nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.size
 
 -- Display: Delete Order Message
 nyse_arcaequities_arcabook_pillar_v2_2.delete_order_message.display = function(packet, parent, length)
@@ -1512,8 +1580,8 @@ nyse_arcaequities_arcabook_pillar_v2_2.delete_order_message.fields = function(bu
   -- Order Idgtc Indicator: Binary
   index, order_idgtc_indicator = nyse_arcaequities_arcabook_pillar_v2_2.order_idgtc_indicator.dissect(buffer, index, packet, parent)
 
-  -- Reason Code: Binary
-  index, reason_code = nyse_arcaequities_arcabook_pillar_v2_2.reason_code.dissect(buffer, index, packet, parent)
+  -- Delete Reason Code: Binary
+  index, delete_reason_code = nyse_arcaequities_arcabook_pillar_v2_2.delete_reason_code.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -1549,7 +1617,7 @@ nyse_arcaequities_arcabook_pillar_v2_2.modify_order_message.size =
   nyse_arcaequities_arcabook_pillar_v2_2.volume.size + 
   nyse_arcaequities_arcabook_pillar_v2_2.side.size + 
   nyse_arcaequities_arcabook_pillar_v2_2.order_idgtc_indicator.size + 
-  nyse_arcaequities_arcabook_pillar_v2_2.reason_code.size
+  nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.size
 
 -- Display: Modify Order Message
 nyse_arcaequities_arcabook_pillar_v2_2.modify_order_message.display = function(packet, parent, length)
@@ -1584,8 +1652,8 @@ nyse_arcaequities_arcabook_pillar_v2_2.modify_order_message.fields = function(bu
   -- Order Idgtc Indicator: Binary
   index, order_idgtc_indicator = nyse_arcaequities_arcabook_pillar_v2_2.order_idgtc_indicator.dissect(buffer, index, packet, parent)
 
-  -- Reason Code: Binary
-  index, reason_code = nyse_arcaequities_arcabook_pillar_v2_2.reason_code.dissect(buffer, index, packet, parent)
+  -- Modify Reason Code: Binary
+  index, modify_reason_code = nyse_arcaequities_arcabook_pillar_v2_2.modify_reason_code.dissect(buffer, index, packet, parent)
 
   return index
 end
