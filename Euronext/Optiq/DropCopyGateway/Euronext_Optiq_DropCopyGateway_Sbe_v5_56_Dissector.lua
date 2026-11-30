@@ -39,11 +39,16 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.bid_quote_priority = ProtoFi
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.bid_size = ProtoField.new("Bid Size", "euronext.optiq.dropcopygateway.sbe.v5.56.bidsize", ftypes.UINT64, nil, nil, nil, "bidSize")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.block_length = ProtoField.new("Block Length", "euronext.optiq.dropcopygateway.sbe.v5.56.blocklength", ftypes.UINT16, nil, nil, nil, "Length of the root of the message contained before repeating groups or variable-length fields")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.block_length_short = ProtoField.new("Block Length Short", "euronext.optiq.dropcopygateway.sbe.v5.56.blocklengthshort", ftypes.UINT8, nil, nil, nil, "blockLength")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in = ProtoField.new("Book In", "euronext.optiq.dropcopygateway.sbe.v5.56.bookin", ftypes.UINT64, nil, nil, nil, "bookIn")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_optional = ProtoField.new("Book In Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.bookinoptional", ftypes.UINT64, nil, nil, nil, "bookIn")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_time = ProtoField.new("Book In Time", "euronext.optiq.dropcopygateway.sbe.v5.56.bookintime", ftypes.UINT64, nil, nil, nil, "bookINTime")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time = ProtoField.new("Book Out Time", "euronext.optiq.dropcopygateway.sbe.v5.56.bookouttime", ftypes.UINT64, nil, nil, nil, "bookOUTTime")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time_optional = ProtoField.new("Book Out Time Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.bookouttimeoptional", ftypes.UINT64, nil, nil, nil, "bookOUTTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_utc = ProtoField.new("Book In", "euronext.optiq.dropcopygateway.sbe.v5.56.bookin.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookIn")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in = ProtoField.new("Book In", "euronext.optiq.dropcopygateway.sbe.v5.56.bookin", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookIn")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_optional_utc = ProtoField.new("Book In Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.bookinoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookIn")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_optional = ProtoField.new("Book In Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.bookinoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookIn")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_time_utc = ProtoField.new("Book In Time", "euronext.optiq.dropcopygateway.sbe.v5.56.bookintime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookINTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_time = ProtoField.new("Book In Time", "euronext.optiq.dropcopygateway.sbe.v5.56.bookintime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookINTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time_utc = ProtoField.new("Book Out Time", "euronext.optiq.dropcopygateway.sbe.v5.56.bookouttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookOUTTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time = ProtoField.new("Book Out Time", "euronext.optiq.dropcopygateway.sbe.v5.56.bookouttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookOUTTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time_optional_utc = ProtoField.new("Book Out Time Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.bookouttimeoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "bookOUTTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time_optional = ProtoField.new("Book Out Time Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.bookouttimeoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "bookOUTTime")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_state = ProtoField.new("Book State", "euronext.optiq.dropcopygateway.sbe.v5.56.bookstate", ftypes.UINT8, nil, nil, nil, "bookState")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.breached_collar_price = ProtoField.new("Breached Collar Price", "euronext.optiq.dropcopygateway.sbe.v5.56.breachedcollarprice", ftypes.INT64, nil, nil, nil, "breachedCollarPrice")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.buy_revision_flag = ProtoField.new("Buy Revision Flag", "euronext.optiq.dropcopygateway.sbe.v5.56.buyrevisionflag", ftypes.UINT8, nil, nil, nil, "buyRevisionFlag")
@@ -61,7 +66,8 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.client_order_id_optional = P
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.collar_rej_type = ProtoField.new("Collar Rej Type", "euronext.optiq.dropcopygateway.sbe.v5.56.collarrejtype", ftypes.UINT8, nil, nil, nil, "collarRejType")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.commodity_derivative_indicator = ProtoField.new("Commodity Derivative Indicator", "euronext.optiq.dropcopygateway.sbe.v5.56.commodityderivativeindicator", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "CommodityDerivativeIndicator")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.conditional_order = ProtoField.new("Conditional Order", "euronext.optiq.dropcopygateway.sbe.v5.56.conditionalorder", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "ConditionalOrder")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.consume_time = ProtoField.new("Consume Time", "euronext.optiq.dropcopygateway.sbe.v5.56.consumetime", ftypes.UINT64, nil, nil, nil, "consumeTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.consume_time_utc = ProtoField.new("Consume Time", "euronext.optiq.dropcopygateway.sbe.v5.56.consumetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "consumeTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.consume_time = ProtoField.new("Consume Time", "euronext.optiq.dropcopygateway.sbe.v5.56.consumetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "consumeTime")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.contract_symbol_index = ProtoField.new("Contract Symbol Index", "euronext.optiq.dropcopygateway.sbe.v5.56.contractsymbolindex", ftypes.UINT32, nil, nil, nil, "contractSymbolIndex")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.counterpart_firm_id = ProtoField.new("Counterpart Firm Id", "euronext.optiq.dropcopygateway.sbe.v5.56.counterpartfirmid", ftypes.STRING, nil, nil, nil, "counterpartFirmID")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.counterparty_reason_type = ProtoField.new("Counterparty Reason Type", "euronext.optiq.dropcopygateway.sbe.v5.56.counterpartyreasontype", ftypes.UINT8, nil, nil, nil, "counterpartyReasonType")
@@ -236,10 +242,14 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oe_partition_id = ProtoField
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oe_partition_id_optional = ProtoField.new("Oe Partition Id Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.oepartitionidoptional", ftypes.UINT16, nil, nil, nil, "oEPartitionID")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oe_session_id = ProtoField.new("Oe Session Id", "euronext.optiq.dropcopygateway.sbe.v5.56.oesessionid", ftypes.UINT64, nil, nil, nil, "oESessionID")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oe_session_id_optional = ProtoField.new("Oe Session Id Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.oesessionidoptional", ftypes.UINT64, nil, nil, nil, "oESessionID")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member = ProtoField.new("Oegin From Member", "euronext.optiq.dropcopygateway.sbe.v5.56.oeginfrommember", ftypes.UINT64, nil, nil, nil, "oEGINFromMember")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member_optional = ProtoField.new("Oegin From Member Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.oeginfrommemberoptional", ftypes.UINT64, nil, nil, nil, "oEGINFromMember")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me = ProtoField.new("Oegout Time To Me", "euronext.optiq.dropcopygateway.sbe.v5.56.oegouttimetome", ftypes.UINT64, nil, nil, nil, "oEGOUTTimeToME")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me_optional = ProtoField.new("Oegout Time To Me Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.oegouttimetomeoptional", ftypes.UINT64, nil, nil, nil, "oEGOUTTimeToME")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member_utc = ProtoField.new("Oegin From Member", "euronext.optiq.dropcopygateway.sbe.v5.56.oeginfrommember.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGINFromMember")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member = ProtoField.new("Oegin From Member", "euronext.optiq.dropcopygateway.sbe.v5.56.oeginfrommember", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGINFromMember")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member_optional_utc = ProtoField.new("Oegin From Member Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.oeginfrommemberoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGINFromMember")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member_optional = ProtoField.new("Oegin From Member Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.oeginfrommemberoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGINFromMember")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me_utc = ProtoField.new("Oegout Time To Me", "euronext.optiq.dropcopygateway.sbe.v5.56.oegouttimetome.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGOUTTimeToME")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me = ProtoField.new("Oegout Time To Me", "euronext.optiq.dropcopygateway.sbe.v5.56.oegouttimetome", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGOUTTimeToME")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me_optional_utc = ProtoField.new("Oegout Time To Me Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.oegouttimetomeoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "oEGOUTTimeToME")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me_optional = ProtoField.new("Oegout Time To Me Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.oegouttimetomeoptional", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "oEGOUTTimeToME")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.offer_error_code = ProtoField.new("Offer Error Code", "euronext.optiq.dropcopygateway.sbe.v5.56.offererrorcode", ftypes.UINT16, nil, nil, nil, "offerErrorCode")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.offer_leaves_quantity = ProtoField.new("Offer Leaves Quantity", "euronext.optiq.dropcopygateway.sbe.v5.56.offerleavesquantity", ftypes.UINT64, nil, nil, nil, "offerLeavesQuantity")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.offer_oe_session_id = ProtoField.new("Offer Oe Session Id", "euronext.optiq.dropcopygateway.sbe.v5.56.offeroesessionid", ftypes.UINT64, nil, nil, nil, "offerOESessionID")
@@ -286,7 +296,8 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.price_limits = ProtoField.ne
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.price_optional = ProtoField.new("Price Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.priceoptional", ftypes.INT64, nil, nil, nil, "price")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.price_type = ProtoField.new("Price Type", "euronext.optiq.dropcopygateway.sbe.v5.56.pricetype", ftypes.UINT8, nil, nil, nil, "priceType")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.principal_code = ProtoField.new("Principal Code", "euronext.optiq.dropcopygateway.sbe.v5.56.principalcode", ftypes.STRING, nil, nil, nil, "principalCode")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.produce_time = ProtoField.new("Produce Time", "euronext.optiq.dropcopygateway.sbe.v5.56.producetime", ftypes.UINT64, nil, nil, nil, "produceTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.produce_time_utc = ProtoField.new("Produce Time", "euronext.optiq.dropcopygateway.sbe.v5.56.producetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "produceTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.produce_time = ProtoField.new("Produce Time", "euronext.optiq.dropcopygateway.sbe.v5.56.producetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "produceTime")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.publication_time = ProtoField.new("Publication Time", "euronext.optiq.dropcopygateway.sbe.v5.56.publicationtime", ftypes.UINT64, nil, nil, nil, "publicationTime")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.quantity = ProtoField.new("Quantity", "euronext.optiq.dropcopygateway.sbe.v5.56.quantity", ftypes.UINT64)
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.quantity_optional = ProtoField.new("Quantity Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.quantityoptional", ftypes.UINT64, nil, nil, nil, "quantity")
@@ -351,7 +362,8 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_bust_notification_shor
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_creation_by_market_operations = ProtoField.new("Trade Creation By Market Operations", "euronext.optiq.dropcopygateway.sbe.v5.56.tradecreationbymarketoperations", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "TradeCreationByMarketOperations")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_qualifier = ProtoField.new("Trade Qualifier", "euronext.optiq.dropcopygateway.sbe.v5.56.tradequalifier", ftypes.STRING, nil, nil, nil, "TradeQualifier_set bit set")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_qualifier_optional = ProtoField.new("Trade Qualifier Optional", "euronext.optiq.dropcopygateway.sbe.v5.56.tradequalifieroptional", ftypes.STRING, nil, nil, nil, "TradeQualifier_set bit set")
-omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_time = ProtoField.new("Trade Time", "euronext.optiq.dropcopygateway.sbe.v5.56.tradetime", ftypes.UINT64, nil, nil, nil, "tradeTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_time_utc = ProtoField.new("Trade Time", "euronext.optiq.dropcopygateway.sbe.v5.56.tradetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "tradeTime")
+omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_time = ProtoField.new("Trade Time", "euronext.optiq.dropcopygateway.sbe.v5.56.tradetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "tradeTime")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_type = ProtoField.new("Trade Type", "euronext.optiq.dropcopygateway.sbe.v5.56.tradetype", ftypes.UINT8, nil, nil, nil, "tradeType")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_unique_identifier = ProtoField.new("Trade Unique Identifier", "euronext.optiq.dropcopygateway.sbe.v5.56.tradeuniqueidentifier", ftypes.STRING, nil, nil, nil, "tradeUniqueIdentifier")
 omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trader_id = ProtoField.new("Trader Id", "euronext.optiq.dropcopygateway.sbe.v5.56.traderid", ftypes.STRING, nil, nil, nil, "traderID")
@@ -1378,19 +1390,20 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_in = {}
 -- Size: Book In
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in.size = 8
 
--- Display: Book In
-euronext_optiq_dropcopygateway_sbe_v5_56.book_in.display = function(value)
-  return "Book In: "..value
-end
-
 -- Dissect: Book In
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.book_in.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.book_in.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1401,24 +1414,27 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_in_optional = {}
 -- Size: Book In Optional
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in_optional.size = 8
 
--- Display: Book In Optional
-euronext_optiq_dropcopygateway_sbe_v5_56.book_in_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Book In Optional: No Value"
-  end
-
-  return "Book In Optional: "..value
-end
-
 -- Dissect: Book In Optional
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.book_in_optional.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.book_in_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_optional, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_optional
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Book In Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1429,19 +1445,20 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_in_time = {}
 -- Size: Book In Time
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in_time.size = 8
 
--- Display: Book In Time
-euronext_optiq_dropcopygateway_sbe_v5_56.book_in_time.display = function(value)
-  return "Book In Time: "..value
-end
-
 -- Dissect: Book In Time
 euronext_optiq_dropcopygateway_sbe_v5_56.book_in_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.book_in_time.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.book_in_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_time, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_time
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_in_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1452,19 +1469,20 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time = {}
 -- Size: Book Out Time
 euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time.size = 8
 
--- Display: Book Out Time
-euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time.display = function(value)
-  return "Book Out Time: "..value
-end
-
 -- Dissect: Book Out Time
 euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1475,24 +1493,27 @@ euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time_optional = {}
 -- Size: Book Out Time Optional
 euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time_optional.size = 8
 
--- Display: Book Out Time Optional
-euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Book Out Time Optional: No Value"
-  end
-
-  return "Book Out Time Optional: "..value
-end
-
 -- Dissect: Book Out Time Optional
 euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time_optional.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.book_out_time_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time_optional, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time_optional
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.book_out_time_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Book Out Time Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1986,19 +2007,20 @@ euronext_optiq_dropcopygateway_sbe_v5_56.consume_time = {}
 -- Size: Consume Time
 euronext_optiq_dropcopygateway_sbe_v5_56.consume_time.size = 8
 
--- Display: Consume Time
-euronext_optiq_dropcopygateway_sbe_v5_56.consume_time.display = function(value)
-  return "Consume Time: "..value
-end
-
 -- Dissect: Consume Time
 euronext_optiq_dropcopygateway_sbe_v5_56.consume_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.consume_time.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.consume_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.consume_time, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.consume_time
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.consume_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -4443,19 +4465,20 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member = {}
 -- Size: Oegin From Member
 euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member.size = 8
 
--- Display: Oegin From Member
-euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member.display = function(value)
-  return "Oegin From Member: "..value
-end
-
 -- Dissect: Oegin From Member
 euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -4466,24 +4489,27 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member_optional = {}
 -- Size: Oegin From Member Optional
 euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member_optional.size = 8
 
--- Display: Oegin From Member Optional
-euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Oegin From Member Optional: No Value"
-  end
-
-  return "Oegin From Member Optional: "..value
-end
-
 -- Dissect: Oegin From Member Optional
 euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member_optional.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.oegin_from_member_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member_optional, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member_optional
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegin_from_member_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Oegin From Member Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -4494,19 +4520,20 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me = {}
 -- Size: Oegout Time To Me
 euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me.size = 8
 
--- Display: Oegout Time To Me
-euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me.display = function(value)
-  return "Oegout Time To Me: "..value
-end
-
 -- Dissect: Oegout Time To Me
 euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -4517,24 +4544,27 @@ euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me_optional = {}
 -- Size: Oegout Time To Me Optional
 euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me_optional.size = 8
 
--- Display: Oegout Time To Me Optional
-euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me_optional.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Oegout Time To Me Optional: No Value"
-  end
-
-  return "Oegout Time To Me Optional: "..value
-end
-
 -- Dissect: Oegout Time To Me Optional
 euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me_optional.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.oegout_time_to_me_optional.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me_optional, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me_optional
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.oegout_time_to_me_optional_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Oegout Time To Me Optional: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5864,19 +5894,20 @@ euronext_optiq_dropcopygateway_sbe_v5_56.produce_time = {}
 -- Size: Produce Time
 euronext_optiq_dropcopygateway_sbe_v5_56.produce_time.size = 8
 
--- Display: Produce Time
-euronext_optiq_dropcopygateway_sbe_v5_56.produce_time.display = function(value)
-  return "Produce Time: "..value
-end
-
 -- Dissect: Produce Time
 euronext_optiq_dropcopygateway_sbe_v5_56.produce_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.produce_time.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.produce_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.produce_time, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.produce_time
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.produce_time_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -7114,24 +7145,27 @@ euronext_optiq_dropcopygateway_sbe_v5_56.trade_time = {}
 -- Size: Trade Time
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_time.size = 8
 
--- Display: Trade Time
-euronext_optiq_dropcopygateway_sbe_v5_56.trade_time.display = function(value)
-  -- Check if field has value
-  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    return "Trade Time: No Value"
-  end
-
-  return "Trade Time: "..value
-end
-
 -- Dissect: Trade Time
 euronext_optiq_dropcopygateway_sbe_v5_56.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v5_56.trade_time.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = euronext_optiq_dropcopygateway_sbe_v5_56.trade_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_time, range, value, display)
+  -- A field's absolute time base is fixed when it is declared, so the
+  -- protocol declares one per base and the preference picks between them
+  local field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_time
+  if euronext_optiq_dropcopygateway_sbe_v5_56.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v5_56.fields.trade_time_utc end
+
+  if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
+    -- Null: the field keeps its type, and the line says so instead
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Trade Time: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
