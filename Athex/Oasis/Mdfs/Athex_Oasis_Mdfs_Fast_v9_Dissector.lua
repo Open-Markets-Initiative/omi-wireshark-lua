@@ -593,6 +593,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -1828,12 +1854,12 @@ end
 athex_oasis_mdfs_fast_v9.contract_multiplier = {}
 
 -- Display: Contract Multiplier
-athex_oasis_mdfs_fast_v9.contract_multiplier.display = function(value)
+athex_oasis_mdfs_fast_v9.contract_multiplier.display = function(value, mantissa, exponent)
   if value == nil then
     return "Contract Multiplier: No Value"
   end
 
-  return "Contract Multiplier: "..value
+  return "Contract Multiplier: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Contract Multiplier
@@ -1857,7 +1883,7 @@ athex_oasis_mdfs_fast_v9.contract_multiplier.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.contract_multiplier.display(value)
+  local display = athex_oasis_mdfs_fast_v9.contract_multiplier.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.contract_multiplier, range, 0/0, display)
@@ -1873,12 +1899,12 @@ end
 athex_oasis_mdfs_fast_v9.accrued_interest_amt = {}
 
 -- Display: Accrued Interest Amt
-athex_oasis_mdfs_fast_v9.accrued_interest_amt.display = function(value)
+athex_oasis_mdfs_fast_v9.accrued_interest_amt.display = function(value, mantissa, exponent)
   if value == nil then
     return "Accrued Interest Amt: No Value"
   end
 
-  return "Accrued Interest Amt: "..value
+  return "Accrued Interest Amt: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Accrued Interest Amt
@@ -1902,7 +1928,7 @@ athex_oasis_mdfs_fast_v9.accrued_interest_amt.dissect = function(buffer, offset,
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.accrued_interest_amt.display(value)
+  local display = athex_oasis_mdfs_fast_v9.accrued_interest_amt.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.accrued_interest_amt, range, 0/0, display)
@@ -2014,12 +2040,12 @@ end
 athex_oasis_mdfs_fast_v9.unit_of_measure_qty = {}
 
 -- Display: Unit Of Measure Qty
-athex_oasis_mdfs_fast_v9.unit_of_measure_qty.display = function(value)
+athex_oasis_mdfs_fast_v9.unit_of_measure_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Unit Of Measure Qty: No Value"
   end
 
-  return "Unit Of Measure Qty: "..value
+  return "Unit Of Measure Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Unit Of Measure Qty
@@ -2047,7 +2073,7 @@ athex_oasis_mdfs_fast_v9.unit_of_measure_qty.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.unit_of_measure_qty.display(value)
+  local display = athex_oasis_mdfs_fast_v9.unit_of_measure_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.unit_of_measure_qty, range, 0/0, display)
@@ -2115,12 +2141,12 @@ end
 athex_oasis_mdfs_fast_v9.strike_price = {}
 
 -- Display: Strike Price
-athex_oasis_mdfs_fast_v9.strike_price.display = function(value)
+athex_oasis_mdfs_fast_v9.strike_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Strike Price: No Value"
   end
 
-  return "Strike Price: "..value
+  return "Strike Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Strike Price
@@ -2148,7 +2174,7 @@ athex_oasis_mdfs_fast_v9.strike_price.dissect = function(buffer, offset, packet,
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.strike_price.display(value)
+  local display = athex_oasis_mdfs_fast_v9.strike_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.strike_price, range, 0/0, display)
@@ -2578,12 +2604,12 @@ end
 athex_oasis_mdfs_fast_v9.md_entry_px = {}
 
 -- Display: MD Entry Px
-athex_oasis_mdfs_fast_v9.md_entry_px.display = function(value)
+athex_oasis_mdfs_fast_v9.md_entry_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px
@@ -2611,7 +2637,7 @@ athex_oasis_mdfs_fast_v9.md_entry_px.dissect = function(buffer, offset, packet, 
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.md_entry_px.display(value)
+  local display = athex_oasis_mdfs_fast_v9.md_entry_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.md_entry_px, range, 0/0, display)
@@ -2627,12 +2653,12 @@ end
 athex_oasis_mdfs_fast_v9.md_entry_size = {}
 
 -- Display: MD Entry Size
-athex_oasis_mdfs_fast_v9.md_entry_size.display = function(value)
+athex_oasis_mdfs_fast_v9.md_entry_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Size: No Value"
   end
 
-  return "MD Entry Size: "..value
+  return "MD Entry Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Size
@@ -2660,7 +2686,7 @@ athex_oasis_mdfs_fast_v9.md_entry_size.dissect = function(buffer, offset, packet
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.md_entry_size.display(value)
+  local display = athex_oasis_mdfs_fast_v9.md_entry_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.md_entry_size, range, 0/0, display)
@@ -2842,12 +2868,12 @@ end
 athex_oasis_mdfs_fast_v9.cum_qty = {}
 
 -- Display: Cum Qty
-athex_oasis_mdfs_fast_v9.cum_qty.display = function(value)
+athex_oasis_mdfs_fast_v9.cum_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Cum Qty: No Value"
   end
 
-  return "Cum Qty: "..value
+  return "Cum Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Cum Qty
@@ -2871,7 +2897,7 @@ athex_oasis_mdfs_fast_v9.cum_qty.dissect = function(buffer, offset, packet, pare
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.cum_qty.display(value)
+  local display = athex_oasis_mdfs_fast_v9.cum_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.cum_qty, range, 0/0, display)
@@ -2961,12 +2987,12 @@ end
 athex_oasis_mdfs_fast_v9.athex_condition_volume = {}
 
 -- Display: ATHEX Condition Volume
-athex_oasis_mdfs_fast_v9.athex_condition_volume.display = function(value)
+athex_oasis_mdfs_fast_v9.athex_condition_volume.display = function(value, mantissa, exponent)
   if value == nil then
     return "ATHEX Condition Volume: No Value"
   end
 
-  return "ATHEX Condition Volume: "..value
+  return "ATHEX Condition Volume: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: ATHEX Condition Volume
@@ -2994,7 +3020,7 @@ athex_oasis_mdfs_fast_v9.athex_condition_volume.dissect = function(buffer, offse
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.athex_condition_volume.display(value)
+  local display = athex_oasis_mdfs_fast_v9.athex_condition_volume.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.athex_condition_volume, range, 0/0, display)
@@ -3295,12 +3321,12 @@ end
 athex_oasis_mdfs_fast_v9.athex_total_volume = {}
 
 -- Display: ATHEX Total Volume
-athex_oasis_mdfs_fast_v9.athex_total_volume.display = function(value)
+athex_oasis_mdfs_fast_v9.athex_total_volume.display = function(value, mantissa, exponent)
   if value == nil then
     return "ATHEX Total Volume: No Value"
   end
 
-  return "ATHEX Total Volume: "..value
+  return "ATHEX Total Volume: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: ATHEX Total Volume
@@ -3328,7 +3354,7 @@ athex_oasis_mdfs_fast_v9.athex_total_volume.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.athex_total_volume.display(value)
+  local display = athex_oasis_mdfs_fast_v9.athex_total_volume.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.athex_total_volume, range, 0/0, display)
@@ -3344,12 +3370,12 @@ end
 athex_oasis_mdfs_fast_v9.athex_trade_value = {}
 
 -- Display: ATHEX Trade Value
-athex_oasis_mdfs_fast_v9.athex_trade_value.display = function(value)
+athex_oasis_mdfs_fast_v9.athex_trade_value.display = function(value, mantissa, exponent)
   if value == nil then
     return "ATHEX Trade Value: No Value"
   end
 
-  return "ATHEX Trade Value: "..value
+  return "ATHEX Trade Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: ATHEX Trade Value
@@ -3377,7 +3403,7 @@ athex_oasis_mdfs_fast_v9.athex_trade_value.dissect = function(buffer, offset, pa
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.athex_trade_value.display(value)
+  local display = athex_oasis_mdfs_fast_v9.athex_trade_value.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.athex_trade_value, range, 0/0, display)
@@ -3419,12 +3445,12 @@ end
 athex_oasis_mdfs_fast_v9.low_limit_price = {}
 
 -- Display: Low Limit Price
-athex_oasis_mdfs_fast_v9.low_limit_price.display = function(value)
+athex_oasis_mdfs_fast_v9.low_limit_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Low Limit Price: No Value"
   end
 
-  return "Low Limit Price: "..value
+  return "Low Limit Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Low Limit Price
@@ -3452,7 +3478,7 @@ athex_oasis_mdfs_fast_v9.low_limit_price.dissect = function(buffer, offset, pack
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.low_limit_price.display(value)
+  local display = athex_oasis_mdfs_fast_v9.low_limit_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.low_limit_price, range, 0/0, display)
@@ -3468,12 +3494,12 @@ end
 athex_oasis_mdfs_fast_v9.high_limit_price = {}
 
 -- Display: High Limit Price
-athex_oasis_mdfs_fast_v9.high_limit_price.display = function(value)
+athex_oasis_mdfs_fast_v9.high_limit_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "High Limit Price: No Value"
   end
 
-  return "High Limit Price: "..value
+  return "High Limit Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: High Limit Price
@@ -3501,7 +3527,7 @@ athex_oasis_mdfs_fast_v9.high_limit_price.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.high_limit_price.display(value)
+  local display = athex_oasis_mdfs_fast_v9.high_limit_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.high_limit_price, range, 0/0, display)
@@ -3727,12 +3753,12 @@ end
 athex_oasis_mdfs_fast_v9.athexapa_price_multiplier = {}
 
 -- Display: ATHEXAPA Price Multiplier
-athex_oasis_mdfs_fast_v9.athexapa_price_multiplier.display = function(value)
+athex_oasis_mdfs_fast_v9.athexapa_price_multiplier.display = function(value, mantissa, exponent)
   if value == nil then
     return "ATHEXAPA Price Multiplier: No Value"
   end
 
-  return "ATHEXAPA Price Multiplier: "..value
+  return "ATHEXAPA Price Multiplier: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: ATHEXAPA Price Multiplier
@@ -3760,7 +3786,7 @@ athex_oasis_mdfs_fast_v9.athexapa_price_multiplier.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = athex_oasis_mdfs_fast_v9.athexapa_price_multiplier.display(value)
+  local display = athex_oasis_mdfs_fast_v9.athexapa_price_multiplier.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_athex_oasis_mdfs_fast_v9.fields.athexapa_price_multiplier, range, 0/0, display)

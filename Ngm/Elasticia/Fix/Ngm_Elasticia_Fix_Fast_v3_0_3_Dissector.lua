@@ -767,6 +767,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -2508,12 +2534,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.price = {}
 
 -- Display: Price
-ngm_elasticia_fix_fast_v3_0_3.price.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Price: No Value"
   end
 
-  return "Price: "..value
+  return "Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Price
@@ -2537,7 +2563,7 @@ ngm_elasticia_fix_fast_v3_0_3.price.dissect = function(buffer, offset, packet, p
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.price.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.price, range, 0/0, display)
@@ -2553,12 +2579,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.order_qty_sent = {}
 
 -- Display: Order Qty (Sent)
-ngm_elasticia_fix_fast_v3_0_3.order_qty_sent.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.order_qty_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "Order Qty: No Value"
   end
 
-  return "Order Qty: "..value
+  return "Order Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Order Qty (Sent)
@@ -2582,7 +2608,7 @@ ngm_elasticia_fix_fast_v3_0_3.order_qty_sent.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.order_qty_sent.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.order_qty_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.order_qty, range, 0/0, display)
@@ -2598,12 +2624,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.order_qty_default = {}
 
 -- Display: Order Qty (Default)
-ngm_elasticia_fix_fast_v3_0_3.order_qty_default.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.order_qty_default.display = function(value, mantissa, exponent)
   if value == nil then
     return "Order Qty: No Value"
   end
 
-  return "Order Qty: "..value
+  return "Order Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Order Qty (Default)
@@ -2631,7 +2657,7 @@ ngm_elasticia_fix_fast_v3_0_3.order_qty_default.dissect = function(buffer, offse
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.order_qty_default.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.order_qty_default.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.order_qty, range, 0/0, display)
@@ -2819,12 +2845,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.display_qty = {}
 
 -- Display: Display Qty
-ngm_elasticia_fix_fast_v3_0_3.display_qty.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.display_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Display Qty: No Value"
   end
 
-  return "Display Qty: "..value
+  return "Display Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Display Qty
@@ -2852,7 +2878,7 @@ ngm_elasticia_fix_fast_v3_0_3.display_qty.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.display_qty.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.display_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.display_qty, range, 0/0, display)
@@ -2920,12 +2946,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.refresh_qty = {}
 
 -- Display: Refresh Qty
-ngm_elasticia_fix_fast_v3_0_3.refresh_qty.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.refresh_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Refresh Qty: No Value"
   end
 
-  return "Refresh Qty: "..value
+  return "Refresh Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Refresh Qty
@@ -2953,7 +2979,7 @@ ngm_elasticia_fix_fast_v3_0_3.refresh_qty.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.refresh_qty.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.refresh_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.refresh_qty, range, 0/0, display)
@@ -3651,12 +3677,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.leaves_qty = {}
 
 -- Display: Leaves Qty
-ngm_elasticia_fix_fast_v3_0_3.leaves_qty.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.leaves_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Leaves Qty: No Value"
   end
 
-  return "Leaves Qty: "..value
+  return "Leaves Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Leaves Qty
@@ -3680,7 +3706,7 @@ ngm_elasticia_fix_fast_v3_0_3.leaves_qty.dissect = function(buffer, offset, pack
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.leaves_qty.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.leaves_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.leaves_qty, range, 0/0, display)
@@ -3696,12 +3722,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.cum_qty = {}
 
 -- Display: Cum Qty
-ngm_elasticia_fix_fast_v3_0_3.cum_qty.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.cum_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Cum Qty: No Value"
   end
 
-  return "Cum Qty: "..value
+  return "Cum Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Cum Qty
@@ -3729,7 +3755,7 @@ ngm_elasticia_fix_fast_v3_0_3.cum_qty.dissect = function(buffer, offset, packet,
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.cum_qty.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.cum_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.cum_qty, range, 0/0, display)
@@ -3745,12 +3771,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.avg_px = {}
 
 -- Display: Avg Px
-ngm_elasticia_fix_fast_v3_0_3.avg_px.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.avg_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Avg Px: No Value"
   end
 
-  return "Avg Px: "..value
+  return "Avg Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Avg Px
@@ -3778,7 +3804,7 @@ ngm_elasticia_fix_fast_v3_0_3.avg_px.dissect = function(buffer, offset, packet, 
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.avg_px.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.avg_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.avg_px, range, 0/0, display)
@@ -4126,12 +4152,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.bid_px = {}
 
 -- Display: Bid Px
-ngm_elasticia_fix_fast_v3_0_3.bid_px.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.bid_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Bid Px: No Value"
   end
 
-  return "Bid Px: "..value
+  return "Bid Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Bid Px
@@ -4155,7 +4181,7 @@ ngm_elasticia_fix_fast_v3_0_3.bid_px.dissect = function(buffer, offset, packet, 
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.bid_px.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.bid_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.bid_px, range, 0/0, display)
@@ -4171,12 +4197,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.offer_px = {}
 
 -- Display: Offer Px
-ngm_elasticia_fix_fast_v3_0_3.offer_px.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.offer_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Offer Px: No Value"
   end
 
-  return "Offer Px: "..value
+  return "Offer Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Offer Px
@@ -4200,7 +4226,7 @@ ngm_elasticia_fix_fast_v3_0_3.offer_px.dissect = function(buffer, offset, packet
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.offer_px.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.offer_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.offer_px, range, 0/0, display)
@@ -4216,12 +4242,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.bid_size = {}
 
 -- Display: Bid Size
-ngm_elasticia_fix_fast_v3_0_3.bid_size.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.bid_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "Bid Size: No Value"
   end
 
-  return "Bid Size: "..value
+  return "Bid Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Bid Size
@@ -4245,7 +4271,7 @@ ngm_elasticia_fix_fast_v3_0_3.bid_size.dissect = function(buffer, offset, packet
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.bid_size.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.bid_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.bid_size, range, 0/0, display)
@@ -4261,12 +4287,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.total_bid_size = {}
 
 -- Display: Total Bid Size
-ngm_elasticia_fix_fast_v3_0_3.total_bid_size.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.total_bid_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "Total Bid Size: No Value"
   end
 
-  return "Total Bid Size: "..value
+  return "Total Bid Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Total Bid Size
@@ -4290,7 +4316,7 @@ ngm_elasticia_fix_fast_v3_0_3.total_bid_size.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.total_bid_size.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.total_bid_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.total_bid_size, range, 0/0, display)
@@ -4306,12 +4332,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.offer_size = {}
 
 -- Display: Offer Size
-ngm_elasticia_fix_fast_v3_0_3.offer_size.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.offer_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "Offer Size: No Value"
   end
 
-  return "Offer Size: "..value
+  return "Offer Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Offer Size
@@ -4335,7 +4361,7 @@ ngm_elasticia_fix_fast_v3_0_3.offer_size.dissect = function(buffer, offset, pack
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.offer_size.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.offer_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.offer_size, range, 0/0, display)
@@ -4351,12 +4377,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.total_offer_size = {}
 
 -- Display: Total Offer Size
-ngm_elasticia_fix_fast_v3_0_3.total_offer_size.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.total_offer_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "Total Offer Size: No Value"
   end
 
-  return "Total Offer Size: "..value
+  return "Total Offer Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Total Offer Size
@@ -4380,7 +4406,7 @@ ngm_elasticia_fix_fast_v3_0_3.total_offer_size.dissect = function(buffer, offset
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.total_offer_size.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.total_offer_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.total_offer_size, range, 0/0, display)
@@ -5320,12 +5346,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.last_qty = {}
 
 -- Display: Last Qty
-ngm_elasticia_fix_fast_v3_0_3.last_qty.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.last_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Last Qty: No Value"
   end
 
-  return "Last Qty: "..value
+  return "Last Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Last Qty
@@ -5349,7 +5375,7 @@ ngm_elasticia_fix_fast_v3_0_3.last_qty.dissect = function(buffer, offset, packet
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.last_qty.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.last_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.last_qty, range, 0/0, display)
@@ -5365,12 +5391,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.last_px = {}
 
 -- Display: Last Px
-ngm_elasticia_fix_fast_v3_0_3.last_px.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.last_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Last Px: No Value"
   end
 
-  return "Last Px: "..value
+  return "Last Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Last Px
@@ -5394,7 +5420,7 @@ ngm_elasticia_fix_fast_v3_0_3.last_px.dissect = function(buffer, offset, packet,
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.last_px.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.last_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.last_px, range, 0/0, display)
@@ -5548,12 +5574,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.accrued_interest_amt = {}
 
 -- Display: Accrued Interest Amt
-ngm_elasticia_fix_fast_v3_0_3.accrued_interest_amt.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.accrued_interest_amt.display = function(value, mantissa, exponent)
   if value == nil then
     return "Accrued Interest Amt: No Value"
   end
 
-  return "Accrued Interest Amt: "..value
+  return "Accrued Interest Amt: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Accrued Interest Amt
@@ -5581,7 +5607,7 @@ ngm_elasticia_fix_fast_v3_0_3.accrued_interest_amt.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.accrued_interest_amt.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.accrued_interest_amt.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.accrued_interest_amt, range, 0/0, display)
@@ -5993,12 +6019,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.md_entry_px = {}
 
 -- Display: MD Entry Px
-ngm_elasticia_fix_fast_v3_0_3.md_entry_px.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.md_entry_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px
@@ -6022,7 +6048,7 @@ ngm_elasticia_fix_fast_v3_0_3.md_entry_px.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.md_entry_px.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.md_entry_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.md_entry_px, range, 0/0, display)
@@ -6038,12 +6064,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.md_entry_size = {}
 
 -- Display: MD Entry Size
-ngm_elasticia_fix_fast_v3_0_3.md_entry_size.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.md_entry_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Size: No Value"
   end
 
-  return "MD Entry Size: "..value
+  return "MD Entry Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Size
@@ -6067,7 +6093,7 @@ ngm_elasticia_fix_fast_v3_0_3.md_entry_size.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.md_entry_size.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.md_entry_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.md_entry_size, range, 0/0, display)
@@ -6751,12 +6777,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.min_trade_vol = {}
 
 -- Display: Min Trade Vol
-ngm_elasticia_fix_fast_v3_0_3.min_trade_vol.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.min_trade_vol.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Trade Vol: No Value"
   end
 
-  return "Min Trade Vol: "..value
+  return "Min Trade Vol: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Trade Vol
@@ -6784,7 +6810,7 @@ ngm_elasticia_fix_fast_v3_0_3.min_trade_vol.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.min_trade_vol.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.min_trade_vol.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.min_trade_vol, range, 0/0, display)
@@ -6800,12 +6826,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.round_lot = {}
 
 -- Display: Round Lot
-ngm_elasticia_fix_fast_v3_0_3.round_lot.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.round_lot.display = function(value, mantissa, exponent)
   if value == nil then
     return "Round Lot: No Value"
   end
 
-  return "Round Lot: "..value
+  return "Round Lot: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Round Lot
@@ -6833,7 +6859,7 @@ ngm_elasticia_fix_fast_v3_0_3.round_lot.dissect = function(buffer, offset, packe
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.round_lot.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.round_lot.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.round_lot, range, 0/0, display)
@@ -7027,12 +7053,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.start_tick_price_range = {}
 
 -- Display: Start Tick Price Range
-ngm_elasticia_fix_fast_v3_0_3.start_tick_price_range.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.start_tick_price_range.display = function(value, mantissa, exponent)
   if value == nil then
     return "Start Tick Price Range: No Value"
   end
 
-  return "Start Tick Price Range: "..value
+  return "Start Tick Price Range: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Start Tick Price Range
@@ -7056,7 +7082,7 @@ ngm_elasticia_fix_fast_v3_0_3.start_tick_price_range.dissect = function(buffer, 
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.start_tick_price_range.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.start_tick_price_range.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.start_tick_price_range, range, 0/0, display)
@@ -7072,12 +7098,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.end_tick_price_range = {}
 
 -- Display: End Tick Price Range
-ngm_elasticia_fix_fast_v3_0_3.end_tick_price_range.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.end_tick_price_range.display = function(value, mantissa, exponent)
   if value == nil then
     return "End Tick Price Range: No Value"
   end
 
-  return "End Tick Price Range: "..value
+  return "End Tick Price Range: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: End Tick Price Range
@@ -7101,7 +7127,7 @@ ngm_elasticia_fix_fast_v3_0_3.end_tick_price_range.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.end_tick_price_range.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.end_tick_price_range.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.end_tick_price_range, range, 0/0, display)
@@ -7117,12 +7143,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.tick_increment = {}
 
 -- Display: Tick Increment
-ngm_elasticia_fix_fast_v3_0_3.tick_increment.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.tick_increment.display = function(value, mantissa, exponent)
   if value == nil then
     return "Tick Increment: No Value"
   end
 
-  return "Tick Increment: "..value
+  return "Tick Increment: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Tick Increment
@@ -7146,7 +7172,7 @@ ngm_elasticia_fix_fast_v3_0_3.tick_increment.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.tick_increment.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.tick_increment.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.tick_increment, range, 0/0, display)
@@ -7410,12 +7436,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.min_reserve_order_value = {}
 
 -- Display: Min Reserve Order Value
-ngm_elasticia_fix_fast_v3_0_3.min_reserve_order_value.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.min_reserve_order_value.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Reserve Order Value: No Value"
   end
 
-  return "Min Reserve Order Value: "..value
+  return "Min Reserve Order Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Reserve Order Value
@@ -7443,7 +7469,7 @@ ngm_elasticia_fix_fast_v3_0_3.min_reserve_order_value.dissect = function(buffer,
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.min_reserve_order_value.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.min_reserve_order_value.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.min_reserve_order_value, range, 0/0, display)
@@ -7607,12 +7633,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.large_in_scale_threshold = {}
 
 -- Display: Large In Scale Threshold
-ngm_elasticia_fix_fast_v3_0_3.large_in_scale_threshold.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.large_in_scale_threshold.display = function(value, mantissa, exponent)
   if value == nil then
     return "Large In Scale Threshold: No Value"
   end
 
-  return "Large In Scale Threshold: "..value
+  return "Large In Scale Threshold: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Large In Scale Threshold
@@ -7636,7 +7662,7 @@ ngm_elasticia_fix_fast_v3_0_3.large_in_scale_threshold.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.large_in_scale_threshold.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.large_in_scale_threshold.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.large_in_scale_threshold, range, 0/0, display)
@@ -8376,12 +8402,12 @@ end
 ngm_elasticia_fix_fast_v3_0_3.dividend = {}
 
 -- Display: Dividend
-ngm_elasticia_fix_fast_v3_0_3.dividend.display = function(value)
+ngm_elasticia_fix_fast_v3_0_3.dividend.display = function(value, mantissa, exponent)
   if value == nil then
     return "Dividend: No Value"
   end
 
-  return "Dividend: "..value
+  return "Dividend: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Dividend
@@ -8405,7 +8431,7 @@ ngm_elasticia_fix_fast_v3_0_3.dividend.dissect = function(buffer, offset, packet
 
   local range = buffer(start, offset - start)
 
-  local display = ngm_elasticia_fix_fast_v3_0_3.dividend.display(value)
+  local display = ngm_elasticia_fix_fast_v3_0_3.dividend.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_ngm_elasticia_fix_fast_v3_0_3.fields.dividend, range, 0/0, display)

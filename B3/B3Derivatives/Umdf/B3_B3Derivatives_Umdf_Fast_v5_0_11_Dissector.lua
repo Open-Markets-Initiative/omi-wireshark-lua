@@ -683,6 +683,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -1109,8 +1135,6 @@ b3_b3derivatives_umdf_fast_v5_0_11.data.dissect = function(buffer, offset, packe
   local value = nil
 
   value, offset = read_byte_vector(buffer, offset)
-
-  local range = buffer(start, offset - start)
 
   if value ~= nil then
     parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.data, value)
@@ -2210,12 +2234,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.index_pct = {}
 
 -- Display: Index Pct
-b3_b3derivatives_umdf_fast_v5_0_11.index_pct.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.index_pct.display = function(value, mantissa, exponent)
   if value == nil then
     return "Index Pct: No Value"
   end
 
-  return "Index Pct: "..value
+  return "Index Pct: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Index Pct
@@ -2251,7 +2275,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.index_pct.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.index_pct.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.index_pct.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.index_pct, range, 0/0, display)
@@ -2267,12 +2291,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.index_theoretical_qty = {}
 
 -- Display: Index Theoretical Qty
-b3_b3derivatives_umdf_fast_v5_0_11.index_theoretical_qty.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.index_theoretical_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Index Theoretical Qty: No Value"
   end
 
-  return "Index Theoretical Qty: "..value
+  return "Index Theoretical Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Index Theoretical Qty
@@ -2308,7 +2332,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.index_theoretical_qty.dissect = function(buff
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.index_theoretical_qty.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.index_theoretical_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.index_theoretical_qty, range, 0/0, display)
@@ -2434,12 +2458,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.start_tick_price_range = {}
 
 -- Display: Start Tick Price Range
-b3_b3derivatives_umdf_fast_v5_0_11.start_tick_price_range.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.start_tick_price_range.display = function(value, mantissa, exponent)
   if value == nil then
     return "Start Tick Price Range: No Value"
   end
 
-  return "Start Tick Price Range: "..value
+  return "Start Tick Price Range: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Start Tick Price Range
@@ -2475,7 +2499,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.start_tick_price_range.dissect = function(buf
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.start_tick_price_range.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.start_tick_price_range.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.start_tick_price_range, range, 0/0, display)
@@ -2491,12 +2515,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.end_tick_price_range = {}
 
 -- Display: End Tick Price Range
-b3_b3derivatives_umdf_fast_v5_0_11.end_tick_price_range.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.end_tick_price_range.display = function(value, mantissa, exponent)
   if value == nil then
     return "End Tick Price Range: No Value"
   end
 
-  return "End Tick Price Range: "..value
+  return "End Tick Price Range: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: End Tick Price Range
@@ -2532,7 +2556,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.end_tick_price_range.dissect = function(buffe
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.end_tick_price_range.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.end_tick_price_range.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.end_tick_price_range, range, 0/0, display)
@@ -2548,12 +2572,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.tick_increment = {}
 
 -- Display: Tick Increment
-b3_b3derivatives_umdf_fast_v5_0_11.tick_increment.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.tick_increment.display = function(value, mantissa, exponent)
   if value == nil then
     return "Tick Increment: No Value"
   end
 
-  return "Tick Increment: "..value
+  return "Tick Increment: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Tick Increment
@@ -2589,7 +2613,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.tick_increment.dissect = function(buffer, off
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.tick_increment.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.tick_increment.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.tick_increment, range, 0/0, display)
@@ -2902,12 +2926,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_optional = {}
 
 -- Display: Min Price Increment (Sent)
-b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_optional.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_optional.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment: No Value"
   end
 
-  return "Min Price Increment: "..value
+  return "Min Price Increment: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment (Sent)
@@ -2943,7 +2967,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_optional.dissect = f
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_optional.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_optional.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.min_price_increment, range, 0/0, display)
@@ -2959,12 +2983,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_required = {}
 
 -- Display: Min Price Increment (Sent)
-b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_required.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_required.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment: No Value"
   end
 
-  return "Min Price Increment: "..value
+  return "Min Price Increment: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment (Sent)
@@ -3005,7 +3029,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_required.dissect = f
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_required.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.min_price_increment_sent_required.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.min_price_increment, range, 0/0, display)
@@ -3065,12 +3089,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.price_divisor = {}
 
 -- Display: Price Divisor
-b3_b3derivatives_umdf_fast_v5_0_11.price_divisor.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.price_divisor.display = function(value, mantissa, exponent)
   if value == nil then
     return "Price Divisor: No Value"
   end
 
-  return "Price Divisor: "..value
+  return "Price Divisor: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Price Divisor
@@ -3106,7 +3130,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.price_divisor.dissect = function(buffer, offs
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.price_divisor.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.price_divisor.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.price_divisor, range, 0/0, display)
@@ -3650,12 +3674,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.strike_price = {}
 
 -- Display: Strike Price
-b3_b3derivatives_umdf_fast_v5_0_11.strike_price.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.strike_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Strike Price: No Value"
   end
 
-  return "Strike Price: "..value
+  return "Strike Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Strike Price
@@ -3691,7 +3715,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.strike_price.dissect = function(buffer, offse
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.strike_price.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.strike_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.strike_price, range, 0/0, display)
@@ -3773,12 +3797,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_optional = {}
 
 -- Display: Contract Multiplier (Sent)
-b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_optional.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_optional.display = function(value, mantissa, exponent)
   if value == nil then
     return "Contract Multiplier: No Value"
   end
 
-  return "Contract Multiplier: "..value
+  return "Contract Multiplier: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Contract Multiplier (Sent)
@@ -3814,7 +3838,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_optional.dissect = f
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_optional.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_optional.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.contract_multiplier, range, 0/0, display)
@@ -3830,12 +3854,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_required = {}
 
 -- Display: Contract Multiplier (Sent)
-b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_required.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_required.display = function(value, mantissa, exponent)
   if value == nil then
     return "Contract Multiplier: No Value"
   end
 
-  return "Contract Multiplier: "..value
+  return "Contract Multiplier: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Contract Multiplier (Sent)
@@ -3876,7 +3900,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_required.dissect = f
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_required.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.contract_multiplier_sent_required.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.contract_multiplier, range, 0/0, display)
@@ -5229,12 +5253,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.md_entry_px = {}
 
 -- Display: MD Entry Px
-b3_b3derivatives_umdf_fast_v5_0_11.md_entry_px.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.md_entry_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px
@@ -5268,7 +5292,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.md_entry_px.dissect = function(buffer, offset
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.md_entry_px.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.md_entry_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.md_entry_px, range, 0/0, display)
@@ -5662,12 +5686,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.md_entry_interest_rate = {}
 
 -- Display: MD Entry Interest Rate
-b3_b3derivatives_umdf_fast_v5_0_11.md_entry_interest_rate.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.md_entry_interest_rate.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Interest Rate: No Value"
   end
 
-  return "MD Entry Interest Rate: "..value
+  return "MD Entry Interest Rate: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Interest Rate
@@ -5701,7 +5725,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.md_entry_interest_rate.dissect = function(buf
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.md_entry_interest_rate.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.md_entry_interest_rate.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.md_entry_interest_rate, range, 0/0, display)
@@ -5947,12 +5971,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.net_chg_prev_day = {}
 
 -- Display: Net Chg Prev Day
-b3_b3derivatives_umdf_fast_v5_0_11.net_chg_prev_day.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.net_chg_prev_day.display = function(value, mantissa, exponent)
   if value == nil then
     return "Net Chg Prev Day: No Value"
   end
 
-  return "Net Chg Prev Day: "..value
+  return "Net Chg Prev Day: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Net Chg Prev Day
@@ -5986,7 +6010,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.net_chg_prev_day.dissect = function(buffer, o
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.net_chg_prev_day.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.net_chg_prev_day.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.net_chg_prev_day, range, 0/0, display)
@@ -6543,12 +6567,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.low_limit_price = {}
 
 -- Display: Low Limit Price
-b3_b3derivatives_umdf_fast_v5_0_11.low_limit_price.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.low_limit_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Low Limit Price: No Value"
   end
 
-  return "Low Limit Price: "..value
+  return "Low Limit Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Low Limit Price
@@ -6582,7 +6606,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.low_limit_price.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.low_limit_price.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.low_limit_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.low_limit_price, range, 0/0, display)
@@ -6598,12 +6622,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.high_limit_price = {}
 
 -- Display: High Limit Price
-b3_b3derivatives_umdf_fast_v5_0_11.high_limit_price.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.high_limit_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "High Limit Price: No Value"
   end
 
-  return "High Limit Price: "..value
+  return "High Limit Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: High Limit Price
@@ -6637,7 +6661,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.high_limit_price.dissect = function(buffer, o
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.high_limit_price.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.high_limit_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.high_limit_price, range, 0/0, display)
@@ -6653,12 +6677,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.trading_reference_price = {}
 
 -- Display: Trading Reference Price
-b3_b3derivatives_umdf_fast_v5_0_11.trading_reference_price.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.trading_reference_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Trading Reference Price: No Value"
   end
 
-  return "Trading Reference Price: "..value
+  return "Trading Reference Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Trading Reference Price
@@ -6692,7 +6716,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.trading_reference_price.dissect = function(bu
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.trading_reference_price.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.trading_reference_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.trading_reference_price, range, 0/0, display)
@@ -6834,12 +6858,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.underlying_px = {}
 
 -- Display: Underlying Px
-b3_b3derivatives_umdf_fast_v5_0_11.underlying_px.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.underlying_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Underlying Px: No Value"
   end
 
-  return "Underlying Px: "..value
+  return "Underlying Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Underlying Px
@@ -6873,7 +6897,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.underlying_px.dissect = function(buffer, offs
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.underlying_px.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.underlying_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.underlying_px, range, 0/0, display)
@@ -7051,12 +7075,12 @@ end
 b3_b3derivatives_umdf_fast_v5_0_11.trading_ref_price = {}
 
 -- Display: Trading Ref Price
-b3_b3derivatives_umdf_fast_v5_0_11.trading_ref_price.display = function(value)
+b3_b3derivatives_umdf_fast_v5_0_11.trading_ref_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Trading Ref Price: No Value"
   end
 
-  return "Trading Ref Price: "..value
+  return "Trading Ref Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Trading Ref Price
@@ -7090,7 +7114,7 @@ b3_b3derivatives_umdf_fast_v5_0_11.trading_ref_price.dissect = function(buffer, 
 
   local range = buffer(start, offset - start)
 
-  local display = b3_b3derivatives_umdf_fast_v5_0_11.trading_ref_price.display(value)
+  local display = b3_b3derivatives_umdf_fast_v5_0_11.trading_ref_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_b3_b3derivatives_umdf_fast_v5_0_11.fields.trading_ref_price, range, 0/0, display)

@@ -437,6 +437,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -817,12 +843,12 @@ end
 eurex_t7_underlyingticker_fast_v13_0.md_entry_px = {}
 
 -- Display: MD Entry Px
-eurex_t7_underlyingticker_fast_v13_0.md_entry_px.display = function(value)
+eurex_t7_underlyingticker_fast_v13_0.md_entry_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px
@@ -855,7 +881,7 @@ eurex_t7_underlyingticker_fast_v13_0.md_entry_px.dissect = function(buffer, offs
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_underlyingticker_fast_v13_0.md_entry_px.display(value)
+  local display = eurex_t7_underlyingticker_fast_v13_0.md_entry_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_underlyingticker_fast_v13_0.fields.md_entry_px, range, 0/0, display)
@@ -871,12 +897,12 @@ end
 eurex_t7_underlyingticker_fast_v13_0.md_entry_size = {}
 
 -- Display: MD Entry Size
-eurex_t7_underlyingticker_fast_v13_0.md_entry_size.display = function(value)
+eurex_t7_underlyingticker_fast_v13_0.md_entry_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Size: No Value"
   end
 
-  return "MD Entry Size: "..value
+  return "MD Entry Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Size
@@ -909,7 +935,7 @@ eurex_t7_underlyingticker_fast_v13_0.md_entry_size.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_underlyingticker_fast_v13_0.md_entry_size.display(value)
+  local display = eurex_t7_underlyingticker_fast_v13_0.md_entry_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_underlyingticker_fast_v13_0.fields.md_entry_size, range, 0/0, display)

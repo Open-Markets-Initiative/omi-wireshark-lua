@@ -525,6 +525,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -2177,12 +2203,12 @@ end
 bse_bseindia_mdi_fast_v600_3_750.md_entry_px = {}
 
 -- Display: MD Entry Px
-bse_bseindia_mdi_fast_v600_3_750.md_entry_px.display = function(value)
+bse_bseindia_mdi_fast_v600_3_750.md_entry_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px
@@ -2215,7 +2241,7 @@ bse_bseindia_mdi_fast_v600_3_750.md_entry_px.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = bse_bseindia_mdi_fast_v600_3_750.md_entry_px.display(value)
+  local display = bse_bseindia_mdi_fast_v600_3_750.md_entry_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_bse_bseindia_mdi_fast_v600_3_750.fields.md_entry_px, range, 0/0, display)
@@ -2231,12 +2257,12 @@ end
 bse_bseindia_mdi_fast_v600_3_750.yield = {}
 
 -- Display: Yield
-bse_bseindia_mdi_fast_v600_3_750.yield.display = function(value)
+bse_bseindia_mdi_fast_v600_3_750.yield.display = function(value, mantissa, exponent)
   if value == nil then
     return "Yield: No Value"
   end
 
-  return "Yield: "..value
+  return "Yield: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Yield
@@ -2269,7 +2295,7 @@ bse_bseindia_mdi_fast_v600_3_750.yield.dissect = function(buffer, offset, packet
 
   local range = buffer(start, offset - start)
 
-  local display = bse_bseindia_mdi_fast_v600_3_750.yield.display(value)
+  local display = bse_bseindia_mdi_fast_v600_3_750.yield.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_bse_bseindia_mdi_fast_v600_3_750.fields.yield, range, 0/0, display)
@@ -2285,12 +2311,12 @@ end
 bse_bseindia_mdi_fast_v600_3_750.put_yield = {}
 
 -- Display: Put Yield
-bse_bseindia_mdi_fast_v600_3_750.put_yield.display = function(value)
+bse_bseindia_mdi_fast_v600_3_750.put_yield.display = function(value, mantissa, exponent)
   if value == nil then
     return "Put Yield: No Value"
   end
 
-  return "Put Yield: "..value
+  return "Put Yield: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Put Yield
@@ -2323,7 +2349,7 @@ bse_bseindia_mdi_fast_v600_3_750.put_yield.dissect = function(buffer, offset, pa
 
   local range = buffer(start, offset - start)
 
-  local display = bse_bseindia_mdi_fast_v600_3_750.put_yield.display(value)
+  local display = bse_bseindia_mdi_fast_v600_3_750.put_yield.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_bse_bseindia_mdi_fast_v600_3_750.fields.put_yield, range, 0/0, display)
@@ -2339,12 +2365,12 @@ end
 bse_bseindia_mdi_fast_v600_3_750.call_yield = {}
 
 -- Display: Call Yield
-bse_bseindia_mdi_fast_v600_3_750.call_yield.display = function(value)
+bse_bseindia_mdi_fast_v600_3_750.call_yield.display = function(value, mantissa, exponent)
   if value == nil then
     return "Call Yield: No Value"
   end
 
-  return "Call Yield: "..value
+  return "Call Yield: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Call Yield
@@ -2377,7 +2403,7 @@ bse_bseindia_mdi_fast_v600_3_750.call_yield.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = bse_bseindia_mdi_fast_v600_3_750.call_yield.display(value)
+  local display = bse_bseindia_mdi_fast_v600_3_750.call_yield.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_bse_bseindia_mdi_fast_v600_3_750.fields.call_yield, range, 0/0, display)
@@ -3590,12 +3616,12 @@ end
 bse_bseindia_mdi_fast_v600_3_750.leg_price = {}
 
 -- Display: Leg Price
-bse_bseindia_mdi_fast_v600_3_750.leg_price.display = function(value)
+bse_bseindia_mdi_fast_v600_3_750.leg_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Leg Price: No Value"
   end
 
-  return "Leg Price: "..value
+  return "Leg Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Leg Price
@@ -3619,7 +3645,7 @@ bse_bseindia_mdi_fast_v600_3_750.leg_price.dissect = function(buffer, offset, pa
 
   local range = buffer(start, offset - start)
 
-  local display = bse_bseindia_mdi_fast_v600_3_750.leg_price.display(value)
+  local display = bse_bseindia_mdi_fast_v600_3_750.leg_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_bse_bseindia_mdi_fast_v600_3_750.fields.leg_price, range, 0/0, display)
@@ -3896,12 +3922,12 @@ end
 bse_bseindia_mdi_fast_v600_3_750.gross_trade_amt = {}
 
 -- Display: Gross Trade Amt
-bse_bseindia_mdi_fast_v600_3_750.gross_trade_amt.display = function(value)
+bse_bseindia_mdi_fast_v600_3_750.gross_trade_amt.display = function(value, mantissa, exponent)
   if value == nil then
     return "Gross Trade Amt: No Value"
   end
 
-  return "Gross Trade Amt: "..value
+  return "Gross Trade Amt: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Gross Trade Amt
@@ -3925,7 +3951,7 @@ bse_bseindia_mdi_fast_v600_3_750.gross_trade_amt.dissect = function(buffer, offs
 
   local range = buffer(start, offset - start)
 
-  local display = bse_bseindia_mdi_fast_v600_3_750.gross_trade_amt.display(value)
+  local display = bse_bseindia_mdi_fast_v600_3_750.gross_trade_amt.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_bse_bseindia_mdi_fast_v600_3_750.fields.gross_trade_amt, range, 0/0, display)

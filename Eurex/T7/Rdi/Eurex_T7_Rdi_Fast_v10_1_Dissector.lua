@@ -716,6 +716,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -2064,12 +2090,12 @@ end
 eurex_t7_rdi_fast_v10_1.underlying_prev_close_px = {}
 
 -- Display: Underlying Prev Close Px
-eurex_t7_rdi_fast_v10_1.underlying_prev_close_px.display = function(value)
+eurex_t7_rdi_fast_v10_1.underlying_prev_close_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Underlying Prev Close Px: No Value"
   end
 
-  return "Underlying Prev Close Px: "..value
+  return "Underlying Prev Close Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Underlying Prev Close Px
@@ -2102,7 +2128,7 @@ eurex_t7_rdi_fast_v10_1.underlying_prev_close_px.dissect = function(buffer, offs
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.underlying_prev_close_px.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.underlying_prev_close_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.underlying_prev_close_px, range, 0/0, display)
@@ -2467,12 +2493,12 @@ end
 eurex_t7_rdi_fast_v10_1.start_tick_price_range = {}
 
 -- Display: Start Tick Price Range
-eurex_t7_rdi_fast_v10_1.start_tick_price_range.display = function(value)
+eurex_t7_rdi_fast_v10_1.start_tick_price_range.display = function(value, mantissa, exponent)
   if value == nil then
     return "Start Tick Price Range: No Value"
   end
 
-  return "Start Tick Price Range: "..value
+  return "Start Tick Price Range: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Start Tick Price Range
@@ -2505,7 +2531,7 @@ eurex_t7_rdi_fast_v10_1.start_tick_price_range.dissect = function(buffer, offset
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.start_tick_price_range.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.start_tick_price_range.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.start_tick_price_range, range, 0/0, display)
@@ -2521,12 +2547,12 @@ end
 eurex_t7_rdi_fast_v10_1.end_tick_price_range = {}
 
 -- Display: End Tick Price Range
-eurex_t7_rdi_fast_v10_1.end_tick_price_range.display = function(value)
+eurex_t7_rdi_fast_v10_1.end_tick_price_range.display = function(value, mantissa, exponent)
   if value == nil then
     return "End Tick Price Range: No Value"
   end
 
-  return "End Tick Price Range: "..value
+  return "End Tick Price Range: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: End Tick Price Range
@@ -2559,7 +2585,7 @@ eurex_t7_rdi_fast_v10_1.end_tick_price_range.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.end_tick_price_range.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.end_tick_price_range.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.end_tick_price_range, range, 0/0, display)
@@ -2575,12 +2601,12 @@ end
 eurex_t7_rdi_fast_v10_1.tick_increment = {}
 
 -- Display: Tick Increment
-eurex_t7_rdi_fast_v10_1.tick_increment.display = function(value)
+eurex_t7_rdi_fast_v10_1.tick_increment.display = function(value, mantissa, exponent)
   if value == nil then
     return "Tick Increment: No Value"
   end
 
-  return "Tick Increment: "..value
+  return "Tick Increment: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Tick Increment
@@ -2613,7 +2639,7 @@ eurex_t7_rdi_fast_v10_1.tick_increment.dissect = function(buffer, offset, packet
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.tick_increment.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.tick_increment.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.tick_increment, range, 0/0, display)
@@ -2969,12 +2995,12 @@ end
 eurex_t7_rdi_fast_v10_1.start_price_range = {}
 
 -- Display: Start Price Range
-eurex_t7_rdi_fast_v10_1.start_price_range.display = function(value)
+eurex_t7_rdi_fast_v10_1.start_price_range.display = function(value, mantissa, exponent)
   if value == nil then
     return "Start Price Range: No Value"
   end
 
-  return "Start Price Range: "..value
+  return "Start Price Range: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Start Price Range
@@ -3002,7 +3028,7 @@ eurex_t7_rdi_fast_v10_1.start_price_range.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.start_price_range.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.start_price_range.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.start_price_range, range, 0/0, display)
@@ -3018,12 +3044,12 @@ end
 eurex_t7_rdi_fast_v10_1.end_price_range = {}
 
 -- Display: End Price Range
-eurex_t7_rdi_fast_v10_1.end_price_range.display = function(value)
+eurex_t7_rdi_fast_v10_1.end_price_range.display = function(value, mantissa, exponent)
   if value == nil then
     return "End Price Range: No Value"
   end
 
-  return "End Price Range: "..value
+  return "End Price Range: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: End Price Range
@@ -3054,7 +3080,7 @@ eurex_t7_rdi_fast_v10_1.end_price_range.dissect = function(buffer, offset, packe
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.end_price_range.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.end_price_range.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.end_price_range, range, 0/0, display)
@@ -3070,12 +3096,12 @@ end
 eurex_t7_rdi_fast_v10_1.price_range_value = {}
 
 -- Display: Price Range Value
-eurex_t7_rdi_fast_v10_1.price_range_value.display = function(value)
+eurex_t7_rdi_fast_v10_1.price_range_value.display = function(value, mantissa, exponent)
   if value == nil then
     return "Price Range Value: No Value"
   end
 
-  return "Price Range Value: "..value
+  return "Price Range Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Price Range Value
@@ -3106,7 +3132,7 @@ eurex_t7_rdi_fast_v10_1.price_range_value.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.price_range_value.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.price_range_value.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.price_range_value, range, 0/0, display)
@@ -3122,12 +3148,12 @@ end
 eurex_t7_rdi_fast_v10_1.price_range_percentage = {}
 
 -- Display: Price Range Percentage
-eurex_t7_rdi_fast_v10_1.price_range_percentage.display = function(value)
+eurex_t7_rdi_fast_v10_1.price_range_percentage.display = function(value, mantissa, exponent)
   if value == nil then
     return "Price Range Percentage: No Value"
   end
 
-  return "Price Range Percentage: "..value
+  return "Price Range Percentage: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Price Range Percentage
@@ -3158,7 +3184,7 @@ eurex_t7_rdi_fast_v10_1.price_range_percentage.dissect = function(buffer, offset
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.price_range_percentage.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.price_range_percentage.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.price_range_percentage, range, 0/0, display)
@@ -3262,12 +3288,12 @@ end
 eurex_t7_rdi_fast_v10_1.fast_market_percentage = {}
 
 -- Display: Fast Market Percentage
-eurex_t7_rdi_fast_v10_1.fast_market_percentage.display = function(value)
+eurex_t7_rdi_fast_v10_1.fast_market_percentage.display = function(value, mantissa, exponent)
   if value == nil then
     return "Fast Market Percentage: No Value"
   end
 
-  return "Fast Market Percentage: "..value
+  return "Fast Market Percentage: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Fast Market Percentage
@@ -3298,7 +3324,7 @@ eurex_t7_rdi_fast_v10_1.fast_market_percentage.dissect = function(buffer, offset
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.fast_market_percentage.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.fast_market_percentage.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.fast_market_percentage, range, 0/0, display)
@@ -3408,12 +3434,12 @@ end
 eurex_t7_rdi_fast_v10_1.min_bid_size = {}
 
 -- Display: Min Bid Size
-eurex_t7_rdi_fast_v10_1.min_bid_size.display = function(value)
+eurex_t7_rdi_fast_v10_1.min_bid_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Bid Size: No Value"
   end
 
-  return "Min Bid Size: "..value
+  return "Min Bid Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Bid Size
@@ -3444,7 +3470,7 @@ eurex_t7_rdi_fast_v10_1.min_bid_size.dissect = function(buffer, offset, packet, 
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.min_bid_size.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.min_bid_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.min_bid_size, range, 0/0, display)
@@ -3460,12 +3486,12 @@ end
 eurex_t7_rdi_fast_v10_1.min_offer_size = {}
 
 -- Display: Min Offer Size
-eurex_t7_rdi_fast_v10_1.min_offer_size.display = function(value)
+eurex_t7_rdi_fast_v10_1.min_offer_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Offer Size: No Value"
   end
 
-  return "Min Offer Size: "..value
+  return "Min Offer Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Offer Size
@@ -3496,7 +3522,7 @@ eurex_t7_rdi_fast_v10_1.min_offer_size.dissect = function(buffer, offset, packet
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.min_offer_size.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.min_offer_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.min_offer_size, range, 0/0, display)
@@ -3715,12 +3741,12 @@ end
 eurex_t7_rdi_fast_v10_1.round_lot = {}
 
 -- Display: Round Lot
-eurex_t7_rdi_fast_v10_1.round_lot.display = function(value)
+eurex_t7_rdi_fast_v10_1.round_lot.display = function(value, mantissa, exponent)
   if value == nil then
     return "Round Lot: No Value"
   end
 
-  return "Round Lot: "..value
+  return "Round Lot: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Round Lot
@@ -3751,7 +3777,7 @@ eurex_t7_rdi_fast_v10_1.round_lot.dissect = function(buffer, offset, packet, par
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.round_lot.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.round_lot.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.round_lot, range, 0/0, display)
@@ -5875,12 +5901,12 @@ end
 eurex_t7_rdi_fast_v10_1.strike_price = {}
 
 -- Display: Strike Price
-eurex_t7_rdi_fast_v10_1.strike_price.display = function(value)
+eurex_t7_rdi_fast_v10_1.strike_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Strike Price: No Value"
   end
 
-  return "Strike Price: "..value
+  return "Strike Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Strike Price
@@ -5911,7 +5937,7 @@ eurex_t7_rdi_fast_v10_1.strike_price.dissect = function(buffer, offset, packet, 
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.strike_price.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.strike_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.strike_price, range, 0/0, display)
@@ -5955,12 +5981,12 @@ end
 eurex_t7_rdi_fast_v10_1.contract_multiplier = {}
 
 -- Display: Contract Multiplier
-eurex_t7_rdi_fast_v10_1.contract_multiplier.display = function(value)
+eurex_t7_rdi_fast_v10_1.contract_multiplier.display = function(value, mantissa, exponent)
   if value == nil then
     return "Contract Multiplier: No Value"
   end
 
-  return "Contract Multiplier: "..value
+  return "Contract Multiplier: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Contract Multiplier
@@ -5991,7 +6017,7 @@ eurex_t7_rdi_fast_v10_1.contract_multiplier.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.contract_multiplier.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.contract_multiplier.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.contract_multiplier, range, 0/0, display)
@@ -6125,12 +6151,12 @@ end
 eurex_t7_rdi_fast_v10_1.orig_strike_price = {}
 
 -- Display: Orig Strike Price
-eurex_t7_rdi_fast_v10_1.orig_strike_price.display = function(value)
+eurex_t7_rdi_fast_v10_1.orig_strike_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Orig Strike Price: No Value"
   end
 
-  return "Orig Strike Price: "..value
+  return "Orig Strike Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Orig Strike Price
@@ -6161,7 +6187,7 @@ eurex_t7_rdi_fast_v10_1.orig_strike_price.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.orig_strike_price.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.orig_strike_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.orig_strike_price, range, 0/0, display)
@@ -6402,12 +6428,12 @@ end
 eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_optional = {}
 
 -- Display: Prior Settl Price (Copy)
-eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_optional.display = function(value)
+eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_optional.display = function(value, mantissa, exponent)
   if value == nil then
     return "Prior Settl Price: No Value"
   end
 
-  return "Prior Settl Price: "..value
+  return "Prior Settl Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Prior Settl Price (Copy)
@@ -6438,7 +6464,7 @@ eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_optional.dissect = function(buffe
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_optional.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_optional.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.prior_settl_price, range, 0/0, display)
@@ -6454,12 +6480,12 @@ end
 eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_required = {}
 
 -- Display: Prior Settl Price (Copy)
-eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_required.display = function(value)
+eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_required.display = function(value, mantissa, exponent)
   if value == nil then
     return "Prior Settl Price: No Value"
   end
 
-  return "Prior Settl Price: "..value
+  return "Prior Settl Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Prior Settl Price (Copy)
@@ -6490,7 +6516,7 @@ eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_required.dissect = function(buffe
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_required.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.prior_settl_price_copy_required.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.prior_settl_price, range, 0/0, display)
@@ -6787,12 +6813,12 @@ end
 eurex_t7_rdi_fast_v10_1.leg_price = {}
 
 -- Display: Leg Price
-eurex_t7_rdi_fast_v10_1.leg_price.display = function(value)
+eurex_t7_rdi_fast_v10_1.leg_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Leg Price: No Value"
   end
 
-  return "Leg Price: "..value
+  return "Leg Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Leg Price
@@ -6823,7 +6849,7 @@ eurex_t7_rdi_fast_v10_1.leg_price.dissect = function(buffer, offset, packet, par
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.leg_price.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.leg_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.leg_price, range, 0/0, display)
@@ -7231,12 +7257,12 @@ end
 eurex_t7_rdi_fast_v10_1.min_trade_vol = {}
 
 -- Display: Min Trade Vol
-eurex_t7_rdi_fast_v10_1.min_trade_vol.display = function(value)
+eurex_t7_rdi_fast_v10_1.min_trade_vol.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Trade Vol: No Value"
   end
 
-  return "Min Trade Vol: "..value
+  return "Min Trade Vol: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Trade Vol
@@ -7267,7 +7293,7 @@ eurex_t7_rdi_fast_v10_1.min_trade_vol.dissect = function(buffer, offset, packet,
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.min_trade_vol.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.min_trade_vol.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.min_trade_vol, range, 0/0, display)
@@ -7588,12 +7614,12 @@ end
 eurex_t7_rdi_fast_v10_1.coupon_rate = {}
 
 -- Display: Coupon Rate
-eurex_t7_rdi_fast_v10_1.coupon_rate.display = function(value)
+eurex_t7_rdi_fast_v10_1.coupon_rate.display = function(value, mantissa, exponent)
   if value == nil then
     return "Coupon Rate: No Value"
   end
 
-  return "Coupon Rate: "..value
+  return "Coupon Rate: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Coupon Rate
@@ -7624,7 +7650,7 @@ eurex_t7_rdi_fast_v10_1.coupon_rate.dissect = function(buffer, offset, packet, p
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.coupon_rate.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.coupon_rate.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.coupon_rate, range, 0/0, display)
@@ -8473,12 +8499,12 @@ end
 eurex_t7_rdi_fast_v10_1.min_price_increment = {}
 
 -- Display: Min Price Increment
-eurex_t7_rdi_fast_v10_1.min_price_increment.display = function(value)
+eurex_t7_rdi_fast_v10_1.min_price_increment.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment: No Value"
   end
 
-  return "Min Price Increment: "..value
+  return "Min Price Increment: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment
@@ -8509,7 +8535,7 @@ eurex_t7_rdi_fast_v10_1.min_price_increment.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.min_price_increment.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.min_price_increment.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.min_price_increment, range, 0/0, display)
@@ -8525,12 +8551,12 @@ end
 eurex_t7_rdi_fast_v10_1.min_price_increment_clearing = {}
 
 -- Display: Min Price Increment Clearing
-eurex_t7_rdi_fast_v10_1.min_price_increment_clearing.display = function(value)
+eurex_t7_rdi_fast_v10_1.min_price_increment_clearing.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment Clearing: No Value"
   end
 
-  return "Min Price Increment Clearing: "..value
+  return "Min Price Increment Clearing: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment Clearing
@@ -8561,7 +8587,7 @@ eurex_t7_rdi_fast_v10_1.min_price_increment_clearing.dissect = function(buffer, 
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.min_price_increment_clearing.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.min_price_increment_clearing.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.min_price_increment_clearing, range, 0/0, display)
@@ -8577,12 +8603,12 @@ end
 eurex_t7_rdi_fast_v10_1.min_price_increment_amount = {}
 
 -- Display: Min Price Increment Amount
-eurex_t7_rdi_fast_v10_1.min_price_increment_amount.display = function(value)
+eurex_t7_rdi_fast_v10_1.min_price_increment_amount.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment Amount: No Value"
   end
 
-  return "Min Price Increment Amount: "..value
+  return "Min Price Increment Amount: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment Amount
@@ -8613,7 +8639,7 @@ eurex_t7_rdi_fast_v10_1.min_price_increment_amount.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.min_price_increment_amount.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.min_price_increment_amount.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.min_price_increment_amount, range, 0/0, display)
@@ -9247,12 +9273,12 @@ end
 eurex_t7_rdi_fast_v10_1.clearing_price_offset = {}
 
 -- Display: Clearing Price Offset
-eurex_t7_rdi_fast_v10_1.clearing_price_offset.display = function(value)
+eurex_t7_rdi_fast_v10_1.clearing_price_offset.display = function(value, mantissa, exponent)
   if value == nil then
     return "Clearing Price Offset: No Value"
   end
 
-  return "Clearing Price Offset: "..value
+  return "Clearing Price Offset: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Clearing Price Offset
@@ -9283,7 +9309,7 @@ eurex_t7_rdi_fast_v10_1.clearing_price_offset.dissect = function(buffer, offset,
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.clearing_price_offset.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.clearing_price_offset.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.clearing_price_offset, range, 0/0, display)
@@ -9411,12 +9437,12 @@ end
 eurex_t7_rdi_fast_v10_1.standard_variance = {}
 
 -- Display: Standard Variance
-eurex_t7_rdi_fast_v10_1.standard_variance.display = function(value)
+eurex_t7_rdi_fast_v10_1.standard_variance.display = function(value, mantissa, exponent)
   if value == nil then
     return "Standard Variance: No Value"
   end
 
-  return "Standard Variance: "..value
+  return "Standard Variance: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Standard Variance
@@ -9447,7 +9473,7 @@ eurex_t7_rdi_fast_v10_1.standard_variance.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.standard_variance.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.standard_variance.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.standard_variance, range, 0/0, display)
@@ -9463,12 +9489,12 @@ end
 eurex_t7_rdi_fast_v10_1.related_close_price = {}
 
 -- Display: Related Close Price
-eurex_t7_rdi_fast_v10_1.related_close_price.display = function(value)
+eurex_t7_rdi_fast_v10_1.related_close_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Related Close Price: No Value"
   end
 
-  return "Related Close Price: "..value
+  return "Related Close Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Related Close Price
@@ -9499,7 +9525,7 @@ eurex_t7_rdi_fast_v10_1.related_close_price.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.related_close_price.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.related_close_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.related_close_price, range, 0/0, display)
@@ -9515,12 +9541,12 @@ end
 eurex_t7_rdi_fast_v10_1.realized_variance = {}
 
 -- Display: Realized Variance
-eurex_t7_rdi_fast_v10_1.realized_variance.display = function(value)
+eurex_t7_rdi_fast_v10_1.realized_variance.display = function(value, mantissa, exponent)
   if value == nil then
     return "Realized Variance: No Value"
   end
 
-  return "Realized Variance: "..value
+  return "Realized Variance: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Realized Variance
@@ -9551,7 +9577,7 @@ eurex_t7_rdi_fast_v10_1.realized_variance.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.realized_variance.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.realized_variance.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.realized_variance, range, 0/0, display)
@@ -9567,12 +9593,12 @@ end
 eurex_t7_rdi_fast_v10_1.volatility = {}
 
 -- Display: Volatility
-eurex_t7_rdi_fast_v10_1.volatility.display = function(value)
+eurex_t7_rdi_fast_v10_1.volatility.display = function(value, mantissa, exponent)
   if value == nil then
     return "Volatility: No Value"
   end
 
-  return "Volatility: "..value
+  return "Volatility: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Volatility
@@ -9603,7 +9629,7 @@ eurex_t7_rdi_fast_v10_1.volatility.dissect = function(buffer, offset, packet, pa
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.volatility.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.volatility.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.volatility, range, 0/0, display)
@@ -9619,12 +9645,12 @@ end
 eurex_t7_rdi_fast_v10_1.clearing_settl_price = {}
 
 -- Display: Clearing Settl Price
-eurex_t7_rdi_fast_v10_1.clearing_settl_price.display = function(value)
+eurex_t7_rdi_fast_v10_1.clearing_settl_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Clearing Settl Price: No Value"
   end
 
-  return "Clearing Settl Price: "..value
+  return "Clearing Settl Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Clearing Settl Price
@@ -9655,7 +9681,7 @@ eurex_t7_rdi_fast_v10_1.clearing_settl_price.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.clearing_settl_price.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.clearing_settl_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.clearing_settl_price, range, 0/0, display)
@@ -9715,12 +9741,12 @@ end
 eurex_t7_rdi_fast_v10_1.settl_price = {}
 
 -- Display: Settl Price
-eurex_t7_rdi_fast_v10_1.settl_price.display = function(value)
+eurex_t7_rdi_fast_v10_1.settl_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Settl Price: No Value"
   end
 
-  return "Settl Price: "..value
+  return "Settl Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Settl Price
@@ -9751,7 +9777,7 @@ eurex_t7_rdi_fast_v10_1.settl_price.dissect = function(buffer, offset, packet, p
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.settl_price.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.settl_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.settl_price, range, 0/0, display)
@@ -9823,12 +9849,12 @@ end
 eurex_t7_rdi_fast_v10_1.overnight_interest_rate = {}
 
 -- Display: Overnight Interest Rate
-eurex_t7_rdi_fast_v10_1.overnight_interest_rate.display = function(value)
+eurex_t7_rdi_fast_v10_1.overnight_interest_rate.display = function(value, mantissa, exponent)
   if value == nil then
     return "Overnight Interest Rate: No Value"
   end
 
-  return "Overnight Interest Rate: "..value
+  return "Overnight Interest Rate: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Overnight Interest Rate
@@ -9859,7 +9885,7 @@ eurex_t7_rdi_fast_v10_1.overnight_interest_rate.dissect = function(buffer, offse
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.overnight_interest_rate.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.overnight_interest_rate.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.overnight_interest_rate, range, 0/0, display)
@@ -9875,12 +9901,12 @@ end
 eurex_t7_rdi_fast_v10_1.current_payment_parameter = {}
 
 -- Display: Current Payment Parameter
-eurex_t7_rdi_fast_v10_1.current_payment_parameter.display = function(value)
+eurex_t7_rdi_fast_v10_1.current_payment_parameter.display = function(value, mantissa, exponent)
   if value == nil then
     return "Current Payment Parameter: No Value"
   end
 
-  return "Current Payment Parameter: "..value
+  return "Current Payment Parameter: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Current Payment Parameter
@@ -9911,7 +9937,7 @@ eurex_t7_rdi_fast_v10_1.current_payment_parameter.dissect = function(buffer, off
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.current_payment_parameter.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.current_payment_parameter.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.current_payment_parameter, range, 0/0, display)
@@ -9927,12 +9953,12 @@ end
 eurex_t7_rdi_fast_v10_1.accrued_payment_parameter = {}
 
 -- Display: Accrued Payment Parameter
-eurex_t7_rdi_fast_v10_1.accrued_payment_parameter.display = function(value)
+eurex_t7_rdi_fast_v10_1.accrued_payment_parameter.display = function(value, mantissa, exponent)
   if value == nil then
     return "Accrued Payment Parameter: No Value"
   end
 
-  return "Accrued Payment Parameter: "..value
+  return "Accrued Payment Parameter: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Accrued Payment Parameter
@@ -9963,7 +9989,7 @@ eurex_t7_rdi_fast_v10_1.accrued_payment_parameter.dissect = function(buffer, off
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.accrued_payment_parameter.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.accrued_payment_parameter.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.accrued_payment_parameter, range, 0/0, display)
@@ -9979,12 +10005,12 @@ end
 eurex_t7_rdi_fast_v10_1.related_index_value = {}
 
 -- Display: Related Index Value
-eurex_t7_rdi_fast_v10_1.related_index_value.display = function(value)
+eurex_t7_rdi_fast_v10_1.related_index_value.display = function(value, mantissa, exponent)
   if value == nil then
     return "Related Index Value: No Value"
   end
 
-  return "Related Index Value: "..value
+  return "Related Index Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Related Index Value
@@ -10015,7 +10041,7 @@ eurex_t7_rdi_fast_v10_1.related_index_value.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.related_index_value.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.related_index_value.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.related_index_value, range, 0/0, display)
@@ -10031,12 +10057,12 @@ end
 eurex_t7_rdi_fast_v10_1.current_collection_parameter = {}
 
 -- Display: Current Collection Parameter
-eurex_t7_rdi_fast_v10_1.current_collection_parameter.display = function(value)
+eurex_t7_rdi_fast_v10_1.current_collection_parameter.display = function(value, mantissa, exponent)
   if value == nil then
     return "Current Collection Parameter: No Value"
   end
 
-  return "Current Collection Parameter: "..value
+  return "Current Collection Parameter: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Current Collection Parameter
@@ -10067,7 +10093,7 @@ eurex_t7_rdi_fast_v10_1.current_collection_parameter.dissect = function(buffer, 
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.current_collection_parameter.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.current_collection_parameter.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.current_collection_parameter, range, 0/0, display)
@@ -10083,12 +10109,12 @@ end
 eurex_t7_rdi_fast_v10_1.accrued_collection_parameter = {}
 
 -- Display: Accrued Collection Parameter
-eurex_t7_rdi_fast_v10_1.accrued_collection_parameter.display = function(value)
+eurex_t7_rdi_fast_v10_1.accrued_collection_parameter.display = function(value, mantissa, exponent)
   if value == nil then
     return "Accrued Collection Parameter: No Value"
   end
 
-  return "Accrued Collection Parameter: "..value
+  return "Accrued Collection Parameter: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Accrued Collection Parameter
@@ -10119,7 +10145,7 @@ eurex_t7_rdi_fast_v10_1.accrued_collection_parameter.dissect = function(buffer, 
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_rdi_fast_v10_1.accrued_collection_parameter.display(value)
+  local display = eurex_t7_rdi_fast_v10_1.accrued_collection_parameter.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_rdi_fast_v10_1.fields.accrued_collection_parameter, range, 0/0, display)
