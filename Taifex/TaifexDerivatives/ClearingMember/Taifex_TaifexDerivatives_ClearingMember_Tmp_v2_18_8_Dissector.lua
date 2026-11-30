@@ -18,6 +18,7 @@ local taifex_taifexderivatives_clearingmember_tmp_v2_18_8 = {}
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.ap_code = ProtoField.new("Ap Code", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.apcode", ftypes.UINT8, nil, nil, nil, "Application system code, naming the line the session joins.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.append_no = ProtoField.new("Append No", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.appendno", ftypes.UINT16, nil, nil, nil, "Appended check value, a three-digit random number the futures commission merchant is asked to include in its logon message for the calculation of KEY-VALUE.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.before_qty = ProtoField.new("Before Qty", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.beforeqty", ftypes.UINT16, nil, nil, nil, "Remaining order quantity before match.")
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.both_leg_pxs = ProtoField.new("Both Leg Pxs", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.bothlegpxs", ftypes.INT32, nil, nil, nil, "Execution price for both legs.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.both_leg_qtys = ProtoField.new("Both Leg Qtys", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.bothlegqtys", ftypes.UINT16, nil, nil, nil, "Quantity executed for both legs.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.both_leg_sides = ProtoField.new("Both Leg Sides", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.bothlegsides", ftypes.UINT8, nil, nil, nil, "Buy/sell code for both legs, where 0 in the first element means a single order.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.cancel_order_sec = ProtoField.new("Cancel Order Sec", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.cancelordersec", ftypes.UINT8, nil, nil, nil, "Reject order second on an order line, and the reply data per second in units of 100 on a TMPCM or TMPDC session.")
@@ -41,10 +42,10 @@ omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.key_value = Proto
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.last_px = ProtoField.new("Last Px", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.lastpx", ftypes.INT32, nil, nil, nil, "Last execution price, which is the last execution price for an execution report and 0 for a cancel, decrease or modify price order.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.last_qty = ProtoField.new("Last Qty", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.lastqty", ftypes.UINT16, nil, nil, nil, "Last quantity executed, which is the last execution quantity for an execution report and 0 for a cancel, decrease or modify price order.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leaves_qty = ProtoField.new("Leaves Qty", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.leavesqty", ftypes.UINT16, nil, nil, nil, "Remaining quantity.")
-omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_entry_num = ProtoField.new("Leg Entry Num", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legentrynum", ftypes.STRING, nil, nil, nil, "One leg of a multi leg FLEX order whose product is named by a numeric product serial number")
-omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_entry_txt = ProtoField.new("Leg Entry Txt", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legentrytxt", ftypes.STRING, nil, nil, nil, "One leg of a multi leg FLEX order whose product is named by a textual product symbol")
-omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_px = ProtoField.new("Leg Px", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legpx", ftypes.INT32, nil, nil, nil, "Execution price for both legs.")
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_px = ProtoField.new("Leg Px", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legpx", ftypes.INT32, nil, nil, nil, "Execution price for one leg, referring to Order Price.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_qty = ProtoField.new("Leg Qty", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legqty", ftypes.UINT16, nil, nil, nil, "Quantity for one leg.")
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_report_num = ProtoField.new("Leg Report Num", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legreportnum", ftypes.STRING, nil, nil, nil, "One leg of a multi leg FLEX order status report whose product is named by a numeric product serial number")
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_report_txt = ProtoField.new("Leg Report Txt", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legreporttxt", ftypes.STRING, nil, nil, nil, "One leg of a multi leg FLEX order status report whose product is named by a textual product symbol")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_side = ProtoField.new("Leg Side", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legside", ftypes.UINT8, nil, nil, nil, "Buy/sell code for one leg.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_sym_symbol_num_x = ProtoField.new("Leg Sym Symbol Num X", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legsymsymbolnumx", ftypes.STRING, nil, nil, nil, "FLEX Numeric Single Product Serial number, naming a FLEX product by the serial number of the XP08 product and time flow group definition file")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_sym_symbol_txt_x = ProtoField.new("Leg Sym Symbol Txt X", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legsymsymboltxtx", ftypes.STRING, nil, nil, nil, "FLEX Textual Single Product Symbol, naming a FLEX product by the product symbol of the XP08 product and time flow group definition file")
@@ -64,8 +65,8 @@ omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.msg_time_ns = Pro
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.msg_time_x_epoch_s_utc = ProtoField.new("Msg Time X Epoch S", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.msgtimexepochs.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.msg_time_x_epoch_s = ProtoField.new("Msg Time X Epoch S", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.msgtimexepochs", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds since the epoch, the number of seconds from 1970/01/01 0:0 UTC.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.msg_type_ext = ProtoField.new("Msg Type Ext", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.msgtypeext", ftypes.UINT8, nil, nil, nil, "Expanded MessageType, by which additional subcategories of a MessageType assign different functionalities based on each specific definition.")
-omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.multi_leg_num = ProtoField.new("Multi Leg Num", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.multilegnum", ftypes.STRING, nil, nil, nil, "Multi leg FLEX product named by numeric product serial numbers, which section 2.17.1 lays out as a number of legs, the multi leg order code and one block per leg")
-omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.multi_leg_txt = ProtoField.new("Multi Leg Txt", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.multilegtxt", ftypes.STRING, nil, nil, nil, "Multi leg FLEX product named by textual product symbols, which section 2.17.1 lays out as a number of legs, the multi leg order code and one block per leg")
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.multi_leg_report_num = ProtoField.new("Multi Leg Report Num", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.multilegreportnum", ftypes.STRING, nil, nil, nil, "Multi leg FLEX product of an order status report, named by numeric product serial numbers, which section 2.18.1 lays out as the multi leg order code and one block per leg, NoLeg standing ahead of it in the report")
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.multi_leg_report_txt = ProtoField.new("Multi Leg Report Txt", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.multilegreporttxt", ftypes.STRING, nil, nil, nil, "Multi leg FLEX product of an order status report, named by textual product symbols, which section 2.18.1 lays out as the multi leg order code and one block per leg, NoLeg standing ahead of it in the report")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.nanosecond = ProtoField.new("Nanosecond", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.nanosecond", ftypes.UINT32, nil, nil, nil, "One billionth of a second.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.no_leg = ProtoField.new("No Leg", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.noleg", ftypes.UINT8, nil, nil, nil, "Number of legs, which is 1 for a single-leg product and by which the content of the NoLeg related block is modified.")
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.ord_id = ProtoField.new("Ord Id", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.ordid", ftypes.UINT32, nil, nil, nil, "Order serial No, a number of at most seven digits.")
@@ -145,11 +146,11 @@ omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.wake_up_call_conf
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.wake_up_call_message = ProtoField.new("Wake Up Call Message", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.wakeupcallmessage", ftypes.STRING, nil, nil, nil, "Wake up call message, which either Taifex or the futures commission merchant may initiate in the logon phase of the Link Subsystem.")
 
 -- Taifex TaifexDerivatives ClearingMember Tmp 2.18.8 Generated Fields
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.both_leg_pxs_index = ProtoField.new("Both Leg Pxs Index", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.bothlegpxsindex", ftypes.UINT16)
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.both_leg_qtys_index = ProtoField.new("Both Leg Qtys Index", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.bothlegqtysindex", ftypes.UINT16)
 omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.both_leg_sides_index = ProtoField.new("Both Leg Sides Index", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.bothlegsidesindex", ftypes.UINT16)
-omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_entry_num_index = ProtoField.new("Leg Entry Num Index", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legentrynumindex", ftypes.UINT16)
-omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_entry_txt_index = ProtoField.new("Leg Entry Txt Index", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legentrytxtindex", ftypes.UINT16)
-omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_px_index = ProtoField.new("Leg Px Index", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legpxindex", ftypes.UINT16)
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_report_num_index = ProtoField.new("Leg Report Num Index", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legreportnumindex", ftypes.UINT16)
+omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_report_txt_index = ProtoField.new("Leg Report Txt Index", "taifex.taifexderivatives.clearingmember.tmp.v2.18.8.legreporttxtindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
 -- Taifex TaifexDerivatives ClearingMember Tmp 2.18.8 Formatting
@@ -293,6 +294,29 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.before_qty.dissect = functio
   local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.before_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.before_qty, range, value, display)
+
+  return offset + length, value
+end
+
+-- Both Leg Pxs
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs = {}
+
+-- Size: Both Leg Pxs
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.size = 4
+
+-- Display: Both Leg Pxs
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.display = function(value)
+  return "Both Leg Pxs: "..value
+end
+
+-- Dissect: Both Leg Pxs
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.dissect = function(buffer, offset, packet, parent)
+  local length = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.both_leg_pxs, range, value, display)
 
   return offset + length, value
 end
@@ -2858,27 +2882,28 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_sym_symbol_txt_x.dissect
   end
 end
 
--- Leg Entry Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt = {}
+-- Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt = {}
 
--- Size: Leg Entry Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.size =
+-- Size: Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt.size =
   taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_sym_symbol_txt_x.size + 
   taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_side.size + 
+  taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.size + 
   taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_qty.size
 
--- Display: Leg Entry Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.display = function(packet, parent, length)
+-- Display: Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Leg Entry Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.fields = function(buffer, offset, packet, parent, leg_entry_txt_index)
+-- Dissect Fields: Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt.fields = function(buffer, offset, packet, parent, leg_report_txt_index)
   local index = offset
 
-  -- Implicit Leg Entry Txt Index
-  if leg_entry_txt_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_entry_txt_index, leg_entry_txt_index)
+  -- Implicit Leg Report Txt Index
+  if leg_report_txt_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_report_txt_index, leg_report_txt_index)
     iteration:set_generated()
   end
 
@@ -2888,86 +2913,87 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.fields = funct
   -- Leg Side: uint8
   index, leg_side = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_side.dissect(buffer, index, packet, parent)
 
+  -- Leg Px: int32
+  index, leg_px = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.dissect(buffer, index, packet, parent)
+
   -- Leg Qty: uint16
   index, leg_qty = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_qty.dissect(buffer, index, packet, parent)
 
   return index
 end
 
--- Dissect: Leg Entry Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.dissect = function(buffer, offset, packet, parent, leg_entry_txt_index)
+-- Dissect: Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt.dissect = function(buffer, offset, packet, parent, leg_report_txt_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_entry_txt, buffer(offset, 0))
-    local index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.fields(buffer, offset, packet, parent, leg_entry_txt_index)
+    parent = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_report_txt, buffer(offset, 0))
+    local index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt.fields(buffer, offset, packet, parent, leg_report_txt_index)
     local length = index - offset
     parent:set_len(length)
-    local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.display(packet, parent, length)
+    local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.fields(buffer, offset, packet, parent, leg_entry_txt_index)
+    return taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt.fields(buffer, offset, packet, parent, leg_report_txt_index)
   end
 end
 
--- Multi Leg Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt = {}
+-- Multi Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt = {}
 
--- Calculate size of: Multi Leg Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt.size = function(buffer, offset)
+-- Calculate size of: Multi Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt.size = function(buffer, offset)
   local index = 0
-
-  index = index + taifex_taifexderivatives_clearingmember_tmp_v2_18_8.no_leg.size
 
   index = index + taifex_taifexderivatives_clearingmember_tmp_v2_18_8.comb_op.size
 
   -- Calculate field size from count
-  local leg_entry_txt_count = buffer(offset + index - 2, 1):uint()
-  index = index + leg_entry_txt_count * 23
+  local leg_report_txt_count = buffer(offset + index - 26, 1):uint()
+  index = index + leg_report_txt_count * 27
 
   return index
 end
 
--- Display: Multi Leg Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt.display = function(packet, parent, length)
+-- Display: Multi Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Multi Leg Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Multi Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt.fields = function(buffer, offset, packet, parent)
   local index = offset
-
-  -- No Leg: uint8
-  index, no_leg = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.no_leg.dissect(buffer, index, packet, parent)
 
   -- Comb Op: uint8
   index, comb_op = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.comb_op.dissect(buffer, index, packet, parent)
 
-  -- Repeating: Leg Entry Txt
-  for leg_entry_txt_index = 1, no_leg do
-    index, leg_entry_txt = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_txt.dissect(buffer, index, packet, parent, leg_entry_txt_index)
+  -- Dependency element: No Leg
+  local no_leg = buffer(offset - 25, 1):uint()
+
+  -- Repeating: Leg Report Txt
+  for leg_report_txt_index = 1, no_leg do
+    index, leg_report_txt = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_txt.dissect(buffer, index, packet, parent, leg_report_txt_index)
   end
 
   return index
 end
 
--- Dissect: Multi Leg Txt
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Multi Leg Report Txt
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.multi_leg_txt, buffer(offset, 0))
-    local index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt.fields(buffer, offset, packet, parent)
+    parent = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.multi_leg_report_txt, buffer(offset, 0))
+    local index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt.display(packet, parent, length)
+    local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt.fields(buffer, offset, packet, parent)
+    return taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -3011,27 +3037,28 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_sym_symbol_num_x.dissect
   end
 end
 
--- Leg Entry Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num = {}
+-- Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num = {}
 
--- Size: Leg Entry Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.size =
+-- Size: Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num.size =
   taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_sym_symbol_num_x.size + 
   taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_side.size + 
+  taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.size + 
   taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_qty.size
 
--- Display: Leg Entry Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.display = function(packet, parent, length)
+-- Display: Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Leg Entry Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.fields = function(buffer, offset, packet, parent, leg_entry_num_index)
+-- Dissect Fields: Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num.fields = function(buffer, offset, packet, parent, leg_report_num_index)
   local index = offset
 
-  -- Implicit Leg Entry Num Index
-  if leg_entry_num_index ~= nil and show.indexes then
-    local iteration = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_entry_num_index, leg_entry_num_index)
+  -- Implicit Leg Report Num Index
+  if leg_report_num_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_report_num_index, leg_report_num_index)
     iteration:set_generated()
   end
 
@@ -3041,86 +3068,87 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.fields = funct
   -- Leg Side: uint8
   index, leg_side = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_side.dissect(buffer, index, packet, parent)
 
+  -- Leg Px: int32
+  index, leg_px = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.dissect(buffer, index, packet, parent)
+
   -- Leg Qty: uint16
   index, leg_qty = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_qty.dissect(buffer, index, packet, parent)
 
   return index
 end
 
--- Dissect: Leg Entry Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.dissect = function(buffer, offset, packet, parent, leg_entry_num_index)
+-- Dissect: Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num.dissect = function(buffer, offset, packet, parent, leg_report_num_index)
   if show.repeating_groups then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_entry_num, buffer(offset, 0))
-    local index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.fields(buffer, offset, packet, parent, leg_entry_num_index)
+    parent = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.leg_report_num, buffer(offset, 0))
+    local index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num.fields(buffer, offset, packet, parent, leg_report_num_index)
     local length = index - offset
     parent:set_len(length)
-    local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.display(packet, parent, length)
+    local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.fields(buffer, offset, packet, parent, leg_entry_num_index)
+    return taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num.fields(buffer, offset, packet, parent, leg_report_num_index)
   end
 end
 
--- Multi Leg Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num = {}
+-- Multi Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num = {}
 
--- Calculate size of: Multi Leg Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num.size = function(buffer, offset)
+-- Calculate size of: Multi Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num.size = function(buffer, offset)
   local index = 0
-
-  index = index + taifex_taifexderivatives_clearingmember_tmp_v2_18_8.no_leg.size
 
   index = index + taifex_taifexderivatives_clearingmember_tmp_v2_18_8.comb_op.size
 
   -- Calculate field size from count
-  local leg_entry_num_count = buffer(offset + index - 2, 1):uint()
-  index = index + leg_entry_num_count * 7
+  local leg_report_num_count = buffer(offset + index - 26, 1):uint()
+  index = index + leg_report_num_count * 11
 
   return index
 end
 
--- Display: Multi Leg Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num.display = function(packet, parent, length)
+-- Display: Multi Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num.display = function(packet, parent, length)
   return ""
 end
 
--- Dissect Fields: Multi Leg Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num.fields = function(buffer, offset, packet, parent)
+-- Dissect Fields: Multi Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num.fields = function(buffer, offset, packet, parent)
   local index = offset
-
-  -- No Leg: uint8
-  index, no_leg = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.no_leg.dissect(buffer, index, packet, parent)
 
   -- Comb Op: uint8
   index, comb_op = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.comb_op.dissect(buffer, index, packet, parent)
 
-  -- Repeating: Leg Entry Num
-  for leg_entry_num_index = 1, no_leg do
-    index, leg_entry_num = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_entry_num.dissect(buffer, index, packet, parent, leg_entry_num_index)
+  -- Dependency element: No Leg
+  local no_leg = buffer(offset - 25, 1):uint()
+
+  -- Repeating: Leg Report Num
+  for leg_report_num_index = 1, no_leg do
+    index, leg_report_num = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_report_num.dissect(buffer, index, packet, parent, leg_report_num_index)
   end
 
   return index
 end
 
--- Dissect: Multi Leg Num
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num.dissect = function(buffer, offset, packet, parent)
+-- Dissect: Multi Leg Report Num
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num.dissect = function(buffer, offset, packet, parent)
   if show.structs then
     -- Optionally add element to protocol tree
-    parent = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.multi_leg_num, buffer(offset, 0))
-    local index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num.fields(buffer, offset, packet, parent)
+    parent = parent:add(omi_taifex_taifexderivatives_clearingmember_tmp_v2_18_8.fields.multi_leg_report_num, buffer(offset, 0))
+    local index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num.display(packet, parent, length)
+    local display = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num.display(packet, parent, length)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num.fields(buffer, offset, packet, parent)
+    return taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -3204,20 +3232,20 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.symbol_num_x.dissect = funct
   end
 end
 
--- Sym Flex Product X
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_product_x = {}
+-- Sym Flex Report Product X
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_report_product_x = {}
 
--- Dispatch: Sym Flex Product X
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_product_x.dispatch = {
+-- Dispatch: Sym Flex Report Product X
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_report_product_x.dispatch = {
   [1] = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.symbol_num_x.dissect,
   [2] = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.symbol_txt_x.dissect,
-  [3] = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_num.dissect,
-  [4] = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_txt.dissect,
+  [3] = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_num.dissect,
+  [4] = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.multi_leg_report_txt.dissect,
 }
 
--- Dissect: Sym Flex Product X
-taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_product_x.dissect = function(buffer, offset, packet, parent, msg_type_ext)
-  local dissect = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_product_x.dispatch[msg_type_ext]
+-- Dissect: Sym Flex Report Product X
+taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_report_product_x.dissect = function(buffer, offset, packet, parent, msg_type_ext)
+  local dissect = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_report_product_x.dispatch[msg_type_ext]
   if dissect then
     return dissect(buffer, offset, packet, parent)
   end
@@ -3252,10 +3280,10 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.flex_order_status_report_mes
 
   index = index + taifex_taifexderivatives_clearingmember_tmp_v2_18_8.user_define.size
 
-  -- Calculate runtime size of Sym Flex Product X field
-  local sym_flex_product_x_offset = offset + index
-  local sym_flex_product_x_type = buffer(sym_flex_product_x_offset - 32, 1):uint()
-  index = index + taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_product_x.size(buffer, sym_flex_product_x_offset, sym_flex_product_x_type)
+  -- Calculate runtime size of Sym Flex Report Product X field
+  local sym_flex_report_product_x_offset = offset + index
+  local sym_flex_report_product_x_type = buffer(sym_flex_report_product_x_offset - 32, 1):uint()
+  index = index + taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_report_product_x.size(buffer, sym_flex_report_product_x_offset, sym_flex_report_product_x_type)
 
   index = index + taifex_taifexderivatives_clearingmember_tmp_v2_18_8.price.size
 
@@ -3346,8 +3374,8 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.flex_order_status_report_mes
   -- Dependency element: Msg Type Ext
   local msg_type_ext = buffer(index - 32, 1):uint()
 
-  -- Sym Flex Product X: Runtime Type with 4 branches
-  index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_product_x.dissect(buffer, index, packet, parent, msg_type_ext)
+  -- Sym Flex Report Product X: Runtime Type with 4 branches
+  index = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.sym_flex_report_product_x.dissect(buffer, index, packet, parent, msg_type_ext)
 
   -- Price: int32
   index, price = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.price.dissect(buffer, index, packet, parent)
@@ -3743,7 +3771,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.execution_report_including_h
 
   index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_sides.size
 
-  index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.size
+  index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.size
 
   index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_qtys.size
 
@@ -3847,9 +3875,9 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.execution_report_including_h
     index, both_leg_sides = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_sides.dissect(buffer, index, packet, parent, both_leg_sides_index)
   end
 
-  -- Array Of: Leg Px
-  for leg_px_index = 1, 2 do
-    index, leg_px = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.dissect(buffer, index, packet, parent, leg_px_index)
+  -- Array Of: Both Leg Pxs
+  for both_leg_pxs_index = 1, 2 do
+    index, both_leg_pxs = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.dissect(buffer, index, packet, parent, both_leg_pxs_index)
   end
 
   -- Array Of: Both Leg Qtys
@@ -4078,7 +4106,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.order_status_report_long_for
 
   index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_sides.size
 
-  index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.size
+  index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.size
 
   index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_qtys.size
 
@@ -4180,9 +4208,9 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.order_status_report_long_for
     index, both_leg_sides = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_sides.dissect(buffer, index, packet, parent, both_leg_sides_index)
   end
 
-  -- Array Of: Leg Px
-  for leg_px_index = 1, 2 do
-    index, leg_px = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.dissect(buffer, index, packet, parent, leg_px_index)
+  -- Array Of: Both Leg Pxs
+  for both_leg_pxs_index = 1, 2 do
+    index, both_leg_pxs = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.dissect(buffer, index, packet, parent, both_leg_pxs_index)
   end
 
   -- Array Of: Both Leg Qtys
@@ -4287,7 +4315,7 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.order_status_report_message.
 
   index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_sides.size
 
-  index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.size
+  index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.size
 
   index = index + 2 * taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_qtys.size
 
@@ -4389,9 +4417,9 @@ taifex_taifexderivatives_clearingmember_tmp_v2_18_8.order_status_report_message.
     index, both_leg_sides = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_sides.dissect(buffer, index, packet, parent, both_leg_sides_index)
   end
 
-  -- Array Of: Leg Px
-  for leg_px_index = 1, 2 do
-    index, leg_px = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.leg_px.dissect(buffer, index, packet, parent, leg_px_index)
+  -- Array Of: Both Leg Pxs
+  for both_leg_pxs_index = 1, 2 do
+    index, both_leg_pxs = taifex_taifexderivatives_clearingmember_tmp_v2_18_8.both_leg_pxs.dissect(buffer, index, packet, parent, both_leg_pxs_index)
   end
 
   -- Array Of: Both Leg Qtys
