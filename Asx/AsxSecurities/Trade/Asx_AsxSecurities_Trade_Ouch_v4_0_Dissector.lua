@@ -22,7 +22,7 @@ omi_asx_asxsecurities_trade_ouch_v4_0.fields.clearing_participant = ProtoField.n
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.client_account = ProtoField.new("Client Account", "asx.asxsecurities.trade.ouch.v4.0.clientaccount", ftypes.STRING, nil, nil, nil, "Client – a free text field typically used by the customer to indicate the ultimate client making the order.")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.client_packet_type = ProtoField.new("Packet Type", "asx.asxsecurities.trade.ouch.v4.0.clientpackettype", ftypes.STRING, nil, nil, nil, "Code identifying this packet type sent by the client")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.crossing_dealing_capacity = ProtoField.new("Crossing Dealing Capacity", "asx.asxsecurities.trade.ouch.v4.0.crossingdealingcapacity", ftypes.UINT8, {[0]="Not Crossed", [1]="Principal Order", [2]="Agency Order", [3]="Mixed Agency And Principal Order"}, base.DEC, 0x06)
-omi_asx_asxsecurities_trade_ouch_v4_0.fields.crossing_key = ProtoField.new("Crossing Key", "asx.asxsecurities.trade.ouch.v4.0.crossingkey", ftypes.UINT32, nil, nil, nil, "Crossing key for Unintentional Crossing Prevention. When two orders from the same customer with the same crossing key trade out, the resulting trade is treated like a booked transaction and not published to the market as a trade. 0 (zero) means no Unintentional Crossing Prevention for this order.")
+omi_asx_asxsecurities_trade_ouch_v4_0.fields.crossing_key = ProtoField.new("Crossing Key", "asx.asxsecurities.trade.ouch.v4.0.crossingkey", ftypes.INT32, nil, nil, nil, "Crossing key for Unintentional Crossing Prevention. When two orders from the same customer with the same crossing key trade out, the resulting trade is treated like a booked transaction and not published to the market as a trade. 0 (zero) means no Unintentional Crossing Prevention for this order.")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.customer_info = ProtoField.new("Customer Info", "asx.asxsecurities.trade.ouch.v4.0.customerinfo", ftypes.STRING, nil, nil, nil, "Customer information – a free text field typically used by the customer to indicate the own order identifier.")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.deal_source = ProtoField.new("Deal Source", "asx.asxsecurities.trade.ouch.v4.0.dealsource", ftypes.UINT16, nil, nil, nil, "The deal source is a numeric code that gives information about how the execution took place. The code matches the deal_source_c variable disseminated in the ASX Trade Open Interface.")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.debug_text = ProtoField.new("Debug Text", "asx.asxsecurities.trade.ouch.v4.0.debugtext", ftypes.STRING, nil, nil, nil, "Free form human readable text")
@@ -50,7 +50,7 @@ omi_asx_asxsecurities_trade_ouch_v4_0.fields.price = ProtoField.new("Price", "as
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.quantity = ProtoField.new("Quantity", "asx.asxsecurities.trade.ouch.v4.0.quantity", ftypes.UINT64, nil, nil, nil, "Order quantity")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.reason = ProtoField.new("Reason", "asx.asxsecurities.trade.ouch.v4.0.reason", ftypes.UINT8, nil, nil, nil, "The reason for the cancellation.")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.regulatory_data = ProtoField.new("Regulatory Data", "asx.asxsecurities.trade.ouch.v4.0.regulatorydata", ftypes.STRING)
-omi_asx_asxsecurities_trade_ouch_v4_0.fields.reject_code = ProtoField.new("Reject Code", "asx.asxsecurities.trade.ouch.v4.0.rejectcode", ftypes.UINT32, nil, nil, nil, "ASX Trade error code")
+omi_asx_asxsecurities_trade_ouch_v4_0.fields.reject_code = ProtoField.new("Reject Code", "asx.asxsecurities.trade.ouch.v4.0.rejectcode", ftypes.INT32, nil, nil, nil, "ASX Trade error code")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "asx.asxsecurities.trade.ouch.v4.0.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Login Reject Codes")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.replacement_order_token = ProtoField.new("Replacement Order Token", "asx.asxsecurities.trade.ouch.v4.0.replacementordertoken", ftypes.STRING, nil, nil, nil, "The original order token used when the order was entered, or the replacement order token from any prior amendments.")
 omi_asx_asxsecurities_trade_ouch_v4_0.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "asx.asxsecurities.trade.ouch.v4.0.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies the next sequence number in ASCII the client wants to receive upon connection, or 0 to start receiving the most recently generated message.")
@@ -447,7 +447,7 @@ end
 asx_asxsecurities_trade_ouch_v4_0.crossing_key.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v4_0.crossing_key.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = asx_asxsecurities_trade_ouch_v4_0.crossing_key.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v4_0.fields.crossing_key, range, value, display)
@@ -1076,7 +1076,7 @@ end
 asx_asxsecurities_trade_ouch_v4_0.reject_code.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v4_0.reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = range:int()
   local display = asx_asxsecurities_trade_ouch_v4_0.reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v4_0.fields.reject_code, range, value, display)

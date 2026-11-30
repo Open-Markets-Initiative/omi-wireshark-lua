@@ -24,7 +24,7 @@ omi_asx_asxderivatives_t24_itch_v1_14.fields.best_ask_price = ProtoField.new("Be
 omi_asx_asxderivatives_t24_itch_v1_14.fields.best_ask_quantity = ProtoField.new("Best Ask Quantity", "asx.asxderivatives.t24.itch.v1.14.bestaskquantity", ftypes.UINT32, nil, nil, nil, "Best Ask Volume.")
 omi_asx_asxderivatives_t24_itch_v1_14.fields.best_bid_price = ProtoField.new("Best Bid Price", "asx.asxderivatives.t24.itch.v1.14.bestbidprice", ftypes.DOUBLE, nil, nil, nil, "Best Bid Price.")
 omi_asx_asxderivatives_t24_itch_v1_14.fields.best_bid_quantity = ProtoField.new("Best Bid Quantity", "asx.asxderivatives.t24.itch.v1.14.bestbidquantity", ftypes.UINT32, nil, nil, nil, "Best Bid Volume.")
-omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer = ProtoField.new("Buyer", "asx.asxderivatives.t24.itch.v1.14.buyer", ftypes.UINT32, nil, nil, nil, "Buyer Contract Number Field Element Identifier.")
+omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_contract_number = ProtoField.new("Buyer Contract Number", "asx.asxderivatives.t24.itch.v1.14.buyercontractnumber", ftypes.UINT32, nil, nil, nil, "Buyer Contract Number Field Element Identifier.")
 omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_order_number = ProtoField.new("Buyer Order Number", "asx.asxderivatives.t24.itch.v1.14.buyerordernumber", ftypes.UINT64, nil, nil, nil, "Buyer’s Reference number of order.")
 omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_quantity_remaining = ProtoField.new("Buyer Quantity Remaining", "asx.asxderivatives.t24.itch.v1.14.buyerquantityremaining", ftypes.UINT32, nil, nil, nil, "Volume remaining on Order after matching, if 0 order has traded out and should be deleted.")
 omi_asx_asxderivatives_t24_itch_v1_14.fields.buying_order_number = ProtoField.new("Buying Order Number", "asx.asxderivatives.t24.itch.v1.14.buyingordernumber", ftypes.UINT64, nil, nil, nil, "Buyer’s Reference number of order.")
@@ -501,25 +501,25 @@ asx_asxderivatives_t24_itch_v1_14.best_bid_quantity.dissect = function(buffer, o
   return offset + length, value
 end
 
--- Buyer
-asx_asxderivatives_t24_itch_v1_14.buyer = {}
+-- Buyer Contract Number
+asx_asxderivatives_t24_itch_v1_14.buyer_contract_number = {}
 
--- Size: Buyer
-asx_asxderivatives_t24_itch_v1_14.buyer.size = 4
+-- Size: Buyer Contract Number
+asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.size = 4
 
--- Display: Buyer
-asx_asxderivatives_t24_itch_v1_14.buyer.display = function(value)
-  return "Buyer: "..value
+-- Display: Buyer Contract Number
+asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.display = function(value)
+  return "Buyer Contract Number: "..value
 end
 
--- Dissect: Buyer
-asx_asxderivatives_t24_itch_v1_14.buyer.dissect = function(buffer, offset, packet, parent)
-  local length = asx_asxderivatives_t24_itch_v1_14.buyer.size
+-- Dissect: Buyer Contract Number
+asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.dissect = function(buffer, offset, packet, parent)
+  local length = asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.size
   local range = buffer(offset, length)
   local value = range:uint()
-  local display = asx_asxderivatives_t24_itch_v1_14.buyer.display(value, buffer, offset, packet, parent)
+  local display = asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer, range, value, display)
+  parent:add(omi_asx_asxderivatives_t24_itch_v1_14.fields.buyer_contract_number, range, value, display)
 
   return offset + length, value
 end
@@ -3526,7 +3526,7 @@ asx_asxderivatives_t24_itch_v1_14.trade_spread_execution_chain_message = {}
 asx_asxderivatives_t24_itch_v1_14.trade_spread_execution_chain_message.size =
   asx_asxderivatives_t24_itch_v1_14.nanoseconds.size + 
   asx_asxderivatives_t24_itch_v1_14.trade_date.size + 
-  asx_asxderivatives_t24_itch_v1_14.buyer.size + 
+  asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.size + 
   asx_asxderivatives_t24_itch_v1_14.side_of_buyer.size + 
   asx_asxderivatives_t24_itch_v1_14.buyer_order_number.size + 
   asx_asxderivatives_t24_itch_v1_14.buyer_quantity_remaining.size + 
@@ -3557,8 +3557,8 @@ asx_asxderivatives_t24_itch_v1_14.trade_spread_execution_chain_message.fields = 
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_14.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Buyer: Numeric
-  index, buyer = asx_asxderivatives_t24_itch_v1_14.buyer.dissect(buffer, index, packet, parent)
+  -- Buyer Contract Number: Numeric
+  index, buyer_contract_number = asx_asxderivatives_t24_itch_v1_14.buyer_contract_number.dissect(buffer, index, packet, parent)
 
   -- Side Of Buyer: Alpha
   index, side_of_buyer = asx_asxderivatives_t24_itch_v1_14.side_of_buyer.dissect(buffer, index, packet, parent)
