@@ -2400,8 +2400,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.transaction_time.dissect = function(b
   local range = buffer(offset, length)
   local text = range:string():gsub("[%z ]+$", "")
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.transaction_time_utc
   if hkex_chinaconnect_dropcopy_cccgbinary_v1_1.timestamp_format == 2 then field = omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.transaction_time end
 

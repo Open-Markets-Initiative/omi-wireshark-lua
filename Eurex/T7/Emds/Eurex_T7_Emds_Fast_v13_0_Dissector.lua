@@ -471,6 +471,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -1047,12 +1073,12 @@ end
 eurex_t7_emds_fast_v13_0.md_entry_size_default = {}
 
 -- Display: MD Entry Size (Default)
-eurex_t7_emds_fast_v13_0.md_entry_size_default.display = function(value)
+eurex_t7_emds_fast_v13_0.md_entry_size_default.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Size: No Value"
   end
 
-  return "MD Entry Size: "..value
+  return "MD Entry Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Size (Default)
@@ -1080,7 +1106,7 @@ eurex_t7_emds_fast_v13_0.md_entry_size_default.dissect = function(buffer, offset
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_emds_fast_v13_0.md_entry_size_default.display(value)
+  local display = eurex_t7_emds_fast_v13_0.md_entry_size_default.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_emds_fast_v13_0.fields.md_entry_size, range, 0/0, display)
@@ -1096,12 +1122,12 @@ end
 eurex_t7_emds_fast_v13_0.md_entry_size_sent = {}
 
 -- Display: MD Entry Size (Sent)
-eurex_t7_emds_fast_v13_0.md_entry_size_sent.display = function(value)
+eurex_t7_emds_fast_v13_0.md_entry_size_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Size: No Value"
   end
 
-  return "MD Entry Size: "..value
+  return "MD Entry Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Size (Sent)
@@ -1125,7 +1151,7 @@ eurex_t7_emds_fast_v13_0.md_entry_size_sent.dissect = function(buffer, offset, p
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_emds_fast_v13_0.md_entry_size_sent.display(value)
+  local display = eurex_t7_emds_fast_v13_0.md_entry_size_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_emds_fast_v13_0.fields.md_entry_size, range, 0/0, display)
@@ -1206,12 +1232,12 @@ end
 eurex_t7_emds_fast_v13_0.md_entry_px_sent_required = {}
 
 -- Display: MD Entry Px (Sent)
-eurex_t7_emds_fast_v13_0.md_entry_px_sent_required.display = function(value)
+eurex_t7_emds_fast_v13_0.md_entry_px_sent_required.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px (Sent)
@@ -1235,7 +1261,7 @@ eurex_t7_emds_fast_v13_0.md_entry_px_sent_required.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_emds_fast_v13_0.md_entry_px_sent_required.display(value)
+  local display = eurex_t7_emds_fast_v13_0.md_entry_px_sent_required.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_emds_fast_v13_0.fields.md_entry_px, range, 0/0, display)
@@ -1251,12 +1277,12 @@ end
 eurex_t7_emds_fast_v13_0.md_entry_px_sent_optional = {}
 
 -- Display: MD Entry Px (Sent)
-eurex_t7_emds_fast_v13_0.md_entry_px_sent_optional.display = function(value)
+eurex_t7_emds_fast_v13_0.md_entry_px_sent_optional.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px (Sent)
@@ -1280,7 +1306,7 @@ eurex_t7_emds_fast_v13_0.md_entry_px_sent_optional.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_emds_fast_v13_0.md_entry_px_sent_optional.display(value)
+  local display = eurex_t7_emds_fast_v13_0.md_entry_px_sent_optional.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_emds_fast_v13_0.fields.md_entry_px, range, 0/0, display)
@@ -2104,12 +2130,12 @@ end
 eurex_t7_emds_fast_v13_0.resting_cxl_qty = {}
 
 -- Display: Resting Cxl Qty
-eurex_t7_emds_fast_v13_0.resting_cxl_qty.display = function(value)
+eurex_t7_emds_fast_v13_0.resting_cxl_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Resting Cxl Qty: No Value"
   end
 
-  return "Resting Cxl Qty: "..value
+  return "Resting Cxl Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Resting Cxl Qty
@@ -2133,7 +2159,7 @@ eurex_t7_emds_fast_v13_0.resting_cxl_qty.dissect = function(buffer, offset, pack
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_emds_fast_v13_0.resting_cxl_qty.display(value)
+  local display = eurex_t7_emds_fast_v13_0.resting_cxl_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_emds_fast_v13_0.fields.resting_cxl_qty, range, 0/0, display)
@@ -2177,12 +2203,12 @@ end
 eurex_t7_emds_fast_v13_0.non_disclosed_trade_volume = {}
 
 -- Display: Non Disclosed Trade Volume
-eurex_t7_emds_fast_v13_0.non_disclosed_trade_volume.display = function(value)
+eurex_t7_emds_fast_v13_0.non_disclosed_trade_volume.display = function(value, mantissa, exponent)
   if value == nil then
     return "Non Disclosed Trade Volume: No Value"
   end
 
-  return "Non Disclosed Trade Volume: "..value
+  return "Non Disclosed Trade Volume: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Non Disclosed Trade Volume
@@ -2206,7 +2232,7 @@ eurex_t7_emds_fast_v13_0.non_disclosed_trade_volume.dissect = function(buffer, o
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_emds_fast_v13_0.non_disclosed_trade_volume.display(value)
+  local display = eurex_t7_emds_fast_v13_0.non_disclosed_trade_volume.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_emds_fast_v13_0.fields.non_disclosed_trade_volume, range, 0/0, display)

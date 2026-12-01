@@ -707,8 +707,7 @@ cnsx_cse_multicast_mmd_v2_8.exchange_timestamp.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cnsx_cse_multicast_mmd_v2_8.fields.exchange_timestamp
   if cnsx_cse_multicast_mmd_v2_8.timestamp_format == 3 then field = omi_cnsx_cse_multicast_mmd_v2_8.fields.exchange_timestamp_utc end
 
@@ -1690,8 +1689,7 @@ cnsx_cse_multicast_mmd_v2_8.priority_timestamp.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cnsx_cse_multicast_mmd_v2_8.fields.priority_timestamp
   if cnsx_cse_multicast_mmd_v2_8.timestamp_format == 3 then field = omi_cnsx_cse_multicast_mmd_v2_8.fields.priority_timestamp_utc end
 

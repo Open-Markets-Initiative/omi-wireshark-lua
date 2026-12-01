@@ -420,7 +420,14 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.algorithmic_indicator.display = functio
     return "Algorithmic Indicator: No Value"
   end
 
-  return "Algorithmic Indicator: "..value
+  if value == "H" then
+    return "Algorithmic Indicator: Algorithmic Trade Algo (H)"
+  end
+  if value == "-" then
+    return "Algorithmic Indicator: Not An Algorithmic Trade (-)"
+  end
+
+  return "Algorithmic Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Algorithmic Indicator
@@ -592,12 +599,16 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.contingent_transaction_flag.size = 4
 
 -- Display: Contingent Transaction Flag
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.contingent_transaction_flag.display = function(value)
+  if value == "CONT" then
+    return "Contingent Transaction Flag: Contingent Trade Esma Only (CONT)"
+  end
+
   -- Check if field has value
   if value == nil or value == '' then
     return "Contingent Transaction Flag: No Value"
   end
 
-  return "Contingent Transaction Flag: "..value
+  return "Contingent Transaction Flag: Unknown("..value..")"
 end
 
 -- Dissect: Contingent Transaction Flag
@@ -709,7 +720,44 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.deferral_enrichment_type.display = func
     return "Deferral Enrichment Type: No Value"
   end
 
-  return "Deferral Enrichment Type: "..value
+  if value == "1" then
+    return "Deferral Enrichment Type: Lmtf (1)"
+  end
+  if value == "2" then
+    return "Deferral Enrichment Type: Datf (2)"
+  end
+  if value == "3" then
+    return "Deferral Enrichment Type: Volo (3)"
+  end
+  if value == "4" then
+    return "Deferral Enrichment Type: Fwaf (4)"
+  end
+  if value == "5" then
+    return "Deferral Enrichment Type: Idaf (5)"
+  end
+  if value == "6" then
+    return "Deferral Enrichment Type: Volw (6)"
+  end
+  if value == "7" then
+    return "Deferral Enrichment Type: Fulf (7)"
+  end
+  if value == "8" then
+    return "Deferral Enrichment Type: Fula (8)"
+  end
+  if value == "9" then
+    return "Deferral Enrichment Type: Fulv (9)"
+  end
+  if value == "V" then
+    return "Deferral Enrichment Type: Fulj (V)"
+  end
+  if value == "W" then
+    return "Deferral Enrichment Type: Coaf (W)"
+  end
+  if value == "-" then
+    return "Deferral Enrichment Type: Not Applicable No Relevant Enrichment Type (-)"
+  end
+
+  return "Deferral Enrichment Type: Unknown("..value..")"
 end
 
 -- Dissect: Deferral Enrichment Type
@@ -773,7 +821,32 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.duplicative_indicator.display = functio
     return "Duplicative Indicator: No Value"
   end
 
-  return "Duplicative Indicator: "..value
+  if value == "1" then
+    return "Duplicative Indicator: Duplicative Trade Report Dupl (1)"
+  end
+  if value == "2" then
+    return "Duplicative Indicator: Intra Group Trade Igrp (2)"
+  end
+  if value == "3" then
+    return "Duplicative Indicator: Duplicative Trade Report Dupl And Intra Group Trade Igrp (3)"
+  end
+  if value == "4" then
+    return "Duplicative Indicator: Cross Border Duplicative Trade Report Xbdt (4)"
+  end
+  if value == "5" then
+    return "Duplicative Indicator: Duplicative Trade Report Dupl And Cross Border Duplicative Trade Report Xbdt (5)"
+  end
+  if value == "6" then
+    return "Duplicative Indicator: Duplicative Trade Report Dupl And Intra Group Trade Igrp And Cross Border Duplicative Trade Report Xbdt (6)"
+  end
+  if value == "7" then
+    return "Duplicative Indicator: Intra Group Trade Igrp And Cross Border Duplicative Trade Report Xbdt (7)"
+  end
+  if value == "-" then
+    return "Duplicative Indicator: Unique Trade Report (-)"
+  end
+
+  return "Duplicative Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Duplicative Indicator
@@ -1066,12 +1139,17 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.instrument_identification_code_type = {
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.instrument_identification_code_type.size = 4
 
 -- Display: Instrument Identification Code Type
-lseg_tradeecho_mifid2posttrade_gtp_v24_4.instrument_identification_code_type.labels = {
-  ["ISIN"] = "Instrument Identification Code Type: International Securities Identification Number (ISIN)",
-}
-
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.instrument_identification_code_type.display = function(value)
-  return lseg_tradeecho_mifid2posttrade_gtp_v24_4.instrument_identification_code_type.labels[value] or "Instrument Identification Code Type: Unknown("..value..")"
+  if value == "ISIN" then
+    return "Instrument Identification Code Type: International Securities Identification Number (ISIN)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Instrument Identification Code Type: No Value"
+  end
+
+  return "Instrument Identification Code Type: Unknown("..value..")"
 end
 
 -- Dissect: Instrument Identification Code Type
@@ -1201,12 +1279,16 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.market_closing_price_flag.size = 4
 
 -- Display: Market Closing Price Flag
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.market_closing_price_flag.display = function(value)
+  if value == "CLSE" then
+    return "Market Closing Price Flag: Benchmark Transactions Executed At The Market Closing Price Fca Only (CLSE)"
+  end
+
   -- Check if field has value
   if value == nil or value == '' then
     return "Market Closing Price Flag: No Value"
   end
 
-  return "Market Closing Price Flag: "..value
+  return "Market Closing Price Flag: Unknown("..value..")"
 end
 
 -- Dissect: Market Closing Price Flag
@@ -1736,12 +1818,16 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.nt_large_in_scale_flag.size = 4
 
 -- Display: Nt Large In Scale Flag
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.nt_large_in_scale_flag.display = function(value)
+  if value == "NTLS" then
+    return "Nt Large In Scale Flag: Negotiated Trade Larger Than Lis Brought Onto A Venue Fca Only (NTLS)"
+  end
+
   -- Check if field has value
   if value == nil or value == '' then
     return "Nt Large In Scale Flag: No Value"
   end
 
-  return "Nt Large In Scale Flag: "..value
+  return "Nt Large In Scale Flag: Unknown("..value..")"
 end
 
 -- Dissect: Nt Large In Scale Flag
@@ -1792,12 +1878,16 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.nt_pre_trade_transparency_flag.size = 4
 
 -- Display: Nt Pre Trade Transparency Flag
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.nt_pre_trade_transparency_flag.display = function(value)
+  if value == "NETW" then
+    return "Nt Pre Trade Transparency Flag: Negotiated Trade With Pre Trade Transparency Waiver Fca Only (NETW)"
+  end
+
   -- Check if field has value
   if value == nil or value == '' then
     return "Nt Pre Trade Transparency Flag: No Value"
   end
 
-  return "Nt Pre Trade Transparency Flag: "..value
+  return "Nt Pre Trade Transparency Flag: Unknown("..value..")"
 end
 
 -- Dissect: Nt Pre Trade Transparency Flag
@@ -1899,7 +1989,17 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.off_book_automated_indicator.display = 
     return "Off Book Automated Indicator: No Value"
   end
 
-  return "Off Book Automated Indicator: "..value
+  if value == "M" then
+    return "Off Book Automated Indicator: Off Book Non Automated (M)"
+  end
+  if value == "Q" then
+    return "Off Book Automated Indicator: Off Book Automated (Q)"
+  end
+  if value == "-" then
+    return "Off Book Automated Indicator: Unspecified Or Does Not Apply (-)"
+  end
+
+  return "Off Book Automated Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Off Book Automated Indicator
@@ -1958,12 +2058,16 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.portfolio_transaction_flag.size = 4
 
 -- Display: Portfolio Transaction Flag
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.portfolio_transaction_flag.display = function(value)
+  if value == "PORT" then
+    return "Portfolio Transaction Flag: Portfolio Trade (PORT)"
+  end
+
   -- Check if field has value
   if value == nil or value == '' then
     return "Portfolio Transaction Flag: No Value"
   end
 
-  return "Portfolio Transaction Flag: "..value
+  return "Portfolio Transaction Flag: Unknown("..value..")"
 end
 
 -- Dissect: Portfolio Transaction Flag
@@ -1991,7 +2095,26 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.post_trade_deferral_reason.display = fu
     return "Post Trade Deferral Reason: No Value"
   end
 
-  return "Post Trade Deferral Reason: "..value
+  if value == "2" then
+    return "Post Trade Deferral Reason: Non Immediate Publication Deferral For Large In Scale Lrgs (2)"
+  end
+  if value == "3" then
+    return "Post Trade Deferral Reason: Non Immediate Publication Deferral For Illiquid Instrument Ilqd (3)"
+  end
+  if value == "4" then
+    return "Post Trade Deferral Reason: Non Immediate Publication Deferral For Size Specific Size (4)"
+  end
+  if value == "5" then
+    return "Post Trade Deferral Reason: Non Immediate Publication Deferrals Of Ilqd And Size (5)"
+  end
+  if value == "6" then
+    return "Post Trade Deferral Reason: Non Immediate Publication Deferrals Of Ilqd And Lrgs (6)"
+  end
+  if value == "-" then
+    return "Post Trade Deferral Reason: Immediate Publication (-)"
+  end
+
+  return "Post Trade Deferral Reason: Unknown("..value..")"
 end
 
 -- Dissect: Post Trade Deferral Reason
@@ -2051,12 +2174,19 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.price_conditions.size = 4
 
 -- Display: Price Conditions
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.price_conditions.display = function(value)
+  if value == "PNDG" then
+    return "Price Conditions: Price Is Currently Not Available But Pending (PNDG)"
+  end
+  if value == "NOAP" then
+    return "Price Conditions: Price Is Not Applicable Esma Only (NOAP)"
+  end
+
   -- Check if field has value
   if value == nil or value == '' then
     return "Price Conditions: No Value"
   end
 
-  return "Price Conditions: "..value
+  return "Price Conditions: Unknown("..value..")"
 end
 
 -- Dissect: Price Conditions
@@ -2112,7 +2242,23 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.price_formation_indicator.display = fun
     return "Price Formation Indicator: No Value"
   end
 
-  return "Price Formation Indicator: "..value
+  if value == "P" then
+    return "Price Formation Indicator: Plain Vanilla Trade (P)"
+  end
+  if value == "T" then
+    return "Price Formation Indicator: Non Price Forming Trade Npft (T)"
+  end
+  if value == "J" then
+    return "Price Formation Indicator: Trade Not Contributing To Price Discovery Tncp (J)"
+  end
+  if value == "N" then
+    return "Price Formation Indicator: Pending Price Pndg (N)"
+  end
+  if value == "Z" then
+    return "Price Formation Indicator: Price Is Not Applicable Noap Esma Only (Z)"
+  end
+
+  return "Price Formation Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Price Formation Indicator
@@ -2170,15 +2316,26 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.price_notation = {}
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.price_notation.size = 4
 
 -- Display: Price Notation
-lseg_tradeecho_mifid2posttrade_gtp_v24_4.price_notation.labels = {
-  ["MONE"] = "Price Notation: Monetary Value (MONE)",
-  ["PERC"] = "Price Notation: Percentage (PERC)",
-  ["YIEL"] = "Price Notation: Yield (YIEL)",
-  ["BAPO"] = "Price Notation: Basis Point (BAPO)",
-}
-
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.price_notation.display = function(value)
-  return lseg_tradeecho_mifid2posttrade_gtp_v24_4.price_notation.labels[value] or "Price Notation: Unknown("..value..")"
+  if value == "MONE" then
+    return "Price Notation: Monetary Value (MONE)"
+  end
+  if value == "PERC" then
+    return "Price Notation: Percentage (PERC)"
+  end
+  if value == "YIEL" then
+    return "Price Notation: Yield (YIEL)"
+  end
+  if value == "BAPO" then
+    return "Price Notation: Basis Point (BAPO)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Price Notation: No Value"
+  end
+
+  return "Price Notation: Unknown("..value..")"
 end
 
 -- Dissect: Price Notation
@@ -2328,7 +2485,41 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.reference_price_indicator.display = fun
     return "Reference Price Indicator: No Value"
   end
 
-  return "Reference Price Indicator: "..value
+  if value == "B" then
+    return "Reference Price Indicator: Benchmark Trade Benc (B)"
+  end
+  if value == "S" then
+    return "Reference Price Indicator: Reference Price Trade Rfpt (S)"
+  end
+  if value == "O" then
+    return "Reference Price Indicator: Benchmark Trade Benc Portfolio Transaction Port Contingent Transaction Cont (O)"
+  end
+  if value == "N" then
+    return "Reference Price Indicator: Portfolio Transaction Port Contingent Transaction Cont (N)"
+  end
+  if value == "M" then
+    return "Reference Price Indicator: Benchmark Trade Benc Contingent Transaction Cont (M)"
+  end
+  if value == "Y" then
+    return "Reference Price Indicator: Benchmark Trade Benc Portfolio Transaction Port (Y)"
+  end
+  if value == "C" then
+    return "Reference Price Indicator: Contingent Transaction Cont (C)"
+  end
+  if value == "P" then
+    return "Reference Price Indicator: Portfolio Transaction Port (P)"
+  end
+  if value == "1" then
+    return "Reference Price Indicator: Market Closing Price Clse (1)"
+  end
+  if value == "2" then
+    return "Reference Price Indicator: Market Closing Price Clse Portfolio Transaction Port (2)"
+  end
+  if value == "-" then
+    return "Reference Price Indicator: Not A Reference Price Trade (-)"
+  end
+
+  return "Reference Price Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Reference Price Indicator
@@ -2686,7 +2877,14 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.special_dividend_indicator.display = fu
     return "Special Dividend Indicator: No Value"
   end
 
-  return "Special Dividend Indicator: "..value
+  if value == "E" then
+    return "Special Dividend Indicator: Special Dividend Trade Sdiv (E)"
+  end
+  if value == "-" then
+    return "Special Dividend Indicator: No Special Dividend Trade (-)"
+  end
+
+  return "Special Dividend Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Special Dividend Indicator
@@ -2829,8 +3027,7 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.timestamp.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.fields.timestamp
   if lseg_tradeecho_mifid2posttrade_gtp_v24_4.timestamp_format == 3 then field = omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.fields.timestamp_utc end
 

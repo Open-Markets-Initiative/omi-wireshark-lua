@@ -1707,8 +1707,7 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_20.trade_timestamp.dissect = func
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_20.fields.trade_timestamp
   if cboe_cxeequities_multicastdepthofbook_pitch_v6_20.timestamp_format == 3 then field = omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_20.fields.trade_timestamp_utc end
 

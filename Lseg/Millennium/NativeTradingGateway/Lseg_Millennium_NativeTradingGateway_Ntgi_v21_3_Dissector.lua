@@ -1309,8 +1309,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.expire_date_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.expire_date_time
   if lseg_millennium_nativetradinggateway_ntgi_v21_3.timestamp_format == 3 then field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.expire_date_time_utc end
 
@@ -1333,10 +1332,16 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.expire_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.expire_time
   if lseg_millennium_nativetradinggateway_ntgi_v21_3.timestamp_format == 3 then field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.expire_time_utc end
+
+  if value == 0 then
+    -- Null: keeps the field's type, reads as its name
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Expire Time: No Expiry")
+    return offset + length, value
+  end
 
   local seconds = value
   local nanos = 0
@@ -3417,8 +3422,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.seconds.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.seconds
   if lseg_millennium_nativetradinggateway_ntgi_v21_3.timestamp_format == 3 then field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.seconds_utc end
 
@@ -3869,8 +3873,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.transact_time.dissect = function
     local seconds = buffer(offset, 4):le_uint()
     local nanoseconds = buffer(offset + 4, 4):le_uint()
     local length = lseg_millennium_nativetradinggateway_ntgi_v21_3.transact_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.transact_time_utc
     if lseg_millennium_nativetradinggateway_ntgi_v21_3.timestamp_format == 2 then field = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.transact_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))

@@ -1114,8 +1114,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.send_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_referenceprices_lmesource_v4_18.fields.send_time
   if lme_lmeselect_referenceprices_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_referenceprices_lmesource_v4_18.fields.send_time_utc end
 
@@ -1251,8 +1250,7 @@ lme_lmeselect_referenceprices_lmesource_v4_18.time_of_event.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_referenceprices_lmesource_v4_18.fields.time_of_event
   if lme_lmeselect_referenceprices_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_referenceprices_lmesource_v4_18.fields.time_of_event_utc end
 

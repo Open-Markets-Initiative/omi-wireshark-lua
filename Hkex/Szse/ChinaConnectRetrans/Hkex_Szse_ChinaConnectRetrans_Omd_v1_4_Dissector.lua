@@ -1197,8 +1197,7 @@ hkex_szse_chinaconnectretrans_omd_v1_4.send_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_szse_chinaconnectretrans_omd_v1_4.fields.send_time
   if hkex_szse_chinaconnectretrans_omd_v1_4.timestamp_format == 3 then field = omi_hkex_szse_chinaconnectretrans_omd_v1_4.fields.send_time_utc end
 

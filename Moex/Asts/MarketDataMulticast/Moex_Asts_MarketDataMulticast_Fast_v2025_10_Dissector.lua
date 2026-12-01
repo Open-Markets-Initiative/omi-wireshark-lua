@@ -581,6 +581,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -1466,12 +1492,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.net_chg_prev_day = {}
 
 -- Display: Net Chg Prev Day
-moex_asts_marketdatamulticast_fast_v2025_10.net_chg_prev_day.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.net_chg_prev_day.display = function(value, mantissa, exponent)
   if value == nil then
     return "Net Chg Prev Day: No Value"
   end
 
-  return "Net Chg Prev Day: "..value
+  return "Net Chg Prev Day: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Net Chg Prev Day
@@ -1495,7 +1521,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.net_chg_prev_day.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.net_chg_prev_day.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.net_chg_prev_day.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.net_chg_prev_day, range, 0/0, display)
@@ -1511,12 +1537,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.price_improvement = {}
 
 -- Display: Price Improvement
-moex_asts_marketdatamulticast_fast_v2025_10.price_improvement.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.price_improvement.display = function(value, mantissa, exponent)
   if value == nil then
     return "Price Improvement: No Value"
   end
 
-  return "Price Improvement: "..value
+  return "Price Improvement: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Price Improvement
@@ -1540,7 +1566,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.price_improvement.dissect = function
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.price_improvement.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.price_improvement.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.price_improvement, range, 0/0, display)
@@ -2262,12 +2288,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_sent = {}
 
 -- Display: MD Entry Px (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px (Sent)
@@ -2291,7 +2317,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_sent.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.md_entry_px, range, 0/0, display)
@@ -2307,12 +2333,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_copy = {}
 
 -- Display: MD Entry Px (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px (Copy)
@@ -2343,7 +2369,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_copy.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.md_entry_px_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.md_entry_px, range, 0/0, display)
@@ -2359,12 +2385,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_sent = {}
 
 -- Display: MD Entry Size (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Size: No Value"
   end
 
-  return "MD Entry Size: "..value
+  return "MD Entry Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Size (Sent)
@@ -2388,7 +2414,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_sent.dissect = functio
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.md_entry_size, range, 0/0, display)
@@ -2404,12 +2430,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_copy = {}
 
 -- Display: MD Entry Size (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Size: No Value"
   end
 
-  return "MD Entry Size: "..value
+  return "MD Entry Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Size (Copy)
@@ -2440,7 +2466,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_copy.dissect = functio
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.md_entry_size_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.md_entry_size, range, 0/0, display)
@@ -2648,12 +2674,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_sent = {}
 
 -- Display: Accrued Interest Amt (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "Accrued Interest Amt: No Value"
   end
 
-  return "Accrued Interest Amt: "..value
+  return "Accrued Interest Amt: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Accrued Interest Amt (Sent)
@@ -2677,7 +2703,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_sent.dissect = 
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.accrued_interest_amt, range, 0/0, display)
@@ -2693,12 +2719,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_copy = {}
 
 -- Display: Accrued Interest Amt (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "Accrued Interest Amt: No Value"
   end
 
-  return "Accrued Interest Amt: "..value
+  return "Accrued Interest Amt: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Accrued Interest Amt (Copy)
@@ -2729,7 +2755,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_copy.dissect = 
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.accrued_interest_amt_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.accrued_interest_amt, range, 0/0, display)
@@ -2745,12 +2771,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.chg_from_wa_price = {}
 
 -- Display: Chg From WA Price
-moex_asts_marketdatamulticast_fast_v2025_10.chg_from_wa_price.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.chg_from_wa_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Chg From WA Price: No Value"
   end
 
-  return "Chg From WA Price: "..value
+  return "Chg From WA Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Chg From WA Price
@@ -2774,7 +2800,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.chg_from_wa_price.dissect = function
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.chg_from_wa_price.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.chg_from_wa_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.chg_from_wa_price, range, 0/0, display)
@@ -2790,12 +2816,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.chg_open_interest = {}
 
 -- Display: Chg Open Interest
-moex_asts_marketdatamulticast_fast_v2025_10.chg_open_interest.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.chg_open_interest.display = function(value, mantissa, exponent)
   if value == nil then
     return "Chg Open Interest: No Value"
   end
 
-  return "Chg Open Interest: "..value
+  return "Chg Open Interest: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Chg Open Interest
@@ -2819,7 +2845,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.chg_open_interest.dissect = function
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.chg_open_interest.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.chg_open_interest.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.chg_open_interest, range, 0/0, display)
@@ -2835,12 +2861,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.bid_market_size = {}
 
 -- Display: Bid Market Size
-moex_asts_marketdatamulticast_fast_v2025_10.bid_market_size.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.bid_market_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "Bid Market Size: No Value"
   end
 
-  return "Bid Market Size: "..value
+  return "Bid Market Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Bid Market Size
@@ -2864,7 +2890,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.bid_market_size.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.bid_market_size.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.bid_market_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.bid_market_size, range, 0/0, display)
@@ -2880,12 +2906,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.ask_market_size = {}
 
 -- Display: Ask Market Size
-moex_asts_marketdatamulticast_fast_v2025_10.ask_market_size.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.ask_market_size.display = function(value, mantissa, exponent)
   if value == nil then
     return "Ask Market Size: No Value"
   end
 
-  return "Ask Market Size: "..value
+  return "Ask Market Size: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Ask Market Size
@@ -2909,7 +2935,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.ask_market_size.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.ask_market_size.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.ask_market_size.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.ask_market_size, range, 0/0, display)
@@ -2947,12 +2973,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.trade_value_sent = {}
 
 -- Display: Trade Value (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.trade_value_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.trade_value_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "Trade Value: No Value"
   end
 
-  return "Trade Value: "..value
+  return "Trade Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Trade Value (Sent)
@@ -2976,7 +3002,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.trade_value_sent.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.trade_value_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.trade_value_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.trade_value, range, 0/0, display)
@@ -2992,12 +3018,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.trade_value_copy = {}
 
 -- Display: Trade Value (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.trade_value_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.trade_value_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "Trade Value: No Value"
   end
 
-  return "Trade Value: "..value
+  return "Trade Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Trade Value (Copy)
@@ -3028,7 +3054,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.trade_value_copy.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.trade_value_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.trade_value_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.trade_value, range, 0/0, display)
@@ -3044,12 +3070,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.yield_sent = {}
 
 -- Display: Yield (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.yield_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.yield_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "Yield: No Value"
   end
 
-  return "Yield: "..value
+  return "Yield: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Yield (Sent)
@@ -3073,7 +3099,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.yield_sent.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.yield_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.yield_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.yield, range, 0/0, display)
@@ -3089,12 +3115,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.yield_copy = {}
 
 -- Display: Yield (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.yield_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.yield_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "Yield: No Value"
   end
 
-  return "Yield: "..value
+  return "Yield: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Yield (Copy)
@@ -3125,7 +3151,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.yield_copy.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.yield_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.yield_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.yield, range, 0/0, display)
@@ -3141,12 +3167,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.total_volume_sent = {}
 
 -- Display: Total Volume (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.total_volume_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.total_volume_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "Total Volume: No Value"
   end
 
-  return "Total Volume: "..value
+  return "Total Volume: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Total Volume (Sent)
@@ -3170,7 +3196,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.total_volume_sent.dissect = function
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.total_volume_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.total_volume_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.total_volume, range, 0/0, display)
@@ -3186,12 +3212,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.total_volume_copy = {}
 
 -- Display: Total Volume (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.total_volume_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.total_volume_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "Total Volume: No Value"
   end
 
-  return "Total Volume: "..value
+  return "Total Volume: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Total Volume (Copy)
@@ -3222,7 +3248,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.total_volume_copy.dissect = function
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.total_volume_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.total_volume_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.total_volume, range, 0/0, display)
@@ -3282,12 +3308,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.chg_from_settlmnt = {}
 
 -- Display: Chg From Settlmnt
-moex_asts_marketdatamulticast_fast_v2025_10.chg_from_settlmnt.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.chg_from_settlmnt.display = function(value, mantissa, exponent)
   if value == nil then
     return "Chg From Settlmnt: No Value"
   end
 
-  return "Chg From Settlmnt: "..value
+  return "Chg From Settlmnt: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Chg From Settlmnt
@@ -3311,7 +3337,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.chg_from_settlmnt.dissect = function
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.chg_from_settlmnt.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.chg_from_settlmnt.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.chg_from_settlmnt, range, 0/0, display)
@@ -3616,12 +3642,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.min_curr_px = {}
 
 -- Display: Min Curr Px
-moex_asts_marketdatamulticast_fast_v2025_10.min_curr_px.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.min_curr_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Curr Px: No Value"
   end
 
-  return "Min Curr Px: "..value
+  return "Min Curr Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Curr Px
@@ -3645,7 +3671,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.min_curr_px.dissect = function(buffe
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.min_curr_px.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.min_curr_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.min_curr_px, range, 0/0, display)
@@ -3661,12 +3687,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.index_cross_rate = {}
 
 -- Display: Index Cross Rate
-moex_asts_marketdatamulticast_fast_v2025_10.index_cross_rate.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.index_cross_rate.display = function(value, mantissa, exponent)
   if value == nil then
     return "Index Cross Rate: No Value"
   end
 
-  return "Index Cross Rate: "..value
+  return "Index Cross Rate: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Index Cross Rate
@@ -3690,7 +3716,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.index_cross_rate.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.index_cross_rate.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.index_cross_rate.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.index_cross_rate, range, 0/0, display)
@@ -3866,12 +3892,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.price_sent = {}
 
 -- Display: Price (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.price_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.price_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "Price: No Value"
   end
 
-  return "Price: "..value
+  return "Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Price (Sent)
@@ -3895,7 +3921,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.price_sent.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.price_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.price_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.price, range, 0/0, display)
@@ -3911,12 +3937,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.price_copy = {}
 
 -- Display: Price (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.price_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.price_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "Price: No Value"
   end
 
-  return "Price: "..value
+  return "Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Price (Copy)
@@ -3947,7 +3973,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.price_copy.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.price_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.price_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.price, range, 0/0, display)
@@ -4013,12 +4039,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.nominal_value = {}
 
 -- Display: Nominal Value
-moex_asts_marketdatamulticast_fast_v2025_10.nominal_value.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.nominal_value.display = function(value, mantissa, exponent)
   if value == nil then
     return "Nominal Value: No Value"
   end
 
-  return "Nominal Value: "..value
+  return "Nominal Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Nominal Value
@@ -4042,7 +4068,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.nominal_value.dissect = function(buf
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.nominal_value.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.nominal_value.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.nominal_value, range, 0/0, display)
@@ -4058,12 +4084,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_sent = {}
 
 -- Display: Repo To Px (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "Repo To Px: No Value"
   end
 
-  return "Repo To Px: "..value
+  return "Repo To Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Repo To Px (Sent)
@@ -4087,7 +4113,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_sent.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.repo_to_px, range, 0/0, display)
@@ -4103,12 +4129,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_copy = {}
 
 -- Display: Repo To Px (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "Repo To Px: No Value"
   end
 
-  return "Repo To Px: "..value
+  return "Repo To Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Repo To Px (Copy)
@@ -4139,7 +4165,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_copy.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.repo_to_px_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.repo_to_px, range, 0/0, display)
@@ -4155,12 +4181,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_sent = {}
 
 -- Display: Buy Back Px (Sent)
-moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_sent.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_sent.display = function(value, mantissa, exponent)
   if value == nil then
     return "Buy Back Px: No Value"
   end
 
-  return "Buy Back Px: "..value
+  return "Buy Back Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Buy Back Px (Sent)
@@ -4184,7 +4210,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_sent.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_sent.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_sent.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.buy_back_px, range, 0/0, display)
@@ -4200,12 +4226,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_copy = {}
 
 -- Display: Buy Back Px (Copy)
-moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_copy.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_copy.display = function(value, mantissa, exponent)
   if value == nil then
     return "Buy Back Px: No Value"
   end
 
-  return "Buy Back Px: "..value
+  return "Buy Back Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Buy Back Px (Copy)
@@ -4236,7 +4262,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_copy.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_copy.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.buy_back_px_copy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.buy_back_px, range, 0/0, display)
@@ -4404,12 +4430,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.pml_upper_limit = {}
 
 -- Display: PML Upper Limit
-moex_asts_marketdatamulticast_fast_v2025_10.pml_upper_limit.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.pml_upper_limit.display = function(value, mantissa, exponent)
   if value == nil then
     return "PML Upper Limit: No Value"
   end
 
-  return "PML Upper Limit: "..value
+  return "PML Upper Limit: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: PML Upper Limit
@@ -4433,7 +4459,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.pml_upper_limit.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.pml_upper_limit.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.pml_upper_limit.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.pml_upper_limit, range, 0/0, display)
@@ -4449,12 +4475,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.pml_lower_limit = {}
 
 -- Display: PML Lower Limit
-moex_asts_marketdatamulticast_fast_v2025_10.pml_lower_limit.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.pml_lower_limit.display = function(value, mantissa, exponent)
   if value == nil then
     return "PML Lower Limit: No Value"
   end
 
-  return "PML Lower Limit: "..value
+  return "PML Lower Limit: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: PML Lower Limit
@@ -4478,7 +4504,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.pml_lower_limit.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.pml_lower_limit.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.pml_lower_limit.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.pml_lower_limit, range, 0/0, display)
@@ -4862,8 +4888,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.security_id.dissect = function(buffe
 
   value, offset = read_nullable_byte_vector(buffer, offset)
 
-  local range = buffer(start, offset - start)
-
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.security_id, value)
   else
@@ -4883,8 +4907,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.security_id_source.dissect = functio
   local value = nil
 
   value, offset = read_nullable_byte_vector(buffer, offset)
-
-  local range = buffer(start, offset - start)
 
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.security_id_source, value)
@@ -5038,8 +5060,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.asset.dissect = function(buffer, off
 
   value, offset = read_nullable_byte_vector(buffer, offset)
 
-  local range = buffer(start, offset - start)
-
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.asset, value)
   else
@@ -5081,8 +5101,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.gc_pool_id.dissect = function(buffer
   local value = nil
 
   value, offset = read_nullable_byte_vector(buffer, offset)
-
-  local range = buffer(start, offset - start)
 
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.gc_pool_id, value)
@@ -5163,8 +5181,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.cfi_code.dissect = function(buffer, 
 
   value, offset = read_nullable_byte_vector(buffer, offset)
 
-  local range = buffer(start, offset - start)
-
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.cfi_code, value)
   else
@@ -5184,8 +5200,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.security_type.dissect = function(buf
   local value = nil
 
   value, offset = read_nullable_byte_vector(buffer, offset)
-
-  local range = buffer(start, offset - start)
 
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.security_type, value)
@@ -5238,12 +5252,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.orig_issue_amt = {}
 
 -- Display: Orig Issue Amt
-moex_asts_marketdatamulticast_fast_v2025_10.orig_issue_amt.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.orig_issue_amt.display = function(value, mantissa, exponent)
   if value == nil then
     return "Orig Issue Amt: No Value"
   end
 
-  return "Orig Issue Amt: "..value
+  return "Orig Issue Amt: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Orig Issue Amt
@@ -5267,7 +5281,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.orig_issue_amt.dissect = function(bu
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.orig_issue_amt.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.orig_issue_amt.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.orig_issue_amt, range, 0/0, display)
@@ -5320,12 +5334,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.coupon_rate = {}
 
 -- Display: Coupon Rate
-moex_asts_marketdatamulticast_fast_v2025_10.coupon_rate.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.coupon_rate.display = function(value, mantissa, exponent)
   if value == nil then
     return "Coupon Rate: No Value"
   end
 
-  return "Coupon Rate: "..value
+  return "Coupon Rate: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Coupon Rate
@@ -5349,7 +5363,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.coupon_rate.dissect = function(buffe
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.coupon_rate.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.coupon_rate.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.coupon_rate, range, 0/0, display)
@@ -5402,12 +5416,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.dividend_net_px = {}
 
 -- Display: Dividend Net Px
-moex_asts_marketdatamulticast_fast_v2025_10.dividend_net_px.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.dividend_net_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Dividend Net Px: No Value"
   end
 
-  return "Dividend Net Px: "..value
+  return "Dividend Net Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Dividend Net Px
@@ -5431,7 +5445,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.dividend_net_px.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.dividend_net_px.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.dividend_net_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.dividend_net_px, range, 0/0, display)
@@ -5453,8 +5467,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.security_desc.dissect = function(buf
 
   value, offset = read_nullable_byte_vector(buffer, offset)
 
-  local range = buffer(start, offset - start)
-
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.security_desc, value)
   else
@@ -5475,8 +5487,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.encoded_security_desc.dissect = func
 
   value, offset = read_nullable_byte_vector(buffer, offset)
 
-  local range = buffer(start, offset - start)
-
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.encoded_security_desc, value)
   else
@@ -5496,8 +5506,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.quote_text.dissect = function(buffer
   local value = nil
 
   value, offset = read_nullable_byte_vector(buffer, offset)
-
-  local range = buffer(start, offset - start)
 
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.quote_text, value)
@@ -5563,8 +5571,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.instr_attrib_value.dissect = functio
 
   value, offset = read_nullable_byte_vector(buffer, offset)
 
-  local range = buffer(start, offset - start)
-
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.instr_attrib_value, value)
   else
@@ -5623,12 +5629,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.round_lot = {}
 
 -- Display: Round Lot
-moex_asts_marketdatamulticast_fast_v2025_10.round_lot.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.round_lot.display = function(value, mantissa, exponent)
   if value == nil then
     return "Round Lot: No Value"
   end
 
-  return "Round Lot: "..value
+  return "Round Lot: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Round Lot
@@ -5652,7 +5658,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.round_lot.dissect = function(buffer,
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.round_lot.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.round_lot.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.round_lot, range, 0/0, display)
@@ -5829,8 +5835,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.state_security_id.dissect = function
 
   value, offset = read_nullable_byte_vector(buffer, offset)
 
-  local range = buffer(start, offset - start)
-
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.state_security_id, value)
   else
@@ -5850,8 +5854,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.encoded_short_security_desc.dissect 
   local value = nil
 
   value, offset = read_nullable_byte_vector(buffer, offset)
-
-  local range = buffer(start, offset - start)
 
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.encoded_short_security_desc, value)
@@ -5873,8 +5875,6 @@ moex_asts_marketdatamulticast_fast_v2025_10.market_code.dissect = function(buffe
 
   value, offset = read_nullable_byte_vector(buffer, offset)
 
-  local range = buffer(start, offset - start)
-
   if value ~= nil then
     parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.market_code, value)
   else
@@ -5889,12 +5889,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.min_price_increment = {}
 
 -- Display: Min Price Increment
-moex_asts_marketdatamulticast_fast_v2025_10.min_price_increment.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.min_price_increment.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment: No Value"
   end
 
-  return "Min Price Increment: "..value
+  return "Min Price Increment: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment
@@ -5918,7 +5918,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.min_price_increment.dissect = functi
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.min_price_increment.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.min_price_increment.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.min_price_increment, range, 0/0, display)
@@ -5934,12 +5934,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_limit = {}
 
 -- Display: Mkt Share Limit
-moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_limit.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_limit.display = function(value, mantissa, exponent)
   if value == nil then
     return "Mkt Share Limit: No Value"
   end
 
-  return "Mkt Share Limit: "..value
+  return "Mkt Share Limit: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Mkt Share Limit
@@ -5963,7 +5963,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_limit.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_limit.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_limit.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.mkt_share_limit, range, 0/0, display)
@@ -5979,12 +5979,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_threshold = {}
 
 -- Display: Mkt Share Threshold
-moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_threshold.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_threshold.display = function(value, mantissa, exponent)
   if value == nil then
     return "Mkt Share Threshold: No Value"
   end
 
-  return "Mkt Share Threshold: "..value
+  return "Mkt Share Threshold: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Mkt Share Threshold
@@ -6008,7 +6008,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_threshold.dissect = functi
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_threshold.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.mkt_share_threshold.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.mkt_share_threshold, range, 0/0, display)
@@ -6024,12 +6024,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.max_orders_volume = {}
 
 -- Display: Max Orders Volume
-moex_asts_marketdatamulticast_fast_v2025_10.max_orders_volume.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.max_orders_volume.display = function(value, mantissa, exponent)
   if value == nil then
     return "Max Orders Volume: No Value"
   end
 
-  return "Max Orders Volume: "..value
+  return "Max Orders Volume: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Max Orders Volume
@@ -6053,7 +6053,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.max_orders_volume.dissect = function
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.max_orders_volume.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.max_orders_volume.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.max_orders_volume, range, 0/0, display)
@@ -6069,12 +6069,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.price_mvm_limit = {}
 
 -- Display: Price Mvm Limit
-moex_asts_marketdatamulticast_fast_v2025_10.price_mvm_limit.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.price_mvm_limit.display = function(value, mantissa, exponent)
   if value == nil then
     return "Price Mvm Limit: No Value"
   end
 
-  return "Price Mvm Limit: "..value
+  return "Price Mvm Limit: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Price Mvm Limit
@@ -6098,7 +6098,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.price_mvm_limit.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.price_mvm_limit.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.price_mvm_limit.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.price_mvm_limit, range, 0/0, display)
@@ -6114,12 +6114,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.face_value = {}
 
 -- Display: Face Value
-moex_asts_marketdatamulticast_fast_v2025_10.face_value.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.face_value.display = function(value, mantissa, exponent)
   if value == nil then
     return "Face Value: No Value"
   end
 
-  return "Face Value: "..value
+  return "Face Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Face Value
@@ -6143,7 +6143,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.face_value.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.face_value.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.face_value.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.face_value, range, 0/0, display)
@@ -6159,12 +6159,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.base_swap_px = {}
 
 -- Display: Base Swap Px
-moex_asts_marketdatamulticast_fast_v2025_10.base_swap_px.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.base_swap_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Base Swap Px: No Value"
   end
 
-  return "Base Swap Px: "..value
+  return "Base Swap Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Base Swap Px
@@ -6188,7 +6188,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.base_swap_px.dissect = function(buff
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.base_swap_px.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.base_swap_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.base_swap_px, range, 0/0, display)
@@ -6204,12 +6204,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.no_shares_issued = {}
 
 -- Display: No Shares Issued
-moex_asts_marketdatamulticast_fast_v2025_10.no_shares_issued.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.no_shares_issued.display = function(value, mantissa, exponent)
   if value == nil then
     return "No Shares Issued: No Value"
   end
 
-  return "No Shares Issued: "..value
+  return "No Shares Issued: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: No Shares Issued
@@ -6233,7 +6233,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.no_shares_issued.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.no_shares_issued.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.no_shares_issued.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.no_shares_issued, range, 0/0, display)
@@ -6249,12 +6249,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.high_limit = {}
 
 -- Display: High Limit
-moex_asts_marketdatamulticast_fast_v2025_10.high_limit.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.high_limit.display = function(value, mantissa, exponent)
   if value == nil then
     return "High Limit: No Value"
   end
 
-  return "High Limit: "..value
+  return "High Limit: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: High Limit
@@ -6278,7 +6278,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.high_limit.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.high_limit.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.high_limit.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.high_limit, range, 0/0, display)
@@ -6294,12 +6294,12 @@ end
 moex_asts_marketdatamulticast_fast_v2025_10.low_limit = {}
 
 -- Display: Low Limit
-moex_asts_marketdatamulticast_fast_v2025_10.low_limit.display = function(value)
+moex_asts_marketdatamulticast_fast_v2025_10.low_limit.display = function(value, mantissa, exponent)
   if value == nil then
     return "Low Limit: No Value"
   end
 
-  return "Low Limit: "..value
+  return "Low Limit: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Low Limit
@@ -6323,7 +6323,7 @@ moex_asts_marketdatamulticast_fast_v2025_10.low_limit.dissect = function(buffer,
 
   local range = buffer(start, offset - start)
 
-  local display = moex_asts_marketdatamulticast_fast_v2025_10.low_limit.display(value)
+  local display = moex_asts_marketdatamulticast_fast_v2025_10.low_limit.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_asts_marketdatamulticast_fast_v2025_10.fields.low_limit, range, 0/0, display)

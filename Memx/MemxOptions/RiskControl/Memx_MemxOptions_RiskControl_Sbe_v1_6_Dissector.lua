@@ -1354,8 +1354,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.sending_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.sending_time
   if memx_memxoptions_riskcontrol_sbe_v1_6.timestamp_format == 3 then field = omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.sending_time_utc end
 
@@ -1715,8 +1714,7 @@ memx_memxoptions_riskcontrol_sbe_v1_6.transact_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.transact_time
   if memx_memxoptions_riskcontrol_sbe_v1_6.timestamp_format == 3 then field = omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.transact_time_utc end
 

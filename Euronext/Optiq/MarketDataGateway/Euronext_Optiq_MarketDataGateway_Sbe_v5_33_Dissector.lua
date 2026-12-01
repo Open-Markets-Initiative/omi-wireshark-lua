@@ -846,13 +846,12 @@ euronext_optiq_marketdatagateway_sbe_v5_33.bid_offer_date_time.dissect = functio
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.bid_offer_date_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.bid_offer_date_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Bid Offer Date Time: No Value")
     return offset + length, value
@@ -1235,8 +1234,7 @@ euronext_optiq_marketdatagateway_sbe_v5_33.closing_reference_time.dissect = func
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.closing_reference_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.closing_reference_time_utc end
 
@@ -1371,13 +1369,12 @@ euronext_optiq_marketdatagateway_sbe_v5_33.confirmed_reference_time.dissect = fu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.confirmed_reference_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.confirmed_reference_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Confirmed Reference Time: No Value")
     return offset + length, value
@@ -3275,8 +3272,7 @@ euronext_optiq_marketdatagateway_sbe_v5_33.event_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.event_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.event_time_utc end
 
@@ -3900,8 +3896,7 @@ euronext_optiq_marketdatagateway_sbe_v5_33.high_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.high_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.high_time_utc end
 
@@ -5084,13 +5079,12 @@ euronext_optiq_marketdatagateway_sbe_v5_33.liquidation_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.liquidation_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.liquidation_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Liquidation Time: No Value")
     return offset + length, value
@@ -5373,8 +5367,7 @@ euronext_optiq_marketdatagateway_sbe_v5_33.low_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.low_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.low_time_utc end
 
@@ -7766,8 +7759,7 @@ euronext_optiq_marketdatagateway_sbe_v5_33.opening_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.opening_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.opening_time_utc end
 
@@ -8084,13 +8076,12 @@ euronext_optiq_marketdatagateway_sbe_v5_33.original_report_timestamp.dissect = f
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.original_report_timestamp
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.original_report_timestamp_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Original Report Timestamp: No Value")
     return offset + length, value
@@ -8138,8 +8129,7 @@ euronext_optiq_marketdatagateway_sbe_v5_33.packet_time.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.packet_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.packet_time_utc end
 
@@ -9459,13 +9449,12 @@ euronext_optiq_marketdatagateway_sbe_v5_33.retransmission_end_time.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.retransmission_end_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.retransmission_end_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Retransmission End Time: No Value")
     return offset + length, value
@@ -9490,13 +9479,12 @@ euronext_optiq_marketdatagateway_sbe_v5_33.retransmission_start_time.dissect = f
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.retransmission_start_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.retransmission_start_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Retransmission Start Time: No Value")
     return offset + length, value
@@ -9596,13 +9584,12 @@ euronext_optiq_marketdatagateway_sbe_v5_33.scheduled_event_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.scheduled_event_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.scheduled_event_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Scheduled Event Time: No Value")
     return offset + length, value
@@ -10011,8 +9998,7 @@ euronext_optiq_marketdatagateway_sbe_v5_33.snapshot_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.snapshot_time
   if euronext_optiq_marketdatagateway_sbe_v5_33.timestamp_format == 3 then field = omi_euronext_optiq_marketdatagateway_sbe_v5_33.fields.snapshot_time_utc end
 

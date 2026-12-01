@@ -742,8 +742,7 @@ cboe_c1options_multicasttop_pitch_v1_2_64.epoch_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_multicasttop_pitch_v1_2_64.fields.epoch_time
   if cboe_c1options_multicasttop_pitch_v1_2_64.timestamp_format == 3 then field = omi_cboe_c1options_multicasttop_pitch_v1_2_64.fields.epoch_time_utc end
 
@@ -1063,8 +1062,7 @@ cboe_c1options_multicasttop_pitch_v1_2_64.midnight_reference.current = nil
 
 -- Generated: Midnight Reference
 cboe_c1options_multicasttop_pitch_v1_2_64.midnight_reference.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_multicasttop_pitch_v1_2_64.fields.midnight_reference
   if cboe_c1options_multicasttop_pitch_v1_2_64.timestamp_format == 3 then field = omi_cboe_c1options_multicasttop_pitch_v1_2_64.fields.midnight_reference_utc end
   local midnight_reference = parent:add(field, range, NSTime.new(value, 0))
@@ -1077,8 +1075,7 @@ cboe_c1options_multicasttop_pitch_v1_2_64.midnight_reference.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_multicasttop_pitch_v1_2_64.fields.midnight_reference
   if cboe_c1options_multicasttop_pitch_v1_2_64.timestamp_format == 3 then field = omi_cboe_c1options_multicasttop_pitch_v1_2_64.fields.midnight_reference_utc end
 

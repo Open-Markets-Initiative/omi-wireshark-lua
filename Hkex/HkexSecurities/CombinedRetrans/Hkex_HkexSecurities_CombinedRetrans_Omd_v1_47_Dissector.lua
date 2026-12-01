@@ -826,12 +826,22 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio = {}
 hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio.size = 4
 
 -- Display: Conversion Ratio
-hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio.display = function(value)
+hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == 0 then
+    return "Conversion Ratio: Not Available"
+  end
+
   return "Conversion Ratio: "..value
 end
 
 -- Translate: Conversion Ratio
 hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio.translate = function(raw)
+  -- Check null sentinel value
+  if raw == 0 then
+    return 0/0
+  end
+
   return raw/1000
 end
 
@@ -841,7 +851,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio.dissect = functio
   local range = buffer(offset, length)
   local raw = range:le_uint()
   local value = hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio.translate(raw)
-  local display = hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio.display(value, buffer, offset, packet, parent)
+  local display = hkex_hkexsecurities_combinedretrans_omd_v1_47.conversion_ratio.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.conversion_ratio, range, value, display)
 
@@ -860,8 +870,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.cooling_off_end_time.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.cooling_off_end_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.cooling_off_end_time_utc end
 
@@ -884,8 +893,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.cooling_off_start_time.dissect = f
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.cooling_off_start_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.cooling_off_start_time_utc end
 
@@ -1040,8 +1048,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.daily_quota_balance_time.dissect =
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.daily_quota_balance_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.daily_quota_balance_time_utc end
 
@@ -1310,13 +1317,12 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.end_date_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.end_date_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.end_date_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("End Date Time: Not Available")
     return offset + length, value
@@ -1931,13 +1937,12 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.index_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.index_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.index_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Index Time: No Value")
     return offset + length, value
@@ -3292,12 +3297,22 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit = {}
 hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit.size = 4
 
 -- Display: Pos Lower Limit
-hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit.display = function(value)
+hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == 0 then
+    return "Pos Lower Limit: Not Available"
+  end
+
   return "Pos Lower Limit: "..value
 end
 
 -- Translate: Pos Lower Limit
 hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit.translate = function(raw)
+  -- Check null sentinel value
+  if raw == 0 then
+    return 0/0
+  end
+
   return raw/1000
 end
 
@@ -3307,7 +3322,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit.dissect = function
   local range = buffer(offset, length)
   local raw = range:le_int()
   local value = hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit.translate(raw)
-  local display = hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit.display(value, buffer, offset, packet, parent)
+  local display = hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_lower_limit.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.pos_lower_limit, range, value, display)
 
@@ -3321,12 +3336,22 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit = {}
 hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit.size = 4
 
 -- Display: Pos Upper Limit
-hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit.display = function(value)
+hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == 0 then
+    return "Pos Upper Limit: Not Available"
+  end
+
   return "Pos Upper Limit: "..value
 end
 
 -- Translate: Pos Upper Limit
 hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit.translate = function(raw)
+  -- Check null sentinel value
+  if raw == 0 then
+    return 0/0
+  end
+
   return raw/1000
 end
 
@@ -3336,7 +3361,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit.dissect = function
   local range = buffer(offset, length)
   local raw = range:le_int()
   local value = hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit.translate(raw)
-  local display = hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit.display(value, buffer, offset, packet, parent)
+  local display = hkex_hkexsecurities_combinedretrans_omd_v1_47.pos_upper_limit.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.pos_upper_limit, range, value, display)
 
@@ -3572,8 +3597,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.release_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.release_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.release_time_utc end
 
@@ -3793,8 +3817,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.send_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.send_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.send_time_utc end
 
@@ -4059,13 +4082,12 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.start_date_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.start_date_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.start_date_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Start Date Time: Not Available")
     return offset + length, value
@@ -4329,8 +4351,7 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.trade_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.trade_time
   if hkex_hkexsecurities_combinedretrans_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.trade_time_utc end
 

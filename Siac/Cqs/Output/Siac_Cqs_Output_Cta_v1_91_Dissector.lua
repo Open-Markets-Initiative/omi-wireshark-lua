@@ -2401,8 +2401,7 @@ siac_cqs_output_cta_v1_91.seconds.dissect = function(buffer, offset, packet, par
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_siac_cqs_output_cta_v1_91.fields.seconds
   if siac_cqs_output_cta_v1_91.timestamp_format == 3 then field = omi_siac_cqs_output_cta_v1_91.fields.seconds_utc end
 
@@ -2960,8 +2959,7 @@ siac_cqs_output_cta_v1_91.adf_timestamp.dissect = function(buffer, offset, packe
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cqs_output_cta_v1_91.adf_timestamp.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cqs_output_cta_v1_91.fields.adf_timestamp_utc
     if siac_cqs_output_cta_v1_91.timestamp_format == 2 then field = omi_siac_cqs_output_cta_v1_91.fields.adf_timestamp end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
@@ -3022,12 +3020,11 @@ siac_cqs_output_cta_v1_91.participant_timestamp.dissect = function(buffer, offse
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cqs_output_cta_v1_91.participant_timestamp.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cqs_output_cta_v1_91.fields.participant_timestamp_utc
     if siac_cqs_output_cta_v1_91.timestamp_format == 2 then field = omi_siac_cqs_output_cta_v1_91.fields.participant_timestamp end
     if seconds == 0 and nanoseconds == 0 then
-      -- Null: the field keeps its type, and the line says so instead
+      -- Null: keeps the field's type, reads as its name
       parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Participant Timestamp: Not Provided")
     else
@@ -4938,8 +4935,7 @@ siac_cqs_output_cta_v1_91.sip_block_timestamp.dissect = function(buffer, offset,
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cqs_output_cta_v1_91.sip_block_timestamp.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cqs_output_cta_v1_91.fields.sip_block_timestamp_utc
     if siac_cqs_output_cta_v1_91.timestamp_format == 2 then field = omi_siac_cqs_output_cta_v1_91.fields.sip_block_timestamp end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))

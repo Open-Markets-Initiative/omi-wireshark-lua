@@ -35,7 +35,8 @@ omi_okx_okxdigital_marketdata_sbe_v1_0.fields.group_size_16_encoding = ProtoFiel
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.inst_id_code = ProtoField.new("Inst Id Code", "okx.okxdigital.marketdata.sbe.v1.0.instidcode", ftypes.INT64, nil, nil, nil, "instIdCode")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.num_in_group = ProtoField.new("Num In Group", "okx.okxdigital.marketdata.sbe.v1.0.numingroup", ftypes.UINT16, nil, nil, nil, "numInGroup")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ord_count = ProtoField.new("Ord Count", "okx.okxdigital.marketdata.sbe.v1.0.ordcount", ftypes.INT32, nil, nil, nil, "Number of orders at the price level")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.out_time = ProtoField.new("Out Time", "okx.okxdigital.marketdata.sbe.v1.0.outtime", ftypes.INT64, nil, nil, nil, "outTime")
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.out_time_utc = ProtoField.new("Out Time", "okx.okxdigital.marketdata.sbe.v1.0.outtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "outTime")
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.out_time = ProtoField.new("Out Time", "okx.okxdigital.marketdata.sbe.v1.0.outtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "outTime")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.prev_seq_id = ProtoField.new("Prev Seq Id", "okx.okxdigital.marketdata.sbe.v1.0.prevseqid", ftypes.INT64, nil, nil, nil, "prevSeqId")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_exponent = ProtoField.new("Px Exponent", "okx.okxdigital.marketdata.sbe.v1.0.pxexponent", ftypes.INT8, nil, nil, nil, "pxExponent")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_mantissa = ProtoField.new("Px Mantissa", "okx.okxdigital.marketdata.sbe.v1.0.pxmantissa", ftypes.INT64, nil, nil, nil, "pxMantissa")
@@ -51,7 +52,8 @@ omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_exponent = ProtoField.new("Sz E
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_mantissa = ProtoField.new("Sz Mantissa", "okx.okxdigital.marketdata.sbe.v1.0.szmantissa", ftypes.INT64, nil, nil, nil, "szMantissa")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.template_id = ProtoField.new("Template Id", "okx.okxdigital.marketdata.sbe.v1.0.templateid", ftypes.UINT16, nil, nil, nil, "Template id of the message")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.trade_id = ProtoField.new("Trade Id", "okx.okxdigital.marketdata.sbe.v1.0.tradeid", ftypes.INT64, nil, nil, nil, "tradeId")
-omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ts_us = ProtoField.new("Ts Us", "okx.okxdigital.marketdata.sbe.v1.0.tsus", ftypes.INT64, nil, nil, nil, "tsUs")
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ts_us_utc = ProtoField.new("Ts Us", "okx.okxdigital.marketdata.sbe.v1.0.tsus.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "tsUs")
+omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ts_us = ProtoField.new("Ts Us", "okx.okxdigital.marketdata.sbe.v1.0.tsus", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "tsUs")
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.version = ProtoField.new("Version", "okx.okxdigital.marketdata.sbe.v1.0.version", ftypes.UINT16, nil, nil, nil, "Schema version")
 
 -- Okx OkxDigital MarketData Sbe 1.0 Framing
@@ -77,6 +79,20 @@ omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_mess
 omi_okx_okxdigital_marketdata_sbe_v1_0.fields.snapshot_depth_response_event_message_bids_group_index = ProtoField.new("Snapshot Depth Response Event Message Bids Group Index", "okx.okxdigital.marketdata.sbe.v1.0.snapshotdepthresponseeventmessagebidsgroupindex", ftypes.UINT16)
 
 -----------------------------------------------------------------------
+-- Okx OkxDigital MarketData Sbe 1.0 Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "DateTime Local", 2 },
+  { 2, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+okx_okxdigital_marketdata_sbe_v1_0.timestamp_format = 3
+
+
+-----------------------------------------------------------------------
 -- Declare Dissection Options
 -----------------------------------------------------------------------
 
@@ -96,6 +112,8 @@ omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_headers = Pref.bool("Show Head
 omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
+omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
 -- Handle changed preferences
 function omi_okx_okxdigital_marketdata_sbe_v1_0.prefs_changed()
 
@@ -114,6 +132,9 @@ function omi_okx_okxdigital_marketdata_sbe_v1_0.prefs_changed()
   end
   if show.indexes ~= omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_indexes then
     show.indexes = omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.show_indexes
+  end
+  if okx_okxdigital_marketdata_sbe_v1_0.timestamp_format ~= omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.timestamp_format then
+    okx_okxdigital_marketdata_sbe_v1_0.timestamp_format = omi_okx_okxdigital_marketdata_sbe_v1_0.prefs.timestamp_format
   end
 end
 
@@ -381,19 +402,19 @@ okx_okxdigital_marketdata_sbe_v1_0.out_time = {}
 -- Size: Out Time
 okx_okxdigital_marketdata_sbe_v1_0.out_time.size = 8
 
--- Display: Out Time
-okx_okxdigital_marketdata_sbe_v1_0.out_time.display = function(value)
-  return "Out Time: "..value
-end
-
 -- Dissect: Out Time
 okx_okxdigital_marketdata_sbe_v1_0.out_time.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.out_time.size
   local range = buffer(offset, length)
   local value = range:le_int64()
-  local display = okx_okxdigital_marketdata_sbe_v1_0.out_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.out_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_okx_okxdigital_marketdata_sbe_v1_0.fields.out_time
+  if okx_okxdigital_marketdata_sbe_v1_0.timestamp_format == 3 then field = omi_okx_okxdigital_marketdata_sbe_v1_0.fields.out_time_utc end
+
+  local seconds = (value / UInt64(1000000)):tonumber()
+  local nanos = (value % UInt64(1000000)):tonumber() * 1000
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -681,19 +702,19 @@ okx_okxdigital_marketdata_sbe_v1_0.ts_us = {}
 -- Size: Ts Us
 okx_okxdigital_marketdata_sbe_v1_0.ts_us.size = 8
 
--- Display: Ts Us
-okx_okxdigital_marketdata_sbe_v1_0.ts_us.display = function(value)
-  return "Ts Us: "..value
-end
-
 -- Dissect: Ts Us
 okx_okxdigital_marketdata_sbe_v1_0.ts_us.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.ts_us.size
   local range = buffer(offset, length)
   local value = range:le_int64()
-  local display = okx_okxdigital_marketdata_sbe_v1_0.ts_us.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ts_us, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ts_us
+  if okx_okxdigital_marketdata_sbe_v1_0.timestamp_format == 3 then field = omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ts_us_utc end
+
+  local seconds = (value / UInt64(1000000)):tonumber()
+  local nanos = (value % UInt64(1000000)):tonumber() * 1000
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

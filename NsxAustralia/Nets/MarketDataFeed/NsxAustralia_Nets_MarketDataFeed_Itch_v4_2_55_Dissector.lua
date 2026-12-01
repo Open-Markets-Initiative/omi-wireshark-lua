@@ -843,8 +843,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.dissect = function(buffer, 
   local range = buffer(offset, length)
   local packed = range:uint64():tonumber()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.expiry_utc
   if nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_format == 2 then field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.expiry end
 
@@ -1025,8 +1024,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.dissect = function(buffer,
   local range = buffer(offset, length)
   local packed = range:uint64():tonumber()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.listing_utc
   if nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_format == 2 then field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.listing end
 
@@ -1137,8 +1135,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.current = nil
 
 -- Generated: Nanosecond
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond
   if nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_format == 3 then field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond_utc end
   local nanosecond = parent:add(field, range, NSTime.new((value / UInt64(1000000000)):tonumber(), (value % UInt64(1000000000)):tonumber()))
@@ -1151,8 +1148,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond
   if nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_format == 3 then field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond_utc end
 
@@ -1834,8 +1830,7 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.scheduled_time
   if nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp_format == 3 then field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.scheduled_time_utc end
 

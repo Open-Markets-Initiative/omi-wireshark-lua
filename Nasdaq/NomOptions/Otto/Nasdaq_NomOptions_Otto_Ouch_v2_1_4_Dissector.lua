@@ -1560,8 +1560,7 @@ nasdaq_nomoptions_otto_ouch_v2_1_4.effective_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nomoptions_otto_ouch_v2_1_4.fields.effective_time
   if nasdaq_nomoptions_otto_ouch_v2_1_4.timestamp_format == 3 then field = omi_nasdaq_nomoptions_otto_ouch_v2_1_4.fields.effective_time_utc end
 

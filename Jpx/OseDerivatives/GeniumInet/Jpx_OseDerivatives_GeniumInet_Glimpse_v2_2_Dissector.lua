@@ -120,6 +120,13 @@ omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trading_status_data_messag
 -- Jpx OseDerivatives GeniumInet Glimpse 2.2 Generated Fields
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "jpx.osederivatives.geniuminet.glimpse.v2.2.sequenceddatapacketsequencenumber", ftypes.UINT64)
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.timestamp = ProtoField.new("Timestamp", "jpx.osederivatives.geniuminet.glimpse.v2.2.timestamp", ftypes.UINT64)
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_equilibrium_price = ProtoField.new("Scaled Equilibrium Price", "jpx.osederivatives.geniuminet.glimpse.v2.2.scaledequilibriumprice", ftypes.DOUBLE)
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_nominal_value = ProtoField.new("Scaled Nominal Value", "jpx.osederivatives.geniuminet.glimpse.v2.2.scalednominalvalue", ftypes.DOUBLE)
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price = ProtoField.new("Scaled Price", "jpx.osederivatives.geniuminet.glimpse.v2.2.scaledprice", ftypes.DOUBLE)
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_from = ProtoField.new("Scaled Price From", "jpx.osederivatives.geniuminet.glimpse.v2.2.scaledpricefrom", ftypes.DOUBLE)
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_to = ProtoField.new("Scaled Price To", "jpx.osederivatives.geniuminet.glimpse.v2.2.scaledpriceto", ftypes.DOUBLE)
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_strike_price = ProtoField.new("Scaled Strike Price", "jpx.osederivatives.geniuminet.glimpse.v2.2.scaledstrikeprice", ftypes.DOUBLE)
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_trade_price = ProtoField.new("Scaled Trade Price", "jpx.osederivatives.geniuminet.glimpse.v2.2.scaledtradeprice", ftypes.DOUBLE)
 
 -- Jpx OseDerivatives GeniumInet Glimpse 2.2 Expert Info
 jpx_osederivatives_geniuminet_glimpse_v2_2.experts = {}
@@ -141,6 +148,9 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp_format = 3
 
+-- Scaled Nominal Value format (true = decimal-scaled, false = raw mantissa)
+jpx_osederivatives_geniuminet_glimpse_v2_2.format_decimals = true
+
 -- assumed connection role
 local role_enum = {
   { 1, "Resolve from the conversation", 0 },
@@ -156,6 +166,7 @@ local role_enum = {
 local show = {}
 
 -- Jpx OseDerivatives GeniumInet Glimpse 2.2 Element Dissection Options
+show.records = true
 show.structs = true
 show.headers = true
 show.session_messages = true
@@ -164,6 +175,7 @@ show.padding = false
 show.sequences = true
 
 -- Register Jpx OseDerivatives GeniumInet Glimpse 2.2 Show Options
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.resolve_records = Pref.bool("Series Information Basic Message", show.records, "Cache records and resolve cross-packet lookups")
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.acceptor_port = Pref.uint("Acceptor Port", 0, "Port the acceptor listens on; 0 resolves each frame's role from its conversation")
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.assume_role = Pref.enum("Assume Role", 0, "Connection role assumed for every frame, for captures that start mid conversation", role_enum, false)
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.swap_sides = Pref.bool("Swap Sides", false, "The first frame seen of each conversation was the acceptor's, not the initiator's; for captures that start mid conversation")
@@ -173,6 +185,7 @@ omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.show_session_messages = Pre
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
+omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.format_decimals = Pref.bool("Format Decimals", true, "Format decimal-scaled fields as scaled values (off = raw mantissa)")
 
 omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -180,6 +193,9 @@ omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.timestamp_format = Pref.enu
 function omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs_changed()
 
   -- Check if preferences have changed
+  if show.records ~= omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.resolve_records then
+    show.records = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.resolve_records
+  end
   if show.application_messages ~= omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.show_application_messages then
     show.application_messages = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.show_application_messages
   end
@@ -197,6 +213,9 @@ function omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs_changed()
   end
   if show.sequences ~= omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.show_sequences then
     show.sequences = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.show_sequences
+  end
+  if jpx_osederivatives_geniuminet_glimpse_v2_2.format_decimals ~= omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.format_decimals then
+    jpx_osederivatives_geniuminet_glimpse_v2_2.format_decimals = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.format_decimals
   end
   if jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp_format ~= omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.timestamp_format then
     jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp_format = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.prefs.timestamp_format
@@ -228,7 +247,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.conversation.data = function(packet)
   local key = jpx_osederivatives_geniuminet_glimpse_v2_2.conversation.key(packet)
   local data = jpx_osederivatives_geniuminet_glimpse_v2_2.conversation.flows[key]
   if data == nil then
-    data = { accepted_sequence_number = { last = nil, frames = {} }, second = { last = nil, frames = {} }, sequence = { next = nil, frames = {} } }
+    data = { accepted_sequence_number = { last = nil, frames = {} }, second = { last = nil, frames = {} }, series_information_basic_message = {}, sequence = { next = nil, frames = {} } }
     jpx_osederivatives_geniuminet_glimpse_v2_2.conversation.flows[key] = data
   end
   return data
@@ -603,7 +622,10 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.size = 4
 
 -- Display: Expiration Date
 jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.display = function(value)
-  return "Expiration Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Expiration Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Expiration Date
@@ -843,8 +865,21 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value =
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value.size = 2
 
 -- Display: Number Of Decimals In Nominal Value
+jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value.labels = {
+  [0] = "Number Of Decimals In Nominal Value: Zero Decimals (0)",
+  [1] = "Number Of Decimals In Nominal Value: One Decimals (1)",
+  [2] = "Number Of Decimals In Nominal Value: Two Decimals (2)",
+  [3] = "Number Of Decimals In Nominal Value: Three Decimals (3)",
+  [4] = "Number Of Decimals In Nominal Value: Four Decimals (4)",
+  [5] = "Number Of Decimals In Nominal Value: Five Decimals (5)",
+  [6] = "Number Of Decimals In Nominal Value: Six Decimals (6)",
+  [7] = "Number Of Decimals In Nominal Value: Seven Decimals (7)",
+  [8] = "Number Of Decimals In Nominal Value: Eight Decimals (8)",
+  [9] = "Number Of Decimals In Nominal Value: Nine Decimals (9)",
+}
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value.display = function(value)
-  return "Number Of Decimals In Nominal Value: "..value
+  return jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_nominal_value.labels[value] or "Number Of Decimals In Nominal Value: Unknown("..value..")"
 end
 
 -- Dissect: Number Of Decimals In Nominal Value
@@ -889,8 +924,21 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price = 
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.size = 2
 
 -- Display: Number Of Decimals In Strike Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.labels = {
+  [0] = "Number Of Decimals In Strike Price: Zero Decimals (0)",
+  [1] = "Number Of Decimals In Strike Price: One Decimals (1)",
+  [2] = "Number Of Decimals In Strike Price: Two Decimals (2)",
+  [3] = "Number Of Decimals In Strike Price: Three Decimals (3)",
+  [4] = "Number Of Decimals In Strike Price: Four Decimals (4)",
+  [5] = "Number Of Decimals In Strike Price: Five Decimals (5)",
+  [6] = "Number Of Decimals In Strike Price: Six Decimals (6)",
+  [7] = "Number Of Decimals In Strike Price: Seven Decimals (7)",
+  [8] = "Number Of Decimals In Strike Price: Eight Decimals (8)",
+  [9] = "Number Of Decimals In Strike Price: Nine Decimals (9)",
+}
+
 jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.display = function(value)
-  return "Number Of Decimals In Strike Price: "..value
+  return jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.labels[value] or "Number Of Decimals In Strike Price: Unknown("..value..")"
 end
 
 -- Dissect: Number Of Decimals In Strike Price
@@ -1007,6 +1055,43 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id = {}
 
 -- Size: Order Book Id
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.size = 4
+
+-- Lookup: Order Book Id
+jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup = function(buffer, offset, packet, parent)
+  local length = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.size
+  local range = buffer(offset, length)
+  local value = range:uint()
+  local display = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.display(value, buffer, offset, packet, parent)
+
+  if not show.records then
+    jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current = nil
+    parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_id, range, value, display)
+
+    return offset + length, value
+  end
+
+  -- Lookup Series Information Basic Message record
+  local record = jpx_osederivatives_geniuminet_glimpse_v2_2.conversation.current.series_information_basic_message[value]
+
+  -- The record as it stood at this frame, however often it is dissected again
+  while record ~= nil and record.record_frame > packet.number do
+    record = record.record_previous
+  end
+
+  -- A key with no record clears the last one, so nothing reads another key's values
+  jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current = record
+
+  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.order_book_id, range, value, display)
+
+  if record ~= nil then
+    if record.number_of_decimals_in_price ~= nil then
+      local entry_number_of_decimals_in_price = field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.number_of_decimals_in_price, record.number_of_decimals_in_price)
+      entry_number_of_decimals_in_price:set_generated()
+    end
+  end
+
+  return offset + length, value, record
+end
 
 -- Display: Order Book Id
 jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.display = function(value)
@@ -1553,8 +1638,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.second.current = nil
 
 -- Generated: Second
 jpx_osederivatives_geniuminet_glimpse_v2_2.second.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.second
   if jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp_format == 3 then field = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.second_utc end
   local second = parent:add(field, range, NSTime.new(value, 0))
@@ -1567,8 +1651,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.second.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.second
   if jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp_format == 3 then field = omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.second_utc end
 
@@ -1936,6 +2019,54 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.username.dissect = function(buffer, o
   return offset + length, value
 end
 
+-- Scaled Equilibrium Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price = {}
+
+-- Display: Scaled Equilibrium Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.display = function(value)
+  return "Scaled Equilibrium Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Equilibrium Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.composite = function(buffer, offset, record, packet, parent)
+  local length = jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_equilibrium_price, range, 0/0, "Scaled Equilibrium Price: No Value")
+    local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.display(mantissa)
+
+    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.equilibrium_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa / (10 ^ record.number_of_decimals_in_price)
+  local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.display(value)
+  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_equilibrium_price, range, value, display)
+  local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.display(mantissa)
+
+  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.equilibrium_price, range, mantissa, mantissa_display)
+
+  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  number_of_decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Equilibrium Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.dissect = function(buffer, offset, packet, parent)
+  if jpx_osederivatives_geniuminet_glimpse_v2_2.format_decimals then
+    local record = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current
+    if record ~= nil and record.number_of_decimals_in_price ~= nil then
+      return jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.dissect(buffer, offset, packet, parent)
+end
+
 -- Timestamp
 jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp = {}
 
@@ -1982,6 +2113,340 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.dissect = function(buffer, 
   end
 
   return jpx_osederivatives_geniuminet_glimpse_v2_2.nanoseconds.dissect(buffer, offset, packet, parent)
+end
+
+-- Scaled Nominal Value
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value = {}
+
+-- Display: Scaled Nominal Value
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display = function(value)
+  return "Scaled Nominal Value: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Nominal Value with an unrecognised code
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display_uncoded = function(value)
+  return "Scaled Nominal Value: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Nominal Value
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.dissect = function(buffer, offset, packet, parent)
+  local length = jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value.size
+  local range = buffer(offset, length)
+  local mantissa = range:uint64()
+
+  local value
+  local display
+  if number_of_decimals_in_nominal_value == 0 then
+    value = mantissa:tonumber()
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 1 then
+    value = mantissa:tonumber() / (10 ^ 1)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 2 then
+    value = mantissa:tonumber() / (10 ^ 2)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 3 then
+    value = mantissa:tonumber() / (10 ^ 3)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 4 then
+    value = mantissa:tonumber() / (10 ^ 4)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 5 then
+    value = mantissa:tonumber() / (10 ^ 5)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 6 then
+    value = mantissa:tonumber() / (10 ^ 6)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 7 then
+    value = mantissa:tonumber() / (10 ^ 7)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 8 then
+    value = mantissa:tonumber() / (10 ^ 8)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  elseif number_of_decimals_in_nominal_value == 9 then
+    value = mantissa:tonumber() / (10 ^ 9)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display(value)
+  else
+    value = mantissa:tonumber()
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_nominal_value, range, value, display)
+  local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value.display(mantissa)
+
+  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.nominal_value, range, mantissa, mantissa_display)
+
+  local number_of_decimals_in_nominal_value_entry = field_tree:add("Number Of Decimals In Nominal Value: " .. tostring(number_of_decimals_in_nominal_value))
+  number_of_decimals_in_nominal_value_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price = {}
+
+-- Display: Scaled Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.display = function(value)
+  return "Scaled Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.composite = function(buffer, offset, record, packet, parent)
+  local length = jpx_osederivatives_geniuminet_glimpse_v2_2.price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price, range, 0/0, "Scaled Price: No Value")
+    local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price.display(mantissa)
+
+    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa / (10 ^ record.number_of_decimals_in_price)
+  local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.display(value)
+  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price, range, value, display)
+  local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price.display(mantissa)
+
+  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price, range, mantissa, mantissa_display)
+
+  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  number_of_decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.dissect = function(buffer, offset, packet, parent)
+  if jpx_osederivatives_geniuminet_glimpse_v2_2.format_decimals then
+    local record = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current
+    if record ~= nil and record.number_of_decimals_in_price ~= nil then
+      return jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return jpx_osederivatives_geniuminet_glimpse_v2_2.price.dissect(buffer, offset, packet, parent)
+end
+
+-- Scaled Price From
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from = {}
+
+-- Display: Scaled Price From
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.display = function(value)
+  return "Scaled Price From: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price From
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.composite = function(buffer, offset, record, packet, parent)
+  local length = jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_from, range, 0/0, "Scaled Price From: No Value")
+    local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.display(mantissa)
+
+    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_from, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa / (10 ^ record.number_of_decimals_in_price)
+  local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.display(value)
+  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_from, range, value, display)
+  local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.display(mantissa)
+
+  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_from, range, mantissa, mantissa_display)
+
+  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  number_of_decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price From
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.dissect = function(buffer, offset, packet, parent)
+  if jpx_osederivatives_geniuminet_glimpse_v2_2.format_decimals then
+    local record = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current
+    if record ~= nil and record.number_of_decimals_in_price ~= nil then
+      return jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.dissect(buffer, offset, packet, parent)
+end
+
+-- Scaled Price To
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to = {}
+
+-- Display: Scaled Price To
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.display = function(value)
+  return "Scaled Price To: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Price To
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.composite = function(buffer, offset, record, packet, parent)
+  local length = jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_to, range, 0/0, "Scaled Price To: No Value")
+    local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.display(mantissa)
+
+    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_to, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa / (10 ^ record.number_of_decimals_in_price)
+  local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.display(value)
+  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_price_to, range, value, display)
+  local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.display(mantissa)
+
+  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.price_to, range, mantissa, mantissa_display)
+
+  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  number_of_decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Price To
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.dissect = function(buffer, offset, packet, parent)
+  if jpx_osederivatives_geniuminet_glimpse_v2_2.format_decimals then
+    local record = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current
+    if record ~= nil and record.number_of_decimals_in_price ~= nil then
+      return jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.dissect(buffer, offset, packet, parent)
+end
+
+-- Scaled Strike Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price = {}
+
+-- Display: Scaled Strike Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display = function(value)
+  return "Scaled Strike Price: " .. string.format("%.15g", value)
+end
+
+-- Display: Scaled Strike Price with an unrecognised code
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display_uncoded = function(value)
+  return "Scaled Strike Price: " .. string.format("%.15g", value) .. " (unscaled: denominator code not recognised)"
+end
+
+-- Composite: Scaled Strike Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.dissect = function(buffer, offset, packet, parent)
+  local length = jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+  local number_of_decimals_in_strike_price = buffer(offset + length + jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.size, jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_decimals_in_strike_price.size):uint()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_strike_price, range, 0/0, "Scaled Strike Price: No Value")
+    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.strike_price, range, mantissa, jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.display(mantissa))
+
+    return offset + length, 0/0
+  end
+
+  local value
+  local display
+  if number_of_decimals_in_strike_price == 0 then
+    value = mantissa
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 1 then
+    value = mantissa / (10 ^ 1)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 2 then
+    value = mantissa / (10 ^ 2)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 3 then
+    value = mantissa / (10 ^ 3)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 4 then
+    value = mantissa / (10 ^ 4)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 5 then
+    value = mantissa / (10 ^ 5)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 6 then
+    value = mantissa / (10 ^ 6)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 7 then
+    value = mantissa / (10 ^ 7)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 8 then
+    value = mantissa / (10 ^ 8)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  elseif number_of_decimals_in_strike_price == 9 then
+    value = mantissa / (10 ^ 9)
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display(value)
+  else
+    value = mantissa
+    display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.display_uncoded(value)
+  end
+
+  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_strike_price, range, value, display)
+  local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.display(mantissa)
+
+  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.strike_price, range, mantissa, mantissa_display)
+
+  local number_of_decimals_in_strike_price_entry = field_tree:add("Number Of Decimals In Strike Price: " .. tostring(number_of_decimals_in_strike_price))
+  number_of_decimals_in_strike_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Scaled Trade Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price = {}
+
+-- Display: Scaled Trade Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price.display = function(value)
+  return "Scaled Trade Price: " .. string.format("%.15g", value)
+end
+
+-- Composite: Scaled Trade Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price.composite = function(buffer, offset, record, packet, parent)
+  local length = jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.size
+  local range = buffer(offset, length)
+  local mantissa = range:int()
+
+  if mantissa == -2147483648 then
+    local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_trade_price, range, 0/0, "Scaled Trade Price: No Value")
+    local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.display(mantissa)
+
+    field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trade_price, range, mantissa, mantissa_display)
+
+    return offset + length, 0/0
+  end
+
+  local value = mantissa / (10 ^ record.number_of_decimals_in_price)
+  local display = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price.display(value)
+  local field_tree = parent:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.scaled_trade_price, range, value, display)
+  local mantissa_display = jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.display(mantissa)
+
+  field_tree:add(omi_jpx_osederivatives_geniuminet_glimpse_v2_2.fields.trade_price, range, mantissa, mantissa_display)
+
+  local number_of_decimals_in_price_entry = field_tree:add("Number Of Decimals In Price: " .. tostring(record.number_of_decimals_in_price))
+  number_of_decimals_in_price_entry:set_generated()
+
+  return offset + length, value
+end
+
+-- Dissect: Scaled Trade Price
+jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price.dissect = function(buffer, offset, packet, parent)
+  if jpx_osederivatives_geniuminet_glimpse_v2_2.format_decimals then
+    local record = jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.current
+    if record ~= nil and record.number_of_decimals_in_price ~= nil then
+      return jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price.composite(buffer, offset, record, packet, parent)
+    end
+  end
+
+  return jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.dissect(buffer, offset, packet, parent)
 end
 
 
@@ -2090,8 +2555,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message.fields = function(buffer, 
   -- Nanoseconds: Numeric
   index, nanoseconds = jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Available Bid Quantity At Equilibrium Price: Numeric
   index, available_bid_quantity_at_equilibrium_price = jpx_osederivatives_geniuminet_glimpse_v2_2.available_bid_quantity_at_equilibrium_price.dissect(buffer, index, packet, parent)
@@ -2100,7 +2565,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.ep_message.fields = function(buffer, 
   index, available_ask_quantity_at_equilibrium_price = jpx_osederivatives_geniuminet_glimpse_v2_2.available_ask_quantity_at_equilibrium_price.dissect(buffer, index, packet, parent)
 
   -- Equilibrium Price: Price
-  index, equilibrium_price = jpx_osederivatives_geniuminet_glimpse_v2_2.equilibrium_price.dissect(buffer, index, packet, parent)
+  index, equilibrium_price = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_equilibrium_price.dissect(buffer, index, packet, parent)
 
   -- Reserved 4 A: Reserved
   if show.padding then
@@ -2176,8 +2641,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.deleted_order_message.fields = functi
   -- Order Id: Numeric
   index, order_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_id.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = jpx_osederivatives_geniuminet_glimpse_v2_2.side.dissect(buffer, index, packet, parent)
@@ -2236,8 +2701,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_with_trade_informati
   -- Order Id: Numeric
   index, order_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_id.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = jpx_osederivatives_geniuminet_glimpse_v2_2.side.dissect(buffer, index, packet, parent)
@@ -2266,7 +2731,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_with_trade_informati
   end
 
   -- Trade Price: Price
-  index, trade_price = jpx_osederivatives_geniuminet_glimpse_v2_2.trade_price.dissect(buffer, index, packet, parent)
+  index, trade_price = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_trade_price.dissect(buffer, index, packet, parent)
 
   -- Occurred At Cross: Alpha
   index, occurred_at_cross = jpx_osederivatives_geniuminet_glimpse_v2_2.occurred_at_cross.dissect(buffer, index, packet, parent)
@@ -2325,8 +2790,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.execution_notice_message.fields = fun
   -- Order Id: Numeric
   index, order_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_id.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = jpx_osederivatives_geniuminet_glimpse_v2_2.side.dissect(buffer, index, packet, parent)
@@ -2405,8 +2870,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message.fields = function(b
   -- Order Id: Numeric
   index, order_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_id.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Side: Alpha
   index, side = jpx_osederivatives_geniuminet_glimpse_v2_2.side.dissect(buffer, index, packet, parent)
@@ -2418,7 +2883,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.new_order_message.fields = function(b
   index, quantity = jpx_osederivatives_geniuminet_glimpse_v2_2.quantity.dissect(buffer, index, packet, parent)
 
   -- Price: Price
-  index, price = jpx_osederivatives_geniuminet_glimpse_v2_2.price.dissect(buffer, index, packet, parent)
+  index, price = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price.dissect(buffer, index, packet, parent)
 
   -- Order Attributes: Numeric
   index, order_attributes = jpx_osederivatives_geniuminet_glimpse_v2_2.order_attributes.dissect(buffer, index, packet, parent)
@@ -2468,8 +2933,8 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.trading_status_data_message.fields = 
   -- Nanoseconds: Numeric
   index, nanoseconds = jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup(buffer, index, packet, parent)
 
   -- State Name: Alpha
   index, state_name = jpx_osederivatives_geniuminet_glimpse_v2_2.state_name.dissect(buffer, index, packet, parent)
@@ -2562,17 +3027,17 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size_data_message.fields = funct
   -- Nanoseconds: Numeric
   index, nanoseconds = jpx_osederivatives_geniuminet_glimpse_v2_2.timestamp.dissect(buffer, index, packet, parent)
 
-  -- Order Book Id: Numeric
-  index, order_book_id = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.dissect(buffer, index, packet, parent)
+  -- Order Book Id: Numeric (record lookup)
+  index, order_book_id, order_book_id_record = jpx_osederivatives_geniuminet_glimpse_v2_2.order_book_id.lookup(buffer, index, packet, parent)
 
   -- Tick Size: Numeric
   index, tick_size = jpx_osederivatives_geniuminet_glimpse_v2_2.tick_size.dissect(buffer, index, packet, parent)
 
   -- Price From: Price
-  index, price_from = jpx_osederivatives_geniuminet_glimpse_v2_2.price_from.dissect(buffer, index, packet, parent)
+  index, price_from = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_from.dissect(buffer, index, packet, parent)
 
   -- Price To: Price
-  index, price_to = jpx_osederivatives_geniuminet_glimpse_v2_2.price_to.dissect(buffer, index, packet, parent)
+  index, price_to = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_price_to.dissect(buffer, index, packet, parent)
 
   return index
 end
@@ -2726,7 +3191,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.fiel
   index, block_lot_size = jpx_osederivatives_geniuminet_glimpse_v2_2.block_lot_size.dissect(buffer, index, packet, parent)
 
   -- Nominal Value: Numeric
-  index, nominal_value = jpx_osederivatives_geniuminet_glimpse_v2_2.nominal_value.dissect(buffer, index, packet, parent)
+  index, nominal_value = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_nominal_value.dissect(buffer, index, packet, parent)
 
   -- Number Of Legs: Numeric
   index, number_of_legs = jpx_osederivatives_geniuminet_glimpse_v2_2.number_of_legs.dissect(buffer, index, packet, parent)
@@ -2735,7 +3200,7 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.fiel
   index, underlying_order_book_id = jpx_osederivatives_geniuminet_glimpse_v2_2.underlying_order_book_id.dissect(buffer, index, packet, parent)
 
   -- Strike Price: Price
-  index, strike_price = jpx_osederivatives_geniuminet_glimpse_v2_2.strike_price.dissect(buffer, index, packet, parent)
+  index, strike_price = jpx_osederivatives_geniuminet_glimpse_v2_2.scaled_strike_price.dissect(buffer, index, packet, parent)
 
   -- Expiration Date: Date
   index, expiration_date = jpx_osederivatives_geniuminet_glimpse_v2_2.expiration_date.dissect(buffer, index, packet, parent)
@@ -2745,6 +3210,16 @@ jpx_osederivatives_geniuminet_glimpse_v2_2.series_information_basic_message.fiel
 
   -- Put Or Call: Numeric
   index, put_or_call = jpx_osederivatives_geniuminet_glimpse_v2_2.put_or_call.dissect(buffer, index, packet, parent)
+
+  -- Cache Series Information Basic Message record by order_book_id
+  if show.records and not packet.visited then
+    jpx_osederivatives_geniuminet_glimpse_v2_2.conversation.current.series_information_basic_message[order_book_id] = {
+      record_frame = packet.number,
+      record_previous = jpx_osederivatives_geniuminet_glimpse_v2_2.conversation.current.series_information_basic_message[order_book_id],
+      order_book_id = order_book_id,
+      number_of_decimals_in_price = number_of_decimals_in_price,
+    }
+  end
 
   return index
 end

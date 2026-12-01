@@ -1915,8 +1915,7 @@ siac_opra_output_obi_v6_4_c.seconds.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_siac_opra_output_obi_v6_4_c.fields.seconds
   if siac_opra_output_obi_v6_4_c.timestamp_format == 3 then field = omi_siac_opra_output_obi_v6_4_c.fields.seconds_utc end
 
@@ -4720,8 +4719,7 @@ siac_opra_output_obi_v6_4_c.block_timestamp.dissect = function(buffer, offset, p
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_opra_output_obi_v6_4_c.block_timestamp.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_opra_output_obi_v6_4_c.fields.block_timestamp_utc
     if siac_opra_output_obi_v6_4_c.timestamp_format == 2 then field = omi_siac_opra_output_obi_v6_4_c.fields.block_timestamp end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))

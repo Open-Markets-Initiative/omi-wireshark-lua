@@ -444,13 +444,12 @@ databento_marketdata_normalized_dbn_v2.activation.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.activation
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.activation_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Activation: No Value")
     return offset + length, value
@@ -707,13 +706,12 @@ databento_marketdata_normalized_dbn_v2.auction_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.auction_time
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.auction_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Auction Time: No Value")
     return offset + length, value
@@ -1315,13 +1313,12 @@ databento_marketdata_normalized_dbn_v2.end_.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.end_
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.end__utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("End: No Value")
     return offset + length, value
@@ -1369,13 +1366,12 @@ databento_marketdata_normalized_dbn_v2.end_ts.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.end_ts
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.end_ts_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("End Ts: No Value")
     return offset + length, value
@@ -1513,13 +1509,12 @@ databento_marketdata_normalized_dbn_v2.expiration.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.expiration
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.expiration_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Expiration: No Value")
     return offset + length, value
@@ -4096,8 +4091,7 @@ databento_marketdata_normalized_dbn_v2.start.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.start
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.start_utc end
 
@@ -4143,13 +4137,12 @@ databento_marketdata_normalized_dbn_v2.start_ts.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.start_ts
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.start_ts_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Start Ts: No Value")
     return offset + length, value
@@ -4906,13 +4899,12 @@ databento_marketdata_normalized_dbn_v2.ts_event.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_event
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_event_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Ts Event: No Value")
     return offset + length, value
@@ -4998,8 +4990,7 @@ databento_marketdata_normalized_dbn_v2.ts_out_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_out_time
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_out_time_utc end
 
@@ -5022,13 +5013,12 @@ databento_marketdata_normalized_dbn_v2.ts_recv.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_recv
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_recv_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Ts Recv: No Value")
     return offset + length, value
@@ -5053,13 +5043,12 @@ databento_marketdata_normalized_dbn_v2.ts_ref.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_ref
   if databento_marketdata_normalized_dbn_v2.timestamp_format == 3 then field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_ref_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Ts Ref: No Value")
     return offset + length, value

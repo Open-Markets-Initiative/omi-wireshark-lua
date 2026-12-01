@@ -21,12 +21,12 @@ omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.cancelled_shares = Proto
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.event_code = ProtoField.new("Event Code", "bruceats.bruceequities.depthofbook.itch.v1.0.eventcode", ftypes.STRING, nil, nil, nil, "Denotes the type of event for which the message is being generated.")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.executed_shares = ProtoField.new("Executed Shares", "bruceats.bruceequities.depthofbook.itch.v1.0.executedshares", ftypes.UINT32, nil, nil, nil, "The number of shares executed")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.market_category = ProtoField.new("Market Category", "bruceats.bruceequities.depthofbook.itch.v1.0.marketcategory", ftypes.STRING, nil, nil, nil, "Indicates Listing market or listing market tier for the issue")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.match_number = ProtoField.new("Match Number", "bruceats.bruceequities.depthofbook.itch.v1.0.matchnumber", ftypes.UINT64, nil, nil, nil, "The Bruce generated day unique Match Number of this execution.")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.match_number = ProtoField.new("Match Number", "bruceats.bruceequities.depthofbook.itch.v1.0.matchnumber", ftypes.UINT64, nil, nil, nil, "The Bruce generated day unique Match Number of this execution. The Match Number is also referenced in the Trade Break Message")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_count = ProtoField.new("Message Count", "bruceats.bruceequities.depthofbook.itch.v1.0.messagecount", ftypes.UINT16, nil, nil, nil, "Number of messages to follow this header")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_length = ProtoField.new("Message Length", "bruceats.bruceequities.depthofbook.itch.v1.0.messagelength", ftypes.UINT16, nil, nil, nil, "Length of data message not including this field")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_type = ProtoField.new("Message Type", "bruceats.bruceequities.depthofbook.itch.v1.0.messagetype", ftypes.STRING, nil, nil, nil, "Code identifying this message type")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_match_number = ProtoField.new("New Match Number", "bruceats.bruceequities.depthofbook.itch.v1.0.newmatchnumber", ftypes.UINT64, nil, nil, nil, "The Bruce match number assigned to the adjusted execution")
-omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_order_reference_number = ProtoField.new("New Order Reference Number", "bruceats.bruceequities.depthofbook.itch.v1.0.neworderreferencenumber", ftypes.UINT64, nil, nil, nil, "The new reference number for this order at time of replacement")
+omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_order_reference_number = ProtoField.new("New Order Reference Number", "bruceats.bruceequities.depthofbook.itch.v1.0.neworderreferencenumber", ftypes.UINT64, nil, nil, nil, "The new reference number for this order at time of replacement. Please note that Bruce will use this new order reference number for all subsequent updates.")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_reference_number = ProtoField.new("Order Reference Number", "bruceats.bruceequities.depthofbook.itch.v1.0.orderreferencenumber", ftypes.UINT64, nil, nil, nil, "The unique reference number assigned to the new order at the time of receipt.")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.original_order_reference_number = ProtoField.new("Original Order Reference Number", "bruceats.bruceequities.depthofbook.itch.v1.0.originalorderreferencenumber", ftypes.UINT64, nil, nil, nil, "The original order reference number of the order being replaced")
 omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.price = ProtoField.new("Price", "bruceats.bruceequities.depthofbook.itch.v1.0.price", ftypes.DOUBLE, nil, nil, nil, "The display price of the new order")
@@ -750,8 +750,7 @@ bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.timestamp
   if bruceats_bruceequities_depthofbook_itch_v1_0.timestamp_format == 3 then field = omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.timestamp_utc end
 

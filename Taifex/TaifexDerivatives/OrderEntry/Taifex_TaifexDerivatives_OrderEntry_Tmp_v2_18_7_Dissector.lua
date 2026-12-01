@@ -1111,8 +1111,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_epoch_s.dissect = functio
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.header_epoch_s
   if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 3 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.header_epoch_s_utc end
 
@@ -1631,8 +1630,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_epoch_s.dissect = funct
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_time_epoch_s
   if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 3 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_time_epoch_s_utc end
 
@@ -1678,8 +1676,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.msg_time_x_epoch_s.dissect = fun
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_time_x_epoch_s
   if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 3 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.msg_time_x_epoch_s_utc end
 
@@ -3331,8 +3328,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time_x.dissect
     local msg_time_x_epoch_s = buffer(offset, 4):uint()
     local nanosecond = buffer(offset + 4, 4):uint()
     local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time_x.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_time_msg_time_x_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_time_msg_time_x end
     parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
@@ -4312,8 +4308,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time_x.dissect
     local msg_time_x_epoch_s = buffer(offset, 4):uint()
     local nanosecond = buffer(offset + 4, 4):uint()
     local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time_x.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time_x_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time_x end
     parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
@@ -4374,8 +4369,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time_x.dissec
     local msg_time_x_epoch_s = buffer(offset, 4):uint()
     local nanosecond = buffer(offset + 4, 4):uint()
     local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time_x.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.org_trans_time_msg_time_x_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.org_trans_time_msg_time_x end
     parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_x_epoch_s, nanosecond))
@@ -5547,8 +5541,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time.dissect =
     local msg_time_epoch_s = buffer(offset, 4):int()
     local ms = buffer(offset + 4, 2):uint()
     local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.bulletin_time_msg_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_time_msg_time_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.bulletin_time_msg_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
@@ -5755,8 +5748,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time.dissect =
     local msg_time_epoch_s = buffer(offset, 4):int()
     local ms = buffer(offset + 4, 2):uint()
     local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.transact_time_msg_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.transact_time_msg_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
@@ -5817,8 +5809,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time.dissect 
     local msg_time_epoch_s = buffer(offset, 4):int()
     local ms = buffer(offset + 4, 2):uint()
     local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.org_trans_time_msg_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.org_trans_time_msg_time_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.org_trans_time_msg_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(msg_time_epoch_s, ms * 1000000))
@@ -8534,8 +8525,7 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_time.dissect = function(b
     local header_epoch_s = buffer(offset, 4):int()
     local header_ms = buffer(offset + 4, 2):uint()
     local length = taifex_taifexderivatives_orderentry_tmp_v2_18_7.header_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.header_time_utc
     if taifex_taifexderivatives_orderentry_tmp_v2_18_7.timestamp_format == 2 then field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_7.fields.header_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(header_epoch_s, header_ms * 1000000))

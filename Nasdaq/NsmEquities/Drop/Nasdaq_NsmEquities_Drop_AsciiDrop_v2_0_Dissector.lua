@@ -25,7 +25,7 @@ omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.lf = ProtoField.new("Lf", "nas
 omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.liquidity_code = ProtoField.new("Liquidity Code", "nasdaq.nsmequities.drop.asciidrop.v2.0.liquiditycode", ftypes.STRING, nil, nil, nil, "For execution messages, the liquidity code value.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.match_number = ProtoField.new("Match Number", "nasdaq.nsmequities.drop.asciidrop.v2.0.matchnumber", ftypes.UINT32, nil, nil, nil, "The match number assigned by Nasdaq to this trade. Each match consists of an execution between a buy order and a sell order.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.message_type = ProtoField.new("Message Type", "nasdaq.nsmequities.drop.asciidrop.v2.0.messagetype", ftypes.STRING, nil, nil, nil, "The event the line reports")
-omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.price = ProtoField.new("Price", "nasdaq.nsmequities.drop.asciidrop.v2.0.price", ftypes.STRING, nil, nil, nil, "For a new order accepted, the limit price of the order; for an execution, the execution price; for a cancel, the limit price of the open order.")
+omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.price = ProtoField.new("Price", "nasdaq.nsmequities.drop.asciidrop.v2.0.price", ftypes.DOUBLE, nil, nil, nil, "For a new order accepted, the limit price of the order; for an execution, the execution price; for a cancel, the limit price of the open order.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.reference = ProtoField.new("Reference", "nasdaq.nsmequities.drop.asciidrop.v2.0.reference", ftypes.UINT32, nil, nil, nil, "The order unique reference number assigned by Nasdaq to this order.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.shares = ProtoField.new("Shares", "nasdaq.nsmequities.drop.asciidrop.v2.0.shares", ftypes.UINT24, nil, nil, nil, "For a new order accept, the total number of shares entered; for a cancel, the incremental number of shares canceled; for an execution, the incremental number of shares executed in this trade; for a broken execution, the number of shares in the previously transmitted execution.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.source = ProtoField.new("Source", "nasdaq.nsmequities.drop.asciidrop.v2.0.source", ftypes.STRING, nil, nil, nil, "The source of the order. Typically the account of the OUCH port used to enter the order, but can also have the special value \"$PHON \" for orders received via the phone desk.")
@@ -114,6 +114,42 @@ trim_left_spaces = function(str)
   end
 
   return str:sub(start)
+end
+
+-- trim leading zeros
+trim_left_zeros = function(str)
+  local start = 1
+
+  while start < str:len() and str:byte(start) == 0x30 do
+    start = start + 1
+  end
+
+  return str:sub(start)
+end
+
+-- the number a decimal writing its own point spells
+format_decimal_text = function(str)
+  local text = trim_left_spaces(str)
+
+  if text == "" then
+    return nil
+  end
+
+  local sign = ""
+  local first = text:sub(1, 1)
+
+  if first == "-" or first == "+" then
+    sign = first
+    text = text:sub(2)
+  end
+
+  text = trim_left_zeros(text)
+
+  if text:sub(1, 1) == "." then
+    text = "0"..text
+  end
+
+  return sign..text
 end
 
 
@@ -459,15 +495,30 @@ nasdaq_nsmequities_drop_asciidrop_v2_0.price = {}
 nasdaq_nsmequities_drop_asciidrop_v2_0.price.size = 11
 
 -- Display: Price
-nasdaq_nsmequities_drop_asciidrop_v2_0.price.display = function(value)
-  return "Price: "..value
+nasdaq_nsmequities_drop_asciidrop_v2_0.price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, nasdaq_nsmequities_drop_asciidrop_v2_0.price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Price: No Value"
+  end
+
+  return "Price: "..text
 end
 
 -- Dissect: Price
 nasdaq_nsmequities_drop_asciidrop_v2_0.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_drop_asciidrop_v2_0.price.size
   local range = buffer(offset, length)
-  local value = trim_left_spaces(range:string())
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.price, range, value, "Price: Not Applicable")
+    item:add_proto_expert_info(nasdaq_nsmequities_drop_asciidrop_v2_0.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
   local display = nasdaq_nsmequities_drop_asciidrop_v2_0.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_0.fields.price, range, value, display)

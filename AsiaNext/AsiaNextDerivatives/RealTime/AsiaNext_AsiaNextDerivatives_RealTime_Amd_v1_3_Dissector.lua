@@ -441,8 +441,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.maturity_date.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.maturity_date
   if asianext_asianextderivatives_realtime_amd_v1_3.timestamp_format == 3 then field = omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.maturity_date_utc end
 
@@ -959,8 +958,7 @@ asianext_asianextderivatives_realtime_amd_v1_3.timestamp.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.timestamp
   if asianext_asianextderivatives_realtime_amd_v1_3.timestamp_format == 3 then field = omi_asianext_asianextderivatives_realtime_amd_v1_3.fields.timestamp_utc end
 

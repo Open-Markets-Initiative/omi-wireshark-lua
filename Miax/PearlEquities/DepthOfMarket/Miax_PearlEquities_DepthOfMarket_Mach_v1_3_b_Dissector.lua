@@ -1151,8 +1151,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_b.seconds.current = nil
 
 -- Generated: Seconds
 miax_pearlequities_depthofmarket_mach_v1_3_b.seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.seconds
   if miax_pearlequities_depthofmarket_mach_v1_3_b.timestamp_format == 3 then field = omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.seconds_utc end
   local seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -1165,8 +1164,7 @@ miax_pearlequities_depthofmarket_mach_v1_3_b.seconds.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.seconds
   if miax_pearlequities_depthofmarket_mach_v1_3_b.timestamp_format == 3 then field = omi_miax_pearlequities_depthofmarket_mach_v1_3_b.fields.seconds_utc end
 

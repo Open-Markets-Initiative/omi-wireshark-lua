@@ -508,8 +508,7 @@ miax_onyxfutures_expressinterface_fei_v1_2.client_send_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_onyxfutures_expressinterface_fei_v1_2.fields.client_send_time
   if miax_onyxfutures_expressinterface_fei_v1_2.timestamp_format == 3 then field = omi_miax_onyxfutures_expressinterface_fei_v1_2.fields.client_send_time_utc end
 
@@ -1084,8 +1083,7 @@ miax_onyxfutures_expressinterface_fei_v1_2.matching_engine_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_onyxfutures_expressinterface_fei_v1_2.fields.matching_engine_time
   if miax_onyxfutures_expressinterface_fei_v1_2.timestamp_format == 3 then field = omi_miax_onyxfutures_expressinterface_fei_v1_2.fields.matching_engine_time_utc end
 

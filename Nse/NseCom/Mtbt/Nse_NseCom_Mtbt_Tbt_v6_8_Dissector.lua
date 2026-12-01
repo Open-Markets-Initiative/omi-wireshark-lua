@@ -467,8 +467,7 @@ nse_nsecom_mtbt_tbt_v6_8.timestamp.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_mtbt_tbt_v6_8.fields.timestamp
   if nse_nsecom_mtbt_tbt_v6_8.timestamp_format == 3 then field = omi_nse_nsecom_mtbt_tbt_v6_8.fields.timestamp_utc end
 

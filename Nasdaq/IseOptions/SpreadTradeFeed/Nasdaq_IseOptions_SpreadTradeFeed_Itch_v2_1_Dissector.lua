@@ -401,8 +401,17 @@ nasdaq_iseoptions_spreadtradefeed_itch_v2_1.current_trading_state = {}
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.current_trading_state.size = 1
 
 -- Display: Current Trading State
+nasdaq_iseoptions_spreadtradefeed_itch_v2_1.current_trading_state.labels = {
+  ["H"] = "Current Trading State: Halt In Effect (H)",
+  ["T"] = "Current Trading State: Continuous Trading (T)",
+  ["I"] = "Current Trading State: Pre Open (I)",
+  ["O"] = "Current Trading State: Opening Auction (O)",
+  ["R"] = "Current Trading State: Re Opening (R)",
+  ["X"] = "Current Trading State: Closed (X)",
+}
+
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.current_trading_state.display = function(value)
-  return "Current Trading State: "..value
+  return nasdaq_iseoptions_spreadtradefeed_itch_v2_1.current_trading_state.labels[value] or "Current Trading State: Unknown("..value..")"
 end
 
 -- Dissect: Current Trading State
@@ -466,8 +475,19 @@ nasdaq_iseoptions_spreadtradefeed_itch_v2_1.event_code = {}
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.event_code.size = 1
 
 -- Display: Event Code
+nasdaq_iseoptions_spreadtradefeed_itch_v2_1.event_code.labels = {
+  ["O"] = "Event Code: Start Of Messages (O)",
+  ["S"] = "Event Code: Start Of System Hours (S)",
+  ["Q"] = "Event Code: Start Of Opening Process (Q)",
+  ["N"] = "Event Code: Start Of Normal Hours Closing Process (N)",
+  ["L"] = "Event Code: Start Of Late Hours Closing Process (L)",
+  ["E"] = "Event Code: End Of System Hours (E)",
+  ["C"] = "Event Code: End Of Messages (C)",
+  ["W"] = "Event Code: End Of Wco Early Closing (W)",
+}
+
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.event_code.display = function(value)
-  return "Event Code: "..value
+  return nasdaq_iseoptions_spreadtradefeed_itch_v2_1.event_code.labels[value] or "Event Code: Unknown("..value..")"
 end
 
 -- Dissect: Event Code
@@ -733,7 +753,17 @@ nasdaq_iseoptions_spreadtradefeed_itch_v2_1.option_type.size = 1
 
 -- Display: Option Type
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.option_type.display = function(value)
-  return "Option Type: "..value
+  if value == "C" then
+    return "Option Type: Call Option (C)"
+  end
+  if value == "P" then
+    return "Option Type: Put Option (P)"
+  end
+  if value == " " then
+    return "Option Type: Stock Leg (<whitespace>)"
+  end
+
+  return "Option Type: Unknown("..value..")"
 end
 
 -- Dissect: Option Type
@@ -1083,8 +1113,13 @@ nasdaq_iseoptions_spreadtradefeed_itch_v2_1.side = {}
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.side.size = 1
 
 -- Display: Side
+nasdaq_iseoptions_spreadtradefeed_itch_v2_1.side.labels = {
+  ["B"] = "Side: Buy (B)",
+  ["S"] = "Side: Sell (S)",
+}
+
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.side.display = function(value)
-  return "Side: "..value
+  return nasdaq_iseoptions_spreadtradefeed_itch_v2_1.side.labels[value] or "Side: Unknown("..value..")"
 end
 
 -- Dissect: Side
@@ -1129,8 +1164,22 @@ nasdaq_iseoptions_spreadtradefeed_itch_v2_1.strategy_type = {}
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.strategy_type.size = 1
 
 -- Display: Strategy Type
+nasdaq_iseoptions_spreadtradefeed_itch_v2_1.strategy_type.labels = {
+  ["V"] = "Strategy Type: Vertical Spread (V)",
+  ["T"] = "Strategy Type: Time Spread (T)",
+  ["D"] = "Strategy Type: Diagonal Spread (D)",
+  ["S"] = "Strategy Type: Straddle (S)",
+  ["G"] = "Strategy Type: Strangle (G)",
+  ["C"] = "Strategy Type: Combo (C)",
+  ["R"] = "Strategy Type: Risk Reversal (R)",
+  ["A"] = "Strategy Type: Ratio Spread (A)",
+  ["B"] = "Strategy Type: Box Spread (B)",
+  ["F"] = "Strategy Type: Butterfly Spread (F)",
+  ["U"] = "Strategy Type: Custom (U)",
+}
+
 nasdaq_iseoptions_spreadtradefeed_itch_v2_1.strategy_type.display = function(value)
-  return "Strategy Type: "..value
+  return nasdaq_iseoptions_spreadtradefeed_itch_v2_1.strategy_type.labels[value] or "Strategy Type: Unknown("..value..")"
 end
 
 -- Dissect: Strategy Type

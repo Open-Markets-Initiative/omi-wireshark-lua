@@ -588,8 +588,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.last_update_timestamp.d
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.fields.last_update_timestamp
   if cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.timestamp_format == 3 then field = omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.fields.last_update_timestamp_utc end
 
@@ -1362,8 +1361,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.timestamp.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.fields.timestamp
   if cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.timestamp_format == 3 then field = omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.fields.timestamp_utc end
 
@@ -1417,8 +1415,7 @@ cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.transaction_time.dissec
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.fields.transaction_time
   if cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.timestamp_format == 3 then field = omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_15.fields.transaction_time_utc end
 

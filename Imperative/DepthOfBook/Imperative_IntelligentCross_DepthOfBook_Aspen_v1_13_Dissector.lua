@@ -752,8 +752,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_13.timestamp.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.timestamp
   if imperative_intelligentcross_depthofbook_aspen_v1_13.timestamp_format == 3 then field = omi_imperative_intelligentcross_depthofbook_aspen_v1_13.fields.timestamp_utc end
 

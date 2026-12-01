@@ -490,8 +490,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_44.epoch_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_auctionfeed_pitch_v1_1_44.fields.epoch_time
   if cboe_c1options_auctionfeed_pitch_v1_1_44.timestamp_format == 3 then field = omi_cboe_c1options_auctionfeed_pitch_v1_1_44.fields.epoch_time_utc end
 
@@ -772,8 +771,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_44.midnight_reference.current = nil
 
 -- Generated: Midnight Reference
 cboe_c1options_auctionfeed_pitch_v1_1_44.midnight_reference.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_auctionfeed_pitch_v1_1_44.fields.midnight_reference
   if cboe_c1options_auctionfeed_pitch_v1_1_44.timestamp_format == 3 then field = omi_cboe_c1options_auctionfeed_pitch_v1_1_44.fields.midnight_reference_utc end
   local midnight_reference = parent:add(field, range, NSTime.new(value, 0))
@@ -786,8 +784,7 @@ cboe_c1options_auctionfeed_pitch_v1_1_44.midnight_reference.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_auctionfeed_pitch_v1_1_44.fields.midnight_reference
   if cboe_c1options_auctionfeed_pitch_v1_1_44.timestamp_format == 3 then field = omi_cboe_c1options_auctionfeed_pitch_v1_1_44.fields.midnight_reference_utc end
 

@@ -359,8 +359,7 @@ nasdaq_utp_snapshot_utp_v3_0.action_time.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.action_time
   if nasdaq_utp_snapshot_utp_v3_0.timestamp_format == 3 then field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.action_time_utc end
 
@@ -406,8 +405,7 @@ nasdaq_utp_snapshot_utp_v3_0.adf_timestamp.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.adf_timestamp
   if nasdaq_utp_snapshot_utp_v3_0.timestamp_format == 3 then field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.adf_timestamp_utc end
 
@@ -1165,8 +1163,7 @@ nasdaq_utp_snapshot_utp_v3_0.finra_adf_timestamp.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.finra_adf_timestamp
   if nasdaq_utp_snapshot_utp_v3_0.timestamp_format == 3 then field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.finra_adf_timestamp_utc end
 
@@ -1538,8 +1535,7 @@ nasdaq_utp_snapshot_utp_v3_0.luld_price_band_effective_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.luld_price_band_effective_time
   if nasdaq_utp_snapshot_utp_v3_0.timestamp_format == 3 then field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.luld_price_band_effective_time_utc end
 
@@ -2774,8 +2770,7 @@ nasdaq_utp_snapshot_utp_v3_0.sip_timestamp.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.sip_timestamp
   if nasdaq_utp_snapshot_utp_v3_0.timestamp_format == 3 then field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.sip_timestamp_utc end
 
@@ -2857,8 +2852,7 @@ nasdaq_utp_snapshot_utp_v3_0.timestamp_1.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.timestamp_1
   if nasdaq_utp_snapshot_utp_v3_0.timestamp_format == 3 then field = omi_nasdaq_utp_snapshot_utp_v3_0.fields.timestamp_1_utc end
 

@@ -85,6 +85,7 @@ omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.trade_cancellation = Proto
 omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.trade_flags = ProtoField.new("Trade Flags", "lseg.turquoise.level2incremental.gtp.v24.4.tradeflags", ftypes.STRING)
 omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.trade_id = ProtoField.new("Trade Id", "lseg.turquoise.level2incremental.gtp.v24.4.tradeid", ftypes.UINT64, nil, nil, nil, "Unique identifier of the trade.")
 omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.trade_qualifier = ProtoField.new("Trade Qualifier", "lseg.turquoise.level2incremental.gtp.v24.4.tradequalifier", ftypes.STRING, nil, nil, nil, "Qualifier of the trade.")
+omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.trade_summary_side = ProtoField.new("Trade Summary Side", "lseg.turquoise.level2incremental.gtp.v24.4.tradesummaryside", ftypes.STRING, nil, nil, nil, "The side of the visible passive order(s) that triggered the trade summary.")
 omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.trade_type = ProtoField.new("Trade Type", "lseg.turquoise.level2incremental.gtp.v24.4.tradetype", ftypes.UINT8, nil, nil, nil, "Type of the trade.")
 omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.trading_status = ProtoField.new("Trading Status", "lseg.turquoise.level2incremental.gtp.v24.4.tradingstatus", ftypes.STRING, nil, nil, nil, "Current trading status of the instrument.")
 omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.transaction_time_utc = ProtoField.new("Transaction Time", "lseg.turquoise.level2incremental.gtp.v24.4.transactiontime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Transaction execution timestamp as reported by the upstream system")
@@ -1642,7 +1643,14 @@ lseg_turquoise_level2incremental_gtp_v24_4.side.display = function(value)
     return "Side: No Value"
   end
 
-  return "Side: "..value
+  if value == "B" then
+    return "Side: Buy Order (B)"
+  end
+  if value == "S" then
+    return "Side: Sell Order (S)"
+  end
+
+  return "Side: Unknown("..value..")"
 end
 
 -- Dissect: Side
@@ -1909,8 +1917,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.timestamp.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.timestamp
   if lseg_turquoise_level2incremental_gtp_v24_4.timestamp_format == 3 then field = omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.timestamp_utc end
 
@@ -2045,6 +2052,52 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_qualifier.dissect = function(bu
   return offset + length, value
 end
 
+-- Trade Summary Side
+lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side = {}
+
+-- Size: Trade Summary Side
+lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side.size = 1
+
+-- Display: Trade Summary Side
+lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Trade Summary Side: No Value"
+  end
+
+  if value == " " then
+    return "Trade Summary Side: No Side Only Hidden Quantity Executed (<whitespace>)"
+  end
+  if value == "B" then
+    return "Trade Summary Side: Buy Side (B)"
+  end
+  if value == "S" then
+    return "Trade Summary Side: Sell Side (S)"
+  end
+
+  return "Trade Summary Side: Unknown("..value..")"
+end
+
+-- Dissect: Trade Summary Side
+lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side.dissect = function(buffer, offset, packet, parent)
+  local length = lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side.size
+  local range = buffer(offset, length)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_WINDOWS_1252)
+  end
+
+  local display = lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.trade_summary_side, range, value, display)
+
+  return offset + length, value
+end
+
 -- Trade Type
 lseg_turquoise_level2incremental_gtp_v24_4.trade_type = {}
 
@@ -2052,8 +2105,14 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_type = {}
 lseg_turquoise_level2incremental_gtp_v24_4.trade_type.size = 1
 
 -- Display: Trade Type
+lseg_turquoise_level2incremental_gtp_v24_4.trade_type.labels = {
+  [0] = "Trade Type: Regular (0)",
+  [2] = "Trade Type: Auction Trade (2)",
+  [9] = "Trade Type: Trade Cancellation (9)",
+}
+
 lseg_turquoise_level2incremental_gtp_v24_4.trade_type.display = function(value)
-  return "Trade Type: "..value
+  return lseg_turquoise_level2incremental_gtp_v24_4.trade_type.labels[value] or "Trade Type: Unknown("..value..")"
 end
 
 -- Dissect: Trade Type
@@ -2144,8 +2203,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.transaction_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.transaction_time
   if lseg_turquoise_level2incremental_gtp_v24_4.timestamp_format == 3 then field = omi_lseg_turquoise_level2incremental_gtp_v24_4.fields.transaction_time_utc end
 
@@ -2376,7 +2434,7 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_message.size =
   lseg_turquoise_level2incremental_gtp_v24_4.total_executed_quantity.size + 
   lseg_turquoise_level2incremental_gtp_v24_4.total_hidden_executed_quantity.size + 
   lseg_turquoise_level2incremental_gtp_v24_4.deleted_order_quantity.size + 
-  lseg_turquoise_level2incremental_gtp_v24_4.side.size + 
+  lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side.size + 
   lseg_turquoise_level2incremental_gtp_v24_4.best_bid_size.size + 
   lseg_turquoise_level2incremental_gtp_v24_4.best_bid_price.size + 
   lseg_turquoise_level2incremental_gtp_v24_4.best_offer_size.size + 
@@ -2415,8 +2473,8 @@ lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_message.fields = functi
   -- Deleted Order Quantity: Size
   index, deleted_order_quantity = lseg_turquoise_level2incremental_gtp_v24_4.deleted_order_quantity.dissect(buffer, index, packet, parent)
 
-  -- Side: Byte
-  index, side = lseg_turquoise_level2incremental_gtp_v24_4.side.dissect(buffer, index, packet, parent)
+  -- Trade Summary Side: Byte
+  index, trade_summary_side = lseg_turquoise_level2incremental_gtp_v24_4.trade_summary_side.dissect(buffer, index, packet, parent)
 
   -- Best Bid Size: Int Size
   index, best_bid_size = lseg_turquoise_level2incremental_gtp_v24_4.best_bid_size.dissect(buffer, index, packet, parent)

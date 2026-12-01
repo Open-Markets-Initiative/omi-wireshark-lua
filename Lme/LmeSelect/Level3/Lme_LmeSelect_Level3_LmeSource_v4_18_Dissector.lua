@@ -264,8 +264,7 @@ lme_lmeselect_level3_lmesource_v4_18.end_time.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.end_time
   if lme_lmeselect_level3_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.end_time_utc end
 
@@ -288,8 +287,7 @@ lme_lmeselect_level3_lmesource_v4_18.expire_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.expire_time
   if lme_lmeselect_level3_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.expire_time_utc end
 
@@ -901,8 +899,7 @@ lme_lmeselect_level3_lmesource_v4_18.send_time.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.send_time
   if lme_lmeselect_level3_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.send_time_utc end
 
@@ -948,8 +945,7 @@ lme_lmeselect_level3_lmesource_v4_18.start_time.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.start_time
   if lme_lmeselect_level3_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.start_time_utc end
 
@@ -1026,13 +1022,12 @@ lme_lmeselect_level3_lmesource_v4_18.t_1.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_1
   if lme_lmeselect_level3_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_1_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("T 1: No Value")
     return offset + length, value
@@ -1057,13 +1052,12 @@ lme_lmeselect_level3_lmesource_v4_18.t_2.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_2
   if lme_lmeselect_level3_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_2_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("T 2: No Value")
     return offset + length, value
@@ -1088,13 +1082,12 @@ lme_lmeselect_level3_lmesource_v4_18.t_3.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_3
   if lme_lmeselect_level3_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_3_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("T 3: No Value")
     return offset + length, value
@@ -1119,8 +1112,7 @@ lme_lmeselect_level3_lmesource_v4_18.time_of_event.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.time_of_event
   if lme_lmeselect_level3_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.time_of_event_utc end
 

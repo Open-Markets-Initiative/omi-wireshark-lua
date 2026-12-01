@@ -490,13 +490,12 @@ lme_lmeselect_ringdatasnapshot_lmesource_v4_18.matched_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_ringdatasnapshot_lmesource_v4_18.fields.matched_time
   if lme_lmeselect_ringdatasnapshot_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_ringdatasnapshot_lmesource_v4_18.fields.matched_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Matched Time: No Value")
     return offset + length, value
@@ -789,8 +788,7 @@ lme_lmeselect_ringdatasnapshot_lmesource_v4_18.send_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_ringdatasnapshot_lmesource_v4_18.fields.send_time
   if lme_lmeselect_ringdatasnapshot_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_ringdatasnapshot_lmesource_v4_18.fields.send_time_utc end
 
@@ -890,8 +888,7 @@ lme_lmeselect_ringdatasnapshot_lmesource_v4_18.timeof_event.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_ringdatasnapshot_lmesource_v4_18.fields.timeof_event
   if lme_lmeselect_ringdatasnapshot_lmesource_v4_18.timestamp_format == 3 then field = omi_lme_lmeselect_ringdatasnapshot_lmesource_v4_18.fields.timeof_event_utc end
 

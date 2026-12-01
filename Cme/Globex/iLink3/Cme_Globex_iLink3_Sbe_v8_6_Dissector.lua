@@ -5693,8 +5693,7 @@ cme_globex_ilink3_sbe_v8_6.request_timestamp.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_ilink3_sbe_v8_6.fields.request_timestamp
   if cme_globex_ilink3_sbe_v8_6.timestamp_format == 3 then field = omi_cme_globex_ilink3_sbe_v8_6.fields.request_timestamp_utc end
 
@@ -6373,8 +6372,7 @@ cme_globex_ilink3_sbe_v8_6.sending_time_epoch.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_ilink3_sbe_v8_6.fields.sending_time_epoch
   if cme_globex_ilink3_sbe_v8_6.timestamp_format == 3 then field = omi_cme_globex_ilink3_sbe_v8_6.fields.sending_time_epoch_utc end
 
@@ -7342,8 +7340,7 @@ cme_globex_ilink3_sbe_v8_6.transact_time.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_ilink3_sbe_v8_6.fields.transact_time
   if cme_globex_ilink3_sbe_v8_6.timestamp_format == 3 then field = omi_cme_globex_ilink3_sbe_v8_6.fields.transact_time_utc end
 
@@ -7504,7 +7501,7 @@ cme_globex_ilink3_sbe_v8_6.unsolicited_cancel_type.size = 1
 -- Display: Unsolicited Cancel Type
 cme_globex_ilink3_sbe_v8_6.unsolicited_cancel_type.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == "0" then
     return "Unsolicited Cancel Type: No Value"
   end
 

@@ -248,8 +248,7 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.bust_timestamp.dissect = functio
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.bust_timestamp
   if aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp_format == 3 then field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.bust_timestamp_utc end
 
@@ -272,8 +271,7 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.cancellation_timestamp.dissect =
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.cancellation_timestamp
   if aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp_format == 3 then field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.cancellation_timestamp_utc end
 
@@ -513,8 +511,7 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.modification_timestamp.dissect =
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.modification_timestamp
   if aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp_format == 3 then field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.modification_timestamp_utc end
 
@@ -1209,8 +1206,7 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.timestamp
   if aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp_format == 3 then field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.timestamp_utc end
 
@@ -1286,8 +1282,7 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_timestamp.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_timestamp
   if aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp_format == 3 then field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_timestamp_utc end
 

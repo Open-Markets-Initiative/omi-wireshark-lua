@@ -6065,8 +6065,7 @@ gpw_wse_replayfulldepth_wats_v1_7_6_20.publication_timestamp.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.publication_timestamp
   if gpw_wse_replayfulldepth_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.publication_timestamp_utc end
 
@@ -6665,8 +6664,7 @@ gpw_wse_replayfulldepth_wats_v1_7_6_20.source_timestamp.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.source_timestamp
   if gpw_wse_replayfulldepth_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.source_timestamp_utc end
 
@@ -7259,8 +7257,7 @@ gpw_wse_replayfulldepth_wats_v1_7_6_20.timestamp.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.timestamp
   if gpw_wse_replayfulldepth_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.timestamp_utc end
 
@@ -7852,8 +7849,7 @@ gpw_wse_replayfulldepth_wats_v1_7_6_20.trading_phase_start_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.trading_phase_start_time
   if gpw_wse_replayfulldepth_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.trading_phase_start_time_utc end
 
@@ -7985,8 +7981,7 @@ gpw_wse_replayfulldepth_wats_v1_7_6_20.trading_timestamp.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.trading_timestamp
   if gpw_wse_replayfulldepth_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.fields.trading_timestamp_utc end
 

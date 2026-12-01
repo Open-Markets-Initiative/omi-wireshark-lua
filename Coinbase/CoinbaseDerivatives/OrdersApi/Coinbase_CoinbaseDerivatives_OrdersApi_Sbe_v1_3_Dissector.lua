@@ -33,9 +33,9 @@ omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.end_exec_id = ProtoFi
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.error_message = ProtoField.new("Error Message", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.errormessage", ftypes.STRING, nil, nil, nil, "errorMessage")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.event_resend_reject_details = ProtoField.new("Event Resend Reject Details", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.eventresendrejectdetails", ftypes.STRING, nil, nil, nil, "details")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.exec_id = ProtoField.new("Exec Id", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.execid", ftypes.INT64, nil, nil, nil, "execId")
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.fill_price = ProtoField.new("Fill Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.fillprice", ftypes.INT64, nil, nil, nil, "fillPrice")
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.fill_price = ProtoField.new("Fill Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.fillprice", ftypes.DOUBLE, nil, nil, nil, "fillPrice")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.fill_qty = ProtoField.new("Fill Qty", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.fillqty", ftypes.INT32, nil, nil, nil, "fillQty")
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.filled_vwap = ProtoField.new("Filled Vwap", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.filledvwap", ftypes.INT64, nil, nil, nil, "filledVwap")
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.filled_vwap = ProtoField.new("Filled Vwap", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.filledvwap", ftypes.DOUBLE, nil, nil, nil, "filledVwap")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.from_sequence_number = ProtoField.new("From Sequence Number", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.fromsequencenumber", ftypes.UINT32, nil, nil, nil, "fromSequenceNumber")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.gap_fill_padding = ProtoField.new("Gap Fill Padding", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.gapfillpadding", ftypes.UINT32, nil, nil, nil, "padding")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.heartbeat_interval_seconds = ProtoField.new("Heartbeat Interval Seconds", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.heartbeatintervalseconds", ftypes.INT32, nil, nil, nil, "heartbeatIntervalSeconds")
@@ -47,13 +47,13 @@ omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.is_resend = ProtoFiel
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.last_exec_id = ProtoField.new("Last Exec Id", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.lastexecid", ftypes.INT64, nil, nil, nil, "lastExecId")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.last_processed_fill_id = ProtoField.new("Last Processed Fill Id", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.lastprocessedfillid", ftypes.INT64, nil, nil, nil, "lastProcessedFillId")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.last_processed_seq_no = ProtoField.new("Last Processed Seq No", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.lastprocessedseqno", ftypes.UINT32, nil, nil, nil, "Highest sequence number the sender has processed from the counterparty")
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.leg_1_fill_price = ProtoField.new("Leg 1 Fill Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.leg1fillprice", ftypes.INT64, nil, nil, nil, "leg1FillPrice")
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.leg_2_fill_price = ProtoField.new("Leg 2 Fill Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.leg2fillprice", ftypes.INT64, nil, nil, nil, "leg2FillPrice")
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.limit_price = ProtoField.new("Limit Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.limitprice", ftypes.INT64, nil, nil, nil, "limitPrice")
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.leg_1_fill_price = ProtoField.new("Leg 1 Fill Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.leg1fillprice", ftypes.DOUBLE, nil, nil, nil, "leg1FillPrice")
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.leg_2_fill_price = ProtoField.new("Leg 2 Fill Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.leg2fillprice", ftypes.DOUBLE, nil, nil, nil, "leg2FillPrice")
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.limit_price = ProtoField.new("Limit Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.limitprice", ftypes.DOUBLE, nil, nil, nil, "limitPrice")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.logout_reason = ProtoField.new("Logout Reason", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.logoutreason", ftypes.STRING, nil, nil, nil, "reason")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.match_id = ProtoField.new("Match Id", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.matchid", ftypes.INT64, nil, nil, nil, "matchId")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.message_length = ProtoField.new("Message Length", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.messagelength", ftypes.UINT16, nil, nil, nil, "Total message length in bytes including this header")
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.new_limit_price = ProtoField.new("New Limit Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.newlimitprice", ftypes.INT64, nil, nil, nil, "newLimitPrice")
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.new_limit_price = ProtoField.new("New Limit Price", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.newlimitprice", ftypes.DOUBLE, nil, nil, nil, "newLimitPrice")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.new_quantity = ProtoField.new("New Quantity", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.newquantity", ftypes.INT32, nil, nil, nil, "newQuantity")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.new_sequence_number = ProtoField.new("New Sequence Number", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.newsequencenumber", ftypes.UINT32, nil, nil, nil, "newSequenceNumber")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.num_users_affected = ProtoField.new("Num Users Affected", "coinbase.coinbasederivatives.ordersapi.sbe.v1.3.numusersaffected", ftypes.INT32, nil, nil, nil, "numUsersAffected")
@@ -709,11 +709,17 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.display = function(va
   return "Fill Price: "..value
 end
 
+-- Translate: Fill Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.fill_price, range, value, display)
@@ -755,11 +761,17 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.display = function(v
   return "Filled Vwap: "..value
 end
 
+-- Translate: Filled Vwap
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Filled Vwap
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.filled_vwap, range, value, display)
@@ -1032,11 +1044,17 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.display = funct
   return "Leg 1 Fill Price: "..value
 end
 
+-- Translate: Leg 1 Fill Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Leg 1 Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.leg_1_fill_price, range, value, display)
@@ -1055,11 +1073,17 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.display = funct
   return "Leg 2 Fill Price: "..value
 end
 
+-- Translate: Leg 2 Fill Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Leg 2 Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.leg_2_fill_price, range, value, display)
@@ -1078,11 +1102,17 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.display = function(v
   return "Limit Price: "..value
 end
 
+-- Translate: Limit Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Limit Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.limit_price, range, value, display)
@@ -1182,21 +1212,32 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price = {}
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.size = 8
 
 -- Display: New Limit Price
-coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "New Limit Price: No Value"
   end
 
   return "New Limit Price: "..value
 end
 
+-- Translate: New Limit Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: New Limit Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.translate(raw)
+  local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.new_limit_price, range, value, display)
 
@@ -1546,8 +1587,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.receive_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.receive_time
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.receive_time_utc end
 
@@ -1570,8 +1610,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.request_time
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.request_time_utc end
 
@@ -1806,8 +1845,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.send_time_epoch_nanos.dissect = 
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.send_time_epoch_nanos
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.send_time_epoch_nanos_utc end
 
@@ -1853,8 +1891,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.server_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.server_time
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.server_time_utc end
 
@@ -2007,8 +2044,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.timestamp
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.timestamp_utc end
 

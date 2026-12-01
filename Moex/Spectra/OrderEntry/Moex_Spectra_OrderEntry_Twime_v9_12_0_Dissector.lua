@@ -633,13 +633,12 @@ moex_spectra_orderentry_twime_v9_12_0.expire_date.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.expire_date
   if moex_spectra_orderentry_twime_v9_12_0.timestamp_format == 3 then field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.expire_date_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Expire Date: No Value")
     return offset + length, value
@@ -1084,13 +1083,12 @@ moex_spectra_orderentry_twime_v9_12_0.request_timestamp.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.request_timestamp
   if moex_spectra_orderentry_twime_v9_12_0.timestamp_format == 3 then field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.request_timestamp_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Request Timestamp: No Value")
     return offset + length, value
@@ -1391,13 +1389,12 @@ moex_spectra_orderentry_twime_v9_12_0.timestamp.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.timestamp
   if moex_spectra_orderentry_twime_v9_12_0.timestamp_format == 3 then field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.timestamp_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Timestamp: No Value")
     return offset + length, value

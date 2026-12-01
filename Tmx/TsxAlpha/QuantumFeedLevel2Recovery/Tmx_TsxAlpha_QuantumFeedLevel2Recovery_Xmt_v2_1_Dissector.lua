@@ -1130,13 +1130,12 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.priority_time_stamp.dissect = fu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.priority_time_stamp
   if tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.timestamp_format == 3 then field = omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.priority_time_stamp_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Priority Time Stamp: No Value")
     return offset + length, value
@@ -2075,13 +2074,12 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trading_system_time_stamp.dissec
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.trading_system_time_stamp
   if tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.timestamp_format == 3 then field = omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.trading_system_time_stamp_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trading System Time Stamp: No Value")
     return offset + length, value

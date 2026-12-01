@@ -267,8 +267,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.aggressor_receive_time.disse
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.fields.aggressor_receive_time
   if coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.fields.aggressor_receive_time_utc end
 
@@ -1253,13 +1252,12 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.last_trade_time.dissect = fu
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.fields.last_trade_time
   if coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.fields.last_trade_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Last Trade Time: No Value")
     return offset + length, value
@@ -2333,8 +2331,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.sending_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.fields.sending_time
   if coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.fields.sending_time_utc end
 
@@ -2775,8 +2772,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.transact_time.dissect = func
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.fields.transact_time
   if coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_3.fields.transact_time_utc end
 

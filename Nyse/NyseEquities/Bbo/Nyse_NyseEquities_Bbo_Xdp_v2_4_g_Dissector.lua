@@ -1371,8 +1371,7 @@ nyse_nyseequities_bbo_xdp_v2_4_g.seconds.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.seconds
   if nyse_nyseequities_bbo_xdp_v2_4_g.timestamp_format == 3 then field = omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.seconds_utc end
 
@@ -1662,8 +1661,7 @@ nyse_nyseequities_bbo_xdp_v2_4_g.source_time.current = nil
 
 -- Generated: Source Time
 nyse_nyseequities_bbo_xdp_v2_4_g.source_time.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.source_time
   if nyse_nyseequities_bbo_xdp_v2_4_g.timestamp_format == 3 then field = omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.source_time_utc end
   local source_time = parent:add(field, range, NSTime.new(value, 0))
@@ -1676,8 +1674,7 @@ nyse_nyseequities_bbo_xdp_v2_4_g.source_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.source_time
   if nyse_nyseequities_bbo_xdp_v2_4_g.timestamp_format == 3 then field = omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.source_time_utc end
 
@@ -3557,8 +3554,7 @@ nyse_nyseequities_bbo_xdp_v2_4_g.send_time.dissect = function(buffer, offset, pa
     local seconds = buffer(offset, 4):le_uint()
     local nanoseconds = buffer(offset + 4, 4):le_uint()
     local length = nyse_nyseequities_bbo_xdp_v2_4_g.send_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.send_time_utc
     if nyse_nyseequities_bbo_xdp_v2_4_g.timestamp_format == 2 then field = omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.send_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))

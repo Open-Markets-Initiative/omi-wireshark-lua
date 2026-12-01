@@ -250,8 +250,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_50.activity_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.activity_time
   if nse_nsefo_orderentry_nnftrimmed_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.activity_time_utc end
 
@@ -490,8 +489,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_50.entry_date_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.entry_date_time
   if nse_nsefo_orderentry_nnftrimmed_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.entry_date_time_utc end
 
@@ -546,8 +544,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_50.expiry_date.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.expiry_date
   if nse_nsefo_orderentry_nnftrimmed_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.expiry_date_utc end
 
@@ -769,8 +766,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_50.log_time.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.log_time
   if nse_nsefo_orderentry_nnftrimmed_v9_50.timestamp_format == 3 then field = omi_nse_nsefo_orderentry_nnftrimmed_v9_50.fields.log_time_utc end
 
@@ -822,7 +818,7 @@ nse_nsefo_orderentry_nnftrimmed_v9_50.modified_cancelled_by.size = 1
 -- Display: Modified Cancelled By
 nse_nsefo_orderentry_nnftrimmed_v9_50.modified_cancelled_by.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Modified Cancelled By: No Value"
   end
 

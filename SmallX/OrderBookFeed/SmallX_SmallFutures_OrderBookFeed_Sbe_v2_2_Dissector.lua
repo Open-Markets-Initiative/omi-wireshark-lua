@@ -1165,13 +1165,12 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_time
   if smallx_smallfutures_orderbookfeed_sbe_v2_2.timestamp_format == 3 then field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Last Trade Time: No Value")
     return offset + length, value
@@ -1196,13 +1195,12 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional.dissect = fu
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_time_optional
   if smallx_smallfutures_orderbookfeed_sbe_v2_2.timestamp_format == 3 then field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_time_optional_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Last Trade Time Optional: No Value")
     return offset + length, value
@@ -2528,8 +2526,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.time.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.time
   if smallx_smallfutures_orderbookfeed_sbe_v2_2.timestamp_format == 3 then field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.time_utc end
 
@@ -2737,8 +2734,7 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.transact_time
   if smallx_smallfutures_orderbookfeed_sbe_v2_2.timestamp_format == 3 then field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.transact_time_utc end
 

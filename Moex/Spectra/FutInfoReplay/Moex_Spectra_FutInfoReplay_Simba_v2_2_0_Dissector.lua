@@ -488,8 +488,7 @@ moex_spectra_futinforeplay_simba_v2_2_0.event_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.event_time_utc
   if moex_spectra_futinforeplay_simba_v2_2_0.timestamp_format == 2 then field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.event_time end
 
@@ -1736,8 +1735,7 @@ moex_spectra_futinforeplay_simba_v2_2_0.sending_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.sending_time
   if moex_spectra_futinforeplay_simba_v2_2_0.timestamp_format == 3 then field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.sending_time_utc end
 
@@ -2059,8 +2057,7 @@ moex_spectra_futinforeplay_simba_v2_2_0.trad_ses_close_time.dissect = function(b
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.trad_ses_close_time_utc
   if moex_spectra_futinforeplay_simba_v2_2_0.timestamp_format == 2 then field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.trad_ses_close_time end
 
@@ -2106,8 +2103,7 @@ moex_spectra_futinforeplay_simba_v2_2_0.trad_ses_close_time_from.dissect = funct
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.trad_ses_close_time_from_utc
   if moex_spectra_futinforeplay_simba_v2_2_0.timestamp_format == 2 then field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.trad_ses_close_time_from end
 
@@ -2153,8 +2149,7 @@ moex_spectra_futinforeplay_simba_v2_2_0.trad_ses_close_time_till.dissect = funct
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.trad_ses_close_time_till_utc
   if moex_spectra_futinforeplay_simba_v2_2_0.timestamp_format == 2 then field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.trad_ses_close_time_till end
 
@@ -2285,8 +2280,7 @@ moex_spectra_futinforeplay_simba_v2_2_0.trad_ses_open_time.dissect = function(bu
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.trad_ses_open_time_utc
   if moex_spectra_futinforeplay_simba_v2_2_0.timestamp_format == 2 then field = omi_moex_spectra_futinforeplay_simba_v2_2_0.fields.trad_ses_open_time end
 

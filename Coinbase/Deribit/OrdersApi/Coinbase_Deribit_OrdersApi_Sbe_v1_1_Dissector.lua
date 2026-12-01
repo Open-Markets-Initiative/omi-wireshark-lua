@@ -1145,8 +1145,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.frozen_until.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.frozen_until
   if coinbase_deribit_ordersapi_sbe_v1_1.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.frozen_until_utc end
 
@@ -1828,8 +1827,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.receive_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.receive_time
   if coinbase_deribit_ordersapi_sbe_v1_1.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.receive_time_utc end
 
@@ -2051,8 +2049,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.send_time_ns.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.send_time_ns
   if coinbase_deribit_ordersapi_sbe_v1_1.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.send_time_ns_utc end
 
@@ -2240,8 +2237,7 @@ coinbase_deribit_ordersapi_sbe_v1_1.timestamp.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.timestamp
   if coinbase_deribit_ordersapi_sbe_v1_1.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_1.fields.timestamp_utc end
 

@@ -1367,8 +1367,7 @@ blueoceanats_blueequities_memoirlastsale_sbe_v1_3.timestamp.dissect = function(b
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_blueoceanats_blueequities_memoirlastsale_sbe_v1_3.fields.timestamp
   if blueoceanats_blueequities_memoirlastsale_sbe_v1_3.timestamp_format == 3 then field = omi_blueoceanats_blueequities_memoirlastsale_sbe_v1_3.fields.timestamp_utc end
 

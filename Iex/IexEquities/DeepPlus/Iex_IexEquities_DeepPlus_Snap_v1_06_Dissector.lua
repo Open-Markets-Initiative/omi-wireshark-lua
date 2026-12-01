@@ -891,8 +891,7 @@ iex_iexequities_deepplus_snap_v1_06.send_time.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_iex_iexequities_deepplus_snap_v1_06.fields.send_time
   if iex_iexequities_deepplus_snap_v1_06.timestamp_format == 3 then field = omi_iex_iexequities_deepplus_snap_v1_06.fields.send_time_utc end
 
@@ -1141,8 +1140,7 @@ iex_iexequities_deepplus_snap_v1_06.timestamp.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_iex_iexequities_deepplus_snap_v1_06.fields.timestamp
   if iex_iexequities_deepplus_snap_v1_06.timestamp_format == 3 then field = omi_iex_iexequities_deepplus_snap_v1_06.fields.timestamp_utc end
 

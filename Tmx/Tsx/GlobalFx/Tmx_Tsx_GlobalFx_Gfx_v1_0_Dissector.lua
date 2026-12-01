@@ -497,8 +497,7 @@ tmx_tsx_globalfx_gfx_v1_0.timestamp.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_tmx_tsx_globalfx_gfx_v1_0.fields.timestamp
   if tmx_tsx_globalfx_gfx_v1_0.timestamp_format == 3 then field = omi_tmx_tsx_globalfx_gfx_v1_0.fields.timestamp_utc end
 

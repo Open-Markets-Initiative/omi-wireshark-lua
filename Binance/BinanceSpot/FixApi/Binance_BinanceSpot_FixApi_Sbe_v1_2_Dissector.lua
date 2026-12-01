@@ -3541,13 +3541,12 @@ binance_binancespot_fixapi_sbe_v1_2.order_creation_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.order_creation_time
   if binance_binancespot_fixapi_sbe_v1_2.timestamp_format == 3 then field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.order_creation_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Order Creation Time: No Value")
     return offset + length, value
@@ -4724,8 +4723,7 @@ binance_binancespot_fixapi_sbe_v1_2.sending_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.sending_time
   if binance_binancespot_fixapi_sbe_v1_2.timestamp_format == 3 then field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.sending_time_utc end
 
@@ -5431,13 +5429,12 @@ binance_binancespot_fixapi_sbe_v1_2.trailing_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.trailing_time
   if binance_binancespot_fixapi_sbe_v1_2.timestamp_format == 3 then field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.trailing_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trailing Time: No Value")
     return offset + length, value
@@ -5462,8 +5459,7 @@ binance_binancespot_fixapi_sbe_v1_2.transact_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.transact_time
   if binance_binancespot_fixapi_sbe_v1_2.timestamp_format == 3 then field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.transact_time_utc end
 
@@ -5486,13 +5482,12 @@ binance_binancespot_fixapi_sbe_v1_2.transact_time_optional.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.transact_time_optional
   if binance_binancespot_fixapi_sbe_v1_2.timestamp_format == 3 then field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.transact_time_optional_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Transact Time Optional: No Value")
     return offset + length, value
@@ -5943,13 +5938,12 @@ binance_binancespot_fixapi_sbe_v1_2.working_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.working_time
   if binance_binancespot_fixapi_sbe_v1_2.timestamp_format == 3 then field = omi_binance_binancespot_fixapi_sbe_v1_2.fields.working_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Working Time: No Value")
     return offset + length, value

@@ -1501,12 +1501,17 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.price_notation = {}
 lseg_turquoise_mifid2posttrade_gtp_v26_3.price_notation.size = 4
 
 -- Display: Price Notation
-lseg_turquoise_mifid2posttrade_gtp_v26_3.price_notation.labels = {
-  ["MONE"] = "Price Notation: Monetary Value (MONE)",
-}
-
 lseg_turquoise_mifid2posttrade_gtp_v26_3.price_notation.display = function(value)
-  return lseg_turquoise_mifid2posttrade_gtp_v26_3.price_notation.labels[value] or "Price Notation: Unknown("..value..")"
+  if value == "MONE" then
+    return "Price Notation: Monetary Value (MONE)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Price Notation: No Value"
+  end
+
+  return "Price Notation: Unknown("..value..")"
 end
 
 -- Dissect: Price Notation
@@ -2170,8 +2175,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.timestamp.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.timestamp
   if lseg_turquoise_mifid2posttrade_gtp_v26_3.timestamp_format == 3 then field = omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.timestamp_utc end
 
@@ -2402,13 +2406,20 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_system = {}
 lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_system.size = 4
 
 -- Display: Trading System
-lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_system.labels = {
-  ["CLOB"] = "Trading System: Central Limit Order Book (CLOB)",
-  ["PATS"] = "Trading System: Periodic Auction (PATS)",
-}
-
 lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_system.display = function(value)
-  return lseg_turquoise_mifid2posttrade_gtp_v26_3.trading_system.labels[value] or "Trading System: Unknown("..value..")"
+  if value == "CLOB" then
+    return "Trading System: Central Limit Order Book (CLOB)"
+  end
+  if value == "PATS" then
+    return "Trading System: Periodic Auction (PATS)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading System: No Value"
+  end
+
+  return "Trading System: Unknown("..value..")"
 end
 
 -- Dissect: Trading System

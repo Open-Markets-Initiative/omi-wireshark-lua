@@ -447,8 +447,7 @@ lseg_turquoise_analytics_gtp_v26_3.end_time.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_analytics_gtp_v26_3.fields.end_time
   if lseg_turquoise_analytics_gtp_v26_3.timestamp_format == 3 then field = omi_lseg_turquoise_analytics_gtp_v26_3.fields.end_time_utc end
 
@@ -1191,8 +1190,7 @@ lseg_turquoise_analytics_gtp_v26_3.start_time.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_analytics_gtp_v26_3.fields.start_time
   if lseg_turquoise_analytics_gtp_v26_3.timestamp_format == 3 then field = omi_lseg_turquoise_analytics_gtp_v26_3.fields.start_time_utc end
 
@@ -1295,8 +1293,7 @@ lseg_turquoise_analytics_gtp_v26_3.timestamp.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_analytics_gtp_v26_3.fields.timestamp
   if lseg_turquoise_analytics_gtp_v26_3.timestamp_format == 3 then field = omi_lseg_turquoise_analytics_gtp_v26_3.fields.timestamp_utc end
 

@@ -497,8 +497,13 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code = {}
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code.size = 1
 
 -- Display: Event Code
+nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code.labels = {
+  ["O"] = "Event Code: Start Of Messages (O)",
+  ["C"] = "Event Code: End Of Messages (C)",
+}
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code.display = function(value)
-  return "Event Code: "..value
+  return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.event_code.labels[value] or "Event Code: Unknown("..value..")"
 end
 
 -- Dissect: Event Code
@@ -595,8 +600,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.first_trading_date_and_tim
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.first_trading_date_and_time_utc
   if nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_format == 2 then field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.first_trading_date_and_time end
 
@@ -739,8 +743,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.last_trading_date_and_time
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.last_trading_date_and_time_utc
   if nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_format == 2 then field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.last_trading_date_and_time end
 
@@ -1547,8 +1550,13 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source = {}
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source.size = 1
 
 -- Display: Price Source
+nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source.labels = {
+  ["E"] = "Price Source: Exchange (E)",
+  ["T"] = "Price Source: Theoretical (T)",
+}
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source.display = function(value)
-  return "Price Source: "..value
+  return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_source.labels[value] or "Price Source: Unknown("..value..")"
 end
 
 -- Dissect: Price Source
@@ -1593,8 +1601,14 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type = {}
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type.size = 1
 
 -- Display: Price Type
+nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type.labels = {
+  ["S"] = "Price Type: Settlement Price (S)",
+  ["I"] = "Price Type: Indicative (I)",
+  ["M"] = "Price Type: Margin Price (M)",
+}
+
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type.display = function(value)
-  return "Price Type: "..value
+  return nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.price_type.labels[value] or "Price Type: Unknown("..value..")"
 end
 
 -- Dissect: Price Type
@@ -1764,8 +1778,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.second.dissect = function(
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.second
   if nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_format == 3 then field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.second_utc end
 
@@ -1869,7 +1882,20 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.side.size = 1
 
 -- Display: Side
 nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.side.display = function(value)
-  return "Side: "..value
+  if value == "B" then
+    return "Side: Buy Quote Requested (B)"
+  end
+  if value == "S" then
+    return "Side: Sell Quote Requested (S)"
+  end
+  if value == "C" then
+    return "Side: Request For Cross (C)"
+  end
+  if value == " " then
+    return "Side: Double Sided Quote Requested (<whitespace>)"
+  end
+
+  return "Side: Unknown("..value..")"
 end
 
 -- Dissect: Side
@@ -1965,8 +1991,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_agreement.di
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.time_of_trade_agreement_utc
   if nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_format == 2 then field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.time_of_trade_agreement end
 
@@ -2012,8 +2037,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_disseminatio
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.time_of_trade_dissemination_utc
   if nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_format == 2 then field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.time_of_trade_dissemination end
 
@@ -2059,8 +2083,7 @@ nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.time_of_trade_execution.di
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.time_of_trade_execution_utc
   if nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.timestamp_format == 2 then field = omi_nasdaq_nordicderivatives_marketdata_geniumamd_v2_28_7.fields.time_of_trade_execution end
 

@@ -169,7 +169,8 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.throttle_indicator_optional
 omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_in_force = ProtoField.new("Time In Force", "iex.iexoptions.binaryorderentry.sbe.v1.03.timeinforce", ftypes.INT8, nil, nil, nil, "timeInForce")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_in_force_optional = ProtoField.new("Time In Force Optional", "iex.iexoptions.binaryorderentry.sbe.v1.03.timeinforceoptional", ftypes.INT8, nil, nil, nil, "timeInForce")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.time_limit = ProtoField.new("Time Limit", "iex.iexoptions.binaryorderentry.sbe.v1.03.timelimit", ftypes.UINT64, nil, nil, nil, "timeLimit")
-omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.timestamp = ProtoField.new("Timestamp", "iex.iexoptions.binaryorderentry.sbe.v1.03.timestamp", ftypes.UINT64)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.timestamp_utc = ProtoField.new("Timestamp", "iex.iexoptions.binaryorderentry.sbe.v1.03.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.timestamp = ProtoField.new("Timestamp", "iex.iexoptions.binaryorderentry.sbe.v1.03.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
 omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.token = ProtoField.new("Token", "iex.iexoptions.binaryorderentry.sbe.v1.03.token", ftypes.STRING)
 omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_id = ProtoField.new("Trade Id", "iex.iexoptions.binaryorderentry.sbe.v1.03.tradeid", ftypes.UINT64, nil, nil, nil, "tradeId")
 omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.trade_id_optional = ProtoField.new("Trade Id Optional", "iex.iexoptions.binaryorderentry.sbe.v1.03.tradeidoptional", ftypes.UINT64, nil, nil, nil, "tradeId")
@@ -4629,8 +4630,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.send_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.send_time
   if iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp_format == 3 then field = omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.send_time_utc end
 
@@ -5132,19 +5132,19 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp = {}
 -- Size: Timestamp
 iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp.size = 8
 
--- Display: Timestamp
-iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp.display = function(value)
-  return "Timestamp: "..value
-end
-
 -- Dissect: Timestamp
 iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.timestamp, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.timestamp
+  if iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp_format == 3 then field = omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.timestamp_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -5359,8 +5359,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.transact_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.transact_time
   if iex_iexoptions_binaryorderentry_sbe_v1_03.timestamp_format == 3 then field = omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.transact_time_utc end
 

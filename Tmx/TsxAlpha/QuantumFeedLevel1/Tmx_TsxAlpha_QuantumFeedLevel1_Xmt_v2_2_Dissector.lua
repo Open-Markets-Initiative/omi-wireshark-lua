@@ -1468,13 +1468,12 @@ tmx_tsxalpha_quantumfeedlevel1_xmt_v2_2.trading_system_time_stamp.dissect = func
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_tmx_tsxalpha_quantumfeedlevel1_xmt_v2_2.fields.trading_system_time_stamp
   if tmx_tsxalpha_quantumfeedlevel1_xmt_v2_2.timestamp_format == 3 then field = omi_tmx_tsxalpha_quantumfeedlevel1_xmt_v2_2.fields.trading_system_time_stamp_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trading System Time Stamp: No Value")
     return offset + length, value

@@ -1462,8 +1462,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v1_06.second.current = nil
 
 -- Generated: Second
 nasdaq_nordicderivatives_depthofbook_itch_v1_06.second.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_depthofbook_itch_v1_06.fields.second
   if nasdaq_nordicderivatives_depthofbook_itch_v1_06.timestamp_format == 3 then field = omi_nasdaq_nordicderivatives_depthofbook_itch_v1_06.fields.second_utc end
   local second = parent:add(field, range, NSTime.new(value, 0))
@@ -1476,8 +1475,7 @@ nasdaq_nordicderivatives_depthofbook_itch_v1_06.second.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_depthofbook_itch_v1_06.fields.second
   if nasdaq_nordicderivatives_depthofbook_itch_v1_06.timestamp_format == 3 then field = omi_nasdaq_nordicderivatives_depthofbook_itch_v1_06.fields.second_utc end
 

@@ -475,13 +475,12 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_seconds_part.dis
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.expected_event_time_seconds_part
   if miax_pearloptions_liquidityfeed_mach_v1_2_a.timestamp_format == 3 then field = omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.expected_event_time_seconds_part_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
@@ -1413,8 +1412,7 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.current = nil
 
 -- Generated: Seconds
 miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.seconds
   if miax_pearloptions_liquidityfeed_mach_v1_2_a.timestamp_format == 3 then field = omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.seconds_utc end
   local seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -1427,8 +1425,7 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.seconds
   if miax_pearloptions_liquidityfeed_mach_v1_2_a.timestamp_format == 3 then field = omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.seconds_utc end
 

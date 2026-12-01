@@ -619,8 +619,7 @@ bme_bmeequities_replay_bmegate_v1_6.auction_end_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.auction_end_time
   if bme_bmeequities_replay_bmegate_v1_6.timestamp_format == 3 then field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.auction_end_time_utc end
 
@@ -2107,8 +2106,7 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_cut_off_time
   if bme_bmeequities_replay_bmegate_v1_6.timestamp_format == 3 then field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_cut_off_time_utc end
 
@@ -3898,8 +3896,7 @@ bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.publish_date_and_time
   if bme_bmeequities_replay_bmegate_v1_6.timestamp_format == 3 then field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.publish_date_and_time_utc end
 
@@ -4845,7 +4842,7 @@ bme_bmeequities_replay_bmegate_v1_6.side.display = function(value)
   if value == "7" then
     return "Side: Undisclosed (7)"
   end
-  if value == 0 then
+  if value == 0 or value == "?" then
     return "Side: No Value"
   end
 
@@ -5368,8 +5365,7 @@ bme_bmeequities_replay_bmegate_v1_6.trade_date.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_date
   if bme_bmeequities_replay_bmegate_v1_6.timestamp_format == 3 then field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_date_utc end
 
@@ -5713,8 +5709,7 @@ bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.transaction_date_and_time
   if bme_bmeequities_replay_bmegate_v1_6.timestamp_format == 3 then field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.transaction_date_and_time_utc end
 

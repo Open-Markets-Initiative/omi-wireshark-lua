@@ -686,8 +686,7 @@ miax_miaxoptions_mpf_mach_v1_1.seconds.current = nil
 
 -- Generated: Seconds
 miax_miaxoptions_mpf_mach_v1_1.seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_mpf_mach_v1_1.fields.seconds
   if miax_miaxoptions_mpf_mach_v1_1.timestamp_format == 3 then field = omi_miax_miaxoptions_mpf_mach_v1_1.fields.seconds_utc end
   local seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -700,8 +699,7 @@ miax_miaxoptions_mpf_mach_v1_1.seconds.dissect = function(buffer, offset, packet
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_mpf_mach_v1_1.fields.seconds
   if miax_miaxoptions_mpf_mach_v1_1.timestamp_format == 3 then field = omi_miax_miaxoptions_mpf_mach_v1_1.fields.seconds_utc end
 

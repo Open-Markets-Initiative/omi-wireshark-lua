@@ -2442,8 +2442,7 @@ jse_itac_enhancednativetrading_ntgi_v4_04.transact_time_seconds.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.transact_time_seconds
   if jse_itac_enhancednativetrading_ntgi_v4_04.timestamp_format == 3 then field = omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.transact_time_seconds_utc end
 
@@ -2701,8 +2700,7 @@ jse_itac_enhancednativetrading_ntgi_v4_04.transact_time.dissect = function(buffe
     local transact_time_seconds = buffer(offset, 4):le_uint()
     local transact_time_nanoseconds = buffer(offset + 4, 4):le_uint()
     local length = jse_itac_enhancednativetrading_ntgi_v4_04.transact_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.transact_time_utc
     if jse_itac_enhancednativetrading_ntgi_v4_04.timestamp_format == 2 then field = omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.transact_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(transact_time_seconds, transact_time_nanoseconds))

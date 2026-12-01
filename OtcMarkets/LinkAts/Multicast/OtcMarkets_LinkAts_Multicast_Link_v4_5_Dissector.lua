@@ -855,8 +855,7 @@ otcmarkets_linkats_multicast_link_v4_5.market_close.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_close
   if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_close_utc end
 
@@ -879,8 +878,7 @@ otcmarkets_linkats_multicast_link_v4_5.market_close_time_milli.dissect = functio
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_close_time_milli
   if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_close_time_milli_utc end
 
@@ -926,8 +924,7 @@ otcmarkets_linkats_multicast_link_v4_5.market_open.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_open
   if otcmarkets_linkats_multicast_link_v4_5.timestamp_format == 3 then field = omi_otcmarkets_linkats_multicast_link_v4_5.fields.market_open_utc end
 

@@ -94,7 +94,7 @@ omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.quotee_quote_side = Proto
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.relief_multiplier = ProtoField.new("Relief Multiplier", "miax.miaxoptions.expressinterface.mei.v2.12.reliefmultiplier", ftypes.DOUBLE, nil, nil, nil, "Relief is the multiplier times the regular acceptable quote width. Eg: For a series with quote width of $0.25, a relief multiplier of 2 implies that the acceptable quote width is $0.50.")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.requested_sequence_number = ProtoField.new("Requested Sequence Number", "miax.miaxoptions.expressinterface.mei.v2.12.requestedsequencenumber", ftypes.UINT64, nil, nil, nil, "Specifies client requested sequence number: next sequence number the client wants to receive upon connection, or 0 to start receiving only new messages without any replay of old messages")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.requested_session = ProtoField.new("Requested Session", "miax.miaxoptions.expressinterface.mei.v2.12.requestedsession", ftypes.UINT8, nil, nil, nil, "Specifies the session the client would like to log into, or zero to log into the currently active session")
-omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.requested_slap_codes = ProtoField.new("Requested Slap Codes", "miax.miaxoptions.expressinterface.mei.v2.12.requestedslapcodes", ftypes.UINT8, nil, nil, nil, "Provides a list of SLAP codes that were requested to be purged as specified in Liquidity Mass Cancel request: • Bit 0 – SLAP Code 1 • Bit 1 – SLAP Code 2 • Bit 2 – SLAP Code 3 • Bit 3 – SLAP Code 4 • Bit 4 – SLAP Code 5 • Bit 5 – SLAP Code 6 • Bit 6 – SLAP Code 7 • Bit 7 – SLAP Code 8 Note: Bit 0 is LSB or Least Significant Bit.")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.requested_slap_codes = ProtoField.new("Requested Slap Codes", "miax.miaxoptions.expressinterface.mei.v2.12.requestedslapcodes", ftypes.STRING, nil, nil, nil, "SLAP codes requested to be purged. Bit 0 is the least significant bit.")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.reserved_1 = ProtoField.new("Reserved 1", "miax.miaxoptions.expressinterface.mei.v2.12.reserved1", ftypes.BYTES, nil, nil, nil, "** Reserved for future use **")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.reserved_10 = ProtoField.new("Reserved 10", "miax.miaxoptions.expressinterface.mei.v2.12.reserved10", ftypes.BYTES, nil, nil, nil, "** Reserved for future use **")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.reserved_15 = ProtoField.new("Reserved 15", "miax.miaxoptions.expressinterface.mei.v2.12.reserved15", ftypes.BYTES, nil, nil, nil, "Reserved")
@@ -123,7 +123,15 @@ omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.simple_mass_quote_cancel_
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.single_side_quote = ProtoField.new("Single Side Quote", "miax.miaxoptions.expressinterface.mei.v2.12.singlesidequote", ftypes.STRING, nil, nil, nil, "1 to 50 single-side quotes")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.single_side_quote_response = ProtoField.new("Single Side Quote Response", "miax.miaxoptions.expressinterface.mei.v2.12.singlesidequoteresponse", ftypes.STRING, nil, nil, nil, "1 to 50 single-side quote responses")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.size = ProtoField.new("Size", "miax.miaxoptions.expressinterface.mei.v2.12.size", ftypes.UINT32, nil, nil, nil, "Number of contracts. Max Size: 999,999 This can be changed in a replacement eQuote. Not applicable for eQuote cancel because eQuote cancel request will result in entire remaining size to be canceled.")
-omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_codes = ProtoField.new("Slap Codes", "miax.miaxoptions.expressinterface.mei.v2.12.slapcodes", ftypes.UINT8, nil, nil, nil, "SLAP codes for Selective Mass-Cancel. This field is only applicable for Simple Mass Cancel “S” and is ignored otherwise. Resting quotes with the specified SLAP codes will be purged. • Bit 0 – SLAP Code 1 • Bit 1 – SLAP Code 2 • Bit 2 – SLAP Code 3 • Bit 3 – SLAP Code 4 • Bit 4 – SLAP Code 5 • Bit 5 – SLAP Code 6 • Bit 6 – SLAP Code 7 • Bit 7 – SLAP Code 8 Note: Bit 0 is LSB or Least Significant Bit.")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_1 = ProtoField.new("Slap Code 1", "miax.miaxoptions.expressinterface.mei.v2.12.slapcode1", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Bit 0: SLAP Code 1")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_2 = ProtoField.new("Slap Code 2", "miax.miaxoptions.expressinterface.mei.v2.12.slapcode2", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Bit 1: SLAP Code 2")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_3 = ProtoField.new("Slap Code 3", "miax.miaxoptions.expressinterface.mei.v2.12.slapcode3", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x04, "Bit 2: SLAP Code 3")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_4 = ProtoField.new("Slap Code 4", "miax.miaxoptions.expressinterface.mei.v2.12.slapcode4", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x08, "Bit 3: SLAP Code 4")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_5 = ProtoField.new("Slap Code 5", "miax.miaxoptions.expressinterface.mei.v2.12.slapcode5", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "Bit 4: SLAP Code 5")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_6 = ProtoField.new("Slap Code 6", "miax.miaxoptions.expressinterface.mei.v2.12.slapcode6", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "Bit 5: SLAP Code 6")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_7 = ProtoField.new("Slap Code 7", "miax.miaxoptions.expressinterface.mei.v2.12.slapcode7", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Bit 6: SLAP Code 7")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_8 = ProtoField.new("Slap Code 8", "miax.miaxoptions.expressinterface.mei.v2.12.slapcode8", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Bit 7: SLAP Code 8")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_codes = ProtoField.new("Slap Codes", "miax.miaxoptions.expressinterface.mei.v2.12.slapcodes", ftypes.STRING, nil, nil, nil, "SLAP codes. Bit 0 is the least significant bit.")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.source = ProtoField.new("Source", "miax.miaxoptions.expressinterface.mei.v2.12.source", ftypes.STRING)
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.start_sequence_number = ProtoField.new("Start Sequence Number", "miax.miaxoptions.expressinterface.mei.v2.12.startsequencenumber", ftypes.UINT64, nil, nil, nil, "Sequence number of the first packet to be retransmitted")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.status = ProtoField.new("Status", "miax.miaxoptions.expressinterface.mei.v2.12.status", ftypes.STRING)
@@ -137,7 +145,7 @@ omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.trade_id = ProtoField.new
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.trade_status = ProtoField.new("Trade Status", "miax.miaxoptions.expressinterface.mei.v2.12.tradestatus", ftypes.STRING)
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.trading_status = ProtoField.new("Trading Status", "miax.miaxoptions.expressinterface.mei.v2.12.tradingstatus", ftypes.STRING)
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.trigger_reason = ProtoField.new("Trigger Reason", "miax.miaxoptions.expressinterface.mei.v2.12.triggerreason", ftypes.STRING)
-omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.triggered_slap_codes = ProtoField.new("Triggered Slap Codes", "miax.miaxoptions.expressinterface.mei.v2.12.triggeredslapcodes", ftypes.UINT8, nil, nil, nil, "Provides a list of all SLAP codes that are currently purged and not reset • Bit 0 – SLAP Code 1 • Bit 1 – SLAP Code 2 • Bit 2 – SLAP Code 3 • Bit 3 – SLAP Code 4 • Bit 4 – SLAP Code 5 • Bit 5 – SLAP Code 6 • Bit 6 – SLAP Code 7 • Bit 7 – SLAP Code 8 Note: Bit 0 is LSB or Least Significant Bit.")
+omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.triggered_slap_codes = ProtoField.new("Triggered Slap Codes", "miax.miaxoptions.expressinterface.mei.v2.12.triggeredslapcodes", ftypes.STRING, nil, nil, nil, "SLAP codes currently purged and not reset. Bit 0 is the least significant bit.")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.triggering_bulk_quote_index = ProtoField.new("Triggering Bulk Quote Index", "miax.miaxoptions.expressinterface.mei.v2.12.triggeringbulkquoteindex", ftypes.UINT8, nil, nil, nil, "Simple Bulk Quote Index assigned by MIAX to each quote in bulk quote when triggering liquidity is a Standard Quote")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.triggering_client_message_id = ProtoField.new("Triggering Client Message Id", "miax.miaxoptions.expressinterface.mei.v2.12.triggeringclientmessageid", ftypes.UINT32, nil, nil, nil, "Client Message ID supplied by the firm for the liquidity that triggered Single Side Liquidity Protection")
 omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.underlying_symbol = ProtoField.new("Underlying Symbol", "miax.miaxoptions.expressinterface.mei.v2.12.underlyingsymbol", ftypes.STRING, nil, nil, nil, "Stock Symbol for the option.")
@@ -730,8 +738,7 @@ miax_miaxoptions_expressinterface_mei_v2_12.client_send_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.client_send_time
   if miax_miaxoptions_expressinterface_mei_v2_12.timestamp_format == 3 then field = omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.client_send_time_utc end
 
@@ -2732,29 +2739,6 @@ miax_miaxoptions_expressinterface_mei_v2_12.requested_session.dissect = function
   return offset + length, value
 end
 
--- Requested Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes = {}
-
--- Size: Requested Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.size = 1
-
--- Display: Requested Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.display = function(value)
-  return "Requested Slap Codes: "..value
-end
-
--- Dissect: Requested Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.size
-  local range = buffer(offset, length)
-  local value = range:uint()
-  local display = miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.requested_slap_codes, range, value, display)
-
-  return offset + length, value
-end
-
 -- Reserved 1
 miax_miaxoptions_expressinterface_mei_v2_12.reserved_1 = {}
 
@@ -3538,29 +3522,6 @@ miax_miaxoptions_expressinterface_mei_v2_12.size.dissect = function(buffer, offs
   return offset + length, value
 end
 
--- Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.slap_codes = {}
-
--- Size: Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.size = 1
-
--- Display: Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.display = function(value)
-  return "Slap Codes: "..value
-end
-
--- Dissect: Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.size
-  local range = buffer(offset, length)
-  local value = range:uint()
-  local display = miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_codes, range, value, display)
-
-  return offset + length, value
-end
-
 -- Source
 miax_miaxoptions_expressinterface_mei_v2_12.source = {}
 
@@ -3934,29 +3895,6 @@ miax_miaxoptions_expressinterface_mei_v2_12.trigger_reason.dissect = function(bu
   local display = miax_miaxoptions_expressinterface_mei_v2_12.trigger_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.trigger_reason, range, value, display)
-
-  return offset + length, value
-end
-
--- Triggered Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes = {}
-
--- Size: Triggered Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.size = 1
-
--- Display: Triggered Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.display = function(value)
-  return "Triggered Slap Codes: "..value
-end
-
--- Dissect: Triggered Slap Codes
-miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.dissect = function(buffer, offset, packet, parent)
-  local length = miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.size
-  local range = buffer(offset, length)
-  local value = range:uint()
-  local display = miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.triggered_slap_codes, range, value, display)
 
   return offset + length, value
 end
@@ -4524,6 +4462,184 @@ miax_miaxoptions_expressinterface_mei_v2_12.login_request.dissect = function(buf
   end
 end
 
+-- Triggered Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes = {}
+
+-- Size: Triggered Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.size = 1
+
+-- Display: Triggered Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Slap Code 1 flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Slap Code 1"
+  end
+  -- Is Slap Code 2 flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Slap Code 2"
+  end
+  -- Is Slap Code 3 flag set?
+  if bit.band(value, 0x04) ~= 0 then
+    flags[#flags + 1] = "Slap Code 3"
+  end
+  -- Is Slap Code 4 flag set?
+  if bit.band(value, 0x08) ~= 0 then
+    flags[#flags + 1] = "Slap Code 4"
+  end
+  -- Is Slap Code 5 flag set?
+  if bit.band(value, 0x10) ~= 0 then
+    flags[#flags + 1] = "Slap Code 5"
+  end
+  -- Is Slap Code 6 flag set?
+  if bit.band(value, 0x20) ~= 0 then
+    flags[#flags + 1] = "Slap Code 6"
+  end
+  -- Is Slap Code 7 flag set?
+  if bit.band(value, 0x40) ~= 0 then
+    flags[#flags + 1] = "Slap Code 7"
+  end
+  -- Is Slap Code 8 flag set?
+  if bit.band(value, 0x80) ~= 0 then
+    flags[#flags + 1] = "Slap Code 8"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Triggered Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.bits = function(range, value, packet, parent)
+
+  -- Slap Code 1: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_1, range, value)
+
+  -- Slap Code 2: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_2, range, value)
+
+  -- Slap Code 3: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_3, range, value)
+
+  -- Slap Code 4: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_4, range, value)
+
+  -- Slap Code 5: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_5, range, value)
+
+  -- Slap Code 6: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_6, range, value)
+
+  -- Slap Code 7: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_7, range, value)
+
+  -- Slap Code 8: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_8, range, value)
+end
+
+-- Dissect: Triggered Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.dissect = function(buffer, offset, packet, parent)
+  local size = miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.display(range, value, packet, parent)
+  local element = parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.triggered_slap_codes, range, display)
+
+  if show.structs then
+    miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Requested Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes = {}
+
+-- Size: Requested Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.size = 1
+
+-- Display: Requested Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Slap Code 1 flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Slap Code 1"
+  end
+  -- Is Slap Code 2 flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Slap Code 2"
+  end
+  -- Is Slap Code 3 flag set?
+  if bit.band(value, 0x04) ~= 0 then
+    flags[#flags + 1] = "Slap Code 3"
+  end
+  -- Is Slap Code 4 flag set?
+  if bit.band(value, 0x08) ~= 0 then
+    flags[#flags + 1] = "Slap Code 4"
+  end
+  -- Is Slap Code 5 flag set?
+  if bit.band(value, 0x10) ~= 0 then
+    flags[#flags + 1] = "Slap Code 5"
+  end
+  -- Is Slap Code 6 flag set?
+  if bit.band(value, 0x20) ~= 0 then
+    flags[#flags + 1] = "Slap Code 6"
+  end
+  -- Is Slap Code 7 flag set?
+  if bit.band(value, 0x40) ~= 0 then
+    flags[#flags + 1] = "Slap Code 7"
+  end
+  -- Is Slap Code 8 flag set?
+  if bit.band(value, 0x80) ~= 0 then
+    flags[#flags + 1] = "Slap Code 8"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Requested Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.bits = function(range, value, packet, parent)
+
+  -- Slap Code 1: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_1, range, value)
+
+  -- Slap Code 2: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_2, range, value)
+
+  -- Slap Code 3: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_3, range, value)
+
+  -- Slap Code 4: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_4, range, value)
+
+  -- Slap Code 5: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_5, range, value)
+
+  -- Slap Code 6: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_6, range, value)
+
+  -- Slap Code 7: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_7, range, value)
+
+  -- Slap Code 8: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_8, range, value)
+end
+
+-- Dissect: Requested Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.dissect = function(buffer, offset, packet, parent)
+  local size = miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.display(range, value, packet, parent)
+  local element = parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.requested_slap_codes, range, display)
+
+  if show.structs then
+    miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
 -- Slap Protection Trigger Notification
 miax_miaxoptions_expressinterface_mei_v2_12.slap_protection_trigger_notification = {}
 
@@ -4554,10 +4670,10 @@ miax_miaxoptions_expressinterface_mei_v2_12.slap_protection_trigger_notification
   -- Underlying Symbol: Alphanumeric
   index, underlying_symbol = miax_miaxoptions_expressinterface_mei_v2_12.underlying_symbol.dissect(buffer, index, packet, parent)
 
-  -- Requested Slap Codes: BinaryU
+  -- Requested Slap Codes: Struct of 8 fields
   index, requested_slap_codes = miax_miaxoptions_expressinterface_mei_v2_12.requested_slap_codes.dissect(buffer, index, packet, parent)
 
-  -- Triggered Slap Codes: BinaryU
+  -- Triggered Slap Codes: Struct of 8 fields
   index, triggered_slap_codes = miax_miaxoptions_expressinterface_mei_v2_12.triggered_slap_codes.dissect(buffer, index, packet, parent)
 
   -- Reserved 10: BinaryU
@@ -4940,6 +5056,95 @@ miax_miaxoptions_expressinterface_mei_v2_12.liquidity_protection_reset_response.
   end
 end
 
+-- Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.slap_codes = {}
+
+-- Size: Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.size = 1
+
+-- Display: Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Slap Code 1 flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Slap Code 1"
+  end
+  -- Is Slap Code 2 flag set?
+  if bit.band(value, 0x02) ~= 0 then
+    flags[#flags + 1] = "Slap Code 2"
+  end
+  -- Is Slap Code 3 flag set?
+  if bit.band(value, 0x04) ~= 0 then
+    flags[#flags + 1] = "Slap Code 3"
+  end
+  -- Is Slap Code 4 flag set?
+  if bit.band(value, 0x08) ~= 0 then
+    flags[#flags + 1] = "Slap Code 4"
+  end
+  -- Is Slap Code 5 flag set?
+  if bit.band(value, 0x10) ~= 0 then
+    flags[#flags + 1] = "Slap Code 5"
+  end
+  -- Is Slap Code 6 flag set?
+  if bit.band(value, 0x20) ~= 0 then
+    flags[#flags + 1] = "Slap Code 6"
+  end
+  -- Is Slap Code 7 flag set?
+  if bit.band(value, 0x40) ~= 0 then
+    flags[#flags + 1] = "Slap Code 7"
+  end
+  -- Is Slap Code 8 flag set?
+  if bit.band(value, 0x80) ~= 0 then
+    flags[#flags + 1] = "Slap Code 8"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.bits = function(range, value, packet, parent)
+
+  -- Slap Code 1: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_1, range, value)
+
+  -- Slap Code 2: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_2, range, value)
+
+  -- Slap Code 3: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_3, range, value)
+
+  -- Slap Code 4: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_4, range, value)
+
+  -- Slap Code 5: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_5, range, value)
+
+  -- Slap Code 6: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_6, range, value)
+
+  -- Slap Code 7: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_7, range, value)
+
+  -- Slap Code 8: 1 Bit
+  parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_code_8, range, value)
+end
+
+-- Dissect: Slap Codes
+miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.dissect = function(buffer, offset, packet, parent)
+  local size = miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.display(range, value, packet, parent)
+  local element = parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_12.fields.slap_codes, range, display)
+
+  if show.structs then
+    miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
 -- Liquidity Protection Reset Request
 miax_miaxoptions_expressinterface_mei_v2_12.liquidity_protection_reset_request = {}
 
@@ -4977,7 +5182,7 @@ miax_miaxoptions_expressinterface_mei_v2_12.liquidity_protection_reset_request.f
   -- Complex Liquidity Reset: Alphanumeric
   index, complex_liquidity_reset = miax_miaxoptions_expressinterface_mei_v2_12.complex_liquidity_reset.dissect(buffer, index, packet, parent)
 
-  -- Slap Codes: BinaryU
+  -- Slap Codes: Struct of 8 fields
   index, slap_codes = miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.dissect(buffer, index, packet, parent)
 
   -- Reserved 7: Alphanumeric
@@ -5197,7 +5402,7 @@ miax_miaxoptions_expressinterface_mei_v2_12.mass_liquidity_cancel_request_simple
   -- Complex Mass Cancel: Alphanumeric
   index, complex_mass_cancel = miax_miaxoptions_expressinterface_mei_v2_12.complex_mass_cancel.dissect(buffer, index, packet, parent)
 
-  -- Slap Codes: BinaryU
+  -- Slap Codes: Struct of 8 fields
   index, slap_codes = miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.dissect(buffer, index, packet, parent)
 
   -- Reserved 7: Alphanumeric
@@ -5684,7 +5889,7 @@ miax_miaxoptions_expressinterface_mei_v2_12.single_side_quote.fields = function(
   -- Side: Alphanumeric
   index, side = miax_miaxoptions_expressinterface_mei_v2_12.side.dissect(buffer, index, packet, parent)
 
-  -- Slap Codes: BinaryU
+  -- Slap Codes: Struct of 8 fields
   index, slap_codes = miax_miaxoptions_expressinterface_mei_v2_12.slap_codes.dissect(buffer, index, packet, parent)
 
   -- Reserved 1: BinaryU

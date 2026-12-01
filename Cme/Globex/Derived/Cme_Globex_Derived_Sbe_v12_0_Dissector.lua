@@ -381,8 +381,7 @@ cme_globex_derived_sbe_v12_0.md_entry_time.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_derived_sbe_v12_0.fields.md_entry_time
   if cme_globex_derived_sbe_v12_0.timestamp_format == 3 then field = omi_cme_globex_derived_sbe_v12_0.fields.md_entry_time_utc end
 
@@ -602,8 +601,7 @@ cme_globex_derived_sbe_v12_0.sending_time.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_derived_sbe_v12_0.fields.sending_time
   if cme_globex_derived_sbe_v12_0.timestamp_format == 3 then field = omi_cme_globex_derived_sbe_v12_0.fields.sending_time_utc end
 
@@ -881,8 +879,7 @@ cme_globex_derived_sbe_v12_0.transact_time.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_derived_sbe_v12_0.fields.transact_time
   if cme_globex_derived_sbe_v12_0.timestamp_format == 3 then field = omi_cme_globex_derived_sbe_v12_0.fields.transact_time_utc end
 

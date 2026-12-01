@@ -231,8 +231,13 @@ miax_miaxoptions_topofmarket_mach_v1_9.active_on_miax = {}
 miax_miaxoptions_topofmarket_mach_v1_9.active_on_miax.size = 1
 
 -- Display: Active On Miax
+miax_miaxoptions_topofmarket_mach_v1_9.active_on_miax.labels = {
+  ["A"] = "Active On Miax: Active (A)",
+  ["I"] = "Active On Miax: Inactive (I)",
+}
+
 miax_miaxoptions_topofmarket_mach_v1_9.active_on_miax.display = function(value)
-  return "Active On Miax: "..value
+  return miax_miaxoptions_topofmarket_mach_v1_9.active_on_miax.labels[value] or "Active On Miax: Unknown("..value..")"
 end
 
 -- Dissect: Active On Miax
@@ -258,6 +263,7 @@ miax_miaxoptions_topofmarket_mach_v1_9.bid_condition.labels = {
   ["A"] = "Bid Condition: Regular (A)",
   ["B"] = "Bid Condition: Public Customer Interest (B)",
   ["C"] = "Bid Condition: Not Firm (C)",
+  ["R"] = "Bid Condition: Reserved (R)",
   ["T"] = "Bid Condition: Trading Halt (T)",
 }
 
@@ -434,8 +440,13 @@ miax_miaxoptions_topofmarket_mach_v1_9.call_or_put = {}
 miax_miaxoptions_topofmarket_mach_v1_9.call_or_put.size = 1
 
 -- Display: Call Or Put
+miax_miaxoptions_topofmarket_mach_v1_9.call_or_put.labels = {
+  ["C"] = "Call Or Put: Call (C)",
+  ["P"] = "Call Or Put: Put (P)",
+}
+
 miax_miaxoptions_topofmarket_mach_v1_9.call_or_put.display = function(value)
-  return "Call Or Put: "..value
+  return miax_miaxoptions_topofmarket_mach_v1_9.call_or_put.labels[value] or "Call Or Put: Unknown("..value..")"
 end
 
 -- Dissect: Call Or Put
@@ -559,13 +570,12 @@ miax_miaxoptions_topofmarket_mach_v1_9.expected_event_time_seconds_part.dissect 
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_topofmarket_mach_v1_9.fields.expected_event_time_seconds_part
   if miax_miaxoptions_topofmarket_mach_v1_9.timestamp_format == 3 then field = omi_miax_miaxoptions_topofmarket_mach_v1_9.fields.expected_event_time_seconds_part_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
@@ -641,8 +651,13 @@ miax_miaxoptions_topofmarket_mach_v1_9.long_term_option = {}
 miax_miaxoptions_topofmarket_mach_v1_9.long_term_option.size = 1
 
 -- Display: Long Term Option
+miax_miaxoptions_topofmarket_mach_v1_9.long_term_option.labels = {
+  ["Y"] = "Long Term Option: Far Month Expiration (Y)",
+  ["N"] = "Long Term Option: Near Month Expiration (N)",
+}
+
 miax_miaxoptions_topofmarket_mach_v1_9.long_term_option.display = function(value)
-  return "Long Term Option: "..value
+  return miax_miaxoptions_topofmarket_mach_v1_9.long_term_option.labels[value] or "Long Term Option: Unknown("..value..")"
 end
 
 -- Dissect: Long Term Option
@@ -668,6 +683,7 @@ miax_miaxoptions_topofmarket_mach_v1_9.mbbo_condition.labels = {
   ["A"] = "Mbbo Condition: Regular (A)",
   ["B"] = "Mbbo Condition: Public Customer Interest (B)",
   ["C"] = "Mbbo Condition: Not Firm (C)",
+  ["R"] = "Mbbo Condition: Reserved (R)",
   ["T"] = "Mbbo Condition: Trading Halt (T)",
 }
 
@@ -938,6 +954,7 @@ miax_miaxoptions_topofmarket_mach_v1_9.offer_condition.labels = {
   ["A"] = "Offer Condition: Regular (A)",
   ["B"] = "Offer Condition: Public Customer Interest (B)",
   ["C"] = "Offer Condition: Not Firm (C)",
+  ["R"] = "Offer Condition: Reserved (R)",
   ["T"] = "Offer Condition: Trading Halt (T)",
 }
 
@@ -1354,8 +1371,13 @@ miax_miaxoptions_topofmarket_mach_v1_9.restricted_option = {}
 miax_miaxoptions_topofmarket_mach_v1_9.restricted_option.size = 1
 
 -- Display: Restricted Option
+miax_miaxoptions_topofmarket_mach_v1_9.restricted_option.labels = {
+  ["Y"] = "Restricted Option: Accept Position Closing (Y)",
+  ["N"] = "Restricted Option: Accept Open And Close (N)",
+}
+
 miax_miaxoptions_topofmarket_mach_v1_9.restricted_option.display = function(value)
-  return "Restricted Option: "..value
+  return miax_miaxoptions_topofmarket_mach_v1_9.restricted_option.labels[value] or "Restricted Option: Unknown("..value..")"
 end
 
 -- Dissect: Restricted Option
@@ -1381,8 +1403,7 @@ miax_miaxoptions_topofmarket_mach_v1_9.seconds.current = nil
 
 -- Generated: Seconds
 miax_miaxoptions_topofmarket_mach_v1_9.seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_topofmarket_mach_v1_9.fields.seconds
   if miax_miaxoptions_topofmarket_mach_v1_9.timestamp_format == 3 then field = omi_miax_miaxoptions_topofmarket_mach_v1_9.fields.seconds_utc end
   local seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -1395,8 +1416,7 @@ miax_miaxoptions_topofmarket_mach_v1_9.seconds.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_topofmarket_mach_v1_9.fields.seconds
   if miax_miaxoptions_topofmarket_mach_v1_9.timestamp_format == 3 then field = omi_miax_miaxoptions_topofmarket_mach_v1_9.fields.seconds_utc end
 
@@ -1588,12 +1608,75 @@ miax_miaxoptions_topofmarket_mach_v1_9.trade_condition = {}
 miax_miaxoptions_topofmarket_mach_v1_9.trade_condition.size = 1
 
 -- Display: Trade Condition
-miax_miaxoptions_topofmarket_mach_v1_9.trade_condition.labels = {
-  ["A"] = "Trade Condition: Cancel Of Trade (A)",
-}
-
 miax_miaxoptions_topofmarket_mach_v1_9.trade_condition.display = function(value)
-  return miax_miaxoptions_topofmarket_mach_v1_9.trade_condition.labels[value] or "Trade Condition: Unknown("..value..")"
+  if value == " " then
+    return "Trade Condition: Regular (<whitespace>)"
+  end
+  if value == "A" then
+    return "Trade Condition: Cancel Of Trade (A)"
+  end
+  if value == "B" then
+    return "Trade Condition: Late And Is Out Of Sequence (B)"
+  end
+  if value == "C" then
+    return "Trade Condition: Cancel Of The Last Reported Trade (C)"
+  end
+  if value == "D" then
+    return "Trade Condition: Late And Is In Correct Sequence (D)"
+  end
+  if value == "E" then
+    return "Trade Condition: Cancel Of The First Reported Trade (E)"
+  end
+  if value == "F" then
+    return "Trade Condition: Late Report Of The Opening Trade And Is Out Of Sequence (F)"
+  end
+  if value == "G" then
+    return "Trade Condition: Cancel Of The Only Reported Trade (G)"
+  end
+  if value == "H" then
+    return "Trade Condition: Late Report Of The Opening Trade And Is In Correct Sequence (H)"
+  end
+  if value == "I" then
+    return "Trade Condition: Reserved (I)"
+  end
+  if value == "J" then
+    return "Trade Condition: Reopening Of An Option (J)"
+  end
+  if value == "K" then
+    return "Trade Condition: Reserved (K)"
+  end
+  if value == "L" then
+    return "Trade Condition: Reserved (L)"
+  end
+  if value == "M" then
+    return "Trade Condition: Reserved (M)"
+  end
+  if value == "N" then
+    return "Trade Condition: Reserved (N)"
+  end
+  if value == "O" then
+    return "Trade Condition: Reserved (O)"
+  end
+  if value == "P" then
+    return "Trade Condition: Reserved (P)"
+  end
+  if value == "Q" then
+    return "Trade Condition: Reserved (Q)"
+  end
+  if value == "R" then
+    return "Trade Condition: Execution Of An Order Which Was Stopped At A Price That Did Not Constitute A Trade Through On Another Market At The Time Of The Stop (R)"
+  end
+  if value == "S" then
+    return "Trade Condition: Execution Of An Iso Order (S)"
+  end
+  if value == "T" then
+    return "Trade Condition: Reserved (T)"
+  end
+  if value == "X" then
+    return "Trade Condition: Trade Through Exempt (X)"
+  end
+
+  return "Trade Condition: Unknown("..value..")"
 end
 
 -- Dissect: Trade Condition

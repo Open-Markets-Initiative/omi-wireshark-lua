@@ -625,13 +625,12 @@ hkex_hkexderivatives_literefresh_omd_v1_47.date_time_first_trading.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v1_47.fields.date_time_first_trading
   if hkex_hkexderivatives_literefresh_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexderivatives_literefresh_omd_v1_47.fields.date_time_first_trading_utc end
 
   if value == Int64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Date Time First Trading: Not Applicable")
     return offset + length, value
@@ -656,8 +655,7 @@ hkex_hkexderivatives_literefresh_omd_v1_47.date_time_last_trading.dissect = func
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v1_47.fields.date_time_last_trading
   if hkex_hkexderivatives_literefresh_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexderivatives_literefresh_omd_v1_47.fields.date_time_last_trading_utc end
 
@@ -2368,8 +2366,7 @@ hkex_hkexderivatives_literefresh_omd_v1_47.send_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v1_47.fields.send_time
   if hkex_hkexderivatives_literefresh_omd_v1_47.timestamp_format == 3 then field = omi_hkex_hkexderivatives_literefresh_omd_v1_47.fields.send_time_utc end
 

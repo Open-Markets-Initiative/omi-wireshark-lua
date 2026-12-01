@@ -23,7 +23,7 @@ omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.best_ask_implied_
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.best_ask_implied_qty = ProtoField.new("Best Ask Implied Qty", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.bestaskimpliedqty", ftypes.INT32, nil, nil, nil, "bestAskImpliedQty")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.best_bid_implied_price = ProtoField.new("Best Bid Implied Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.bestbidimpliedprice", ftypes.DOUBLE, nil, nil, nil, "bestBidImpliedPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.best_bid_implied_qty = ProtoField.new("Best Bid Implied Qty", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.bestbidimpliedqty", ftypes.INT32, nil, nil, nil, "bestBidImpliedQty")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.best_price = ProtoField.new("Best Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.bestprice", ftypes.INT64, nil, nil, nil, "bestPrice")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.best_price = ProtoField.new("Best Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.bestprice", ftypes.DOUBLE, nil, nil, nil, "bestPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.best_qty = ProtoField.new("Best Qty", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.bestqty", ftypes.INT32, nil, nil, nil, "bestQty")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.block_length = ProtoField.new("Block Length", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.blocklength", ftypes.UINT16, nil, nil, nil, "Length of message body excluding this header and any repeating groups or variable-length fields")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.buy_order_id = ProtoField.new("Buy Order Id", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.buyorderid", ftypes.INT64, nil, nil, nil, "buyOrderId")
@@ -33,7 +33,7 @@ omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.close_price = Pro
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.contract_size = ProtoField.new("Contract Size", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.contractsize", ftypes.DOUBLE, nil, nil, nil, "contractSize")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.currency = ProtoField.new("Currency", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.currency", ftypes.STRING, nil, nil, nil, "Currency used for price")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.day_open_price = ProtoField.new("Day Open Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.dayopenprice", ftypes.DOUBLE, nil, nil, nil, "dayOpenPrice")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.deepest_price = ProtoField.new("Deepest Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.deepestprice", ftypes.INT64, nil, nil, nil, "deepestPrice")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.deepest_price = ProtoField.new("Deepest Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.deepestprice", ftypes.DOUBLE, nil, nil, nil, "deepestPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.definition_flags = ProtoField.new("Definition Flags", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.definitionflags", ftypes.STRING, nil, nil, nil, "InstrumentDefinitionFlags bit set")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.description = ProtoField.new("Description", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.description", ftypes.STRING, nil, nil, nil, "Instrument name")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.details = ProtoField.new("Details", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.details", ftypes.STRING, nil, nil, nil, "Retransmit reject reason in text")
@@ -61,18 +61,18 @@ omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.limit_up_price = 
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.low_price = ProtoField.new("Low Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.lowprice", ftypes.DOUBLE, nil, nil, nil, "lowPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.match_id = ProtoField.new("Match Id", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.matchid", ftypes.INT64, nil, nil, nil, "matchId")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.message_count = ProtoField.new("Message Count", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.messagecount", ftypes.UINT8, nil, nil, nil, "messageCount")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_leg_1_price = ProtoField.new("New Leg 1 Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.newleg1price", ftypes.INT64, nil, nil, nil, "newLeg1Price")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_leg_2_price = ProtoField.new("New Leg 2 Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.newleg2price", ftypes.INT64, nil, nil, nil, "newLeg2Price")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_price = ProtoField.new("New Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.newprice", ftypes.INT64, nil, nil, nil, "newPrice")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_leg_1_price = ProtoField.new("New Leg 1 Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.newleg1price", ftypes.DOUBLE, nil, nil, nil, "newLeg1Price")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_leg_2_price = ProtoField.new("New Leg 2 Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.newleg2price", ftypes.DOUBLE, nil, nil, nil, "newLeg2Price")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_price = ProtoField.new("New Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.newprice", ftypes.DOUBLE, nil, nil, nil, "newPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.next_ask_implied_price = ProtoField.new("Next Ask Implied Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.nextaskimpliedprice", ftypes.DOUBLE, nil, nil, nil, "nextAskImpliedPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.next_ask_implied_qty = ProtoField.new("Next Ask Implied Qty", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.nextaskimpliedqty", ftypes.INT32, nil, nil, nil, "nextAskImpliedQty")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.next_bid_implied_price = ProtoField.new("Next Bid Implied Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.nextbidimpliedprice", ftypes.DOUBLE, nil, nil, nil, "nextBidImpliedPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.next_bid_implied_qty = ProtoField.new("Next Bid Implied Qty", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.nextbidimpliedqty", ftypes.INT32, nil, nil, nil, "nextBidImpliedQty")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.next_price = ProtoField.new("Next Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.nextprice", ftypes.INT64, nil, nil, nil, "nextPrice")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.next_price = ProtoField.new("Next Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.nextprice", ftypes.DOUBLE, nil, nil, nil, "nextPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.next_qty = ProtoField.new("Next Qty", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.nextqty", ftypes.INT32, nil, nil, nil, "nextQty")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_leg_1_price = ProtoField.new("Old Leg 1 Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.oldleg1price", ftypes.INT64, nil, nil, nil, "oldLeg1Price")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_leg_2_price = ProtoField.new("Old Leg 2 Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.oldleg2price", ftypes.INT64, nil, nil, nil, "oldLeg2Price")
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_price = ProtoField.new("Old Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.oldprice", ftypes.INT64, nil, nil, nil, "oldPrice")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_leg_1_price = ProtoField.new("Old Leg 1 Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.oldleg1price", ftypes.DOUBLE, nil, nil, nil, "oldLeg1Price")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_leg_2_price = ProtoField.new("Old Leg 2 Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.oldleg2price", ftypes.DOUBLE, nil, nil, nil, "oldLeg2Price")
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_price = ProtoField.new("Old Price", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.oldprice", ftypes.DOUBLE, nil, nil, nil, "oldPrice")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.open_interest = ProtoField.new("Open Interest", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.openinterest", ftypes.INT32, nil, nil, nil, "openInterest")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.order_count = ProtoField.new("Order Count", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.ordercount", ftypes.INT32, nil, nil, nil, "orderCount")
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.order_id = ProtoField.new("Order Id", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.orderid", ftypes.INT64, nil, nil, nil, "orderId")
@@ -257,8 +257,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.aggressor_receive_time.disse
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.aggressor_receive_time
   if coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.aggressor_receive_time_utc end
 
@@ -433,21 +432,32 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price = {}
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.size = 8
 
 -- Display: Best Price
-coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Best Price: No Value"
   end
 
   return "Best Price: "..value
 end
 
+-- Translate: Best Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Best Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.translate(raw)
+  local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.best_price.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.best_price, range, value, display)
 
@@ -747,11 +757,17 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.deepest_price.display = func
   return "Deepest Price: "..value
 end
 
+-- Translate: Deepest Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.deepest_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Deepest Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.deepest_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.deepest_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.deepest_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.deepest_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.deepest_price, range, value, display)
@@ -1168,13 +1184,12 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.last_trade_time.dissect = fu
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.last_trade_time
   if coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.last_trade_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Last Trade Time: No Value")
     return offset + length, value
@@ -1410,11 +1425,17 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_1_price.display = fu
   return "New Leg 1 Price: "..value
 end
 
+-- Translate: New Leg 1 Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_1_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: New Leg 1 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_1_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_1_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_1_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_1_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_leg_1_price, range, value, display)
@@ -1433,11 +1454,17 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_2_price.display = fu
   return "New Leg 2 Price: "..value
 end
 
+-- Translate: New Leg 2 Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_2_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: New Leg 2 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_2_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_2_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_2_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_leg_2_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_leg_2_price, range, value, display)
@@ -1456,11 +1483,17 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_price.display = function
   return "New Price: "..value
 end
 
+-- Translate: New Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: New Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.new_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.new_price, range, value, display)
@@ -1609,21 +1642,32 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price = {}
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.size = 8
 
 -- Display: Next Price
-coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Next Price: No Value"
   end
 
   return "Next Price: "..value
 end
 
+-- Translate: Next Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Next Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.translate(raw)
+  local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.next_price.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.next_price, range, value, display)
 
@@ -1664,11 +1708,17 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_1_price.display = fu
   return "Old Leg 1 Price: "..value
 end
 
+-- Translate: Old Leg 1 Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_1_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Old Leg 1 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_1_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_1_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_1_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_1_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_leg_1_price, range, value, display)
@@ -1687,11 +1737,17 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_2_price.display = fu
   return "Old Leg 2 Price: "..value
 end
 
+-- Translate: Old Leg 2 Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_2_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Old Leg 2 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_2_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_2_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_2_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_leg_2_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_leg_2_price, range, value, display)
@@ -1710,11 +1766,17 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_price.display = function
   return "Old Price: "..value
 end
 
+-- Translate: Old Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Old Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.old_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.old_price, range, value, display)
@@ -2172,8 +2234,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.sending_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.sending_time
   if coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.sending_time_utc end
 
@@ -2554,8 +2615,7 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.transact_time.dissect = func
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.transact_time
   if coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.transact_time_utc end
 

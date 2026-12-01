@@ -595,13 +595,12 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.expected_event_time_seconds_part.d
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_complextopofmarket_mach_v1_1.fields.expected_event_time_seconds_part
   if miax_miaxoptions_complextopofmarket_mach_v1_1.timestamp_format == 3 then field = omi_miax_miaxoptions_complextopofmarket_mach_v1_1.fields.expected_event_time_seconds_part_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
@@ -1272,8 +1271,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.seconds.current = nil
 
 -- Generated: Seconds
 miax_miaxoptions_complextopofmarket_mach_v1_1.seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_complextopofmarket_mach_v1_1.fields.seconds
   if miax_miaxoptions_complextopofmarket_mach_v1_1.timestamp_format == 3 then field = omi_miax_miaxoptions_complextopofmarket_mach_v1_1.fields.seconds_utc end
   local seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -1286,8 +1284,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.seconds.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_complextopofmarket_mach_v1_1.fields.seconds
   if miax_miaxoptions_complextopofmarket_mach_v1_1.timestamp_format == 3 then field = omi_miax_miaxoptions_complextopofmarket_mach_v1_1.fields.seconds_utc end
 
@@ -2521,6 +2518,7 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_complex_top_of_market_bid_
   miax_miaxoptions_complextopofmarket_mach_v1_1.strategy_id.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_1.compact_price.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_1.compact_size.size + 
+  miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_2.size + 
   miax_miaxoptions_complextopofmarket_mach_v1_1.top_of_market_quote_condition.size
 
 -- Display: Compact Complex Top Of Market Bid Message
@@ -2543,6 +2541,13 @@ miax_miaxoptions_complextopofmarket_mach_v1_1.compact_complex_top_of_market_bid_
 
   -- Compact Size: BinaryU
   index, compact_size = miax_miaxoptions_complextopofmarket_mach_v1_1.compact_size.dissect(buffer, index, packet, parent)
+
+  -- Reserved 2: 2 Byte
+  if show.padding then
+    index, reserved_2 = miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + miax_miaxoptions_complextopofmarket_mach_v1_1.reserved_2.size
+  end
 
   -- Top Of Market Quote Condition: Alphanumeric
   index, top_of_market_quote_condition = miax_miaxoptions_complextopofmarket_mach_v1_1.top_of_market_quote_condition.dissect(buffer, index, packet, parent)

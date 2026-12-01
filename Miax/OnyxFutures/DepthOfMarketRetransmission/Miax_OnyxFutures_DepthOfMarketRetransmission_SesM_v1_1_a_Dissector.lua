@@ -522,8 +522,13 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.exchange = {}
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.exchange.size = 4
 
 -- Display: Exchange
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.exchange.labels = {
+  ["XMGE"] = "Exchange: Miax Futures Exchange Commodities (XMGE)",
+  ["XMFE"] = "Exchange: Miax Futures Exchange Financials (XMFE)",
+}
+
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.exchange.display = function(value)
-  return "Exchange: "..value
+  return miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.exchange.labels[value] or "Exchange: Unknown("..value..")"
 end
 
 -- Dissect: Exchange
@@ -988,8 +993,15 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.market_state = {}
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.market_state.size = 1
 
 -- Display: Market State
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.market_state.labels = {
+  [1] = "Market State: Pre Opening (1)",
+  [2] = "Market State: Extended 1 Trading Session (2)",
+  [3] = "Market State: Regular Trading Session (3)",
+  [4] = "Market State: Extended 2 Trading Session (4)",
+}
+
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.market_state.display = function(value)
-  return "Market State: "..value
+  return miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.market_state.labels[value] or "Market State: Unknown("..value..")"
 end
 
 -- Dissect: Market State
@@ -2073,8 +2085,7 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.timestamp.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.fields.timestamp
   if miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.timestamp_format == 3 then field = omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.fields.timestamp_utc end
 
@@ -2250,8 +2261,17 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.trading_status = {}
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.trading_status.size = 1
 
 -- Display: Trading Status
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.trading_status.labels = {
+  [1] = "Trading Status: Pre Open (1)",
+  [2] = "Trading Status: Opening Freeze (2)",
+  [3] = "Trading Status: Trading (3)",
+  [4] = "Trading Status: Halt (4)",
+  [5] = "Trading Status: Operational Halt (5)",
+  [6] = "Trading Status: Closed (6)",
+}
+
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.trading_status.display = function(value)
-  return "Trading Status: "..value
+  return miax_onyxfutures_depthofmarketretransmission_sesm_v1_1_a.trading_status.labels[value] or "Trading Status: Unknown("..value..")"
 end
 
 -- Dissect: Trading Status

@@ -168,7 +168,8 @@ omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_trading_event = ProtoFi
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_trading_status = ProtoField.new("Security Trading Status", "b3.b3derivatives.binaryumdf.sbe.v1.6.securitytradingstatus", ftypes.UINT8, nil, nil, nil, "securityTradingStatus")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_type = ProtoField.new("Security Type", "b3.b3derivatives.binaryumdf.sbe.v1.6.securitytype", ftypes.UINT8, nil, nil, nil, "securityType")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_update_action = ProtoField.new("Security Update Action", "b3.b3derivatives.binaryumdf.sbe.v1.6.securityupdateaction", ftypes.STRING, nil, nil, nil, "securityUpdateAction")
-omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_validity_timestamp = ProtoField.new("Security Validity Timestamp", "b3.b3derivatives.binaryumdf.sbe.v1.6.securityvaliditytimestamp", ftypes.INT64, nil, nil, nil, "securityValidityTimestamp")
+omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_validity_timestamp_utc = ProtoField.new("Security Validity Timestamp", "b3.b3derivatives.binaryumdf.sbe.v1.6.securityvaliditytimestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "securityValidityTimestamp")
+omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_validity_timestamp = ProtoField.new("Security Validity Timestamp", "b3.b3derivatives.binaryumdf.sbe.v1.6.securityvaliditytimestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "securityValidityTimestamp")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.seller_days = ProtoField.new("Seller Days", "b3.b3derivatives.binaryumdf.sbe.v1.6.sellerdays", ftypes.UINT16, nil, nil, nil, "sellerDays")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sending_time_utc = ProtoField.new("Sending Time", "b3.b3derivatives.binaryumdf.sbe.v1.6.sendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Packet Sending Time")
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sending_time = ProtoField.new("Sending Time", "b3.b3derivatives.binaryumdf.sbe.v1.6.sendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Packet Sending Time")
@@ -392,13 +393,12 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.aggressor_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.aggressor_time
   if b3_b3derivatives_binaryumdf_sbe_v1_6.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.aggressor_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Aggressor Time: No Value")
     return offset + length, value
@@ -2091,13 +2091,12 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_entry_timestamp.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_timestamp
   if b3_b3derivatives_binaryumdf_sbe_v1_6.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_entry_timestamp_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Md Entry Timestamp: No Value")
     return offset + length, value
@@ -2251,13 +2250,12 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.md_insert_timestamp.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_insert_timestamp
   if b3_b3derivatives_binaryumdf_sbe_v1_6.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.md_insert_timestamp_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Md Insert Timestamp: No Value")
     return offset + length, value
@@ -3083,13 +3081,12 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.orig_time.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.orig_time
   if b3_b3derivatives_binaryumdf_sbe_v1_6.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.orig_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Orig Time: No Value")
     return offset + length, value
@@ -4018,24 +4015,30 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp = {}
 -- Size: Security Validity Timestamp
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp.size = 8
 
--- Display: Security Validity Timestamp
-b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
-    return "Security Validity Timestamp: No Value"
-  end
-
-  return "Security Validity Timestamp: "..value
-end
-
 -- Dissect: Security Validity Timestamp
 b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp.size
   local range = buffer(offset, length)
   local value = range:le_int64()
-  local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_validity_timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_validity_timestamp, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_validity_timestamp
+  if b3_b3derivatives_binaryumdf_sbe_v1_6.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_validity_timestamp_utc end
+
+  if value == Int64(0x00000000, 0x80000000) then
+    -- Null: keeps the field's type, reads as its name
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Security Validity Timestamp: No Value")
+    return offset + length, value
+  end
+
+  local seconds = value:tonumber()
+  local nanos = 0
+  local item = parent:add(field, range, NSTime.new(seconds, nanos))
+
+  if value == Int64(0xFFF4417F, 0x0000003A) then
+    item:set_text("Security Validity Timestamp: No End Date (9999-12-31 23:59:59)")
+  end
 
   return offset + length, value
 end
@@ -4080,8 +4083,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.sending_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sending_time
   if b3_b3derivatives_binaryumdf_sbe_v1_6.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.sending_time_utc end
 
@@ -4659,13 +4661,12 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.trad_ses_open_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trad_ses_open_time
   if b3_b3derivatives_binaryumdf_sbe_v1_6.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.trad_ses_open_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trad Ses Open Time: No Value")
     return offset + length, value
@@ -4887,13 +4888,12 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.transact_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.transact_time
   if b3_b3derivatives_binaryumdf_sbe_v1_6.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.transact_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value

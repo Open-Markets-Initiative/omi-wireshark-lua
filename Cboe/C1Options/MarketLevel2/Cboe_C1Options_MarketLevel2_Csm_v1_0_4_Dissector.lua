@@ -1249,8 +1249,7 @@ cboe_c1options_marketlevel2_csm_v1_0_4.sending_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_marketlevel2_csm_v1_0_4.fields.sending_time
   if cboe_c1options_marketlevel2_csm_v1_0_4.timestamp_format == 3 then field = omi_cboe_c1options_marketlevel2_csm_v1_0_4.fields.sending_time_utc end
 

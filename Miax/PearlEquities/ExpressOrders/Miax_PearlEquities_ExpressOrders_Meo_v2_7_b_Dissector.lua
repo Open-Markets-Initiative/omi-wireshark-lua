@@ -1549,8 +1549,7 @@ miax_pearlequities_expressorders_meo_v2_7_b.matching_engine_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_expressorders_meo_v2_7_b.fields.matching_engine_time
   if miax_pearlequities_expressorders_meo_v2_7_b.timestamp_format == 3 then field = omi_miax_pearlequities_expressorders_meo_v2_7_b.fields.matching_engine_time_utc end
 
@@ -1858,8 +1857,7 @@ miax_pearlequities_expressorders_meo_v2_7_b.notification_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_expressorders_meo_v2_7_b.fields.notification_time
   if miax_pearlequities_expressorders_meo_v2_7_b.timestamp_format == 3 then field = omi_miax_pearlequities_expressorders_meo_v2_7_b.fields.notification_time_utc end
 
@@ -1951,13 +1949,12 @@ miax_pearlequities_expressorders_meo_v2_7_b.order_expiry_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_expressorders_meo_v2_7_b.fields.order_expiry_time
   if miax_pearlequities_expressorders_meo_v2_7_b.timestamp_format == 3 then field = omi_miax_pearlequities_expressorders_meo_v2_7_b.fields.order_expiry_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Order Expiry Time: Not Applicable")
     return offset + length, value

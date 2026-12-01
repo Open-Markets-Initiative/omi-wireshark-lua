@@ -1237,8 +1237,7 @@ tmx_mx_solamulticast_hsvf_v1_14_1.auction_expiry_timestamp.dissect = function(bu
   local range = buffer(offset, length)
   local text = range:string()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_tmx_mx_solamulticast_hsvf_v1_14_1.fields.auction_expiry_timestamp_utc
   if tmx_mx_solamulticast_hsvf_v1_14_1.timestamp_format == 2 then field = omi_tmx_mx_solamulticast_hsvf_v1_14_1.fields.auction_expiry_timestamp end
 
@@ -3169,8 +3168,7 @@ tmx_mx_solamulticast_hsvf_v1_14_1.last_trading_datetime.dissect = function(buffe
   local range = buffer(offset, length)
   local text = range:string()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_tmx_mx_solamulticast_hsvf_v1_14_1.fields.last_trading_datetime_utc
   if tmx_mx_solamulticast_hsvf_v1_14_1.timestamp_format == 2 then field = omi_tmx_mx_solamulticast_hsvf_v1_14_1.fields.last_trading_datetime end
 
@@ -3946,8 +3944,7 @@ tmx_mx_solamulticast_hsvf_v1_14_1.message_timestamp.dissect = function(buffer, o
   local range = buffer(offset, length)
   local text = range:string()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_tmx_mx_solamulticast_hsvf_v1_14_1.fields.message_timestamp_utc
   if tmx_mx_solamulticast_hsvf_v1_14_1.timestamp_format == 2 then field = omi_tmx_mx_solamulticast_hsvf_v1_14_1.fields.message_timestamp end
 

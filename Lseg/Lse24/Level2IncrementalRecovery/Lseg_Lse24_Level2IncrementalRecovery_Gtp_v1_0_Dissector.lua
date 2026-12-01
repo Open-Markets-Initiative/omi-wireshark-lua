@@ -1359,8 +1359,7 @@ lseg_lse24_level2incrementalrecovery_gtp_v1_0.last_trade_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_lse24_level2incrementalrecovery_gtp_v1_0.fields.last_trade_time
   if lseg_lse24_level2incrementalrecovery_gtp_v1_0.timestamp_format == 3 then field = omi_lseg_lse24_level2incrementalrecovery_gtp_v1_0.fields.last_trade_time_utc end
 
@@ -3047,8 +3046,7 @@ lseg_lse24_level2incrementalrecovery_gtp_v1_0.timestamp.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_lse24_level2incrementalrecovery_gtp_v1_0.fields.timestamp
   if lseg_lse24_level2incrementalrecovery_gtp_v1_0.timestamp_format == 3 then field = omi_lseg_lse24_level2incrementalrecovery_gtp_v1_0.fields.timestamp_utc end
 
@@ -3393,8 +3391,7 @@ lseg_lse24_level2incrementalrecovery_gtp_v1_0.transaction_time.dissect = functio
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_lse24_level2incrementalrecovery_gtp_v1_0.fields.transaction_time
   if lseg_lse24_level2incrementalrecovery_gtp_v1_0.timestamp_format == 3 then field = omi_lseg_lse24_level2incrementalrecovery_gtp_v1_0.fields.transaction_time_utc end
 

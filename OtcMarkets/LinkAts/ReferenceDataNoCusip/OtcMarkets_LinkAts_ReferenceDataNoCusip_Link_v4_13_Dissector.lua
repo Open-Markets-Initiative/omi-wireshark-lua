@@ -206,12 +206,22 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio = {}
 otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio.size = 8
 
 -- Display: Adr Ratio
-otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio.display = function(value)
+otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == UInt64(0x00000000, 0x00000000) then
+    return "Adr Ratio: No Value"
+  end
+
   return "Adr Ratio: "..value
 end
 
 -- Translate: Adr Ratio
 otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio.translate = function(raw)
+  -- Check null sentinel value
+  if raw == UInt64(0x00000000, 0x00000000) then
+    return 0/0
+  end
+
   return raw:tonumber()/1000000
 end
 
@@ -221,7 +231,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio.dissect = function(
   local range = buffer(offset, length)
   local raw = range:uint64()
   local value = otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio.translate(raw)
-  local display = otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio.display(value, buffer, offset, packet, parent)
+  local display = otcmarkets_linkats_referencedatanocusip_link_v4_13.adr_ratio.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.adr_ratio, range, value, display)
 
@@ -268,10 +278,16 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.callable_date_milli.dissect =
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.callable_date_milli
   if otcmarkets_linkats_referencedatanocusip_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.callable_date_milli_utc end
+
+  if value == UInt64(0x00000000, 0x00000000) then
+    -- Null: keeps the field's type, reads as its name
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Callable Date Milli: No Value")
+    return offset + length, value
+  end
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
@@ -310,12 +326,22 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon = {}
 otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon.size = 8
 
 -- Display: Coupon
-otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon.display = function(value)
+otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == UInt64(0x00000000, 0x00000000) then
+    return "Coupon: No Value"
+  end
+
   return "Coupon: "..value
 end
 
 -- Translate: Coupon
 otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon.translate = function(raw)
+  -- Check null sentinel value
+  if raw == UInt64(0x00000000, 0x00000000) then
+    return 0/0
+  end
+
   return raw:tonumber()/1000000
 end
 
@@ -325,7 +351,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon.dissect = function(buf
   local range = buffer(offset, length)
   local raw = range:uint64()
   local value = otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon.translate(raw)
-  local display = otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon.display(value, buffer, offset, packet, parent)
+  local display = otcmarkets_linkats_referencedatanocusip_link_v4_13.coupon.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.coupon, range, value, display)
 
@@ -416,8 +442,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.last_update_milli.dissect = f
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.last_update_milli
   if otcmarkets_linkats_referencedatanocusip_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.last_update_milli_utc end
 
@@ -440,8 +465,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.market_close.dissect = functi
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.market_close
   if otcmarkets_linkats_referencedatanocusip_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.market_close_utc end
 
@@ -464,8 +488,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.market_close_time_milli.disse
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.market_close_time_milli
   if otcmarkets_linkats_referencedatanocusip_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.market_close_time_milli_utc end
 
@@ -511,8 +534,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.market_open.dissect = functio
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.market_open
   if otcmarkets_linkats_referencedatanocusip_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.market_open_utc end
 
@@ -535,10 +557,16 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.maturity_date_milli.dissect =
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.maturity_date_milli
   if otcmarkets_linkats_referencedatanocusip_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.maturity_date_milli_utc end
+
+  if value == UInt64(0x00000000, 0x00000000) then
+    -- Null: keeps the field's type, reads as its name
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Maturity Date Milli: No Value")
+    return offset + length, value
+  end
 
   local seconds = (value / UInt64(1000)):tonumber()
   local nanos = (value % UInt64(1000)):tonumber() * 1000000
@@ -731,12 +759,22 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value = {}
 otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value.size = 8
 
 -- Display: Par Value
-otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value.display = function(value)
+otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == UInt64(0x00000000, 0x00000000) then
+    return "Par Value: No Value"
+  end
+
   return "Par Value: "..value
 end
 
 -- Translate: Par Value
 otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value.translate = function(raw)
+  -- Check null sentinel value
+  if raw == UInt64(0x00000000, 0x00000000) then
+    return 0/0
+  end
+
   return raw:tonumber()/1000000
 end
 
@@ -746,7 +784,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value.dissect = function(
   local range = buffer(offset, length)
   local raw = range:uint64()
   local value = otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value.translate(raw)
-  local display = otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value.display(value, buffer, offset, packet, parent)
+  local display = otcmarkets_linkats_referencedatanocusip_link_v4_13.par_value.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.par_value, range, value, display)
 
@@ -1064,8 +1102,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.spin_end_time_milli.dissect =
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.spin_end_time_milli
   if otcmarkets_linkats_referencedatanocusip_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.spin_end_time_milli_utc end
 
@@ -1134,8 +1171,7 @@ otcmarkets_linkats_referencedatanocusip_link_v4_13.spin_start_time_milli.dissect
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.spin_start_time_milli
   if otcmarkets_linkats_referencedatanocusip_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_referencedatanocusip_link_v4_13.fields.spin_start_time_milli_utc end
 

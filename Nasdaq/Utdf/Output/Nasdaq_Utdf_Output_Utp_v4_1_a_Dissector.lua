@@ -262,8 +262,7 @@ nasdaq_utdf_output_utp_v4_1_a.action_time.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.action_time
   if nasdaq_utdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.action_time_utc end
 
@@ -1243,8 +1242,7 @@ nasdaq_utdf_output_utp_v4_1_a.luld_price_band_effective_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.luld_price_band_effective_time
   if nasdaq_utdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.luld_price_band_effective_time_utc end
 
@@ -2380,8 +2378,7 @@ nasdaq_utdf_output_utp_v4_1_a.sip_timestamp.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.sip_timestamp
   if nasdaq_utdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.sip_timestamp_utc end
 
@@ -2528,13 +2525,12 @@ nasdaq_utdf_output_utp_v4_1_a.timestamp_1.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.timestamp_1
   if nasdaq_utdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.timestamp_1_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Timestamp 1: Not Applicable")
     return offset + length, value
@@ -2559,13 +2555,12 @@ nasdaq_utdf_output_utp_v4_1_a.timestamp_2.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.timestamp_2
   if nasdaq_utdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.timestamp_2_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Timestamp 2: Not Applicable")
     return offset + length, value
@@ -2590,8 +2585,7 @@ nasdaq_utdf_output_utp_v4_1_a.timestamp_of_trade.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.timestamp_of_trade
   if nasdaq_utdf_output_utp_v4_1_a.timestamp_format == 3 then field = omi_nasdaq_utdf_output_utp_v4_1_a.fields.timestamp_of_trade_utc end
 

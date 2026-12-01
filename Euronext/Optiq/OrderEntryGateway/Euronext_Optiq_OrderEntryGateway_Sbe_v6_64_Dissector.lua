@@ -1190,8 +1190,7 @@ euronext_optiq_orderentrygateway_sbe_v6_64.book_in.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.book_in
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.book_in_utc end
 
@@ -1214,13 +1213,12 @@ euronext_optiq_orderentrygateway_sbe_v6_64.book_in_optional.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.book_in_optional
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.book_in_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Book In Optional: No Value")
     return offset + length, value
@@ -1245,8 +1243,7 @@ euronext_optiq_orderentrygateway_sbe_v6_64.book_out_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.book_out_time
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.book_out_time_utc end
 
@@ -1269,13 +1266,12 @@ euronext_optiq_orderentrygateway_sbe_v6_64.book_out_time_optional.dissect = func
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.book_out_time_optional
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.book_out_time_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Book Out Time Optional: No Value")
     return offset + length, value
@@ -3392,8 +3388,7 @@ euronext_optiq_orderentrygateway_sbe_v6_64.last_book_in_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.last_book_in_time
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.last_book_in_time_utc end
 
@@ -4852,8 +4847,7 @@ euronext_optiq_orderentrygateway_sbe_v6_64.oeg_in_from_me.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_in_from_me
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_in_from_me_utc end
 
@@ -4876,13 +4870,12 @@ euronext_optiq_orderentrygateway_sbe_v6_64.oeg_in_from_me_optional.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_in_from_me_optional
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_in_from_me_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Oeg In From Me Optional: No Value")
     return offset + length, value
@@ -4907,13 +4900,12 @@ euronext_optiq_orderentrygateway_sbe_v6_64.oeg_in_from_member.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_in_from_member
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_in_from_member_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Oeg In From Member: No Value")
     return offset + length, value
@@ -4938,13 +4930,12 @@ euronext_optiq_orderentrygateway_sbe_v6_64.oeg_out_time_to_me.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_out_time_to_me
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_out_time_to_me_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Oeg Out Time To Me: No Value")
     return offset + length, value
@@ -4969,8 +4960,7 @@ euronext_optiq_orderentrygateway_sbe_v6_64.oeg_out_to_member.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_out_to_member
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_out_to_member_utc end
 
@@ -4993,13 +4983,12 @@ euronext_optiq_orderentrygateway_sbe_v6_64.oeg_out_to_member_optional.dissect = 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_out_to_member_optional
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.oeg_out_to_member_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Oeg Out To Member Optional: No Value")
     return offset + length, value
@@ -6822,8 +6811,7 @@ euronext_optiq_orderentrygateway_sbe_v6_64.sending_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.sending_time
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.sending_time_utc end
 
@@ -6846,13 +6834,12 @@ euronext_optiq_orderentrygateway_sbe_v6_64.sending_time_optional.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.sending_time_optional
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.sending_time_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Sending Time Optional: No Value")
     return offset + length, value
@@ -7861,8 +7848,7 @@ euronext_optiq_orderentrygateway_sbe_v6_64.trade_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.trade_time
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.trade_time_utc end
 
@@ -7885,13 +7871,12 @@ euronext_optiq_orderentrygateway_sbe_v6_64.trade_time_optional.dissect = functio
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.trade_time_optional
   if euronext_optiq_orderentrygateway_sbe_v6_64.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v6_64.fields.trade_time_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trade Time Optional: No Value")
     return offset + length, value

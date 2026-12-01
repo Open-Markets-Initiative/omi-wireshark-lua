@@ -2246,8 +2246,7 @@ siac_cts_output_cta_v2_9.seconds.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_siac_cts_output_cta_v2_9.fields.seconds
   if siac_cts_output_cta_v2_9.timestamp_format == 3 then field = omi_siac_cts_output_cta_v2_9.fields.seconds_utc end
 
@@ -3235,12 +3234,11 @@ siac_cts_output_cta_v2_9.timestamp_2.dissect = function(buffer, offset, packet, 
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_9.timestamp_2.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_9.fields.timestamp_2_utc
     if siac_cts_output_cta_v2_9.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_9.fields.timestamp_2 end
     if seconds == 0 and nanoseconds == 0 then
-      -- Null: the field keeps its type, and the line says so instead
+      -- Null: keeps the field's type, reads as its name
       parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Timestamp 2: Not Applicable")
     else
@@ -3355,8 +3353,7 @@ siac_cts_output_cta_v2_9.timestamp_1.dissect = function(buffer, offset, packet, 
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_9.timestamp_1.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_9.fields.timestamp_1_utc
     if siac_cts_output_cta_v2_9.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_9.fields.timestamp_1 end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
@@ -3857,12 +3854,11 @@ siac_cts_output_cta_v2_9.prior_day_trade_date_and_time.dissect = function(buffer
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_9.prior_day_trade_date_and_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_9.fields.prior_day_trade_date_and_time_utc
     if siac_cts_output_cta_v2_9.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_9.fields.prior_day_trade_date_and_time end
     if seconds == 0 and nanoseconds == 0 then
-      -- Null: the field keeps its type, and the line says so instead
+      -- Null: keeps the field's type, reads as its name
       parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Prior Day Trade Date And Time: Not Applicable")
     else
@@ -6549,8 +6545,7 @@ siac_cts_output_cta_v2_9.sip_block_timestamp.dissect = function(buffer, offset, 
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_9.sip_block_timestamp.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_9.fields.sip_block_timestamp_utc
     if siac_cts_output_cta_v2_9.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_9.fields.sip_block_timestamp end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))

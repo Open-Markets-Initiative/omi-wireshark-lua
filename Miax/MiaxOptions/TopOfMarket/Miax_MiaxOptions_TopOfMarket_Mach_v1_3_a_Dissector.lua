@@ -1169,8 +1169,7 @@ miax_miaxoptions_topofmarket_mach_v1_3_a.seconds.current = nil
 
 -- Generated: Seconds
 miax_miaxoptions_topofmarket_mach_v1_3_a.seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_topofmarket_mach_v1_3_a.fields.seconds
   if miax_miaxoptions_topofmarket_mach_v1_3_a.timestamp_format == 3 then field = omi_miax_miaxoptions_topofmarket_mach_v1_3_a.fields.seconds_utc end
   local seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -1183,8 +1182,7 @@ miax_miaxoptions_topofmarket_mach_v1_3_a.seconds.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_topofmarket_mach_v1_3_a.fields.seconds
   if miax_miaxoptions_topofmarket_mach_v1_3_a.timestamp_format == 3 then field = omi_miax_miaxoptions_topofmarket_mach_v1_3_a.fields.seconds_utc end
 

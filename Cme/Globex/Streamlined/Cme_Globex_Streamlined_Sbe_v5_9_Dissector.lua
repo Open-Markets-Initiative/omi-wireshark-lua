@@ -2973,13 +2973,12 @@ cme_globex_streamlined_sbe_v5_9.orig_time.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_streamlined_sbe_v5_9.fields.orig_time
   if cme_globex_streamlined_sbe_v5_9.timestamp_format == 3 then field = omi_cme_globex_streamlined_sbe_v5_9.fields.orig_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Orig Time: No Value")
     return offset + length, value
@@ -3922,7 +3921,7 @@ cme_globex_streamlined_sbe_v5_9.security_alt_id_source_optional.size = 1
 -- Display: Security Alt Id Source Optional
 cme_globex_streamlined_sbe_v5_9.security_alt_id_source_optional.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == "0" then
     return "Security Alt Id Source Optional: No Value"
   end
 
@@ -4347,8 +4346,7 @@ cme_globex_streamlined_sbe_v5_9.sending_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_streamlined_sbe_v5_9.fields.sending_time
   if cme_globex_streamlined_sbe_v5_9.timestamp_format == 3 then field = omi_cme_globex_streamlined_sbe_v5_9.fields.sending_time_utc end
 
@@ -4777,8 +4775,7 @@ cme_globex_streamlined_sbe_v5_9.transact_time.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_streamlined_sbe_v5_9.fields.transact_time
   if cme_globex_streamlined_sbe_v5_9.timestamp_format == 3 then field = omi_cme_globex_streamlined_sbe_v5_9.fields.transact_time_utc end
 
@@ -4801,13 +4798,12 @@ cme_globex_streamlined_sbe_v5_9.transact_time_optional.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_streamlined_sbe_v5_9.fields.transact_time_optional
   if cme_globex_streamlined_sbe_v5_9.timestamp_format == 3 then field = omi_cme_globex_streamlined_sbe_v5_9.fields.transact_time_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Transact Time Optional: No Value")
     return offset + length, value

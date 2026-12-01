@@ -270,13 +270,12 @@ eurex_t7_eobi_fbe_v7_0.aggressor_time.dissect = function(buffer, offset, packet,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.aggressor_time
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.aggressor_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Aggressor Time: No Value")
     return offset + length, value
@@ -603,13 +602,12 @@ eurex_t7_eobi_fbe_v7_0.exec_id.dissect = function(buffer, offset, packet, parent
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.exec_id
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.exec_id_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Exec Id: No Value")
     return offset + length, value
@@ -875,13 +873,12 @@ eurex_t7_eobi_fbe_v7_0.last_update_time.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.last_update_time
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.last_update_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Last Update Time: No Value")
     return offset + length, value
@@ -1888,13 +1885,12 @@ eurex_t7_eobi_fbe_v7_0.request_time.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.request_time
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.request_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Request Time: No Value")
     return offset + length, value
@@ -2562,13 +2558,12 @@ eurex_t7_eobi_fbe_v7_0.transact_time.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.transact_time
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.transact_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value
@@ -2621,13 +2616,12 @@ eurex_t7_eobi_fbe_v7_0.trd_reg_ts_execution_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.trd_reg_ts_execution_time
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.trd_reg_ts_execution_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Execution Time: No Value")
     return offset + length, value
@@ -2652,13 +2646,12 @@ eurex_t7_eobi_fbe_v7_0.trd_reg_ts_prev_time_priority.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.trd_reg_ts_prev_time_priority
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.trd_reg_ts_prev_time_priority_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Prev Time Priority: No Value")
     return offset + length, value
@@ -2683,13 +2676,12 @@ eurex_t7_eobi_fbe_v7_0.trd_reg_ts_time_in.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.trd_reg_ts_time_in
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.trd_reg_ts_time_in_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time In: No Value")
     return offset + length, value
@@ -2714,13 +2706,12 @@ eurex_t7_eobi_fbe_v7_0.trd_reg_ts_time_priority.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v7_0.fields.trd_reg_ts_time_priority
   if eurex_t7_eobi_fbe_v7_0.timestamp_format == 3 then field = omi_eurex_t7_eobi_fbe_v7_0.fields.trd_reg_ts_time_priority_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time Priority: No Value")
     return offset + length, value

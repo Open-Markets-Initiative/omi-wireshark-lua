@@ -1432,8 +1432,7 @@ iex_iexoptions_marketdata_sbe_v1_04.sequence_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_marketdata_sbe_v1_04.fields.sequence_time
   if iex_iexoptions_marketdata_sbe_v1_04.timestamp_format == 3 then field = omi_iex_iexoptions_marketdata_sbe_v1_04.fields.sequence_time_utc end
 
@@ -1658,8 +1657,7 @@ iex_iexoptions_marketdata_sbe_v1_04.time.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_marketdata_sbe_v1_04.fields.time
   if iex_iexoptions_marketdata_sbe_v1_04.timestamp_format == 3 then field = omi_iex_iexoptions_marketdata_sbe_v1_04.fields.time_utc end
 

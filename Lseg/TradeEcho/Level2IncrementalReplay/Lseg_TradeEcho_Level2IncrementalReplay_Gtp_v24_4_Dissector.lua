@@ -1428,8 +1428,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.timestamp.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.timestamp
   if lseg_tradeecho_level2incrementalreplay_gtp_v24_4.timestamp_format == 3 then field = omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.timestamp_utc end
 
@@ -1501,8 +1500,7 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.transaction_time.dissect = func
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.transaction_time
   if lseg_tradeecho_level2incrementalreplay_gtp_v24_4.timestamp_format == 3 then field = omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.transaction_time_utc end
 
@@ -1576,13 +1574,20 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_of_publication = {}
 lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_of_publication.size = 4
 
 -- Display: Venue Of Publication
-lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_of_publication.labels = {
-  ["ECHO"] = "Venue Of Publication: Published Under Uk Regulation (ECHO)",
-  ["ECEU"] = "Venue Of Publication: Published Under Eu Regulation (ECEU)",
-}
-
 lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_of_publication.display = function(value)
-  return lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_of_publication.labels[value] or "Venue Of Publication: Unknown("..value..")"
+  if value == "ECHO" then
+    return "Venue Of Publication: Published Under Uk Regulation (ECHO)"
+  end
+  if value == "ECEU" then
+    return "Venue Of Publication: Published Under Eu Regulation (ECEU)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Venue Of Publication: No Value"
+  end
+
+  return "Venue Of Publication: Unknown("..value..")"
 end
 
 -- Dissect: Venue Of Publication

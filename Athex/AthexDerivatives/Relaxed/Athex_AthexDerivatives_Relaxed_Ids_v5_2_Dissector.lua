@@ -362,8 +362,7 @@ athex_athexderivatives_relaxed_ids_v5_2.event_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local text = range:string()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_athex_athexderivatives_relaxed_ids_v5_2.fields.event_time_utc
   if athex_athexderivatives_relaxed_ids_v5_2.timestamp_format == 2 then field = omi_athex_athexderivatives_relaxed_ids_v5_2.fields.event_time end
 
@@ -1204,8 +1203,7 @@ athex_athexderivatives_relaxed_ids_v5_2.publication_timestamp.dissect = function
   local range = buffer(offset, length)
   local text = range:string()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_athex_athexderivatives_relaxed_ids_v5_2.fields.publication_timestamp_utc
   if athex_athexderivatives_relaxed_ids_v5_2.timestamp_format == 2 then field = omi_athex_athexderivatives_relaxed_ids_v5_2.fields.publication_timestamp end
 
@@ -1678,8 +1676,7 @@ athex_athexderivatives_relaxed_ids_v5_2.trading_date_and_time.dissect = function
   local range = buffer(offset, length)
   local text = range:string()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_athex_athexderivatives_relaxed_ids_v5_2.fields.trading_date_and_time_utc
   if athex_athexderivatives_relaxed_ids_v5_2.timestamp_format == 2 then field = omi_athex_athexderivatives_relaxed_ids_v5_2.fields.trading_date_and_time end
 

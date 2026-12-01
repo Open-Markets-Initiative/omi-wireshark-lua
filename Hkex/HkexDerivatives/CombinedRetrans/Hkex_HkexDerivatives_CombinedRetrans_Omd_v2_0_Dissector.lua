@@ -316,8 +316,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.actual_start_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.actual_start_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.actual_start_time_utc end
 
@@ -386,8 +385,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.amendment_execution_time.dissect =
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.amendment_execution_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.amendment_execution_time_utc end
 
@@ -725,8 +723,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.cooling_off_end_time.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.cooling_off_end_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.cooling_off_end_time_utc end
 
@@ -749,8 +746,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.cooling_off_start_time.dissect = f
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.cooling_off_start_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.cooling_off_start_time_utc end
 
@@ -1218,8 +1214,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.first_trading_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.first_trading_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.first_trading_time_utc end
 
@@ -1807,8 +1802,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.last_trading_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.last_trading_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.last_trading_time_utc end
 
@@ -2468,8 +2462,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.planned_start_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.planned_start_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.planned_start_time_utc end
 
@@ -2695,8 +2688,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.send_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.send_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.send_time_utc end
 
@@ -3316,8 +3308,7 @@ hkex_hkexderivatives_combinedretrans_omd_v2_0.trade_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.trade_time
   if hkex_hkexderivatives_combinedretrans_omd_v2_0.timestamp_format == 3 then field = omi_hkex_hkexderivatives_combinedretrans_omd_v2_0.fields.trade_time_utc end
 

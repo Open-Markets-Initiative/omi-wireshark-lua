@@ -1317,8 +1317,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.matching_engine_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_expressorders_meo_v2_2_b.fields.matching_engine_time
   if miax_pearlequities_expressorders_meo_v2_2_b.timestamp_format == 3 then field = omi_miax_pearlequities_expressorders_meo_v2_2_b.fields.matching_engine_time_utc end
 
@@ -1577,8 +1576,7 @@ miax_pearlequities_expressorders_meo_v2_2_b.notification_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_expressorders_meo_v2_2_b.fields.notification_time
   if miax_pearlequities_expressorders_meo_v2_2_b.timestamp_format == 3 then field = omi_miax_pearlequities_expressorders_meo_v2_2_b.fields.notification_time_utc end
 

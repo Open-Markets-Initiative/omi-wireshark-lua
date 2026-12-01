@@ -389,8 +389,7 @@ bmv_bmvmarketdata_product11_intra_v1_1.datetime.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.datetime
   if bmv_bmvmarketdata_product11_intra_v1_1.timestamp_format == 3 then field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.datetime_utc end
 
@@ -442,8 +441,7 @@ bmv_bmvmarketdata_product11_intra_v1_1.ending_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.ending_time
   if bmv_bmvmarketdata_product11_intra_v1_1.timestamp_format == 3 then field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.ending_time_utc end
 
@@ -588,8 +586,7 @@ bmv_bmvmarketdata_product11_intra_v1_1.issue_date.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.issue_date
   if bmv_bmvmarketdata_product11_intra_v1_1.timestamp_format == 3 then field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.issue_date_utc end
 
@@ -786,8 +783,7 @@ bmv_bmvmarketdata_product11_intra_v1_1.maturity_date.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.maturity_date
   if bmv_bmvmarketdata_product11_intra_v1_1.timestamp_format == 3 then field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.maturity_date_utc end
 
@@ -1017,8 +1013,7 @@ bmv_bmvmarketdata_product11_intra_v1_1.placement_date.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.placement_date
   if bmv_bmvmarketdata_product11_intra_v1_1.timestamp_format == 3 then field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.placement_date_utc end
 
@@ -1197,8 +1192,7 @@ bmv_bmvmarketdata_product11_intra_v1_1.sending_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.sending_time
   if bmv_bmvmarketdata_product11_intra_v1_1.timestamp_format == 3 then field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.sending_time_utc end
 
@@ -1322,8 +1316,7 @@ bmv_bmvmarketdata_product11_intra_v1_1.settlement_date.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.settlement_date
   if bmv_bmvmarketdata_product11_intra_v1_1.timestamp_format == 3 then field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.settlement_date_utc end
 
@@ -1415,8 +1408,7 @@ bmv_bmvmarketdata_product11_intra_v1_1.trade_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.trade_time
   if bmv_bmvmarketdata_product11_intra_v1_1.timestamp_format == 3 then field = omi_bmv_bmvmarketdata_product11_intra_v1_1.fields.trade_time_utc end
 

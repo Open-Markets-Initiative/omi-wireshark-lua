@@ -35,7 +35,7 @@ omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_token = ProtoField.new(
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.packet_length = ProtoField.new("Packet Length", "jpx.osederivatives.geniuminet.ouch.v5.0.packetlength", ftypes.UINT16, nil, nil, nil, "Length of data message not including this field")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.password = ProtoField.new("Password", "jpx.osederivatives.geniuminet.ouch.v5.0.password", ftypes.STRING, nil, nil, nil, "Login password")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.previous_order_token = ProtoField.new("Previous Order Token", "jpx.osederivatives.geniuminet.ouch.v5.0.previousordertoken", ftypes.STRING, nil, nil, nil, "Order token of the order that was replaced.")
-omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.price = ProtoField.new("Price", "jpx.osederivatives.geniuminet.ouch.v5.0.price", ftypes.DOUBLE, nil, nil, nil, "Signed integer price.")
+omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.price = ProtoField.new("Price", "jpx.osederivatives.geniuminet.ouch.v5.0.price", ftypes.INT32, nil, nil, nil, "Signed integer price.")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.quantity = ProtoField.new("Quantity", "jpx.osederivatives.geniuminet.ouch.v5.0.quantity", ftypes.UINT64, nil, nil, nil, "Order quantity.")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.reject_code = ProtoField.new("Reject Code", "jpx.osederivatives.geniuminet.ouch.v5.0.rejectcode", ftypes.INT32, nil, nil, nil, "Backend error code. See System Error Messages Reference for more information.")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "jpx.osederivatives.geniuminet.ouch.v5.0.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Login Reject Codes")
@@ -50,7 +50,7 @@ omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.status = ProtoField.new("Stat
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.time_in_force = ProtoField.new("Time In Force", "jpx.osederivatives.geniuminet.ouch.v5.0.timeinforce", ftypes.UINT8)
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.timestamp_nanoseconds_utc = ProtoField.new("Timestamp Nanoseconds", "jpx.osederivatives.geniuminet.ouch.v5.0.timestampnanoseconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC.")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.timestamp_nanoseconds = ProtoField.new("Timestamp Nanoseconds", "jpx.osederivatives.geniuminet.ouch.v5.0.timestampnanoseconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "UNIX timestamp in nanoseconds since 1970-01-01 00:00:00 UTC.")
-omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.trade_price = ProtoField.new("Trade Price", "jpx.osederivatives.geniuminet.ouch.v5.0.tradeprice", ftypes.DOUBLE, nil, nil, nil, "Signed integer trade price. Number of decimals is defined by the Order Book Directory message in ITCH.")
+omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.trade_price = ProtoField.new("Trade Price", "jpx.osederivatives.geniuminet.ouch.v5.0.tradeprice", ftypes.INT32, nil, nil, nil, "Signed integer trade price. Number of decimals is defined by the Order Book Directory message in ITCH.")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.traded_quantity = ProtoField.new("Traded Quantity", "jpx.osederivatives.geniuminet.ouch.v5.0.tradedquantity", ftypes.UINT64, nil, nil, nil, "Quantity executed in this trade.")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.underlying_id = ProtoField.new("Underlying Id", "jpx.osederivatives.geniuminet.ouch.v5.0.underlyingid", ftypes.UINT32, nil, nil, nil, "Underlying instrument identifier. Required when canceling orders for the underlying instrument.")
 omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.unsequenced_message_type = ProtoField.new("Unsequenced Message Type", "jpx.osederivatives.geniuminet.ouch.v5.0.unsequencedmessagetype", ftypes.STRING, nil, nil, nil, "Value identifying unsequenced message type")
@@ -780,17 +780,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.price.display = function(value)
   return "Price: "..value
 end
 
--- Translate: Price
-jpx_osederivatives_geniuminet_ouch_v5_0.price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Price
 jpx_osederivatives_geniuminet_ouch_v5_0.price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_ouch_v5_0.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
-  local value = jpx_osederivatives_geniuminet_ouch_v5_0.price.translate(raw)
+  local value = range:int()
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.price, range, value, display)
@@ -1308,8 +1302,7 @@ jpx_osederivatives_geniuminet_ouch_v5_0.timestamp_nanoseconds.dissect = function
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.timestamp_nanoseconds
   if jpx_osederivatives_geniuminet_ouch_v5_0.timestamp_format == 3 then field = omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.timestamp_nanoseconds_utc end
 
@@ -1331,17 +1324,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.display = function(value)
   return "Trade Price: "..value
 end
 
--- Translate: Trade Price
-jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.translate = function(raw)
-  return raw/100
-end
-
 -- Dissect: Trade Price
 jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
-  local value = jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.translate(raw)
+  local value = range:int()
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.trade_price, range, value, display)

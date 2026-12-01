@@ -1589,8 +1589,7 @@ sse_ssesecurities_mdgw_is120_v0_63.sendingtime.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_sse_ssesecurities_mdgw_is120_v0_63.fields.sendingtime_utc
   if sse_ssesecurities_mdgw_is120_v0_63.timestamp_format == 2 then field = omi_sse_ssesecurities_mdgw_is120_v0_63.fields.sendingtime end
 

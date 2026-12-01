@@ -1038,13 +1038,12 @@ siac_cts_output_cta_v2_12_b.consolidated_previous_close_price_date.dissect = fun
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_siac_cts_output_cta_v2_12_b.fields.consolidated_previous_close_price_date
   if siac_cts_output_cta_v2_12_b.timestamp_format == 3 then field = omi_siac_cts_output_cta_v2_12_b.fields.consolidated_previous_close_price_date_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Consolidated Previous Close Price Date: Not Provided")
     return offset + length, value
@@ -2983,13 +2982,12 @@ siac_cts_output_cta_v2_12_b.participant_previous_close_price_date.dissect = func
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_siac_cts_output_cta_v2_12_b.fields.participant_previous_close_price_date
   if siac_cts_output_cta_v2_12_b.timestamp_format == 3 then field = omi_siac_cts_output_cta_v2_12_b.fields.participant_previous_close_price_date_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Participant Previous Close Price Date: Not Provided")
     return offset + length, value
@@ -3089,13 +3087,12 @@ siac_cts_output_cta_v2_12_b.previous_close_price_date.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_siac_cts_output_cta_v2_12_b.fields.previous_close_price_date
   if siac_cts_output_cta_v2_12_b.timestamp_format == 3 then field = omi_siac_cts_output_cta_v2_12_b.fields.previous_close_price_date_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Previous Close Price Date: Not Provided")
     return offset + length, value
@@ -3547,8 +3544,7 @@ siac_cts_output_cta_v2_12_b.seconds.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_siac_cts_output_cta_v2_12_b.fields.seconds
   if siac_cts_output_cta_v2_12_b.timestamp_format == 3 then field = omi_siac_cts_output_cta_v2_12_b.fields.seconds_utc end
 
@@ -4225,12 +4221,11 @@ siac_cts_output_cta_v2_12_b.timestamp_2.dissect = function(buffer, offset, packe
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_12_b.timestamp_2.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_12_b.fields.timestamp_2_utc
     if siac_cts_output_cta_v2_12_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_12_b.fields.timestamp_2 end
     if seconds == 0 and nanoseconds == 0 then
-      -- Null: the field keeps its type, and the line says so instead
+      -- Null: keeps the field's type, reads as its name
       parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Timestamp 2: Not Applicable")
     else
@@ -4345,8 +4340,7 @@ siac_cts_output_cta_v2_12_b.timestamp_1.dissect = function(buffer, offset, packe
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_12_b.timestamp_1.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_12_b.fields.timestamp_1_utc
     if siac_cts_output_cta_v2_12_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_12_b.fields.timestamp_1 end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))
@@ -5709,12 +5703,11 @@ siac_cts_output_cta_v2_12_b.prior_day_trade_date_and_time.dissect = function(buf
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_12_b.prior_day_trade_date_and_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_12_b.fields.prior_day_trade_date_and_time_utc
     if siac_cts_output_cta_v2_12_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_12_b.fields.prior_day_trade_date_and_time end
     if seconds == 0 and nanoseconds == 0 then
-      -- Null: the field keeps its type, and the line says so instead
+      -- Null: keeps the field's type, reads as its name
       parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Prior Day Trade Date and Time: Not Applicable")
     else
@@ -5981,12 +5974,11 @@ siac_cts_output_cta_v2_12_b.original_prior_day_trade_date_and_time.dissect = fun
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_12_b.original_prior_day_trade_date_and_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_12_b.fields.original_prior_day_trade_date_and_time_utc
     if siac_cts_output_cta_v2_12_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_12_b.fields.original_prior_day_trade_date_and_time end
     if seconds == 0 and nanoseconds == 0 then
-      -- Null: the field keeps its type, and the line says so instead
+      -- Null: keeps the field's type, reads as its name
       parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Original Prior Day Trade Date and Time: Not Applicable")
     else
@@ -6049,12 +6041,11 @@ siac_cts_output_cta_v2_12_b.corrected_prior_day_trade_date_and_time.dissect = fu
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_12_b.corrected_prior_day_trade_date_and_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_12_b.fields.corrected_prior_day_trade_date_and_time_utc
     if siac_cts_output_cta_v2_12_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_12_b.fields.corrected_prior_day_trade_date_and_time end
     if seconds == 0 and nanoseconds == 0 then
-      -- Null: the field keeps its type, and the line says so instead
+      -- Null: keeps the field's type, reads as its name
       parent = parent:add(field, buffer(offset, length), NSTime.new(0, 0))
       parent:set_text("Corrected Prior Day Trade Date and Time: Not Applicable")
     else
@@ -7886,8 +7877,7 @@ siac_cts_output_cta_v2_12_b.sip_block_timestamp.dissect = function(buffer, offse
     local seconds = buffer(offset, 4):uint()
     local nanoseconds = buffer(offset + 4, 4):uint()
     local length = siac_cts_output_cta_v2_12_b.sip_block_timestamp.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_siac_cts_output_cta_v2_12_b.fields.sip_block_timestamp_utc
     if siac_cts_output_cta_v2_12_b.timestamp_format == 2 then field = omi_siac_cts_output_cta_v2_12_b.fields.sip_block_timestamp end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))

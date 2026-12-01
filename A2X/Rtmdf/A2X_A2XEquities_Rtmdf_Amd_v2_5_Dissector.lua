@@ -805,8 +805,7 @@ a2x_a2xequities_rtmdf_amd_v2_5.timestamp.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.timestamp
   if a2x_a2xequities_rtmdf_amd_v2_5.timestamp_format == 3 then field = omi_a2x_a2xequities_rtmdf_amd_v2_5.fields.timestamp_utc end
 

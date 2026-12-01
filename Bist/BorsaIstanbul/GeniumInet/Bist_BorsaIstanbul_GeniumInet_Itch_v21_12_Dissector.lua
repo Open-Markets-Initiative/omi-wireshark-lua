@@ -1422,8 +1422,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_time
   if bist_borsaistanbul_geniuminet_itch_v21_12.timestamp_format == 3 then field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_time_utc end
 
@@ -1541,8 +1540,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.second.current = nil
 
 -- Generated: Second
 bist_borsaistanbul_geniuminet_itch_v21_12.second.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.second
   if bist_borsaistanbul_geniuminet_itch_v21_12.timestamp_format == 3 then field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.second_utc end
   local second = parent:add(field, range, NSTime.new(value, 0))
@@ -1555,8 +1553,7 @@ bist_borsaistanbul_geniuminet_itch_v21_12.second.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.second
   if bist_borsaistanbul_geniuminet_itch_v21_12.timestamp_format == 3 then field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.second_utc end
 

@@ -556,8 +556,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.activity_time.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.activity_time
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.activity_time_utc end
 
@@ -1341,8 +1340,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.entry_date_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.entry_date_time
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.entry_date_time_utc end
 
@@ -1374,8 +1372,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.entry_date_time_1.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.entry_date_time_1
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.entry_date_time_1_utc end
 
@@ -1863,8 +1860,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.expiry_date.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.expiry_date
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.expiry_date_utc end
 
@@ -2379,8 +2375,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.good_till_date.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.good_till_date
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.good_till_date_utc end
 
@@ -2412,8 +2407,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.good_till_date_1.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.good_till_date_1
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.good_till_date_1_utc end
 
@@ -2565,8 +2559,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.last_modified.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.last_modified
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.last_modified_utc end
 
@@ -2598,8 +2591,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.last_modified_1.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.last_modified_1
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.last_modified_1_utc end
 
@@ -2631,8 +2623,7 @@ nse_nseix_dropcopy_nnfdirect_v1_6.last_modified_date_time.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.last_modified_date_time
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.last_modified_date_time_utc end
 
@@ -2664,13 +2655,12 @@ nse_nseix_dropcopy_nnfdirect_v1_6.log_time.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.log_time
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.log_time_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Log Time: No Value")
     return offset + length, value
@@ -4345,20 +4335,19 @@ nse_nseix_dropcopy_nnfdirect_v1_6.time_stamp_1.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_1
   if nse_nseix_dropcopy_nnfdirect_v1_6.timestamp_format == 3 then field = omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.time_stamp_1_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp 1: No Value")
     return offset + length, value
   end
 
   if value == UInt64(0x30303030, 0x30303030) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp 1: Zero Digits")
     return offset + length, value

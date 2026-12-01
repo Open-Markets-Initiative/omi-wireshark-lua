@@ -1084,8 +1084,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.book_closure_end_date.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.book_closure_end_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.book_closure_end_date_utc end
 
@@ -1117,8 +1116,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.book_closure_start_date.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.book_closure_start_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.book_closure_start_date_utc end
 
@@ -1686,8 +1684,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.end_date.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.end_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.end_date_utc end
 
@@ -1742,8 +1739,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.expiry_date.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.expiry_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.expiry_date_utc end
 
@@ -1775,8 +1771,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.expulsion_date.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.expulsion_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.expulsion_date_utc end
 
@@ -2456,8 +2451,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.interest_payment_date.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.interest_payment_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.interest_payment_date_utc end
 
@@ -2512,8 +2506,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.issue_maturity_date.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.issue_maturity_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.issue_maturity_date_utc end
 
@@ -2545,8 +2538,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.issue_start_date.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.issue_start_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.issue_start_date_utc end
 
@@ -2653,8 +2645,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.last_trade_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.last_trade_time
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.last_trade_time_utc end
 
@@ -2715,8 +2706,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.listing_date.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.listing_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.listing_date_utc end
 
@@ -2748,8 +2738,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.local_update_date_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.local_update_date_time
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.local_update_date_time_utc end
 
@@ -2781,8 +2770,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.log_time.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.log_time
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.log_time_utc end
 
@@ -3190,8 +3178,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.no_delivery_end_date.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.no_delivery_end_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.no_delivery_end_date_utc end
 
@@ -3223,8 +3210,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.no_delivery_start_date.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.no_delivery_start_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.no_delivery_start_date_utc end
 
@@ -3549,8 +3535,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.participant_update_date_time.dissect = functio
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.participant_update_date_time
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.participant_update_date_time_utc end
 
@@ -3819,8 +3804,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.re_admission_date.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.re_admission_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.re_admission_date_utc end
 
@@ -3852,8 +3836,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.record_date.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.record_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.record_date_utc end
 
@@ -4362,8 +4345,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.start_date.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.start_date
   if nse_nsecm_broadcast_nnfbcast_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.start_date_utc end
 

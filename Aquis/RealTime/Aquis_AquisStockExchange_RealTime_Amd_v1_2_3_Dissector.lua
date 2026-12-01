@@ -735,8 +735,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_timestamp.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.orig_timestamp
   if aquis_aquisstockexchange_realtime_amd_v1_2_3.timestamp_format == 3 then field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.orig_timestamp_utc end
 
@@ -805,8 +804,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.orig_transact_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.orig_transact_time
   if aquis_aquisstockexchange_realtime_amd_v1_2_3.timestamp_format == 3 then field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.orig_transact_time_utc end
 
@@ -909,8 +907,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.received_timestamp.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.received_timestamp
   if aquis_aquisstockexchange_realtime_amd_v1_2_3.timestamp_format == 3 then field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.received_timestamp_utc end
 
@@ -1179,8 +1176,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.timestamp.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.timestamp
   if aquis_aquisstockexchange_realtime_amd_v1_2_3.timestamp_format == 3 then field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.timestamp_utc end
 
@@ -1331,8 +1327,7 @@ aquis_aquisstockexchange_realtime_amd_v1_2_3.transact_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.transact_time
   if aquis_aquisstockexchange_realtime_amd_v1_2_3.timestamp_format == 3 then field = omi_aquis_aquisstockexchange_realtime_amd_v1_2_3.fields.transact_time_utc end
 

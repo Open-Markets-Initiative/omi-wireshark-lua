@@ -889,13 +889,12 @@ miax_emeraldoptions_topofmarket_mach_v1_3.expected_event_time_seconds_part.disse
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_emeraldoptions_topofmarket_mach_v1_3.fields.expected_event_time_seconds_part
   if miax_emeraldoptions_topofmarket_mach_v1_3.timestamp_format == 3 then field = omi_miax_emeraldoptions_topofmarket_mach_v1_3.fields.expected_event_time_seconds_part_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Expected Event Time Seconds Part: Not Applicable")
     return offset + length, value
@@ -1769,8 +1768,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.seconds.current = nil
 
 -- Generated: Seconds
 miax_emeraldoptions_topofmarket_mach_v1_3.seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_emeraldoptions_topofmarket_mach_v1_3.fields.seconds
   if miax_emeraldoptions_topofmarket_mach_v1_3.timestamp_format == 3 then field = omi_miax_emeraldoptions_topofmarket_mach_v1_3.fields.seconds_utc end
   local seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -1783,8 +1781,7 @@ miax_emeraldoptions_topofmarket_mach_v1_3.seconds.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_emeraldoptions_topofmarket_mach_v1_3.fields.seconds
   if miax_emeraldoptions_topofmarket_mach_v1_3.timestamp_format == 3 then field = omi_miax_emeraldoptions_topofmarket_mach_v1_3.fields.seconds_utc end
 

@@ -763,8 +763,7 @@ ice_icefutures_mdf_impact_v1_1_43.auction_end_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.auction_end_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.auction_end_time_utc end
 
@@ -1137,8 +1136,7 @@ ice_icefutures_mdf_impact_v1_1_43.delivery_begin_date_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.delivery_begin_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.delivery_begin_date_time_utc end
 
@@ -1161,8 +1159,7 @@ ice_icefutures_mdf_impact_v1_1_43.delivery_end_date_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.delivery_end_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.delivery_end_date_time_utc end
 
@@ -1645,24 +1642,20 @@ end
 -- Fragment Bytes
 ice_icefutures_mdf_impact_v1_1_43.fragment_bytes = {}
 
--- Size: Fragment Bytes
-ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.size = 9
-
 -- Display: Fragment Bytes
 ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.display = function(value)
   return "Fragment Bytes: "..value
 end
 
--- Dissect: Fragment Bytes
-ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.dissect = function(buffer, offset, packet, parent)
-  local length = ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.size
-  local range = buffer(offset, length)
+-- Dissect runtime sized field: Fragment Bytes
+ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.dissect = function(buffer, offset, packet, parent, size)
+  local range = buffer(offset, size)
   local value = range:bytes():tohex(false, " ")
-  local display = ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.display(value, buffer, offset, packet, parent)
+  local display = ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.display(value, packet, parent, size)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_43.fields.fragment_bytes, range, range:raw(), display)
 
-  return offset + length, value
+  return offset + size, value
 end
 
 -- Fragment Length
@@ -3286,8 +3279,7 @@ ice_icefutures_mdf_impact_v1_1_43.last_trade_date_time.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.last_trade_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.last_trade_date_time_utc end
 
@@ -4087,8 +4079,7 @@ ice_icefutures_mdf_impact_v1_1_43.message_date_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.message_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.message_date_time_utc end
 
@@ -4111,8 +4102,7 @@ ice_icefutures_mdf_impact_v1_1_43.message_timestamp.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.message_timestamp
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.message_timestamp_utc end
 
@@ -4351,8 +4341,7 @@ ice_icefutures_mdf_impact_v1_1_43.modification_timestamp.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.modification_timestamp
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.modification_timestamp_utc end
 
@@ -4375,8 +4364,7 @@ ice_icefutures_mdf_impact_v1_1_43.notification_date_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.notification_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.notification_date_time_utc end
 
@@ -5360,8 +5348,7 @@ ice_icefutures_mdf_impact_v1_1_43.order_entry_date_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.order_entry_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.order_entry_date_time_utc end
 
@@ -5702,8 +5689,7 @@ ice_icefutures_mdf_impact_v1_1_43.published_date_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.published_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.published_date_time_utc end
 
@@ -5749,8 +5735,7 @@ ice_icefutures_mdf_impact_v1_1_43.request_trading_engine_received_timestamp.diss
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.request_trading_engine_received_timestamp
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.request_trading_engine_received_timestamp_utc end
 
@@ -6079,8 +6064,7 @@ ice_icefutures_mdf_impact_v1_1_43.sent_date_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.sent_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.sent_date_time_utc end
 
@@ -6172,8 +6156,7 @@ ice_icefutures_mdf_impact_v1_1_43.settle_price_date_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.settle_price_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.settle_price_date_time_utc end
 
@@ -6952,8 +6935,7 @@ ice_icefutures_mdf_impact_v1_1_43.timestamp.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.timestamp
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.timestamp_utc end
 
@@ -7120,8 +7102,7 @@ ice_icefutures_mdf_impact_v1_1_43.transact_date_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.transact_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.transact_date_time_utc end
 
@@ -7350,8 +7331,7 @@ ice_icefutures_mdf_impact_v1_1_43.valuation_date_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.valuation_date_time
   if ice_icefutures_mdf_impact_v1_1_43.timestamp_format == 3 then field = omi_ice_icefutures_mdf_impact_v1_1_43.fields.valuation_date_time_utc end
 
@@ -9124,12 +9104,21 @@ end
 -- Fragment Wrapper Message
 ice_icefutures_mdf_impact_v1_1_43.fragment_wrapper_message = {}
 
--- Size: Fragment Wrapper Message
-ice_icefutures_mdf_impact_v1_1_43.fragment_wrapper_message.size =
-  ice_icefutures_mdf_impact_v1_1_43.total_length.size + 
-  ice_icefutures_mdf_impact_v1_1_43.fragment_offset.size + 
-  ice_icefutures_mdf_impact_v1_1_43.fragment_length.size + 
-  ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.size
+-- Calculate size of: Fragment Wrapper Message
+ice_icefutures_mdf_impact_v1_1_43.fragment_wrapper_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + ice_icefutures_mdf_impact_v1_1_43.total_length.size
+
+  index = index + ice_icefutures_mdf_impact_v1_1_43.fragment_offset.size
+
+  index = index + ice_icefutures_mdf_impact_v1_1_43.fragment_length.size
+
+  -- Parse runtime size of: Fragment Bytes
+  index = index + buffer(offset + index - 2, 2):int()
+
+  return index
+end
 
 -- Display: Fragment Wrapper Message
 ice_icefutures_mdf_impact_v1_1_43.fragment_wrapper_message.display = function(packet, parent, length)
@@ -9149,12 +9138,8 @@ ice_icefutures_mdf_impact_v1_1_43.fragment_wrapper_message.fields = function(buf
   -- Fragment Length: Numeric
   index, fragment_length = ice_icefutures_mdf_impact_v1_1_43.fragment_length.dissect(buffer, index, packet, parent)
 
-  -- Fragment Bytes: Bytes
-  if show.padding then
-    index, fragment_bytes = ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.dissect(buffer, index, packet, parent)
-  else
-    index = index + ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.size
-  end
+  -- Runtime Size Of: Fragment Bytes
+  index, fragment_bytes = ice_icefutures_mdf_impact_v1_1_43.fragment_bytes.dissect(buffer, index, packet, parent, fragment_length)
 
   return index
 end

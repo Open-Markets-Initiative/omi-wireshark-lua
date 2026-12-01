@@ -254,13 +254,12 @@ bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.aggressor_timestamp
   if bse_bseindia_eobi_fbe_v1_4.timestamp_format == 3 then field = omi_bse_bseindia_eobi_fbe_v1_4.fields.aggressor_timestamp_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Aggressor Timestamp: No Value")
     return offset + length, value
@@ -478,8 +477,7 @@ bse_bseindia_eobi_fbe_v1_4.exec_id.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.exec_id
   if bse_bseindia_eobi_fbe_v1_4.timestamp_format == 3 then field = omi_bse_bseindia_eobi_fbe_v1_4.fields.exec_id_utc end
 
@@ -633,8 +631,7 @@ bse_bseindia_eobi_fbe_v1_4.last_update_time.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.last_update_time
   if bse_bseindia_eobi_fbe_v1_4.timestamp_format == 3 then field = omi_bse_bseindia_eobi_fbe_v1_4.fields.last_update_time_utc end
 
@@ -1764,8 +1761,7 @@ bse_bseindia_eobi_fbe_v1_4.transact_time.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.transact_time
   if bse_bseindia_eobi_fbe_v1_4.timestamp_format == 3 then field = omi_bse_bseindia_eobi_fbe_v1_4.fields.transact_time_utc end
 
@@ -1811,13 +1807,12 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_execution_time
   if bse_bseindia_eobi_fbe_v1_4.timestamp_format == 3 then field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_execution_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Execution Time: No Value")
     return offset + length, value
@@ -1842,8 +1837,7 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_prev_time_priority
   if bse_bseindia_eobi_fbe_v1_4.timestamp_format == 3 then field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_prev_time_priority_utc end
 
@@ -1866,13 +1860,12 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_time_in
   if bse_bseindia_eobi_fbe_v1_4.timestamp_format == 3 then field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_time_in_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time In: No Value")
     return offset + length, value
@@ -1897,8 +1890,7 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_time_priority
   if bse_bseindia_eobi_fbe_v1_4.timestamp_format == 3 then field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_time_priority_utc end
 

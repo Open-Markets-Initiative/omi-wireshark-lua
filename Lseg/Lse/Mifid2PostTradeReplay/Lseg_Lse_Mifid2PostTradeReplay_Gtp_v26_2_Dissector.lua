@@ -756,12 +756,17 @@ lseg_lse_mifid2posttradereplay_gtp_v26_2.instrument_identification_code_type = {
 lseg_lse_mifid2posttradereplay_gtp_v26_2.instrument_identification_code_type.size = 4
 
 -- Display: Instrument Identification Code Type
-lseg_lse_mifid2posttradereplay_gtp_v26_2.instrument_identification_code_type.labels = {
-  ["ISIN"] = "Instrument Identification Code Type: International Securities Identification Number (ISIN)",
-}
-
 lseg_lse_mifid2posttradereplay_gtp_v26_2.instrument_identification_code_type.display = function(value)
-  return lseg_lse_mifid2posttradereplay_gtp_v26_2.instrument_identification_code_type.labels[value] or "Instrument Identification Code Type: Unknown("..value..")"
+  if value == "ISIN" then
+    return "Instrument Identification Code Type: International Securities Identification Number (ISIN)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Instrument Identification Code Type: No Value"
+  end
+
+  return "Instrument Identification Code Type: Unknown("..value..")"
 end
 
 -- Dissect: Instrument Identification Code Type
@@ -892,12 +897,17 @@ lseg_lse_mifid2posttradereplay_gtp_v26_2.market_closing_price_flag = {}
 lseg_lse_mifid2posttradereplay_gtp_v26_2.market_closing_price_flag.size = 4
 
 -- Display: Market Closing Price Flag
-lseg_lse_mifid2posttradereplay_gtp_v26_2.market_closing_price_flag.labels = {
-  ["CLSE"] = "Market Closing Price Flag: Market Closing Price (CLSE)",
-}
-
 lseg_lse_mifid2posttradereplay_gtp_v26_2.market_closing_price_flag.display = function(value)
-  return lseg_lse_mifid2posttradereplay_gtp_v26_2.market_closing_price_flag.labels[value] or "Market Closing Price Flag: Unknown("..value..")"
+  if value == "CLSE" then
+    return "Market Closing Price Flag: Market Closing Price (CLSE)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Market Closing Price Flag: No Value"
+  end
+
+  return "Market Closing Price Flag: Unknown("..value..")"
 end
 
 -- Dissect: Market Closing Price Flag
@@ -1590,13 +1600,20 @@ lseg_lse_mifid2posttradereplay_gtp_v26_2.price_notation = {}
 lseg_lse_mifid2posttradereplay_gtp_v26_2.price_notation.size = 4
 
 -- Display: Price Notation
-lseg_lse_mifid2posttradereplay_gtp_v26_2.price_notation.labels = {
-  ["MONE"] = "Price Notation: Monetary Value (MONE)",
-  ["PERC"] = "Price Notation: Percentage (PERC)",
-}
-
 lseg_lse_mifid2posttradereplay_gtp_v26_2.price_notation.display = function(value)
-  return lseg_lse_mifid2posttradereplay_gtp_v26_2.price_notation.labels[value] or "Price Notation: Unknown("..value..")"
+  if value == "MONE" then
+    return "Price Notation: Monetary Value (MONE)"
+  end
+  if value == "PERC" then
+    return "Price Notation: Percentage (PERC)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Price Notation: No Value"
+  end
+
+  return "Price Notation: Unknown("..value..")"
 end
 
 -- Dissect: Price Notation
@@ -1618,12 +1635,17 @@ lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_algo_trade = {}
 lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_algo_trade.size = 4
 
 -- Display: Pt Algo Trade
-lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_algo_trade.labels = {
-  ["ALGO"] = "Pt Algo Trade: Algorithmic Trade (ALGO)",
-}
-
 lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_algo_trade.display = function(value)
-  return lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_algo_trade.labels[value] or "Pt Algo Trade: Unknown("..value..")"
+  if value == "ALGO" then
+    return "Pt Algo Trade: Algorithmic Trade (ALGO)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pt Algo Trade: No Value"
+  end
+
+  return "Pt Algo Trade: Unknown("..value..")"
 end
 
 -- Dissect: Pt Algo Trade
@@ -1645,12 +1667,17 @@ lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_amendment_flag = {}
 lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_amendment_flag.size = 4
 
 -- Display: Pt Amendment Flag
-lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_amendment_flag.labels = {
-  ["AMND"] = "Pt Amendment Flag: Trade Amendment (AMND)",
-}
-
 lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_amendment_flag.display = function(value)
-  return lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_amendment_flag.labels[value] or "Pt Amendment Flag: Unknown("..value..")"
+  if value == "AMND" then
+    return "Pt Amendment Flag: Trade Amendment (AMND)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pt Amendment Flag: No Value"
+  end
+
+  return "Pt Amendment Flag: Unknown("..value..")"
 end
 
 -- Dissect: Pt Amendment Flag
@@ -1672,12 +1699,17 @@ lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_cancellation_flag = {}
 lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_cancellation_flag.size = 4
 
 -- Display: Pt Cancellation Flag
-lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_cancellation_flag.labels = {
-  ["CANC"] = "Pt Cancellation Flag: Trade Cancellation (CANC)",
-}
-
 lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_cancellation_flag.display = function(value)
-  return lseg_lse_mifid2posttradereplay_gtp_v26_2.pt_cancellation_flag.labels[value] or "Pt Cancellation Flag: Unknown("..value..")"
+  if value == "CANC" then
+    return "Pt Cancellation Flag: Trade Cancellation (CANC)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pt Cancellation Flag: No Value"
+  end
+
+  return "Pt Cancellation Flag: Unknown("..value..")"
 end
 
 -- Dissect: Pt Cancellation Flag
@@ -2319,8 +2351,7 @@ lseg_lse_mifid2posttradereplay_gtp_v26_2.timestamp.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_lse_mifid2posttradereplay_gtp_v26_2.fields.timestamp
   if lseg_lse_mifid2posttradereplay_gtp_v26_2.timestamp_format == 3 then field = omi_lseg_lse_mifid2posttradereplay_gtp_v26_2.fields.timestamp_utc end
 

@@ -1701,13 +1701,12 @@ eurex_t7_xti_fbe_v11_1.auto_exec_expiry_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.auto_exec_expiry_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.auto_exec_expiry_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Auto Exec Expiry Time: No Value")
     return offset + length, value
@@ -2529,12 +2528,17 @@ eurex_t7_xti_fbe_v11_1.default_cstm_appl_ver_sub_id = {}
 eurex_t7_xti_fbe_v11_1.default_cstm_appl_ver_sub_id.size = 5
 
 -- Display: Default Cstm Appl Ver Sub Id
-eurex_t7_xti_fbe_v11_1.default_cstm_appl_ver_sub_id.labels = {
-  ["C0001"] = "Default Cstm Appl Ver Sub Id: Cash (C0001)",
-}
-
 eurex_t7_xti_fbe_v11_1.default_cstm_appl_ver_sub_id.display = function(value)
-  return eurex_t7_xti_fbe_v11_1.default_cstm_appl_ver_sub_id.labels[value] or "Default Cstm Appl Ver Sub Id: Unknown("..value..")"
+  if value == "C0001" then
+    return "Default Cstm Appl Ver Sub Id: Cash (C0001)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Default Cstm Appl Ver Sub Id: No Value"
+  end
+
+  return "Default Cstm Appl Ver Sub Id: Unknown("..value..")"
 end
 
 -- Dissect: Default Cstm Appl Ver Sub Id
@@ -2951,13 +2955,12 @@ eurex_t7_xti_fbe_v11_1.exec_id.dissect = function(buffer, offset, packet, parent
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.exec_id
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.exec_id_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Exec Id: No Value")
     return offset + length, value
@@ -3357,13 +3360,12 @@ eurex_t7_xti_fbe_v11_1.expire_time.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.expire_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.expire_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Expire Time: No Value")
     return offset + length, value
@@ -4520,13 +4522,12 @@ eurex_t7_xti_fbe_v11_1.mass_action_report_id.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.mass_action_report_id
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.mass_action_report_id_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Mass Action Report Id: No Value")
     return offset + length, value
@@ -4959,13 +4960,12 @@ eurex_t7_xti_fbe_v11_1.negotiation_start_time.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.negotiation_start_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.negotiation_start_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Negotiation Start Time: No Value")
     return offset + length, value
@@ -5639,13 +5639,12 @@ eurex_t7_xti_fbe_v11_1.notification_in.dissect = function(buffer, offset, packet
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.notification_in
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.notification_in_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Notification In: No Value")
     return offset + length, value
@@ -6408,13 +6407,12 @@ eurex_t7_xti_fbe_v11_1.orig_time.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.orig_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.orig_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Orig Time: No Value")
     return offset + length, value
@@ -8423,13 +8421,12 @@ eurex_t7_xti_fbe_v11_1.quote_response_id.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.quote_response_id
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.quote_response_id_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Quote Response Id: No Value")
     return offset + length, value
@@ -8812,13 +8809,12 @@ eurex_t7_xti_fbe_v11_1.request_time.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.request_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.request_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Request Time: No Value")
     return offset + length, value
@@ -9115,13 +9111,12 @@ eurex_t7_xti_fbe_v11_1.response_in.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.response_in
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.response_in_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Response In: No Value")
     return offset + length, value
@@ -9667,29 +9662,68 @@ eurex_t7_xti_fbe_v11_1.root_party_contra_settlement_location = {}
 eurex_t7_xti_fbe_v11_1.root_party_contra_settlement_location.size = 3
 
 -- Display: Root Party Contra Settlement Location
-eurex_t7_xti_fbe_v11_1.root_party_contra_settlement_location.labels = {
-  ["APK"] = "Root Party Contra Settlement Location: Apk (APK)",
-  ["CBF"] = "Root Party Contra Settlement Location: Cbf (CBF)",
-  ["CBL"] = "Root Party Contra Settlement Location: Cbl (CBL)",
-  ["CCO"] = "Root Party Contra Settlement Location: Cco (CCO)",
-  ["CIK"] = "Root Party Contra Settlement Location: Cik (CIK)",
-  ["EOC"] = "Root Party Contra Settlement Location: Eoc (EOC)",
-  ["HEL"] = "Root Party Contra Settlement Location: Hel (HEL)",
-  ["IBC"] = "Root Party Contra Settlement Location: Ibc (IBC)",
-  ["INT"] = "Root Party Contra Settlement Location: Int (INT)",
-  ["KDP"] = "Root Party Contra Settlement Location: Kdp (KDP)",
-  ["MOT"] = "Root Party Contra Settlement Location: Mot (MOT)",
-  ["NEC"] = "Root Party Contra Settlement Location: Nec (NEC)",
-  ["OEB"] = "Root Party Contra Settlement Location: Oeb (OEB)",
-  ["SIC"] = "Root Party Contra Settlement Location: Sic (SIC)",
-  ["SIS"] = "Root Party Contra Settlement Location: Sis (SIS)",
-  ["VPC"] = "Root Party Contra Settlement Location: Vpc (VPC)",
-  ["VPD"] = "Root Party Contra Settlement Location: Vpd (VPD)",
-  ["VPS"] = "Root Party Contra Settlement Location: Vps (VPS)",
-}
-
 eurex_t7_xti_fbe_v11_1.root_party_contra_settlement_location.display = function(value)
-  return eurex_t7_xti_fbe_v11_1.root_party_contra_settlement_location.labels[value] or "Root Party Contra Settlement Location: Unknown("..value..")"
+  if value == "APK" then
+    return "Root Party Contra Settlement Location: Apk (APK)"
+  end
+  if value == "CBF" then
+    return "Root Party Contra Settlement Location: Cbf (CBF)"
+  end
+  if value == "CBL" then
+    return "Root Party Contra Settlement Location: Cbl (CBL)"
+  end
+  if value == "CCO" then
+    return "Root Party Contra Settlement Location: Cco (CCO)"
+  end
+  if value == "CIK" then
+    return "Root Party Contra Settlement Location: Cik (CIK)"
+  end
+  if value == "EOC" then
+    return "Root Party Contra Settlement Location: Eoc (EOC)"
+  end
+  if value == "HEL" then
+    return "Root Party Contra Settlement Location: Hel (HEL)"
+  end
+  if value == "IBC" then
+    return "Root Party Contra Settlement Location: Ibc (IBC)"
+  end
+  if value == "INT" then
+    return "Root Party Contra Settlement Location: Int (INT)"
+  end
+  if value == "KDP" then
+    return "Root Party Contra Settlement Location: Kdp (KDP)"
+  end
+  if value == "MOT" then
+    return "Root Party Contra Settlement Location: Mot (MOT)"
+  end
+  if value == "NEC" then
+    return "Root Party Contra Settlement Location: Nec (NEC)"
+  end
+  if value == "OEB" then
+    return "Root Party Contra Settlement Location: Oeb (OEB)"
+  end
+  if value == "SIC" then
+    return "Root Party Contra Settlement Location: Sic (SIC)"
+  end
+  if value == "SIS" then
+    return "Root Party Contra Settlement Location: Sis (SIS)"
+  end
+  if value == "VPC" then
+    return "Root Party Contra Settlement Location: Vpc (VPC)"
+  end
+  if value == "VPD" then
+    return "Root Party Contra Settlement Location: Vpd (VPD)"
+  end
+  if value == "VPS" then
+    return "Root Party Contra Settlement Location: Vps (VPS)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Root Party Contra Settlement Location: No Value"
+  end
+
+  return "Root Party Contra Settlement Location: Unknown("..value..")"
 end
 
 -- Dissect: Root Party Contra Settlement Location
@@ -10192,29 +10226,68 @@ eurex_t7_xti_fbe_v11_1.root_party_settlement_location = {}
 eurex_t7_xti_fbe_v11_1.root_party_settlement_location.size = 3
 
 -- Display: Root Party Settlement Location
-eurex_t7_xti_fbe_v11_1.root_party_settlement_location.labels = {
-  ["APK"] = "Root Party Settlement Location: Apk (APK)",
-  ["CBF"] = "Root Party Settlement Location: Cbf (CBF)",
-  ["CBL"] = "Root Party Settlement Location: Cbl (CBL)",
-  ["CCO"] = "Root Party Settlement Location: Cco (CCO)",
-  ["CIK"] = "Root Party Settlement Location: Cik (CIK)",
-  ["EOC"] = "Root Party Settlement Location: Eoc (EOC)",
-  ["HEL"] = "Root Party Settlement Location: Hel (HEL)",
-  ["IBC"] = "Root Party Settlement Location: Ibc (IBC)",
-  ["INT"] = "Root Party Settlement Location: Int (INT)",
-  ["KDP"] = "Root Party Settlement Location: Kdp (KDP)",
-  ["MOT"] = "Root Party Settlement Location: Mot (MOT)",
-  ["NEC"] = "Root Party Settlement Location: Nec (NEC)",
-  ["OEB"] = "Root Party Settlement Location: Oeb (OEB)",
-  ["SIC"] = "Root Party Settlement Location: Sic (SIC)",
-  ["SIS"] = "Root Party Settlement Location: Sis (SIS)",
-  ["VPC"] = "Root Party Settlement Location: Vpc (VPC)",
-  ["VPD"] = "Root Party Settlement Location: Vpd (VPD)",
-  ["VPS"] = "Root Party Settlement Location: Vps (VPS)",
-}
-
 eurex_t7_xti_fbe_v11_1.root_party_settlement_location.display = function(value)
-  return eurex_t7_xti_fbe_v11_1.root_party_settlement_location.labels[value] or "Root Party Settlement Location: Unknown("..value..")"
+  if value == "APK" then
+    return "Root Party Settlement Location: Apk (APK)"
+  end
+  if value == "CBF" then
+    return "Root Party Settlement Location: Cbf (CBF)"
+  end
+  if value == "CBL" then
+    return "Root Party Settlement Location: Cbl (CBL)"
+  end
+  if value == "CCO" then
+    return "Root Party Settlement Location: Cco (CCO)"
+  end
+  if value == "CIK" then
+    return "Root Party Settlement Location: Cik (CIK)"
+  end
+  if value == "EOC" then
+    return "Root Party Settlement Location: Eoc (EOC)"
+  end
+  if value == "HEL" then
+    return "Root Party Settlement Location: Hel (HEL)"
+  end
+  if value == "IBC" then
+    return "Root Party Settlement Location: Ibc (IBC)"
+  end
+  if value == "INT" then
+    return "Root Party Settlement Location: Int (INT)"
+  end
+  if value == "KDP" then
+    return "Root Party Settlement Location: Kdp (KDP)"
+  end
+  if value == "MOT" then
+    return "Root Party Settlement Location: Mot (MOT)"
+  end
+  if value == "NEC" then
+    return "Root Party Settlement Location: Nec (NEC)"
+  end
+  if value == "OEB" then
+    return "Root Party Settlement Location: Oeb (OEB)"
+  end
+  if value == "SIC" then
+    return "Root Party Settlement Location: Sic (SIC)"
+  end
+  if value == "SIS" then
+    return "Root Party Settlement Location: Sis (SIS)"
+  end
+  if value == "VPC" then
+    return "Root Party Settlement Location: Vpc (VPC)"
+  end
+  if value == "VPD" then
+    return "Root Party Settlement Location: Vpd (VPD)"
+  end
+  if value == "VPS" then
+    return "Root Party Settlement Location: Vps (VPS)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Root Party Settlement Location: No Value"
+  end
+
+  return "Root Party Settlement Location: Unknown("..value..")"
 end
 
 -- Dissect: Root Party Settlement Location
@@ -10361,13 +10434,12 @@ eurex_t7_xti_fbe_v11_1.security_status_report_id.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.security_status_report_id
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.security_status_report_id_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Security Status Report Id: No Value")
     return offset + length, value
@@ -10547,13 +10619,12 @@ eurex_t7_xti_fbe_v11_1.sending_time.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.sending_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.sending_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Sending Time: No Value")
     return offset + length, value
@@ -12821,13 +12892,12 @@ eurex_t7_xti_fbe_v11_1.trans_bkd_time.dissect = function(buffer, offset, packet,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.trans_bkd_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.trans_bkd_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trans Bkd Time: No Value")
     return offset + length, value
@@ -12852,13 +12922,12 @@ eurex_t7_xti_fbe_v11_1.transact_time.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.transact_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.transact_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value
@@ -12977,13 +13046,12 @@ eurex_t7_xti_fbe_v11_1.trd_reg_ts_entry_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_entry_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_entry_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Entry Time: No Value")
     return offset + length, value
@@ -13008,13 +13076,12 @@ eurex_t7_xti_fbe_v11_1.trd_reg_ts_execution_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_execution_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_execution_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Execution Time: No Value")
     return offset + length, value
@@ -13039,13 +13106,12 @@ eurex_t7_xti_fbe_v11_1.trd_reg_ts_time_in.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_time_in
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_time_in_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time In: No Value")
     return offset + length, value
@@ -13070,13 +13136,12 @@ eurex_t7_xti_fbe_v11_1.trd_reg_ts_time_out.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_time_out
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_time_out_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time Out: No Value")
     return offset + length, value
@@ -13101,13 +13166,12 @@ eurex_t7_xti_fbe_v11_1.trd_reg_ts_time_priority.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_time_priority
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.trd_reg_ts_time_priority_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trd Reg Ts Time Priority: No Value")
     return offset + length, value
@@ -13313,13 +13377,12 @@ eurex_t7_xti_fbe_v11_1.valid_until_time.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_xti_fbe_v11_1.fields.valid_until_time
   if eurex_t7_xti_fbe_v11_1.timestamp_format == 3 then field = omi_eurex_t7_xti_fbe_v11_1.fields.valid_until_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Valid Until Time: No Value")
     return offset + length, value

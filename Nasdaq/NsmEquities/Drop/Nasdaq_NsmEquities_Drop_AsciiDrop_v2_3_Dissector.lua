@@ -32,9 +32,9 @@ omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.match_number = ProtoField.new(
 omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.message_type = ProtoField.new("Message Type", "nasdaq.nsmequities.drop.asciidrop.v2.3.messagetype", ftypes.STRING, nil, nil, nil, "The event the line reports")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.order_token = ProtoField.new("Order Token", "nasdaq.nsmequities.drop.asciidrop.v2.3.ordertoken", ftypes.STRING, nil, nil, nil, "The free form Token field as specified by the order entry firm when the order was entered, defined as user(4)+comma(1)+token(10).")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.password = ProtoField.new("Password", "nasdaq.nsmequities.drop.asciidrop.v2.3.password", ftypes.STRING, nil, nil, nil, "Login password")
-omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.price = ProtoField.new("Price", "nasdaq.nsmequities.drop.asciidrop.v2.3.price", ftypes.STRING, nil, nil, nil, "For a new order accepted, the limit price of the order; for an execution, the execution price; for a cancel, the limit price of the open order.")
+omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.price = ProtoField.new("Price", "nasdaq.nsmequities.drop.asciidrop.v2.3.price", ftypes.DOUBLE, nil, nil, nil, "For a new order accepted, the limit price of the order; for an execution, the execution price; for a cancel, the limit price of the open order.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.reference = ProtoField.new("Reference", "nasdaq.nsmequities.drop.asciidrop.v2.3.reference", ftypes.UINT64, nil, nil, nil, "The order unique reference number assigned by Nasdaq to this order.")
-omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.reference_price = ProtoField.new("Reference Price", "nasdaq.nsmequities.drop.asciidrop.v2.3.referenceprice", ftypes.STRING, nil, nil, nil, "The reference price associated with the execution (may be 0 if not applicable).")
+omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.reference_price = ProtoField.new("Reference Price", "nasdaq.nsmequities.drop.asciidrop.v2.3.referenceprice", ftypes.DOUBLE, nil, nil, nil, "The reference price associated with the execution (may be 0 if not applicable).")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.reference_price_type = ProtoField.new("Reference Price Type", "nasdaq.nsmequities.drop.asciidrop.v2.3.referencepricetype", ftypes.STRING, nil, nil, nil, "The type of the reference price.")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "nasdaq.nsmequities.drop.asciidrop.v2.3.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Login Reject Codes")
 omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.replaced_token = ProtoField.new("Replaced Token", "nasdaq.nsmequities.drop.asciidrop.v2.3.replacedtoken", ftypes.STRING, nil, nil, nil, "The free form Token field as specified by the order entry firm when the order was entered. Only used on a replaced message.")
@@ -165,6 +165,42 @@ trim_left_spaces = function(str)
   end
 
   return str:sub(start)
+end
+
+-- trim leading zeros
+trim_left_zeros = function(str)
+  local start = 1
+
+  while start < str:len() and str:byte(start) == 0x30 do
+    start = start + 1
+  end
+
+  return str:sub(start)
+end
+
+-- the number a decimal writing its own point spells
+format_decimal_text = function(str)
+  local text = trim_left_spaces(str)
+
+  if text == "" then
+    return nil
+  end
+
+  local sign = ""
+  local first = text:sub(1, 1)
+
+  if first == "-" or first == "+" then
+    sign = first
+    text = text:sub(2)
+  end
+
+  text = trim_left_zeros(text)
+
+  if text:sub(1, 1) == "." then
+    text = "0"..text
+  end
+
+  return sign..text
 end
 
 -- ascii digits as an unsigned 64 bit value, nil when the run is no number
@@ -712,15 +748,30 @@ nasdaq_nsmequities_drop_asciidrop_v2_3.price = {}
 nasdaq_nsmequities_drop_asciidrop_v2_3.price.size = 11
 
 -- Display: Price
-nasdaq_nsmequities_drop_asciidrop_v2_3.price.display = function(value)
-  return "Price: "..value
+nasdaq_nsmequities_drop_asciidrop_v2_3.price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, nasdaq_nsmequities_drop_asciidrop_v2_3.price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Price: No Value"
+  end
+
+  return "Price: "..text
 end
 
 -- Dissect: Price
 nasdaq_nsmequities_drop_asciidrop_v2_3.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_drop_asciidrop_v2_3.price.size
   local range = buffer(offset, length)
-  local value = trim_left_spaces(range:string())
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.price, range, value, "Price: Not Applicable")
+    item:add_proto_expert_info(nasdaq_nsmequities_drop_asciidrop_v2_3.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
   local display = nasdaq_nsmequities_drop_asciidrop_v2_3.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.price, range, value, display)
@@ -766,15 +817,30 @@ nasdaq_nsmequities_drop_asciidrop_v2_3.reference_price = {}
 nasdaq_nsmequities_drop_asciidrop_v2_3.reference_price.size = 11
 
 -- Display: Reference Price
-nasdaq_nsmequities_drop_asciidrop_v2_3.reference_price.display = function(value)
-  return "Reference Price: "..value
+nasdaq_nsmequities_drop_asciidrop_v2_3.reference_price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, nasdaq_nsmequities_drop_asciidrop_v2_3.reference_price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Reference Price: No Value"
+  end
+
+  return "Reference Price: "..text
 end
 
 -- Dissect: Reference Price
 nasdaq_nsmequities_drop_asciidrop_v2_3.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_drop_asciidrop_v2_3.reference_price.size
   local range = buffer(offset, length)
-  local value = trim_left_spaces(range:string())
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.reference_price, range, value, "Reference Price: Not Applicable")
+    item:add_proto_expert_info(nasdaq_nsmequities_drop_asciidrop_v2_3.experts.not_a_number, "Reference Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
   local display = nasdaq_nsmequities_drop_asciidrop_v2_3.reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_drop_asciidrop_v2_3.fields.reference_price, range, value, display)

@@ -990,7 +990,10 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.size = 4
 
 -- Display: Expiration Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.display = function(value)
-  return "Expiration Date: "..value
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Expiration Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Expiration Date
@@ -1584,7 +1587,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.size = 4
 
 -- Display: Order Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.display = function(value)
-  return "Order Date: "..value
+  -- Check if field has value
+  if value == 0 then
+    return "Order Date: Not Applicable"
+  end
+
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Order Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Order Date
@@ -2618,7 +2629,15 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.size = 4
 
 -- Display: Trade As Of Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.display = function(value)
-  return "Trade As Of Date: "..value
+  -- Check if field has value
+  if value == 0 then
+    return "Trade As Of Date: Not Applicable"
+  end
+
+  local year = math.floor(value / 10000)
+  local month = math.floor(value / 100) % 100
+  local day = value % 100
+  return string.format("Trade As Of Date: %04d-%02d-%02d", year, month, day)
 end
 
 -- Dissect: Trade As Of Date

@@ -1162,8 +1162,7 @@ coinbase_deribit_ordersapi_sbe_v1_3.frozen_until.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.frozen_until
   if coinbase_deribit_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.frozen_until_utc end
 
@@ -1186,13 +1185,12 @@ coinbase_deribit_ordersapi_sbe_v1_3.frozen_until_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.frozen_until_time
   if coinbase_deribit_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.frozen_until_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Frozen Until Time: No Value")
     return offset + length, value
@@ -1927,8 +1925,7 @@ coinbase_deribit_ordersapi_sbe_v1_3.receive_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.receive_time
   if coinbase_deribit_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.receive_time_utc end
 
@@ -2151,8 +2148,7 @@ coinbase_deribit_ordersapi_sbe_v1_3.send_time_ns.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.send_time_ns
   if coinbase_deribit_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.send_time_ns_utc end
 
@@ -2346,8 +2342,7 @@ coinbase_deribit_ordersapi_sbe_v1_3.timestamp.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.timestamp
   if coinbase_deribit_ordersapi_sbe_v1_3.timestamp_format == 3 then field = omi_coinbase_deribit_ordersapi_sbe_v1_3.fields.timestamp_utc end
 

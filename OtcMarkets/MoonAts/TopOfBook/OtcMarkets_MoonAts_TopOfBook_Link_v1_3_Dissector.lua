@@ -463,8 +463,7 @@ otcmarkets_moonats_topofbook_link_v1_3.last_update_milli.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.last_update_milli
   if otcmarkets_moonats_topofbook_link_v1_3.timestamp_format == 3 then field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.last_update_milli_utc end
 
@@ -724,8 +723,7 @@ otcmarkets_moonats_topofbook_link_v1_3.recovery_start_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.recovery_start_time
   if otcmarkets_moonats_topofbook_link_v1_3.timestamp_format == 3 then field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.recovery_start_time_utc end
 
@@ -922,8 +920,7 @@ otcmarkets_moonats_topofbook_link_v1_3.session_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.session_time
   if otcmarkets_moonats_topofbook_link_v1_3.timestamp_format == 3 then field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.session_time_utc end
 
@@ -946,8 +943,7 @@ otcmarkets_moonats_topofbook_link_v1_3.spin_end_time_milli.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.spin_end_time_milli
   if otcmarkets_moonats_topofbook_link_v1_3.timestamp_format == 3 then field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.spin_end_time_milli_utc end
 
@@ -1016,8 +1012,7 @@ otcmarkets_moonats_topofbook_link_v1_3.spin_start_time_milli.dissect = function(
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.spin_start_time_milli
   if otcmarkets_moonats_topofbook_link_v1_3.timestamp_format == 3 then field = omi_otcmarkets_moonats_topofbook_link_v1_3.fields.spin_start_time_milli_utc end
 

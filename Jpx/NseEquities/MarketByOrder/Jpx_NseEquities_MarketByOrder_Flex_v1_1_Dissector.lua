@@ -1207,8 +1207,7 @@ jpx_nseequities_marketbyorder_flex_v1_1.time_seconds.current = nil
 
 -- Generated: Time Seconds
 jpx_nseequities_marketbyorder_flex_v1_1.time_seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_jpx_nseequities_marketbyorder_flex_v1_1.fields.time_seconds
   if jpx_nseequities_marketbyorder_flex_v1_1.timestamp_format == 3 then field = omi_jpx_nseequities_marketbyorder_flex_v1_1.fields.time_seconds_utc end
   local time_seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -1221,8 +1220,7 @@ jpx_nseequities_marketbyorder_flex_v1_1.time_seconds.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_jpx_nseequities_marketbyorder_flex_v1_1.fields.time_seconds
   if jpx_nseequities_marketbyorder_flex_v1_1.timestamp_format == 3 then field = omi_jpx_nseequities_marketbyorder_flex_v1_1.fields.time_seconds_utc end
 

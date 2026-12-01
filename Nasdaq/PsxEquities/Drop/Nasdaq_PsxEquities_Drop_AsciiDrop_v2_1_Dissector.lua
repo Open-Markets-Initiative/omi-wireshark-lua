@@ -27,7 +27,7 @@ omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.liquidity_flag = ProtoField.ne
 omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.match_number = ProtoField.new("Match Number", "nasdaq.psxequities.drop.asciidrop.v2.1.matchnumber", ftypes.UINT64, nil, nil, nil, "The match number assigned by Nasdaq to this trade. Each match consists of an execution between a buy order and a sell order.")
 omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.message_type = ProtoField.new("Message Type", "nasdaq.psxequities.drop.asciidrop.v2.1.messagetype", ftypes.STRING, nil, nil, nil, "The event the line reports")
 omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.password = ProtoField.new("Password", "nasdaq.psxequities.drop.asciidrop.v2.1.password", ftypes.STRING, nil, nil, nil, "Login password")
-omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.price = ProtoField.new("Price", "nasdaq.psxequities.drop.asciidrop.v2.1.price", ftypes.STRING, nil, nil, nil, "For a new order accepted, the limit price of the order; for an execution, the execution price; for a cancel, the limit price of the open order.")
+omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.price = ProtoField.new("Price", "nasdaq.psxequities.drop.asciidrop.v2.1.price", ftypes.DOUBLE, nil, nil, nil, "For a new order accepted, the limit price of the order; for an execution, the execution price; for a cancel, the limit price of the open order.")
 omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.reference = ProtoField.new("Reference", "nasdaq.psxequities.drop.asciidrop.v2.1.reference", ftypes.UINT64, nil, nil, nil, "The order unique reference number assigned by Nasdaq to this order.")
 omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "nasdaq.psxequities.drop.asciidrop.v2.1.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Login Reject Codes")
 omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.replaced_token = ProtoField.new("Replaced Token", "nasdaq.psxequities.drop.asciidrop.v2.1.replacedtoken", ftypes.STRING, nil, nil, nil, "The free form Token field as specified by the order entry firm when the order was entered. Only used on a replaced message.")
@@ -157,6 +157,42 @@ trim_left_spaces = function(str)
   end
 
   return str:sub(start)
+end
+
+-- trim leading zeros
+trim_left_zeros = function(str)
+  local start = 1
+
+  while start < str:len() and str:byte(start) == 0x30 do
+    start = start + 1
+  end
+
+  return str:sub(start)
+end
+
+-- the number a decimal writing its own point spells
+format_decimal_text = function(str)
+  local text = trim_left_spaces(str)
+
+  if text == "" then
+    return nil
+  end
+
+  local sign = ""
+  local first = text:sub(1, 1)
+
+  if first == "-" or first == "+" then
+    sign = first
+    text = text:sub(2)
+  end
+
+  text = trim_left_zeros(text)
+
+  if text:sub(1, 1) == "." then
+    text = "0"..text
+  end
+
+  return sign..text
 end
 
 -- ascii digits as an unsigned 64 bit value, nil when the run is no number
@@ -550,15 +586,30 @@ nasdaq_psxequities_drop_asciidrop_v2_1.price = {}
 nasdaq_psxequities_drop_asciidrop_v2_1.price.size = 11
 
 -- Display: Price
-nasdaq_psxequities_drop_asciidrop_v2_1.price.display = function(value)
-  return "Price: "..value
+nasdaq_psxequities_drop_asciidrop_v2_1.price.display = function(value, buffer, offset, packet, parent)
+  local raw = buffer(offset, nasdaq_psxequities_drop_asciidrop_v2_1.price.size):string()
+  local text = format_decimal_text(raw)
+
+  if text == nil then
+    return "Price: No Value"
+  end
+
+  return "Price: "..text
 end
 
 -- Dissect: Price
 nasdaq_psxequities_drop_asciidrop_v2_1.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_drop_asciidrop_v2_1.price.size
   local range = buffer(offset, length)
-  local value = trim_left_spaces(range:string())
+  local value = tonumber(range:string())
+
+  if value == nil then
+    value = 0
+    local item = parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.price, range, value, "Price: Not Applicable")
+    item:add_proto_expert_info(nasdaq_psxequities_drop_asciidrop_v2_1.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    return offset + length, value
+  end
+
   local display = nasdaq_psxequities_drop_asciidrop_v2_1.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.price, range, value, display)

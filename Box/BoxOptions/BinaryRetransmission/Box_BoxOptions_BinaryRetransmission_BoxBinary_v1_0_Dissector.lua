@@ -950,8 +950,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.end_time
   if box_boxoptions_binaryretransmission_boxbinary_v1_0.timestamp_format == 3 then field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.end_time_utc end
 
@@ -2343,8 +2342,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.current =
 
 -- Generated: Reference Timestamp
 box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp
   if box_boxoptions_binaryretransmission_boxbinary_v1_0.timestamp_format == 3 then field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp_utc end
   local reference_timestamp = parent:add(field, range, NSTime.new((value / UInt64(1000000000)):tonumber(), (value % UInt64(1000000000)):tonumber()))
@@ -2357,8 +2355,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.dissect =
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp
   if box_boxoptions_binaryretransmission_boxbinary_v1_0.timestamp_format == 3 then field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp_utc end
 
@@ -2404,13 +2401,12 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time.dissec
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.scheduled_opening_time
   if box_boxoptions_binaryretransmission_boxbinary_v1_0.timestamp_format == 3 then field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.scheduled_opening_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Scheduled Opening Time: Not Scheduled")
     return offset + length, value
@@ -2649,8 +2645,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.time
   if box_boxoptions_binaryretransmission_boxbinary_v1_0.timestamp_format == 3 then field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.time_utc end
 

@@ -989,8 +989,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.expire.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.expire
   if gpw_wse_orderentry_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.expire_utc end
 
@@ -2307,8 +2306,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.source_timestamp
   if gpw_wse_orderentry_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.source_timestamp_utc end
 
@@ -2410,8 +2408,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_timestamp
   if gpw_wse_orderentry_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_timestamp_utc end
 
@@ -2580,8 +2577,7 @@ gpw_wse_orderentry_wats_v1_7_6_20.timestamp.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.timestamp
   if gpw_wse_orderentry_wats_v1_7_6_20.timestamp_format == 3 then field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.timestamp_utc end
 

@@ -58,10 +58,7 @@ omi_memx_memxoptions_memo_sbe_v1_6_b.fields.leaves_qty = ProtoField.new("Leaves 
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.list_seq_no = ProtoField.new("List Seq No", "memx.memxoptions.memo.sbe.v1.6.b.listseqno", ftypes.UINT8, nil, nil, nil, "Unique identifier for a single Quote within the collection. Note the ListSeqNo must be continuous starting with a value of 1 for the quote group.")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.lockout = ProtoField.new("Lockout", "memx.memxoptions.memo.sbe.v1.6.b.lockout", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01)
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.lockout_id = ProtoField.new("Lockout Id", "memx.memxoptions.memo.sbe.v1.6.b.lockoutid", ftypes.UINT64, nil, nil, nil, "The LockoutID of a previous lockout, returned in a PendingMassCancel message. 5.1.10 MassCancelBulkClearAllLockoutsRequest The mass cancel clear all lockouts request message requests the clearing of previously placed lockouts. A lockout can be requested as part of a MassCancelRequest using the MassCancelInst field. The MassCancelBulkClearAllLockoutsRequest will clear all existing lockouts for the FIRM associated with the port. A MassCancelBulkClearLockoutAccepted message will be sent on the requesting port if the request is deemed valid else a MassCancelBulkClearLockoutReject will be sent instead with the appropriate reject reason code. note: Lockouts initiated via a different port sent in parallel to this request may be cleared as part of this operation as well. MEMO for Options - SBE - v1.10 COPYRIGHT MEMX LLC 2025. ALL RIGHTS RESERVED. 49 Field Offset Length Type Tag Ref Num Req'd Description SBE Header 0 7 SBE Header N/A Y SBE Header with templateID = 32")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_accepted_message = ProtoField.new("Login Accepted Message", "memx.memxoptions.memo.sbe.v1.6.b.loginacceptedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Accepted Message")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_reject_code = ProtoField.new("Login Reject Code", "memx.memxoptions.memo.sbe.v1.6.b.loginrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_rejected_message = ProtoField.new("Login Rejected Message", "memx.memxoptions.memo.sbe.v1.6.b.loginrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Rejected Message")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_request_message = ProtoField.new("Login Request Message", "memx.memxoptions.memo.sbe.v1.6.b.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login message")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.long_one_sided_quotes_group = ProtoField.new("Long One Sided Quotes Group", "memx.memxoptions.memo.sbe.v1.6.b.longonesidedquotesgroup", ftypes.STRING, nil, nil, nil, "Quotes")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.long_one_sided_quotes_groups = ProtoField.new("Long One Sided Quotes Groups", "memx.memxoptions.memo.sbe.v1.6.b.longonesidedquotesgroups", ftypes.STRING, nil, nil, nil, "Quotes Block")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.long_two_sided_quotes_group = ProtoField.new("Long Two Sided Quotes Group", "memx.memxoptions.memo.sbe.v1.6.b.longtwosidedquotesgroup", ftypes.STRING, nil, nil, nil, "Quotes")
@@ -118,12 +115,7 @@ omi_memx_memxoptions_memo_sbe_v1_6_b.fields.quantity_long = ProtoField.new("Quan
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.ref_alloc_id_optional = ProtoField.new("Ref Alloc Id Optional", "memx.memxoptions.memo.sbe.v1.6.b.refallocidoptional", ftypes.STRING, nil, nil, nil, "RefAllocID")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.rej_reason = ProtoField.new("Rej Reason", "memx.memxoptions.memo.sbe.v1.6.b.rejreason", ftypes.UINT16, nil, nil, nil, "Code to identify reason for cancel rejection.")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.repeating_group_dimensions = ProtoField.new("Repeating Group Dimensions", "memx.memxoptions.memo.sbe.v1.6.b.repeatinggroupdimensions", ftypes.STRING, nil, nil, nil, "RepeatingGroupDimensions")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_all_request_message = ProtoField.new("Replay All Request Message", "memx.memxoptions.memo.sbe.v1.6.b.replayallrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay All Request message")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_begin_message = ProtoField.new("Replay Begin Message", "memx.memxoptions.memo.sbe.v1.6.b.replaybeginmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay Begin Message")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_complete_message = ProtoField.new("Replay Complete Message", "memx.memxoptions.memo.sbe.v1.6.b.replaycompletemessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay Complete Message")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_reject_code = ProtoField.new("Replay Reject Code", "memx.memxoptions.memo.sbe.v1.6.b.replayrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_rejected_message = ProtoField.new("Replay Rejected Message", "memx.memxoptions.memo.sbe.v1.6.b.replayrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay Rejected Message")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_request_message = ProtoField.new("Replay Request Message", "memx.memxoptions.memo.sbe.v1.6.b.replayrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay Request message")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.reported_allocations_group = ProtoField.new("Reported Allocations Group", "memx.memxoptions.memo.sbe.v1.6.b.reportedallocationsgroup", ftypes.STRING, nil, nil, nil, "ReportedAllocations")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.reported_allocations_groups = ProtoField.new("Reported Allocations Groups", "memx.memxoptions.memo.sbe.v1.6.b.reportedallocationsgroups", ftypes.STRING, nil, nil, nil, "ReportedAllocations Block")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.reprice_behavior = ProtoField.new("Reprice Behavior", "memx.memxoptions.memo.sbe.v1.6.b.repricebehavior", ftypes.UINT8, nil, nil, nil, "Defines the reprice behavior when market is locked or crossed.")
@@ -139,17 +131,11 @@ omi_memx_memxoptions_memo_sbe_v1_6_b.fields.security_id = ProtoField.new("Securi
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.send_cancels = ProtoField.new("Send Cancels", "memx.memxoptions.memo.sbe.v1.6.b.sendcancels", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "SendCancels")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.sending_time_utc = ProtoField.new("Sending Time", "memx.memxoptions.memo.sbe.v1.6.b.sendingtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time of message transmission always expressed in UTC (Universal Time Coordinated, also known as GMT)")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.sending_time = ProtoField.new("Sending Time", "memx.memxoptions.memo.sbe.v1.6.b.sendingtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time of message transmission always expressed in UTC (Universal Time Coordinated, also known as GMT)")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.sequenced_message = ProtoField.new("Sequenced Message", "memx.memxoptions.memo.sbe.v1.6.b.sequencedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp sequenced message")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.server_sbe_message = ProtoField.new("Server Sbe Message", "memx.memxoptions.memo.sbe.v1.6.b.serversbemessage", ftypes.STRING, nil, nil, nil, "Sbe message sent by Memx to the firm")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.session_id = ProtoField.new("Session Id", "memx.memxoptions.memo.sbe.v1.6.b.sessionid", ftypes.UINT64, nil, nil, nil, "The identifier for the session for which data is desired")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.side = ProtoField.new("Side", "memx.memxoptions.memo.sbe.v1.6.b.side", ftypes.STRING, nil, nil, nil, "Side of the quote.")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.side_optional = ProtoField.new("Side Optional", "memx.memxoptions.memo.sbe.v1.6.b.sideoptional", ftypes.STRING, nil, nil, nil, "Side of the quote.")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.start_of_session_message = ProtoField.new("Start Of Session Message", "memx.memxoptions.memo.sbe.v1.6.b.startofsessionmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Start of Session Message")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_begin_message = ProtoField.new("Stream Begin Message", "memx.memxoptions.memo.sbe.v1.6.b.streambeginmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Begin Message")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_complete_message = ProtoField.new("Stream Complete Message", "memx.memxoptions.memo.sbe.v1.6.b.streamcompletemessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Complete Message")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_reject_code = ProtoField.new("Stream Reject Code", "memx.memxoptions.memo.sbe.v1.6.b.streamrejectcode", ftypes.STRING, nil, nil, nil, "The code for the rejection type")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_rejected_message = ProtoField.new("Stream Rejected Message", "memx.memxoptions.memo.sbe.v1.6.b.streamrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Rejected Message")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_request_message = ProtoField.new("Stream Request Message", "memx.memxoptions.memo.sbe.v1.6.b.streamrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Request message")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.supported_request_mode = ProtoField.new("Supported Request Mode", "memx.memxoptions.memo.sbe.v1.6.b.supportedrequestmode", ftypes.STRING, nil, nil, nil, "The request mode that this connection supports")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.symbol = ProtoField.new("Symbol", "memx.memxoptions.memo.sbe.v1.6.b.symbol", ftypes.STRING)
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.template_id = ProtoField.new("Template Id", "memx.memxoptions.memo.sbe.v1.6.b.templateid", ftypes.UINT8, nil, nil, nil, "T8 Identifier of the message template")
@@ -170,7 +156,6 @@ omi_memx_memxoptions_memo_sbe_v1_6_b.fields.underlier = ProtoField.new("Underlie
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.underlier_optional = ProtoField.new("Underlier Optional", "memx.memxoptions.memo.sbe.v1.6.b.underlieroptional", ftypes.STRING, nil, nil, nil, "The Underlying symbol on which to cancel orders. If UnderlyingOrSeries is set to CancelAllOnSeries, cancels will be limited in scope for the OptionsSecurityID provided on this message.")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.underlying_or_series = ProtoField.new("Underlying Or Series", "memx.memxoptions.memo.sbe.v1.6.b.underlyingorseries", ftypes.UINT8, nil, nil, nil, "If UnderlyingOrSeries is set to CancelAllOnSeries then OptionsSecurityID must be provided to denote the specific option series (root, put/call, expiration, and strike price) to cancel orders on. This option must be a series of the provided underlying symbol. If UnderlyingOrSeries is set to CancelAllOnUnderlying then all orders on that underlying that match the rest of the filter will be canceled.")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.underlying_or_series_optional = ProtoField.new("Underlying Or Series Optional", "memx.memxoptions.memo.sbe.v1.6.b.underlyingorseriesoptional", ftypes.UINT8, nil, nil, nil, "If UnderlyingOrSeries is set to CancelAllOnSeries then OptionsSecurityID must be provided to denote the specific option series (root, put/call, expiration, and strike price) to cancel orders on. This option must be a series of the provided underlying symbol. If UnderlyingOrSeries is set to CancelAllOnUnderlying then all orders on that underlying that match the rest of the filter will be canceled.")
-omi_memx_memxoptions_memo_sbe_v1_6_b.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "memx.memxoptions.memo.sbe.v1.6.b.unsequencedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp unsequenced message")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.user_status = ProtoField.new("User Status", "memx.memxoptions.memo.sbe.v1.6.b.userstatus", ftypes.UINT8, nil, nil, nil, "Reason for notification.")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.version = ProtoField.new("Version", "memx.memxoptions.memo.sbe.v1.6.b.version", ftypes.UINT16, nil, nil, nil, "The version number of the message schema that was used to encode a message")
 
@@ -212,6 +197,23 @@ omi_memx_memxoptions_memo_sbe_v1_6_b.fields.pending_mass_cancel_message = ProtoF
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.short_one_sided_bulk_quote_message = ProtoField.new("Short One Sided Bulk Quote Message", "memx.memxoptions.memo.sbe.v1.6.b.shortonesidedbulkquotemessage", ftypes.STRING, nil, nil, nil, "ShortOneSidedBulkQuoteMessage")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.short_two_sided_bulk_quote_message = ProtoField.new("Short Two Sided Bulk Quote Message", "memx.memxoptions.memo.sbe.v1.6.b.shorttwosidedbulkquotemessage", ftypes.STRING, nil, nil, nil, "ShortTwoSidedBulkQuoteMessage")
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.user_notification_message = ProtoField.new("User Notification Message", "memx.memxoptions.memo.sbe.v1.6.b.usernotificationmessage", ftypes.STRING, nil, nil, nil, "UserNotificationMessage")
+
+-- Memx MemxOptions Memo 1.6.b Session Messages
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_accepted_message = ProtoField.new("Login Accepted Message", "memx.memxoptions.memo.sbe.v1.6.b.loginacceptedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Accepted Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_rejected_message = ProtoField.new("Login Rejected Message", "memx.memxoptions.memo.sbe.v1.6.b.loginrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login Rejected Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_request_message = ProtoField.new("Login Request Message", "memx.memxoptions.memo.sbe.v1.6.b.loginrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Login message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_all_request_message = ProtoField.new("Replay All Request Message", "memx.memxoptions.memo.sbe.v1.6.b.replayallrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay All Request message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_begin_message = ProtoField.new("Replay Begin Message", "memx.memxoptions.memo.sbe.v1.6.b.replaybeginmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay Begin Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_complete_message = ProtoField.new("Replay Complete Message", "memx.memxoptions.memo.sbe.v1.6.b.replaycompletemessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay Complete Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_rejected_message = ProtoField.new("Replay Rejected Message", "memx.memxoptions.memo.sbe.v1.6.b.replayrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay Rejected Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_request_message = ProtoField.new("Replay Request Message", "memx.memxoptions.memo.sbe.v1.6.b.replayrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Replay Request message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.sequenced_message = ProtoField.new("Sequenced Message", "memx.memxoptions.memo.sbe.v1.6.b.sequencedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp sequenced message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.start_of_session_message = ProtoField.new("Start Of Session Message", "memx.memxoptions.memo.sbe.v1.6.b.startofsessionmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Start of Session Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_begin_message = ProtoField.new("Stream Begin Message", "memx.memxoptions.memo.sbe.v1.6.b.streambeginmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Begin Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_complete_message = ProtoField.new("Stream Complete Message", "memx.memxoptions.memo.sbe.v1.6.b.streamcompletemessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Complete Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_rejected_message = ProtoField.new("Stream Rejected Message", "memx.memxoptions.memo.sbe.v1.6.b.streamrejectedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Rejected Message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_request_message = ProtoField.new("Stream Request Message", "memx.memxoptions.memo.sbe.v1.6.b.streamrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Request message")
+omi_memx_memxoptions_memo_sbe_v1_6_b.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "memx.memxoptions.memo.sbe.v1.6.b.unsequencedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp unsequenced message")
 
 -- Memx MemxOptions Memo Sbe 1.6.b Generated Fields
 omi_memx_memxoptions_memo_sbe_v1_6_b.fields.execution_allocations_group_index = ProtoField.new("Execution Allocations Group Index", "memx.memxoptions.memo.sbe.v1.6.b.executionallocationsgroupindex", ftypes.UINT16)
@@ -256,6 +258,7 @@ show.application_messages = true
 show.structs = true
 show.headers = true
 show.repeating_groups = true
+show.session_messages = true
 show.indexes = true
 
 -- Register Memx MemxOptions Memo Sbe 1.6.b Show Options
@@ -266,6 +269,7 @@ omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_application_messages = Pref.bool
 omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
+omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_session_messages = Pref.bool("Show Session Messages", show.session_messages, "Parse and add Session Messages to protocol tree")
 omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
 omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
@@ -282,6 +286,9 @@ function omi_memx_memxoptions_memo_sbe_v1_6_b.prefs_changed()
   end
   if show.repeating_groups ~= omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_repeating_groups then
     show.repeating_groups = omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_repeating_groups
+  end
+  if show.session_messages ~= omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_session_messages then
+    show.session_messages = omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_session_messages
   end
   if show.structs ~= omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_structs then
     show.structs = omi_memx_memxoptions_memo_sbe_v1_6_b.prefs.show_structs
@@ -3243,8 +3250,7 @@ memx_memxoptions_memo_sbe_v1_6_b.sending_time.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_memx_memxoptions_memo_sbe_v1_6_b.fields.sending_time
   if memx_memxoptions_memo_sbe_v1_6_b.timestamp_format == 3 then field = omi_memx_memxoptions_memo_sbe_v1_6_b.fields.sending_time_utc end
 
@@ -3770,8 +3776,7 @@ memx_memxoptions_memo_sbe_v1_6_b.transact_time.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_memx_memxoptions_memo_sbe_v1_6_b.fields.transact_time
   if memx_memxoptions_memo_sbe_v1_6_b.timestamp_format == 3 then field = omi_memx_memxoptions_memo_sbe_v1_6_b.fields.transact_time_utc end
 
@@ -6573,7 +6578,7 @@ end
 
 -- Dissect: Sequenced Message
 memx_memxoptions_memo_sbe_v1_6_b.sequenced_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.sequenced_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.sequenced_message.fields(buffer, offset, packet, parent)
@@ -6613,7 +6618,7 @@ end
 
 -- Dissect: Stream Complete Message
 memx_memxoptions_memo_sbe_v1_6_b.stream_complete_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_complete_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.stream_complete_message.fields(buffer, offset, packet, parent)
@@ -6653,7 +6658,7 @@ end
 
 -- Dissect: Stream Rejected Message
 memx_memxoptions_memo_sbe_v1_6_b.stream_rejected_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_rejected_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.stream_rejected_message.fields(buffer, offset, packet, parent)
@@ -6697,7 +6702,7 @@ end
 
 -- Dissect: Stream Begin Message
 memx_memxoptions_memo_sbe_v1_6_b.stream_begin_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_begin_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.stream_begin_message.fields(buffer, offset, packet, parent)
@@ -6737,7 +6742,7 @@ end
 
 -- Dissect: Replay Complete Message
 memx_memxoptions_memo_sbe_v1_6_b.replay_complete_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_complete_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.replay_complete_message.fields(buffer, offset, packet, parent)
@@ -6777,7 +6782,7 @@ end
 
 -- Dissect: Replay Rejected Message
 memx_memxoptions_memo_sbe_v1_6_b.replay_rejected_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_rejected_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.replay_rejected_message.fields(buffer, offset, packet, parent)
@@ -6821,7 +6826,7 @@ end
 
 -- Dissect: Replay Begin Message
 memx_memxoptions_memo_sbe_v1_6_b.replay_begin_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_begin_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.replay_begin_message.fields(buffer, offset, packet, parent)
@@ -6861,7 +6866,7 @@ end
 
 -- Dissect: Start Of Session Message
 memx_memxoptions_memo_sbe_v1_6_b.start_of_session_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.start_of_session_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.start_of_session_message.fields(buffer, offset, packet, parent)
@@ -6901,7 +6906,7 @@ end
 
 -- Dissect: Login Rejected Message
 memx_memxoptions_memo_sbe_v1_6_b.login_rejected_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_rejected_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.login_rejected_message.fields(buffer, offset, packet, parent)
@@ -6941,7 +6946,7 @@ end
 
 -- Dissect: Login Accepted Message
 memx_memxoptions_memo_sbe_v1_6_b.login_accepted_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_accepted_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.login_accepted_message.fields(buffer, offset, packet, parent)
@@ -8618,7 +8623,7 @@ end
 
 -- Dissect: Unsequenced Message
 memx_memxoptions_memo_sbe_v1_6_b.unsequenced_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.unsequenced_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.unsequenced_message.fields(buffer, offset, packet, parent)
@@ -8662,7 +8667,7 @@ end
 
 -- Dissect: Stream Request Message
 memx_memxoptions_memo_sbe_v1_6_b.stream_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.stream_request_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.stream_request_message.fields(buffer, offset, packet, parent)
@@ -8702,7 +8707,7 @@ end
 
 -- Dissect: Replay All Request Message
 memx_memxoptions_memo_sbe_v1_6_b.replay_all_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_all_request_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.replay_all_request_message.fields(buffer, offset, packet, parent)
@@ -8750,7 +8755,7 @@ end
 
 -- Dissect: Replay Request Message
 memx_memxoptions_memo_sbe_v1_6_b.replay_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.replay_request_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.replay_request_message.fields(buffer, offset, packet, parent)
@@ -8794,7 +8799,7 @@ end
 
 -- Dissect: Login Request Message
 memx_memxoptions_memo_sbe_v1_6_b.login_request_message.dissect = function(buffer, offset, packet, parent)
-  if show.structs then
+  if show.session_messages then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_memx_memxoptions_memo_sbe_v1_6_b.fields.login_request_message, buffer(offset, 0))
     local index = memx_memxoptions_memo_sbe_v1_6_b.login_request_message.fields(buffer, offset, packet, parent)

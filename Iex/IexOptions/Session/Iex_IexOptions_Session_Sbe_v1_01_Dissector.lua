@@ -37,7 +37,8 @@ omi_iex_iexoptions_session_sbe_v1_01.fields.sub_sessions_groups = ProtoField.new
 omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_id = ProtoField.new("Subsession Id", "iex.iexoptions.session.sbe.v1.01.subsessionid", ftypes.UINT64, nil, nil, nil, "subsessionId")
 omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_type = ProtoField.new("Subsession Type", "iex.iexoptions.session.sbe.v1.01.subsessiontype", ftypes.INT8, nil, nil, nil, "subsessionType")
 omi_iex_iexoptions_session_sbe_v1_01.fields.template_id = ProtoField.new("Template Id", "iex.iexoptions.session.sbe.v1.01.templateid", ftypes.UINT16, nil, nil, nil, "Template ID used to encode the message")
-omi_iex_iexoptions_session_sbe_v1_01.fields.timestamp = ProtoField.new("Timestamp", "iex.iexoptions.session.sbe.v1.01.timestamp", ftypes.UINT64)
+omi_iex_iexoptions_session_sbe_v1_01.fields.timestamp_utc = ProtoField.new("Timestamp", "iex.iexoptions.session.sbe.v1.01.timestamp.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
+omi_iex_iexoptions_session_sbe_v1_01.fields.timestamp = ProtoField.new("Timestamp", "iex.iexoptions.session.sbe.v1.01.timestamp", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
 omi_iex_iexoptions_session_sbe_v1_01.fields.token = ProtoField.new("Token", "iex.iexoptions.session.sbe.v1.01.token", ftypes.STRING)
 omi_iex_iexoptions_session_sbe_v1_01.fields.version = ProtoField.new("Version", "iex.iexoptions.session.sbe.v1.01.version", ftypes.UINT16, nil, nil, nil, "Schema version")
 
@@ -77,6 +78,15 @@ omi_iex_iexoptions_session_sbe_v1_01.experts = { iex_iexoptions_session_sbe_v1_0
 -- Iex IexOptions Session Sbe 1.01 Formatting
 -----------------------------------------------------------------------
 
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "DateTime Local", 2 },
+  { 2, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+iex_iexoptions_session_sbe_v1_01.timestamp_format = 3
+
 -- assumed connection role
 local role_enum = {
   { 1, "Resolve from the conversation", 0 },
@@ -110,6 +120,8 @@ omi_iex_iexoptions_session_sbe_v1_01.prefs.show_headers = Pref.bool("Show Header
 omi_iex_iexoptions_session_sbe_v1_01.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
 omi_iex_iexoptions_session_sbe_v1_01.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
 
+omi_iex_iexoptions_session_sbe_v1_01.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
 -- Handle changed preferences
 function omi_iex_iexoptions_session_sbe_v1_01.prefs_changed()
 
@@ -131,6 +143,9 @@ function omi_iex_iexoptions_session_sbe_v1_01.prefs_changed()
   end
   if show.indexes ~= omi_iex_iexoptions_session_sbe_v1_01.prefs.show_indexes then
     show.indexes = omi_iex_iexoptions_session_sbe_v1_01.prefs.show_indexes
+  end
+  if iex_iexoptions_session_sbe_v1_01.timestamp_format ~= omi_iex_iexoptions_session_sbe_v1_01.prefs.timestamp_format then
+    iex_iexoptions_session_sbe_v1_01.timestamp_format = omi_iex_iexoptions_session_sbe_v1_01.prefs.timestamp_format
   end
 end
 
@@ -641,19 +656,19 @@ iex_iexoptions_session_sbe_v1_01.timestamp = {}
 -- Size: Timestamp
 iex_iexoptions_session_sbe_v1_01.timestamp.size = 8
 
--- Display: Timestamp
-iex_iexoptions_session_sbe_v1_01.timestamp.display = function(value)
-  return "Timestamp: "..value
-end
-
 -- Dissect: Timestamp
 iex_iexoptions_session_sbe_v1_01.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.timestamp.size
   local range = buffer(offset, length)
   local value = range:le_uint64()
-  local display = iex_iexoptions_session_sbe_v1_01.timestamp.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.timestamp, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_iex_iexoptions_session_sbe_v1_01.fields.timestamp
+  if iex_iexoptions_session_sbe_v1_01.timestamp_format == 3 then field = omi_iex_iexoptions_session_sbe_v1_01.fields.timestamp_utc end
+
+  local seconds = (value / UInt64(1000000000)):tonumber()
+  local nanos = (value % UInt64(1000000000)):tonumber()
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

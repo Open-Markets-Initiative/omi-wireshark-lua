@@ -280,8 +280,7 @@ euronext_optiq_marketdatapacket_udp_v1.packet_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_time
   if euronext_optiq_marketdatapacket_udp_v1.timestamp_format == 3 then field = omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_time_utc end
 

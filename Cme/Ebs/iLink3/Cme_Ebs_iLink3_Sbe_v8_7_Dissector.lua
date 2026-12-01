@@ -5253,8 +5253,7 @@ cme_ebs_ilink3_sbe_v8_7.request_timestamp.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_ebs_ilink3_sbe_v8_7.fields.request_timestamp
   if cme_ebs_ilink3_sbe_v8_7.timestamp_format == 3 then field = omi_cme_ebs_ilink3_sbe_v8_7.fields.request_timestamp_utc end
 
@@ -5894,8 +5893,7 @@ cme_ebs_ilink3_sbe_v8_7.sending_time_epoch.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_ebs_ilink3_sbe_v8_7.fields.sending_time_epoch
   if cme_ebs_ilink3_sbe_v8_7.timestamp_format == 3 then field = omi_cme_ebs_ilink3_sbe_v8_7.fields.sending_time_epoch_utc end
 
@@ -6796,8 +6794,7 @@ cme_ebs_ilink3_sbe_v8_7.transact_time.dissect = function(buffer, offset, packet,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_ebs_ilink3_sbe_v8_7.fields.transact_time
   if cme_ebs_ilink3_sbe_v8_7.timestamp_format == 3 then field = omi_cme_ebs_ilink3_sbe_v8_7.fields.transact_time_utc end
 
@@ -6930,7 +6927,7 @@ cme_ebs_ilink3_sbe_v8_7.unsolicited_cancel_type.size = 1
 -- Display: Unsolicited Cancel Type
 cme_ebs_ilink3_sbe_v8_7.unsolicited_cancel_type.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == "0" then
     return "Unsolicited Cancel Type: No Value"
   end
 

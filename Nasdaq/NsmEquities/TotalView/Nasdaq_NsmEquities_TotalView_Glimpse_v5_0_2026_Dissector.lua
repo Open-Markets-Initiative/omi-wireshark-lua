@@ -465,7 +465,17 @@ nasdaq_nsmequities_totalview_glimpse_v5_0_2026.etp_flag.size = 1
 
 -- Display: Etp Flag
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.etp_flag.display = function(value)
-  return "Etp Flag: "..value
+  if value == "Y" then
+    return "Etp Flag: Instrument Is An Etp (Y)"
+  end
+  if value == "N" then
+    return "Etp Flag: Instrument Is Not An Etp (N)"
+  end
+  if value == " " then
+    return "Etp Flag: Not Available (<whitespace>)"
+  end
+
+  return "Etp Flag: Unknown("..value..")"
 end
 
 -- Dissect: Etp Flag
@@ -629,8 +639,13 @@ nasdaq_nsmequities_totalview_glimpse_v5_0_2026.inverse_indicator = {}
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.inverse_indicator.size = 1
 
 -- Display: Inverse Indicator
+nasdaq_nsmequities_totalview_glimpse_v5_0_2026.inverse_indicator.labels = {
+  ["Y"] = "Inverse Indicator: Etp Is An Inverse Etp (Y)",
+  ["N"] = "Inverse Indicator: Etp Is Not An Inverse Etp (N)",
+}
+
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.inverse_indicator.display = function(value)
-  return "Inverse Indicator: "..value
+  return nasdaq_nsmequities_totalview_glimpse_v5_0_2026.inverse_indicator.labels[value] or "Inverse Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Inverse Indicator
@@ -688,8 +703,27 @@ nasdaq_nsmequities_totalview_glimpse_v5_0_2026.issue_classification = {}
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.issue_classification.size = 1
 
 -- Display: Issue Classification
+nasdaq_nsmequities_totalview_glimpse_v5_0_2026.issue_classification.labels = {
+  ["A"] = "Issue Classification: American Depositary Share (A)",
+  ["B"] = "Issue Classification: Bond (B)",
+  ["C"] = "Issue Classification: Common Stock (C)",
+  ["F"] = "Issue Classification: Depositary Receipt (F)",
+  ["I"] = "Issue Classification: Sec 144 A (I)",
+  ["L"] = "Issue Classification: Limited Partnership (L)",
+  ["N"] = "Issue Classification: Notes (N)",
+  ["O"] = "Issue Classification: Ordinary Share (O)",
+  ["P"] = "Issue Classification: Preferred Stock (P)",
+  ["Q"] = "Issue Classification: Other Securities (Q)",
+  ["R"] = "Issue Classification: Right (R)",
+  ["S"] = "Issue Classification: Shares Of Beneficial Interest (S)",
+  ["T"] = "Issue Classification: Convertible Debenture (T)",
+  ["U"] = "Issue Classification: Unit (U)",
+  ["V"] = "Issue Classification: Units Benif Int (V)",
+  ["W"] = "Issue Classification: Warrant (W)",
+}
+
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.issue_classification.display = function(value)
-  return "Issue Classification: "..value
+  return nasdaq_nsmequities_totalview_glimpse_v5_0_2026.issue_classification.labels[value] or "Issue Classification: Unknown("..value..")"
 end
 
 -- Dissect: Issue Classification
@@ -758,7 +792,17 @@ nasdaq_nsmequities_totalview_glimpse_v5_0_2026.luld_reference_price_tier.size = 
 
 -- Display: Luld Reference Price Tier
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.luld_reference_price_tier.display = function(value)
-  return "Luld Reference Price Tier: "..value
+  if value == "1" then
+    return "Luld Reference Price Tier: Tier 1 Nms Stocks And Select Et Ps (1)"
+  end
+  if value == "2" then
+    return "Luld Reference Price Tier: Tier 2 Nms Stocks (2)"
+  end
+  if value == " " then
+    return "Luld Reference Price Tier: Not Available (<whitespace>)"
+  end
+
+  return "Luld Reference Price Tier: Unknown("..value..")"
 end
 
 -- Dissect: Luld Reference Price Tier
@@ -1172,8 +1216,13 @@ nasdaq_nsmequities_totalview_glimpse_v5_0_2026.round_lots_only = {}
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.round_lots_only.size = 1
 
 -- Display: Round Lots Only
+nasdaq_nsmequities_totalview_glimpse_v5_0_2026.round_lots_only.labels = {
+  ["Y"] = "Round Lots Only: Only Round Lots Accepted (Y)",
+  ["N"] = "Round Lots Only: Odd And Mixed Lots Allowed (N)",
+}
+
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.round_lots_only.display = function(value)
-  return "Round Lots Only: "..value
+  return nasdaq_nsmequities_totalview_glimpse_v5_0_2026.round_lots_only.labels[value] or "Round Lots Only: Unknown("..value..")"
 end
 
 -- Dissect: Round Lots Only
@@ -1309,7 +1358,17 @@ nasdaq_nsmequities_totalview_glimpse_v5_0_2026.short_sale_threshold_indicator.si
 
 -- Display: Short Sale Threshold Indicator
 nasdaq_nsmequities_totalview_glimpse_v5_0_2026.short_sale_threshold_indicator.display = function(value)
-  return "Short Sale Threshold Indicator: "..value
+  if value == "Y" then
+    return "Short Sale Threshold Indicator: Restricted (Y)"
+  end
+  if value == "N" then
+    return "Short Sale Threshold Indicator: Not Restricted (N)"
+  end
+  if value == " " then
+    return "Short Sale Threshold Indicator: Not Available (<whitespace>)"
+  end
+
+  return "Short Sale Threshold Indicator: Unknown("..value..")"
 end
 
 -- Dissect: Short Sale Threshold Indicator

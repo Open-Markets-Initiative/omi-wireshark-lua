@@ -1097,8 +1097,7 @@ nyse_nyseequities_binarygateway_pillarstream_v6_0.effective_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_binarygateway_pillarstream_v6_0.fields.effective_time
   if nyse_nyseequities_binarygateway_pillarstream_v6_0.timestamp_format == 3 then field = omi_nyse_nyseequities_binarygateway_pillarstream_v6_0.fields.effective_time_utc end
 
@@ -4631,8 +4630,7 @@ nyse_nyseequities_binarygateway_pillarstream_v6_0.timestamp.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_binarygateway_pillarstream_v6_0.fields.timestamp
   if nyse_nyseequities_binarygateway_pillarstream_v6_0.timestamp_format == 3 then field = omi_nyse_nyseequities_binarygateway_pillarstream_v6_0.fields.timestamp_utc end
 
@@ -4684,8 +4682,7 @@ nyse_nyseequities_binarygateway_pillarstream_v6_0.transact_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_binarygateway_pillarstream_v6_0.fields.transact_time
   if nyse_nyseequities_binarygateway_pillarstream_v6_0.timestamp_format == 3 then field = omi_nyse_nyseequities_binarygateway_pillarstream_v6_0.fields.transact_time_utc end
 

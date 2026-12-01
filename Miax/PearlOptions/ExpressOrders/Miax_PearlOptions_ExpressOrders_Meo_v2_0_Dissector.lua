@@ -816,8 +816,7 @@ miax_pearloptions_expressorders_meo_v2_0.client_send_time.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_expressorders_meo_v2_0.fields.client_send_time
   if miax_pearloptions_expressorders_meo_v2_0.timestamp_format == 3 then field = omi_miax_pearloptions_expressorders_meo_v2_0.fields.client_send_time_utc end
 
@@ -1108,7 +1107,11 @@ miax_pearloptions_expressorders_meo_v2_0.expiration_date.size = 8
 
 -- Display: Expiration Date
 miax_pearloptions_expressorders_meo_v2_0.expiration_date.display = function(value)
-  return "Expiration Date: "..value
+  if #value < 8 then
+    return "Expiration Date: "..value
+  end
+
+  return "Expiration Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Expiration Date

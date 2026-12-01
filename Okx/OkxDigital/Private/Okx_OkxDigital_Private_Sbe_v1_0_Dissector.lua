@@ -19,7 +19,8 @@ omi_okx_okxdigital_private_sbe_v1_0.fields.acc_fill_sz_mantissa = ProtoField.new
 omi_okx_okxdigital_private_sbe_v1_0.fields.amend_result = ProtoField.new("Amend Result", "okx.okxdigital.private.sbe.v1.0.amendresult", ftypes.INT8, nil, nil, nil, "amendResult")
 omi_okx_okxdigital_private_sbe_v1_0.fields.amend_source = ProtoField.new("Amend Source", "okx.okxdigital.private.sbe.v1.0.amendsource", ftypes.INT8, nil, nil, nil, "amendSource")
 omi_okx_okxdigital_private_sbe_v1_0.fields.block_length = ProtoField.new("Block Length", "okx.okxdigital.private.sbe.v1.0.blocklength", ftypes.UINT16, nil, nil, nil, "Length of the message root block, excluding this header and any repeating groups or variable-length fields")
-omi_okx_okxdigital_private_sbe_v1_0.fields.c_time = ProtoField.new("C Time", "okx.okxdigital.private.sbe.v1.0.ctime", ftypes.INT64, nil, nil, nil, "cTime")
+omi_okx_okxdigital_private_sbe_v1_0.fields.c_time_utc = ProtoField.new("C Time", "okx.okxdigital.private.sbe.v1.0.ctime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "cTime")
+omi_okx_okxdigital_private_sbe_v1_0.fields.c_time = ProtoField.new("C Time", "okx.okxdigital.private.sbe.v1.0.ctime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "cTime")
 omi_okx_okxdigital_private_sbe_v1_0.fields.cancel_source = ProtoField.new("Cancel Source", "okx.okxdigital.private.sbe.v1.0.cancelsource", ftypes.INT8, nil, nil, nil, "cancelSource")
 omi_okx_okxdigital_private_sbe_v1_0.fields.category = ProtoField.new("Category", "okx.okxdigital.private.sbe.v1.0.category", ftypes.INT8)
 omi_okx_okxdigital_private_sbe_v1_0.fields.cl_ord_id = ProtoField.new("Cl Ord Id", "okx.okxdigital.private.sbe.v1.0.clordid", ftypes.INT64, nil, nil, nil, "clOrdId")
@@ -35,7 +36,8 @@ omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_mantissa_optional = ProtoFiel
 omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_exponent = ProtoField.new("Fill Sz Exponent", "okx.okxdigital.private.sbe.v1.0.fillszexponent", ftypes.INT8, nil, nil, nil, "fillSzExponent")
 omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_mantissa = ProtoField.new("Fill Sz Mantissa", "okx.okxdigital.private.sbe.v1.0.fillszmantissa", ftypes.INT64, nil, nil, nil, "fillSzMantissa")
 omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_mantissa_optional = ProtoField.new("Fill Sz Mantissa Optional", "okx.okxdigital.private.sbe.v1.0.fillszmantissaoptional", ftypes.INT64, nil, nil, nil, "fillSzMantissa")
-omi_okx_okxdigital_private_sbe_v1_0.fields.fill_time = ProtoField.new("Fill Time", "okx.okxdigital.private.sbe.v1.0.filltime", ftypes.INT64, nil, nil, nil, "fillTime")
+omi_okx_okxdigital_private_sbe_v1_0.fields.fill_time_utc = ProtoField.new("Fill Time", "okx.okxdigital.private.sbe.v1.0.filltime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "fillTime")
+omi_okx_okxdigital_private_sbe_v1_0.fields.fill_time = ProtoField.new("Fill Time", "okx.okxdigital.private.sbe.v1.0.filltime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "fillTime")
 omi_okx_okxdigital_private_sbe_v1_0.fields.inst_id_code = ProtoField.new("Inst Id Code", "okx.okxdigital.private.sbe.v1.0.instidcode", ftypes.INT64, nil, nil, nil, "instIdCode")
 omi_okx_okxdigital_private_sbe_v1_0.fields.ord_id = ProtoField.new("Ord Id", "okx.okxdigital.private.sbe.v1.0.ordid", ftypes.INT64, nil, nil, nil, "ordId")
 omi_okx_okxdigital_private_sbe_v1_0.fields.px_exponent = ProtoField.new("Px Exponent", "okx.okxdigital.private.sbe.v1.0.pxexponent", ftypes.INT8, nil, nil, nil, "pxExponent")
@@ -52,8 +54,10 @@ omi_okx_okxdigital_private_sbe_v1_0.fields.td_mode = ProtoField.new("Td Mode", "
 omi_okx_okxdigital_private_sbe_v1_0.fields.template_id = ProtoField.new("Template Id", "okx.okxdigital.private.sbe.v1.0.templateid", ftypes.UINT16, nil, nil, nil, "Template id of the message")
 omi_okx_okxdigital_private_sbe_v1_0.fields.trade_id = ProtoField.new("Trade Id", "okx.okxdigital.private.sbe.v1.0.tradeid", ftypes.INT64, nil, nil, nil, "tradeId")
 omi_okx_okxdigital_private_sbe_v1_0.fields.trade_id_optional = ProtoField.new("Trade Id Optional", "okx.okxdigital.private.sbe.v1.0.tradeidoptional", ftypes.INT64, nil, nil, nil, "tradeId")
-omi_okx_okxdigital_private_sbe_v1_0.fields.ts = ProtoField.new("Ts", "okx.okxdigital.private.sbe.v1.0.ts", ftypes.INT64)
-omi_okx_okxdigital_private_sbe_v1_0.fields.u_time = ProtoField.new("U Time", "okx.okxdigital.private.sbe.v1.0.utime", ftypes.INT64, nil, nil, nil, "uTime")
+omi_okx_okxdigital_private_sbe_v1_0.fields.ts_utc = ProtoField.new("Ts", "okx.okxdigital.private.sbe.v1.0.ts.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
+omi_okx_okxdigital_private_sbe_v1_0.fields.ts = ProtoField.new("Ts", "okx.okxdigital.private.sbe.v1.0.ts", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
+omi_okx_okxdigital_private_sbe_v1_0.fields.u_time_utc = ProtoField.new("U Time", "okx.okxdigital.private.sbe.v1.0.utime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "uTime")
+omi_okx_okxdigital_private_sbe_v1_0.fields.u_time = ProtoField.new("U Time", "okx.okxdigital.private.sbe.v1.0.utime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "uTime")
 omi_okx_okxdigital_private_sbe_v1_0.fields.version = ProtoField.new("Version", "okx.okxdigital.private.sbe.v1.0.version", ftypes.UINT16, nil, nil, nil, "Schema version")
 
 -- Okx OkxDigital Private Sbe 1.0 Framing
@@ -64,6 +68,20 @@ omi_okx_okxdigital_private_sbe_v1_0.fields.sbe_message = ProtoField.new("Sbe Mes
 -- Okx OkxDigital Private 1.0 Application Messages
 omi_okx_okxdigital_private_sbe_v1_0.fields.fills_channel_event_message = ProtoField.new("Fills Channel Event Message", "okx.okxdigital.private.sbe.v1.0.fillschanneleventmessage", ftypes.STRING, nil, nil, nil, "FillsChannelEventMessage")
 omi_okx_okxdigital_private_sbe_v1_0.fields.orders_channel_event_message = ProtoField.new("Orders Channel Event Message", "okx.okxdigital.private.sbe.v1.0.orderschanneleventmessage", ftypes.STRING, nil, nil, nil, "OrdersChannelEventMessage")
+
+-----------------------------------------------------------------------
+-- Okx OkxDigital Private Sbe 1.0 Formatting
+-----------------------------------------------------------------------
+
+-- timestamp format
+local timestamp_format_enum = {
+  { 1, "DateTime Local", 2 },
+  { 2, "DateTime Utc", 3 }
+}
+
+-- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
+okx_okxdigital_private_sbe_v1_0.timestamp_format = 3
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -81,6 +99,8 @@ omi_okx_okxdigital_private_sbe_v1_0.prefs.show_application_messages = Pref.bool(
 omi_okx_okxdigital_private_sbe_v1_0.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_okx_okxdigital_private_sbe_v1_0.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 
+omi_okx_okxdigital_private_sbe_v1_0.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
+
 -- Handle changed preferences
 function omi_okx_okxdigital_private_sbe_v1_0.prefs_changed()
 
@@ -93,6 +113,9 @@ function omi_okx_okxdigital_private_sbe_v1_0.prefs_changed()
   end
   if show.structs ~= omi_okx_okxdigital_private_sbe_v1_0.prefs.show_structs then
     show.structs = omi_okx_okxdigital_private_sbe_v1_0.prefs.show_structs
+  end
+  if okx_okxdigital_private_sbe_v1_0.timestamp_format ~= omi_okx_okxdigital_private_sbe_v1_0.prefs.timestamp_format then
+    okx_okxdigital_private_sbe_v1_0.timestamp_format = omi_okx_okxdigital_private_sbe_v1_0.prefs.timestamp_format
   end
 end
 
@@ -236,19 +259,19 @@ okx_okxdigital_private_sbe_v1_0.c_time = {}
 -- Size: C Time
 okx_okxdigital_private_sbe_v1_0.c_time.size = 8
 
--- Display: C Time
-okx_okxdigital_private_sbe_v1_0.c_time.display = function(value)
-  return "C Time: "..value
-end
-
 -- Dissect: C Time
 okx_okxdigital_private_sbe_v1_0.c_time.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.c_time.size
   local range = buffer(offset, length)
   local value = range:le_int64()
-  local display = okx_okxdigital_private_sbe_v1_0.c_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.c_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_okx_okxdigital_private_sbe_v1_0.fields.c_time
+  if okx_okxdigital_private_sbe_v1_0.timestamp_format == 3 then field = omi_okx_okxdigital_private_sbe_v1_0.fields.c_time_utc end
+
+  local seconds = (value / UInt64(1000000)):tonumber()
+  local nanos = (value % UInt64(1000000)):tonumber() * 1000
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -769,24 +792,26 @@ okx_okxdigital_private_sbe_v1_0.fill_time = {}
 -- Size: Fill Time
 okx_okxdigital_private_sbe_v1_0.fill_time.size = 8
 
--- Display: Fill Time
-okx_okxdigital_private_sbe_v1_0.fill_time.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
-    return "Fill Time: No Value"
-  end
-
-  return "Fill Time: "..value
-end
-
 -- Dissect: Fill Time
 okx_okxdigital_private_sbe_v1_0.fill_time.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_time.size
   local range = buffer(offset, length)
   local value = range:le_int64()
-  local display = okx_okxdigital_private_sbe_v1_0.fill_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_okx_okxdigital_private_sbe_v1_0.fields.fill_time
+  if okx_okxdigital_private_sbe_v1_0.timestamp_format == 3 then field = omi_okx_okxdigital_private_sbe_v1_0.fields.fill_time_utc end
+
+  if value == Int64(0x00000000, 0x80000000) then
+    -- Null: keeps the field's type, reads as its name
+    local item = parent:add(field, range, NSTime.new(0, 0))
+    item:set_text("Fill Time: No Value")
+    return offset + length, value
+  end
+
+  local seconds = (value / UInt64(1000000)):tonumber()
+  local nanos = (value % UInt64(1000000)):tonumber() * 1000
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1256,19 +1281,19 @@ okx_okxdigital_private_sbe_v1_0.ts = {}
 -- Size: Ts
 okx_okxdigital_private_sbe_v1_0.ts.size = 8
 
--- Display: Ts
-okx_okxdigital_private_sbe_v1_0.ts.display = function(value)
-  return "Ts: "..value
-end
-
 -- Dissect: Ts
 okx_okxdigital_private_sbe_v1_0.ts.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.ts.size
   local range = buffer(offset, length)
   local value = range:le_int64()
-  local display = okx_okxdigital_private_sbe_v1_0.ts.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.ts, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_okx_okxdigital_private_sbe_v1_0.fields.ts
+  if okx_okxdigital_private_sbe_v1_0.timestamp_format == 3 then field = omi_okx_okxdigital_private_sbe_v1_0.fields.ts_utc end
+
+  local seconds = (value / UInt64(1000000)):tonumber()
+  local nanos = (value % UInt64(1000000)):tonumber() * 1000
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end
@@ -1279,19 +1304,19 @@ okx_okxdigital_private_sbe_v1_0.u_time = {}
 -- Size: U Time
 okx_okxdigital_private_sbe_v1_0.u_time.size = 8
 
--- Display: U Time
-okx_okxdigital_private_sbe_v1_0.u_time.display = function(value)
-  return "U Time: "..value
-end
-
 -- Dissect: U Time
 okx_okxdigital_private_sbe_v1_0.u_time.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.u_time.size
   local range = buffer(offset, length)
   local value = range:le_int64()
-  local display = okx_okxdigital_private_sbe_v1_0.u_time.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.u_time, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_okx_okxdigital_private_sbe_v1_0.fields.u_time
+  if okx_okxdigital_private_sbe_v1_0.timestamp_format == 3 then field = omi_okx_okxdigital_private_sbe_v1_0.fields.u_time_utc end
+
+  local seconds = (value / UInt64(1000000)):tonumber()
+  local nanos = (value % UInt64(1000000)):tonumber() * 1000
+  parent:add(field, range, NSTime.new(seconds, nanos))
 
   return offset + length, value
 end

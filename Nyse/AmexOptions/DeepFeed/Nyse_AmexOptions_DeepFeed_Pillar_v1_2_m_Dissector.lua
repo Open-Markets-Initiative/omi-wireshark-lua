@@ -2729,8 +2729,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.seconds.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_deepfeed_pillar_v1_2_m.fields.seconds
   if nyse_amexoptions_deepfeed_pillar_v1_2_m.timestamp_format == 3 then field = omi_nyse_amexoptions_deepfeed_pillar_v1_2_m.fields.seconds_utc end
 
@@ -3244,8 +3243,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.source_time.current = nil
 
 -- Generated: Source Time
 nyse_amexoptions_deepfeed_pillar_v1_2_m.source_time.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_deepfeed_pillar_v1_2_m.fields.source_time
   if nyse_amexoptions_deepfeed_pillar_v1_2_m.timestamp_format == 3 then field = omi_nyse_amexoptions_deepfeed_pillar_v1_2_m.fields.source_time_utc end
   local source_time = parent:add(field, range, NSTime.new(value, 0))
@@ -3258,8 +3256,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.source_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_deepfeed_pillar_v1_2_m.fields.source_time
   if nyse_amexoptions_deepfeed_pillar_v1_2_m.timestamp_format == 3 then field = omi_nyse_amexoptions_deepfeed_pillar_v1_2_m.fields.source_time_utc end
 
@@ -6767,8 +6764,7 @@ nyse_amexoptions_deepfeed_pillar_v1_2_m.send_time.dissect = function(buffer, off
     local seconds = buffer(offset, 4):le_uint()
     local nanoseconds = buffer(offset + 4, 4):le_uint()
     local length = nyse_amexoptions_deepfeed_pillar_v1_2_m.send_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_nyse_amexoptions_deepfeed_pillar_v1_2_m.fields.send_time_utc
     if nyse_amexoptions_deepfeed_pillar_v1_2_m.timestamp_format == 2 then field = omi_nyse_amexoptions_deepfeed_pillar_v1_2_m.fields.send_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))

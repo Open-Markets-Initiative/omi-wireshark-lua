@@ -132,8 +132,10 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.ioc = ProtoField.new("Ioc", "nse.nsecd.
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.ip_address = ProtoField.new("Ip Address", "nse.nsecd.orderentry.nnf.v6.4.ipaddress", ftypes.STRING, nil, nil, nil, "IP address assigned by exchange")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.key = ProtoField.new("Key", "nse.nsecd.orderentry.nnf.v6.4.key", ftypes.STRING, nil, nil, nil, "This field contains the token number of the Contract")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_activity_reference = ProtoField.new("Last Activity Reference", "nse.nsecd.orderentry.nnf.v6.4.lastactivityreference", ftypes.INT64, nil, nil, nil, "In case of order entry response, this field will contain a unique value")
-omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified = ProtoField.new("Last Modified", "nse.nsecd.orderentry.nnf.v6.4.lastmodified", ftypes.INT32, nil, nil, nil, "Value of the Last modified time stamp as received on last transaction response")
-omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_1 = ProtoField.new("Last Modified 1", "nse.nsecd.orderentry.nnf.v6.4.lastmodified1", ftypes.INT32, nil, nil, nil, "LastModified1")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_utc = ProtoField.new("Last Modified", "nse.nsecd.orderentry.nnf.v6.4.lastmodified.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Value of the Last modified time stamp as received on last transaction response")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified = ProtoField.new("Last Modified", "nse.nsecd.orderentry.nnf.v6.4.lastmodified", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Value of the Last modified time stamp as received on last transaction response")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_1_utc = ProtoField.new("Last Modified 1", "nse.nsecd.orderentry.nnf.v6.4.lastmodified1.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "LastModified1")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_1 = ProtoField.new("Last Modified 1", "nse.nsecd.orderentry.nnf.v6.4.lastmodified1", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "LastModified1")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_date_time_utc = ProtoField.new("Last Modified Date Time", "nse.nsecd.orderentry.nnf.v6.4.lastmodifieddatetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "LastModifiedDateTime")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_date_time = ProtoField.new("Last Modified Date Time", "nse.nsecd.orderentry.nnf.v6.4.lastmodifieddatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "LastModifiedDateTime")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_password_change_date_utc = ProtoField.new("Last Password Change Date", "nse.nsecd.orderentry.nnf.v6.4.lastpasswordchangedate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "LastPasswordChangeDate")
@@ -144,7 +146,8 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_instrument_time_utc = Proto
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_instrument_time = ProtoField.new("Last Update Instrument Time", "nse.nsecd.orderentry.nnf.v6.4.lastupdateinstrumenttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "LastUpdateInstrumentTime")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_participant_time_utc = ProtoField.new("Last Update Participant Time", "nse.nsecd.orderentry.nnf.v6.4.lastupdateparticipanttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "LastUpdateParticipantTime")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_participant_time = ProtoField.new("Last Update Participant Time", "nse.nsecd.orderentry.nnf.v6.4.lastupdateparticipanttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "LastUpdateParticipantTime")
-omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_portfolio_t_ime = ProtoField.new("Last Update Portfolio T Ime", "nse.nsecd.orderentry.nnf.v6.4.lastupdateportfoliotime", ftypes.INT32, nil, nil, nil, "LastUpdatePortfolioTIme")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_portfolio_t_ime_utc = ProtoField.new("Last Update Portfolio T Ime", "nse.nsecd.orderentry.nnf.v6.4.lastupdateportfoliotime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "LastUpdatePortfolioTIme")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_portfolio_t_ime = ProtoField.new("Last Update Portfolio T Ime", "nse.nsecd.orderentry.nnf.v6.4.lastupdateportfoliotime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "LastUpdatePortfolioTIme")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_security_time_utc = ProtoField.new("Last Update Security Time", "nse.nsecd.orderentry.nnf.v6.4.lastupdatesecuritytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "LastUpdateSecurityTime")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_security_time = ProtoField.new("Last Update Security Time", "nse.nsecd.orderentry.nnf.v6.4.lastupdatesecuritytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "LastUpdateSecurityTime")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.log_time_utc = ProtoField.new("Log Time", "nse.nsecd.orderentry.nnf.v6.4.logtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message was generated by the trading system")
@@ -596,8 +599,7 @@ nse_nsecd_orderentry_nnf_v6_4.activity_time.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.activity_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.activity_time_utc end
 
@@ -749,8 +751,7 @@ nse_nsecd_orderentry_nnf_v6_4.batch_2_start_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.batch_2_start_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.batch_2_start_time_utc end
 
@@ -1886,8 +1887,7 @@ nse_nsecd_orderentry_nnf_v6_4.end_time.dissect = function(buffer, offset, packet
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.end_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.end_time_utc end
 
@@ -1919,8 +1919,7 @@ nse_nsecd_orderentry_nnf_v6_4.entry_date_time.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.entry_date_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.entry_date_time_utc end
 
@@ -1952,8 +1951,7 @@ nse_nsecd_orderentry_nnf_v6_4.entry_date_time_1.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.entry_date_time_1
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.entry_date_time_1_utc end
 
@@ -2036,8 +2034,7 @@ nse_nsecd_orderentry_nnf_v6_4.expiry_date.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.expiry_date
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.expiry_date_utc end
 
@@ -2713,19 +2710,28 @@ nse_nsecd_orderentry_nnf_v6_4.last_modified = {}
 -- Size: Last Modified
 nse_nsecd_orderentry_nnf_v6_4.last_modified.size = 4
 
--- Display: Last Modified
-nse_nsecd_orderentry_nnf_v6_4.last_modified.display = function(value)
-  return "Last Modified: "..value
-end
-
 -- Dissect: Last Modified
 nse_nsecd_orderentry_nnf_v6_4.last_modified.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_orderentry_nnf_v6_4.last_modified.size
   local range = buffer(offset, length)
   local value = range:int()
-  local display = nse_nsecd_orderentry_nnf_v6_4.last_modified.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified
+  if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 4 then
+    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    item:set_text("Last Modified: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  parent:add(field, range, NSTime.new(seconds - nse_nsecd_orderentry_nnf_v6_4.zone_offset, 0))
 
   return offset + length, value
 end
@@ -2736,19 +2742,28 @@ nse_nsecd_orderentry_nnf_v6_4.last_modified_1 = {}
 -- Size: Last Modified 1
 nse_nsecd_orderentry_nnf_v6_4.last_modified_1.size = 4
 
--- Display: Last Modified 1
-nse_nsecd_orderentry_nnf_v6_4.last_modified_1.display = function(value)
-  return "Last Modified 1: "..value
-end
-
 -- Dissect: Last Modified 1
 nse_nsecd_orderentry_nnf_v6_4.last_modified_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_orderentry_nnf_v6_4.last_modified_1.size
   local range = buffer(offset, length)
   local value = range:int()
-  local display = nse_nsecd_orderentry_nnf_v6_4.last_modified_1.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_1, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_1
+  if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_1_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 4 then
+    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    item:set_text("Last Modified 1: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  parent:add(field, range, NSTime.new(seconds - nse_nsecd_orderentry_nnf_v6_4.zone_offset, 0))
 
   return offset + length, value
 end
@@ -2765,8 +2780,7 @@ nse_nsecd_orderentry_nnf_v6_4.last_modified_date_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_date_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_modified_date_time_utc end
 
@@ -2798,8 +2812,7 @@ nse_nsecd_orderentry_nnf_v6_4.last_password_change_date.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_password_change_date
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_password_change_date_utc end
 
@@ -2831,8 +2844,7 @@ nse_nsecd_orderentry_nnf_v6_4.last_update_index_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_index_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_index_time_utc end
 
@@ -2864,8 +2876,7 @@ nse_nsecd_orderentry_nnf_v6_4.last_update_instrument_time.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_instrument_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_instrument_time_utc end
 
@@ -2897,8 +2908,7 @@ nse_nsecd_orderentry_nnf_v6_4.last_update_participant_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_participant_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_participant_time_utc end
 
@@ -2924,19 +2934,28 @@ nse_nsecd_orderentry_nnf_v6_4.last_update_portfolio_t_ime = {}
 -- Size: Last Update Portfolio T Ime
 nse_nsecd_orderentry_nnf_v6_4.last_update_portfolio_t_ime.size = 4
 
--- Display: Last Update Portfolio T Ime
-nse_nsecd_orderentry_nnf_v6_4.last_update_portfolio_t_ime.display = function(value)
-  return "Last Update Portfolio T Ime: "..value
-end
-
 -- Dissect: Last Update Portfolio T Ime
 nse_nsecd_orderentry_nnf_v6_4.last_update_portfolio_t_ime.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_orderentry_nnf_v6_4.last_update_portfolio_t_ime.size
   local range = buffer(offset, length)
   local value = range:int()
-  local display = nse_nsecd_orderentry_nnf_v6_4.last_update_portfolio_t_ime.display(value, buffer, offset, packet, parent)
 
-  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_portfolio_t_ime, range, value, display)
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_portfolio_t_ime
+  if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_portfolio_t_ime_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 4 then
+    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    item:set_text("Last Update Portfolio T Ime: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  parent:add(field, range, NSTime.new(seconds - nse_nsecd_orderentry_nnf_v6_4.zone_offset, 0))
 
   return offset + length, value
 end
@@ -2953,8 +2972,7 @@ nse_nsecd_orderentry_nnf_v6_4.last_update_security_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_security_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.last_update_security_time_utc end
 
@@ -2986,13 +3004,12 @@ nse_nsecd_orderentry_nnf_v6_4.log_time.dissect = function(buffer, offset, packet
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.log_time
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.log_time_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Log Time: No Value")
     return offset + length, value
@@ -4315,8 +4332,7 @@ nse_nsecd_orderentry_nnf_v6_4.report_date.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.report_date
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.report_date_utc end
 
@@ -5527,20 +5543,19 @@ nse_nsecd_orderentry_nnf_v6_4.time_stamp_1.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.time_stamp_1
   if nse_nsecd_orderentry_nnf_v6_4.timestamp_format == 3 then field = omi_nse_nsecd_orderentry_nnf_v6_4.fields.time_stamp_1_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp 1: No Value")
     return offset + length, value
   end
 
   if value == UInt64(0x30303030, 0x30303030) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp 1: Zero Digits")
     return offset + length, value

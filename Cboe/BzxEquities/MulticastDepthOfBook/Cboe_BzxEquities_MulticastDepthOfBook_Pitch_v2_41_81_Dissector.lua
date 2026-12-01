@@ -400,8 +400,7 @@ cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.epoch_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.fields.epoch_time
   if cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.timestamp_format == 3 then field = omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.fields.epoch_time_utc end
 
@@ -651,8 +650,7 @@ cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.midnight_reference.current 
 
 -- Generated: Midnight Reference
 cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.midnight_reference.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.fields.midnight_reference
   if cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.timestamp_format == 3 then field = omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.fields.midnight_reference_utc end
   local midnight_reference = parent:add(field, range, NSTime.new(value, 0))
@@ -665,8 +663,7 @@ cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.midnight_reference.dissect 
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.fields.midnight_reference
   if cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.timestamp_format == 3 then field = omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_81.fields.midnight_reference_utc end
 

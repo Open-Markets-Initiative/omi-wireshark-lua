@@ -1402,12 +1402,17 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code_type =
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code_type.size = 4
 
 -- Display: Instrument Identification Code Type
-lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code_type.labels = {
-  ["ISIN"] = "Instrument Identification Code Type: International Securities Identification Number (ISIN)",
-}
-
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code_type.display = function(value)
-  return lseg_lse_mifid2posttraderecovery_gtp_v27_3.instrument_identification_code_type.labels[value] or "Instrument Identification Code Type: Unknown("..value..")"
+  if value == "ISIN" then
+    return "Instrument Identification Code Type: International Securities Identification Number (ISIN)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Instrument Identification Code Type: No Value"
+  end
+
+  return "Instrument Identification Code Type: Unknown("..value..")"
 end
 
 -- Dissect: Instrument Identification Code Type
@@ -1581,8 +1586,7 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.last_trade_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_trade_time
   if lseg_lse_mifid2posttraderecovery_gtp_v27_3.timestamp_format == 3 then field = omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.last_trade_time_utc end
 
@@ -1745,12 +1749,17 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_closing_price_flag = {}
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_closing_price_flag.size = 4
 
 -- Display: Market Closing Price Flag
-lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_closing_price_flag.labels = {
-  ["CLSE"] = "Market Closing Price Flag: Market Closing Price (CLSE)",
-}
-
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_closing_price_flag.display = function(value)
-  return lseg_lse_mifid2posttraderecovery_gtp_v27_3.market_closing_price_flag.labels[value] or "Market Closing Price Flag: Unknown("..value..")"
+  if value == "CLSE" then
+    return "Market Closing Price Flag: Market Closing Price (CLSE)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Market Closing Price Flag: No Value"
+  end
+
+  return "Market Closing Price Flag: Unknown("..value..")"
 end
 
 -- Dissect: Market Closing Price Flag
@@ -2695,13 +2704,20 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_notation = {}
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_notation.size = 4
 
 -- Display: Price Notation
-lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_notation.labels = {
-  ["MONE"] = "Price Notation: Monetary Value (MONE)",
-  ["PERC"] = "Price Notation: Percentage (PERC)",
-}
-
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_notation.display = function(value)
-  return lseg_lse_mifid2posttraderecovery_gtp_v27_3.price_notation.labels[value] or "Price Notation: Unknown("..value..")"
+  if value == "MONE" then
+    return "Price Notation: Monetary Value (MONE)"
+  end
+  if value == "PERC" then
+    return "Price Notation: Percentage (PERC)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Price Notation: No Value"
+  end
+
+  return "Price Notation: Unknown("..value..")"
 end
 
 -- Dissect: Price Notation
@@ -2723,12 +2739,17 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_algo_trade = {}
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_algo_trade.size = 4
 
 -- Display: Pt Algo Trade
-lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_algo_trade.labels = {
-  ["ALGO"] = "Pt Algo Trade: Algorithmic Trade (ALGO)",
-}
-
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_algo_trade.display = function(value)
-  return lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_algo_trade.labels[value] or "Pt Algo Trade: Unknown("..value..")"
+  if value == "ALGO" then
+    return "Pt Algo Trade: Algorithmic Trade (ALGO)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pt Algo Trade: No Value"
+  end
+
+  return "Pt Algo Trade: Unknown("..value..")"
 end
 
 -- Dissect: Pt Algo Trade
@@ -2750,12 +2771,17 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_amendment_flag = {}
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_amendment_flag.size = 4
 
 -- Display: Pt Amendment Flag
-lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_amendment_flag.labels = {
-  ["AMND"] = "Pt Amendment Flag: Trade Amendment (AMND)",
-}
-
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_amendment_flag.display = function(value)
-  return lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_amendment_flag.labels[value] or "Pt Amendment Flag: Unknown("..value..")"
+  if value == "AMND" then
+    return "Pt Amendment Flag: Trade Amendment (AMND)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pt Amendment Flag: No Value"
+  end
+
+  return "Pt Amendment Flag: Unknown("..value..")"
 end
 
 -- Dissect: Pt Amendment Flag
@@ -2777,12 +2803,17 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_cancellation_flag = {}
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_cancellation_flag.size = 4
 
 -- Display: Pt Cancellation Flag
-lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_cancellation_flag.labels = {
-  ["CANC"] = "Pt Cancellation Flag: Trade Cancellation (CANC)",
-}
-
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_cancellation_flag.display = function(value)
-  return lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_cancellation_flag.labels[value] or "Pt Cancellation Flag: Unknown("..value..")"
+  if value == "CANC" then
+    return "Pt Cancellation Flag: Trade Cancellation (CANC)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pt Cancellation Flag: No Value"
+  end
+
+  return "Pt Cancellation Flag: Unknown("..value..")"
 end
 
 -- Dissect: Pt Cancellation Flag
@@ -2804,12 +2835,17 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_ref_price_waiver_flag = {}
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_ref_price_waiver_flag.size = 4
 
 -- Display: Pt Ref Price Waiver Flag
-lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_ref_price_waiver_flag.labels = {
-  ["RFPT"] = "Pt Ref Price Waiver Flag: Reference Price Trade (RFPT)",
-}
-
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_ref_price_waiver_flag.display = function(value)
-  return lseg_lse_mifid2posttraderecovery_gtp_v27_3.pt_ref_price_waiver_flag.labels[value] or "Pt Ref Price Waiver Flag: Unknown("..value..")"
+  if value == "RFPT" then
+    return "Pt Ref Price Waiver Flag: Reference Price Trade (RFPT)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pt Ref Price Waiver Flag: No Value"
+  end
+
+  return "Pt Ref Price Waiver Flag: Unknown("..value..")"
 end
 
 -- Dissect: Pt Ref Price Waiver Flag
@@ -3804,8 +3840,7 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.timestamp.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.timestamp
   if lseg_lse_mifid2posttraderecovery_gtp_v27_3.timestamp_format == 3 then field = omi_lseg_lse_mifid2posttraderecovery_gtp_v27_3.fields.timestamp_utc end
 
@@ -4384,16 +4419,29 @@ lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_of_execution = {}
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_of_execution.size = 4
 
 -- Display: Venue Of Execution
-lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_of_execution.labels = {
-  ["XLON"] = "Venue Of Execution: On Exchange Lse Rm (XLON)",
-  ["XLOM"] = "Venue Of Execution: On Exchange Non Aim Mft (XLOM)",
-  ["AIMX"] = "Venue Of Execution: On Exchange Aim Mft (AIMX)",
-  ["XPVT"] = "Venue Of Execution: On Exchange Private Security Market (XPVT)",
-  ["XLOX"] = "Venue Of Execution: On Exchange Mid Priced Executions (XLOX)",
-}
-
 lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_of_execution.display = function(value)
-  return lseg_lse_mifid2posttraderecovery_gtp_v27_3.venue_of_execution.labels[value] or "Venue Of Execution: Unknown("..value..")"
+  if value == "XLON" then
+    return "Venue Of Execution: On Exchange Lse Rm (XLON)"
+  end
+  if value == "XLOM" then
+    return "Venue Of Execution: On Exchange Non Aim Mft (XLOM)"
+  end
+  if value == "AIMX" then
+    return "Venue Of Execution: On Exchange Aim Mft (AIMX)"
+  end
+  if value == "XPVT" then
+    return "Venue Of Execution: On Exchange Private Security Market (XPVT)"
+  end
+  if value == "XLOX" then
+    return "Venue Of Execution: On Exchange Mid Priced Executions (XLOX)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Venue Of Execution: No Value"
+  end
+
+  return "Venue Of Execution: Unknown("..value..")"
 end
 
 -- Dissect: Venue Of Execution

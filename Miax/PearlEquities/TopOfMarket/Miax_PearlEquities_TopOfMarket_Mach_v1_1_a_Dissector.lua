@@ -20,7 +20,7 @@ omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.bid_price = ProtoField.new
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.bid_size = ProtoField.new("Bid Size", "miax.pearlequities.topofmarket.mach.v1.1.a.bidsize", ftypes.UINT16, nil, nil, nil, "Aggregate size in shares at the displayed bid price.")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.closing_time = ProtoField.new("Closing Time", "miax.pearlequities.topofmarket.mach.v1.1.a.closingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 16:00:00")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.correction_number = ProtoField.new("Correction Number", "miax.pearlequities.topofmarket.mach.v1.1.a.correctionnumber", ftypes.UINT8, nil, nil, nil, "Trade correction number. Set to zero for new trades. Increments by 1 for each subsequent correction.")
-omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.flags = ProtoField.new("Flags", "miax.pearlequities.topofmarket.mach.v1.1.a.flags", ftypes.STRING)
+omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.flags = ProtoField.new("Flags", "miax.pearlequities.topofmarket.mach.v1.1.a.flags", ftypes.STRING, nil, nil, nil, "Last Sale trade flags. Bit 0 indicates SIP reportability; bits 1-7 are undefined.")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.lot_size = ProtoField.new("Lot Size", "miax.pearlequities.topofmarket.mach.v1.1.a.lotsize", ftypes.UINT16, nil, nil, nil, "Round Lot size in shares.")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.mach_packet_length = ProtoField.new("Mach Packet Length", "miax.pearlequities.topofmarket.mach.v1.1.a.machpacketlength", ftypes.UINT16, nil, nil, nil, "Length of the packet. This includes the header and application data")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.mach_packet_type = ProtoField.new("Mach Packet Type", "miax.pearlequities.topofmarket.mach.v1.1.a.machpackettype", ftypes.UINT8, nil, nil, nil, "Mach protocol packet type")
@@ -32,7 +32,9 @@ omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.offer_size = ProtoField.ne
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.opening_time = ProtoField.new("Opening Time", "miax.pearlequities.topofmarket.mach.v1.1.a.openingtime", ftypes.STRING, nil, nil, nil, "Expressed in HH:MM:SS format. Eg: 09:30:00")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.price = ProtoField.new("Price", "miax.pearlequities.topofmarket.mach.v1.1.a.price", ftypes.DOUBLE, nil, nil, nil, "Execution price.")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.primary_market_code = ProtoField.new("Primary Market Code", "miax.pearlequities.topofmarket.mach.v1.1.a.primarymarketcode", ftypes.STRING, nil, nil, nil, "Primary Market Code Enum")
+omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.reportable_to_sip = ProtoField.new("Reportable To Sip", "miax.pearlequities.topofmarket.mach.v1.1.a.reportabletosip", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "0 - Not reportable to the SIP; 1 - Reportable to the SIP.")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.reserved_1 = ProtoField.new("Reserved 1", "miax.pearlequities.topofmarket.mach.v1.1.a.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
+omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.reserved_7 = ProtoField.new("Reserved 7", "miax.pearlequities.topofmarket.mach.v1.1.a.reserved7", ftypes.UINT8, nil, base.DEC, 0xFE, "Undefined.")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.second_reserved_1 = ProtoField.new("Second Reserved 1", "miax.pearlequities.topofmarket.mach.v1.1.a.secondreserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.seconds_utc = ProtoField.new("Seconds", "miax.pearlequities.topofmarket.mach.v1.1.a.seconds.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
 omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.seconds = ProtoField.new("Seconds", "miax.pearlequities.topofmarket.mach.v1.1.a.seconds", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Seconds part of the time that applies to all messages that gets disseminated until this message gets sent again.")
@@ -286,29 +288,6 @@ miax_pearlequities_topofmarket_mach_v1_1_a.correction_number.dissect = function(
   local display = miax_pearlequities_topofmarket_mach_v1_1_a.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.correction_number, range, value, display)
-
-  return offset + length, value
-end
-
--- Flags
-miax_pearlequities_topofmarket_mach_v1_1_a.flags = {}
-
--- Size: Flags
-miax_pearlequities_topofmarket_mach_v1_1_a.flags.size = 0
-
--- Display: Flags
-miax_pearlequities_topofmarket_mach_v1_1_a.flags.display = function(value)
-  return "Flags: "..value
-end
-
--- Dissect: Flags
-miax_pearlequities_topofmarket_mach_v1_1_a.flags.dissect = function(buffer, offset, packet, parent)
-  local length = miax_pearlequities_topofmarket_mach_v1_1_a.flags.size
-  local range = buffer(offset, length)
-  local value = range:string()
-  local display = miax_pearlequities_topofmarket_mach_v1_1_a.flags.display(value, buffer, offset, packet, parent)
-
-  parent:add(omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.flags, range, value, display)
 
   return offset + length, value
 end
@@ -681,8 +660,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.seconds.current = nil
 
 -- Generated: Seconds
 miax_pearlequities_topofmarket_mach_v1_1_a.seconds.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.seconds
   if miax_pearlequities_topofmarket_mach_v1_1_a.timestamp_format == 3 then field = omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.seconds_utc end
   local seconds = parent:add(field, range, NSTime.new(value, 0))
@@ -695,8 +673,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.seconds.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.seconds
   if miax_pearlequities_topofmarket_mach_v1_1_a.timestamp_format == 3 then field = omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.seconds_utc end
 
@@ -1121,6 +1098,49 @@ miax_pearlequities_topofmarket_mach_v1_1_a.trade_cancel_message.dissect = functi
   end
 end
 
+-- Flags
+miax_pearlequities_topofmarket_mach_v1_1_a.flags = {}
+
+-- Size: Flags
+miax_pearlequities_topofmarket_mach_v1_1_a.flags.size = 1
+
+-- Display: Flags
+miax_pearlequities_topofmarket_mach_v1_1_a.flags.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Reportable To Sip flag set?
+  if bit.band(value, 0x01) ~= 0 then
+    flags[#flags + 1] = "Reportable To Sip"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Flags
+miax_pearlequities_topofmarket_mach_v1_1_a.flags.bits = function(range, value, packet, parent)
+
+  -- Reportable To Sip: 1 Bit
+  parent:add(omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.reportable_to_sip, range, value)
+
+  -- Reserved 7: 7 Bit
+  parent:add(omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.reserved_7, range, value)
+end
+
+-- Dissect: Flags
+miax_pearlequities_topofmarket_mach_v1_1_a.flags.dissect = function(buffer, offset, packet, parent)
+  local size = miax_pearlequities_topofmarket_mach_v1_1_a.flags.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = miax_pearlequities_topofmarket_mach_v1_1_a.flags.display(range, value, packet, parent)
+  local element = parent:add(omi_miax_pearlequities_topofmarket_mach_v1_1_a.fields.flags, range, display)
+
+  if show.structs then
+    miax_pearlequities_topofmarket_mach_v1_1_a.flags.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
 -- Last Sale Message
 miax_pearlequities_topofmarket_mach_v1_1_a.last_sale_message = {}
 
@@ -1161,7 +1181,7 @@ miax_pearlequities_topofmarket_mach_v1_1_a.last_sale_message.fields = function(b
   -- Size: BinaryU
   index, size = miax_pearlequities_topofmarket_mach_v1_1_a.size.dissect(buffer, index, packet, parent)
 
-  -- Flags: 0 Byte Ascii String
+  -- Flags: Struct of 2 fields
   index, flags = miax_pearlequities_topofmarket_mach_v1_1_a.flags.dissect(buffer, index, packet, parent)
 
   return index

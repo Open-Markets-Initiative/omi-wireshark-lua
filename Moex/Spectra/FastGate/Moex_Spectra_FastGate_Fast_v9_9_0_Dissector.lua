@@ -586,6 +586,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -1556,12 +1582,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.md_entry_px_sent_optional = {}
 
 -- Display: MD Entry Px (Sent)
-moex_spectra_fastgate_fast_v9_9_0.md_entry_px_sent_optional.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.md_entry_px_sent_optional.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Entry Px: No Value"
   end
 
-  return "MD Entry Px: "..value
+  return "MD Entry Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Entry Px (Sent)
@@ -1585,7 +1611,7 @@ moex_spectra_fastgate_fast_v9_9_0.md_entry_px_sent_optional.dissect = function(b
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.md_entry_px_sent_optional.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.md_entry_px_sent_optional.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.md_entry_px_double, range, 0/0, display)
@@ -1809,12 +1835,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.last_px = {}
 
 -- Display: Last Px
-moex_spectra_fastgate_fast_v9_9_0.last_px.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.last_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Last Px: No Value"
   end
 
-  return "Last Px: "..value
+  return "Last Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Last Px
@@ -1838,7 +1864,7 @@ moex_spectra_fastgate_fast_v9_9_0.last_px.dissect = function(buffer, offset, pac
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.last_px.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.last_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.last_px, range, 0/0, display)
@@ -2052,12 +2078,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.index_cross_rate = {}
 
 -- Display: Index Cross Rate
-moex_spectra_fastgate_fast_v9_9_0.index_cross_rate.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.index_cross_rate.display = function(value, mantissa, exponent)
   if value == nil then
     return "Index Cross Rate: No Value"
   end
 
-  return "Index Cross Rate: "..value
+  return "Index Cross Rate: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Index Cross Rate
@@ -2081,7 +2107,7 @@ moex_spectra_fastgate_fast_v9_9_0.index_cross_rate.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.index_cross_rate.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.index_cross_rate.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.index_cross_rate, range, 0/0, display)
@@ -2339,12 +2365,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.strike_price = {}
 
 -- Display: Strike Price
-moex_spectra_fastgate_fast_v9_9_0.strike_price.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.strike_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Strike Price: No Value"
   end
 
-  return "Strike Price: "..value
+  return "Strike Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Strike Price
@@ -2368,7 +2394,7 @@ moex_spectra_fastgate_fast_v9_9_0.strike_price.dissect = function(buffer, offset
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.strike_price.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.strike_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.strike_price, range, 0/0, display)
@@ -2384,12 +2410,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.contract_multiplier = {}
 
 -- Display: Contract Multiplier
-moex_spectra_fastgate_fast_v9_9_0.contract_multiplier.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.contract_multiplier.display = function(value, mantissa, exponent)
   if value == nil then
     return "Contract Multiplier: No Value"
   end
 
-  return "Contract Multiplier: "..value
+  return "Contract Multiplier: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Contract Multiplier
@@ -2413,7 +2439,7 @@ moex_spectra_fastgate_fast_v9_9_0.contract_multiplier.dissect = function(buffer,
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.contract_multiplier.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.contract_multiplier.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.contract_multiplier, range, 0/0, display)
@@ -2667,12 +2693,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.volatility = {}
 
 -- Display: Volatility
-moex_spectra_fastgate_fast_v9_9_0.volatility.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.volatility.display = function(value, mantissa, exponent)
   if value == nil then
     return "Volatility: No Value"
   end
 
-  return "Volatility: "..value
+  return "Volatility: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Volatility
@@ -2696,7 +2722,7 @@ moex_spectra_fastgate_fast_v9_9_0.volatility.dissect = function(buffer, offset, 
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.volatility.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.volatility.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.volatility, range, 0/0, display)
@@ -2888,12 +2914,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.high_limit_px = {}
 
 -- Display: High Limit Px
-moex_spectra_fastgate_fast_v9_9_0.high_limit_px.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.high_limit_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "High Limit Px: No Value"
   end
 
-  return "High Limit Px: "..value
+  return "High Limit Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: High Limit Px
@@ -2917,7 +2943,7 @@ moex_spectra_fastgate_fast_v9_9_0.high_limit_px.dissect = function(buffer, offse
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.high_limit_px.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.high_limit_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.high_limit_px, range, 0/0, display)
@@ -2933,12 +2959,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.low_limit_px = {}
 
 -- Display: Low Limit Px
-moex_spectra_fastgate_fast_v9_9_0.low_limit_px.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.low_limit_px.display = function(value, mantissa, exponent)
   if value == nil then
     return "Low Limit Px: No Value"
   end
 
-  return "Low Limit Px: "..value
+  return "Low Limit Px: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Low Limit Px
@@ -2962,7 +2988,7 @@ moex_spectra_fastgate_fast_v9_9_0.low_limit_px.dissect = function(buffer, offset
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.low_limit_px.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.low_limit_px.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.low_limit_px, range, 0/0, display)
@@ -2978,12 +3004,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.min_price_increment = {}
 
 -- Display: Min Price Increment
-moex_spectra_fastgate_fast_v9_9_0.min_price_increment.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.min_price_increment.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment: No Value"
   end
 
-  return "Min Price Increment: "..value
+  return "Min Price Increment: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment
@@ -3007,7 +3033,7 @@ moex_spectra_fastgate_fast_v9_9_0.min_price_increment.dissect = function(buffer,
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.min_price_increment.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.min_price_increment.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.min_price_increment, range, 0/0, display)
@@ -3023,12 +3049,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount = {}
 
 -- Display: Min Price Increment Amount
-moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment Amount: No Value"
   end
 
-  return "Min Price Increment Amount: "..value
+  return "Min Price Increment Amount: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment Amount
@@ -3052,7 +3078,7 @@ moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount.dissect = function(
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.min_price_increment_amount, range, 0/0, display)
@@ -3068,12 +3094,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_buy = {}
 
 -- Display: Initial Margin On Buy
-moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_buy.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_buy.display = function(value, mantissa, exponent)
   if value == nil then
     return "Initial Margin On Buy: No Value"
   end
 
-  return "Initial Margin On Buy: "..value
+  return "Initial Margin On Buy: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Initial Margin On Buy
@@ -3097,7 +3123,7 @@ moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_buy.dissect = function(buffe
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_buy.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_buy.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.initial_margin_on_buy, range, 0/0, display)
@@ -3113,12 +3139,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_sell = {}
 
 -- Display: Initial Margin On Sell
-moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_sell.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_sell.display = function(value, mantissa, exponent)
   if value == nil then
     return "Initial Margin On Sell: No Value"
   end
 
-  return "Initial Margin On Sell: "..value
+  return "Initial Margin On Sell: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Initial Margin On Sell
@@ -3142,7 +3168,7 @@ moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_sell.dissect = function(buff
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_sell.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.initial_margin_on_sell.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.initial_margin_on_sell, range, 0/0, display)
@@ -3158,12 +3184,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.initial_margin_syntetic = {}
 
 -- Display: Initial Margin Syntetic
-moex_spectra_fastgate_fast_v9_9_0.initial_margin_syntetic.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.initial_margin_syntetic.display = function(value, mantissa, exponent)
   if value == nil then
     return "Initial Margin Syntetic: No Value"
   end
 
-  return "Initial Margin Syntetic: "..value
+  return "Initial Margin Syntetic: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Initial Margin Syntetic
@@ -3187,7 +3213,7 @@ moex_spectra_fastgate_fast_v9_9_0.initial_margin_syntetic.dissect = function(buf
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.initial_margin_syntetic.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.initial_margin_syntetic.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.initial_margin_syntetic, range, 0/0, display)
@@ -3225,12 +3251,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.theor_price = {}
 
 -- Display: Theor Price
-moex_spectra_fastgate_fast_v9_9_0.theor_price.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.theor_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Theor Price: No Value"
   end
 
-  return "Theor Price: "..value
+  return "Theor Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Theor Price
@@ -3254,7 +3280,7 @@ moex_spectra_fastgate_fast_v9_9_0.theor_price.dissect = function(buffer, offset,
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.theor_price.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.theor_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.theor_price, range, 0/0, display)
@@ -3270,12 +3296,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.theor_price_limit = {}
 
 -- Display: Theor Price Limit
-moex_spectra_fastgate_fast_v9_9_0.theor_price_limit.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.theor_price_limit.display = function(value, mantissa, exponent)
   if value == nil then
     return "Theor Price Limit: No Value"
   end
 
-  return "Theor Price Limit: "..value
+  return "Theor Price Limit: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Theor Price Limit
@@ -3299,7 +3325,7 @@ moex_spectra_fastgate_fast_v9_9_0.theor_price_limit.dissect = function(buffer, o
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.theor_price_limit.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.theor_price_limit.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.theor_price_limit, range, 0/0, display)
@@ -3381,12 +3407,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.leg_ratio_qty = {}
 
 -- Display: Leg Ratio Qty
-moex_spectra_fastgate_fast_v9_9_0.leg_ratio_qty.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.leg_ratio_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Leg Ratio Qty: No Value"
   end
 
-  return "Leg Ratio Qty: "..value
+  return "Leg Ratio Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Leg Ratio Qty
@@ -3410,7 +3436,7 @@ moex_spectra_fastgate_fast_v9_9_0.leg_ratio_qty.dissect = function(buffer, offse
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.leg_ratio_qty.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.leg_ratio_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.leg_ratio_qty, range, 0/0, display)
@@ -3514,12 +3540,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.underlying_qty = {}
 
 -- Display: Underlying Qty
-moex_spectra_fastgate_fast_v9_9_0.underlying_qty.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.underlying_qty.display = function(value, mantissa, exponent)
   if value == nil then
     return "Underlying Qty: No Value"
   end
 
-  return "Underlying Qty: "..value
+  return "Underlying Qty: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Underlying Qty
@@ -3543,7 +3569,7 @@ moex_spectra_fastgate_fast_v9_9_0.underlying_qty.dissect = function(buffer, offs
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.underlying_qty.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.underlying_qty.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.underlying_qty, range, 0/0, display)
@@ -3726,12 +3752,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount_curr = {}
 
 -- Display: Min Price Increment Amount Curr
-moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount_curr.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount_curr.display = function(value, mantissa, exponent)
   if value == nil then
     return "Min Price Increment Amount Curr: No Value"
   end
 
-  return "Min Price Increment Amount Curr: "..value
+  return "Min Price Increment Amount Curr: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Min Price Increment Amount Curr
@@ -3755,7 +3781,7 @@ moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount_curr.dissect = func
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount_curr.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.min_price_increment_amount_curr.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.min_price_increment_amount_curr, range, 0/0, display)
@@ -3771,12 +3797,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.settl_price_open = {}
 
 -- Display: Settl Price Open
-moex_spectra_fastgate_fast_v9_9_0.settl_price_open.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.settl_price_open.display = function(value, mantissa, exponent)
   if value == nil then
     return "Settl Price Open: No Value"
   end
 
-  return "Settl Price Open: "..value
+  return "Settl Price Open: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Settl Price Open
@@ -3800,7 +3826,7 @@ moex_spectra_fastgate_fast_v9_9_0.settl_price_open.dissect = function(buffer, of
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.settl_price_open.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.settl_price_open.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.settl_price_open, range, 0/0, display)
@@ -3838,12 +3864,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.risk_free_rate = {}
 
 -- Display: Risk Free Rate
-moex_spectra_fastgate_fast_v9_9_0.risk_free_rate.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.risk_free_rate.display = function(value, mantissa, exponent)
   if value == nil then
     return "Risk Free Rate: No Value"
   end
 
-  return "Risk Free Rate: "..value
+  return "Risk Free Rate: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Risk Free Rate
@@ -3867,7 +3893,7 @@ moex_spectra_fastgate_fast_v9_9_0.risk_free_rate.dissect = function(buffer, offs
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.risk_free_rate.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.risk_free_rate.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.risk_free_rate, range, 0/0, display)
@@ -3883,12 +3909,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.fixed_spot_discount = {}
 
 -- Display: Fixed Spot Discount
-moex_spectra_fastgate_fast_v9_9_0.fixed_spot_discount.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.fixed_spot_discount.display = function(value, mantissa, exponent)
   if value == nil then
     return "Fixed Spot Discount: No Value"
   end
 
-  return "Fixed Spot Discount: "..value
+  return "Fixed Spot Discount: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Fixed Spot Discount
@@ -3912,7 +3938,7 @@ moex_spectra_fastgate_fast_v9_9_0.fixed_spot_discount.dissect = function(buffer,
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.fixed_spot_discount.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.fixed_spot_discount.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.fixed_spot_discount, range, 0/0, display)
@@ -3928,12 +3954,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.projected_spot_discount = {}
 
 -- Display: Projected Spot Discount
-moex_spectra_fastgate_fast_v9_9_0.projected_spot_discount.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.projected_spot_discount.display = function(value, mantissa, exponent)
   if value == nil then
     return "Projected Spot Discount: No Value"
   end
 
-  return "Projected Spot Discount: "..value
+  return "Projected Spot Discount: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Projected Spot Discount
@@ -3957,7 +3983,7 @@ moex_spectra_fastgate_fast_v9_9_0.projected_spot_discount.dissect = function(buf
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.projected_spot_discount.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.projected_spot_discount.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.projected_spot_discount, range, 0/0, display)
@@ -4061,12 +4087,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_up = {}
 
 -- Display: Interest Rate Risk Up
-moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_up.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_up.display = function(value, mantissa, exponent)
   if value == nil then
     return "Interest Rate Risk Up: No Value"
   end
 
-  return "Interest Rate Risk Up: "..value
+  return "Interest Rate Risk Up: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Interest Rate Risk Up
@@ -4090,7 +4116,7 @@ moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_up.dissect = function(buffe
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_up.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_up.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.interest_rate_risk_up, range, 0/0, display)
@@ -4106,12 +4132,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_down = {}
 
 -- Display: Interest Rate Risk Down
-moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_down.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_down.display = function(value, mantissa, exponent)
   if value == nil then
     return "Interest Rate Risk Down: No Value"
   end
 
-  return "Interest Rate Risk Down: "..value
+  return "Interest Rate Risk Down: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Interest Rate Risk Down
@@ -4135,7 +4161,7 @@ moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_down.dissect = function(buf
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_down.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.interest_rate_risk_down.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.interest_rate_risk_down, range, 0/0, display)
@@ -4151,12 +4177,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.risk_free_rate2 = {}
 
 -- Display: Risk Free Rate2
-moex_spectra_fastgate_fast_v9_9_0.risk_free_rate2.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.risk_free_rate2.display = function(value, mantissa, exponent)
   if value == nil then
     return "Risk Free Rate2: No Value"
   end
 
-  return "Risk Free Rate2: "..value
+  return "Risk Free Rate2: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Risk Free Rate2
@@ -4180,7 +4206,7 @@ moex_spectra_fastgate_fast_v9_9_0.risk_free_rate2.dissect = function(buffer, off
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.risk_free_rate2.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.risk_free_rate2.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.risk_free_rate2, range, 0/0, display)
@@ -4196,12 +4222,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_up = {}
 
 -- Display: Interest Rate2 Risk Up
-moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_up.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_up.display = function(value, mantissa, exponent)
   if value == nil then
     return "Interest Rate2 Risk Up: No Value"
   end
 
-  return "Interest Rate2 Risk Up: "..value
+  return "Interest Rate2 Risk Up: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Interest Rate2 Risk Up
@@ -4225,7 +4251,7 @@ moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_up.dissect = function(buff
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_up.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_up.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.interest_rate2_risk_up, range, 0/0, display)
@@ -4241,12 +4267,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_down = {}
 
 -- Display: Interest Rate2 Risk Down
-moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_down.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_down.display = function(value, mantissa, exponent)
   if value == nil then
     return "Interest Rate2 Risk Down: No Value"
   end
 
-  return "Interest Rate2 Risk Down: "..value
+  return "Interest Rate2 Risk Down: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Interest Rate2 Risk Down
@@ -4270,7 +4296,7 @@ moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_down.dissect = function(bu
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_down.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.interest_rate2_risk_down.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.interest_rate2_risk_down, range, 0/0, display)
@@ -4286,12 +4312,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.settl_price = {}
 
 -- Display: Settl Price
-moex_spectra_fastgate_fast_v9_9_0.settl_price.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.settl_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Settl Price: No Value"
   end
 
-  return "Settl Price: "..value
+  return "Settl Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Settl Price
@@ -4315,7 +4341,7 @@ moex_spectra_fastgate_fast_v9_9_0.settl_price.dissect = function(buffer, offset,
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.settl_price.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.settl_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.settl_price, range, 0/0, display)
@@ -4441,12 +4467,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.high_limit_px_weekend = {}
 
 -- Display: High Limit Px Weekend
-moex_spectra_fastgate_fast_v9_9_0.high_limit_px_weekend.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.high_limit_px_weekend.display = function(value, mantissa, exponent)
   if value == nil then
     return "High Limit Px Weekend: No Value"
   end
 
-  return "High Limit Px Weekend: "..value
+  return "High Limit Px Weekend: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: High Limit Px Weekend
@@ -4470,7 +4496,7 @@ moex_spectra_fastgate_fast_v9_9_0.high_limit_px_weekend.dissect = function(buffe
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.high_limit_px_weekend.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.high_limit_px_weekend.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.high_limit_px_weekend, range, 0/0, display)
@@ -4486,12 +4512,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.low_limit_px_weekend = {}
 
 -- Display: Low Limit Px Weekend
-moex_spectra_fastgate_fast_v9_9_0.low_limit_px_weekend.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.low_limit_px_weekend.display = function(value, mantissa, exponent)
   if value == nil then
     return "Low Limit Px Weekend: No Value"
   end
 
-  return "Low Limit Px Weekend: "..value
+  return "Low Limit Px Weekend: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Low Limit Px Weekend
@@ -4515,7 +4541,7 @@ moex_spectra_fastgate_fast_v9_9_0.low_limit_px_weekend.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.low_limit_px_weekend.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.low_limit_px_weekend.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.low_limit_px_weekend, range, 0/0, display)
@@ -4531,12 +4557,12 @@ end
 moex_spectra_fastgate_fast_v9_9_0.clearing_settl_price = {}
 
 -- Display: Clearing Settl Price
-moex_spectra_fastgate_fast_v9_9_0.clearing_settl_price.display = function(value)
+moex_spectra_fastgate_fast_v9_9_0.clearing_settl_price.display = function(value, mantissa, exponent)
   if value == nil then
     return "Clearing Settl Price: No Value"
   end
 
-  return "Clearing Settl Price: "..value
+  return "Clearing Settl Price: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: Clearing Settl Price
@@ -4560,7 +4586,7 @@ moex_spectra_fastgate_fast_v9_9_0.clearing_settl_price.dissect = function(buffer
 
   local range = buffer(start, offset - start)
 
-  local display = moex_spectra_fastgate_fast_v9_9_0.clearing_settl_price.display(value)
+  local display = moex_spectra_fastgate_fast_v9_9_0.clearing_settl_price.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_moex_spectra_fastgate_fast_v9_9_0.fields.clearing_settl_price, range, 0/0, display)

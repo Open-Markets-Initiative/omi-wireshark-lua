@@ -770,8 +770,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.activity_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.activity_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.activity_time_utc end
 
@@ -1146,8 +1145,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.book_closure_end_date.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.book_closure_end_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.book_closure_end_date_utc end
 
@@ -1179,8 +1177,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.book_closure_start_date.dissect = function(b
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.book_closure_start_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.book_closure_start_date_utc end
 
@@ -1972,8 +1969,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.end_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.end_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.end_time_utc end
 
@@ -2005,8 +2001,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.entry_date_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.entry_date_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.entry_date_time_utc end
 
@@ -2112,8 +2107,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.expiry_date.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.expiry_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.expiry_date_utc end
 
@@ -2145,8 +2139,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.expulsion_date.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.expulsion_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.expulsion_date_utc end
 
@@ -2488,8 +2481,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_log_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_log_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_log_time_utc end
 
@@ -2544,20 +2536,19 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_time_stamp_1.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_time_stamp_1
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_time_stamp_1_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Inner Time Stamp 1: No Value")
     return offset + length, value
   end
 
   if value == UInt64(0x30303030, 0x30303030) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Inner Time Stamp 1: Zero Digits")
     return offset + length, value
@@ -2624,8 +2615,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.inner_timestamp.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_timestamp
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.inner_timestamp_utc end
 
@@ -2727,8 +2717,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.interest_payment_date.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.interest_payment_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.interest_payment_date_utc end
 
@@ -2806,8 +2795,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.issue_maturity_date.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.issue_maturity_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.issue_maturity_date_utc end
 
@@ -2839,8 +2827,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.issue_start_date.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.issue_start_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.issue_start_date_utc end
 
@@ -2918,8 +2905,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_modified.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_modified
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_modified_utc end
 
@@ -2951,8 +2937,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_password_change_date.dissect = function
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_password_change_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_password_change_date_utc end
 
@@ -2984,8 +2969,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_password_change_date_time.dissect = fun
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_password_change_date_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_password_change_date_time_utc end
 
@@ -3017,8 +3001,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_update_participant_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_update_participant_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_update_participant_time_utc end
 
@@ -3050,8 +3033,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.last_update_security_time.dissect = function
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_update_security_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.last_update_security_time_utc end
 
@@ -3083,8 +3065,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.listing_date.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.listing_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.listing_date_utc end
 
@@ -3116,8 +3097,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.local_update_date_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.local_update_date_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.local_update_date_time_utc end
 
@@ -3149,13 +3129,12 @@ nse_nsecm_orderentry_nnfdirect_v6_6.log_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.log_time
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.log_time_utc end
 
   if value == 0 then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Log Time: No Value")
     return offset + length, value
@@ -3543,8 +3522,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.no_delivery_end_date.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.no_delivery_end_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.no_delivery_end_date_utc end
 
@@ -3576,8 +3554,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.no_delivery_start_date.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.no_delivery_start_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.no_delivery_start_date_utc end
 
@@ -4121,8 +4098,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.re_admission_date.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.re_admission_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.re_admission_date_utc end
 
@@ -4177,8 +4153,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.record_date.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.record_date
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.record_date_utc end
 
@@ -5431,20 +5406,19 @@ nse_nsecm_orderentry_nnfdirect_v6_6.time_stamp_1.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.time_stamp_1
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.time_stamp_1_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp 1: No Value")
     return offset + length, value
   end
 
   if value == UInt64(0x30303030, 0x30303030) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Time Stamp 1: Zero Digits")
     return offset + length, value
@@ -5534,8 +5508,7 @@ nse_nsecm_orderentry_nnfdirect_v6_6.timestamp.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.timestamp
   if nse_nsecm_orderentry_nnfdirect_v6_6.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_6.fields.timestamp_utc end
 

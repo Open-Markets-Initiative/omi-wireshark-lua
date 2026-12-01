@@ -1235,16 +1235,29 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.emission_allowance_type = {}
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.emission_allowance_type.size = 4
 
 -- Display: Emission Allowance Type
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.emission_allowance_type.labels = {
-  ["EUAE"] = "Emission Allowance Type: European Union Allowance (EUAE)",
-  ["CERE"] = "Emission Allowance Type: Certified Emission Reductions (CERE)",
-  ["ERUE"] = "Emission Allowance Type: Emission Reduction Units (ERUE)",
-  ["EUAA"] = "Emission Allowance Type: European Union Aviation Allowances (EUAA)",
-  ["OTHR"] = "Emission Allowance Type: Other (OTHR)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.emission_allowance_type.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.emission_allowance_type.labels[value] or "Emission Allowance Type: Unknown("..value..")"
+  if value == "EUAE" then
+    return "Emission Allowance Type: European Union Allowance (EUAE)"
+  end
+  if value == "CERE" then
+    return "Emission Allowance Type: Certified Emission Reductions (CERE)"
+  end
+  if value == "ERUE" then
+    return "Emission Allowance Type: Emission Reduction Units (ERUE)"
+  end
+  if value == "EUAA" then
+    return "Emission Allowance Type: European Union Aviation Allowances (EUAA)"
+  end
+  if value == "OTHR" then
+    return "Emission Allowance Type: Other (OTHR)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Emission Allowance Type: No Value"
+  end
+
+  return "Emission Allowance Type: Unknown("..value..")"
 end
 
 -- Dissect: Emission Allowance Type
@@ -1266,18 +1279,35 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_standard_deferral_flags 
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_standard_deferral_flags.size = 4
 
 -- Display: Esma Standard Deferral Flags
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_standard_deferral_flags.labels = {
-  ["MLF1"] = "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Medium Size Liquid Market (MLF1)",
-  ["MIF2"] = "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Medium Size Illiquid Market (MIF2)",
-  ["LLF3"] = "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Large Size Liquid Market (LLF3)",
-  ["LIF4"] = "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Large Size Illiquid Market (LIF4)",
-  ["VLF5"] = "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Very Large Size Liquid Market (VLF5)",
-  ["VIF5"] = "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Very Large Size Illiquid Market (VIF5)",
-  ["DEFF"] = "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Et Cs Et Ns Sf Ps Emission Allowances (DEFF)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_standard_deferral_flags.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_standard_deferral_flags.labels[value] or "Esma Standard Deferral Flags: Unknown("..value..")"
+  if value == "MLF1" then
+    return "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Medium Size Liquid Market (MLF1)"
+  end
+  if value == "MIF2" then
+    return "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Medium Size Illiquid Market (MIF2)"
+  end
+  if value == "LLF3" then
+    return "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Large Size Liquid Market (LLF3)"
+  end
+  if value == "LIF4" then
+    return "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Large Size Illiquid Market (LIF4)"
+  end
+  if value == "VLF5" then
+    return "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Very Large Size Liquid Market (VLF5)"
+  end
+  if value == "VIF5" then
+    return "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Very Large Size Illiquid Market (VIF5)"
+  end
+  if value == "DEFF" then
+    return "Esma Standard Deferral Flags: Non Immediate Publication Deferral For Et Cs Et Ns Sf Ps Emission Allowances (DEFF)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Esma Standard Deferral Flags: No Value"
+  end
+
+  return "Esma Standard Deferral Flags: Unknown("..value..")"
 end
 
 -- Dissect: Esma Standard Deferral Flags
@@ -1299,15 +1329,26 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_supplementary_deferral_f
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_supplementary_deferral_flags.size = 4
 
 -- Display: Esma Supplementary Deferral Flags
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_supplementary_deferral_flags.labels = {
-  ["OMIS"] = "Esma Supplementary Deferral Flags: Volume Omission For Sovereign Bonds Trade (OMIS)",
-  ["FULO"] = "Esma Supplementary Deferral Flags: Full Details Of Earlier Volume Omission Sovereign Bond Trade (FULO)",
-  ["AGFW"] = "Esma Supplementary Deferral Flags: Four Weeks Aggregation For Sovereign Bonds Trade (AGFW)",
-  ["FULG"] = "Esma Supplementary Deferral Flags: Full Details Of Earlier Aggregated Sovereign Bond Trade (FULG)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_supplementary_deferral_flags.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.esma_supplementary_deferral_flags.labels[value] or "Esma Supplementary Deferral Flags: Unknown("..value..")"
+  if value == "OMIS" then
+    return "Esma Supplementary Deferral Flags: Volume Omission For Sovereign Bonds Trade (OMIS)"
+  end
+  if value == "FULO" then
+    return "Esma Supplementary Deferral Flags: Full Details Of Earlier Volume Omission Sovereign Bond Trade (FULO)"
+  end
+  if value == "AGFW" then
+    return "Esma Supplementary Deferral Flags: Four Weeks Aggregation For Sovereign Bonds Trade (AGFW)"
+  end
+  if value == "FULG" then
+    return "Esma Supplementary Deferral Flags: Full Details Of Earlier Aggregated Sovereign Bond Trade (FULG)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Esma Supplementary Deferral Flags: No Value"
+  end
+
+  return "Esma Supplementary Deferral Flags: Unknown("..value..")"
 end
 
 -- Dissect: Esma Supplementary Deferral Flags
@@ -1378,13 +1419,20 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.exchange_for_physicals_flag =
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.exchange_for_physicals_flag.size = 4
 
 -- Display: Exchange For Physicals Flag
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.exchange_for_physicals_flag.labels = {
-  ["TPAC"] = "Exchange For Physicals Flag: Package Trade Excluding Exchange For Physicals (TPAC)",
-  ["XFPH"] = "Exchange For Physicals Flag: Exchange For Physicals Trade (XFPH)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.exchange_for_physicals_flag.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.exchange_for_physicals_flag.labels[value] or "Exchange For Physicals Flag: Unknown("..value..")"
+  if value == "TPAC" then
+    return "Exchange For Physicals Flag: Package Trade Excluding Exchange For Physicals (TPAC)"
+  end
+  if value == "XFPH" then
+    return "Exchange For Physicals Flag: Exchange For Physicals Trade (XFPH)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Exchange For Physicals Flag: No Value"
+  end
+
+  return "Exchange For Physicals Flag: Unknown("..value..")"
 end
 
 -- Dissect: Exchange For Physicals Flag
@@ -1750,13 +1798,20 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.instrument_identification_cod
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.instrument_identification_code_type.size = 4
 
 -- Display: Instrument Identification Code Type
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.instrument_identification_code_type.labels = {
-  ["UPI"] = "Instrument Identification Code Type: Unique Product Identifier (UPI)",
-  ["ISIN"] = "Instrument Identification Code Type: International Securities Identification Number (ISIN)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.instrument_identification_code_type.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.instrument_identification_code_type.labels[value] or "Instrument Identification Code Type: Unknown("..value..")"
+  if value == "UPI" then
+    return "Instrument Identification Code Type: Unique Product Identifier (UPI)"
+  end
+  if value == "ISIN" then
+    return "Instrument Identification Code Type: International Securities Identification Number (ISIN)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Instrument Identification Code Type: No Value"
+  end
+
+  return "Instrument Identification Code Type: Unknown("..value..")"
 end
 
 -- Dissect: Instrument Identification Code Type
@@ -1869,8 +1924,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.last_trade_time.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.fields.last_trade_time
   if lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.timestamp_format == 3 then field = omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.fields.last_trade_time_utc end
 
@@ -2324,13 +2378,20 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.missing_price_price_condition
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.missing_price_price_conditions.size = 4
 
 -- Display: Missing Price Price Conditions
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.missing_price_price_conditions.labels = {
-  ["PNDG"] = "Missing Price Price Conditions: Price Is Currently Not Available But Pending (PNDG)",
-  ["NOAP"] = "Missing Price Price Conditions: Price Is Not Applicable (NOAP)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.missing_price_price_conditions.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.missing_price_price_conditions.labels[value] or "Missing Price Price Conditions: Unknown("..value..")"
+  if value == "PNDG" then
+    return "Missing Price Price Conditions: Price Is Currently Not Available But Pending (PNDG)"
+  end
+  if value == "NOAP" then
+    return "Missing Price Price Conditions: Price Is Not Applicable (NOAP)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Missing Price Price Conditions: No Value"
+  end
+
+  return "Missing Price Price Conditions: Unknown("..value..")"
 end
 
 -- Dissect: Missing Price Price Conditions
@@ -2694,13 +2755,20 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.nt_liquidity_flag = {}
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.nt_liquidity_flag.size = 4
 
 -- Display: Nt Liquidity Flag
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.nt_liquidity_flag.labels = {
-  ["NLIQ"] = "Nt Liquidity Flag: Negotiated Trade In Liquid Financial Instruments (NLIQ)",
-  ["OILQ"] = "Nt Liquidity Flag: Negotiated Trade In Illiquid Financial Instruments (OILQ)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.nt_liquidity_flag.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.nt_liquidity_flag.labels[value] or "Nt Liquidity Flag: Unknown("..value..")"
+  if value == "NLIQ" then
+    return "Nt Liquidity Flag: Negotiated Trade In Liquid Financial Instruments (NLIQ)"
+  end
+  if value == "OILQ" then
+    return "Nt Liquidity Flag: Negotiated Trade In Illiquid Financial Instruments (OILQ)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Nt Liquidity Flag: No Value"
+  end
+
+  return "Nt Liquidity Flag: Unknown("..value..")"
 end
 
 -- Dissect: Nt Liquidity Flag
@@ -3270,15 +3338,26 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.price_notation = {}
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.price_notation.size = 4
 
 -- Display: Price Notation
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.price_notation.labels = {
-  ["MONE"] = "Price Notation: Monetary Value (MONE)",
-  ["PERC"] = "Price Notation: Percentage (PERC)",
-  ["YIEL"] = "Price Notation: Yield (YIEL)",
-  ["BAPO"] = "Price Notation: Basis Point (BAPO)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.price_notation.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.price_notation.labels[value] or "Price Notation: Unknown("..value..")"
+  if value == "MONE" then
+    return "Price Notation: Monetary Value (MONE)"
+  end
+  if value == "PERC" then
+    return "Price Notation: Percentage (PERC)"
+  end
+  if value == "YIEL" then
+    return "Price Notation: Yield (YIEL)"
+  end
+  if value == "BAPO" then
+    return "Price Notation: Basis Point (BAPO)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Price Notation: No Value"
+  end
+
+  return "Price Notation: Unknown("..value..")"
 end
 
 -- Dissect: Price Notation
@@ -3300,13 +3379,20 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.pt_deferral_reason_flag = {}
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.pt_deferral_reason_flag.size = 4
 
 -- Display: Pt Deferral Reason Flag
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.pt_deferral_reason_flag.labels = {
-  ["SIZE"] = "Pt Deferral Reason Flag: Non Immediate Publication Deferral For Size Specific (SIZE)",
-  ["LRGS"] = "Pt Deferral Reason Flag: Non Immediate Publication Deferral For Large In Scale (LRGS)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.pt_deferral_reason_flag.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.pt_deferral_reason_flag.labels[value] or "Pt Deferral Reason Flag: Unknown("..value..")"
+  if value == "SIZE" then
+    return "Pt Deferral Reason Flag: Non Immediate Publication Deferral For Size Specific (SIZE)"
+  end
+  if value == "LRGS" then
+    return "Pt Deferral Reason Flag: Non Immediate Publication Deferral For Large In Scale (LRGS)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pt Deferral Reason Flag: No Value"
+  end
+
+  return "Pt Deferral Reason Flag: Unknown("..value..")"
 end
 
 -- Dissect: Pt Deferral Reason Flag
@@ -4254,8 +4340,7 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.timestamp.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.fields.timestamp
   if lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.timestamp_format == 3 then field = omi_lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.fields.timestamp_utc end
 
@@ -4617,18 +4702,35 @@ lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.trading_system = {}
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.trading_system.size = 4
 
 -- Display: Trading System
-lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.trading_system.labels = {
-  ["CLOB"] = "Trading System: Central Limit Order Book (CLOB)",
-  ["QDTS"] = "Trading System: Quote Driven Market (QDTS)",
-  ["PATS"] = "Trading System: Periodic Auction (PATS)",
-  ["RFQT"] = "Trading System: Request For Quote (RFQT)",
-  ["VOIC"] = "Trading System: Voice Trading (VOIC)",
-  ["HYBR"] = "Trading System: Hybrid System (HYBR)",
-  ["OTHR"] = "Trading System: Any Other (OTHR)",
-}
-
 lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.trading_system.display = function(value)
-  return lseg_tradeecho_mifid2posttraderecovery_gtp_v27_2_2.trading_system.labels[value] or "Trading System: Unknown("..value..")"
+  if value == "CLOB" then
+    return "Trading System: Central Limit Order Book (CLOB)"
+  end
+  if value == "QDTS" then
+    return "Trading System: Quote Driven Market (QDTS)"
+  end
+  if value == "PATS" then
+    return "Trading System: Periodic Auction (PATS)"
+  end
+  if value == "RFQT" then
+    return "Trading System: Request For Quote (RFQT)"
+  end
+  if value == "VOIC" then
+    return "Trading System: Voice Trading (VOIC)"
+  end
+  if value == "HYBR" then
+    return "Trading System: Hybrid System (HYBR)"
+  end
+  if value == "OTHR" then
+    return "Trading System: Any Other (OTHR)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading System: No Value"
+  end
+
+  return "Trading System: Unknown("..value..")"
 end
 
 -- Dissect: Trading System

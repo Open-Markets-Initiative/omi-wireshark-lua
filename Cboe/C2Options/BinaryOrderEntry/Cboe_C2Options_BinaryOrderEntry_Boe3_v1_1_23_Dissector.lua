@@ -2035,8 +2035,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.expire_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.expire_time
   if cboe_c2options_binaryorderentry_boe3_v1_1_23.timestamp_format == 3 then field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.expire_time_utc end
 
@@ -2245,8 +2244,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.floor_trade_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.floor_trade_time
   if cboe_c2options_binaryorderentry_boe3_v1_1_23.timestamp_format == 3 then field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.floor_trade_time_utc end
 
@@ -3652,8 +3650,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.orig_time.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.orig_time
   if cboe_c2options_binaryorderentry_boe3_v1_1_23.timestamp_format == 3 then field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.orig_time_utc end
 
@@ -4260,8 +4257,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.request_received_time.dissect = fun
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.request_received_time
   if cboe_c2options_binaryorderentry_boe3_v1_1_23.timestamp_format == 3 then field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.request_received_time_utc end
 
@@ -4788,8 +4784,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.send_time.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.send_time
   if cboe_c2options_binaryorderentry_boe3_v1_1_23.timestamp_format == 3 then field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.send_time_utc end
 
@@ -5648,8 +5643,7 @@ cboe_c2options_binaryorderentry_boe3_v1_1_23.transaction_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.transaction_time
   if cboe_c2options_binaryorderentry_boe3_v1_1_23.timestamp_format == 3 then field = omi_cboe_c2options_binaryorderentry_boe3_v1_1_23.fields.transaction_time_utc end
 

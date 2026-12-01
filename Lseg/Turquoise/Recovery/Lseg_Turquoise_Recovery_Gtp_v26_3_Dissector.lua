@@ -1841,8 +1841,7 @@ lseg_turquoise_recovery_gtp_v26_3.last_trade_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_recovery_gtp_v26_3.fields.last_trade_time
   if lseg_turquoise_recovery_gtp_v26_3.timestamp_format == 3 then field = omi_lseg_turquoise_recovery_gtp_v26_3.fields.last_trade_time_utc end
 
@@ -2859,13 +2858,20 @@ lseg_turquoise_recovery_gtp_v26_3.order_book_side = {}
 lseg_turquoise_recovery_gtp_v26_3.order_book_side.size = 4
 
 -- Display: Order Book Side
-lseg_turquoise_recovery_gtp_v26_3.order_book_side.labels = {
-  ["BUYI"] = "Order Book Side: Buy Side (BUYI)",
-  ["SELL"] = "Order Book Side: Sell Side (SELL)",
-}
-
 lseg_turquoise_recovery_gtp_v26_3.order_book_side.display = function(value)
-  return lseg_turquoise_recovery_gtp_v26_3.order_book_side.labels[value] or "Order Book Side: Unknown("..value..")"
+  if value == "BUYI" then
+    return "Order Book Side: Buy Side (BUYI)"
+  end
+  if value == "SELL" then
+    return "Order Book Side: Sell Side (SELL)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Order Book Side: No Value"
+  end
+
+  return "Order Book Side: Unknown("..value..")"
 end
 
 -- Dissect: Order Book Side
@@ -3227,12 +3233,17 @@ lseg_turquoise_recovery_gtp_v26_3.price_notation = {}
 lseg_turquoise_recovery_gtp_v26_3.price_notation.size = 4
 
 -- Display: Price Notation
-lseg_turquoise_recovery_gtp_v26_3.price_notation.labels = {
-  ["MONE"] = "Price Notation: Monetary Value (MONE)",
-}
-
 lseg_turquoise_recovery_gtp_v26_3.price_notation.display = function(value)
-  return lseg_turquoise_recovery_gtp_v26_3.price_notation.labels[value] or "Price Notation: Unknown("..value..")"
+  if value == "MONE" then
+    return "Price Notation: Monetary Value (MONE)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Price Notation: No Value"
+  end
+
+  return "Price Notation: Unknown("..value..")"
 end
 
 -- Dissect: Price Notation
@@ -4508,8 +4519,7 @@ lseg_turquoise_recovery_gtp_v26_3.timestamp.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_recovery_gtp_v26_3.fields.timestamp
   if lseg_turquoise_recovery_gtp_v26_3.timestamp_format == 3 then field = omi_lseg_turquoise_recovery_gtp_v26_3.fields.timestamp_utc end
 
@@ -4879,13 +4889,20 @@ lseg_turquoise_recovery_gtp_v26_3.trading_system = {}
 lseg_turquoise_recovery_gtp_v26_3.trading_system.size = 4
 
 -- Display: Trading System
-lseg_turquoise_recovery_gtp_v26_3.trading_system.labels = {
-  ["CLOB"] = "Trading System: Central Limit Order Book (CLOB)",
-  ["PATS"] = "Trading System: Periodic Auction (PATS)",
-}
-
 lseg_turquoise_recovery_gtp_v26_3.trading_system.display = function(value)
-  return lseg_turquoise_recovery_gtp_v26_3.trading_system.labels[value] or "Trading System: Unknown("..value..")"
+  if value == "CLOB" then
+    return "Trading System: Central Limit Order Book (CLOB)"
+  end
+  if value == "PATS" then
+    return "Trading System: Periodic Auction (PATS)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading System: No Value"
+  end
+
+  return "Trading System: Unknown("..value..")"
 end
 
 -- Dissect: Trading System
@@ -4907,13 +4924,20 @@ lseg_turquoise_recovery_gtp_v26_3.trading_system_phase = {}
 lseg_turquoise_recovery_gtp_v26_3.trading_system_phase.size = 4
 
 -- Display: Trading System Phase
-lseg_turquoise_recovery_gtp_v26_3.trading_system_phase.labels = {
-  ["COTR"] = "Trading System Phase: Continuous Trading (COTR)",
-  ["ODAU"] = "Trading System Phase: On Demand Auction Frequent Batch Auction (ODAU)",
-}
-
 lseg_turquoise_recovery_gtp_v26_3.trading_system_phase.display = function(value)
-  return lseg_turquoise_recovery_gtp_v26_3.trading_system_phase.labels[value] or "Trading System Phase: Unknown("..value..")"
+  if value == "COTR" then
+    return "Trading System Phase: Continuous Trading (COTR)"
+  end
+  if value == "ODAU" then
+    return "Trading System Phase: On Demand Auction Frequent Batch Auction (ODAU)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trading System Phase: No Value"
+  end
+
+  return "Trading System Phase: Unknown("..value..")"
 end
 
 -- Dissect: Trading System Phase
@@ -5011,8 +5035,7 @@ lseg_turquoise_recovery_gtp_v26_3.transaction_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_recovery_gtp_v26_3.fields.transaction_time
   if lseg_turquoise_recovery_gtp_v26_3.timestamp_format == 3 then field = omi_lseg_turquoise_recovery_gtp_v26_3.fields.transaction_time_utc end
 

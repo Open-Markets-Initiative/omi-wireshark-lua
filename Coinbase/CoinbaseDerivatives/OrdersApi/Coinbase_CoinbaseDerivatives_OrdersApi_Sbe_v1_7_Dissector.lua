@@ -1650,8 +1650,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.receive_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.receive_time
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_7.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.receive_time_utc end
 
@@ -1674,8 +1673,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.request_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.request_time
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_7.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.request_time_utc end
 
@@ -1910,8 +1908,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.send_time_epoch_nanos.dissect = 
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.send_time_epoch_nanos
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_7.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.send_time_epoch_nanos_utc end
 
@@ -1957,8 +1954,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.server_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.server_time
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_7.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.server_time_utc end
 
@@ -2145,8 +2141,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.timestamp.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.timestamp
   if coinbase_coinbasederivatives_ordersapi_sbe_v1_7.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.timestamp_utc end
 

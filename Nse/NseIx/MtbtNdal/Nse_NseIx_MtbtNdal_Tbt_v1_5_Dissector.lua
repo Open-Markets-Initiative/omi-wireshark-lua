@@ -407,8 +407,7 @@ nse_nseix_mtbtndal_tbt_v1_5.expiry_date.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = range:le_int()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_mtbtndal_tbt_v1_5.fields.expiry_date
   if nse_nseix_mtbtndal_tbt_v1_5.timestamp_format == 3 then field = omi_nse_nseix_mtbtndal_tbt_v1_5.fields.expiry_date_utc end
 
@@ -1189,8 +1188,7 @@ nse_nseix_mtbtndal_tbt_v1_5.timestamp.dissect = function(buffer, offset, packet,
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_mtbtndal_tbt_v1_5.fields.timestamp
   if nse_nseix_mtbtndal_tbt_v1_5.timestamp_format == 3 then field = omi_nse_nseix_mtbtndal_tbt_v1_5.fields.timestamp_utc end
 

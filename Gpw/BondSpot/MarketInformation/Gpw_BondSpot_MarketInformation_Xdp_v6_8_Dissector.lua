@@ -1051,6 +1051,11 @@ gpw_bondspot_marketinformation_xdp_v6_8.depositary.display = function(value)
     return "Depositary: Not Significant"
   end
 
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Depositary: Not Significant"
+  end
+
   return "Depositary: Unknown("..value..")"
 end
 

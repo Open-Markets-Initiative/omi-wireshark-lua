@@ -2744,13 +2744,12 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_1.market_segment_received_time.dissect 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.market_segment_received_time
   if b3_b3derivatives_binaryentrypoint_sbe_v8_1.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.market_segment_received_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Market Segment Received Time: No Value")
     return offset + length, value
@@ -5715,13 +5714,12 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_1.received_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.received_time
   if b3_b3derivatives_binaryentrypoint_sbe_v8_1.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.received_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Received Time: No Value")
     return offset + length, value
@@ -5834,8 +5832,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_1.request_timestamp.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.request_timestamp
   if b3_b3derivatives_binaryentrypoint_sbe_v8_1.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.request_timestamp_utc end
 
@@ -6323,13 +6320,12 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_1.sending_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.sending_time
   if b3_b3derivatives_binaryentrypoint_sbe_v8_1.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.sending_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Sending Time: No Value")
     return offset + length, value
@@ -7147,8 +7143,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_1.timestamp.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.timestamp
   if b3_b3derivatives_binaryentrypoint_sbe_v8_1.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.timestamp_utc end
 
@@ -7379,8 +7374,7 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_1.transact_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.transact_time
   if b3_b3derivatives_binaryentrypoint_sbe_v8_1.timestamp_format == 3 then field = omi_b3_b3derivatives_binaryentrypoint_sbe_v8_1.fields.transact_time_utc end
 

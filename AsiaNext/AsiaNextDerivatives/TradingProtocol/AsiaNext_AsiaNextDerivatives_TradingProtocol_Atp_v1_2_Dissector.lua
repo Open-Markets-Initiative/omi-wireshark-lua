@@ -1417,8 +1417,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.timestamp
   if asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp_format == 3 then field = omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.timestamp_utc end
 

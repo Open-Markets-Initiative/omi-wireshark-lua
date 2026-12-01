@@ -363,8 +363,7 @@ cboe_bzxequities_summarydepth_csdp_v1_0_10.last_update_timestamp.dissect = funct
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_bzxequities_summarydepth_csdp_v1_0_10.fields.last_update_timestamp
   if cboe_bzxequities_summarydepth_csdp_v1_0_10.timestamp_format == 3 then field = omi_cboe_bzxequities_summarydepth_csdp_v1_0_10.fields.last_update_timestamp_utc end
 
@@ -863,8 +862,7 @@ cboe_bzxequities_summarydepth_csdp_v1_0_10.timestamp.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_bzxequities_summarydepth_csdp_v1_0_10.fields.timestamp
   if cboe_bzxequities_summarydepth_csdp_v1_0_10.timestamp_format == 3 then field = omi_cboe_bzxequities_summarydepth_csdp_v1_0_10.fields.timestamp_utc end
 
@@ -887,8 +885,7 @@ cboe_bzxequities_summarydepth_csdp_v1_0_10.transaction_time.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_bzxequities_summarydepth_csdp_v1_0_10.fields.transaction_time
   if cboe_bzxequities_summarydepth_csdp_v1_0_10.timestamp_format == 3 then field = omi_cboe_bzxequities_summarydepth_csdp_v1_0_10.fields.transaction_time_utc end
 

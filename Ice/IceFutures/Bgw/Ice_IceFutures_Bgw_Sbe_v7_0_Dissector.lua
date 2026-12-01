@@ -24,15 +24,15 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.application_version = ProtoField.new("App
 omi_ice_icefutures_bgw_sbe_v7_0.fields.base_num_lots = ProtoField.new("Base Num Lots", "ice.icefutures.bgw.sbe.v7.0.basenumlots", ftypes.INT32, nil, nil, nil, "baseNumLots")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.begin_seq_no = ProtoField.new("Begin Seq No", "ice.icefutures.bgw.sbe.v7.0.beginseqno", ftypes.UINT32, nil, nil, nil, "beginSeqNo")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.bench_mark_price_type = ProtoField.new("Bench Mark Price Type", "ice.icefutures.bgw.sbe.v7.0.benchmarkpricetype", ftypes.UINT8, nil, nil, nil, "benchMarkPriceType")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.benchmark_price = ProtoField.new("Benchmark Price", "ice.icefutures.bgw.sbe.v7.0.benchmarkprice", ftypes.INT64, nil, nil, nil, "benchmarkPrice")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.bid_px = ProtoField.new("Bid Px", "ice.icefutures.bgw.sbe.v7.0.bidpx", ftypes.INT64, nil, nil, nil, "bidPx")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.bid_sz = ProtoField.new("Bid Sz", "ice.icefutures.bgw.sbe.v7.0.bidsz", ftypes.INT64, nil, nil, nil, "bidSz")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.benchmark_price = ProtoField.new("Benchmark Price", "ice.icefutures.bgw.sbe.v7.0.benchmarkprice", ftypes.DOUBLE, nil, nil, nil, "benchmarkPrice")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.bid_px = ProtoField.new("Bid Px", "ice.icefutures.bgw.sbe.v7.0.bidpx", ftypes.DOUBLE, nil, nil, nil, "bidPx")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.bid_sz = ProtoField.new("Bid Sz", "ice.icefutures.bgw.sbe.v7.0.bidsz", ftypes.DOUBLE, nil, nil, nil, "bidSz")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_block_type = ProtoField.new("Block Details Block Type", "ice.icefutures.bgw.sbe.v7.0.blockdetailsblocktype", ftypes.UINT8, nil, nil, nil, "blockDetailsBlockType")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_min_qty = ProtoField.new("Block Details Min Qty", "ice.icefutures.bgw.sbe.v7.0.blockdetailsminqty", ftypes.INT64, nil, nil, nil, "blockDetailsMinQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_min_qty = ProtoField.new("Block Details Min Qty", "ice.icefutures.bgw.sbe.v7.0.blockdetailsminqty", ftypes.DOUBLE, nil, nil, nil, "blockDetailsMinQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_trade_type = ProtoField.new("Block Details Trade Type", "ice.icefutures.bgw.sbe.v7.0.blockdetailstradetype", ftypes.STRING, nil, nil, nil, "blockDetailsTradeType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.block_length = ProtoField.new("Block Length", "ice.icefutures.bgw.sbe.v7.0.blocklength", ftypes.UINT16, nil, nil, nil, "blockLength")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.block_only = ProtoField.new("Block Only", "ice.icefutures.bgw.sbe.v7.0.blockonly", ftypes.UINT8, nil, nil, nil, "blockOnly")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.block_tick_value = ProtoField.new("Block Tick Value", "ice.icefutures.bgw.sbe.v7.0.blocktickvalue", ftypes.INT64, nil, nil, nil, "blockTickValue")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.block_tick_value = ProtoField.new("Block Tick Value", "ice.icefutures.bgw.sbe.v7.0.blocktickvalue", ftypes.DOUBLE, nil, nil, nil, "blockTickValue")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.bypass_mqr = ProtoField.new("Bypass Mqr", "ice.icefutures.bgw.sbe.v7.0.bypassmqr", ftypes.UINT8, nil, nil, nil, "bypassMQR")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.cancel_reason = ProtoField.new("Cancel Reason", "ice.icefutures.bgw.sbe.v7.0.cancelreason", ftypes.UINT8, nil, nil, nil, "cancelReason")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.cfi_code = ProtoField.new("Cfi Code", "ice.icefutures.bgw.sbe.v7.0.cficode", ftypes.STRING, nil, nil, nil, "cfiCode")
@@ -56,7 +56,7 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_type = ProtoField.new("Cross Type",
 omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_type_optional = ProtoField.new("Cross Type Optional", "ice.icefutures.bgw.sbe.v7.0.crosstypeoptional", ftypes.STRING, nil, nil, nil, "crossType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.crossing_order_futures_allowed = ProtoField.new("Crossing Order Futures Allowed", "ice.icefutures.bgw.sbe.v7.0.crossingorderfuturesallowed", ftypes.UINT8, nil, nil, nil, "crossingOrderFuturesAllowed")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.crossing_order_options_allowed = ProtoField.new("Crossing Order Options Allowed", "ice.icefutures.bgw.sbe.v7.0.crossingorderoptionsallowed", ftypes.UINT8, nil, nil, nil, "crossingOrderOptionsAllowed")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.cum_qty = ProtoField.new("Cum Qty", "ice.icefutures.bgw.sbe.v7.0.cumqty", ftypes.INT64, nil, nil, nil, "cumQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.cum_qty = ProtoField.new("Cum Qty", "ice.icefutures.bgw.sbe.v7.0.cumqty", ftypes.DOUBLE, nil, nil, nil, "cumQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.currency = ProtoField.new("Currency", "ice.icefutures.bgw.sbe.v7.0.currency", ftypes.STRING)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.cust_order_handling_inst = ProtoField.new("Cust Order Handling Inst", "ice.icefutures.bgw.sbe.v7.0.custorderhandlinginst", ftypes.STRING, nil, nil, nil, "custOrderHandlingInst")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.customer_account_ref_id = ProtoField.new("Customer Account Ref Id", "ice.icefutures.bgw.sbe.v7.0.customeraccountrefid", ftypes.STRING, nil, nil, nil, "customerAccountRefID")
@@ -108,23 +108,23 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_report_message_no_users_groups = Prot
 omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_request_message_no_users_group = ProtoField.new("I P Request Message No Users Group", "ice.icefutures.bgw.sbe.v7.0.iprequestmessagenousersgroup", ftypes.STRING, nil, nil, nil, "noUsers")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.i_p_request_message_no_users_groups = ProtoField.new("I P Request Message No Users Groups", "ice.icefutures.bgw.sbe.v7.0.iprequestmessagenousersgroups", ftypes.STRING, nil, nil, nil, "noUsers Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.implied_type = ProtoField.new("Implied Type", "ice.icefutures.bgw.sbe.v7.0.impliedtype", ftypes.STRING, nil, nil, nil, "impliedType")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.increment_price = ProtoField.new("Increment Price", "ice.icefutures.bgw.sbe.v7.0.incrementprice", ftypes.INT64, nil, nil, nil, "incrementPrice")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.increment_qty = ProtoField.new("Increment Qty", "ice.icefutures.bgw.sbe.v7.0.incrementqty", ftypes.INT64, nil, nil, nil, "incrementQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.increment_price = ProtoField.new("Increment Price", "ice.icefutures.bgw.sbe.v7.0.incrementprice", ftypes.DOUBLE, nil, nil, nil, "incrementPrice")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.increment_qty = ProtoField.new("Increment Qty", "ice.icefutures.bgw.sbe.v7.0.incrementqty", ftypes.DOUBLE, nil, nil, nil, "incrementQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.initial_margin = ProtoField.new("Initial Margin", "ice.icefutures.bgw.sbe.v7.0.initialmargin", ftypes.INT32, nil, nil, nil, "initialMargin")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.investment_decision = ProtoField.new("Investment Decision", "ice.icefutures.bgw.sbe.v7.0.investmentdecision", ftypes.INT64, nil, nil, nil, "investmentDecision")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_address = ProtoField.new("Ip Address", "ice.icefutures.bgw.sbe.v7.0.ipaddress", ftypes.STRING, nil, nil, nil, "ipAddress")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_session_token = ProtoField.new("Ip Session Token", "ice.icefutures.bgw.sbe.v7.0.ipsessiontoken", ftypes.STRING, nil, nil, nil, "ipSessionToken")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.is_dividend_adjusted = ProtoField.new("Is Dividend Adjusted", "ice.icefutures.bgw.sbe.v7.0.isdividendadjusted", ftypes.UINT8, nil, nil, nil, "isDividendAdjusted")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.last_par_px = ProtoField.new("Last Par Px", "ice.icefutures.bgw.sbe.v7.0.lastparpx", ftypes.INT64, nil, nil, nil, "lastParPx")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.last_px = ProtoField.new("Last Px", "ice.icefutures.bgw.sbe.v7.0.lastpx", ftypes.INT64, nil, nil, nil, "lastPx")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.last_shares = ProtoField.new("Last Shares", "ice.icefutures.bgw.sbe.v7.0.lastshares", ftypes.INT64, nil, nil, nil, "lastShares")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.leaves_qty = ProtoField.new("Leaves Qty", "ice.icefutures.bgw.sbe.v7.0.leavesqty", ftypes.INT64, nil, nil, nil, "leavesQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.last_par_px = ProtoField.new("Last Par Px", "ice.icefutures.bgw.sbe.v7.0.lastparpx", ftypes.DOUBLE, nil, nil, nil, "lastParPx")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.last_px = ProtoField.new("Last Px", "ice.icefutures.bgw.sbe.v7.0.lastpx", ftypes.DOUBLE, nil, nil, nil, "lastPx")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.last_shares = ProtoField.new("Last Shares", "ice.icefutures.bgw.sbe.v7.0.lastshares", ftypes.DOUBLE, nil, nil, nil, "lastShares")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.leaves_qty = ProtoField.new("Leaves Qty", "ice.icefutures.bgw.sbe.v7.0.leavesqty", ftypes.DOUBLE, nil, nil, nil, "leavesQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_deals_suppressed = ProtoField.new("Leg Deals Suppressed", "ice.icefutures.bgw.sbe.v7.0.legdealssuppressed", ftypes.UINT8, nil, nil, nil, "legDealsSuppressed")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_memo_field = ProtoField.new("Leg Memo Field", "ice.icefutures.bgw.sbe.v7.0.legmemofield", ftypes.STRING, nil, nil, nil, "legMemoField")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_opt_attribute = ProtoField.new("Leg Opt Attribute", "ice.icefutures.bgw.sbe.v7.0.legoptattribute", ftypes.INT32, nil, nil, nil, "legOptAttribute")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_option_delta = ProtoField.new("Leg Option Delta", "ice.icefutures.bgw.sbe.v7.0.legoptiondelta", ftypes.INT32, nil, nil, nil, "Required if legSecurityType is FUT or CS")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_price = ProtoField.new("Leg Price", "ice.icefutures.bgw.sbe.v7.0.legprice", ftypes.INT64, nil, nil, nil, "Required if legSecurityType is FUT")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_qty = ProtoField.new("Leg Qty", "ice.icefutures.bgw.sbe.v7.0.legqty", ftypes.INT64, nil, nil, nil, "legQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_price = ProtoField.new("Leg Price", "ice.icefutures.bgw.sbe.v7.0.legprice", ftypes.DOUBLE, nil, nil, nil, "Required if legSecurityType is FUT")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_qty = ProtoField.new("Leg Qty", "ice.icefutures.bgw.sbe.v7.0.legqty", ftypes.DOUBLE, nil, nil, nil, "legQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_price_denominator = ProtoField.new("Leg Ratio Price Denominator", "ice.icefutures.bgw.sbe.v7.0.legratiopricedenominator", ftypes.INT16, nil, nil, nil, "legRatioPriceDenominator")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_price_numerator = ProtoField.new("Leg Ratio Price Numerator", "ice.icefutures.bgw.sbe.v7.0.legratiopricenumerator", ftypes.INT16, nil, nil, nil, "legRatioPriceNumerator")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_qty_denominator = ProtoField.new("Leg Ratio Qty Denominator", "ice.icefutures.bgw.sbe.v7.0.legratioqtydenominator", ftypes.INT16, nil, nil, nil, "legRatioQtyDenominator")
@@ -143,8 +143,8 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.liquidity_indicator = ProtoField.new("Liq
 omi_ice_icefutures_bgw_sbe_v7_0.fields.liquidity_provision = ProtoField.new("Liquidity Provision", "ice.icefutures.bgw.sbe.v7.0.liquidityprovision", ftypes.UINT8, nil, nil, nil, "liquidityProvision")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.list_seq_no = ProtoField.new("List Seq No", "ice.icefutures.bgw.sbe.v7.0.listseqno", ftypes.INT32, nil, nil, nil, "listSeqNo")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size = ProtoField.new("Lot Size", "ice.icefutures.bgw.sbe.v7.0.lotsize", ftypes.INT32, nil, nil, nil, "lotSize")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size_multiplier = ProtoField.new("Lot Size Multiplier", "ice.icefutures.bgw.sbe.v7.0.lotsizemultiplier", ftypes.INT64, nil, nil, nil, "lotSizeMultiplier")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size_multiplier_optional = ProtoField.new("Lot Size Multiplier Optional", "ice.icefutures.bgw.sbe.v7.0.lotsizemultiplieroptional", ftypes.INT64, nil, nil, nil, "lotSizeMultiplier")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size_multiplier = ProtoField.new("Lot Size Multiplier", "ice.icefutures.bgw.sbe.v7.0.lotsizemultiplier", ftypes.DOUBLE, nil, nil, nil, "lotSizeMultiplier")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size_multiplier_optional = ProtoField.new("Lot Size Multiplier Optional", "ice.icefutures.bgw.sbe.v7.0.lotsizemultiplieroptional", ftypes.DOUBLE, nil, nil, nil, "lotSizeMultiplier")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.manual_order_indicator = ProtoField.new("Manual Order Indicator", "ice.icefutures.bgw.sbe.v7.0.manualorderindicator", ftypes.UINT8, nil, nil, nil, "manualOrderIndicator")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.market_transparency_type = ProtoField.new("Market Transparency Type", "ice.icefutures.bgw.sbe.v7.0.markettransparencytype", ftypes.UINT8, nil, nil, nil, "marketTransparencyType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_i_d_optional = ProtoField.new("Market Type I D Optional", "ice.icefutures.bgw.sbe.v7.0.markettypeidoptional", ftypes.INT32, nil, nil, nil, "marketTypeID")
@@ -158,8 +158,8 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_request_message_no_quote_sets_
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quote_request_message_no_quote_sets_groups = ProtoField.new("Mass Quote Request Message No Quote Sets Groups", "ice.icefutures.bgw.sbe.v7.0.massquoterequestmessagenoquotesetsgroups", ftypes.STRING, nil, nil, nil, "noQuoteSets Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quotes_allowed = ProtoField.new("Mass Quotes Allowed", "ice.icefutures.bgw.sbe.v7.0.massquotesallowed", ftypes.UINT8, nil, nil, nil, "massQuotesAllowed")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.maturity_date = ProtoField.new("Maturity Date", "ice.icefutures.bgw.sbe.v7.0.maturitydate", ftypes.UINT16, nil, nil, nil, "maturityDate")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.max_price = ProtoField.new("Max Price", "ice.icefutures.bgw.sbe.v7.0.maxprice", ftypes.INT64, nil, nil, nil, "maxPrice")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.max_show = ProtoField.new("Max Show", "ice.icefutures.bgw.sbe.v7.0.maxshow", ftypes.INT64, nil, nil, nil, "maxShow")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.max_price = ProtoField.new("Max Price", "ice.icefutures.bgw.sbe.v7.0.maxprice", ftypes.DOUBLE, nil, nil, nil, "maxPrice")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.max_show = ProtoField.new("Max Show", "ice.icefutures.bgw.sbe.v7.0.maxshow", ftypes.DOUBLE, nil, nil, nil, "maxShow")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time_utc = ProtoField.new("Me Acceptance Time", "ice.icefutures.bgw.sbe.v7.0.meacceptancetime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "meAcceptanceTime")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time = ProtoField.new("Me Acceptance Time", "ice.icefutures.bgw.sbe.v7.0.meacceptancetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "meAcceptanceTime")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time_optional_utc = ProtoField.new("Me Acceptance Time Optional", "ice.icefutures.bgw.sbe.v7.0.meacceptancetimeoptional.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "meAcceptanceTime")
@@ -169,7 +169,7 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.message_length = ProtoField.new("Message 
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_id = ProtoField.new("Mifid Id", "ice.icefutures.bgw.sbe.v7.0.mifidid", ftypes.INT64, nil, nil, nil, "mifidID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_regulated_market = ProtoField.new("Mifid Regulated Market", "ice.icefutures.bgw.sbe.v7.0.mifidregulatedmarket", ftypes.UINT8, nil, nil, nil, "mifidRegulatedMarket")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_regulated_market_optional = ProtoField.new("Mifid Regulated Market Optional", "ice.icefutures.bgw.sbe.v7.0.mifidregulatedmarketoptional", ftypes.UINT8, nil, nil, nil, "mifidRegulatedMarket")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.min_price = ProtoField.new("Min Price", "ice.icefutures.bgw.sbe.v7.0.minprice", ftypes.INT64, nil, nil, nil, "minPrice")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.min_price = ProtoField.new("Min Price", "ice.icefutures.bgw.sbe.v7.0.minprice", ftypes.DOUBLE, nil, nil, nil, "minPrice")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_legs_group = ProtoField.new("New Order Cross Request Message No Legs Group", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenolegsgroup", ftypes.STRING, nil, nil, nil, "noLegs")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_legs_groups = ProtoField.new("New Order Cross Request Message No Legs Groups", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenolegsgroups", ftypes.STRING, nil, nil, nil, "noLegs Block")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.new_order_cross_request_message_no_sides_group = ProtoField.new("New Order Cross Request Message No Sides Group", "ice.icefutures.bgw.sbe.v7.0.newordercrossrequestmessagenosidesgroup", ftypes.STRING, nil, nil, nil, "noSides")
@@ -185,12 +185,12 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_decimal_price = ProtoField.new("Nu
 omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_decimal_qty = ProtoField.new("Num Of Decimal Qty", "ice.icefutures.bgw.sbe.v7.0.numofdecimalqty", ftypes.INT8, nil, nil, nil, "numOfDecimalQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_decimal_strike_price = ProtoField.new("Num Of Decimal Strike Price", "ice.icefutures.bgw.sbe.v7.0.numofdecimalstrikeprice", ftypes.INT8, nil, nil, nil, "numOfDecimalStrikePrice")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_lots = ProtoField.new("Num Of Lots", "ice.icefutures.bgw.sbe.v7.0.numoflots", ftypes.INT64, nil, nil, nil, "numOfLots")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_price = ProtoField.new("Off Exchange Increment Price", "ice.icefutures.bgw.sbe.v7.0.offexchangeincrementprice", ftypes.INT64, nil, nil, nil, "offExchangeIncrementPrice")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_price_optional = ProtoField.new("Off Exchange Increment Price Optional", "ice.icefutures.bgw.sbe.v7.0.offexchangeincrementpriceoptional", ftypes.INT64, nil, nil, nil, "offExchangeIncrementPrice")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_qty = ProtoField.new("Off Exchange Increment Qty", "ice.icefutures.bgw.sbe.v7.0.offexchangeincrementqty", ftypes.INT64, nil, nil, nil, "offExchangeIncrementQty")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_qty_optional = ProtoField.new("Off Exchange Increment Qty Optional", "ice.icefutures.bgw.sbe.v7.0.offexchangeincrementqtyoptional", ftypes.INT64, nil, nil, nil, "offExchangeIncrementQty")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.offer_px = ProtoField.new("Offer Px", "ice.icefutures.bgw.sbe.v7.0.offerpx", ftypes.INT64, nil, nil, nil, "offerPx")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.offer_sz = ProtoField.new("Offer Sz", "ice.icefutures.bgw.sbe.v7.0.offersz", ftypes.INT64, nil, nil, nil, "offerSz")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_price = ProtoField.new("Off Exchange Increment Price", "ice.icefutures.bgw.sbe.v7.0.offexchangeincrementprice", ftypes.DOUBLE, nil, nil, nil, "offExchangeIncrementPrice")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_price_optional = ProtoField.new("Off Exchange Increment Price Optional", "ice.icefutures.bgw.sbe.v7.0.offexchangeincrementpriceoptional", ftypes.DOUBLE, nil, nil, nil, "offExchangeIncrementPrice")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_qty = ProtoField.new("Off Exchange Increment Qty", "ice.icefutures.bgw.sbe.v7.0.offexchangeincrementqty", ftypes.DOUBLE, nil, nil, nil, "offExchangeIncrementQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_qty_optional = ProtoField.new("Off Exchange Increment Qty Optional", "ice.icefutures.bgw.sbe.v7.0.offexchangeincrementqtyoptional", ftypes.DOUBLE, nil, nil, nil, "offExchangeIncrementQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.offer_px = ProtoField.new("Offer Px", "ice.icefutures.bgw.sbe.v7.0.offerpx", ftypes.DOUBLE, nil, nil, nil, "offerPx")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.offer_sz = ProtoField.new("Offer Sz", "ice.icefutures.bgw.sbe.v7.0.offersz", ftypes.DOUBLE, nil, nil, nil, "offerSz")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_comp_id = ProtoField.new("On Behalf Of Comp Id", "ice.icefutures.bgw.sbe.v7.0.onbehalfofcompid", ftypes.STRING, nil, nil, nil, "onBehalfOfCompId")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_location_i_d_optional = ProtoField.new("On Behalf Of Location I D Optional", "ice.icefutures.bgw.sbe.v7.0.onbehalfoflocationidoptional", ftypes.STRING, nil, nil, nil, "onBehalfOfLocationID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_location_id = ProtoField.new("On Behalf Of Location Id", "ice.icefutures.bgw.sbe.v7.0.onbehalfoflocationid", ftypes.STRING, nil, nil, nil, "onBehalfOfLocationID")
@@ -201,8 +201,8 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.ord_type = ProtoField.new("Ord Type", "ic
 omi_ice_icefutures_bgw_sbe_v7_0.fields.ord_type_optional = ProtoField.new("Ord Type Optional", "ice.icefutures.bgw.sbe.v7.0.ordtypeoptional", ftypes.UINT8, nil, nil, nil, "ordType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.order_id = ProtoField.new("Order Id", "ice.icefutures.bgw.sbe.v7.0.orderid", ftypes.INT64, nil, nil, nil, "orderID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.order_modification_flags = ProtoField.new("Order Modification Flags", "ice.icefutures.bgw.sbe.v7.0.ordermodificationflags", ftypes.STRING, nil, nil, nil, "OrderFlags bit set")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.order_qty = ProtoField.new("Order Qty", "ice.icefutures.bgw.sbe.v7.0.orderqty", ftypes.INT64, nil, nil, nil, "orderQty")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.order_qty_optional = ProtoField.new("Order Qty Optional", "ice.icefutures.bgw.sbe.v7.0.orderqtyoptional", ftypes.INT64, nil, nil, nil, "orderQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.order_qty = ProtoField.new("Order Qty", "ice.icefutures.bgw.sbe.v7.0.orderqty", ftypes.DOUBLE, nil, nil, nil, "orderQty")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.order_qty_optional = ProtoField.new("Order Qty Optional", "ice.icefutures.bgw.sbe.v7.0.orderqtyoptional", ftypes.DOUBLE, nil, nil, nil, "orderQty")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.order_state = ProtoField.new("Order State", "ice.icefutures.bgw.sbe.v7.0.orderstate", ftypes.UINT8, nil, nil, nil, "orderState")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.order_status = ProtoField.new("Order Status", "ice.icefutures.bgw.sbe.v7.0.orderstatus", ftypes.UINT8, nil, nil, nil, "orderStatus")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_i_d_optional = ProtoField.new("Orig Cl Ord I D Optional", "ice.icefutures.bgw.sbe.v7.0.origclordidoptional", ftypes.INT64, nil, nil, nil, "origClOrdID")
@@ -219,11 +219,11 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.port = ProtoField.new("Port", "ice.icefut
 omi_ice_icefutures_bgw_sbe_v7_0.fields.position_effect = ProtoField.new("Position Effect", "ice.icefutures.bgw.sbe.v7.0.positioneffect", ftypes.STRING, nil, nil, nil, "positionEffect")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.poss_dupe = ProtoField.new("Poss Dupe", "ice.icefutures.bgw.sbe.v7.0.possdupe", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "possDupe")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.poss_resend = ProtoField.new("Poss Resend", "ice.icefutures.bgw.sbe.v7.0.possresend", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "possResend")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.price = ProtoField.new("Price", "ice.icefutures.bgw.sbe.v7.0.price", ftypes.INT64)
+omi_ice_icefutures_bgw_sbe_v7_0.fields.price = ProtoField.new("Price", "ice.icefutures.bgw.sbe.v7.0.price", ftypes.DOUBLE)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.price_denomination = ProtoField.new("Price Denomination", "ice.icefutures.bgw.sbe.v7.0.pricedenomination", ftypes.STRING, nil, nil, nil, "priceDenomination data struct")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.price_denomination_data = ProtoField.new("Price Denomination Data", "ice.icefutures.bgw.sbe.v7.0.pricedenominationdata", ftypes.STRING)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.price_denomination_length = ProtoField.new("Price Denomination Length", "ice.icefutures.bgw.sbe.v7.0.pricedenominationlength", ftypes.UINT16)
-omi_ice_icefutures_bgw_sbe_v7_0.fields.price_optional = ProtoField.new("Price Optional", "ice.icefutures.bgw.sbe.v7.0.priceoptional", ftypes.INT64, nil, nil, nil, "price")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.price_optional = ProtoField.new("Price Optional", "ice.icefutures.bgw.sbe.v7.0.priceoptional", ftypes.DOUBLE, nil, nil, nil, "price")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.price_type = ProtoField.new("Price Type", "ice.icefutures.bgw.sbe.v7.0.pricetype", ftypes.UINT8, nil, nil, nil, "priceType")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.price_unit = ProtoField.new("Price Unit", "ice.icefutures.bgw.sbe.v7.0.priceunit", ftypes.STRING, nil, nil, nil, "priceUnit data struct")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.price_unit_data = ProtoField.new("Price Unit Data", "ice.icefutures.bgw.sbe.v7.0.priceunitdata", ftypes.STRING)
@@ -267,7 +267,7 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.rfq_system_id = ProtoField.new("Rfq Syste
 omi_ice_icefutures_bgw_sbe_v7_0.fields.risk_protection_reset = ProtoField.new("Risk Protection Reset", "ice.icefutures.bgw.sbe.v7.0.riskprotectionreset", ftypes.UINT8, nil, nil, nil, "riskProtectionReset")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.schema_id = ProtoField.new("Schema Id", "ice.icefutures.bgw.sbe.v7.0.schemaid", ftypes.UINT16)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.screen_last_trade_date = ProtoField.new("Screen Last Trade Date", "ice.icefutures.bgw.sbe.v7.0.screenlasttradedate", ftypes.UINT16, nil, nil, nil, "screenLastTradeDate")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.screen_tick_value = ProtoField.new("Screen Tick Value", "ice.icefutures.bgw.sbe.v7.0.screentickvalue", ftypes.INT64, nil, nil, nil, "screenTickValue")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.screen_tick_value = ProtoField.new("Screen Tick Value", "ice.icefutures.bgw.sbe.v7.0.screentickvalue", ftypes.DOUBLE, nil, nil, nil, "screenTickValue")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.secondary_exec_id = ProtoField.new("Secondary Exec Id", "ice.icefutures.bgw.sbe.v7.0.secondaryexecid", ftypes.INT64, nil, nil, nil, "secondaryExecID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id = ProtoField.new("Security Alt Id", "ice.icefutures.bgw.sbe.v7.0.securityaltid", ftypes.STRING, nil, nil, nil, "ISIN of equity related market if securityAltIDSource is 4 or as required by MiFID if securityAltIDSource is U4")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_source = ProtoField.new("Security Alt Id Source", "ice.icefutures.bgw.sbe.v7.0.securityaltidsource", ftypes.STRING, nil, nil, nil, "securityAltIDSource")
@@ -315,13 +315,13 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.start_date = ProtoField.new("Start Date",
 omi_ice_icefutures_bgw_sbe_v7_0.fields.status = ProtoField.new("Status", "ice.icefutures.bgw.sbe.v7.0.status", ftypes.UINT8)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.stop_elected = ProtoField.new("Stop Elected", "ice.icefutures.bgw.sbe.v7.0.stopelected", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "stopElected")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.stop_limit_price_changed = ProtoField.new("Stop Limit Price Changed", "ice.icefutures.bgw.sbe.v7.0.stoplimitpricechanged", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "stopLimitPriceChanged")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.stop_px = ProtoField.new("Stop Px", "ice.icefutures.bgw.sbe.v7.0.stoppx", ftypes.INT64, nil, nil, nil, "stopPx")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.stop_px = ProtoField.new("Stop Px", "ice.icefutures.bgw.sbe.v7.0.stoppx", ftypes.DOUBLE, nil, nil, nil, "stopPx")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.stops_allowed = ProtoField.new("Stops Allowed", "ice.icefutures.bgw.sbe.v7.0.stopsallowed", ftypes.UINT8, nil, nil, nil, "stopsAllowed")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.strategy_security_id = ProtoField.new("Strategy Security Id", "ice.icefutures.bgw.sbe.v7.0.strategysecurityid", ftypes.STRING, nil, nil, nil, "strategySecurityID data struct")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.strategy_security_id_data = ProtoField.new("Strategy Security Id Data", "ice.icefutures.bgw.sbe.v7.0.strategysecurityiddata", ftypes.STRING)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.strategy_security_id_length = ProtoField.new("Strategy Security Id Length", "ice.icefutures.bgw.sbe.v7.0.strategysecurityidlength", ftypes.UINT16)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.strike_exercise_style = ProtoField.new("Strike Exercise Style", "ice.icefutures.bgw.sbe.v7.0.strikeexercisestyle", ftypes.UINT8, nil, nil, nil, "strikeExerciseStyle")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.strike_price = ProtoField.new("Strike Price", "ice.icefutures.bgw.sbe.v7.0.strikeprice", ftypes.INT64, nil, nil, nil, "strikePrice")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.strike_price = ProtoField.new("Strike Price", "ice.icefutures.bgw.sbe.v7.0.strikeprice", ftypes.DOUBLE, nil, nil, nil, "strikePrice")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.strip_id = ProtoField.new("Strip Id", "ice.icefutures.bgw.sbe.v7.0.stripid", ftypes.INT32, nil, nil, nil, "stripID")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.strip_name = ProtoField.new("Strip Name", "ice.icefutures.bgw.sbe.v7.0.stripname", ftypes.STRING, nil, nil, nil, "stripName data struct")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.strip_name_data = ProtoField.new("Strip Name Data", "ice.icefutures.bgw.sbe.v7.0.stripnamedata", ftypes.STRING)
@@ -340,7 +340,7 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.text = ProtoField.new("Text", "ice.icefut
 omi_ice_icefutures_bgw_sbe_v7_0.fields.text_data = ProtoField.new("Text Data", "ice.icefutures.bgw.sbe.v7.0.textdata", ftypes.STRING)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.text_length = ProtoField.new("Text Length", "ice.icefutures.bgw.sbe.v7.0.textlength", ftypes.UINT16)
 omi_ice_icefutures_bgw_sbe_v7_0.fields.text_var_string_16_null = ProtoField.new("Text var String 16 Null", "ice.icefutures.bgw.sbe.v7.0.textvarstring16null", ftypes.STRING, nil, nil, nil, "text data struct")
-omi_ice_icefutures_bgw_sbe_v7_0.fields.tick_value = ProtoField.new("Tick Value", "ice.icefutures.bgw.sbe.v7.0.tickvalue", ftypes.INT64, nil, nil, nil, "tickValue")
+omi_ice_icefutures_bgw_sbe_v7_0.fields.tick_value = ProtoField.new("Tick Value", "ice.icefutures.bgw.sbe.v7.0.tickvalue", ftypes.DOUBLE, nil, nil, nil, "tickValue")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.time_in_force = ProtoField.new("Time In Force", "ice.icefutures.bgw.sbe.v7.0.timeinforce", ftypes.UINT8, nil, nil, nil, "timeInForce")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.time_in_force_optional = ProtoField.new("Time In Force Optional", "ice.icefutures.bgw.sbe.v7.0.timeinforceoptional", ftypes.UINT8, nil, nil, nil, "timeInForce")
 omi_ice_icefutures_bgw_sbe_v7_0.fields.time_priority_utc = ProtoField.new("Time Priority", "ice.icefutures.bgw.sbe.v7.0.timepriority.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "timePriority")
@@ -847,21 +847,32 @@ ice_icefutures_bgw_sbe_v7_0.benchmark_price = {}
 ice_icefutures_bgw_sbe_v7_0.benchmark_price.size = 8
 
 -- Display: Benchmark Price
-ice_icefutures_bgw_sbe_v7_0.benchmark_price.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.benchmark_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Benchmark Price: No Value"
   end
 
   return "Benchmark Price: "..value
 end
 
+-- Translate: Benchmark Price
+ice_icefutures_bgw_sbe_v7_0.benchmark_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Benchmark Price
 ice_icefutures_bgw_sbe_v7_0.benchmark_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.benchmark_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.benchmark_price.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.benchmark_price.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.benchmark_price.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.benchmark_price, range, value, display)
 
@@ -879,11 +890,17 @@ ice_icefutures_bgw_sbe_v7_0.bid_px.display = function(value)
   return "Bid Px: "..value
 end
 
+-- Translate: Bid Px
+ice_icefutures_bgw_sbe_v7_0.bid_px.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Bid Px
 ice_icefutures_bgw_sbe_v7_0.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.bid_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.bid_px.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.bid_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.bid_px, range, value, display)
@@ -902,11 +919,17 @@ ice_icefutures_bgw_sbe_v7_0.bid_sz.display = function(value)
   return "Bid Sz: "..value
 end
 
+-- Translate: Bid Sz
+ice_icefutures_bgw_sbe_v7_0.bid_sz.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Bid Sz
 ice_icefutures_bgw_sbe_v7_0.bid_sz.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.bid_sz.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.bid_sz.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.bid_sz.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.bid_sz, range, value, display)
@@ -955,11 +978,17 @@ ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.display = function(value)
   return "Block Details Min Qty: "..value
 end
 
+-- Translate: Block Details Min Qty
+ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Block Details Min Qty
 ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_min_qty, range, value, display)
@@ -1073,11 +1102,17 @@ ice_icefutures_bgw_sbe_v7_0.block_tick_value.display = function(value)
   return "Block Tick Value: "..value
 end
 
+-- Translate: Block Tick Value
+ice_icefutures_bgw_sbe_v7_0.block_tick_value.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Block Tick Value
 ice_icefutures_bgw_sbe_v7_0.block_tick_value.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.block_tick_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.block_tick_value.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.block_tick_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.block_tick_value, range, value, display)
@@ -1777,11 +1812,17 @@ ice_icefutures_bgw_sbe_v7_0.cum_qty.display = function(value)
   return "Cum Qty: "..value
 end
 
+-- Translate: Cum Qty
+ice_icefutures_bgw_sbe_v7_0.cum_qty.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Cum Qty
 ice_icefutures_bgw_sbe_v7_0.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.cum_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.cum_qty, range, value, display)
@@ -1937,13 +1978,12 @@ ice_icefutures_bgw_sbe_v7_0.delivery_end_date.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.delivery_end_date
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.delivery_end_date_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Delivery End Date: No Value")
     return offset + length, value
@@ -1968,13 +2008,12 @@ ice_icefutures_bgw_sbe_v7_0.delivery_start_date.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.delivery_start_date
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.delivery_start_date_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Delivery Start Date: No Value")
     return offset + length, value
@@ -2939,11 +2978,17 @@ ice_icefutures_bgw_sbe_v7_0.increment_price.display = function(value)
   return "Increment Price: "..value
 end
 
+-- Translate: Increment Price
+ice_icefutures_bgw_sbe_v7_0.increment_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Increment Price
 ice_icefutures_bgw_sbe_v7_0.increment_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.increment_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.increment_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.increment_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.increment_price, range, value, display)
@@ -2962,11 +3007,17 @@ ice_icefutures_bgw_sbe_v7_0.increment_qty.display = function(value)
   return "Increment Qty: "..value
 end
 
+-- Translate: Increment Qty
+ice_icefutures_bgw_sbe_v7_0.increment_qty.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Increment Qty
 ice_icefutures_bgw_sbe_v7_0.increment_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.increment_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.increment_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.increment_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.increment_qty, range, value, display)
@@ -3143,21 +3194,32 @@ ice_icefutures_bgw_sbe_v7_0.last_par_px = {}
 ice_icefutures_bgw_sbe_v7_0.last_par_px.size = 8
 
 -- Display: Last Par Px
-ice_icefutures_bgw_sbe_v7_0.last_par_px.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.last_par_px.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Last Par Px: No Value"
   end
 
   return "Last Par Px: "..value
 end
 
+-- Translate: Last Par Px
+ice_icefutures_bgw_sbe_v7_0.last_par_px.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Last Par Px
 ice_icefutures_bgw_sbe_v7_0.last_par_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.last_par_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.last_par_px.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.last_par_px.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.last_par_px.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.last_par_px, range, value, display)
 
@@ -3171,21 +3233,32 @@ ice_icefutures_bgw_sbe_v7_0.last_px = {}
 ice_icefutures_bgw_sbe_v7_0.last_px.size = 8
 
 -- Display: Last Px
-ice_icefutures_bgw_sbe_v7_0.last_px.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.last_px.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Last Px: No Value"
   end
 
   return "Last Px: "..value
 end
 
+-- Translate: Last Px
+ice_icefutures_bgw_sbe_v7_0.last_px.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Last Px
 ice_icefutures_bgw_sbe_v7_0.last_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.last_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.last_px.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.last_px.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.last_px.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.last_px, range, value, display)
 
@@ -3203,11 +3276,17 @@ ice_icefutures_bgw_sbe_v7_0.last_shares.display = function(value)
   return "Last Shares: "..value
 end
 
+-- Translate: Last Shares
+ice_icefutures_bgw_sbe_v7_0.last_shares.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Last Shares
 ice_icefutures_bgw_sbe_v7_0.last_shares.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.last_shares.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.last_shares.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.last_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.last_shares, range, value, display)
@@ -3226,11 +3305,17 @@ ice_icefutures_bgw_sbe_v7_0.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
 end
 
+-- Translate: Leaves Qty
+ice_icefutures_bgw_sbe_v7_0.leaves_qty.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Leaves Qty
 ice_icefutures_bgw_sbe_v7_0.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.leaves_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leaves_qty, range, value, display)
@@ -3368,21 +3453,32 @@ ice_icefutures_bgw_sbe_v7_0.leg_price = {}
 ice_icefutures_bgw_sbe_v7_0.leg_price.size = 8
 
 -- Display: Leg Price
-ice_icefutures_bgw_sbe_v7_0.leg_price.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.leg_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Leg Price: No Value"
   end
 
   return "Leg Price: "..value
 end
 
+-- Translate: Leg Price
+ice_icefutures_bgw_sbe_v7_0.leg_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Leg Price
 ice_icefutures_bgw_sbe_v7_0.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.leg_price.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_price.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.leg_price.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_price, range, value, display)
 
@@ -3396,21 +3492,32 @@ ice_icefutures_bgw_sbe_v7_0.leg_qty = {}
 ice_icefutures_bgw_sbe_v7_0.leg_qty.size = 8
 
 -- Display: Leg Qty
-ice_icefutures_bgw_sbe_v7_0.leg_qty.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.leg_qty.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Leg Qty: No Value"
   end
 
   return "Leg Qty: "..value
 end
 
+-- Translate: Leg Qty
+ice_icefutures_bgw_sbe_v7_0.leg_qty.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Leg Qty
 ice_icefutures_bgw_sbe_v7_0.leg_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.leg_qty.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_qty.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.leg_qty.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_qty, range, value, display)
 
@@ -3887,11 +3994,17 @@ ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.display = function(value)
   return "Lot Size Multiplier: "..value
 end
 
+-- Translate: Lot Size Multiplier
+ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Lot Size Multiplier
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size_multiplier, range, value, display)
@@ -3906,21 +4019,32 @@ ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional = {}
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.size = 8
 
 -- Display: Lot Size Multiplier Optional
-ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Lot Size Multiplier Optional: No Value"
   end
 
   return "Lot Size Multiplier Optional: "..value
 end
 
+-- Translate: Lot Size Multiplier Optional
+ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Lot Size Multiplier Optional
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size_multiplier_optional, range, value, display)
 
@@ -4212,11 +4336,17 @@ ice_icefutures_bgw_sbe_v7_0.max_price.display = function(value)
   return "Max Price: "..value
 end
 
+-- Translate: Max Price
+ice_icefutures_bgw_sbe_v7_0.max_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Max Price
 ice_icefutures_bgw_sbe_v7_0.max_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.max_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.max_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.max_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.max_price, range, value, display)
@@ -4231,21 +4361,32 @@ ice_icefutures_bgw_sbe_v7_0.max_show = {}
 ice_icefutures_bgw_sbe_v7_0.max_show.size = 8
 
 -- Display: Max Show
-ice_icefutures_bgw_sbe_v7_0.max_show.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.max_show.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Max Show: No Value"
   end
 
   return "Max Show: "..value
 end
 
+-- Translate: Max Show
+ice_icefutures_bgw_sbe_v7_0.max_show.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Max Show
 ice_icefutures_bgw_sbe_v7_0.max_show.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.max_show.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.max_show.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.max_show.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.max_show.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.max_show, range, value, display)
 
@@ -4264,8 +4405,7 @@ ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time_utc end
 
@@ -4288,13 +4428,12 @@ ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time_optional
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time_optional_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Me Acceptance Time Optional: No Value")
     return offset + length, value
@@ -4469,11 +4608,17 @@ ice_icefutures_bgw_sbe_v7_0.min_price.display = function(value)
   return "Min Price: "..value
 end
 
+-- Translate: Min Price
+ice_icefutures_bgw_sbe_v7_0.min_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Min Price
 ice_icefutures_bgw_sbe_v7_0.min_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.min_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.min_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.min_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.min_price, range, value, display)
@@ -4775,11 +4920,17 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.display = function(valu
   return "Off Exchange Increment Price: "..value
 end
 
+-- Translate: Off Exchange Increment Price
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Off Exchange Increment Price
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_price, range, value, display)
@@ -4794,21 +4945,32 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional = {}
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.size = 8
 
 -- Display: Off Exchange Increment Price Optional
-ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Off Exchange Increment Price Optional: No Value"
   end
 
   return "Off Exchange Increment Price Optional: "..value
 end
 
+-- Translate: Off Exchange Increment Price Optional
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Off Exchange Increment Price Optional
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_price_optional, range, value, display)
 
@@ -4826,11 +4988,17 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.display = function(value)
   return "Off Exchange Increment Qty: "..value
 end
 
+-- Translate: Off Exchange Increment Qty
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Off Exchange Increment Qty
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_qty, range, value, display)
@@ -4845,21 +5013,32 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional = {}
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.size = 8
 
 -- Display: Off Exchange Increment Qty Optional
-ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Off Exchange Increment Qty Optional: No Value"
   end
 
   return "Off Exchange Increment Qty Optional: "..value
 end
 
+-- Translate: Off Exchange Increment Qty Optional
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Off Exchange Increment Qty Optional
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.off_exchange_increment_qty_optional, range, value, display)
 
@@ -4877,11 +5056,17 @@ ice_icefutures_bgw_sbe_v7_0.offer_px.display = function(value)
   return "Offer Px: "..value
 end
 
+-- Translate: Offer Px
+ice_icefutures_bgw_sbe_v7_0.offer_px.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Offer Px
 ice_icefutures_bgw_sbe_v7_0.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.offer_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.offer_px.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.offer_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.offer_px, range, value, display)
@@ -4900,11 +5085,17 @@ ice_icefutures_bgw_sbe_v7_0.offer_sz.display = function(value)
   return "Offer Sz: "..value
 end
 
+-- Translate: Offer Sz
+ice_icefutures_bgw_sbe_v7_0.offer_sz.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Offer Sz
 ice_icefutures_bgw_sbe_v7_0.offer_sz.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.offer_sz.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.offer_sz.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.offer_sz.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.offer_sz, range, value, display)
@@ -5243,11 +5434,17 @@ ice_icefutures_bgw_sbe_v7_0.order_qty.display = function(value)
   return "Order Qty: "..value
 end
 
+-- Translate: Order Qty
+ice_icefutures_bgw_sbe_v7_0.order_qty.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Order Qty
 ice_icefutures_bgw_sbe_v7_0.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.order_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.order_qty, range, value, display)
@@ -5262,21 +5459,32 @@ ice_icefutures_bgw_sbe_v7_0.order_qty_optional = {}
 ice_icefutures_bgw_sbe_v7_0.order_qty_optional.size = 8
 
 -- Display: Order Qty Optional
-ice_icefutures_bgw_sbe_v7_0.order_qty_optional.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.order_qty_optional.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Order Qty Optional: No Value"
   end
 
   return "Order Qty Optional: "..value
 end
 
+-- Translate: Order Qty Optional
+ice_icefutures_bgw_sbe_v7_0.order_qty_optional.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Order Qty Optional
 ice_icefutures_bgw_sbe_v7_0.order_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.order_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.order_qty_optional.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.order_qty_optional.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.order_qty_optional.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.order_qty_optional, range, value, display)
 
@@ -5666,11 +5874,17 @@ ice_icefutures_bgw_sbe_v7_0.price.display = function(value)
   return "Price: "..value
 end
 
+-- Translate: Price
+ice_icefutures_bgw_sbe_v7_0.price.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Price
 ice_icefutures_bgw_sbe_v7_0.price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.price, range, value, display)
@@ -5727,21 +5941,32 @@ ice_icefutures_bgw_sbe_v7_0.price_optional = {}
 ice_icefutures_bgw_sbe_v7_0.price_optional.size = 8
 
 -- Display: Price Optional
-ice_icefutures_bgw_sbe_v7_0.price_optional.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.price_optional.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Price Optional: No Value"
   end
 
   return "Price Optional: "..value
 end
 
+-- Translate: Price Optional
+ice_icefutures_bgw_sbe_v7_0.price_optional.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Price Optional
 ice_icefutures_bgw_sbe_v7_0.price_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.price_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.price_optional.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.price_optional.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.price_optional.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.price_optional, range, value, display)
 
@@ -6809,11 +7034,17 @@ ice_icefutures_bgw_sbe_v7_0.screen_tick_value.display = function(value)
   return "Screen Tick Value: "..value
 end
 
+-- Translate: Screen Tick Value
+ice_icefutures_bgw_sbe_v7_0.screen_tick_value.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Screen Tick Value
 ice_icefutures_bgw_sbe_v7_0.screen_tick_value.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.screen_tick_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.screen_tick_value.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.screen_tick_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.screen_tick_value, range, value, display)
@@ -7438,8 +7669,7 @@ ice_icefutures_bgw_sbe_v7_0.send_time.dissect = function(buffer, offset, packet,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.send_time
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.send_time_utc end
 
@@ -7680,21 +7910,32 @@ ice_icefutures_bgw_sbe_v7_0.stop_px = {}
 ice_icefutures_bgw_sbe_v7_0.stop_px.size = 8
 
 -- Display: Stop Px
-ice_icefutures_bgw_sbe_v7_0.stop_px.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.stop_px.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Stop Px: No Value"
   end
 
   return "Stop Px: "..value
 end
 
+-- Translate: Stop Px
+ice_icefutures_bgw_sbe_v7_0.stop_px.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Stop Px
 ice_icefutures_bgw_sbe_v7_0.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.stop_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.stop_px.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.stop_px.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.stop_px.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.stop_px, range, value, display)
 
@@ -7819,21 +8060,32 @@ ice_icefutures_bgw_sbe_v7_0.strike_price = {}
 ice_icefutures_bgw_sbe_v7_0.strike_price.size = 8
 
 -- Display: Strike Price
-ice_icefutures_bgw_sbe_v7_0.strike_price.display = function(value)
-  -- Check if field has value
-  if value == Int64(0x00000000, 0x80000000) then
+ice_icefutures_bgw_sbe_v7_0.strike_price.display = function(raw, value)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
     return "Strike Price: No Value"
   end
 
   return "Strike Price: "..value
 end
 
+-- Translate: Strike Price
+ice_icefutures_bgw_sbe_v7_0.strike_price.translate = function(raw)
+  -- Check null sentinel value
+  if raw == Int64(0x00000000, 0x80000000) then
+    return 0/0
+  end
+
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Strike Price
 ice_icefutures_bgw_sbe_v7_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.strike_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
-  local display = ice_icefutures_bgw_sbe_v7_0.strike_price.display(value, buffer, offset, packet, parent)
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.strike_price.translate(raw)
+  local display = ice_icefutures_bgw_sbe_v7_0.strike_price.display(raw, value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.strike_price, range, value, display)
 
@@ -8318,11 +8570,17 @@ ice_icefutures_bgw_sbe_v7_0.tick_value.display = function(value)
   return "Tick Value: "..value
 end
 
+-- Translate: Tick Value
+ice_icefutures_bgw_sbe_v7_0.tick_value.translate = function(raw)
+  return raw:tonumber()/1000000000
+end
+
 -- Dissect: Tick Value
 ice_icefutures_bgw_sbe_v7_0.tick_value.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.tick_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local raw = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.tick_value.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.tick_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.tick_value, range, value, display)
@@ -8415,8 +8673,7 @@ ice_icefutures_bgw_sbe_v7_0.time_priority.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.time_priority
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.time_priority_utc end
 
@@ -8553,8 +8810,7 @@ ice_icefutures_bgw_sbe_v7_0.transact_time.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time_utc end
 
@@ -8577,13 +8833,12 @@ ice_icefutures_bgw_sbe_v7_0.transact_time_optional.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time_optional
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time_optional_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Transact Time Optional: No Value")
     return offset + length, value
@@ -8608,8 +8863,7 @@ ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time_utc_timestamp
   if ice_icefutures_bgw_sbe_v7_0.timestamp_format == 3 then field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time_utc_timestamp_utc end
 

@@ -696,8 +696,27 @@ nasdaq_nsmequities_totalview_glimpse_v5_0_2015.issue_classification = {}
 nasdaq_nsmequities_totalview_glimpse_v5_0_2015.issue_classification.size = 1
 
 -- Display: Issue Classification
+nasdaq_nsmequities_totalview_glimpse_v5_0_2015.issue_classification.labels = {
+  ["A"] = "Issue Classification: American Depositary Share (A)",
+  ["B"] = "Issue Classification: Bond (B)",
+  ["C"] = "Issue Classification: Common Stock (C)",
+  ["F"] = "Issue Classification: Depository Receipt (F)",
+  ["I"] = "Issue Classification: Sec 144 A (I)",
+  ["L"] = "Issue Classification: Limited Partnership (L)",
+  ["N"] = "Issue Classification: Notes (N)",
+  ["O"] = "Issue Classification: Ordinary Share (O)",
+  ["P"] = "Issue Classification: Preferred Stock (P)",
+  ["Q"] = "Issue Classification: Other Securities (Q)",
+  ["R"] = "Issue Classification: Right (R)",
+  ["S"] = "Issue Classification: Shares Of Beneficial Interest (S)",
+  ["T"] = "Issue Classification: Convertible Debenture (T)",
+  ["U"] = "Issue Classification: Unit (U)",
+  ["V"] = "Issue Classification: Units Benif Int (V)",
+  ["W"] = "Issue Classification: Warrant (W)",
+}
+
 nasdaq_nsmequities_totalview_glimpse_v5_0_2015.issue_classification.display = function(value)
-  return "Issue Classification: "..value
+  return nasdaq_nsmequities_totalview_glimpse_v5_0_2015.issue_classification.labels[value] or "Issue Classification: Unknown("..value..")"
 end
 
 -- Dissect: Issue Classification

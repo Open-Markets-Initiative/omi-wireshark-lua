@@ -269,8 +269,7 @@ currenex_currenexforex_now_cbp_v10.calculation_timestamp.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_currenex_currenexforex_now_cbp_v10.fields.calculation_timestamp
   if currenex_currenexforex_now_cbp_v10.timestamp_format == 3 then field = omi_currenex_currenexforex_now_cbp_v10.fields.calculation_timestamp_utc end
 
@@ -746,8 +745,7 @@ currenex_currenexforex_now_cbp_v10.settlement_date.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_currenex_currenexforex_now_cbp_v10.fields.settlement_date
   if currenex_currenexforex_now_cbp_v10.timestamp_format == 3 then field = omi_currenex_currenexforex_now_cbp_v10.fields.settlement_date_utc end
 
@@ -1037,8 +1035,7 @@ currenex_currenexforex_now_cbp_v10.transact_time.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_currenex_currenexforex_now_cbp_v10.fields.transact_time
   if currenex_currenexforex_now_cbp_v10.timestamp_format == 3 then field = omi_currenex_currenexforex_now_cbp_v10.fields.transact_time_utc end
 

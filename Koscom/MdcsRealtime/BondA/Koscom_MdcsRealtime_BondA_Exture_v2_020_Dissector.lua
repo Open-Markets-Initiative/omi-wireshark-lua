@@ -5143,7 +5143,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bond_guaranteed_type_code.size = 1
 -- Display: Bond Guaranteed Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.bond_guaranteed_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Bond Guaranteed Type Code: No Value"
   end
 
@@ -5339,7 +5339,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.bond_sale_type_code.size = 1
 -- Display: Bond Sale Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.bond_sale_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Bond Sale Type Code: No Value"
   end
 
@@ -6185,7 +6185,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.closing_price_type_code.size = 1
 -- Display: Closing Price Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.closing_price_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Closing Price Type Code: No Value"
   end
 
@@ -6508,7 +6508,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.coupon_payment_date_type_code.size = 1
 -- Display: Coupon Payment Date Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.coupon_payment_date_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Coupon Payment Date Type Code: No Value"
   end
 
@@ -6544,7 +6544,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.coupon_payment_decision_code_for_bank_ho
 -- Display: Coupon Payment Decision Code For Bank Holidays
 koscom_mdcsrealtime_bonda_exture_v2_020.coupon_payment_decision_code_for_bank_holidays.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Coupon Payment Decision Code For Bank Holidays: No Value"
   end
 
@@ -6580,7 +6580,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.coupon_payment_timing_code.size = 1
 -- Display: Coupon Payment Timing Code
 koscom_mdcsrealtime_bonda_exture_v2_020.coupon_payment_timing_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Coupon Payment Timing Code: No Value"
   end
 
@@ -7079,7 +7079,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.decimal_point_of_coupon_type_code.size =
 -- Display: Decimal Point Of Coupon Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.decimal_point_of_coupon_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Decimal Point Of Coupon Type Code: No Value"
   end
 
@@ -9097,7 +9097,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.inscription_type_of_bond.size = 1
 -- Display: Inscription Type Of Bond
 koscom_mdcsrealtime_bonda_exture_v2_020.inscription_type_of_bond.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Inscription Type Of Bond: No Value"
   end
 
@@ -9179,7 +9179,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.interest_payment.size = 1
 -- Display: Interest Payment
 koscom_mdcsrealtime_bonda_exture_v2_020.interest_payment.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Interest Payment: No Value"
   end
 
@@ -10192,7 +10192,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.mb_type_code.size = 1
 -- Display: Mb Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.mb_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Mb Type Code: No Value"
   end
 
@@ -10785,7 +10785,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.pre_issue_sale_coupon_payment_type_code.
 -- Display: Pre Issue Sale Coupon Payment Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.pre_issue_sale_coupon_payment_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Pre Issue Sale Coupon Payment Type Code: No Value"
   end
 
@@ -10957,7 +10957,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.principal_payment_methods_on_bank_holida
 -- Display: Principal Payment Methods On Bank Holidays Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.principal_payment_methods_on_bank_holidays_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Principal Payment Methods On Bank Holidays Type Code: No Value"
   end
 
@@ -11204,7 +11204,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.redemption_priority_type_code.size = 1
 -- Display: Redemption Priority Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.redemption_priority_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Redemption Priority Type Code: No Value"
   end
 
@@ -12579,7 +12579,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.strip_bond_type_code.size = 1
 -- Display: Strip Bond Type Code
 koscom_mdcsrealtime_bonda_exture_v2_020.strip_bond_type_code.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Strip Bond Type Code: No Value"
   end
 
@@ -12653,7 +12653,7 @@ koscom_mdcsrealtime_bonda_exture_v2_020.taxation.size = 1
 -- Display: Taxation
 koscom_mdcsrealtime_bonda_exture_v2_020.taxation.display = function(value)
   -- Check if field has value
-  if value == nil or value == 0 then
+  if value == nil or value == 0 or value == " " then
     return "Taxation: No Value"
   end
 

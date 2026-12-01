@@ -1755,8 +1755,7 @@ n24x_24xequities_memoirtopofbook_sbe_v2_0.timestamp.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_n24x_24xequities_memoirtopofbook_sbe_v2_0.fields.timestamp
   if n24x_24xequities_memoirtopofbook_sbe_v2_0.timestamp_format == 3 then field = omi_n24x_24xequities_memoirtopofbook_sbe_v2_0.fields.timestamp_utc end
 

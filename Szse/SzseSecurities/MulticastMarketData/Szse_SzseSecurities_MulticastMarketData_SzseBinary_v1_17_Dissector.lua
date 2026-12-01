@@ -787,8 +787,7 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.complex_event_end_time.
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.complex_event_end_time_utc
   if szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.timestamp_format == 2 then field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.complex_event_end_time end
 
@@ -834,8 +833,7 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.complex_event_start_tim
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.complex_event_start_time_utc
   if szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.timestamp_format == 2 then field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.complex_event_start_time end
 
@@ -2126,8 +2124,7 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.orig_time.dissect = fun
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.orig_time_utc
   if szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.timestamp_format == 2 then field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.orig_time end
 
@@ -2956,8 +2953,7 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.trad_ses_end_time.disse
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.trad_ses_end_time_utc
   if szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.timestamp_format == 2 then field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.trad_ses_end_time end
 
@@ -3003,8 +2999,7 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.trad_ses_start_time.dis
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.trad_ses_start_time_utc
   if szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.timestamp_format == 2 then field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.trad_ses_start_time end
 
@@ -3244,8 +3239,7 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.transac_time.dissect = 
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.transac_time_utc
   if szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.timestamp_format == 2 then field = omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.transac_time end
 
@@ -6893,9 +6887,6 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.packet.dissect = functi
 
   -- Dependency element: Channel
   local channel = buffer(6, 2):uint()
-
-  -- Dependency element: Msg Count
-  local msg_count = buffer(16, 2):uint()
 
   -- Packet Body: Runtime Type with 4 branches
   index = szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.packet_body.dissect(buffer, index, packet, parent, channel, msg_count, flag)

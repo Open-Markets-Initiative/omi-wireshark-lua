@@ -1456,8 +1456,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.orig_time.dissect = func
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.orig_time_utc
   if neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.timestamp_format == 2 then field = omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.orig_time end
 
@@ -2285,8 +2284,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.trade_time.dissect = fun
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.trade_time_utc
   if neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.timestamp_format == 2 then field = omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.trade_time end
 
@@ -2386,8 +2384,7 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.transact_time.dissect = 
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.transact_time_utc
   if neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.timestamp_format == 2 then field = omi_neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.fields.transact_time end
 
@@ -4621,9 +4618,6 @@ neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet.dissect = functio
 
   -- Dependency element: Channel
   local channel = buffer(6, 2):uint()
-
-  -- Dependency element: Msg Count
-  local msg_count = buffer(16, 2):uint()
 
   -- Packet Body: Runtime Type with 4 branches
   index = neeq_neeqsecurities_multicastmarketdata_bjsebinary_v1_1.packet_body.dissect(buffer, index, packet, parent, channel, msg_count, flag)

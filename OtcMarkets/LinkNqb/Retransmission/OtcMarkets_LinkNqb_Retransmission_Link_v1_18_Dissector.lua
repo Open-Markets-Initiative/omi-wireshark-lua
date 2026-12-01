@@ -632,8 +632,7 @@ otcmarkets_linknqb_retransmission_link_v1_18.last_update_milli.dissect = functio
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.last_update_milli
   if otcmarkets_linknqb_retransmission_link_v1_18.timestamp_format == 3 then field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.last_update_milli_utc end
 
@@ -979,8 +978,7 @@ otcmarkets_linknqb_retransmission_link_v1_18.recovery_start_time.dissect = funct
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.recovery_start_time
   if otcmarkets_linknqb_retransmission_link_v1_18.timestamp_format == 3 then field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.recovery_start_time_utc end
 
@@ -1255,8 +1253,7 @@ otcmarkets_linknqb_retransmission_link_v1_18.session_time.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.session_time
   if otcmarkets_linknqb_retransmission_link_v1_18.timestamp_format == 3 then field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.session_time_utc end
 
@@ -1307,8 +1304,7 @@ otcmarkets_linknqb_retransmission_link_v1_18.spin_end_time_milli.dissect = funct
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.spin_end_time_milli
   if otcmarkets_linknqb_retransmission_link_v1_18.timestamp_format == 3 then field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.spin_end_time_milli_utc end
 
@@ -1377,8 +1373,7 @@ otcmarkets_linknqb_retransmission_link_v1_18.spin_start_time_milli.dissect = fun
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.spin_start_time_milli
   if otcmarkets_linknqb_retransmission_link_v1_18.timestamp_format == 3 then field = omi_otcmarkets_linknqb_retransmission_link_v1_18.fields.spin_start_time_milli_utc end
 

@@ -623,8 +623,7 @@ coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos.dissect = fu
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.send_time_epoch_nanos
   if coinbase_coinbasederivatives_session_tcp_v1_2.timestamp_format == 3 then field = omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.send_time_epoch_nanos_utc end
 

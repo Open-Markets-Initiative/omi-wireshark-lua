@@ -904,8 +904,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.timestamp.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.timestamp
   if cixats_cixaspen_snapshot_tcpout_v1_1.timestamp_format == 3 then field = omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.timestamp_utc end
 

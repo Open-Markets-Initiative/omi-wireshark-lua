@@ -2499,8 +2499,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.dissect = funct
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_end_time_utc
   if neeq_neeqsecurities_orderentry_bjsebinary_v1_1.timestamp_format == 2 then field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_end_time end
 
@@ -2546,8 +2545,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.dissect = fun
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_start_time_utc
   if neeq_neeqsecurities_orderentry_bjsebinary_v1_1.timestamp_format == 2 then field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_start_time end
 
@@ -3011,8 +3009,7 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.dissect = function(
   local range = buffer(offset, length)
   local packed = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.transact_time_utc
   if neeq_neeqsecurities_orderentry_bjsebinary_v1_1.timestamp_format == 2 then field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.transact_time end
 

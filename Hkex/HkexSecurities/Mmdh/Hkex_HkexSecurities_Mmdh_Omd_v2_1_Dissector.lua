@@ -831,8 +831,7 @@ hkex_hkexsecurities_mmdh_omd_v2_1.cooling_off_end_time.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.cooling_off_end_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.cooling_off_end_time_utc end
 
@@ -855,8 +854,7 @@ hkex_hkexsecurities_mmdh_omd_v2_1.cooling_off_start_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.cooling_off_start_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.cooling_off_start_time_utc end
 
@@ -1011,8 +1009,7 @@ hkex_hkexsecurities_mmdh_omd_v2_1.daily_quota_balance_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.daily_quota_balance_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.daily_quota_balance_time_utc end
 
@@ -1345,13 +1342,12 @@ hkex_hkexsecurities_mmdh_omd_v2_1.end_date_time.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.end_date_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.end_date_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("End Date Time: Not Available")
     return offset + length, value
@@ -1989,13 +1985,12 @@ hkex_hkexsecurities_mmdh_omd_v2_1.index_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.index_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.index_time_utc end
 
   if value == Int64(0x00000000, 0x80000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Index Time: No Value")
     return offset + length, value
@@ -3647,8 +3642,7 @@ hkex_hkexsecurities_mmdh_omd_v2_1.release_time.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.release_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.release_time_utc end
 
@@ -3837,8 +3831,7 @@ hkex_hkexsecurities_mmdh_omd_v2_1.send_time.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.send_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.send_time_utc end
 
@@ -4112,13 +4105,12 @@ hkex_hkexsecurities_mmdh_omd_v2_1.start_date_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.start_date_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.start_date_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Start Date Time: Not Available")
     return offset + length, value
@@ -4359,8 +4351,7 @@ hkex_hkexsecurities_mmdh_omd_v2_1.trade_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.trade_time
   if hkex_hkexsecurities_mmdh_omd_v2_1.timestamp_format == 3 then field = omi_hkex_hkexsecurities_mmdh_omd_v2_1.fields.trade_time_utc end
 

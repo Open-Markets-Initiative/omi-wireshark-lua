@@ -354,8 +354,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.activity_time_in_nanos.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_dropcopy_nnfdc_v3_0.fields.activity_time_in_nanos
   if nse_nsecm_dropcopy_nnfdc_v3_0.timestamp_format == 3 then field = omi_nse_nsecm_dropcopy_nnfdc_v3_0.fields.activity_time_in_nanos_utc end
 

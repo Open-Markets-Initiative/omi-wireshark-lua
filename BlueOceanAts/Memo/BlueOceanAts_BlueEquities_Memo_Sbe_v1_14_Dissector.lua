@@ -2562,8 +2562,7 @@ blueoceanats_blueequities_memo_sbe_v1_14.sending_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_blueoceanats_blueequities_memo_sbe_v1_14.fields.sending_time
   if blueoceanats_blueequities_memo_sbe_v1_14.timestamp_format == 3 then field = omi_blueoceanats_blueequities_memo_sbe_v1_14.fields.sending_time_utc end
 

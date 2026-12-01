@@ -257,8 +257,7 @@ moex_spectra_futinfoincremental_simba_v8_0_0.clr_sess_begin.dissect = function(b
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.clr_sess_begin_utc
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 2 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.clr_sess_begin end
 
@@ -996,8 +995,7 @@ moex_spectra_futinfoincremental_simba_v8_0_0.sending_time.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.sending_time
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 3 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.sending_time_utc end
 
@@ -1020,8 +1018,7 @@ moex_spectra_futinfoincremental_simba_v8_0_0.settl_sess_begin.dissect = function
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.settl_sess_begin_utc
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 2 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.settl_sess_begin end
 
@@ -1067,8 +1064,7 @@ moex_spectra_futinfoincremental_simba_v8_0_0.status_change_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.status_change_time
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 3 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.status_change_time_utc end
 
@@ -1174,8 +1170,7 @@ moex_spectra_futinfoincremental_simba_v8_0_0.trad_ses_close_time.dissect = funct
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.trad_ses_close_time_utc
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 2 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.trad_ses_close_time end
 
@@ -1221,8 +1216,7 @@ moex_spectra_futinfoincremental_simba_v8_0_0.trad_ses_close_time_from.dissect = 
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.trad_ses_close_time_from_utc
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 2 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.trad_ses_close_time_from end
 
@@ -1268,8 +1262,7 @@ moex_spectra_futinfoincremental_simba_v8_0_0.trad_ses_close_time_till.dissect = 
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.trad_ses_close_time_till_utc
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 2 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.trad_ses_close_time_till end
 
@@ -1344,8 +1337,7 @@ moex_spectra_futinfoincremental_simba_v8_0_0.trad_ses_open_time.dissect = functi
   local range = buffer(offset, length)
   local packed = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.trad_ses_open_time_utc
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 2 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.trad_ses_open_time end
 
@@ -1502,13 +1494,12 @@ moex_spectra_futinfoincremental_simba_v8_0_0.transact_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.transact_time
   if moex_spectra_futinfoincremental_simba_v8_0_0.timestamp_format == 3 then field = omi_moex_spectra_futinfoincremental_simba_v8_0_0.fields.transact_time_utc end
 
   if value == UInt64(0x00000000, 0x00000000) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Transact Time: No Value")
     return offset + length, value

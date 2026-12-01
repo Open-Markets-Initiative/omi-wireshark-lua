@@ -302,8 +302,13 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code = {}
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.size = 1
 
 -- Display: Event Code
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.labels = {
+  ["O"] = "Event Code: Start Of Messages (O)",
+  ["C"] = "Event Code: End Of Messages (C)",
+}
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.display = function(value)
-  return "Event Code: "..value
+  return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.labels[value] or "Event Code: Unknown("..value..")"
 end
 
 -- Dissect: Event Code
@@ -1018,8 +1023,15 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type = {}
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.size = 1
 
 -- Display: Price Type
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.labels = {
+  ["P"] = "Price Type: Preliminary Settlement Price (P)",
+  ["F"] = "Price Type: Final Settlement Price (F)",
+  ["I"] = "Price Type: Index Price (I)",
+  ["U"] = "Price Type: Underlying Price (U)",
+}
+
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.display = function(value)
-  return "Price Type: "..value
+  return nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.labels[value] or "Price Type: Unknown("..value..")"
 end
 
 -- Dissect: Price Type
@@ -1348,8 +1360,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.dissect =
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_agreement_utc
   if nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_format == 2 then field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_agreement end
 
@@ -1395,8 +1406,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.disse
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_dissemination_utc
   if nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_format == 2 then field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_dissemination end
 
@@ -1442,8 +1452,7 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.dissect =
   local range = buffer(offset, length)
   local packed = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_execution_utc
   if nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_format == 2 then field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_execution end
 

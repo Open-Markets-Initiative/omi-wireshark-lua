@@ -1499,13 +1499,12 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_closing_time
   if lseg_ndfmatching_marketdata_sbe_v1_6.timestamp_format == 3 then field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_closing_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Md Entry Closing Time: No Value")
     return offset + length, value
@@ -1675,13 +1674,12 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_time
   if lseg_ndfmatching_marketdata_sbe_v1_6.timestamp_format == 3 then field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Md Entry Time: No Value")
     return offset + length, value
@@ -4042,8 +4040,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.timestamp.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timestamp
   if lseg_ndfmatching_marketdata_sbe_v1_6.timestamp_format == 3 then field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timestamp_utc end
 
@@ -4066,8 +4063,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.transact_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.transact_time
   if lseg_ndfmatching_marketdata_sbe_v1_6.timestamp_format == 3 then field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.transact_time_utc end
 

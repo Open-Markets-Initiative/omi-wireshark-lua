@@ -1249,8 +1249,7 @@ lseg_tradeecho_level2incremental_gtp_v26_1_2.timestamp.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_tradeecho_level2incremental_gtp_v26_1_2.fields.timestamp
   if lseg_tradeecho_level2incremental_gtp_v26_1_2.timestamp_format == 3 then field = omi_lseg_tradeecho_level2incremental_gtp_v26_1_2.fields.timestamp_utc end
 

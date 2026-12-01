@@ -778,8 +778,7 @@ miax_sapphireoptions_expressorders_meo_v1_2.client_send_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.client_send_time
   if miax_sapphireoptions_expressorders_meo_v1_2.timestamp_format == 3 then field = omi_miax_sapphireoptions_expressorders_meo_v1_2.fields.client_send_time_utc end
 
@@ -1072,7 +1071,11 @@ miax_sapphireoptions_expressorders_meo_v1_2.expiration_date.size = 8
 
 -- Display: Expiration Date
 miax_sapphireoptions_expressorders_meo_v1_2.expiration_date.display = function(value)
-  return "Expiration Date: "..value
+  if #value < 8 then
+    return "Expiration Date: "..value
+  end
+
+  return "Expiration Date: "..value:sub(1, 4).."-"..value:sub(5, 6).."-"..value:sub(7, 8)
 end
 
 -- Dissect: Expiration Date

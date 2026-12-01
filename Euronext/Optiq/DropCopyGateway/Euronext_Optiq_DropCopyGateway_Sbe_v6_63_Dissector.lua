@@ -1404,8 +1404,7 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_in.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in_utc end
 
@@ -1428,13 +1427,12 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_in_optional.dissect = function(buf
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in_optional
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Book In Optional: No Value")
     return offset + length, value
@@ -1459,8 +1457,7 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_in_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in_time
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in_time_utc end
 
@@ -1483,8 +1480,7 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_out_time
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_out_time_utc end
 
@@ -1507,13 +1503,12 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time_optional.dissect = functi
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_out_time_optional
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_out_time_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Book Out Time Optional: No Value")
     return offset + length, value
@@ -2027,8 +2022,7 @@ euronext_optiq_dropcopygateway_sbe_v6_63.consume_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.consume_time
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.consume_time_utc end
 
@@ -2816,8 +2810,7 @@ euronext_optiq_dropcopygateway_sbe_v6_63.event_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.event_time
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.event_time_utc end
 
@@ -4491,8 +4484,7 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegin_from_member
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegin_from_member_utc end
 
@@ -4515,13 +4507,12 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member_optional.dissect = fu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegin_from_member_optional
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegin_from_member_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Oegin From Member Optional: No Value")
     return offset + length, value
@@ -4546,8 +4537,7 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegout_time_to_me
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegout_time_to_me_utc end
 
@@ -4570,13 +4560,12 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me_optional.dissect = fu
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegout_time_to_me_optional
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegout_time_to_me_optional_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Oegout Time To Me Optional: No Value")
     return offset + length, value
@@ -5923,8 +5912,7 @@ euronext_optiq_dropcopygateway_sbe_v6_63.produce_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.produce_time
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.produce_time_utc end
 
@@ -6338,13 +6326,12 @@ euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event_time.dissect = function
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.scheduled_event_time
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.scheduled_event_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Scheduled Event Time: No Value")
     return offset + length, value
@@ -7174,13 +7161,12 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trade_time.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trade_time
   if euronext_optiq_dropcopygateway_sbe_v6_63.timestamp_format == 3 then field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trade_time_utc end
 
   if value == UInt64(0xFFFFFFFF, 0xFFFFFFFF) then
-    -- Null: the field keeps its type, and the line says so instead
+    -- Null: keeps the field's type, reads as its name
     local item = parent:add(field, range, NSTime.new(0, 0))
     item:set_text("Trade Time: No Value")
     return offset + length, value

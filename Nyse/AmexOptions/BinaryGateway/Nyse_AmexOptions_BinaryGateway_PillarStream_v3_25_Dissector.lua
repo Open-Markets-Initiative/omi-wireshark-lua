@@ -2269,8 +2269,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_25.mm_sent_time.dissect = functio
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_binarygateway_pillarstream_v3_25.fields.mm_sent_time
   if nyse_amexoptions_binarygateway_pillarstream_v3_25.timestamp_format == 3 then field = omi_nyse_amexoptions_binarygateway_pillarstream_v3_25.fields.mm_sent_time_utc end
 
@@ -5061,8 +5060,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_25.timestamp.dissect = function(b
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_binarygateway_pillarstream_v3_25.fields.timestamp
   if nyse_amexoptions_binarygateway_pillarstream_v3_25.timestamp_format == 3 then field = omi_nyse_amexoptions_binarygateway_pillarstream_v3_25.fields.timestamp_utc end
 
@@ -5114,8 +5112,7 @@ nyse_amexoptions_binarygateway_pillarstream_v3_25.transact_time_timestamp_8.diss
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_binarygateway_pillarstream_v3_25.fields.transact_time_timestamp_8
   if nyse_amexoptions_binarygateway_pillarstream_v3_25.timestamp_format == 3 then field = omi_nyse_amexoptions_binarygateway_pillarstream_v3_25.fields.transact_time_timestamp_8_utc end
 

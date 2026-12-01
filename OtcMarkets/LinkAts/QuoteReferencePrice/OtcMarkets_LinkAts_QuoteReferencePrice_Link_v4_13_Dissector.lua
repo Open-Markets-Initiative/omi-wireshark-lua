@@ -241,8 +241,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.ask_time_milli.dissect = funct
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.ask_time_milli
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.ask_time_milli_utc end
 
@@ -345,8 +344,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.bid_time_milli.dissect = funct
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.bid_time_milli
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.bid_time_milli_utc end
 
@@ -392,8 +390,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.last_update_milli.dissect = fu
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.last_update_milli
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.last_update_milli_utc end
 
@@ -416,8 +413,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.market_close.dissect = functio
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.market_close
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.market_close_utc end
 
@@ -440,8 +436,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.market_close_time_milli.dissec
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.market_close_time_milli
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.market_close_time_milli_utc end
 
@@ -487,8 +482,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.market_open.dissect = function
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.market_open
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.market_open_utc end
 
@@ -964,8 +958,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.spin_end_time_milli.dissect = 
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.spin_end_time_milli
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.spin_end_time_milli_utc end
 
@@ -1034,8 +1027,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.spin_start_time_milli.dissect 
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.spin_start_time_milli
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.spin_start_time_milli_utc end
 
@@ -1149,8 +1141,7 @@ otcmarkets_linkats_quotereferenceprice_link_v4_13.time_milli.dissect = function(
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.time_milli
   if otcmarkets_linkats_quotereferenceprice_link_v4_13.timestamp_format == 3 then field = omi_otcmarkets_linkats_quotereferenceprice_link_v4_13.fields.time_milli_utc end
 

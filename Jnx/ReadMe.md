@@ -14,7 +14,8 @@
 | [JnxEquities][JnxEquities.Exchange] | [Pts][Jnx.JnxEquities.Pts] | [Glimpse][Omi.Encoding.Glimpse] | [2.01][Jnx.JnxEquities.Pts.Glimpse.v2.01.Dissector] | 1/16/2026 | 2876 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxEquities.Pts.Glimpse.v2.01.Url] - [pdf][Jnx.JnxEquities.Pts.Glimpse.v2.01.Pdf] |
 | [JnxEquities][JnxEquities.Exchange] | [Pts][Jnx.JnxEquities.Pts] | [Itch][Omi.Encoding.Itch] | [1.6][Jnx.JnxEquities.Pts.Itch.v1.6.Dissector] | 3/9/2023 | 2031 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Verified][Omi.Glossary.Testing.Verified] | [url][Jnx.JnxEquities.Pts.Itch.v1.6.Url] - [pdf][Jnx.JnxEquities.Pts.Itch.v1.6.Pdf] |
 | [JnxEquities][JnxEquities.Exchange] | [Pts][Jnx.JnxEquities.Pts] | [Itch][Omi.Encoding.Itch] | [1.7][Jnx.JnxEquities.Pts.Itch.v1.7.Dissector] | 11/1/2023 | 3540 | [Pending][Omi.Glossary.Deployment.Pending] | [Verified][Omi.Glossary.Testing.Verified] | [url][Jnx.JnxEquities.Pts.Itch.v1.7.Url] - [pdf][Jnx.JnxEquities.Pts.Itch.v1.7.Pdf] |
-| [JnxEquities][JnxEquities.Exchange] | [Pts][Jnx.JnxEquities.Pts] | [Itch][Omi.Encoding.Itch] | [2.0][Jnx.JnxEquities.Pts.Itch.v2.0.Dissector] | 9/17/2025 | 2031 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxEquities.Pts.Itch.v2.0.Url] - [pdf][Jnx.JnxEquities.Pts.Itch.v2.0.Pdf] |
+| [JnxEquities][JnxEquities.Exchange] | [Pts][Jnx.JnxEquities.Pts] | [Itch][Omi.Encoding.Itch] | [2.0][Jnx.JnxEquities.Pts.Itch.v2.0.Dissector] | 9/17/2025 | 2031 | [Deprecated][Omi.Glossary.Deployment.Deprecated] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxEquities.Pts.Itch.v2.0.Url] - [pdf][Jnx.JnxEquities.Pts.Itch.v2.0.Pdf] |
+| [JnxEquities][JnxEquities.Exchange] | [Pts][Jnx.JnxEquities.Pts] | [Itch][Omi.Encoding.Itch] | [2.02][Jnx.JnxEquities.Pts.Itch.v2.02.Dissector] | 7/2/2026 | 2041 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Jnx.JnxEquities.Pts.Itch.v2.02.Url] - [pdf][Jnx.JnxEquities.Pts.Itch.v2.02.Pdf] |
 
 
 ### Protocols
@@ -83,6 +84,9 @@
 [Jnx.JnxEquities.Pts.Itch.v2.0.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Jnx/JnxEquities/Pts/Jnx_JnxEquities_Pts_Itch_v2_0_Dissector.lua "Jnx JnxEquities Pts Itch v2.0 Wireshark Dissector"
 [Jnx.JnxEquities.Pts.Itch.v2.0.Url]: https://www.japannext.co.jp/library "Japannext Securities 2.0 Url"
 [Jnx.JnxEquities.Pts.Itch.v2.0.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Jnx/Specifications/JnxEquities/Itch/Jnx.JnxEquities.Pts.Itch.v2.0.pdf "Japannext Securities 2.0 Pdf"
+[Jnx.JnxEquities.Pts.Itch.v2.02.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Jnx/JnxEquities/Pts/Jnx_JnxEquities_Pts_Itch_v2_02_Dissector.lua "Jnx JnxEquities Pts Itch v2.02 Wireshark Dissector"
+[Jnx.JnxEquities.Pts.Itch.v2.02.Url]: https://www.japannext.co.jp/library "Japannext Securities 2.02 Url"
+[Jnx.JnxEquities.Pts.Itch.v2.02.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Jnx/Specifications/JnxEquities/Itch/Jnx.JnxEquities.Pts.Itch.v2.02.pdf "Japannext Securities 2.02 Pdf"
 [Jnx.JnxEquities.Pts.Ouch.v1.11.Dissector]: https://github.com/Open-Markets-Initiative/omi-wireshark-lua/blob/main/Jnx/JnxEquities/Pts/Jnx_JnxEquities_Pts_Ouch_v1_11_Dissector.lua "Jnx JnxEquities Pts Ouch v1.11 Wireshark Dissector"
 [Jnx.JnxEquities.Pts.Ouch.v1.11.Url]: https://www.japannext.co.jp/library "Japannext Securities 1.11 Url"
 [Jnx.JnxEquities.Pts.Ouch.v1.11.Pdf]: https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/blob/main/Organizations/Jnx/Specifications/JnxEquities/Ouch/Jnx.JnxEquities.Pts.Ouch.v1.11.pdf "Japannext Securities 1.11 Pdf"

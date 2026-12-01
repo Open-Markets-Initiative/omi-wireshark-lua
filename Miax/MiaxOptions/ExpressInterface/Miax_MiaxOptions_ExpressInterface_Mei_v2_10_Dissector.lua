@@ -666,8 +666,7 @@ miax_miaxoptions_expressinterface_mei_v2_10.client_send_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_expressinterface_mei_v2_10.fields.client_send_time
   if miax_miaxoptions_expressinterface_mei_v2_10.timestamp_format == 3 then field = omi_miax_miaxoptions_expressinterface_mei_v2_10.fields.client_send_time_utc end
 

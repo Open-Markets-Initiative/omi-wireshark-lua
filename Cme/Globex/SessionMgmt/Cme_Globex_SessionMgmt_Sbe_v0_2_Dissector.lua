@@ -665,8 +665,7 @@ cme_globex_sessionmgmt_sbe_v0_2.request_timestamp.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_timestamp
   if cme_globex_sessionmgmt_sbe_v0_2.timestamp_format == 3 then field = omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_timestamp_utc end
 
@@ -806,8 +805,7 @@ cme_globex_sessionmgmt_sbe_v0_2.sending_time.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cme_globex_sessionmgmt_sbe_v0_2.fields.sending_time
   if cme_globex_sessionmgmt_sbe_v0_2.timestamp_format == 3 then field = omi_cme_globex_sessionmgmt_sbe_v0_2.fields.sending_time_utc end
 

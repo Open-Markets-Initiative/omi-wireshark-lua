@@ -579,8 +579,7 @@ cboe_c1options_multicastdepthofbook_spin_v2_41_66.epoch_time.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_multicastdepthofbook_spin_v2_41_66.fields.epoch_time
   if cboe_c1options_multicastdepthofbook_spin_v2_41_66.timestamp_format == 3 then field = omi_cboe_c1options_multicastdepthofbook_spin_v2_41_66.fields.epoch_time_utc end
 

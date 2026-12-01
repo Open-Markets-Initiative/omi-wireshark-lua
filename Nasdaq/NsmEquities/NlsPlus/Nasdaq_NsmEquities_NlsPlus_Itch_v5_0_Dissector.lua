@@ -308,8 +308,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.client_timestamp.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nsmequities_nlsplus_itch_v5_0.fields.client_timestamp
   if nasdaq_nsmequities_nlsplus_itch_v5_0.timestamp_format == 3 then field = omi_nasdaq_nsmequities_nlsplus_itch_v5_0.fields.client_timestamp_utc end
 
@@ -877,8 +876,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.ipo_quotation_release_time.dissect = functi
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nsmequities_nlsplus_itch_v5_0.fields.ipo_quotation_release_time
   if nasdaq_nsmequities_nlsplus_itch_v5_0.timestamp_format == 3 then field = omi_nasdaq_nsmequities_nlsplus_itch_v5_0.fields.ipo_quotation_release_time_utc end
 
@@ -1746,8 +1744,7 @@ nasdaq_nsmequities_nlsplus_itch_v5_0.timestamp.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nsmequities_nlsplus_itch_v5_0.fields.timestamp
   if nasdaq_nsmequities_nlsplus_itch_v5_0.timestamp_format == 3 then field = omi_nasdaq_nsmequities_nlsplus_itch_v5_0.fields.timestamp_utc end
 

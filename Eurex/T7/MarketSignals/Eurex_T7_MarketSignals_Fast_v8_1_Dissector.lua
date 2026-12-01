@@ -465,6 +465,32 @@ local function read_byte_vector_int64(buffer, offset)
   return range:int64(), offset
 end
 
+-- write a fast decimal exactly as it was sent: its mantissa's digits, a lua
+-- integer or an Int64, with the point placed by its exponent
+local function decimal_text(mantissa, exponent)
+  local digits = tostring(mantissa)
+  local sign = ""
+
+  if digits:sub(1, 1) == "-" then
+    sign = "-"
+    digits = digits:sub(2)
+  end
+
+  if exponent >= 0 then
+    if digits == "0" then return "0" end
+
+    return sign .. digits .. string.rep("0", exponent)
+  end
+
+  local places = -exponent
+
+  if #digits <= places then
+    digits = string.rep("0", places - #digits + 1) .. digits
+  end
+
+  return sign .. digits:sub(1, #digits - places) .. "." .. digits:sub(#digits - places + 1)
+end
+
 -- transfer operator state, isolated by directed transport stream
 local stream_states = {}
 
@@ -1750,12 +1776,12 @@ end
 eurex_t7_marketsignals_fast_v8_1.md_statistic_value = {}
 
 -- Display: MD Statistic Value
-eurex_t7_marketsignals_fast_v8_1.md_statistic_value.display = function(value)
+eurex_t7_marketsignals_fast_v8_1.md_statistic_value.display = function(value, mantissa, exponent)
   if value == nil then
     return "MD Statistic Value: No Value"
   end
 
-  return "MD Statistic Value: "..value
+  return "MD Statistic Value: "..decimal_text(mantissa, exponent)
 end
 
 -- Dissect: MD Statistic Value
@@ -1783,7 +1809,7 @@ eurex_t7_marketsignals_fast_v8_1.md_statistic_value.dissect = function(buffer, o
 
   local range = buffer(start, offset - start)
 
-  local display = eurex_t7_marketsignals_fast_v8_1.md_statistic_value.display(value)
+  local display = eurex_t7_marketsignals_fast_v8_1.md_statistic_value.display(value, mantissa, exponent)
 
   if value == nil then
     local absent = parent:add(omi_eurex_t7_marketsignals_fast_v8_1.fields.md_statistic_value, range, 0/0, display)

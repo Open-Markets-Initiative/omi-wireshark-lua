@@ -271,8 +271,7 @@ txse_txseequities_bale_rake_v1_1.auction_start.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_txse_txseequities_bale_rake_v1_1.fields.auction_start
   if txse_txseequities_bale_rake_v1_1.timestamp_format == 3 then field = omi_txse_txseequities_bale_rake_v1_1.fields.auction_start_utc end
 
@@ -1324,8 +1323,7 @@ txse_txseequities_bale_rake_v1_1.transact_time.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_txse_txseequities_bale_rake_v1_1.fields.transact_time
   if txse_txseequities_bale_rake_v1_1.timestamp_format == 3 then field = omi_txse_txseequities_bale_rake_v1_1.fields.transact_time_utc end
 

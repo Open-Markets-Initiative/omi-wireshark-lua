@@ -6454,8 +6454,7 @@ euronext_optiq_orderentrygateway_sbe_v5_17.sending_time.dissect = function(buffe
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v5_17.fields.sending_time
   if euronext_optiq_orderentrygateway_sbe_v5_17.timestamp_format == 3 then field = omi_euronext_optiq_orderentrygateway_sbe_v5_17.fields.sending_time_utc end
 

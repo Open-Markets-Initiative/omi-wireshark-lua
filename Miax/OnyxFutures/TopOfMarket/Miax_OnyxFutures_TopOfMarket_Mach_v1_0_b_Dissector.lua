@@ -1088,8 +1088,14 @@ miax_onyxfutures_topofmarket_mach_v1_0_b.spread_type = {}
 miax_onyxfutures_topofmarket_mach_v1_0_b.spread_type.size = 1
 
 -- Display: Spread Type
+miax_onyxfutures_topofmarket_mach_v1_0_b.spread_type.labels = {
+  ["S"] = "Spread Type: Standard Calendar Spread (S)",
+  ["E"] = "Spread Type: Equity Calendar Spread (E)",
+  ["B"] = "Spread Type: Butterfly Spread (B)",
+}
+
 miax_onyxfutures_topofmarket_mach_v1_0_b.spread_type.display = function(value)
-  return "Spread Type: "..value
+  return miax_onyxfutures_topofmarket_mach_v1_0_b.spread_type.labels[value] or "Spread Type: Unknown("..value..")"
 end
 
 -- Dissect: Spread Type
@@ -1198,8 +1204,7 @@ miax_onyxfutures_topofmarket_mach_v1_0_b.timestamp.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_miax_onyxfutures_topofmarket_mach_v1_0_b.fields.timestamp
   if miax_onyxfutures_topofmarket_mach_v1_0_b.timestamp_format == 3 then field = omi_miax_onyxfutures_topofmarket_mach_v1_0_b.fields.timestamp_utc end
 
@@ -1341,9 +1346,6 @@ miax_onyxfutures_topofmarket_mach_v1_0_b.trading_collar_variation_type.size = 1
 miax_onyxfutures_topofmarket_mach_v1_0_b.trading_collar_variation_type.labels = {
   ["D"] = "Trading Collar Variation Type: Product Dollar Collar Value (D)",
   ["P"] = "Trading Collar Variation Type: Product Collar Percentage Value (P)",
-  ["S"] = "Trading Collar Variation Type: Standard Calendar Spread (S)",
-  ["E"] = "Trading Collar Variation Type: Equity Calendar Spread (E)",
-  ["B"] = "Trading Collar Variation Type: Butterfly Spread (B)",
 }
 
 miax_onyxfutures_topofmarket_mach_v1_0_b.trading_collar_variation_type.display = function(value)

@@ -1294,8 +1294,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.second.current = nil
 
 -- Generated: Second
 sgx_titandt_depthofbook_glimpse_v1_4.second.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_sgx_titandt_depthofbook_glimpse_v1_4.fields.second
   if sgx_titandt_depthofbook_glimpse_v1_4.timestamp_format == 3 then field = omi_sgx_titandt_depthofbook_glimpse_v1_4.fields.second_utc end
   local second = parent:add(field, range, NSTime.new(value, 0))
@@ -1308,8 +1307,7 @@ sgx_titandt_depthofbook_glimpse_v1_4.second.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = range:uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_sgx_titandt_depthofbook_glimpse_v1_4.fields.second
   if sgx_titandt_depthofbook_glimpse_v1_4.timestamp_format == 3 then field = omi_sgx_titandt_depthofbook_glimpse_v1_4.fields.second_utc end
 

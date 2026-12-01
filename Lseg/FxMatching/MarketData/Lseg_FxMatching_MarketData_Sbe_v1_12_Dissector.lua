@@ -531,8 +531,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.last_update_time.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.last_update_time
   if lseg_fxmatching_marketdata_sbe_v1_12.timestamp_format == 3 then field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.last_update_time_utc end
 
@@ -731,8 +730,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_end_date.dissect = function(bu
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_statistic_end_date
   if lseg_fxmatching_marketdata_sbe_v1_12.timestamp_format == 3 then field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_statistic_end_date_utc end
 
@@ -755,8 +753,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.md_statistic_start_date.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_int64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_statistic_start_date
   if lseg_fxmatching_marketdata_sbe_v1_12.timestamp_format == 3 then field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.md_statistic_start_date_utc end
 
@@ -1211,8 +1208,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.sending_time.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.sending_time
   if lseg_fxmatching_marketdata_sbe_v1_12.timestamp_format == 3 then field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.sending_time_utc end
 
@@ -1320,8 +1316,7 @@ lseg_fxmatching_marketdata_sbe_v1_12.transact_time.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:le_uint64()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.transact_time
   if lseg_fxmatching_marketdata_sbe_v1_12.timestamp_format == 3 then field = omi_lseg_fxmatching_marketdata_sbe_v1_12.fields.transact_time_utc end
 

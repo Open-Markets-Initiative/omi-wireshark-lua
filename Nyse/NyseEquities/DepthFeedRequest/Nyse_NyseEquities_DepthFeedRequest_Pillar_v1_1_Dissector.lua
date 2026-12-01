@@ -457,8 +457,7 @@ nyse_nyseequities_depthfeedrequest_pillar_v1_1.seconds.dissect = function(buffer
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.seconds
   if nyse_nyseequities_depthfeedrequest_pillar_v1_1.timestamp_format == 3 then field = omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.seconds_utc end
 
@@ -857,8 +856,7 @@ nyse_nyseequities_depthfeedrequest_pillar_v1_1.send_time.dissect = function(buff
     local seconds = buffer(offset, 4):le_uint()
     local nanoseconds = buffer(offset + 4, 4):le_uint()
     local length = nyse_nyseequities_depthfeedrequest_pillar_v1_1.send_time.size
-    -- A field's absolute time base is fixed when it is declared, so the
-    -- protocol declares one per base and the preference picks between them
+    -- The preference picks the field declared in its time base
     local field = omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.send_time_utc
     if nyse_nyseequities_depthfeedrequest_pillar_v1_1.timestamp_format == 2 then field = omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.send_time end
     parent = parent:add(field, buffer(offset, length), NSTime.new(seconds, nanoseconds))

@@ -622,8 +622,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.epoch_time.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.epoch_time
   if cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp_format == 3 then field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.epoch_time_utc end
 
@@ -1285,8 +1284,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.midnight_reference.current = nil
 
 -- Generated: Midnight Reference
 cboe_cfefutures_multicasttop_spin_v1_2_22.midnight_reference.generated = function(value, range, packet, parent)
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.midnight_reference
   if cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp_format == 3 then field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.midnight_reference_utc end
   local midnight_reference = parent:add(field, range, NSTime.new(value, 0))
@@ -1299,8 +1297,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.midnight_reference.dissect = function(
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.midnight_reference
   if cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp_format == 3 then field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.midnight_reference_utc end
 
@@ -1858,8 +1855,7 @@ cboe_cfefutures_multicasttop_spin_v1_2_22.unit_timestamp.dissect = function(buff
   local range = buffer(offset, length)
   local value = range:le_uint()
 
-  -- A field's absolute time base is fixed when it is declared, so the
-  -- protocol declares one per base and the preference picks between them
+  -- The preference picks the field declared in its time base
   local field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.unit_timestamp
   if cboe_cfefutures_multicasttop_spin_v1_2_22.timestamp_format == 3 then field = omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.unit_timestamp_utc end
 
