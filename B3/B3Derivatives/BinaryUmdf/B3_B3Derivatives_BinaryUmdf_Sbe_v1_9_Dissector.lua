@@ -8048,8 +8048,17 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.size =
   b3_b3derivatives_binaryumdf_sbe_v1_9.week.size
 
 -- Display: Contract Settl Month
-b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.display = function(packet, parent, length)
-  return ""
+b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.display = function(packet, parent, year, month, day, week)
+  if year == 0 then
+    return "No Value"
+  end
+
+  local text = string.format("%04d", year)
+  if month ~= 0 then text = text..string.format("-%02d", month) end
+  if day ~= 0 then text = text..string.format("-%02d", day) end
+  if week ~= 0 then text = text.." week "..week end
+
+  return text
 end
 
 -- Dissect Fields: Contract Settl Month
@@ -8068,7 +8077,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.fields = function(buff
   -- Week: uint8
   index, week = b3_b3derivatives_binaryumdf_sbe_v1_9.week.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day, week
 end
 
 -- Dissect: Contract Settl Month
@@ -8076,10 +8085,10 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.dissect = function(buf
   if show.structs then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_9.fields.contract_settl_month, buffer(offset, 0))
-    local index = b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.fields(buffer, offset, packet, parent)
+    local index, year, month, day, week = b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.display(packet, parent, length)
+    local display = b3_b3derivatives_binaryumdf_sbe_v1_9.contract_settl_month.display(packet, parent, year, month, day, week)
     parent:append_text(display)
 
     return index, parent
@@ -8100,8 +8109,17 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.size =
   b3_b3derivatives_binaryumdf_sbe_v1_9.week.size
 
 -- Display: Maturity Month Year
-b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.display = function(packet, parent, length)
-  return ""
+b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.display = function(packet, parent, year, month, day, week)
+  if year == 0 then
+    return "No Value"
+  end
+
+  local text = string.format("%04d", year)
+  if month ~= 0 then text = text..string.format("-%02d", month) end
+  if day ~= 0 then text = text..string.format("-%02d", day) end
+  if week ~= 0 then text = text.." week "..week end
+
+  return text
 end
 
 -- Dissect Fields: Maturity Month Year
@@ -8120,7 +8138,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.fields = function(buffe
   -- Week: uint8
   index, week = b3_b3derivatives_binaryumdf_sbe_v1_9.week.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day, week
 end
 
 -- Dissect: Maturity Month Year
@@ -8128,10 +8146,10 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.dissect = function(buff
   if show.structs then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_9.fields.maturity_month_year, buffer(offset, 0))
-    local index = b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.fields(buffer, offset, packet, parent)
+    local index, year, month, day, week = b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.display(packet, parent, length)
+    local display = b3_b3derivatives_binaryumdf_sbe_v1_9.maturity_month_year.display(packet, parent, year, month, day, week)
     parent:append_text(display)
 
     return index, parent

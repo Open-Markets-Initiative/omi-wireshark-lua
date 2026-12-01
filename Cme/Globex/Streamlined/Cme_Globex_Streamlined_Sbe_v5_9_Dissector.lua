@@ -5470,8 +5470,17 @@ cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.size =
   cme_globex_streamlined_sbe_v5_9.week.size
 
 -- Display: Underlying Maturity Month Year
-cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.display = function(packet, parent, length)
-  return ""
+cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.display = function(packet, parent, year, month, day, week)
+  if year == 65535 then
+    return "No Value"
+  end
+
+  local text = string.format("%04d", year)
+  if month ~= 255 then text = text..string.format("-%02d", month) end
+  if day ~= 255 then text = text..string.format("-%02d", day) end
+  if week ~= 255 then text = text.." week "..week end
+
+  return text
 end
 
 -- Dissect Fields: Underlying Maturity Month Year
@@ -5490,7 +5499,7 @@ cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.fields = function
   -- Week: uint8
   index, week = cme_globex_streamlined_sbe_v5_9.week.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day, week
 end
 
 -- Dissect: Underlying Maturity Month Year
@@ -5498,10 +5507,10 @@ cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.dissect = functio
   if show.structs then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.underlying_maturity_month_year, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.fields(buffer, offset, packet, parent)
+    local index, year, month, day, week = cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_9.underlying_maturity_month_year.display(packet, parent, year, month, day, week)
     parent:append_text(display)
 
     return index, parent
@@ -5745,8 +5754,17 @@ cme_globex_streamlined_sbe_v5_9.maturity_month_year.size =
   cme_globex_streamlined_sbe_v5_9.week.size
 
 -- Display: Maturity Month Year
-cme_globex_streamlined_sbe_v5_9.maturity_month_year.display = function(packet, parent, length)
-  return ""
+cme_globex_streamlined_sbe_v5_9.maturity_month_year.display = function(packet, parent, year, month, day, week)
+  if year == 65535 then
+    return "No Value"
+  end
+
+  local text = string.format("%04d", year)
+  if month ~= 255 then text = text..string.format("-%02d", month) end
+  if day ~= 255 then text = text..string.format("-%02d", day) end
+  if week ~= 255 then text = text.." week "..week end
+
+  return text
 end
 
 -- Dissect Fields: Maturity Month Year
@@ -5765,7 +5783,7 @@ cme_globex_streamlined_sbe_v5_9.maturity_month_year.fields = function(buffer, of
   -- Week: uint8
   index, week = cme_globex_streamlined_sbe_v5_9.week.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day, week
 end
 
 -- Dissect: Maturity Month Year
@@ -5773,10 +5791,10 @@ cme_globex_streamlined_sbe_v5_9.maturity_month_year.dissect = function(buffer, o
   if show.structs then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.maturity_month_year, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_9.maturity_month_year.fields(buffer, offset, packet, parent)
+    local index, year, month, day, week = cme_globex_streamlined_sbe_v5_9.maturity_month_year.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = cme_globex_streamlined_sbe_v5_9.maturity_month_year.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_9.maturity_month_year.display(packet, parent, year, month, day, week)
     parent:append_text(display)
 
     return index, parent
@@ -6383,8 +6401,17 @@ cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.size =
   cme_globex_streamlined_sbe_v5_9.week.size
 
 -- Display: Leg Maturity Month Year
-cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.display = function(packet, parent, length)
-  return ""
+cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.display = function(packet, parent, year, month, day, week)
+  if year == 65535 then
+    return "No Value"
+  end
+
+  local text = string.format("%04d", year)
+  if month ~= 255 then text = text..string.format("-%02d", month) end
+  if day ~= 255 then text = text..string.format("-%02d", day) end
+  if week ~= 255 then text = text.." week "..week end
+
+  return text
 end
 
 -- Dissect Fields: Leg Maturity Month Year
@@ -6403,7 +6430,7 @@ cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.fields = function(buffer
   -- Week: uint8
   index, week = cme_globex_streamlined_sbe_v5_9.week.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day, week
 end
 
 -- Dissect: Leg Maturity Month Year
@@ -6411,10 +6438,10 @@ cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.dissect = function(buffe
   if show.structs then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.leg_maturity_month_year, buffer(offset, 0))
-    local index = cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.fields(buffer, offset, packet, parent)
+    local index, year, month, day, week = cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.display(packet, parent, length)
+    local display = cme_globex_streamlined_sbe_v5_9.leg_maturity_month_year.display(packet, parent, year, month, day, week)
     parent:append_text(display)
 
     return index, parent

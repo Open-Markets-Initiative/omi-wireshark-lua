@@ -9626,16 +9626,16 @@ end
 bse_bseindia_eti_fbe_v1_6_14.response_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = bse_bseindia_eti_fbe_v1_6_14.request_time.dissect(buffer, index, packet, parent)
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Msg Seq Num: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Msg Seq Num: int
   index, msg_seq_num = bse_bseindia_eti_fbe_v1_6_14.msg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -9685,7 +9685,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.user_password_change_response.fields = function(buffer, offset, packet, parent, size_of_user_password_change_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -9742,7 +9742,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.user_logout_response.fields = function(buffer, offset, packet, parent, size_of_user_logout_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -9799,7 +9799,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.user_login_response.fields = function(buffer, offset, packet, parent, size_of_user_login_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -9809,16 +9809,16 @@ bse_bseindia_eti_fbe_v1_6_14.user_login_response.fields = function(buffer, offse
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Login Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Login Time: UTCTimestamp
   index, last_login_time = bse_bseindia_eti_fbe_v1_6_14.last_login_time.dissect(buffer, index, packet, parent)
 
-  -- Days Left For Passwd Expiry: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Days Left For Passwd Expiry: int
   index, days_left_for_passwd_expiry = bse_bseindia_eti_fbe_v1_6_14.days_left_for_passwd_expiry.dissect(buffer, index, packet, parent)
 
-  -- Grace Logins Left: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Grace Logins Left: int
   index, grace_logins_left = bse_bseindia_eti_fbe_v1_6_14.grace_logins_left.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -9872,7 +9872,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.unsubscribe_response.fields = function(buffer, offset, packet, parent, size_of_unsubscribe_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -9931,31 +9931,31 @@ end
 bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Time Out: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Out: UTCTimestamp
   index, trd_reg_ts_time_out = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_out.dissect(buffer, index, packet, parent)
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Sub Id: int
   index, appl_sub_id = bse_bseindia_eti_fbe_v1_6_14.appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Msg Id: 16 Byte Nullable
+  -- Appl Msg Id: data
   index, appl_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Appl Id: int
   index, appl_id = bse_bseindia_eti_fbe_v1_6_14.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Resend Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Resend Flag: int
   index, appl_resend_flag = bse_bseindia_eti_fbe_v1_6_14.appl_resend_flag.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = bse_bseindia_eti_fbe_v1_6_14.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = bse_bseindia_eti_fbe_v1_6_14.pad7.dissect(buffer, index, packet, parent)
   else
@@ -10005,7 +10005,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast.fields = function(buffer, offset, packet, parent, size_of_trading_session_status_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10015,19 +10015,19 @@ bse_bseindia_eti_fbe_v1_6_14.trading_session_status_broadcast.fields = function(
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = bse_bseindia_eti_fbe_v1_6_14.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trad Ses Event: int
   index, trad_ses_event = bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Msg Id: 16 Byte Nullable
+  -- Ref Appl Last Msg Id: data
   index, ref_appl_last_msg_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = bse_bseindia_eti_fbe_v1_6_14.pad7.dissect(buffer, index, packet, parent)
   else
@@ -10082,28 +10082,28 @@ end
 bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Seq Num: int
   index, appl_seq_num = bse_bseindia_eti_fbe_v1_6_14.appl_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Sub Id: int
   index, appl_sub_id = bse_bseindia_eti_fbe_v1_6_14.appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Resend Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Resend Flag: int
   index, appl_resend_flag = bse_bseindia_eti_fbe_v1_6_14.appl_resend_flag.dissect(buffer, index, packet, parent)
 
-  -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Appl Id: int
   index, appl_id = bse_bseindia_eti_fbe_v1_6_14.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = bse_bseindia_eti_fbe_v1_6_14.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = bse_bseindia_eti_fbe_v1_6_14.pad7.dissect(buffer, index, packet, parent)
   else
@@ -10153,7 +10153,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast.fields = function(buffer, offset, packet, parent, size_of_trade_enhancement_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10163,52 +10163,52 @@ bse_bseindia_eti_fbe_v1_6_14.trade_enhancement_broadcast.fields = function(buffe
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Price: PriceType
   index, clearing_trade_price = bse_bseindia_eti_fbe_v1_6_14.clearing_trade_price.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = bse_bseindia_eti_fbe_v1_6_14.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Id: int
   index, trade_id = bse_bseindia_eti_fbe_v1_6_14.trade_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Session Id: int
   index, root_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.root_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Side Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Side Trade Id: int
   index, side_trade_id = bse_bseindia_eti_fbe_v1_6_14.side_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Match Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Date: LocalMktDate
   index, match_date = bse_bseindia_eti_fbe_v1_6_14.match_date.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Qty: Qty
   index, clearing_trade_qty = bse_bseindia_eti_fbe_v1_6_14.clearing_trade_qty.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Auto Accept Indicator: 1 Byte Ascii String Enum with 2 values
+  -- Auto Accept Indicator: Boolean
   index, auto_accept_indicator = bse_bseindia_eti_fbe_v1_6_14.auto_accept_indicator.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = bse_bseindia_eti_fbe_v1_6_14.pad5.dissect(buffer, index, packet, parent)
   else
@@ -10262,7 +10262,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.trade_broadcast.fields = function(buffer, offset, packet, parent, size_of_trade_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10272,208 +10272,208 @@ bse_bseindia_eti_fbe_v1_6_14.trade_broadcast.fields = function(buffer, offset, p
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Related Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Security Id: int
   index, related_security_id = bse_bseindia_eti_fbe_v1_6_14.related_security_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = bse_bseindia_eti_fbe_v1_6_14.last_px.dissect(buffer, index, packet, parent)
 
-  -- Side Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Side Last Px: PriceType
   index, side_last_px = bse_bseindia_eti_fbe_v1_6_14.side_last_px.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Price: PriceType
   index, clearing_trade_price = bse_bseindia_eti_fbe_v1_6_14.clearing_trade_price.dissect(buffer, index, packet, parent)
 
-  -- Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Yield: PriceType
   index, yield = bse_bseindia_eti_fbe_v1_6_14.yield.dissect(buffer, index, packet, parent)
 
-  -- Underlying Dirty Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Dirty Price: PriceType
   index, underlying_dirty_price = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = bse_bseindia_eti_fbe_v1_6_14.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Id: int
   index, trade_id = bse_bseindia_eti_fbe_v1_6_14.trade_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Trade Id: int
   index, orig_trade_id = bse_bseindia_eti_fbe_v1_6_14.orig_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Executing Unit: int
   index, root_party_id_executing_unit = bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Session Id: int
   index, root_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.root_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Executing Trader: int
   index, root_party_id_executing_trader = bse_bseindia_eti_fbe_v1_6_14.root_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Clearing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Clearing Unit: int
   index, root_party_id_clearing_unit = bse_bseindia_eti_fbe_v1_6_14.root_party_id_clearing_unit.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = bse_bseindia_eti_fbe_v1_6_14.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Related Symbol: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Symbol: int
   index, related_symbol = bse_bseindia_eti_fbe_v1_6_14.related_symbol.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = bse_bseindia_eti_fbe_v1_6_14.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Side Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Side Last Qty: int
   index, side_last_qty = bse_bseindia_eti_fbe_v1_6_14.side_last_qty.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Qty: Qty
   index, clearing_trade_qty = bse_bseindia_eti_fbe_v1_6_14.clearing_trade_qty.dissect(buffer, index, packet, parent)
 
-  -- Side Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Side Trade Id: int
   index, side_trade_id = bse_bseindia_eti_fbe_v1_6_14.side_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Match Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Date: LocalMktDate
   index, match_date = bse_bseindia_eti_fbe_v1_6_14.match_date.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = bse_bseindia_eti_fbe_v1_6_14.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Strategy Link Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Strategy Link Id: int
   index, strategy_link_id = bse_bseindia_eti_fbe_v1_6_14.strategy_link_id.dissect(buffer, index, packet, parent)
 
-  -- Tot Num Trade Reports: 4 Byte Signed Fixed Width Integer Nullable
+  -- Tot Num Trade Reports: int
   index, tot_num_trade_reports = bse_bseindia_eti_fbe_v1_6_14.tot_num_trade_reports.dissect(buffer, index, packet, parent)
 
-  -- Filler4v2: 2 Byte
+  -- Filler4v2: int
   if show.padding then
     index, filler4v2 = bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4v2.size
   end
 
-  -- Multi Leg Reporting Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multi Leg Reporting Type: int
   index, multi_leg_reporting_type = bse_bseindia_eti_fbe_v1_6_14.multi_leg_reporting_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Report Type: int
   index, trade_report_type = bse_bseindia_eti_fbe_v1_6_14.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Transfer Reason: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transfer Reason: int
   index, transfer_reason = bse_bseindia_eti_fbe_v1_6_14.transfer_reason.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Root Party Id Beneficiary: Freetext
   index, root_party_id_beneficiary = bse_bseindia_eti_fbe_v1_6_14.root_party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Root Party Id Take Up Trading Firm: Freetext
   index, root_party_id_take_up_trading_firm = bse_bseindia_eti_fbe_v1_6_14.root_party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Root Party Id Order Origination Firm: AlphaNumeric
   index, root_party_id_order_origination_firm = bse_bseindia_eti_fbe_v1_6_14.root_party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Match Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Match Type: int
   index, match_type = bse_bseindia_eti_fbe_v1_6_14.match_type.dissect(buffer, index, packet, parent)
 
-  -- Match Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Match Sub Type: int
   index, match_sub_type = bse_bseindia_eti_fbe_v1_6_14.match_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Aggressor Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Aggressor Indicator: int
   index, aggressor_indicator = bse_bseindia_eti_fbe_v1_6_14.aggressor_indicator.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Capacity: int
   index, trading_capacity = bse_bseindia_eti_fbe_v1_6_14.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = bse_bseindia_eti_fbe_v1_6_14.account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String
+  -- Position Effect: char
   index, position_effect = bse_bseindia_eti_fbe_v1_6_14.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Chartext
   index, free_text_3 = bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Order Category: 1 Byte Ascii String Enum with 3 values
+  -- Order Category: char
   index, order_category = bse_bseindia_eti_fbe_v1_6_14.order_category.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Ord Type: int
   index, ord_type = bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Related Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Related Product Complex: int
   index, related_product_complex = bse_bseindia_eti_fbe_v1_6_14.related_product_complex.dissect(buffer, index, packet, parent)
 
-  -- Order Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Order Side: int
   index, order_side = bse_bseindia_eti_fbe_v1_6_14.order_side.dissect(buffer, index, packet, parent)
 
-  -- Root Party Clearing Organization: 4 Byte Ascii String Nullable
+  -- Root Party Clearing Organization: Freetext
   index, root_party_clearing_organization = bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_organization.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Executing Firm: Freetext
   index, root_party_executing_firm = bse_bseindia_eti_fbe_v1_6_14.root_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Root Party Executing Trader: Freetext
   index, root_party_executing_trader = bse_bseindia_eti_fbe_v1_6_14.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Clearing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Clearing Firm: Freetext
   index, root_party_clearing_firm = bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_firm.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = bse_bseindia_eti_fbe_v1_6_14.pad7.dissect(buffer, index, packet, parent)
   else
@@ -10521,7 +10521,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect(buffer, index, packet, parent)
 
   return index
@@ -10567,7 +10567,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification.fields = function(buffer, offset, packet, parent, size_of_throttle_update_notification)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10577,13 +10577,13 @@ bse_bseindia_eti_fbe_v1_6_14.throttle_update_notification.fields = function(buff
   -- Notif Header Comp: Struct of 1 fields
   index, notif_header_comp = bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Throttle Time Interval: 8 Byte Signed Fixed Width Integer Nullable
+  -- Throttle Time Interval: int
   index, throttle_time_interval = bse_bseindia_eti_fbe_v1_6_14.throttle_time_interval.dissect(buffer, index, packet, parent)
 
-  -- Throttle No Msgs: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Throttle No Msgs: int
   index, throttle_no_msgs = bse_bseindia_eti_fbe_v1_6_14.throttle_no_msgs.dissect(buffer, index, packet, parent)
 
-  -- Throttle Disconnect Limit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Throttle Disconnect Limit: int
   index, throttle_disconnect_limit = bse_bseindia_eti_fbe_v1_6_14.throttle_disconnect_limit.dissect(buffer, index, packet, parent)
 
   return index
@@ -10633,7 +10633,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast.fields = function(buffer, offset, packet, parent, size_of_tm_trading_session_status_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10643,10 +10643,10 @@ bse_bseindia_eti_fbe_v1_6_14.tm_trading_session_status_broadcast.fields = functi
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trad Ses Event: int
   index, trad_ses_event = bse_bseindia_eti_fbe_v1_6_14.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = bse_bseindia_eti_fbe_v1_6_14.pad7.dissect(buffer, index, packet, parent)
   else
@@ -10700,7 +10700,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.subscribe_response.fields = function(buffer, offset, packet, parent, size_of_subscribe_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10710,10 +10710,10 @@ bse_bseindia_eti_fbe_v1_6_14.subscribe_response.fields = function(buffer, offset
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Sub Id: int
   index, appl_sub_id = bse_bseindia_eti_fbe_v1_6_14.appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -10767,7 +10767,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.session_registration_response.fields = function(buffer, offset, packet, parent, size_of_session_registration_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10777,20 +10777,20 @@ bse_bseindia_eti_fbe_v1_6_14.session_registration_response.fields = function(buf
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Status: 1 Byte Ascii String Enum with 2 values
+  -- Status: Boolean
   index, status = bse_bseindia_eti_fbe_v1_6_14.status.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = bse_bseindia_eti_fbe_v1_6_14.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.pad1.size
   end
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -10861,7 +10861,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.session_password_change_response.fields = function(buffer, offset, packet, parent, size_of_session_password_change_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10916,19 +10916,19 @@ end
 bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Sub Id: int
   index, appl_sub_id = bse_bseindia_eti_fbe_v1_6_14.appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Appl Id: int
   index, appl_id = bse_bseindia_eti_fbe_v1_6_14.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = bse_bseindia_eti_fbe_v1_6_14.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -10978,7 +10978,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast.fields = function(buffer, offset, packet, parent, size_of_service_availability_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -10988,28 +10988,28 @@ bse_bseindia_eti_fbe_v1_6_14.service_availability_broadcast.fields = function(bu
   -- Nrbc Header Comp: Struct of 5 fields
   index, nrbc_header_comp = bse_bseindia_eti_fbe_v1_6_14.nrbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Matching Engine Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Matching Engine Trade Date: LocalMktDate
   index, matching_engine_trade_date = bse_bseindia_eti_fbe_v1_6_14.matching_engine_trade_date.dissect(buffer, index, packet, parent)
 
-  -- Trade Manager Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Manager Trade Date: LocalMktDate
   index, trade_manager_trade_date = bse_bseindia_eti_fbe_v1_6_14.trade_manager_trade_date.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Seq Trade Date: LocalMktDate
   index, appl_seq_trade_date = bse_bseindia_eti_fbe_v1_6_14.appl_seq_trade_date.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Matching Engine Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Matching Engine Status: int
   index, matching_engine_status = bse_bseindia_eti_fbe_v1_6_14.matching_engine_status.dissect(buffer, index, packet, parent)
 
-  -- Trade Manager Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Trade Manager Status: int
   index, trade_manager_status = bse_bseindia_eti_fbe_v1_6_14.trade_manager_status.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Status: int
   index, appl_seq_status = bse_bseindia_eti_fbe_v1_6_14.appl_seq_status.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = bse_bseindia_eti_fbe_v1_6_14.pad7.dissect(buffer, index, packet, parent)
   else
@@ -11063,7 +11063,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast.fields = function(buffer, offset, packet, parent, size_of_risk_notification_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -11073,52 +11073,52 @@ bse_bseindia_eti_fbe_v1_6_14.risk_notification_broadcast.fields = function(buffe
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = bse_bseindia_eti_fbe_v1_6_14.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = bse_bseindia_eti_fbe_v1_6_14.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Detail Id Executing Unit: int
   index, party_detail_id_executing_unit = bse_bseindia_eti_fbe_v1_6_14.party_detail_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Id Executing System: 4 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Requesting Party Id Executing System: int
   index, requesting_party_id_executing_system = bse_bseindia_eti_fbe_v1_6_14.requesting_party_id_executing_system.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Market Id: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Market Id: int
   index, market_id = bse_bseindia_eti_fbe_v1_6_14.market_id.dissect(buffer, index, packet, parent)
 
-  -- Risk Mode Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Mode Status: int
   index, risk_mode_status = bse_bseindia_eti_fbe_v1_6_14.risk_mode_status.dissect(buffer, index, packet, parent)
 
-  -- Segment Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 17 values
+  -- Segment Indicator: int
   index, segment_indicator = bse_bseindia_eti_fbe_v1_6_14.segment_indicator.dissect(buffer, index, packet, parent)
 
-  -- List Update Action: 1 Byte Ascii String Enum with 2 values
+  -- List Update Action: char
   index, list_update_action = bse_bseindia_eti_fbe_v1_6_14.list_update_action.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Action: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Risk Limit Action: int
   index, risk_limit_action = bse_bseindia_eti_fbe_v1_6_14.risk_limit_action.dissect(buffer, index, packet, parent)
 
-  -- Scope Identifier: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Scope Identifier: int
   index, scope_identifier = bse_bseindia_eti_fbe_v1_6_14.scope_identifier.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Entering Firm: 9 Byte Ascii String Nullable
+  -- Requesting Party Entering Firm: AlphaNumeric
   index, requesting_party_entering_firm = bse_bseindia_eti_fbe_v1_6_14.requesting_party_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Clearing Firm: 9 Byte Ascii String Nullable
+  -- Requesting Party Clearing Firm: AlphaNumeric
   index, requesting_party_clearing_firm = bse_bseindia_eti_fbe_v1_6_14.requesting_party_clearing_firm.dissect(buffer, index, packet, parent)
 
-  -- Business Unit Symbol: 8 Byte Ascii String Nullable
+  -- Business Unit Symbol: String
   index, business_unit_symbol = bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -11172,7 +11172,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast.fields = function(buffer, offset, packet, parent, size_of_risk_collateral_alert_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -11182,43 +11182,43 @@ bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_broadcast.fields = function(b
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Orig Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Time: UTCTimestamp
   index, orig_time = bse_bseindia_eti_fbe_v1_6_14.orig_time.dissect(buffer, index, packet, parent)
 
-  -- Percentage Utilized: 4 Byte Signed Fixed Width Integer Nullable
+  -- Percentage Utilized: int
   index, percentage_utilized = bse_bseindia_eti_fbe_v1_6_14.percentage_utilized.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Market Id: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Market Id: int
   index, market_id = bse_bseindia_eti_fbe_v1_6_14.market_id.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Rrm State: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Rrm State: int
   index, rrm_state = bse_bseindia_eti_fbe_v1_6_14.rrm_state.dissect(buffer, index, packet, parent)
 
-  -- Member Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Member Type: int
   index, member_type = bse_bseindia_eti_fbe_v1_6_14.member_type.dissect(buffer, index, packet, parent)
 
-  -- Increment Decrement Status: 1 Byte Signed Fixed Width Integer Enum with 4 values
+  -- Increment Decrement Status: int
   index, increment_decrement_status = bse_bseindia_eti_fbe_v1_6_14.increment_decrement_status.dissect(buffer, index, packet, parent)
 
-  -- Segment Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 17 values
+  -- Segment Indicator: int
   index, segment_indicator = bse_bseindia_eti_fbe_v1_6_14.segment_indicator.dissect(buffer, index, packet, parent)
 
-  -- Duration: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Duration: int
   index, duration = bse_bseindia_eti_fbe_v1_6_14.duration.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Business Unit Symbol: 8 Byte Ascii String Nullable
+  -- Business Unit Symbol: String
   index, business_unit_symbol = bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -11289,7 +11289,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast.fields = function(buffer, offset, packet, parent, size_of_risk_collateral_alert_admin_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -11299,52 +11299,52 @@ bse_bseindia_eti_fbe_v1_6_14.risk_collateral_alert_admin_broadcast.fields = func
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Total Collateral: 8 Byte Signed Fixed Width Integer Nullable
+  -- Total Collateral: int
   index, total_collateral = bse_bseindia_eti_fbe_v1_6_14.total_collateral.dissect(buffer, index, packet, parent)
 
-  -- Utilized Collateral: 8 Byte Signed Fixed Width Integer Nullable
+  -- Utilized Collateral: int
   index, utilized_collateral = bse_bseindia_eti_fbe_v1_6_14.utilized_collateral.dissect(buffer, index, packet, parent)
 
-  -- Unutilized Collateral: 8 Byte Signed Fixed Width Integer Nullable
+  -- Unutilized Collateral: int
   index, unutilized_collateral = bse_bseindia_eti_fbe_v1_6_14.unutilized_collateral.dissect(buffer, index, packet, parent)
 
-  -- Orig Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Time: UTCTimestamp
   index, orig_time = bse_bseindia_eti_fbe_v1_6_14.orig_time.dissect(buffer, index, packet, parent)
 
-  -- Percentage Utilized: 4 Byte Signed Fixed Width Integer Nullable
+  -- Percentage Utilized: int
   index, percentage_utilized = bse_bseindia_eti_fbe_v1_6_14.percentage_utilized.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Market Id: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Market Id: int
   index, market_id = bse_bseindia_eti_fbe_v1_6_14.market_id.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Rrm State: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Rrm State: int
   index, rrm_state = bse_bseindia_eti_fbe_v1_6_14.rrm_state.dissect(buffer, index, packet, parent)
 
-  -- Member Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Member Type: int
   index, member_type = bse_bseindia_eti_fbe_v1_6_14.member_type.dissect(buffer, index, packet, parent)
 
-  -- Increment Decrement Status: 1 Byte Signed Fixed Width Integer Enum with 4 values
+  -- Increment Decrement Status: int
   index, increment_decrement_status = bse_bseindia_eti_fbe_v1_6_14.increment_decrement_status.dissect(buffer, index, packet, parent)
 
-  -- Segment Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 17 values
+  -- Segment Indicator: int
   index, segment_indicator = bse_bseindia_eti_fbe_v1_6_14.segment_indicator.dissect(buffer, index, packet, parent)
 
-  -- Duration: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Duration: int
   index, duration = bse_bseindia_eti_fbe_v1_6_14.duration.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Business Unit Symbol: 8 Byte Ascii String Nullable
+  -- Business Unit Symbol: String
   index, business_unit_symbol = bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -11415,7 +11415,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.retransmit_response.fields = function(buffer, offset, packet, parent, size_of_retransmit_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -11425,16 +11425,16 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_response.fields = function(buffer, offse
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl End Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl End Seq Num: SeqNum
   index, appl_end_seq_num = bse_bseindia_eti_fbe_v1_6_14.appl_end_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Ref Appl Last Seq Num: SeqNum
   index, ref_appl_last_seq_num = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Appl Total Message Count: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Total Message Count: int
   index, appl_total_message_count = bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -11488,7 +11488,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response.fields = function(buffer, offset, packet, parent, size_of_retransmit_me_message_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -11498,16 +11498,16 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_response.fields = function(bu
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl Total Message Count: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Total Message Count: int
   index, appl_total_message_count = bse_bseindia_eti_fbe_v1_6_14.appl_total_message_count.dissect(buffer, index, packet, parent)
 
-  -- Appl End Msg Id: 16 Byte Nullable
+  -- Appl End Msg Id: data
   index, appl_end_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Msg Id: 16 Byte Nullable
+  -- Ref Appl Last Msg Id: data
   index, ref_appl_last_msg_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_last_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -11563,31 +11563,31 @@ end
 bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = bse_bseindia_eti_fbe_v1_6_14.request_time.dissect(buffer, index, packet, parent)
 
-  -- Request Out: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Out: UTCTimestamp
   index, request_out = bse_bseindia_eti_fbe_v1_6_14.request_out.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time In: UTCTimestamp
   index, trd_reg_ts_time_in = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_in.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Out: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Out: UTCTimestamp
   index, trd_reg_ts_time_out = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_out.dissect(buffer, index, packet, parent)
 
-  -- Response In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Response In: UTCTimestamp
   index, response_in = bse_bseindia_eti_fbe_v1_6_14.response_in.dissect(buffer, index, packet, parent)
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Msg Seq Num: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Msg Seq Num: int
   index, msg_seq_num = bse_bseindia_eti_fbe_v1_6_14.msg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = bse_bseindia_eti_fbe_v1_6_14.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -11637,7 +11637,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.reject.fields = function(buffer, offset, packet, parent, size_of_reject)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -11647,16 +11647,16 @@ bse_bseindia_eti_fbe_v1_6_14.reject.fields = function(buffer, offset, packet, pa
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Session Reject Reason: 4 Byte Unsigned Fixed Width Integer Enum with 24 values
+  -- Session Reject Reason: int
   index, session_reject_reason = bse_bseindia_eti_fbe_v1_6_14.session_reject_reason.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Session Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Session Status: int
   index, session_status = bse_bseindia_eti_fbe_v1_6_14.session_status.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = bse_bseindia_eti_fbe_v1_6_14.pad1.dissect(buffer, index, packet, parent)
   else
@@ -11733,25 +11733,25 @@ bse_bseindia_eti_fbe_v1_6_14.quote_leg_exec_grp_comp.fields = function(buffer, o
     iteration:set_generated()
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = bse_bseindia_eti_fbe_v1_6_14.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Last Px: PriceType
   index, leg_last_px = bse_bseindia_eti_fbe_v1_6_14.leg_last_px.dissect(buffer, index, packet, parent)
 
-  -- Leg Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Last Qty: Qty
   index, leg_last_qty = bse_bseindia_eti_fbe_v1_6_14.leg_last_qty.dissect(buffer, index, packet, parent)
 
-  -- Leg Exec Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Exec Id: int
   index, leg_exec_id = bse_bseindia_eti_fbe_v1_6_14.leg_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Side: int
   index, leg_side = bse_bseindia_eti_fbe_v1_6_14.leg_side.dissect(buffer, index, packet, parent)
 
-  -- No Quote Events Index: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Events Index: int
   index, no_quote_events_index = bse_bseindia_eti_fbe_v1_6_14.no_quote_events_index.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -11818,58 +11818,58 @@ bse_bseindia_eti_fbe_v1_6_14.quote_event_grp_comp.fields = function(buffer, offs
     iteration:set_generated()
   end
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Event Px: PriceType
   index, quote_event_px = bse_bseindia_eti_fbe_v1_6_14.quote_event_px.dissect(buffer, index, packet, parent)
 
-  -- Quote Msg Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Msg Id: int
   index, quote_msg_id = bse_bseindia_eti_fbe_v1_6_14.quote_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Event Match Id: int
   index, quote_event_match_id = bse_bseindia_eti_fbe_v1_6_14.quote_event_match_id.dissect(buffer, index, packet, parent)
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Exec Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Quote Event Exec Id: int
   index, quote_event_exec_id = bse_bseindia_eti_fbe_v1_6_14.quote_event_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Quote Event Qty: Qty
   index, quote_event_qty = bse_bseindia_eti_fbe_v1_6_14.quote_event_qty.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Event Type: int
   index, quote_event_type = bse_bseindia_eti_fbe_v1_6_14.quote_event_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Quote Event Side: int
   index, quote_event_side = bse_bseindia_eti_fbe_v1_6_14.quote_event_side.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Liquidity Ind: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Quote Event Liquidity Ind: int
   index, quote_event_liquidity_ind = bse_bseindia_eti_fbe_v1_6_14.quote_event_liquidity_ind.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Reason: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Quote Event Reason: int
   index, quote_event_reason = bse_bseindia_eti_fbe_v1_6_14.quote_event_reason.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -11919,7 +11919,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.quote_execution_report.fields = function(buffer, offset, packet, parent, size_of_quote_execution_report)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -11929,19 +11929,19 @@ bse_bseindia_eti_fbe_v1_6_14.quote_execution_report.fields = function(buffer, of
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- No Quote Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Events: Counter
   index, no_quote_events = bse_bseindia_eti_fbe_v1_6_14.no_quote_events.dissect(buffer, index, packet, parent)
 
-  -- Stpc Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Stpc Flag: int
   index, stpc_flag = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect(buffer, index, packet, parent)
 
   -- Repeating: Quote Event Grp Comp
@@ -12001,7 +12001,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast.fields = function(buffer, offset, packet, parent, size_of_quote_exec_report_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -12011,16 +12011,16 @@ bse_bseindia_eti_fbe_v1_6_14.quote_exec_report_broadcast.fields = function(buffe
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- No Quote Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Events: Counter
   index, no_quote_events = bse_bseindia_eti_fbe_v1_6_14.no_quote_events.dissect(buffer, index, packet, parent)
 
-  -- Stpc Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Stpc Flag: int
   index, stpc_flag = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -12085,25 +12085,25 @@ bse_bseindia_eti_fbe_v1_6_14.instrmnt_leg_exec_grp_comp.fields = function(buffer
     iteration:set_generated()
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = bse_bseindia_eti_fbe_v1_6_14.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Last Px: PriceType
   index, leg_last_px = bse_bseindia_eti_fbe_v1_6_14.leg_last_px.dissect(buffer, index, packet, parent)
 
-  -- Leg Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Last Qty: Qty
   index, leg_last_qty = bse_bseindia_eti_fbe_v1_6_14.leg_last_qty.dissect(buffer, index, packet, parent)
 
-  -- Leg Exec Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Exec Id: int
   index, leg_exec_id = bse_bseindia_eti_fbe_v1_6_14.leg_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Side: int
   index, leg_side = bse_bseindia_eti_fbe_v1_6_14.leg_side.dissect(buffer, index, packet, parent)
 
-  -- No Fills Index: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Fills Index: int
   index, no_fills_index = bse_bseindia_eti_fbe_v1_6_14.no_fills_index.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -12160,28 +12160,28 @@ bse_bseindia_eti_fbe_v1_6_14.fills_grp_comp.fields = function(buffer, offset, pa
     iteration:set_generated()
   end
 
-  -- Fill Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Fill Px: PriceType
   index, fill_px = bse_bseindia_eti_fbe_v1_6_14.fill_px.dissect(buffer, index, packet, parent)
 
-  -- Fill Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Fill Yield: PriceType
   index, fill_yield = bse_bseindia_eti_fbe_v1_6_14.fill_yield.dissect(buffer, index, packet, parent)
 
-  -- Fill Dirty Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Fill Dirty Px: PriceType
   index, fill_dirty_px = bse_bseindia_eti_fbe_v1_6_14.fill_dirty_px.dissect(buffer, index, packet, parent)
 
-  -- Fill Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Fill Qty: Qty
   index, fill_qty = bse_bseindia_eti_fbe_v1_6_14.fill_qty.dissect(buffer, index, packet, parent)
 
-  -- Fill Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Fill Match Id: int
   index, fill_match_id = bse_bseindia_eti_fbe_v1_6_14.fill_match_id.dissect(buffer, index, packet, parent)
 
-  -- Fill Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Fill Exec Id: int
   index, fill_exec_id = bse_bseindia_eti_fbe_v1_6_14.fill_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Fill Liquidity Ind: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Fill Liquidity Ind: int
   index, fill_liquidity_ind = bse_bseindia_eti_fbe_v1_6_14.fill_liquidity_ind.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -12235,37 +12235,37 @@ end
 bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = bse_bseindia_eti_fbe_v1_6_14.request_time.dissect(buffer, index, packet, parent)
 
-  -- Request Out: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Out: UTCTimestamp
   index, request_out = bse_bseindia_eti_fbe_v1_6_14.request_out.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time In: UTCTimestamp
   index, trd_reg_ts_time_in = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_in.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Out: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Out: UTCTimestamp
   index, trd_reg_ts_time_out = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_out.dissect(buffer, index, packet, parent)
 
-  -- Response In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Response In: UTCTimestamp
   index, response_in = bse_bseindia_eti_fbe_v1_6_14.response_in.dissect(buffer, index, packet, parent)
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = bse_bseindia_eti_fbe_v1_6_14.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Msg Seq Num: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Msg Seq Num: int
   index, msg_seq_num = bse_bseindia_eti_fbe_v1_6_14.msg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Appl Id: int
   index, appl_id = bse_bseindia_eti_fbe_v1_6_14.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Msg Id: 16 Byte Nullable
+  -- Appl Msg Id: data
   index, appl_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = bse_bseindia_eti_fbe_v1_6_14.last_fragment.dissect(buffer, index, packet, parent)
 
   return index
@@ -12311,7 +12311,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.order_exec_response.fields = function(buffer, offset, packet, parent, size_of_order_exec_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -12321,84 +12321,84 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_response.fields = function(buffer, offse
   -- Response Header Me Comp: Struct of 11 fields
   index, response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Entry Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Entry Time: UTCTimestamp
   index, trd_reg_ts_entry_time = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_entry_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = bse_bseindia_eti_fbe_v1_6_14.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Filler4v2: 2 Byte
+  -- Filler4v2: int
   if show.padding then
     index, filler4v2 = bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4v2.size
   end
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = bse_bseindia_eti_fbe_v1_6_14.triggered.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- No Fills: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Fills: Counter
   index, no_fills = bse_bseindia_eti_fbe_v1_6_14.no_fills.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
   -- Repeating: Fills Grp Comp
@@ -12460,13 +12460,13 @@ bse_bseindia_eti_fbe_v1_6_14.leg_ord_grp_comp.fields = function(buffer, offset, 
     iteration:set_generated()
   end
 
-  -- Leg Account: 2 Byte Ascii String Nullable
+  -- Leg Account: String
   index, leg_account = bse_bseindia_eti_fbe_v1_6_14.leg_account.dissect(buffer, index, packet, parent)
 
-  -- Leg Position Effect: 1 Byte Ascii String
+  -- Leg Position Effect: char
   index, leg_position_effect = bse_bseindia_eti_fbe_v1_6_14.leg_position_effect.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = bse_bseindia_eti_fbe_v1_6_14.pad5.dissect(buffer, index, packet, parent)
   else
@@ -12516,7 +12516,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast.fields = function(buffer, offset, packet, parent, size_of_order_exec_report_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -12526,199 +12526,199 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_report_broadcast.fields = function(buffe
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Max Price Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Max Price Percentage: PriceType
   index, max_price_percentage = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Entry Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Entry Time: UTCTimestamp
   index, trd_reg_ts_entry_time = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_entry_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Stop Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Stop Px: PriceType
   index, stop_px = bse_bseindia_eti_fbe_v1_6_14.stop_px.dissect(buffer, index, packet, parent)
 
-  -- Underlying Dirty Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Dirty Price: PriceType
   index, underlying_dirty_price = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect(buffer, index, packet, parent)
 
-  -- Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Yield: PriceType
   index, yield = bse_bseindia_eti_fbe_v1_6_14.yield.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = bse_bseindia_eti_fbe_v1_6_14.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Max Show: 4 Byte Signed Fixed Width Integer Nullable
+  -- Max Show: Qty
   index, max_show = bse_bseindia_eti_fbe_v1_6_14.max_show.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Expire Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Date: LocalMktDate
   index, expire_date = bse_bseindia_eti_fbe_v1_6_14.expire_date.dissect(buffer, index, packet, parent)
 
-  -- Party Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Executing Unit: int
   index, party_id_executing_unit = bse_bseindia_eti_fbe_v1_6_14.party_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Executing Trader: int
   index, party_id_executing_trader = bse_bseindia_eti_fbe_v1_6_14.party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Filler4v2: 2 Byte
+  -- Filler4v2: int
   if show.padding then
     index, filler4v2 = bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4v2.size
   end
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Ord Type: int
   index, ord_type = bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Capacity: int
   index, trading_capacity = bse_bseindia_eti_fbe_v1_6_14.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Time In Force: int
   index, time_in_force = bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Stpc Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Stpc Flag: int
   index, stpc_flag = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = bse_bseindia_eti_fbe_v1_6_14.account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String
+  -- Position Effect: char
   index, position_effect = bse_bseindia_eti_fbe_v1_6_14.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Text: 20 Byte Ascii String Nullable
+  -- Regulatory Text: Freetext
   index, regulatory_text = bse_bseindia_eti_fbe_v1_6_14.regulatory_text.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Chartext
   index, free_text_3 = bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- No Fills: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Fills: Counter
   index, no_fills = bse_bseindia_eti_fbe_v1_6_14.no_fills.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = bse_bseindia_eti_fbe_v1_6_14.no_legs.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = bse_bseindia_eti_fbe_v1_6_14.triggered.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -12787,7 +12787,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.order_exec_notification.fields = function(buffer, offset, packet, parent, size_of_order_exec_notification)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -12797,109 +12797,109 @@ bse_bseindia_eti_fbe_v1_6_14.order_exec_notification.fields = function(buffer, o
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = bse_bseindia_eti_fbe_v1_6_14.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Filler4v2: 2 Byte
+  -- Filler4v2: int
   if show.padding then
     index, filler4v2 = bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4v2.size
   end
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = bse_bseindia_eti_fbe_v1_6_14.triggered.dissect(buffer, index, packet, parent)
 
-  -- No Fills: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Fills: Counter
   index, no_fills = bse_bseindia_eti_fbe_v1_6_14.no_fills.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = bse_bseindia_eti_fbe_v1_6_14.account.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Chartext
   index, free_text_3 = bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -12963,7 +12963,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.news_broadcast.fields = function(buffer, offset, packet, parent, size_of_news_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -12973,16 +12973,16 @@ bse_bseindia_eti_fbe_v1_6_14.news_broadcast.fields = function(buffer, offset, pa
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Orig Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Time: UTCTimestamp
   index, orig_time = bse_bseindia_eti_fbe_v1_6_14.orig_time.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Headline: 256 Byte Ascii String Nullable
+  -- Headline: Freetext
   index, headline = bse_bseindia_eti_fbe_v1_6_14.headline.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -13053,7 +13053,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.new_order_response.fields = function(buffer, offset, packet, parent, size_of_new_order_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -13063,73 +13063,73 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_response.fields = function(buffer, offset
   -- Response Header Me Comp: Struct of 11 fields
   index, response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Price Mk To Limit Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price Mk To Limit Px: PriceType
   index, price_mk_to_limit_px = bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px.dissect(buffer, index, packet, parent)
 
-  -- Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Yield: PriceType
   index, yield = bse_bseindia_eti_fbe_v1_6_14.yield.dissect(buffer, index, packet, parent)
 
-  -- Underlying Dirty Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Dirty Price: PriceType
   index, underlying_dirty_price = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Entry Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Entry Time: UTCTimestamp
   index, trd_reg_ts_entry_time = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_entry_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Filler4v2: 2 Byte
+  -- Filler4v2: int
   if show.padding then
     index, filler4v2 = bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4v2.size
   end
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -13183,7 +13183,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response.fields = function(buffer, offset, packet, parent, size_of_new_order_nr_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -13193,67 +13193,67 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_nr_response.fields = function(buffer, off
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Price Mk To Limit Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price Mk To Limit Px: PriceType
   index, price_mk_to_limit_px = bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px.dissect(buffer, index, packet, parent)
 
-  -- Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Yield: PriceType
   index, yield = bse_bseindia_eti_fbe_v1_6_14.yield.dissect(buffer, index, packet, parent)
 
-  -- Underlying Dirty Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Dirty Price: PriceType
   index, underlying_dirty_price = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Filler4v2: 2 Byte
+  -- Filler4v2: int
   if show.padding then
     index, filler4v2 = bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4v2.size
   end
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -13307,7 +13307,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject.fields = function(buffer, offset, packet, parent, size_of_multi_leg_order_reject)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -13317,16 +13317,16 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_reject.fields = function(buffer, of
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Session Reject Reason: 4 Byte Unsigned Fixed Width Integer Enum with 24 values
+  -- Session Reject Reason: int
   index, session_reject_reason = bse_bseindia_eti_fbe_v1_6_14.session_reject_reason.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -13402,22 +13402,22 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_fill_grp_comp.fields = function(buffer, o
     iteration:set_generated()
   end
 
-  -- Fill Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Fill Px: PriceType
   index, fill_px = bse_bseindia_eti_fbe_v1_6_14.fill_px.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Fill Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Fill Qty: Qty
   index, fill_qty = bse_bseindia_eti_fbe_v1_6_14.fill_qty.dissect(buffer, index, packet, parent)
 
-  -- Fill Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Fill Match Id: int
   index, fill_match_id = bse_bseindia_eti_fbe_v1_6_14.fill_match_id.dissect(buffer, index, packet, parent)
 
-  -- Fill Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Fill Exec Id: int
   index, fill_exec_id = bse_bseindia_eti_fbe_v1_6_14.fill_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -13474,28 +13474,28 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_grp_comp.fields = function(buffer, o
     iteration:set_generated()
   end
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -13545,7 +13545,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response.fields = function(buffer, offset, packet, parent, size_of_multi_leg_exec_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -13555,25 +13555,25 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_response.fields = function(buffer, o
   -- Response Header Me Comp: Struct of 11 fields
   index, response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- No Of Multi Leg: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Of Multi Leg: Counter
   index, no_of_multi_leg = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg.dissect(buffer, index, packet, parent)
 
-  -- No Of Multi Leg Execs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Of Multi Leg Execs: Counter
   index, no_of_multi_leg_execs = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -13655,46 +13655,46 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_grp_comp.fields = function(buffer, offset
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Max Price Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Max Price Percentage: PriceType
   index, max_price_percentage = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect(buffer, index, packet, parent)
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Ord Type: int
   index, ord_type = bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -13744,7 +13744,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast.fields = function(buffer, offset, packet, parent, size_of_multi_leg_exec_report_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -13754,37 +13754,37 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_exec_report_broadcast.fields = function(b
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = bse_bseindia_eti_fbe_v1_6_14.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- No Of Multi Leg: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Of Multi Leg: Counter
   index, no_of_multi_leg = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg.dissect(buffer, index, packet, parent)
 
-  -- No Of Multi Leg Execs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Of Multi Leg Execs: Counter
   index, no_of_multi_leg_execs = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -13853,7 +13853,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.modify_order_response.fields = function(buffer, offset, packet, parent, size_of_modify_order_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -13863,79 +13863,79 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_response.fields = function(buffer, off
   -- Response Header Me Comp: Struct of 11 fields
   index, response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Price Mk To Limit Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price Mk To Limit Px: PriceType
   index, price_mk_to_limit_px = bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px.dissect(buffer, index, packet, parent)
 
-  -- Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Yield: PriceType
   index, yield = bse_bseindia_eti_fbe_v1_6_14.yield.dissect(buffer, index, packet, parent)
 
-  -- Underlying Dirty Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Dirty Price: PriceType
   index, underlying_dirty_price = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = bse_bseindia_eti_fbe_v1_6_14.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Leaves Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = bse_bseindia_eti_fbe_v1_6_14.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Filler4v2: 2 Byte
+  -- Filler4v2: int
   if show.padding then
     index, filler4v2 = bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4v2.size
   end
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
   return index
@@ -13985,7 +13985,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response.fields = function(buffer, offset, packet, parent, size_of_modify_order_nr_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -13995,76 +13995,76 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_nr_response.fields = function(buffer, 
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Price Mk To Limit Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price Mk To Limit Px: PriceType
   index, price_mk_to_limit_px = bse_bseindia_eti_fbe_v1_6_14.price_mk_to_limit_px.dissect(buffer, index, packet, parent)
 
-  -- Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Yield: PriceType
   index, yield = bse_bseindia_eti_fbe_v1_6_14.yield.dissect(buffer, index, packet, parent)
 
-  -- Underlying Dirty Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Dirty Price: PriceType
   index, underlying_dirty_price = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Leaves Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = bse_bseindia_eti_fbe_v1_6_14.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Filler4v2: 2 Byte
+  -- Filler4v2: int
   if show.padding then
     index, filler4v2 = bse_bseindia_eti_fbe_v1_6_14.filler4v2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4v2.size
   end
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
   return index
@@ -14119,22 +14119,22 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_ack_grp_comp.fields = function(buffer, 
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Cxl Size: 4 Byte Signed Fixed Width Integer Nullable
+  -- Bid Cxl Size: Qty
   index, bid_cxl_size = bse_bseindia_eti_fbe_v1_6_14.bid_cxl_size.dissect(buffer, index, packet, parent)
 
-  -- Offer Cxl Size: 4 Byte Signed Fixed Width Integer Nullable
+  -- Offer Cxl Size: Qty
   index, offer_cxl_size = bse_bseindia_eti_fbe_v1_6_14.offer_cxl_size.dissect(buffer, index, packet, parent)
 
-  -- Quote Entry Reject Reason: 4 Byte Unsigned Fixed Width Integer Enum with 46 values
+  -- Quote Entry Reject Reason: int
   index, quote_entry_reject_reason = bse_bseindia_eti_fbe_v1_6_14.quote_entry_reject_reason.dissect(buffer, index, packet, parent)
 
-  -- Quote Entry Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Quote Entry Status: int
   index, quote_entry_status = bse_bseindia_eti_fbe_v1_6_14.quote_entry_status.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -14184,7 +14184,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.mass_quote_response.fields = function(buffer, offset, packet, parent, size_of_mass_quote_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14194,19 +14194,19 @@ bse_bseindia_eti_fbe_v1_6_14.mass_quote_response.fields = function(buffer, offse
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = bse_bseindia_eti_fbe_v1_6_14.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Response Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Response Id: UTCTimestamp
   index, quote_response_id = bse_bseindia_eti_fbe_v1_6_14.quote_response_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- No Quote Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Entries: Counter
   index, no_quote_entries = bse_bseindia_eti_fbe_v1_6_14.no_quote_entries.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -14265,7 +14265,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.logout_response.fields = function(buffer, offset, packet, parent, size_of_logout_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14322,7 +14322,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.logon_response.fields = function(buffer, offset, packet, parent, size_of_logon_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14332,43 +14332,43 @@ bse_bseindia_eti_fbe_v1_6_14.logon_response.fields = function(buffer, offset, pa
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Throttle Time Interval: 8 Byte Signed Fixed Width Integer Nullable
+  -- Throttle Time Interval: int
   index, throttle_time_interval = bse_bseindia_eti_fbe_v1_6_14.throttle_time_interval.dissect(buffer, index, packet, parent)
 
-  -- Last Login Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Login Time: UTCTimestamp
   index, last_login_time = bse_bseindia_eti_fbe_v1_6_14.last_login_time.dissect(buffer, index, packet, parent)
 
-  -- Last Login Ip: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Login Ip: int
   index, last_login_ip = bse_bseindia_eti_fbe_v1_6_14.last_login_ip.dissect(buffer, index, packet, parent)
 
-  -- Throttle No Msgs: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Throttle No Msgs: int
   index, throttle_no_msgs = bse_bseindia_eti_fbe_v1_6_14.throttle_no_msgs.dissect(buffer, index, packet, parent)
 
-  -- Throttle Disconnect Limit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Throttle Disconnect Limit: int
   index, throttle_disconnect_limit = bse_bseindia_eti_fbe_v1_6_14.throttle_disconnect_limit.dissect(buffer, index, packet, parent)
 
-  -- Heart Bt Int: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Heart Bt Int: int
   index, heart_bt_int = bse_bseindia_eti_fbe_v1_6_14.heart_bt_int.dissect(buffer, index, packet, parent)
 
-  -- Session Instance Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Session Instance Id: int
   index, session_instance_id = bse_bseindia_eti_fbe_v1_6_14.session_instance_id.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Mode: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trad Ses Mode: int
   index, trad_ses_mode = bse_bseindia_eti_fbe_v1_6_14.trad_ses_mode.dissect(buffer, index, packet, parent)
 
-  -- No Of Partition: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Of Partition: int
   index, no_of_partition = bse_bseindia_eti_fbe_v1_6_14.no_of_partition.dissect(buffer, index, packet, parent)
 
-  -- Days Left For Passwd Expiry: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Days Left For Passwd Expiry: int
   index, days_left_for_passwd_expiry = bse_bseindia_eti_fbe_v1_6_14.days_left_for_passwd_expiry.dissect(buffer, index, packet, parent)
 
-  -- Grace Logins Left: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Grace Logins Left: int
   index, grace_logins_left = bse_bseindia_eti_fbe_v1_6_14.grace_logins_left.dissect(buffer, index, packet, parent)
 
-  -- Default Cstm Appl Ver Id: 30 Byte Ascii String Nullable
+  -- Default Cstm Appl Ver Id: Freetext
   index, default_cstm_appl_ver_id = bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -14425,16 +14425,16 @@ bse_bseindia_eti_fbe_v1_6_14.sessions_grp_comp.fields = function(buffer, offset,
     iteration:set_generated()
   end
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Session Mode: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Session Mode: int
   index, session_mode = bse_bseindia_eti_fbe_v1_6_14.session_mode.dissect(buffer, index, packet, parent)
 
-  -- Session Sub Mode: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Session Sub Mode: int
   index, session_sub_mode = bse_bseindia_eti_fbe_v1_6_14.session_sub_mode.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -14484,7 +14484,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response.fields = function(buffer, offset, packet, parent, size_of_inquire_session_list_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14494,10 +14494,10 @@ bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_response.fields = function(buf
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- No Sessions: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Sessions: Counter
   index, no_sessions = bse_bseindia_eti_fbe_v1_6_14.no_sessions.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -14556,7 +14556,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.heartbeat_notification.fields = function(buffer, offset, packet, parent, size_of_heartbeat_notification)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14613,7 +14613,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement.fields = function(buffer, offset, packet, parent, size_of_gw_order_acknowledgement)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14623,16 +14623,16 @@ bse_bseindia_eti_fbe_v1_6_14.gw_order_acknowledgement.fields = function(buffer, 
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Primary Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Primary Order Id: int
   index, primary_order_id = bse_bseindia_eti_fbe_v1_6_14.primary_order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -14686,7 +14686,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.gateway_response.fields = function(buffer, offset, packet, parent, size_of_gateway_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14696,31 +14696,31 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_response.fields = function(buffer, offset, 
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Gateway Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Gateway Id: int
   index, gateway_id = bse_bseindia_eti_fbe_v1_6_14.gateway_id.dissect(buffer, index, packet, parent)
 
-  -- Gateway Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Gateway Sub Id: int
   index, gateway_sub_id = bse_bseindia_eti_fbe_v1_6_14.gateway_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Secondary Gateway Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Secondary Gateway Id: int
   index, secondary_gateway_id = bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_id.dissect(buffer, index, packet, parent)
 
-  -- Secondary Gateway Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Secondary Gateway Sub Id: int
   index, secondary_gateway_sub_id = bse_bseindia_eti_fbe_v1_6_14.secondary_gateway_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Session Mode: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Session Mode: int
   index, session_mode = bse_bseindia_eti_fbe_v1_6_14.session_mode.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Mode: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trad Ses Mode: int
   index, trad_ses_mode = bse_bseindia_eti_fbe_v1_6_14.trad_ses_mode.dissect(buffer, index, packet, parent)
 
-  -- Security Key: 32 Byte Ascii String Nullable
+  -- Security Key: String
   index, security_key = bse_bseindia_eti_fbe_v1_6_14.security_key.dissect(buffer, index, packet, parent)
 
-  -- Initialization Vector: 16 Byte Ascii String Nullable
+  -- Initialization Vector: String
   index, initialization_vector = bse_bseindia_eti_fbe_v1_6_14.initialization_vector.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -14774,7 +14774,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification.fields = function(buffer, offset, packet, parent, size_of_forced_logout_notification)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14784,10 +14784,10 @@ bse_bseindia_eti_fbe_v1_6_14.forced_logout_notification.fields = function(buffer
   -- Notif Header Comp: Struct of 1 fields
   index, notif_header_comp = bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -14858,7 +14858,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_order_response.fields = function(buffer, offset, packet, parent, size_of_delete_order_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14868,40 +14868,40 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_response.fields = function(buffer, off
   -- Response Header Me Comp: Struct of 11 fields
   index, response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -14955,7 +14955,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response.fields = function(buffer, offset, packet, parent, size_of_delete_order_nr_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -14965,40 +14965,40 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_nr_response.fields = function(buffer, 
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -15052,7 +15052,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast.fields = function(buffer, offset, packet, parent, size_of_delete_order_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15062,55 +15062,55 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_broadcast.fields = function(buffer, of
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = bse_bseindia_eti_fbe_v1_6_14.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = bse_bseindia_eti_fbe_v1_6_14.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = bse_bseindia_eti_fbe_v1_6_14.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 52 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = bse_bseindia_eti_fbe_v1_6_14.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = bse_bseindia_eti_fbe_v1_6_14.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 12 values
+  -- Exec Type: char
   index, exec_type = bse_bseindia_eti_fbe_v1_6_14.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = bse_bseindia_eti_fbe_v1_6_14.pad5.dissect(buffer, index, packet, parent)
   else
@@ -15164,7 +15164,7 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_securities_grp_comp.fields = function(
     iteration:set_generated()
   end
 
-  -- Not Affected Security Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Not Affected Security Id: int
   index, not_affected_security_id = bse_bseindia_eti_fbe_v1_6_14.not_affected_security_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -15210,7 +15210,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response.fields = function(buffer, offset, packet, parent, size_of_delete_all_quote_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15220,13 +15220,13 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_response.fields = function(buffer,
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- No Not Affected Securities: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Securities: Counter
   index, no_not_affected_securities = bse_bseindia_eti_fbe_v1_6_14.no_not_affected_securities.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -15285,7 +15285,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast.fields = function(buffer, offset, packet, parent, size_of_delete_all_quote_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15295,61 +15295,61 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_broadcast.fields = function(buffer
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Executing Trader: int
   index, target_party_id_executing_trader = bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Filler3: 4 Byte
+  -- Filler3: int
   if show.padding then
     index, filler3 = bse_bseindia_eti_fbe_v1_6_14.filler3.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler3.size
   end
 
-  -- No Not Affected Securities: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Securities: Counter
   index, no_not_affected_securities = bse_bseindia_eti_fbe_v1_6_14.no_not_affected_securities.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Reason: 1 Byte Unsigned Fixed Width Integer Enum with 21 values
+  -- Mass Action Reason: int
   index, mass_action_reason = bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Desk Id: 3 Byte Ascii String Nullable
+  -- Target Party Id Desk Id: AlphaNumeric
   index, target_party_id_desk_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_desk_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = bse_bseindia_eti_fbe_v1_6_14.pad1.dissect(buffer, index, packet, parent)
   else
@@ -15409,10 +15409,10 @@ bse_bseindia_eti_fbe_v1_6_14.not_affected_orders_grp_comp.fields = function(buff
     iteration:set_generated()
   end
 
-  -- Not Affected Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Not Affected Order Id: int
   index, not_affected_order_id = bse_bseindia_eti_fbe_v1_6_14.not_affected_order_id.dissect(buffer, index, packet, parent)
 
-  -- Not Aff Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Not Aff Orig Cl Ord Id: int
   index, not_aff_orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.not_aff_orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -15458,7 +15458,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15468,13 +15468,13 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_response.fields = function(buffer,
   -- Response Header Me Comp: Struct of 11 fields
   index, response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- No Not Affected Orders: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Orders: Counter
   index, no_not_affected_orders = bse_bseindia_eti_fbe_v1_6_14.no_not_affected_orders.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -15533,7 +15533,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_quote_event_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15543,22 +15543,22 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_quote_event_broadcast.fields = fun
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Reason: 1 Byte Unsigned Fixed Width Integer Enum with 21 values
+  -- Mass Action Reason: int
   index, mass_action_reason = bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -15612,7 +15612,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_nr_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15622,7 +15622,7 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_nr_response.fields = function(buff
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -15672,7 +15672,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_broadcast)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15682,61 +15682,61 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_broadcast.fields = function(buffer
   -- Rbc Header Me Comp: Struct of 9 fields
   index, rbc_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = bse_bseindia_eti_fbe_v1_6_14.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Executing Trader: int
   index, target_party_id_executing_trader = bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Filler3: 4 Byte
+  -- Filler3: int
   if show.padding then
     index, filler3 = bse_bseindia_eti_fbe_v1_6_14.filler3.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler3.size
   end
 
-  -- No Not Affected Orders: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Orders: Counter
   index, no_not_affected_orders = bse_bseindia_eti_fbe_v1_6_14.no_not_affected_orders.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Reason: 1 Byte Unsigned Fixed Width Integer Enum with 21 values
+  -- Mass Action Reason: int
   index, mass_action_reason = bse_bseindia_eti_fbe_v1_6_14.mass_action_reason.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -15795,7 +15795,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response.fields = function(buffer, offset, packet, parent, size_of_debt_inquiry_response)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15805,28 +15805,28 @@ bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_response.fields = function(buffer, off
   -- Nr Response Header Me Comp: Struct of 9 fields
   index, nr_response_header_me_comp = bse_bseindia_eti_fbe_v1_6_14.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = bse_bseindia_eti_fbe_v1_6_14.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Yield: PriceType
   index, yield = bse_bseindia_eti_fbe_v1_6_14.yield.dissect(buffer, index, packet, parent)
 
-  -- Accrued Interest Amt: 8 Byte Signed Fixed Width Integer Nullable
+  -- Accrued Interest Amt: PriceType
   index, accrued_interest_amt = bse_bseindia_eti_fbe_v1_6_14.accrued_interest_amt.dissect(buffer, index, packet, parent)
 
-  -- Gross Trade Amt: 8 Byte Signed Fixed Width Integer Nullable
+  -- Gross Trade Amt: Amount
   index, gross_trade_amt = bse_bseindia_eti_fbe_v1_6_14.gross_trade_amt.dissect(buffer, index, packet, parent)
 
-  -- Underlying Dirty Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Dirty Price: PriceType
   index, underlying_dirty_price = bse_bseindia_eti_fbe_v1_6_14.underlying_dirty_price.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Settl Type: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Settl Type: LocalMktDate
   index, settl_type = bse_bseindia_eti_fbe_v1_6_14.settl_type.dissect(buffer, index, packet, parent)
 
   return index
@@ -15876,7 +15876,7 @@ end
 bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification.fields = function(buffer, offset, packet, parent, size_of_broadcast_error_notification)
   local index = offset
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
@@ -15886,22 +15886,22 @@ bse_bseindia_eti_fbe_v1_6_14.broadcast_error_notification.fields = function(buff
   -- Notif Header Comp: Struct of 1 fields
   index, notif_header_comp = bse_bseindia_eti_fbe_v1_6_14.notif_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl Id Status: 4 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Appl Id Status: int
   index, appl_id_status = bse_bseindia_eti_fbe_v1_6_14.appl_id_status.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Ref Appl Sub Id: int
   index, ref_appl_sub_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = bse_bseindia_eti_fbe_v1_6_14.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Ref Appl Id: int
   index, ref_appl_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Session Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Session Status: int
   index, session_status = bse_bseindia_eti_fbe_v1_6_14.session_status.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -16035,10 +16035,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Body Len: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Body Len: int
   index, body_len = bse_bseindia_eti_fbe_v1_6_14.body_len.dissect(buffer, index, packet, parent)
 
-  -- Template Id: 2 Byte Unsigned Fixed Width Integer Enum with 79 values
+  -- Template Id: int
   index, template_id = bse_bseindia_eti_fbe_v1_6_14.template_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -16192,10 +16192,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.request_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Msg Seq Num: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Msg Seq Num: int
   index, msg_seq_num = bse_bseindia_eti_fbe_v1_6_14.msg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Sender Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Sub Id: int
   index, sender_sub_id = bse_bseindia_eti_fbe_v1_6_14.sender_sub_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -16241,10 +16241,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.user_password_change_request.fields = function(buffer, offset, packet, parent, size_of_user_password_change_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16254,16 +16254,16 @@ bse_bseindia_eti_fbe_v1_6_14.user_password_change_request.fields = function(buff
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Username: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Username: int
   index, username = bse_bseindia_eti_fbe_v1_6_14.username.dissect(buffer, index, packet, parent)
 
-  -- Password: 32 Byte Ascii String Nullable
+  -- Password: String
   index, password = bse_bseindia_eti_fbe_v1_6_14.password.dissect(buffer, index, packet, parent)
 
-  -- New Password: 32 Byte Ascii String Nullable
+  -- New Password: String
   index, new_password = bse_bseindia_eti_fbe_v1_6_14.new_password.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -16317,10 +16317,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.user_logout_request.fields = function(buffer, offset, packet, parent, size_of_user_logout_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16330,10 +16330,10 @@ bse_bseindia_eti_fbe_v1_6_14.user_logout_request.fields = function(buffer, offse
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Username: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Username: int
   index, username = bse_bseindia_eti_fbe_v1_6_14.username.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -16387,10 +16387,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.user_login_request.fields = function(buffer, offset, packet, parent, size_of_user_login_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16400,13 +16400,13 @@ bse_bseindia_eti_fbe_v1_6_14.user_login_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Username: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Username: int
   index, username = bse_bseindia_eti_fbe_v1_6_14.username.dissect(buffer, index, packet, parent)
 
-  -- Password: 32 Byte Ascii String Nullable
+  -- Password: String
   index, password = bse_bseindia_eti_fbe_v1_6_14.password.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -16460,10 +16460,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request.fields = function(buffer, offset, packet, parent, size_of_unsubscribe_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16473,10 +16473,10 @@ bse_bseindia_eti_fbe_v1_6_14.unsubscribe_request.fields = function(buffer, offse
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Ref Appl Sub Id: int
   index, ref_appl_sub_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -16530,10 +16530,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.subscribe_request.fields = function(buffer, offset, packet, parent, size_of_subscribe_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16543,13 +16543,13 @@ bse_bseindia_eti_fbe_v1_6_14.subscribe_request.fields = function(buffer, offset,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Subscription Scope: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Subscription Scope: int
   index, subscription_scope = bse_bseindia_eti_fbe_v1_6_14.subscription_scope.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Ref Appl Id: int
   index, ref_appl_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -16603,10 +16603,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.session_registration_request.fields = function(buffer, offset, packet, parent, size_of_session_registration_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16616,17 +16616,17 @@ bse_bseindia_eti_fbe_v1_6_14.session_registration_request.fields = function(buff
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.pad4.size
   end
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
@@ -16680,10 +16680,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.session_password_change_request.fields = function(buffer, offset, packet, parent, size_of_session_password_change_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16693,16 +16693,16 @@ bse_bseindia_eti_fbe_v1_6_14.session_password_change_request.fields = function(b
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Password: 32 Byte Ascii String Nullable
+  -- Password: String
   index, password = bse_bseindia_eti_fbe_v1_6_14.password.dissect(buffer, index, packet, parent)
 
-  -- New Password: 32 Byte Ascii String Nullable
+  -- New Password: String
   index, new_password = bse_bseindia_eti_fbe_v1_6_14.new_password.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -16756,10 +16756,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.retransmit_request.fields = function(buffer, offset, packet, parent, size_of_retransmit_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16769,22 +16769,22 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl Beg Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Beg Seq Num: SeqNum
   index, appl_beg_seq_num = bse_bseindia_eti_fbe_v1_6_14.appl_beg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Appl End Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl End Seq Num: SeqNum
   index, appl_end_seq_num = bse_bseindia_eti_fbe_v1_6_14.appl_end_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Subscription Scope: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Subscription Scope: int
   index, subscription_scope = bse_bseindia_eti_fbe_v1_6_14.subscription_scope.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Ref Appl Id: int
   index, ref_appl_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = bse_bseindia_eti_fbe_v1_6_14.pad1.dissect(buffer, index, packet, parent)
   else
@@ -16838,10 +16838,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request.fields = function(buffer, offset, packet, parent, size_of_retransmit_me_message_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16851,22 +16851,22 @@ bse_bseindia_eti_fbe_v1_6_14.retransmit_me_message_request.fields = function(buf
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Subscription Scope: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Subscription Scope: int
   index, subscription_scope = bse_bseindia_eti_fbe_v1_6_14.subscription_scope.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = bse_bseindia_eti_fbe_v1_6_14.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Ref Appl Id: int
   index, ref_appl_id = bse_bseindia_eti_fbe_v1_6_14.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Beg Msg Id: 16 Byte Nullable
+  -- Appl Beg Msg Id: data
   index, appl_beg_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_beg_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Appl End Msg Id: 16 Byte Nullable
+  -- Appl End Msg Id: data
   index, appl_end_msg_id = bse_bseindia_eti_fbe_v1_6_14.appl_end_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = bse_bseindia_eti_fbe_v1_6_14.pad1.dissect(buffer, index, packet, parent)
   else
@@ -16920,10 +16920,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request.fields = function(buffer, offset, packet, parent, size_of_new_order_single_short_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -16933,63 +16933,63 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_single_short_request.fields = function(bu
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Max Show: 4 Byte Signed Fixed Width Integer Nullable
+  -- Max Show: Qty
   index, max_show = bse_bseindia_eti_fbe_v1_6_14.max_show.dissect(buffer, index, packet, parent)
 
-  -- Simple Security Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Simple Security Id: int
   index, simple_security_id = bse_bseindia_eti_fbe_v1_6_14.simple_security_id.dissect(buffer, index, packet, parent)
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4.size
   end
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Time In Force: int
   index, time_in_force = bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Stpc Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Stpc Flag: int
   index, stpc_flag = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
   return index
@@ -17039,10 +17039,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.new_order_single_request.fields = function(buffer, offset, packet, parent, size_of_new_order_single_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -17052,130 +17052,130 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_single_request.fields = function(buffer, 
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Stop Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Stop Px: PriceType
   index, stop_px = bse_bseindia_eti_fbe_v1_6_14.stop_px.dissect(buffer, index, packet, parent)
 
-  -- Max Price Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Max Price Percentage: PriceType
   index, max_price_percentage = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Max Show: 4 Byte Signed Fixed Width Integer Nullable
+  -- Max Show: Qty
   index, max_show = bse_bseindia_eti_fbe_v1_6_14.max_show.dissect(buffer, index, packet, parent)
 
-  -- Expire Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Date: LocalMktDate
   index, expire_date = bse_bseindia_eti_fbe_v1_6_14.expire_date.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Simple Security Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Simple Security Id: int
   index, simple_security_id = bse_bseindia_eti_fbe_v1_6_14.simple_security_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4.size
   end
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Ord Type: int
   index, ord_type = bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Time In Force: int
   index, time_in_force = bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Stpc Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Stpc Flag: int
   index, stpc_flag = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Capacity: int
   index, trading_capacity = bse_bseindia_eti_fbe_v1_6_14.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = bse_bseindia_eti_fbe_v1_6_14.account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String
+  -- Position Effect: char
   index, position_effect = bse_bseindia_eti_fbe_v1_6_14.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Text: 20 Byte Ascii String Nullable
+  -- Regulatory Text: Freetext
   index, regulatory_text = bse_bseindia_eti_fbe_v1_6_14.regulatory_text.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Chartext
   index, free_text_3 = bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect(buffer, index, packet, parent)
 
   return index
@@ -17225,10 +17225,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request.fields = function(buffer, offset, packet, parent, size_of_new_order_complex_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -17238,127 +17238,127 @@ bse_bseindia_eti_fbe_v1_6_14.new_order_complex_request.fields = function(buffer,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Max Price Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Max Price Percentage: PriceType
   index, max_price_percentage = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Max Show: 4 Byte Signed Fixed Width Integer Nullable
+  -- Max Show: Qty
   index, max_show = bse_bseindia_eti_fbe_v1_6_14.max_show.dissect(buffer, index, packet, parent)
 
-  -- Expire Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Date: LocalMktDate
   index, expire_date = bse_bseindia_eti_fbe_v1_6_14.expire_date.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4.size
   end
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Ord Type: int
   index, ord_type = bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Time In Force: int
   index, time_in_force = bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Stpc Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Stpc Flag: int
   index, stpc_flag = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Capacity: int
   index, trading_capacity = bse_bseindia_eti_fbe_v1_6_14.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Text: 20 Byte Ascii String Nullable
+  -- Regulatory Text: Freetext
   index, regulatory_text = bse_bseindia_eti_fbe_v1_6_14.regulatory_text.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Chartext
   index, free_text_3 = bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = bse_bseindia_eti_fbe_v1_6_14.no_legs.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -17426,34 +17426,34 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_ord_grp_comp.fields = function(buffer, of
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Max Price Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Max Price Percentage: PriceType
   index, max_price_percentage = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect(buffer, index, packet, parent)
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Ord Type: int
   index, ord_type = bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = bse_bseindia_eti_fbe_v1_6_14.pad1.dissect(buffer, index, packet, parent)
   else
@@ -17503,10 +17503,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request.fields = function(buffer, offset, packet, parent, size_of_multi_leg_order_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -17516,31 +17516,31 @@ bse_bseindia_eti_fbe_v1_6_14.multi_leg_order_request.fields = function(buffer, o
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- All Or None Flag: 1 Byte Ascii String Enum with 2 values
+  -- All Or None Flag: Boolean
   index, all_or_none_flag = bse_bseindia_eti_fbe_v1_6_14.all_or_none_flag.dissect(buffer, index, packet, parent)
 
-  -- No Of Multi Leg: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Of Multi Leg: Counter
   index, no_of_multi_leg = bse_bseindia_eti_fbe_v1_6_14.no_of_multi_leg.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = bse_bseindia_eti_fbe_v1_6_14.pad5.dissect(buffer, index, packet, parent)
   else
@@ -17599,10 +17599,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request.fields = function(buffer, offset, packet, parent, size_of_modify_order_single_short_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -17612,72 +17612,72 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_single_short_request.fields = function
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Max Show: 4 Byte Signed Fixed Width Integer Nullable
+  -- Max Show: Qty
   index, max_show = bse_bseindia_eti_fbe_v1_6_14.max_show.dissect(buffer, index, packet, parent)
 
-  -- Simple Security Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Simple Security Id: int
   index, simple_security_id = bse_bseindia_eti_fbe_v1_6_14.simple_security_id.dissect(buffer, index, packet, parent)
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4.size
   end
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Time In Force: int
   index, time_in_force = bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = bse_bseindia_eti_fbe_v1_6_14.pad1.dissect(buffer, index, packet, parent)
   else
@@ -17731,10 +17731,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request.fields = function(buffer, offset, packet, parent, size_of_modify_order_single_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -17744,145 +17744,145 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_single_request.fields = function(buffe
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Stop Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Stop Px: PriceType
   index, stop_px = bse_bseindia_eti_fbe_v1_6_14.stop_px.dissect(buffer, index, packet, parent)
 
-  -- Max Price Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Max Price Percentage: PriceType
   index, max_price_percentage = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Max Show: 4 Byte Signed Fixed Width Integer Nullable
+  -- Max Show: Qty
   index, max_show = bse_bseindia_eti_fbe_v1_6_14.max_show.dissect(buffer, index, packet, parent)
 
-  -- Expire Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Date: LocalMktDate
   index, expire_date = bse_bseindia_eti_fbe_v1_6_14.expire_date.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Simple Security Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Simple Security Id: int
   index, simple_security_id = bse_bseindia_eti_fbe_v1_6_14.simple_security_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4.size
   end
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Ord Type: int
   index, ord_type = bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Time In Force: int
   index, time_in_force = bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = bse_bseindia_eti_fbe_v1_6_14.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Capacity: int
   index, trading_capacity = bse_bseindia_eti_fbe_v1_6_14.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Delta Qty Flag: 1 Byte Ascii String
+  -- Delta Qty Flag: char
   index, delta_qty_flag = bse_bseindia_eti_fbe_v1_6_14.delta_qty_flag.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = bse_bseindia_eti_fbe_v1_6_14.account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String
+  -- Position Effect: char
   index, position_effect = bse_bseindia_eti_fbe_v1_6_14.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Text: 20 Byte Ascii String Nullable
+  -- Regulatory Text: Freetext
   index, regulatory_text = bse_bseindia_eti_fbe_v1_6_14.regulatory_text.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Chartext
   index, free_text_3 = bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -17936,10 +17936,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request.fields = function(buffer, offset, packet, parent, size_of_modify_order_complex_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -17949,139 +17949,139 @@ bse_bseindia_eti_fbe_v1_6_14.modify_order_complex_request.fields = function(buff
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = bse_bseindia_eti_fbe_v1_6_14.price.dissect(buffer, index, packet, parent)
 
-  -- Max Price Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Max Price Percentage: PriceType
   index, max_price_percentage = bse_bseindia_eti_fbe_v1_6_14.max_price_percentage.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Activity Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Activity Time: UTCTimestamp
   index, activity_time = bse_bseindia_eti_fbe_v1_6_14.activity_time.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Filler2: 4 Byte
+  -- Filler2: int
   if show.padding then
     index, filler2 = bse_bseindia_eti_fbe_v1_6_14.filler2.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler2.size
   end
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Max Show: 4 Byte Signed Fixed Width Integer Nullable
+  -- Max Show: Qty
   index, max_show = bse_bseindia_eti_fbe_v1_6_14.max_show.dissect(buffer, index, packet, parent)
 
-  -- Expire Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Date: LocalMktDate
   index, expire_date = bse_bseindia_eti_fbe_v1_6_14.expire_date.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Filler4: 2 Byte
+  -- Filler4: int
   if show.padding then
     index, filler4 = bse_bseindia_eti_fbe_v1_6_14.filler4.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler4.size
   end
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = bse_bseindia_eti_fbe_v1_6_14.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Product Complex: int
   index, product_complex = bse_bseindia_eti_fbe_v1_6_14.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Side: int
   index, side = bse_bseindia_eti_fbe_v1_6_14.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Ord Type: int
   index, ord_type = bse_bseindia_eti_fbe_v1_6_14.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = bse_bseindia_eti_fbe_v1_6_14.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Time In Force: int
   index, time_in_force = bse_bseindia_eti_fbe_v1_6_14.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Rollover Flag: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Rollover Flag: int
   index, rollover_flag = bse_bseindia_eti_fbe_v1_6_14.rollover_flag.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Capacity: int
   index, trading_capacity = bse_bseindia_eti_fbe_v1_6_14.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Delta Qty Flag: 1 Byte Ascii String
+  -- Delta Qty Flag: char
   index, delta_qty_flag = bse_bseindia_eti_fbe_v1_6_14.delta_qty_flag.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = bse_bseindia_eti_fbe_v1_6_14.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Text: 20 Byte Ascii String Nullable
+  -- Regulatory Text: Freetext
   index, regulatory_text = bse_bseindia_eti_fbe_v1_6_14.regulatory_text.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Chartext
   index, free_text_3 = bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = bse_bseindia_eti_fbe_v1_6_14.no_legs.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = bse_bseindia_eti_fbe_v1_6_14.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -18146,25 +18146,25 @@ bse_bseindia_eti_fbe_v1_6_14.quote_entry_grp_comp.fields = function(buffer, offs
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = bse_bseindia_eti_fbe_v1_6_14.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = bse_bseindia_eti_fbe_v1_6_14.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Bid Size: 4 Byte Signed Fixed Width Integer Nullable
+  -- Bid Size: Qty
   index, bid_size = bse_bseindia_eti_fbe_v1_6_14.bid_size.dissect(buffer, index, packet, parent)
 
-  -- Offer Size: 4 Byte Signed Fixed Width Integer Nullable
+  -- Offer Size: Qty
   index, offer_size = bse_bseindia_eti_fbe_v1_6_14.offer_size.dissect(buffer, index, packet, parent)
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -18214,10 +18214,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.mass_quote_request.fields = function(buffer, offset, packet, parent, size_of_mass_quote_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18227,46 +18227,46 @@ bse_bseindia_eti_fbe_v1_6_14.mass_quote_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Sender Location Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Location Id: int
   index, sender_location_id = bse_bseindia_eti_fbe_v1_6_14.sender_location_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = bse_bseindia_eti_fbe_v1_6_14.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Enrichment Rule Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Enrichment Rule Id: int
   index, enrichment_rule_id = bse_bseindia_eti_fbe_v1_6_14.enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Account Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Account Type: int
   index, account_type = bse_bseindia_eti_fbe_v1_6_14.account_type.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = bse_bseindia_eti_fbe_v1_6_14.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Size Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Quote Size Type: int
   index, quote_size_type = bse_bseindia_eti_fbe_v1_6_14.quote_size_type.dissect(buffer, index, packet, parent)
 
-  -- Stpc Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Stpc Flag: int
   index, stpc_flag = bse_bseindia_eti_fbe_v1_6_14.stpc_flag.dissect(buffer, index, packet, parent)
 
-  -- No Quote Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Entries: Counter
   index, no_quote_entries = bse_bseindia_eti_fbe_v1_6_14.no_quote_entries.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Client Code: 12 Byte Ascii String Nullable
+  -- Client Code: String
   index, client_code = bse_bseindia_eti_fbe_v1_6_14.client_code.dissect(buffer, index, packet, parent)
 
-  -- Cp Code: 12 Byte Ascii String Nullable
+  -- Cp Code: Chartext
   index, cp_code = bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = bse_bseindia_eti_fbe_v1_6_14.pad1.dissect(buffer, index, packet, parent)
   else
@@ -18325,10 +18325,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.logout_request.fields = function(buffer, offset, packet, parent, size_of_logout_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18385,10 +18385,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.logon_request.fields = function(buffer, offset, packet, parent, size_of_logon_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18398,46 +18398,46 @@ bse_bseindia_eti_fbe_v1_6_14.logon_request.fields = function(buffer, offset, pac
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Heart Bt Int: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Heart Bt Int: int
   index, heart_bt_int = bse_bseindia_eti_fbe_v1_6_14.heart_bt_int.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Default Cstm Appl Ver Id: 30 Byte Ascii String Nullable
+  -- Default Cstm Appl Ver Id: Freetext
   index, default_cstm_appl_ver_id = bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id.dissect(buffer, index, packet, parent)
 
-  -- Password: 32 Byte Ascii String Nullable
+  -- Password: String
   index, password = bse_bseindia_eti_fbe_v1_6_14.password.dissect(buffer, index, packet, parent)
 
-  -- Appl Usage Orders: 1 Byte Ascii String Enum with 4 values
+  -- Appl Usage Orders: char
   index, appl_usage_orders = bse_bseindia_eti_fbe_v1_6_14.appl_usage_orders.dissect(buffer, index, packet, parent)
 
-  -- Appl Usage Quotes: 1 Byte Ascii String Enum with 4 values
+  -- Appl Usage Quotes: char
   index, appl_usage_quotes = bse_bseindia_eti_fbe_v1_6_14.appl_usage_quotes.dissect(buffer, index, packet, parent)
 
-  -- Order Routing Indicator: 1 Byte Ascii String Enum with 2 values
+  -- Order Routing Indicator: char
   index, order_routing_indicator = bse_bseindia_eti_fbe_v1_6_14.order_routing_indicator.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Name: 30 Byte Ascii String Nullable
+  -- Fix Engine Name: Freetext
   index, fix_engine_name = bse_bseindia_eti_fbe_v1_6_14.fix_engine_name.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Version: 30 Byte Ascii String Nullable
+  -- Fix Engine Version: Freetext
   index, fix_engine_version = bse_bseindia_eti_fbe_v1_6_14.fix_engine_version.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Vendor: 30 Byte Ascii String Nullable
+  -- Fix Engine Vendor: Freetext
   index, fix_engine_vendor = bse_bseindia_eti_fbe_v1_6_14.fix_engine_vendor.dissect(buffer, index, packet, parent)
 
-  -- Application System Name: 30 Byte Ascii String Nullable
+  -- Application System Name: Freetext
   index, application_system_name = bse_bseindia_eti_fbe_v1_6_14.application_system_name.dissect(buffer, index, packet, parent)
 
-  -- Application System Version: 30 Byte Ascii String Nullable
+  -- Application System Version: Freetext
   index, application_system_version = bse_bseindia_eti_fbe_v1_6_14.application_system_version.dissect(buffer, index, packet, parent)
 
-  -- Application System Vendor: 30 Byte Ascii String Nullable
+  -- Application System Vendor: Freetext
   index, application_system_vendor = bse_bseindia_eti_fbe_v1_6_14.application_system_vendor.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = bse_bseindia_eti_fbe_v1_6_14.pad3.dissect(buffer, index, packet, parent)
   else
@@ -18491,10 +18491,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.inquire_session_list_request.fields = function(buffer, offset, packet, parent, size_of_inquire_session_list_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18551,10 +18551,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.heartbeat.fields = function(buffer, offset, packet, parent, size_of_heartbeat)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18608,10 +18608,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.gateway_request.fields = function(buffer, offset, packet, parent, size_of_gateway_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18621,16 +18621,16 @@ bse_bseindia_eti_fbe_v1_6_14.gateway_request.fields = function(buffer, offset, p
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Default Cstm Appl Ver Id: 30 Byte Ascii String Nullable
+  -- Default Cstm Appl Ver Id: Freetext
   index, default_cstm_appl_ver_id = bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id.dissect(buffer, index, packet, parent)
 
-  -- Password: 32 Byte Ascii String Nullable
+  -- Password: String
   index, password = bse_bseindia_eti_fbe_v1_6_14.password.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = bse_bseindia_eti_fbe_v1_6_14.pad6.dissect(buffer, index, packet, parent)
   else
@@ -18684,10 +18684,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request.fields = function(buffer, offset, packet, parent, size_of_delete_order_single_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18697,41 +18697,41 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_single_request.fields = function(buffe
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Simple Security Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Simple Security Id: int
   index, simple_security_id = bse_bseindia_eti_fbe_v1_6_14.simple_security_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -18785,10 +18785,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request.fields = function(buffer, offset, packet, parent, size_of_delete_order_complex_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18798,38 +18798,38 @@ bse_bseindia_eti_fbe_v1_6_14.delete_order_complex_request.fields = function(buff
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = bse_bseindia_eti_fbe_v1_6_14.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = bse_bseindia_eti_fbe_v1_6_14.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Filler1: 8 Byte
+  -- Filler1: int
   if show.padding then
     index, filler1 = bse_bseindia_eti_fbe_v1_6_14.filler1.dissect(buffer, index, packet, parent)
   else
     index = index + bse_bseindia_eti_fbe_v1_6_14.filler1.size
   end
 
-  -- Message Tag: 4 Byte Signed Fixed Width Integer Nullable
+  -- Message Tag: int
   index, message_tag = bse_bseindia_eti_fbe_v1_6_14.message_tag.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -18879,10 +18879,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request.fields = function(buffer, offset, packet, parent, size_of_delete_all_quote_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18892,19 +18892,19 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_quote_request.fields = function(buffer, 
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else
@@ -18958,10 +18958,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18971,22 +18971,22 @@ bse_bseindia_eti_fbe_v1_6_14.delete_all_order_request.fields = function(buffer, 
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = bse_bseindia_eti_fbe_v1_6_14.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Regulatory Id: int
   index, regulatory_id = bse_bseindia_eti_fbe_v1_6_14.regulatory_id.dissect(buffer, index, packet, parent)
 
-  -- Algo Id: 16 Byte Ascii String Nullable
+  -- Algo Id: String
   index, algo_id = bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = bse_bseindia_eti_fbe_v1_6_14.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Executing Trader: int
   index, target_party_id_executing_trader = bse_bseindia_eti_fbe_v1_6_14.target_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
   return index
@@ -19036,10 +19036,10 @@ end
 bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request.fields = function(buffer, offset, packet, parent, size_of_debt_inquiry_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = bse_bseindia_eti_fbe_v1_6_14.pad2.dissect(buffer, index, packet, parent)
   else
@@ -19049,19 +19049,19 @@ bse_bseindia_eti_fbe_v1_6_14.debt_inquiry_request.fields = function(buffer, offs
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = bse_bseindia_eti_fbe_v1_6_14.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = bse_bseindia_eti_fbe_v1_6_14.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Yield: 8 Byte Signed Fixed Width Integer Nullable
+  -- Yield: PriceType
   index, yield = bse_bseindia_eti_fbe_v1_6_14.yield.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = bse_bseindia_eti_fbe_v1_6_14.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = bse_bseindia_eti_fbe_v1_6_14.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = bse_bseindia_eti_fbe_v1_6_14.pad4.dissect(buffer, index, packet, parent)
   else

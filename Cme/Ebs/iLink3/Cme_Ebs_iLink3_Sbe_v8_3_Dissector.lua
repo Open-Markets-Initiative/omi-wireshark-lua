@@ -7010,8 +7010,17 @@ cme_ebs_ilink3_sbe_v8_3.maturity_month_year.size =
   cme_ebs_ilink3_sbe_v8_3.week.size
 
 -- Display: Maturity Month Year
-cme_ebs_ilink3_sbe_v8_3.maturity_month_year.display = function(packet, parent, length)
-  return ""
+cme_ebs_ilink3_sbe_v8_3.maturity_month_year.display = function(packet, parent, year, month, day, week)
+  if year == 65535 then
+    return "No Value"
+  end
+
+  local text = string.format("%04d", year)
+  if month ~= 255 then text = text..string.format("-%02d", month) end
+  if day ~= 255 then text = text..string.format("-%02d", day) end
+  if week ~= 255 then text = text.." week "..week end
+
+  return text
 end
 
 -- Dissect Fields: Maturity Month Year
@@ -7030,7 +7039,7 @@ cme_ebs_ilink3_sbe_v8_3.maturity_month_year.fields = function(buffer, offset, pa
   -- Week: uint8
   index, week = cme_ebs_ilink3_sbe_v8_3.week.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day, week
 end
 
 -- Dissect: Maturity Month Year
@@ -7038,10 +7047,10 @@ cme_ebs_ilink3_sbe_v8_3.maturity_month_year.dissect = function(buffer, offset, p
   if show.structs then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_cme_ebs_ilink3_sbe_v8_3.fields.maturity_month_year, buffer(offset, 0))
-    local index = cme_ebs_ilink3_sbe_v8_3.maturity_month_year.fields(buffer, offset, packet, parent)
+    local index, year, month, day, week = cme_ebs_ilink3_sbe_v8_3.maturity_month_year.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = cme_ebs_ilink3_sbe_v8_3.maturity_month_year.display(packet, parent, length)
+    local display = cme_ebs_ilink3_sbe_v8_3.maturity_month_year.display(packet, parent, year, month, day, week)
     parent:append_text(display)
 
     return index, parent

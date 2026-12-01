@@ -17860,16 +17860,16 @@ end
 eurex_t7_eti_fbe_v14_1.response_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eurex_t7_eti_fbe_v14_1.request_time.dissect(buffer, index, packet, parent)
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = eurex_t7_eti_fbe_v14_1.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Msg Seq Num: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Msg Seq Num: int
   index, msg_seq_num = eurex_t7_eti_fbe_v14_1.msg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -17919,7 +17919,7 @@ end
 eurex_t7_eti_fbe_v14_1.user_logout_response.fields = function(buffer, offset, packet, parent, size_of_user_logout_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -17976,7 +17976,7 @@ end
 eurex_t7_eti_fbe_v14_1.user_login_response.fields = function(buffer, offset, packet, parent, size_of_user_login_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18035,17 +18035,17 @@ eurex_t7_eti_fbe_v14_1.rra_update_base_party_ack_grp_comp.fields = function(buff
     iteration:set_generated()
   end
 
-  -- Party Detail Executing Unit: 5 Byte Ascii String Nullable
+  -- Party Detail Executing Unit: AlphaNumeric
   index, party_detail_executing_unit = eurex_t7_eti_fbe_v14_1.party_detail_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad1.size
   end
 
-  -- Risk Limit Result: 2 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Risk Limit Result: int
   index, risk_limit_result = eurex_t7_eti_fbe_v14_1.risk_limit_result.dissect(buffer, index, packet, parent)
 
   return index
@@ -18092,28 +18092,28 @@ end
 eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eurex_t7_eti_fbe_v14_1.request_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time In: UTCTimestamp
   index, trd_reg_ts_time_in = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_in.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Out: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Out: UTCTimestamp
   index, trd_reg_ts_time_out = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_out.dissect(buffer, index, packet, parent)
 
-  -- Response In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Response In: UTCTimestamp
   index, response_in = eurex_t7_eti_fbe_v14_1.response_in.dissect(buffer, index, packet, parent)
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = eurex_t7_eti_fbe_v14_1.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Msg Seq Num: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Msg Seq Num: int
   index, msg_seq_num = eurex_t7_eti_fbe_v14_1.msg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = eurex_t7_eti_fbe_v14_1.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -18163,7 +18163,7 @@ end
 eurex_t7_eti_fbe_v14_1.update_remaining_risk_allowance_base_response.fields = function(buffer, offset, packet, parent, size_of_update_remaining_risk_allowance_base_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18173,10 +18173,10 @@ eurex_t7_eti_fbe_v14_1.update_remaining_risk_allowance_base_response.fields = fu
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- No Party Risk Limits: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Party Risk Limits: Counter
   index, no_party_risk_limits = eurex_t7_eti_fbe_v14_1.no_party_risk_limits.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -18235,7 +18235,7 @@ end
 eurex_t7_eti_fbe_v14_1.unsubscribe_response.fields = function(buffer, offset, packet, parent, size_of_unsubscribe_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18295,34 +18295,34 @@ end
 eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Time Out: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Out: UTCTimestamp
   index, trd_reg_ts_time_out = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_out.dissect(buffer, index, packet, parent)
 
-  -- Notification In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Notification In: UTCTimestamp
   index, notification_in = eurex_t7_eti_fbe_v14_1.notification_in.dissect(buffer, index, packet, parent)
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = eurex_t7_eti_fbe_v14_1.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Sub Id: int
   index, appl_sub_id = eurex_t7_eti_fbe_v14_1.appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Msg Id: 16 Byte Nullable
+  -- Appl Msg Id: data
   index, appl_msg_id = eurex_t7_eti_fbe_v14_1.appl_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Appl Id: int
   index, appl_id = eurex_t7_eti_fbe_v14_1.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Resend Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Resend Flag: int
   index, appl_resend_flag = eurex_t7_eti_fbe_v14_1.appl_resend_flag.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = eurex_t7_eti_fbe_v14_1.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -18372,7 +18372,7 @@ end
 eurex_t7_eti_fbe_v14_1.trading_session_status_broadcast.fields = function(buffer, offset, packet, parent, size_of_trading_session_status_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18382,19 +18382,19 @@ eurex_t7_eti_fbe_v14_1.trading_session_status_broadcast.fields = function(buffer
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = eurex_t7_eti_fbe_v14_1.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trad Ses Event: int
   index, trad_ses_event = eurex_t7_eti_fbe_v14_1.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Msg Id: 16 Byte Nullable
+  -- Ref Appl Last Msg Id: data
   index, ref_appl_last_msg_id = eurex_t7_eti_fbe_v14_1.ref_appl_last_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -18449,28 +18449,28 @@ end
 eurex_t7_eti_fbe_v14_1.rbc_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = eurex_t7_eti_fbe_v14_1.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Seq Num: int
   index, appl_seq_num = eurex_t7_eti_fbe_v14_1.appl_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Sub Id: int
   index, appl_sub_id = eurex_t7_eti_fbe_v14_1.appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Resend Flag: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Resend Flag: int
   index, appl_resend_flag = eurex_t7_eti_fbe_v14_1.appl_resend_flag.dissect(buffer, index, packet, parent)
 
-  -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Appl Id: int
   index, appl_id = eurex_t7_eti_fbe_v14_1.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = eurex_t7_eti_fbe_v14_1.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -18520,7 +18520,7 @@ end
 eurex_t7_eti_fbe_v14_1.trade_broadcast.fields = function(buffer, offset, packet, parent, size_of_trade_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18530,208 +18530,208 @@ eurex_t7_eti_fbe_v14_1.trade_broadcast.fields = function(buffer, offset, packet,
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Related Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Security Id: int
   index, related_security_id = eurex_t7_eti_fbe_v14_1.related_security_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Side Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Side Last Px: PriceType
   index, side_last_px = eurex_t7_eti_fbe_v14_1.side_last_px.dissect(buffer, index, packet, parent)
 
-  -- Side Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Side Last Qty: Qty
   index, side_last_qty = eurex_t7_eti_fbe_v14_1.side_last_qty.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Price: PriceType
   index, clearing_trade_price = eurex_t7_eti_fbe_v14_1.clearing_trade_price.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Qty: Qty
   index, clearing_trade_qty = eurex_t7_eti_fbe_v14_1.clearing_trade_qty.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Client Id: int
   index, root_party_id_client_id = eurex_t7_eti_fbe_v14_1.root_party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Investment Decision Maker: int
   index, root_party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.root_party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Id: int
   index, trade_id = eurex_t7_eti_fbe_v14_1.trade_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Trade Id: int
   index, orig_trade_id = eurex_t7_eti_fbe_v14_1.orig_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Mass Order Report Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Order Report Id: int
   index, mass_order_report_id = eurex_t7_eti_fbe_v14_1.mass_order_report_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Executing Unit: int
   index, root_party_id_executing_unit = eurex_t7_eti_fbe_v14_1.root_party_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Session Id: int
   index, root_party_id_session_id = eurex_t7_eti_fbe_v14_1.root_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Executing Trader: int
   index, root_party_id_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Clearing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Clearing Unit: int
   index, root_party_id_clearing_unit = eurex_t7_eti_fbe_v14_1.root_party_id_clearing_unit.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Related Symbol: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Symbol: int
   index, related_symbol = eurex_t7_eti_fbe_v14_1.related_symbol.dissect(buffer, index, packet, parent)
 
-  -- Side Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Side Trade Id: int
   index, side_trade_id = eurex_t7_eti_fbe_v14_1.side_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Match Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Date: LocalMktDate
   index, match_date = eurex_t7_eti_fbe_v14_1.match_date.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eurex_t7_eti_fbe_v14_1.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Strategy Link Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Strategy Link Id: int
   index, strategy_link_id = eurex_t7_eti_fbe_v14_1.strategy_link_id.dissect(buffer, index, packet, parent)
 
-  -- Tot Num Trade Reports: 4 Byte Signed Fixed Width Integer Nullable
+  -- Tot Num Trade Reports: int
   index, tot_num_trade_reports = eurex_t7_eti_fbe_v14_1.tot_num_trade_reports.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eurex_t7_eti_fbe_v14_1.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Multi Leg Reporting Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multi Leg Reporting Type: int
   index, multi_leg_reporting_type = eurex_t7_eti_fbe_v14_1.multi_leg_reporting_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Transfer Reason: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transfer Reason: int
   index, transfer_reason = eurex_t7_eti_fbe_v14_1.transfer_reason.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Root Party Id Beneficiary: Freetext
   index, root_party_id_beneficiary = eurex_t7_eti_fbe_v14_1.root_party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Root Party Id Take Up Trading Firm: AlphaNumeric
   index, root_party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.root_party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Root Party Id Order Origination Firm: AlphaNumeric
   index, root_party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.root_party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Match Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Match Type: int
   index, match_type = eurex_t7_eti_fbe_v14_1.match_type.dissect(buffer, index, packet, parent)
 
-  -- Match Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Match Sub Type: int
   index, match_sub_type = eurex_t7_eti_fbe_v14_1.match_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Side Liquidity Ind: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Side Liquidity Ind: int
   index, side_liquidity_ind = eurex_t7_eti_fbe_v14_1.side_liquidity_ind.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Risk Reduction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Risk Reduction: int
   index, order_attribute_risk_reduction = eurex_t7_eti_fbe_v14_1.order_attribute_risk_reduction.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Root Party Id Investment Decision Maker Qualifier: int
   index, root_party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.root_party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Root Party Id Position Account: String
   index, root_party_id_position_account = eurex_t7_eti_fbe_v14_1.root_party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Order Category: 1 Byte Ascii String Enum with 2 values
+  -- Order Category: char
   index, order_category = eurex_t7_eti_fbe_v14_1.order_category.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Ord Type: int
   index, ord_type = eurex_t7_eti_fbe_v14_1.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Related Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 13 values
+  -- Related Product Complex: int
   index, related_product_complex = eurex_t7_eti_fbe_v14_1.related_product_complex.dissect(buffer, index, packet, parent)
 
-  -- Order Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Side: int
   index, order_side = eurex_t7_eti_fbe_v14_1.order_side.dissect(buffer, index, packet, parent)
 
-  -- Root Party Clearing Organization: 4 Byte Ascii String Nullable
+  -- Root Party Clearing Organization: Freetext
   index, root_party_clearing_organization = eurex_t7_eti_fbe_v14_1.root_party_clearing_organization.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Executing Firm: Freetext
   index, root_party_executing_firm = eurex_t7_eti_fbe_v14_1.root_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Root Party Executing Trader: Freetext
   index, root_party_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Clearing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Clearing Firm: Freetext
   index, root_party_clearing_firm = eurex_t7_eti_fbe_v14_1.root_party_clearing_firm.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Trade Id: 52 Byte Ascii String Nullable
+  -- Regulatory Trade Id: String
   index, regulatory_trade_id = eurex_t7_eti_fbe_v14_1.regulatory_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Execution Venue: 4 Byte Ascii String Nullable
+  -- Root Party Id Execution Venue: Freetext
   index, root_party_id_execution_venue = eurex_t7_eti_fbe_v14_1.root_party_id_execution_venue.dissect(buffer, index, packet, parent)
 
-  -- Fee Idnt Code: 15 Byte Ascii String Nullable
+  -- Fee Idnt Code: AlphaNumeric
   index, fee_idnt_code = eurex_t7_eti_fbe_v14_1.fee_idnt_code.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -18779,7 +18779,7 @@ end
 eurex_t7_eti_fbe_v14_1.notif_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = eurex_t7_eti_fbe_v14_1.sending_time.dissect(buffer, index, packet, parent)
 
   return index
@@ -18825,7 +18825,7 @@ end
 eurex_t7_eti_fbe_v14_1.throttle_update_notification.fields = function(buffer, offset, packet, parent, size_of_throttle_update_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18835,13 +18835,13 @@ eurex_t7_eti_fbe_v14_1.throttle_update_notification.fields = function(buffer, of
   -- Notif Header Comp: Struct of 1 fields
   index, notif_header_comp = eurex_t7_eti_fbe_v14_1.notif_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Throttle Time Interval: 8 Byte Signed Fixed Width Integer Nullable
+  -- Throttle Time Interval: int
   index, throttle_time_interval = eurex_t7_eti_fbe_v14_1.throttle_time_interval.dissect(buffer, index, packet, parent)
 
-  -- Throttle No Msgs: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Throttle No Msgs: int
   index, throttle_no_msgs = eurex_t7_eti_fbe_v14_1.throttle_no_msgs.dissect(buffer, index, packet, parent)
 
-  -- Throttle Disconnect Limit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Throttle Disconnect Limit: int
   index, throttle_disconnect_limit = eurex_t7_eti_fbe_v14_1.throttle_disconnect_limit.dissect(buffer, index, packet, parent)
 
   return index
@@ -18891,7 +18891,7 @@ end
 eurex_t7_eti_fbe_v14_1.tm_trading_session_status_broadcast.fields = function(buffer, offset, packet, parent, size_of_tm_trading_session_status_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -18901,10 +18901,10 @@ eurex_t7_eti_fbe_v14_1.tm_trading_session_status_broadcast.fields = function(buf
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trad Ses Event: int
   index, trad_ses_event = eurex_t7_eti_fbe_v14_1.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -18960,13 +18960,13 @@ eurex_t7_eti_fbe_v14_1.underlying_stip_grp_comp.fields = function(buffer, offset
     iteration:set_generated()
   end
 
-  -- Underlying Stip Value: 32 Byte Ascii String Nullable
+  -- Underlying Stip Value: String
   index, underlying_stip_value = eurex_t7_eti_fbe_v14_1.underlying_stip_value.dissect(buffer, index, packet, parent)
 
-  -- Underlying Stip Type: 7 Byte Ascii String Enum with 1 values
+  -- Underlying Stip Type: String
   index, underlying_stip_type = eurex_t7_eti_fbe_v14_1.underlying_stip_type.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -19018,13 +19018,13 @@ eurex_t7_eti_fbe_v14_1.instrument_attribute_grp_comp.fields = function(buffer, o
     iteration:set_generated()
   end
 
-  -- Instr Attrib Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Instr Attrib Type: int
   index, instr_attrib_type = eurex_t7_eti_fbe_v14_1.instr_attrib_type.dissect(buffer, index, packet, parent)
 
-  -- Instr Attrib Value: 32 Byte Ascii String Nullable
+  -- Instr Attrib Value: String
   index, instr_attrib_value = eurex_t7_eti_fbe_v14_1.instr_attrib_value.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -19076,13 +19076,13 @@ eurex_t7_eti_fbe_v14_1.instrument_event_grp_comp.fields = function(buffer, offse
     iteration:set_generated()
   end
 
-  -- Event Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Event Date: LocalMktDate
   index, event_date = eurex_t7_eti_fbe_v14_1.event_date.dissect(buffer, index, packet, parent)
 
-  -- Event Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Event Type: int
   index, event_type = eurex_t7_eti_fbe_v14_1.event_type.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -19134,13 +19134,13 @@ eurex_t7_eti_fbe_v14_1.trd_instrmnt_leg_grp_comp.fields = function(buffer, offse
     iteration:set_generated()
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = eurex_t7_eti_fbe_v14_1.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Price: PriceType
   index, leg_price = eurex_t7_eti_fbe_v14_1.leg_price.dissect(buffer, index, packet, parent)
 
-  -- Leg Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Qty: Qty
   index, leg_qty = eurex_t7_eti_fbe_v14_1.leg_qty.dissect(buffer, index, packet, parent)
 
   return index
@@ -19216,101 +19216,101 @@ eurex_t7_eti_fbe_v14_1.side_alloc_ext_grp_comp.fields = function(buffer, offset,
     iteration:set_generated()
   end
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Individual Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Individual Alloc Id: int
   index, individual_alloc_id = eurex_t7_eti_fbe_v14_1.individual_alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad1.size
   end
 
-  -- Tes Enrichment Rule Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Enrichment Rule Id: int
   index, tes_enrichment_rule_id = eurex_t7_eti_fbe_v14_1.tes_enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Trade Alloc Status: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Alloc Status: int
   index, trade_alloc_status = eurex_t7_eti_fbe_v14_1.trade_alloc_status.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Risk Reduction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Risk Reduction: int
   index, order_attribute_risk_reduction = eurex_t7_eti_fbe_v14_1.order_attribute_risk_reduction.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Party End Client Identification: 20 Byte Ascii String Nullable
+  -- Party End Client Identification: String
   index, party_end_client_identification = eurex_t7_eti_fbe_v14_1.party_end_client_identification.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -19360,7 +19360,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_upload_broadcast.fields = function(buffer, offset, packet, parent, size_of_tes_upload_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -19370,118 +19370,118 @@ eurex_t7_eti_fbe_v14_1.tes_upload_broadcast.fields = function(buffer, offset, pa
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Quantity: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Trade Quantity: Qty
   index, related_trade_quantity = eurex_t7_eti_fbe_v14_1.related_trade_quantity.dissect(buffer, index, packet, parent)
 
-  -- Underlying Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Qty: Qty
   index, underlying_qty = eurex_t7_eti_fbe_v14_1.underlying_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Settlement Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Settlement Date: LocalMktDate
   index, underlying_settlement_date = eurex_t7_eti_fbe_v14_1.underlying_settlement_date.dissect(buffer, index, packet, parent)
 
-  -- Underlying Maturity Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Maturity Date: LocalMktDate
   index, underlying_maturity_date = eurex_t7_eti_fbe_v14_1.underlying_maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Related Trade Id: int
   index, related_trade_id = eurex_t7_eti_fbe_v14_1.related_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Trade Platform: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Trade Platform: int
   index, trade_platform = eurex_t7_eti_fbe_v14_1.trade_platform.dissect(buffer, index, packet, parent)
 
-  -- No Side Allocs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Side Allocs: Counter
   index, no_side_allocs = eurex_t7_eti_fbe_v14_1.no_side_allocs.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- No Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Events: Counter
   index, no_events = eurex_t7_eti_fbe_v14_1.no_events.dissect(buffer, index, packet, parent)
 
-  -- No Instr Attrib: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instr Attrib: Counter
   index, no_instr_attrib = eurex_t7_eti_fbe_v14_1.no_instr_attrib.dissect(buffer, index, packet, parent)
 
-  -- No Underlying Stips: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Underlying Stips: Counter
   index, no_underlying_stips = eurex_t7_eti_fbe_v14_1.no_underlying_stips.dissect(buffer, index, packet, parent)
 
-  -- Hedge Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Hedge Type: int
   index, hedge_type = eurex_t7_eti_fbe_v14_1.hedge_type.dissect(buffer, index, packet, parent)
 
-  -- Party Id Settlement Location: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Party Id Settlement Location: int
   index, party_id_settlement_location = eurex_t7_eti_fbe_v14_1.party_id_settlement_location.dissect(buffer, index, packet, parent)
 
-  -- Swap Clearer: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Swap Clearer: int
   index, swap_clearer = eurex_t7_eti_fbe_v14_1.swap_clearer.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Executing Firm: Freetext
   index, root_party_executing_firm = eurex_t7_eti_fbe_v14_1.root_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Root Party Executing Trader: Freetext
   index, root_party_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Id: 12 Byte Ascii String Nullable
+  -- Underlying Security Id: ISIN
   index, underlying_security_id = eurex_t7_eti_fbe_v14_1.underlying_security_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Desc: 30 Byte Ascii String Nullable
+  -- Underlying Security Desc: String
   index, underlying_security_desc = eurex_t7_eti_fbe_v14_1.underlying_security_desc.dissect(buffer, index, packet, parent)
 
-  -- Underlying Currency: 3 Byte Ascii String Nullable
+  -- Underlying Currency: CurrencyType
   index, underlying_currency = eurex_t7_eti_fbe_v14_1.underlying_currency.dissect(buffer, index, packet, parent)
 
-  -- Underlying Issuer: 30 Byte Ascii String Nullable
+  -- Underlying Issuer: String
   index, underlying_issuer = eurex_t7_eti_fbe_v14_1.underlying_issuer.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -19560,7 +19560,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_trading_session_status_broadcast.fields = function(buffer, offset, packet, parent, size_of_tes_trading_session_status_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -19570,13 +19570,13 @@ eurex_t7_eti_fbe_v14_1.tes_trading_session_status_broadcast.fields = function(bu
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = eurex_t7_eti_fbe_v14_1.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trad Ses Event: int
   index, trad_ses_event = eurex_t7_eti_fbe_v14_1.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -19630,7 +19630,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_trade_broadcast.fields = function(buffer, offset, packet, parent, size_of_tes_trade_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -19640,217 +19640,217 @@ eurex_t7_eti_fbe_v14_1.tes_trade_broadcast.fields = function(buffer, offset, pac
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Price: PriceType
   index, clearing_trade_price = eurex_t7_eti_fbe_v14_1.clearing_trade_price.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Qty: Qty
   index, clearing_trade_qty = eurex_t7_eti_fbe_v14_1.clearing_trade_qty.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Related Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Security Id: int
   index, related_security_id = eurex_t7_eti_fbe_v14_1.related_security_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Client Id: int
   index, root_party_id_client_id = eurex_t7_eti_fbe_v14_1.root_party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Investment Decision Maker: int
   index, root_party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.root_party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Basket Trd Match Id: int
   index, orig_basket_trd_match_id = eurex_t7_eti_fbe_v14_1.orig_basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Side Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Side Last Px: PriceType
   index, side_last_px = eurex_t7_eti_fbe_v14_1.side_last_px.dissect(buffer, index, packet, parent)
 
-  -- Side Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Side Last Qty: Qty
   index, side_last_qty = eurex_t7_eti_fbe_v14_1.side_last_qty.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Id: int
   index, trade_id = eurex_t7_eti_fbe_v14_1.trade_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = eurex_t7_eti_fbe_v14_1.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Side Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Side Trade Id: int
   index, side_trade_id = eurex_t7_eti_fbe_v14_1.side_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Session Id: int
   index, root_party_id_session_id = eurex_t7_eti_fbe_v14_1.root_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Trade Id: int
   index, orig_trade_id = eurex_t7_eti_fbe_v14_1.orig_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Executing Unit: int
   index, root_party_id_executing_unit = eurex_t7_eti_fbe_v14_1.root_party_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Executing Trader: int
   index, root_party_id_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Clearing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Root Party Id Clearing Unit: int
   index, root_party_id_clearing_unit = eurex_t7_eti_fbe_v14_1.root_party_id_clearing_unit.dissect(buffer, index, packet, parent)
 
-  -- Strategy Link Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Strategy Link Id: int
   index, strategy_link_id = eurex_t7_eti_fbe_v14_1.strategy_link_id.dissect(buffer, index, packet, parent)
 
-  -- Related Symbol: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Symbol: int
   index, related_symbol = eurex_t7_eti_fbe_v14_1.related_symbol.dissect(buffer, index, packet, parent)
 
-  -- Tot Num Trade Reports: 4 Byte Signed Fixed Width Integer Nullable
+  -- Tot Num Trade Reports: int
   index, tot_num_trade_reports = eurex_t7_eti_fbe_v14_1.tot_num_trade_reports.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Srqs Related Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Srqs Related Trade Id: int
   index, srqs_related_trade_id = eurex_t7_eti_fbe_v14_1.srqs_related_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eurex_t7_eti_fbe_v14_1.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Related Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 13 values
+  -- Related Product Complex: int
   index, related_product_complex = eurex_t7_eti_fbe_v14_1.related_product_complex.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Transfer Reason: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transfer Reason: int
   index, transfer_reason = eurex_t7_eti_fbe_v14_1.transfer_reason.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Optional Early Termination Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Optional Early Termination Indicator: int
   index, optional_early_termination_indicator = eurex_t7_eti_fbe_v14_1.optional_early_termination_indicator.dissect(buffer, index, packet, parent)
 
-  -- Multi Leg Reporting Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multi Leg Reporting Type: int
   index, multi_leg_reporting_type = eurex_t7_eti_fbe_v14_1.multi_leg_reporting_type.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Multileg Price Model: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multileg Price Model: int
   index, multileg_price_model = eurex_t7_eti_fbe_v14_1.multileg_price_model.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Risk Reduction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Risk Reduction: int
   index, order_attribute_risk_reduction = eurex_t7_eti_fbe_v14_1.order_attribute_risk_reduction.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Root Party Id Investment Decision Maker Qualifier: int
   index, root_party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.root_party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Reversal Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Reversal Indicator: int
   index, reversal_indicator = eurex_t7_eti_fbe_v14_1.reversal_indicator.dissect(buffer, index, packet, parent)
 
-  -- Trade Aggregation Trans Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Trade Aggregation Trans Type: int
   index, trade_aggregation_trans_type = eurex_t7_eti_fbe_v14_1.trade_aggregation_trans_type.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Root Party Id Position Account: String
   index, root_party_id_position_account = eurex_t7_eti_fbe_v14_1.root_party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Executing Firm: Freetext
   index, root_party_executing_firm = eurex_t7_eti_fbe_v14_1.root_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Root Party Executing Trader: Freetext
   index, root_party_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Clearing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Clearing Firm: Freetext
   index, root_party_clearing_firm = eurex_t7_eti_fbe_v14_1.root_party_clearing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Clearing Organization: 4 Byte Ascii String Nullable
+  -- Root Party Clearing Organization: Freetext
   index, root_party_clearing_organization = eurex_t7_eti_fbe_v14_1.root_party_clearing_organization.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Root Party Id Beneficiary: Freetext
   index, root_party_id_beneficiary = eurex_t7_eti_fbe_v14_1.root_party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Root Party Id Take Up Trading Firm: AlphaNumeric
   index, root_party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.root_party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Root Party Id Order Origination Firm: AlphaNumeric
   index, root_party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.root_party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Id Execution Venue: 4 Byte Ascii String Nullable
+  -- Root Party Id Execution Venue: Freetext
   index, root_party_id_execution_venue = eurex_t7_eti_fbe_v14_1.root_party_id_execution_venue.dissect(buffer, index, packet, parent)
 
-  -- Regulatory Trade Id: 52 Byte Ascii String Nullable
+  -- Regulatory Trade Id: String
   index, regulatory_trade_id = eurex_t7_eti_fbe_v14_1.regulatory_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Party Contra Firm: 5 Byte Ascii String Nullable
+  -- Basket Party Contra Firm: AlphaNumeric
   index, basket_party_contra_firm = eurex_t7_eti_fbe_v14_1.basket_party_contra_firm.dissect(buffer, index, packet, parent)
 
-  -- Basket Side Trade Report Id: 20 Byte Ascii String Nullable
+  -- Basket Side Trade Report Id: String
   index, basket_side_trade_report_id = eurex_t7_eti_fbe_v14_1.basket_side_trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Fee Idnt Code: 15 Byte Ascii String Nullable
+  -- Fee Idnt Code: AlphaNumeric
   index, fee_idnt_code = eurex_t7_eti_fbe_v14_1.fee_idnt_code.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -19912,31 +19912,31 @@ eurex_t7_eti_fbe_v14_1.side_alloc_grp_bc_comp.fields = function(buffer, offset, 
     iteration:set_generated()
   end
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Reversal Approval Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Reversal Approval Time: UTCTimestamp
   index, reversal_approval_time = eurex_t7_eti_fbe_v14_1.reversal_approval_time.dissect(buffer, index, packet, parent)
 
-  -- Individual Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Individual Alloc Id: int
   index, individual_alloc_id = eurex_t7_eti_fbe_v14_1.individual_alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Enrichment Rule Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Enrichment Rule Id: int
   index, tes_enrichment_rule_id = eurex_t7_eti_fbe_v14_1.tes_enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Trade Alloc Status: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Alloc Status: int
   index, trade_alloc_status = eurex_t7_eti_fbe_v14_1.trade_alloc_status.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -19986,7 +19986,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_reversal_broadcast.fields = function(buffer, offset, packet, parent, size_of_tes_reversal_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -19996,40 +19996,40 @@ eurex_t7_eti_fbe_v14_1.tes_reversal_broadcast.fields = function(buffer, offset, 
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Reversal Initiation Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Reversal Initiation Time: UTCTimestamp
   index, reversal_initiation_time = eurex_t7_eti_fbe_v14_1.reversal_initiation_time.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Reversal Cancellation Reason: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Reversal Cancellation Reason: int
   index, reversal_cancellation_reason = eurex_t7_eti_fbe_v14_1.reversal_cancellation_reason.dissect(buffer, index, packet, parent)
 
-  -- No Side Allocs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Side Allocs: Counter
   index, no_side_allocs = eurex_t7_eti_fbe_v14_1.no_side_allocs.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Reversal Reason Text: 132 Byte Ascii String Nullable
+  -- Reversal Reason Text: Freetext
   index, reversal_reason_text = eurex_t7_eti_fbe_v14_1.reversal_reason_text.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -20088,7 +20088,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_response.fields = function(buffer, offset, packet, parent, size_of_tes_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -20098,10 +20098,10 @@ eurex_t7_eti_fbe_v14_1.tes_response.fields = function(buffer, offset, packet, pa
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -20151,7 +20151,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_execution_broadcast.fields = function(buffer, offset, packet, parent, size_of_tes_execution_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -20161,37 +20161,37 @@ eurex_t7_eti_fbe_v14_1.tes_execution_broadcast.fields = function(buffer, offset,
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Alloc Id: int
   index, alloc_id = eurex_t7_eti_fbe_v14_1.alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -20245,7 +20245,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_delete_broadcast.fields = function(buffer, offset, packet, parent, size_of_tes_delete_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -20255,37 +20255,37 @@ eurex_t7_eti_fbe_v14_1.tes_delete_broadcast.fields = function(buffer, offset, pa
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Delete Reason: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Delete Reason: int
   index, delete_reason = eurex_t7_eti_fbe_v14_1.delete_reason.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -20340,10 +20340,10 @@ eurex_t7_eti_fbe_v14_1.trd_clearing_price_leg_grp_comp.fields = function(buffer,
     iteration:set_generated()
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = eurex_t7_eti_fbe_v14_1.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Clearing Trade Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Clearing Trade Price: PriceType
   index, leg_clearing_trade_price = eurex_t7_eti_fbe_v14_1.leg_clearing_trade_price.dissect(buffer, index, packet, parent)
 
   return index
@@ -20389,7 +20389,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_broadcast.fields = function(buffer, offset, packet, parent, size_of_tes_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -20399,124 +20399,124 @@ eurex_t7_eti_fbe_v14_1.tes_broadcast.fields = function(buffer, offset, packet, p
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Quantity: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Trade Quantity: Qty
   index, related_trade_quantity = eurex_t7_eti_fbe_v14_1.related_trade_quantity.dissect(buffer, index, packet, parent)
 
-  -- Underlying Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Qty: Qty
   index, underlying_qty = eurex_t7_eti_fbe_v14_1.underlying_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Settlement Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Settlement Date: LocalMktDate
   index, underlying_settlement_date = eurex_t7_eti_fbe_v14_1.underlying_settlement_date.dissect(buffer, index, packet, parent)
 
-  -- Underlying Maturity Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Maturity Date: LocalMktDate
   index, underlying_maturity_date = eurex_t7_eti_fbe_v14_1.underlying_maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Related Trade Id: int
   index, related_trade_id = eurex_t7_eti_fbe_v14_1.related_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Auto Approval Rule Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Auto Approval Rule Id: int
   index, auto_approval_rule_id = eurex_t7_eti_fbe_v14_1.auto_approval_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = eurex_t7_eti_fbe_v14_1.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Events: Counter
   index, no_events = eurex_t7_eti_fbe_v14_1.no_events.dissect(buffer, index, packet, parent)
 
-  -- No Instr Attrib: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instr Attrib: Counter
   index, no_instr_attrib = eurex_t7_eti_fbe_v14_1.no_instr_attrib.dissect(buffer, index, packet, parent)
 
-  -- No Underlying Stips: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Underlying Stips: Counter
   index, no_underlying_stips = eurex_t7_eti_fbe_v14_1.no_underlying_stips.dissect(buffer, index, packet, parent)
 
-  -- No Side Allocs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Side Allocs: Counter
   index, no_side_allocs = eurex_t7_eti_fbe_v14_1.no_side_allocs.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- No Leg Clearing Prices: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Clearing Prices: Counter
   index, no_leg_clearing_prices = eurex_t7_eti_fbe_v14_1.no_leg_clearing_prices.dissect(buffer, index, packet, parent)
 
-  -- Party Id Settlement Location: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Party Id Settlement Location: int
   index, party_id_settlement_location = eurex_t7_eti_fbe_v14_1.party_id_settlement_location.dissect(buffer, index, packet, parent)
 
-  -- Hedge Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Hedge Type: int
   index, hedge_type = eurex_t7_eti_fbe_v14_1.hedge_type.dissect(buffer, index, packet, parent)
 
-  -- Swap Clearer: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Swap Clearer: int
   index, swap_clearer = eurex_t7_eti_fbe_v14_1.swap_clearer.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Text: 20 Byte Ascii String Nullable
+  -- Trade Report Text: String
   index, trade_report_text = eurex_t7_eti_fbe_v14_1.trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Executing Firm: Freetext
   index, root_party_executing_firm = eurex_t7_eti_fbe_v14_1.root_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Root Party Executing Trader: Freetext
   index, root_party_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Id: 12 Byte Ascii String Nullable
+  -- Underlying Security Id: ISIN
   index, underlying_security_id = eurex_t7_eti_fbe_v14_1.underlying_security_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Desc: 30 Byte Ascii String Nullable
+  -- Underlying Security Desc: String
   index, underlying_security_desc = eurex_t7_eti_fbe_v14_1.underlying_security_desc.dissect(buffer, index, packet, parent)
 
-  -- Underlying Currency: 3 Byte Ascii String Nullable
+  -- Underlying Currency: CurrencyType
   index, underlying_currency = eurex_t7_eti_fbe_v14_1.underlying_currency.dissect(buffer, index, packet, parent)
 
-  -- Underlying Issuer: 30 Byte Ascii String Nullable
+  -- Underlying Issuer: String
   index, underlying_issuer = eurex_t7_eti_fbe_v14_1.underlying_issuer.dissect(buffer, index, packet, parent)
 
   -- Repeating: Side Alloc Grp Bc Comp
@@ -20613,7 +20613,7 @@ end
 eurex_t7_eti_fbe_v14_1.tes_approve_broadcast.fields = function(buffer, offset, packet, parent, size_of_tes_approve_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -20623,184 +20623,184 @@ eurex_t7_eti_fbe_v14_1.tes_approve_broadcast.fields = function(buffer, offset, p
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Quantity: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Trade Quantity: Qty
   index, related_trade_quantity = eurex_t7_eti_fbe_v14_1.related_trade_quantity.dissect(buffer, index, packet, parent)
 
-  -- Underlying Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Qty: Qty
   index, underlying_qty = eurex_t7_eti_fbe_v14_1.underlying_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Alloc Id: int
   index, alloc_id = eurex_t7_eti_fbe_v14_1.alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Settlement Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Settlement Date: LocalMktDate
   index, underlying_settlement_date = eurex_t7_eti_fbe_v14_1.underlying_settlement_date.dissect(buffer, index, packet, parent)
 
-  -- Underlying Maturity Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Maturity Date: LocalMktDate
   index, underlying_maturity_date = eurex_t7_eti_fbe_v14_1.underlying_maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Related Trade Id: int
   index, related_trade_id = eurex_t7_eti_fbe_v14_1.related_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Enrichment Rule Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Enrichment Rule Id: int
   index, tes_enrichment_rule_id = eurex_t7_eti_fbe_v14_1.tes_enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Auto Approval Rule Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Auto Approval Rule Id: int
   index, auto_approval_rule_id = eurex_t7_eti_fbe_v14_1.auto_approval_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = eurex_t7_eti_fbe_v14_1.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Party Id Settlement Location: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Party Id Settlement Location: int
   index, party_id_settlement_location = eurex_t7_eti_fbe_v14_1.party_id_settlement_location.dissect(buffer, index, packet, parent)
 
-  -- Trade Alloc Status: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Alloc Status: int
   index, trade_alloc_status = eurex_t7_eti_fbe_v14_1.trade_alloc_status.dissect(buffer, index, packet, parent)
 
-  -- Hedge Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Hedge Type: int
   index, hedge_type = eurex_t7_eti_fbe_v14_1.hedge_type.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- No Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Events: Counter
   index, no_events = eurex_t7_eti_fbe_v14_1.no_events.dissect(buffer, index, packet, parent)
 
-  -- No Instr Attrib: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instr Attrib: Counter
   index, no_instr_attrib = eurex_t7_eti_fbe_v14_1.no_instr_attrib.dissect(buffer, index, packet, parent)
 
-  -- No Underlying Stips: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Underlying Stips: Counter
   index, no_underlying_stips = eurex_t7_eti_fbe_v14_1.no_underlying_stips.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = eurex_t7_eti_fbe_v14_1.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Party Entering Trader: AlphaNumeric
   index, party_entering_trader = eurex_t7_eti_fbe_v14_1.party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Executing Firm: Freetext
   index, root_party_executing_firm = eurex_t7_eti_fbe_v14_1.root_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Root Party Executing Trader: Freetext
   index, root_party_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Id: 12 Byte Ascii String Nullable
+  -- Underlying Security Id: ISIN
   index, underlying_security_id = eurex_t7_eti_fbe_v14_1.underlying_security_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Desc: 30 Byte Ascii String Nullable
+  -- Underlying Security Desc: String
   index, underlying_security_desc = eurex_t7_eti_fbe_v14_1.underlying_security_desc.dissect(buffer, index, packet, parent)
 
-  -- Underlying Currency: 3 Byte Ascii String Nullable
+  -- Underlying Currency: CurrencyType
   index, underlying_currency = eurex_t7_eti_fbe_v14_1.underlying_currency.dissect(buffer, index, packet, parent)
 
-  -- Underlying Issuer: 30 Byte Ascii String Nullable
+  -- Underlying Issuer: String
   index, underlying_issuer = eurex_t7_eti_fbe_v14_1.underlying_issuer.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -20891,7 +20891,7 @@ end
 eurex_t7_eti_fbe_v14_1.subscribe_response.fields = function(buffer, offset, packet, parent, size_of_subscribe_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -20901,10 +20901,10 @@ eurex_t7_eti_fbe_v14_1.subscribe_response.fields = function(buffer, offset, pack
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Sub Id: int
   index, appl_sub_id = eurex_t7_eti_fbe_v14_1.appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -20958,7 +20958,7 @@ end
 eurex_t7_eti_fbe_v14_1.status_broadcast.fields = function(buffer, offset, packet, parent, size_of_status_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -20968,13 +20968,13 @@ eurex_t7_eti_fbe_v14_1.status_broadcast.fields = function(buffer, offset, packet
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = eurex_t7_eti_fbe_v14_1.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trad Ses Event: int
   index, trad_ses_event = eurex_t7_eti_fbe_v14_1.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -21026,19 +21026,19 @@ end
 eurex_t7_eti_fbe_v14_1.nrbc_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = eurex_t7_eti_fbe_v14_1.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Sub Id: int
   index, appl_sub_id = eurex_t7_eti_fbe_v14_1.appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Appl Id: int
   index, appl_id = eurex_t7_eti_fbe_v14_1.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = eurex_t7_eti_fbe_v14_1.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21088,7 +21088,7 @@ end
 eurex_t7_eti_fbe_v14_1.service_availability_market_broadcast.fields = function(buffer, offset, packet, parent, size_of_service_availability_market_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21098,19 +21098,19 @@ eurex_t7_eti_fbe_v14_1.service_availability_market_broadcast.fields = function(b
   -- Nrbc Header Comp: Struct of 5 fields
   index, nrbc_header_comp = eurex_t7_eti_fbe_v14_1.nrbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Selective Request For Quote Service Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Selective Request For Quote Service Trade Date: LocalMktDate
   index, selective_request_for_quote_service_trade_date = eurex_t7_eti_fbe_v14_1.selective_request_for_quote_service_trade_date.dissect(buffer, index, packet, parent)
 
-  -- Selective Request For Quote Service Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Selective Request For Quote Service Status: int
   index, selective_request_for_quote_service_status = eurex_t7_eti_fbe_v14_1.selective_request_for_quote_service_status.dissect(buffer, index, packet, parent)
 
-  -- Selective Request For Quote Rtm Service Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Selective Request For Quote Rtm Service Status: int
   index, selective_request_for_quote_rtm_service_status = eurex_t7_eti_fbe_v14_1.selective_request_for_quote_rtm_service_status.dissect(buffer, index, packet, parent)
 
-  -- News Rtm Service Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- News Rtm Service Status: int
   index, news_rtm_service_status = eurex_t7_eti_fbe_v14_1.news_rtm_service_status.dissect(buffer, index, packet, parent)
 
-  -- Risk Control Rtm Service Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Control Rtm Service Status: int
   index, risk_control_rtm_service_status = eurex_t7_eti_fbe_v14_1.risk_control_rtm_service_status.dissect(buffer, index, packet, parent)
 
   return index
@@ -21160,7 +21160,7 @@ end
 eurex_t7_eti_fbe_v14_1.service_availability_broadcast.fields = function(buffer, offset, packet, parent, size_of_service_availability_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21170,40 +21170,40 @@ eurex_t7_eti_fbe_v14_1.service_availability_broadcast.fields = function(buffer, 
   -- Nrbc Header Comp: Struct of 5 fields
   index, nrbc_header_comp = eurex_t7_eti_fbe_v14_1.nrbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Matching Engine Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Matching Engine Trade Date: LocalMktDate
   index, matching_engine_trade_date = eurex_t7_eti_fbe_v14_1.matching_engine_trade_date.dissect(buffer, index, packet, parent)
 
-  -- Trade Manager Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Manager Trade Date: LocalMktDate
   index, trade_manager_trade_date = eurex_t7_eti_fbe_v14_1.trade_manager_trade_date.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Seq Trade Date: LocalMktDate
   index, appl_seq_trade_date = eurex_t7_eti_fbe_v14_1.appl_seq_trade_date.dissect(buffer, index, packet, parent)
 
-  -- T 7 Entry Service Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- T 7 Entry Service Trade Date: LocalMktDate
   index, t_7_entry_service_trade_date = eurex_t7_eti_fbe_v14_1.t_7_entry_service_trade_date.dissect(buffer, index, packet, parent)
 
-  -- T 7 Entry Service Rtm Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- T 7 Entry Service Rtm Trade Date: LocalMktDate
   index, t_7_entry_service_rtm_trade_date = eurex_t7_eti_fbe_v14_1.t_7_entry_service_rtm_trade_date.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Matching Engine Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Matching Engine Status: int
   index, matching_engine_status = eurex_t7_eti_fbe_v14_1.matching_engine_status.dissect(buffer, index, packet, parent)
 
-  -- Trade Manager Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Trade Manager Status: int
   index, trade_manager_status = eurex_t7_eti_fbe_v14_1.trade_manager_status.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Status: int
   index, appl_seq_status = eurex_t7_eti_fbe_v14_1.appl_seq_status.dissect(buffer, index, packet, parent)
 
-  -- T 7 Entry Service Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- T 7 Entry Service Status: int
   index, t_7_entry_service_status = eurex_t7_eti_fbe_v14_1.t_7_entry_service_status.dissect(buffer, index, packet, parent)
 
-  -- T 7 Entry Service Rtm Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- T 7 Entry Service Rtm Status: int
   index, t_7_entry_service_rtm_status = eurex_t7_eti_fbe_v14_1.t_7_entry_service_rtm_status.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -21257,7 +21257,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_status_broadcast.fields = function(buffer, offset, packet, parent, size_of_srqs_status_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21267,13 +21267,13 @@ eurex_t7_eti_fbe_v14_1.srqs_status_broadcast.fields = function(buffer, offset, p
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = eurex_t7_eti_fbe_v14_1.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Event: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trad Ses Event: int
   index, trad_ses_event = eurex_t7_eti_fbe_v14_1.trad_ses_event.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -21327,7 +21327,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_response.fields = function(buffer, offset, packet, parent, size_of_srqs_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21402,61 +21402,61 @@ eurex_t7_eti_fbe_v14_1.srqs_quote_entry_grp_comp.fields = function(buffer, offse
     iteration:set_generated()
   end
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Expire Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Time: UTCTimestamp
   index, expire_time = eurex_t7_eti_fbe_v14_1.expire_time.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = eurex_t7_eti_fbe_v14_1.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Secondary Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Secondary Quote Id: int
   index, secondary_quote_id = eurex_t7_eti_fbe_v14_1.secondary_quote_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Bid Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Size: Qty
   index, bid_size = eurex_t7_eti_fbe_v14_1.bid_size.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Size: Qty
   index, offer_size = eurex_t7_eti_fbe_v14_1.offer_size.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Executing Trader: int
   index, party_id_executing_trader = eurex_t7_eti_fbe_v14_1.party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Quoting Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quoting Status: int
   index, quoting_status = eurex_t7_eti_fbe_v14_1.quoting_status.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Party Entering Trader: AlphaNumeric
   index, party_entering_trader = eurex_t7_eti_fbe_v14_1.party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21506,7 +21506,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_quote_snapshot_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_quote_snapshot_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21516,13 +21516,13 @@ eurex_t7_eti_fbe_v14_1.srqs_quote_snapshot_notification.fields = function(buffer
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- No Quote Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Entries: Counter
   index, no_quote_entries = eurex_t7_eti_fbe_v14_1.no_quote_entries.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -21581,7 +21581,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_quote_response.fields = function(buffer, offset, packet, parent, size_of_srqs_quote_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21591,13 +21591,13 @@ eurex_t7_eti_fbe_v14_1.srqs_quote_response.fields = function(buffer, offset, pac
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = eurex_t7_eti_fbe_v14_1.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Req Id: 20 Byte Ascii String Nullable
+  -- Quote Req Id: String
   index, quote_req_id = eurex_t7_eti_fbe_v14_1.quote_req_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -21647,7 +21647,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_quote_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_quote_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21657,103 +21657,103 @@ eurex_t7_eti_fbe_v14_1.srqs_quote_notification.fields = function(buffer, offset,
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = eurex_t7_eti_fbe_v14_1.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Secondary Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Secondary Quote Id: int
   index, secondary_quote_id = eurex_t7_eti_fbe_v14_1.secondary_quote_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Bid Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Size: Qty
   index, bid_size = eurex_t7_eti_fbe_v14_1.bid_size.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Size: Qty
   index, offer_size = eurex_t7_eti_fbe_v14_1.offer_size.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Expire Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Time: UTCTimestamp
   index, expire_time = eurex_t7_eti_fbe_v14_1.expire_time.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Quoting Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quoting Status: int
   index, quoting_status = eurex_t7_eti_fbe_v14_1.quoting_status.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Quote Cancel Reason: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Quote Cancel Reason: int
   index, quote_cancel_reason = eurex_t7_eti_fbe_v14_1.quote_cancel_reason.dissect(buffer, index, packet, parent)
 
-  -- Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Executing Trader: int
   index, party_id_executing_trader = eurex_t7_eti_fbe_v14_1.party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Party Entering Trader: AlphaNumeric
   index, party_entering_trader = eurex_t7_eti_fbe_v14_1.party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Quote Req Id: 20 Byte Ascii String Nullable
+  -- Quote Req Id: String
   index, quote_req_id = eurex_t7_eti_fbe_v14_1.quote_req_id.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
   return index
@@ -21817,49 +21817,49 @@ eurex_t7_eti_fbe_v14_1.target_parties_comp.fields = function(buffer, offset, pac
     iteration:set_generated()
   end
 
-  -- Target Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Executing Trader: int
   index, target_party_id_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Side Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Disclosure Instruction: int
   index, side_disclosure_instruction = eurex_t7_eti_fbe_v14_1.side_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Price Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Price Disclosure Instruction: int
   index, price_disclosure_instruction = eurex_t7_eti_fbe_v14_1.price_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leaves Qty Disclosure Instruction: int
   index, leaves_qty_disclosure_instruction = eurex_t7_eti_fbe_v14_1.leaves_qty_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Last Px Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Px Disclosure Instruction: int
   index, last_px_disclosure_instruction = eurex_t7_eti_fbe_v14_1.last_px_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Last Qty Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Qty Disclosure Instruction: int
   index, last_qty_disclosure_instruction = eurex_t7_eti_fbe_v14_1.last_qty_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5 Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Free Text 5 Disclosure Instruction: int
   index, free_text_5_disclosure_instruction = eurex_t7_eti_fbe_v14_1.free_text_5_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Party Order Origination Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Order Origination Disclosure Instruction: int
   index, party_order_origination_disclosure_instruction = eurex_t7_eti_fbe_v14_1.party_order_origination_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Quote Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Quote Instruction: int
   index, quote_instruction = eurex_t7_eti_fbe_v14_1.quote_instruction.dissect(buffer, index, packet, parent)
 
-  -- Charge Id Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Charge Id Disclosure Instruction: int
   index, charge_id_disclosure_instruction = eurex_t7_eti_fbe_v14_1.charge_id_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Target Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Target Party Executing Firm: AlphaNumeric
   index, target_party_executing_firm = eurex_t7_eti_fbe_v14_1.target_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Target Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Target Party Executing Trader: AlphaNumeric
   index, target_party_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Party Detail Status: int
   index, party_detail_status = eurex_t7_eti_fbe_v14_1.party_detail_status.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Status Information: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Detail Status Information: int
   index, party_detail_status_information = eurex_t7_eti_fbe_v14_1.party_detail_status_information.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -21914,22 +21914,22 @@ eurex_t7_eti_fbe_v14_1.quot_req_legs_grp_comp.fields = function(buffer, offset, 
     iteration:set_generated()
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = eurex_t7_eti_fbe_v14_1.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Ratio Qty: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Leg Ratio Qty: int
   index, leg_ratio_qty = eurex_t7_eti_fbe_v14_1.leg_ratio_qty.dissect(buffer, index, packet, parent)
 
-  -- Leg Symbol: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Symbol: int
   index, leg_symbol = eurex_t7_eti_fbe_v14_1.leg_symbol.dissect(buffer, index, packet, parent)
 
-  -- Leg Security Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Security Type: int
   index, leg_security_type = eurex_t7_eti_fbe_v14_1.leg_security_type.dissect(buffer, index, packet, parent)
 
-  -- Leg Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Side: int
   index, leg_side = eurex_t7_eti_fbe_v14_1.leg_side.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -21979,7 +21979,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_open_negotiation_requester_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_open_negotiation_requester_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -21989,115 +21989,115 @@ eurex_t7_eti_fbe_v14_1.srqs_open_negotiation_requester_notification.fields = fun
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Expire Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Time: UTCTimestamp
   index, expire_time = eurex_t7_eti_fbe_v14_1.expire_time.dissect(buffer, index, packet, parent)
 
-  -- Trade To Request Ratio: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade To Request Ratio: floatDecimal4
   index, trade_to_request_ratio = eurex_t7_eti_fbe_v14_1.trade_to_request_ratio.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eurex_t7_eti_fbe_v14_1.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Number Of Respondents: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Number Of Respondents: int
   index, number_of_respondents = eurex_t7_eti_fbe_v14_1.number_of_respondents.dissect(buffer, index, packet, parent)
 
-  -- Quote Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Type: int
   index, quote_type = eurex_t7_eti_fbe_v14_1.quote_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Quote Sub Type: int
   index, quote_sub_type = eurex_t7_eti_fbe_v14_1.quote_sub_type.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- No Target Party I Ds: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Target Party I Ds: Counter
   index, no_target_party_i_ds = eurex_t7_eti_fbe_v14_1.no_target_party_i_ds.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Number Of Resp Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Number Of Resp Disclosure Instruction: int
   index, number_of_resp_disclosure_instruction = eurex_t7_eti_fbe_v14_1.number_of_resp_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Respondent Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Respondent Type: int
   index, respondent_type = eurex_t7_eti_fbe_v14_1.respondent_type.dissect(buffer, index, packet, parent)
 
-  -- Show Last Deal On Closure: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Show Last Deal On Closure: int
   index, show_last_deal_on_closure = eurex_t7_eti_fbe_v14_1.show_last_deal_on_closure.dissect(buffer, index, packet, parent)
 
-  -- Bid Px Is Locked: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Bid Px Is Locked: int
   index, bid_px_is_locked = eurex_t7_eti_fbe_v14_1.bid_px_is_locked.dissect(buffer, index, packet, parent)
 
-  -- Offer Px Is Locked: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Offer Px Is Locked: int
   index, offer_px_is_locked = eurex_t7_eti_fbe_v14_1.offer_px_is_locked.dissect(buffer, index, packet, parent)
 
-  -- Side Is Locked: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Is Locked: int
   index, side_is_locked = eurex_t7_eti_fbe_v14_1.side_is_locked.dissect(buffer, index, packet, parent)
 
-  -- Order Qty Is Locked: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Qty Is Locked: int
   index, order_qty_is_locked = eurex_t7_eti_fbe_v14_1.order_qty_is_locked.dissect(buffer, index, packet, parent)
 
-  -- Trade Aggregation Trans Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Trade Aggregation Trans Type: int
   index, trade_aggregation_trans_type = eurex_t7_eti_fbe_v14_1.trade_aggregation_trans_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Condition: 1 Byte Ascii String Enum with 4 values
+  -- Quote Condition: char
   index, quote_condition = eurex_t7_eti_fbe_v14_1.quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Party Entering Trader: AlphaNumeric
   index, party_entering_trader = eurex_t7_eti_fbe_v14_1.party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Party Order Origination Trader: 132 Byte Ascii String Nullable
+  -- Party Order Origination Trader: Freetext
   index, party_order_origination_trader = eurex_t7_eti_fbe_v14_1.party_order_origination_trader.dissect(buffer, index, packet, parent)
 
-  -- Charge Id: 132 Byte Ascii String Nullable
+  -- Charge Id: Freetext
   index, charge_id = eurex_t7_eti_fbe_v14_1.charge_id.dissect(buffer, index, packet, parent)
 
   -- Repeating: Quot Req Legs Grp Comp
@@ -22157,7 +22157,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_open_negotiation_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_open_negotiation_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -22167,112 +22167,112 @@ eurex_t7_eti_fbe_v14_1.srqs_open_negotiation_notification.fields = function(buff
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Start Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Start Time: UTCTimestamp
   index, negotiation_start_time = eurex_t7_eti_fbe_v14_1.negotiation_start_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Expire Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Time: UTCTimestamp
   index, expire_time = eurex_t7_eti_fbe_v14_1.expire_time.dissect(buffer, index, packet, parent)
 
-  -- Trade To Request Ratio: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade To Request Ratio: floatDecimal4
   index, trade_to_request_ratio = eurex_t7_eti_fbe_v14_1.trade_to_request_ratio.dissect(buffer, index, packet, parent)
 
-  -- Trade To Quote Ratio: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade To Quote Ratio: floatDecimal4
   index, trade_to_quote_ratio = eurex_t7_eti_fbe_v14_1.trade_to_quote_ratio.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eurex_t7_eti_fbe_v14_1.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Number Of Respondents: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Number Of Respondents: int
   index, number_of_respondents = eurex_t7_eti_fbe_v14_1.number_of_respondents.dissect(buffer, index, packet, parent)
 
-  -- Trade To Quote Ratio Position: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade To Quote Ratio Position: int
   index, trade_to_quote_ratio_position = eurex_t7_eti_fbe_v14_1.trade_to_quote_ratio_position.dissect(buffer, index, packet, parent)
 
-  -- Quote Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Type: int
   index, quote_type = eurex_t7_eti_fbe_v14_1.quote_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Quote Sub Type: int
   index, quote_sub_type = eurex_t7_eti_fbe_v14_1.quote_sub_type.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Respondent Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Respondent Type: int
   index, respondent_type = eurex_t7_eti_fbe_v14_1.respondent_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Aggregation Trans Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Trade Aggregation Trans Type: int
   index, trade_aggregation_trans_type = eurex_t7_eti_fbe_v14_1.trade_aggregation_trans_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Condition: 1 Byte Ascii String Enum with 4 values
+  -- Quote Condition: char
   index, quote_condition = eurex_t7_eti_fbe_v14_1.quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Party Entering Trader: AlphaNumeric
   index, party_entering_trader = eurex_t7_eti_fbe_v14_1.party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Target Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Target Party Executing Firm: AlphaNumeric
   index, target_party_executing_firm = eurex_t7_eti_fbe_v14_1.target_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Target Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Target Party Executing Trader: AlphaNumeric
   index, target_party_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Party Order Origination Trader: 132 Byte Ascii String Nullable
+  -- Party Order Origination Trader: Freetext
   index, party_order_origination_trader = eurex_t7_eti_fbe_v14_1.party_order_origination_trader.dissect(buffer, index, packet, parent)
 
-  -- Charge Id: 132 Byte Ascii String Nullable
+  -- Charge Id: Freetext
   index, charge_id = eurex_t7_eti_fbe_v14_1.charge_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -22331,7 +22331,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_negotiation_status_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_negotiation_status_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -22341,22 +22341,22 @@ eurex_t7_eti_fbe_v14_1.srqs_negotiation_status_notification.fields = function(bu
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Effective Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Effective Time: UTCTimestamp
   index, effective_time = eurex_t7_eti_fbe_v14_1.effective_time.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Condition: 1 Byte Ascii String Enum with 4 values
+  -- Quote Condition: char
   index, quote_condition = eurex_t7_eti_fbe_v14_1.quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -22410,7 +22410,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_negotiation_requester_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_negotiation_requester_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -22420,100 +22420,100 @@ eurex_t7_eti_fbe_v14_1.srqs_negotiation_requester_notification.fields = function
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Execution Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Execution Time: UTCTimestamp
   index, trd_reg_ts_execution_time = eurex_t7_eti_fbe_v14_1.trd_reg_ts_execution_time.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Effective Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Effective Time: UTCTimestamp
   index, effective_time = eurex_t7_eti_fbe_v14_1.effective_time.dissect(buffer, index, packet, parent)
 
-  -- Last Update Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Update Time: UTCTimestamp
   index, last_update_time = eurex_t7_eti_fbe_v14_1.last_update_time.dissect(buffer, index, packet, parent)
 
-  -- Trade To Request Ratio: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade To Request Ratio: floatDecimal4
   index, trade_to_request_ratio = eurex_t7_eti_fbe_v14_1.trade_to_request_ratio.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Number Of Respondents: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Number Of Respondents: int
   index, number_of_respondents = eurex_t7_eti_fbe_v14_1.number_of_respondents.dissect(buffer, index, packet, parent)
 
-  -- Quote Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Type: int
   index, quote_type = eurex_t7_eti_fbe_v14_1.quote_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Quote Sub Type: int
   index, quote_sub_type = eurex_t7_eti_fbe_v14_1.quote_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Respondent Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Respondent Type: int
   index, respondent_type = eurex_t7_eti_fbe_v14_1.respondent_type.dissect(buffer, index, packet, parent)
 
-  -- No Target Party I Ds: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Target Party I Ds: Counter
   index, no_target_party_i_ds = eurex_t7_eti_fbe_v14_1.no_target_party_i_ds.dissect(buffer, index, packet, parent)
 
-  -- Number Of Resp Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Number Of Resp Disclosure Instruction: int
   index, number_of_resp_disclosure_instruction = eurex_t7_eti_fbe_v14_1.number_of_resp_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Show Last Deal On Closure: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Show Last Deal On Closure: int
   index, show_last_deal_on_closure = eurex_t7_eti_fbe_v14_1.show_last_deal_on_closure.dissect(buffer, index, packet, parent)
 
-  -- Trade Aggregation Trans Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Trade Aggregation Trans Type: int
   index, trade_aggregation_trans_type = eurex_t7_eti_fbe_v14_1.trade_aggregation_trans_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Condition: 1 Byte Ascii String Enum with 4 values
+  -- Quote Condition: char
   index, quote_condition = eurex_t7_eti_fbe_v14_1.quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Party Entering Trader: AlphaNumeric
   index, party_entering_trader = eurex_t7_eti_fbe_v14_1.party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Party Order Origination Trader: 132 Byte Ascii String Nullable
+  -- Party Order Origination Trader: Freetext
   index, party_order_origination_trader = eurex_t7_eti_fbe_v14_1.party_order_origination_trader.dissect(buffer, index, packet, parent)
 
-  -- Charge Id: 132 Byte Ascii String Nullable
+  -- Charge Id: Freetext
   index, charge_id = eurex_t7_eti_fbe_v14_1.charge_id.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -22572,7 +22572,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_negotiation_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_negotiation_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -22582,94 +22582,94 @@ eurex_t7_eti_fbe_v14_1.srqs_negotiation_notification.fields = function(buffer, o
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Effective Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Effective Time: UTCTimestamp
   index, effective_time = eurex_t7_eti_fbe_v14_1.effective_time.dissect(buffer, index, packet, parent)
 
-  -- Last Update Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Update Time: UTCTimestamp
   index, last_update_time = eurex_t7_eti_fbe_v14_1.last_update_time.dissect(buffer, index, packet, parent)
 
-  -- Trade To Quote Ratio: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade To Quote Ratio: floatDecimal4
   index, trade_to_quote_ratio = eurex_t7_eti_fbe_v14_1.trade_to_quote_ratio.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Number Of Respondents: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Number Of Respondents: int
   index, number_of_respondents = eurex_t7_eti_fbe_v14_1.number_of_respondents.dissect(buffer, index, packet, parent)
 
-  -- Trade To Quote Ratio Position: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade To Quote Ratio Position: int
   index, trade_to_quote_ratio_position = eurex_t7_eti_fbe_v14_1.trade_to_quote_ratio_position.dissect(buffer, index, packet, parent)
 
-  -- Quote Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Type: int
   index, quote_type = eurex_t7_eti_fbe_v14_1.quote_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Quote Sub Type: int
   index, quote_sub_type = eurex_t7_eti_fbe_v14_1.quote_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Quote Instruction: int
   index, quote_instruction = eurex_t7_eti_fbe_v14_1.quote_instruction.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Trade Aggregation Trans Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Trade Aggregation Trans Type: int
   index, trade_aggregation_trans_type = eurex_t7_eti_fbe_v14_1.trade_aggregation_trans_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Condition: 1 Byte Ascii String Enum with 4 values
+  -- Quote Condition: char
   index, quote_condition = eurex_t7_eti_fbe_v14_1.quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Party Entering Trader: AlphaNumeric
   index, party_entering_trader = eurex_t7_eti_fbe_v14_1.party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Target Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Target Party Executing Firm: AlphaNumeric
   index, target_party_executing_firm = eurex_t7_eti_fbe_v14_1.target_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Target Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Target Party Executing Trader: AlphaNumeric
   index, target_party_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Party Order Origination Trader: 132 Byte Ascii String Nullable
+  -- Party Order Origination Trader: Freetext
   index, party_order_origination_trader = eurex_t7_eti_fbe_v14_1.party_order_origination_trader.dissect(buffer, index, packet, parent)
 
-  -- Charge Id: 132 Byte Ascii String Nullable
+  -- Charge Id: Freetext
   index, charge_id = eurex_t7_eti_fbe_v14_1.charge_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -22725,13 +22725,13 @@ eurex_t7_eti_fbe_v14_1.smart_party_detail_grp_comp.fields = function(buffer, off
     iteration:set_generated()
   end
 
-  -- Party Detail Executing Unit: 5 Byte Ascii String Nullable
+  -- Party Detail Executing Unit: AlphaNumeric
   index, party_detail_executing_unit = eurex_t7_eti_fbe_v14_1.party_detail_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Detail Executing Trader: Freetext
   index, party_detail_executing_trader = eurex_t7_eti_fbe_v14_1.party_detail_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -22781,7 +22781,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_inquire_smart_respondent_response.fields = function(buffer, offset, packet, parent, size_of_srqs_inquire_smart_respondent_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -22791,13 +22791,13 @@ eurex_t7_eti_fbe_v14_1.srqs_inquire_smart_respondent_response.fields = function(
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- No Party Details: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Party Details: Counter
   index, no_party_details = eurex_t7_eti_fbe_v14_1.no_party_details.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -22856,7 +22856,7 @@ eurex_t7_eti_fbe_v14_1.srqs_quote_grp_comp.fields = function(buffer, offset, pac
     iteration:set_generated()
   end
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = eurex_t7_eti_fbe_v14_1.quote_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -22902,7 +22902,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_deal_response.fields = function(buffer, offset, packet, parent, size_of_srqs_deal_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -22912,28 +22912,28 @@ eurex_t7_eti_fbe_v14_1.srqs_deal_response.fields = function(buffer, offset, pack
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Id: int
   index, trade_id = eurex_t7_eti_fbe_v14_1.trade_id.dissect(buffer, index, packet, parent)
 
-  -- Secondary Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Secondary Trade Id: int
   index, secondary_trade_id = eurex_t7_eti_fbe_v14_1.secondary_trade_id.dissect(buffer, index, packet, parent)
 
-  -- No Srqs Quote Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Srqs Quote Grps: Counter
   index, no_srqs_quote_grps = eurex_t7_eti_fbe_v14_1.no_srqs_quote_grps.dissect(buffer, index, packet, parent)
 
-  -- Firm Trade Id: 20 Byte Ascii String Nullable
+  -- Firm Trade Id: String
   index, firm_trade_id = eurex_t7_eti_fbe_v14_1.firm_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -22998,25 +22998,25 @@ eurex_t7_eti_fbe_v14_1.srqs_target_party_trd_grp_comp.fields = function(buffer, 
     iteration:set_generated()
   end
 
-  -- Side Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Side Last Qty: Qty
   index, side_last_qty = eurex_t7_eti_fbe_v14_1.side_last_qty.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = eurex_t7_eti_fbe_v14_1.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Executing Trader: int
   index, target_party_id_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Target Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Target Party Executing Firm: AlphaNumeric
   index, target_party_executing_firm = eurex_t7_eti_fbe_v14_1.target_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Target Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Target Party Executing Trader: AlphaNumeric
   index, target_party_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Target Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Target Party Entering Trader: AlphaNumeric
   index, target_party_entering_trader = eurex_t7_eti_fbe_v14_1.target_party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -23066,7 +23066,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_deal_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_deal_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -23076,100 +23076,100 @@ eurex_t7_eti_fbe_v14_1.srqs_deal_notification.fields = function(buffer, offset, 
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Underlying Price Stip Value: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Price Stip Value: PriceType
   index, underlying_price_stip_value = eurex_t7_eti_fbe_v14_1.underlying_price_stip_value.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Id: int
   index, trade_id = eurex_t7_eti_fbe_v14_1.trade_id.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Sub Id Type: 2 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Requesting Party Sub Id Type: int
   index, requesting_party_sub_id_type = eurex_t7_eti_fbe_v14_1.requesting_party_sub_id_type.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Trade Request Result: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trade Request Result: int
   index, trade_request_result = eurex_t7_eti_fbe_v14_1.trade_request_result.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- No Srqs Target Party Trd Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Srqs Target Party Trd Grps: Counter
   index, no_srqs_target_party_trd_grps = eurex_t7_eti_fbe_v14_1.no_srqs_target_party_trd_grps.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Executing Firm: Freetext
   index, root_party_executing_firm = eurex_t7_eti_fbe_v14_1.root_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Root Party Executing Trader: Freetext
   index, root_party_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Root Party Entering Trader: Freetext
   index, root_party_entering_trader = eurex_t7_eti_fbe_v14_1.root_party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Firm Trade Id: 20 Byte Ascii String Nullable
+  -- Firm Trade Id: String
   index, firm_trade_id = eurex_t7_eti_fbe_v14_1.firm_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -23235,28 +23235,28 @@ eurex_t7_eti_fbe_v14_1.order_book_item_grp_comp.fields = function(buffer, offset
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Best Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Best Bid Px: PriceType
   index, best_bid_px = eurex_t7_eti_fbe_v14_1.best_bid_px.dissect(buffer, index, packet, parent)
 
-  -- Best Bid Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Best Bid Size: Qty
   index, best_bid_size = eurex_t7_eti_fbe_v14_1.best_bid_size.dissect(buffer, index, packet, parent)
 
-  -- Best Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Best Offer Px: PriceType
   index, best_offer_px = eurex_t7_eti_fbe_v14_1.best_offer_px.dissect(buffer, index, packet, parent)
 
-  -- Best Offer Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Best Offer Size: Qty
   index, best_offer_size = eurex_t7_eti_fbe_v14_1.best_offer_size.dissect(buffer, index, packet, parent)
 
-  -- Md Book Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Md Book Type: int
   index, md_book_type = eurex_t7_eti_fbe_v14_1.md_book_type.dissect(buffer, index, packet, parent)
 
-  -- Md Sub Book Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Md Sub Book Type: int
   index, md_sub_book_type = eurex_t7_eti_fbe_v14_1.md_sub_book_type.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -23306,7 +23306,7 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_create_deal_notification.fields = function(buffer, offset, packet, parent, size_of_srqs_create_deal_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -23316,127 +23316,127 @@ eurex_t7_eti_fbe_v14_1.srqs_create_deal_notification.fields = function(buffer, o
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Expire Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Time: UTCTimestamp
   index, expire_time = eurex_t7_eti_fbe_v14_1.expire_time.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Underlying Effective Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Effective Delta Percentage: floatDecimal4
   index, underlying_effective_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_effective_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Underlying Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Qty: Qty
   index, underlying_qty = eurex_t7_eti_fbe_v14_1.underlying_qty.dissect(buffer, index, packet, parent)
 
-  -- Underlying Price Stip Value: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Price Stip Value: PriceType
   index, underlying_price_stip_value = eurex_t7_eti_fbe_v14_1.underlying_price_stip_value.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Id: int
   index, trade_id = eurex_t7_eti_fbe_v14_1.trade_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Trade Id: int
   index, orig_trade_id = eurex_t7_eti_fbe_v14_1.orig_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- No Order Book Items: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Book Items: Counter
   index, no_order_book_items = eurex_t7_eti_fbe_v14_1.no_order_book_items.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Hedging Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Hedging Instruction: int
   index, hedging_instruction = eurex_t7_eti_fbe_v14_1.hedging_instruction.dissect(buffer, index, packet, parent)
 
-  -- No Srqs Target Party Trd Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Srqs Target Party Trd Grps: Counter
   index, no_srqs_target_party_trd_grps = eurex_t7_eti_fbe_v14_1.no_srqs_target_party_trd_grps.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Root Party Executing Firm: Freetext
   index, root_party_executing_firm = eurex_t7_eti_fbe_v14_1.root_party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Root Party Executing Trader: Freetext
   index, root_party_executing_trader = eurex_t7_eti_fbe_v14_1.root_party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Root Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Root Party Entering Trader: Freetext
   index, root_party_entering_trader = eurex_t7_eti_fbe_v14_1.root_party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Firm Trade Id: 20 Byte Ascii String Nullable
+  -- Firm Trade Id: String
   index, firm_trade_id = eurex_t7_eti_fbe_v14_1.firm_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Firm Negotiation Id: 20 Byte Ascii String Nullable
+  -- Firm Negotiation Id: String
   index, firm_negotiation_id = eurex_t7_eti_fbe_v14_1.firm_negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -23500,7 +23500,7 @@ end
 eurex_t7_eti_fbe_v14_1.risk_notification_broadcast.fields = function(buffer, offset, packet, parent, size_of_risk_notification_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -23510,37 +23510,37 @@ eurex_t7_eti_fbe_v14_1.risk_notification_broadcast.fields = function(buffer, off
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = eurex_t7_eti_fbe_v14_1.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Detail Id Executing Unit: int
   index, party_detail_id_executing_unit = eurex_t7_eti_fbe_v14_1.party_detail_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Id Executing System: 4 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Requesting Party Id Executing System: int
   index, requesting_party_id_executing_system = eurex_t7_eti_fbe_v14_1.requesting_party_id_executing_system.dissect(buffer, index, packet, parent)
 
-  -- Market Id: 2 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Market Id: int
   index, market_id = eurex_t7_eti_fbe_v14_1.market_id.dissect(buffer, index, packet, parent)
 
-  -- Inventory Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Inventory Check Type: int
   index, inventory_check_type = eurex_t7_eti_fbe_v14_1.inventory_check_type.dissect(buffer, index, packet, parent)
 
-  -- List Update Action: 1 Byte Ascii String Enum with 2 values
+  -- List Update Action: char
   index, list_update_action = eurex_t7_eti_fbe_v14_1.list_update_action.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Action: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Risk Limit Action: int
   index, risk_limit_action = eurex_t7_eti_fbe_v14_1.risk_limit_action.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Entering Firm: 9 Byte Ascii String Nullable
+  -- Requesting Party Entering Firm: AlphaNumeric
   index, requesting_party_entering_firm = eurex_t7_eti_fbe_v14_1.requesting_party_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Clearing Firm: 9 Byte Ascii String Nullable
+  -- Requesting Party Clearing Firm: AlphaNumeric
   index, requesting_party_clearing_firm = eurex_t7_eti_fbe_v14_1.requesting_party_clearing_firm.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -23594,7 +23594,7 @@ end
 eurex_t7_eti_fbe_v14_1.retransmit_response.fields = function(buffer, offset, packet, parent, size_of_retransmit_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -23604,16 +23604,16 @@ eurex_t7_eti_fbe_v14_1.retransmit_response.fields = function(buffer, offset, pac
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl End Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl End Seq Num: SeqNum
   index, appl_end_seq_num = eurex_t7_eti_fbe_v14_1.appl_end_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Ref Appl Last Seq Num: SeqNum
   index, ref_appl_last_seq_num = eurex_t7_eti_fbe_v14_1.ref_appl_last_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Appl Total Message Count: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Total Message Count: int
   index, appl_total_message_count = eurex_t7_eti_fbe_v14_1.appl_total_message_count.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -23667,7 +23667,7 @@ end
 eurex_t7_eti_fbe_v14_1.retransmit_me_message_response.fields = function(buffer, offset, packet, parent, size_of_retransmit_me_message_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -23677,16 +23677,16 @@ eurex_t7_eti_fbe_v14_1.retransmit_me_message_response.fields = function(buffer, 
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl Total Message Count: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Total Message Count: int
   index, appl_total_message_count = eurex_t7_eti_fbe_v14_1.appl_total_message_count.dissect(buffer, index, packet, parent)
 
-  -- Appl End Msg Id: 16 Byte Nullable
+  -- Appl End Msg Id: data
   index, appl_end_msg_id = eurex_t7_eti_fbe_v14_1.appl_end_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Last Msg Id: 16 Byte Nullable
+  -- Ref Appl Last Msg Id: data
   index, ref_appl_last_msg_id = eurex_t7_eti_fbe_v14_1.ref_appl_last_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -23740,7 +23740,7 @@ end
 eurex_t7_eti_fbe_v14_1.reject.fields = function(buffer, offset, packet, parent, size_of_reject)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -23750,13 +23750,13 @@ eurex_t7_eti_fbe_v14_1.reject.fields = function(buffer, offset, packet, parent, 
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Session Reject Reason: 4 Byte Unsigned Fixed Width Integer Enum with 35 values
+  -- Session Reject Reason: int
   index, session_reject_reason = eurex_t7_eti_fbe_v14_1.session_reject_reason.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = eurex_t7_eti_fbe_v14_1.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Session Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Session Status: int
   index, session_status = eurex_t7_eti_fbe_v14_1.session_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
@@ -23823,7 +23823,7 @@ end
 eurex_t7_eti_fbe_v14_1.rfq_response.fields = function(buffer, offset, packet, parent, size_of_rfq_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -23833,7 +23833,7 @@ eurex_t7_eti_fbe_v14_1.rfq_response.fields = function(buffer, offset, packet, pa
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -23889,25 +23889,25 @@ eurex_t7_eti_fbe_v14_1.quote_leg_exec_grp_comp.fields = function(buffer, offset,
     iteration:set_generated()
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = eurex_t7_eti_fbe_v14_1.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Last Px: PriceType
   index, leg_last_px = eurex_t7_eti_fbe_v14_1.leg_last_px.dissect(buffer, index, packet, parent)
 
-  -- Leg Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Last Qty: Qty
   index, leg_last_qty = eurex_t7_eti_fbe_v14_1.leg_last_qty.dissect(buffer, index, packet, parent)
 
-  -- Leg Exec Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Exec Id: int
   index, leg_exec_id = eurex_t7_eti_fbe_v14_1.leg_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Side: int
   index, leg_side = eurex_t7_eti_fbe_v14_1.leg_side.dissect(buffer, index, packet, parent)
 
-  -- No Quote Events Index: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Events Index: int
   index, no_quote_events_index = eurex_t7_eti_fbe_v14_1.no_quote_events_index.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -23967,37 +23967,37 @@ eurex_t7_eti_fbe_v14_1.quote_event_grp_comp.fields = function(buffer, offset, pa
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Event Px: PriceType
   index, quote_event_px = eurex_t7_eti_fbe_v14_1.quote_event_px.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Event Qty: Qty
   index, quote_event_qty = eurex_t7_eti_fbe_v14_1.quote_event_qty.dissect(buffer, index, packet, parent)
 
-  -- Quote Msg Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Msg Id: int
   index, quote_msg_id = eurex_t7_eti_fbe_v14_1.quote_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Event Match Id: int
   index, quote_event_match_id = eurex_t7_eti_fbe_v14_1.quote_event_match_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Exec Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Quote Event Exec Id: int
   index, quote_event_exec_id = eurex_t7_eti_fbe_v14_1.quote_event_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Quote Event Type: int
   index, quote_event_type = eurex_t7_eti_fbe_v14_1.quote_event_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Quote Event Side: int
   index, quote_event_side = eurex_t7_eti_fbe_v14_1.quote_event_side.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Liquidity Ind: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Event Liquidity Ind: int
   index, quote_event_liquidity_ind = eurex_t7_eti_fbe_v14_1.quote_event_liquidity_ind.dissect(buffer, index, packet, parent)
 
-  -- Quote Event Reason: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Quote Event Reason: int
   index, quote_event_reason = eurex_t7_eti_fbe_v14_1.quote_event_reason.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -24047,7 +24047,7 @@ end
 eurex_t7_eti_fbe_v14_1.quote_execution_report.fields = function(buffer, offset, packet, parent, size_of_quote_execution_report)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -24057,19 +24057,19 @@ eurex_t7_eti_fbe_v14_1.quote_execution_report.fields = function(buffer, offset, 
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = eurex_t7_eti_fbe_v14_1.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- No Quote Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Events: Counter
   index, no_quote_events = eurex_t7_eti_fbe_v14_1.no_quote_events.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -24133,7 +24133,7 @@ eurex_t7_eti_fbe_v14_1.not_affected_securities_grp_comp.fields = function(buffer
     iteration:set_generated()
   end
 
-  -- Not Affected Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Not Affected Security Id: int
   index, not_affected_security_id = eurex_t7_eti_fbe_v14_1.not_affected_security_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -24179,7 +24179,7 @@ end
 eurex_t7_eti_fbe_v14_1.quote_activation_response.fields = function(buffer, offset, packet, parent, size_of_quote_activation_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -24189,13 +24189,13 @@ eurex_t7_eti_fbe_v14_1.quote_activation_response.fields = function(buffer, offse
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = eurex_t7_eti_fbe_v14_1.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- No Not Affected Securities: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Securities: Counter
   index, no_not_affected_securities = eurex_t7_eti_fbe_v14_1.no_not_affected_securities.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -24254,7 +24254,7 @@ end
 eurex_t7_eti_fbe_v14_1.quote_activation_notification.fields = function(buffer, offset, packet, parent, size_of_quote_activation_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -24264,31 +24264,31 @@ eurex_t7_eti_fbe_v14_1.quote_activation_notification.fields = function(buffer, o
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = eurex_t7_eti_fbe_v14_1.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = eurex_t7_eti_fbe_v14_1.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- No Not Affected Securities: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Securities: Counter
   index, no_not_affected_securities = eurex_t7_eti_fbe_v14_1.no_not_affected_securities.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = eurex_t7_eti_fbe_v14_1.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Mass Action Type: int
   index, mass_action_type = eurex_t7_eti_fbe_v14_1.mass_action_type.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Mass Action Sub Type: int
   index, mass_action_sub_type = eurex_t7_eti_fbe_v14_1.mass_action_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Reason: 1 Byte Unsigned Fixed Width Integer Enum with 17 values
+  -- Mass Action Reason: int
   index, mass_action_reason = eurex_t7_eti_fbe_v14_1.mass_action_reason.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -24357,37 +24357,37 @@ eurex_t7_eti_fbe_v14_1.risk_limits_rpt_grp_comp.fields = function(buffer, offset
     iteration:set_generated()
   end
 
-  -- Risk Limit Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Risk Limit Qty: Qty
   index, risk_limit_qty = eurex_t7_eti_fbe_v14_1.risk_limit_qty.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Open Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Risk Limit Open Qty: Qty
   index, risk_limit_open_qty = eurex_t7_eti_fbe_v14_1.risk_limit_open_qty.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Net Position Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Risk Limit Net Position Qty: Qty
   index, risk_limit_net_position_qty = eurex_t7_eti_fbe_v14_1.risk_limit_net_position_qty.dissect(buffer, index, packet, parent)
 
-  -- Netting Coefficient: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Netting Coefficient: floatDecimal4
   index, netting_coefficient = eurex_t7_eti_fbe_v14_1.netting_coefficient.dissect(buffer, index, packet, parent)
 
-  -- Activation Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Activation Date: LocalMktDate
   index, activation_date = eurex_t7_eti_fbe_v14_1.activation_date.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Limit Type: int
   index, risk_limit_type = eurex_t7_eti_fbe_v14_1.risk_limit_type.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Requesting Party Role: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Risk Limit Requesting Party Role: int
   index, risk_limit_requesting_party_role = eurex_t7_eti_fbe_v14_1.risk_limit_requesting_party_role.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Violation Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Limit Violation Indicator: int
   index, risk_limit_violation_indicator = eurex_t7_eti_fbe_v14_1.risk_limit_violation_indicator.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Group Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Limit Group Status: int
   index, risk_limit_group_status = eurex_t7_eti_fbe_v14_1.risk_limit_group_status.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Group: 3 Byte Ascii String Nullable
+  -- Risk Limit Group: AlphaNumeric
   index, risk_limit_group = eurex_t7_eti_fbe_v14_1.risk_limit_group.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -24437,7 +24437,7 @@ end
 eurex_t7_eti_fbe_v14_1.pre_trade_risk_limit_response.fields = function(buffer, offset, packet, parent, size_of_pre_trade_risk_limit_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -24447,25 +24447,25 @@ eurex_t7_eti_fbe_v14_1.pre_trade_risk_limit_response.fields = function(buffer, o
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Risk Limit Report Id: int
   index, risk_limit_report_id = eurex_t7_eti_fbe_v14_1.risk_limit_report_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- No Risk Limits: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Risk Limits: Counter
   index, no_risk_limits = eurex_t7_eti_fbe_v14_1.no_risk_limits.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Party Detail Status: int
   index, party_detail_status = eurex_t7_eti_fbe_v14_1.party_detail_status.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Platform: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Limit Platform: int
   index, risk_limit_platform = eurex_t7_eti_fbe_v14_1.risk_limit_platform.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Executing Unit: 5 Byte Ascii String Nullable
+  -- Party Detail Executing Unit: AlphaNumeric
   index, party_detail_executing_unit = eurex_t7_eti_fbe_v14_1.party_detail_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -24524,7 +24524,7 @@ end
 eurex_t7_eti_fbe_v14_1.ping_response.fields = function(buffer, offset, packet, parent, size_of_ping_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -24534,7 +24534,7 @@ eurex_t7_eti_fbe_v14_1.ping_response.fields = function(buffer, offset, packet, p
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
   return index
@@ -24584,7 +24584,7 @@ end
 eurex_t7_eti_fbe_v14_1.party_entitlements_update_report.fields = function(buffer, offset, packet, parent, size_of_party_entitlements_update_report)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -24594,34 +24594,34 @@ eurex_t7_eti_fbe_v14_1.party_entitlements_update_report.fields = function(buffer
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = eurex_t7_eti_fbe_v14_1.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Detail Id Executing Unit: int
   index, party_detail_id_executing_unit = eurex_t7_eti_fbe_v14_1.party_detail_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Id Executing System: 4 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Requesting Party Id Executing System: int
   index, requesting_party_id_executing_system = eurex_t7_eti_fbe_v14_1.requesting_party_id_executing_system.dissect(buffer, index, packet, parent)
 
-  -- Market Id: 2 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Market Id: int
   index, market_id = eurex_t7_eti_fbe_v14_1.market_id.dissect(buffer, index, packet, parent)
 
-  -- List Update Action: 1 Byte Ascii String Enum with 2 values
+  -- List Update Action: char
   index, list_update_action = eurex_t7_eti_fbe_v14_1.list_update_action.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Entering Firm: 9 Byte Ascii String Nullable
+  -- Requesting Party Entering Firm: AlphaNumeric
   index, requesting_party_entering_firm = eurex_t7_eti_fbe_v14_1.requesting_party_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Clearing Firm: 9 Byte Ascii String Nullable
+  -- Requesting Party Clearing Firm: AlphaNumeric
   index, requesting_party_clearing_firm = eurex_t7_eti_fbe_v14_1.requesting_party_clearing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Party Detail Status: int
   index, party_detail_status = eurex_t7_eti_fbe_v14_1.party_detail_status.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -24675,7 +24675,7 @@ end
 eurex_t7_eti_fbe_v14_1.party_action_report.fields = function(buffer, offset, packet, parent, size_of_party_action_report)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -24685,31 +24685,31 @@ eurex_t7_eti_fbe_v14_1.party_action_report.fields = function(buffer, offset, pac
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Trade Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Date: LocalMktDate
   index, trade_date = eurex_t7_eti_fbe_v14_1.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Requesting Party Id Executing Trader: int
   index, requesting_party_id_executing_trader = eurex_t7_eti_fbe_v14_1.requesting_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Executing Unit: int
   index, party_id_executing_unit = eurex_t7_eti_fbe_v14_1.party_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Executing Trader: int
   index, party_id_executing_trader = eurex_t7_eti_fbe_v14_1.party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Id Executing System: 4 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Requesting Party Id Executing System: int
   index, requesting_party_id_executing_system = eurex_t7_eti_fbe_v14_1.requesting_party_id_executing_system.dissect(buffer, index, packet, parent)
 
-  -- Market Id: 2 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Market Id: int
   index, market_id = eurex_t7_eti_fbe_v14_1.market_id.dissect(buffer, index, packet, parent)
 
-  -- Party Action Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Action Type: int
   index, party_action_type = eurex_t7_eti_fbe_v14_1.party_action_type.dissect(buffer, index, packet, parent)
 
-  -- Requesting Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Requesting Party Id Entering Firm: int
   index, requesting_party_id_entering_firm = eurex_t7_eti_fbe_v14_1.requesting_party_id_entering_firm.dissect(buffer, index, packet, parent)
 
   return index
@@ -24763,19 +24763,19 @@ eurex_t7_eti_fbe_v14_1.order_event_grp_comp.fields = function(buffer, offset, pa
     iteration:set_generated()
   end
 
-  -- Order Event Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Event Px: PriceType
   index, order_event_px = eurex_t7_eti_fbe_v14_1.order_event_px.dissect(buffer, index, packet, parent)
 
-  -- Order Event Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Event Qty: Qty
   index, order_event_qty = eurex_t7_eti_fbe_v14_1.order_event_qty.dissect(buffer, index, packet, parent)
 
-  -- Order Event Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Event Match Id: int
   index, order_event_match_id = eurex_t7_eti_fbe_v14_1.order_event_match_id.dissect(buffer, index, packet, parent)
 
-  -- Order Event Reason: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Order Event Reason: int
   index, order_event_reason = eurex_t7_eti_fbe_v14_1.order_event_reason.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -24831,25 +24831,25 @@ eurex_t7_eti_fbe_v14_1.instrmnt_leg_exec_grp_comp.fields = function(buffer, offs
     iteration:set_generated()
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = eurex_t7_eti_fbe_v14_1.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Last Px: PriceType
   index, leg_last_px = eurex_t7_eti_fbe_v14_1.leg_last_px.dissect(buffer, index, packet, parent)
 
-  -- Leg Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Last Qty: Qty
   index, leg_last_qty = eurex_t7_eti_fbe_v14_1.leg_last_qty.dissect(buffer, index, packet, parent)
 
-  -- Leg Exec Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Exec Id: int
   index, leg_exec_id = eurex_t7_eti_fbe_v14_1.leg_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Side: int
   index, leg_side = eurex_t7_eti_fbe_v14_1.leg_side.dissect(buffer, index, packet, parent)
 
-  -- Fill Ref Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Fill Ref Id: int
   index, fill_ref_id = eurex_t7_eti_fbe_v14_1.fill_ref_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -24904,22 +24904,22 @@ eurex_t7_eti_fbe_v14_1.fills_grp_comp.fields = function(buffer, offset, packet, 
     iteration:set_generated()
   end
 
-  -- Fill Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Fill Px: PriceType
   index, fill_px = eurex_t7_eti_fbe_v14_1.fill_px.dissect(buffer, index, packet, parent)
 
-  -- Fill Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Fill Qty: Qty
   index, fill_qty = eurex_t7_eti_fbe_v14_1.fill_qty.dissect(buffer, index, packet, parent)
 
-  -- Fill Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Fill Match Id: int
   index, fill_match_id = eurex_t7_eti_fbe_v14_1.fill_match_id.dissect(buffer, index, packet, parent)
 
-  -- Fill Exec Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Fill Exec Id: int
   index, fill_exec_id = eurex_t7_eti_fbe_v14_1.fill_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Fill Liquidity Ind: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Fill Liquidity Ind: int
   index, fill_liquidity_ind = eurex_t7_eti_fbe_v14_1.fill_liquidity_ind.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -24972,34 +24972,34 @@ end
 eurex_t7_eti_fbe_v14_1.response_header_me_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eurex_t7_eti_fbe_v14_1.request_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time In: UTCTimestamp
   index, trd_reg_ts_time_in = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_in.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Out: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Out: UTCTimestamp
   index, trd_reg_ts_time_out = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_out.dissect(buffer, index, packet, parent)
 
-  -- Response In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Response In: UTCTimestamp
   index, response_in = eurex_t7_eti_fbe_v14_1.response_in.dissect(buffer, index, packet, parent)
 
-  -- Sending Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Sending Time: UTCTimestamp
   index, sending_time = eurex_t7_eti_fbe_v14_1.sending_time.dissect(buffer, index, packet, parent)
 
-  -- Msg Seq Num: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Msg Seq Num: int
   index, msg_seq_num = eurex_t7_eti_fbe_v14_1.msg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Appl Id: int
   index, appl_id = eurex_t7_eti_fbe_v14_1.appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Msg Id: 16 Byte Nullable
+  -- Appl Msg Id: data
   index, appl_msg_id = eurex_t7_eti_fbe_v14_1.appl_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = eurex_t7_eti_fbe_v14_1.last_fragment.dissect(buffer, index, packet, parent)
 
   return index
@@ -25045,7 +25045,7 @@ end
 eurex_t7_eti_fbe_v14_1.order_exec_response.fields = function(buffer, offset, packet, parent, size_of_order_exec_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -25055,73 +25055,73 @@ eurex_t7_eti_fbe_v14_1.order_exec_response.fields = function(buffer, offset, pac
   -- Response Header Me Comp: Struct of 10 fields
   index, response_header_me_comp = eurex_t7_eti_fbe_v14_1.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Entry Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Entry Time: UTCTimestamp
   index, trd_reg_ts_entry_time = eurex_t7_eti_fbe_v14_1.trd_reg_ts_entry_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = eurex_t7_eti_fbe_v14_1.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = eurex_t7_eti_fbe_v14_1.triggered.dissect(buffer, index, packet, parent)
 
-  -- Crossed Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Crossed Indicator: int
   index, crossed_indicator = eurex_t7_eti_fbe_v14_1.crossed_indicator.dissect(buffer, index, packet, parent)
 
-  -- Transaction Delay Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transaction Delay Indicator: int
   index, transaction_delay_indicator = eurex_t7_eti_fbe_v14_1.transaction_delay_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Fills: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Fills: Counter
   index, no_fills = eurex_t7_eti_fbe_v14_1.no_fills.dissect(buffer, index, packet, parent)
 
-  -- No Order Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Events: Counter
   index, no_order_events = eurex_t7_eti_fbe_v14_1.no_order_events.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -25192,13 +25192,13 @@ eurex_t7_eti_fbe_v14_1.leg_ord_grp_comp.fields = function(buffer, offset, packet
     iteration:set_generated()
   end
 
-  -- Leg Account: 2 Byte Ascii String Nullable
+  -- Leg Account: String
   index, leg_account = eurex_t7_eti_fbe_v14_1.leg_account.dissect(buffer, index, packet, parent)
 
-  -- Leg Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Leg Position Effect: char
   index, leg_position_effect = eurex_t7_eti_fbe_v14_1.leg_position_effect.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -25248,7 +25248,7 @@ end
 eurex_t7_eti_fbe_v14_1.order_exec_report_broadcast.fields = function(buffer, offset, packet, parent, size_of_order_exec_report_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -25258,166 +25258,166 @@ eurex_t7_eti_fbe_v14_1.order_exec_report_broadcast.fields = function(buffer, off
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Entry Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Entry Time: UTCTimestamp
   index, trd_reg_ts_entry_time = eurex_t7_eti_fbe_v14_1.trd_reg_ts_entry_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Stop Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Stop Px: PriceType
   index, stop_px = eurex_t7_eti_fbe_v14_1.stop_px.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Mass Order Report Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Order Report Id: int
   index, mass_order_report_id = eurex_t7_eti_fbe_v14_1.mass_order_report_id.dissect(buffer, index, packet, parent)
 
-  -- Expire Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Date: LocalMktDate
   index, expire_date = eurex_t7_eti_fbe_v14_1.expire_date.dissect(buffer, index, packet, parent)
 
-  -- Match Inst Cross Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Inst Cross Id: int
   index, match_inst_cross_id = eurex_t7_eti_fbe_v14_1.match_inst_cross_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Executing Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Executing Unit: int
   index, party_id_executing_unit = eurex_t7_eti_fbe_v14_1.party_id_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = eurex_t7_eti_fbe_v14_1.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Executing Trader: int
   index, party_id_executing_trader = eurex_t7_eti_fbe_v14_1.party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = eurex_t7_eti_fbe_v14_1.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = eurex_t7_eti_fbe_v14_1.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = eurex_t7_eti_fbe_v14_1.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Self Match Prevention Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Self Match Prevention Instruction: int
   index, self_match_prevention_instruction = eurex_t7_eti_fbe_v14_1.self_match_prevention_instruction.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Ord Type: int
   index, ord_type = eurex_t7_eti_fbe_v14_1.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Time In Force: int
   index, time_in_force = eurex_t7_eti_fbe_v14_1.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = eurex_t7_eti_fbe_v14_1.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = eurex_t7_eti_fbe_v14_1.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = eurex_t7_eti_fbe_v14_1.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Fix Cl Ord Id: 20 Byte Ascii String Nullable
+  -- Fix Cl Ord Id: String
   index, fix_cl_ord_id = eurex_t7_eti_fbe_v14_1.fix_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- No Fills: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Fills: Counter
   index, no_fills = eurex_t7_eti_fbe_v14_1.no_fills.dissect(buffer, index, packet, parent)
 
-  -- No Leg Onbooks: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Onbooks: Counter
   index, no_leg_onbooks = eurex_t7_eti_fbe_v14_1.no_leg_onbooks.dissect(buffer, index, packet, parent)
 
-  -- No Order Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Events: Counter
   index, no_order_events = eurex_t7_eti_fbe_v14_1.no_order_events.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = eurex_t7_eti_fbe_v14_1.triggered.dissect(buffer, index, packet, parent)
 
-  -- Crossed Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Crossed Indicator: int
   index, crossed_indicator = eurex_t7_eti_fbe_v14_1.crossed_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -25491,7 +25491,7 @@ end
 eurex_t7_eti_fbe_v14_1.order_exec_notification.fields = function(buffer, offset, packet, parent, size_of_order_exec_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -25501,67 +25501,67 @@ eurex_t7_eti_fbe_v14_1.order_exec_notification.fields = function(buffer, offset,
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Mass Order Report Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Order Report Id: int
   index, mass_order_report_id = eurex_t7_eti_fbe_v14_1.mass_order_report_id.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = eurex_t7_eti_fbe_v14_1.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = eurex_t7_eti_fbe_v14_1.triggered.dissect(buffer, index, packet, parent)
 
-  -- Crossed Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Crossed Indicator: int
   index, crossed_indicator = eurex_t7_eti_fbe_v14_1.crossed_indicator.dissect(buffer, index, packet, parent)
 
-  -- Fix Cl Ord Id: 20 Byte Ascii String Nullable
+  -- Fix Cl Ord Id: String
   index, fix_cl_ord_id = eurex_t7_eti_fbe_v14_1.fix_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- No Fills: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Fills: Counter
   index, no_fills = eurex_t7_eti_fbe_v14_1.no_fills.dissect(buffer, index, packet, parent)
 
-  -- No Order Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Events: Counter
   index, no_order_events = eurex_t7_eti_fbe_v14_1.no_order_events.dissect(buffer, index, packet, parent)
 
   -- Repeating: Fills Grp Comp
@@ -25626,7 +25626,7 @@ end
 eurex_t7_eti_fbe_v14_1.news_broadcast.fields = function(buffer, offset, packet, parent, size_of_news_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -25636,13 +25636,13 @@ eurex_t7_eti_fbe_v14_1.news_broadcast.fields = function(buffer, offset, packet, 
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Orig Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Time: UTCTimestamp
   index, orig_time = eurex_t7_eti_fbe_v14_1.orig_time.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = eurex_t7_eti_fbe_v14_1.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Headline: 256 Byte Ascii String Nullable
+  -- Headline: Freetext
   index, headline = eurex_t7_eti_fbe_v14_1.headline.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
@@ -25709,7 +25709,7 @@ end
 eurex_t7_eti_fbe_v14_1.new_order_response.fields = function(buffer, offset, packet, parent, size_of_new_order_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -25719,55 +25719,55 @@ eurex_t7_eti_fbe_v14_1.new_order_response.fields = function(buffer, offset, pack
   -- Response Header Me Comp: Struct of 10 fields
   index, response_header_me_comp = eurex_t7_eti_fbe_v14_1.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Entry Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Entry Time: UTCTimestamp
   index, trd_reg_ts_entry_time = eurex_t7_eti_fbe_v14_1.trd_reg_ts_entry_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Crossed Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Crossed Indicator: int
   index, crossed_indicator = eurex_t7_eti_fbe_v14_1.crossed_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = eurex_t7_eti_fbe_v14_1.triggered.dissect(buffer, index, packet, parent)
 
-  -- Transaction Delay Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transaction Delay Indicator: int
   index, transaction_delay_indicator = eurex_t7_eti_fbe_v14_1.transaction_delay_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Order Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Events: Counter
   index, no_order_events = eurex_t7_eti_fbe_v14_1.no_order_events.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -25826,7 +25826,7 @@ end
 eurex_t7_eti_fbe_v14_1.new_order_nr_response.fields = function(buffer, offset, packet, parent, size_of_new_order_nr_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -25836,49 +25836,49 @@ eurex_t7_eti_fbe_v14_1.new_order_nr_response.fields = function(buffer, offset, p
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Crossed Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Crossed Indicator: int
   index, crossed_indicator = eurex_t7_eti_fbe_v14_1.crossed_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = eurex_t7_eti_fbe_v14_1.triggered.dissect(buffer, index, packet, parent)
 
-  -- Transaction Delay Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transaction Delay Indicator: int
   index, transaction_delay_indicator = eurex_t7_eti_fbe_v14_1.transaction_delay_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Order Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Events: Counter
   index, no_order_events = eurex_t7_eti_fbe_v14_1.no_order_events.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -25937,7 +25937,7 @@ end
 eurex_t7_eti_fbe_v14_1.modify_order_response.fields = function(buffer, offset, packet, parent, size_of_modify_order_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -25947,58 +25947,58 @@ eurex_t7_eti_fbe_v14_1.modify_order_response.fields = function(buffer, offset, p
   -- Response Header Me Comp: Struct of 10 fields
   index, response_header_me_comp = eurex_t7_eti_fbe_v14_1.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eurex_t7_eti_fbe_v14_1.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Crossed Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Crossed Indicator: int
   index, crossed_indicator = eurex_t7_eti_fbe_v14_1.crossed_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = eurex_t7_eti_fbe_v14_1.triggered.dissect(buffer, index, packet, parent)
 
-  -- Transaction Delay Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transaction Delay Indicator: int
   index, transaction_delay_indicator = eurex_t7_eti_fbe_v14_1.transaction_delay_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Order Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Events: Counter
   index, no_order_events = eurex_t7_eti_fbe_v14_1.no_order_events.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -26057,7 +26057,7 @@ end
 eurex_t7_eti_fbe_v14_1.modify_order_nr_response.fields = function(buffer, offset, packet, parent, size_of_modify_order_nr_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26067,55 +26067,55 @@ eurex_t7_eti_fbe_v14_1.modify_order_nr_response.fields = function(buffer, offset
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Crossed Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Crossed Indicator: int
   index, crossed_indicator = eurex_t7_eti_fbe_v14_1.crossed_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Triggered: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Triggered: int
   index, triggered = eurex_t7_eti_fbe_v14_1.triggered.dissect(buffer, index, packet, parent)
 
-  -- Transaction Delay Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transaction Delay Indicator: int
   index, transaction_delay_indicator = eurex_t7_eti_fbe_v14_1.transaction_delay_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Order Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Events: Counter
   index, no_order_events = eurex_t7_eti_fbe_v14_1.no_order_events.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -26179,22 +26179,22 @@ eurex_t7_eti_fbe_v14_1.quote_entry_ack_grp_comp.fields = function(buffer, offset
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Cxl Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Size: Qty
   index, cxl_size = eurex_t7_eti_fbe_v14_1.cxl_size.dissect(buffer, index, packet, parent)
 
-  -- Quote Entry Reject Reason: 4 Byte Unsigned Fixed Width Integer Enum with 36 values
+  -- Quote Entry Reject Reason: int
   index, quote_entry_reject_reason = eurex_t7_eti_fbe_v14_1.quote_entry_reject_reason.dissect(buffer, index, packet, parent)
 
-  -- Quote Entry Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Quote Entry Status: int
   index, quote_entry_status = eurex_t7_eti_fbe_v14_1.quote_entry_status.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26244,7 +26244,7 @@ end
 eurex_t7_eti_fbe_v14_1.mass_quote_response.fields = function(buffer, offset, packet, parent, size_of_mass_quote_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26254,19 +26254,19 @@ eurex_t7_eti_fbe_v14_1.mass_quote_response.fields = function(buffer, offset, pac
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = eurex_t7_eti_fbe_v14_1.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Quote Response Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Response Id: UTCTimestamp
   index, quote_response_id = eurex_t7_eti_fbe_v14_1.quote_response_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- No Quote Side Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Side Entries: Counter
   index, no_quote_side_entries = eurex_t7_eti_fbe_v14_1.no_quote_side_entries.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -26325,7 +26325,7 @@ end
 eurex_t7_eti_fbe_v14_1.mass_order_ack.fields = function(buffer, offset, packet, parent, size_of_mass_order_ack)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26335,13 +26335,13 @@ eurex_t7_eti_fbe_v14_1.mass_order_ack.fields = function(buffer, offset, packet, 
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Order Request Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Order Request Id: int
   index, mass_order_request_id = eurex_t7_eti_fbe_v14_1.mass_order_request_id.dissect(buffer, index, packet, parent)
 
-  -- Mass Order Report Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Order Report Id: int
   index, mass_order_report_id = eurex_t7_eti_fbe_v14_1.mass_order_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -26395,7 +26395,7 @@ end
 eurex_t7_eti_fbe_v14_1.mm_parameter_definition_response.fields = function(buffer, offset, packet, parent, size_of_mm_parameter_definition_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26405,7 +26405,7 @@ eurex_t7_eti_fbe_v14_1.mm_parameter_definition_response.fields = function(buffer
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -26455,7 +26455,7 @@ end
 eurex_t7_eti_fbe_v14_1.logout_response.fields = function(buffer, offset, packet, parent, size_of_logout_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26512,7 +26512,7 @@ end
 eurex_t7_eti_fbe_v14_1.logon_response.fields = function(buffer, offset, packet, parent, size_of_logon_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26522,40 +26522,40 @@ eurex_t7_eti_fbe_v14_1.logon_response.fields = function(buffer, offset, packet, 
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Throttle Time Interval: 8 Byte Signed Fixed Width Integer Nullable
+  -- Throttle Time Interval: int
   index, throttle_time_interval = eurex_t7_eti_fbe_v14_1.throttle_time_interval.dissect(buffer, index, packet, parent)
 
-  -- Throttle No Msgs: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Throttle No Msgs: int
   index, throttle_no_msgs = eurex_t7_eti_fbe_v14_1.throttle_no_msgs.dissect(buffer, index, packet, parent)
 
-  -- Throttle Disconnect Limit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Throttle Disconnect Limit: int
   index, throttle_disconnect_limit = eurex_t7_eti_fbe_v14_1.throttle_disconnect_limit.dissect(buffer, index, packet, parent)
 
-  -- Heart Bt Int: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Heart Bt Int: int
   index, heart_bt_int = eurex_t7_eti_fbe_v14_1.heart_bt_int.dissect(buffer, index, packet, parent)
 
-  -- Session Instance Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Session Instance Id: int
   index, session_instance_id = eurex_t7_eti_fbe_v14_1.session_instance_id.dissect(buffer, index, packet, parent)
 
-  -- Latest Public Key Seq No: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Latest Public Key Seq No: int
   index, latest_public_key_seq_no = eurex_t7_eti_fbe_v14_1.latest_public_key_seq_no.dissect(buffer, index, packet, parent)
 
-  -- Public Key Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Public Key Len: Counter
   index, public_key_len = eurex_t7_eti_fbe_v14_1.public_key_len.dissect(buffer, index, packet, parent)
 
-  -- Market Id: 2 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Market Id: int
   index, market_id = eurex_t7_eti_fbe_v14_1.market_id.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Mode: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trad Ses Mode: int
   index, trad_ses_mode = eurex_t7_eti_fbe_v14_1.trad_ses_mode.dissect(buffer, index, packet, parent)
 
-  -- Default Cstm Appl Ver Id: 30 Byte Ascii String Nullable
+  -- Default Cstm Appl Ver Id: Freetext
   index, default_cstm_appl_ver_id = eurex_t7_eti_fbe_v14_1.default_cstm_appl_ver_id.dissect(buffer, index, packet, parent)
 
-  -- Default Cstm Appl Ver Sub Id: 5 Byte Ascii String Enum with 1 values
+  -- Default Cstm Appl Ver Sub Id: Freetext
   index, default_cstm_appl_ver_sub_id = eurex_t7_eti_fbe_v14_1.default_cstm_appl_ver_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Public Key
@@ -26622,7 +26622,7 @@ end
 eurex_t7_eti_fbe_v14_1.legal_notification_broadcast.fields = function(buffer, offset, packet, parent, size_of_legal_notification_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26632,13 +26632,13 @@ eurex_t7_eti_fbe_v14_1.legal_notification_broadcast.fields = function(buffer, of
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = eurex_t7_eti_fbe_v14_1.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- User Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- User Status: int
   index, user_status = eurex_t7_eti_fbe_v14_1.user_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
@@ -26712,28 +26712,28 @@ eurex_t7_eti_fbe_v14_1.party_details_grp_comp.fields = function(buffer, offset, 
     iteration:set_generated()
   end
 
-  -- Party Detail Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Detail Id Executing Trader: int
   index, party_detail_id_executing_trader = eurex_t7_eti_fbe_v14_1.party_detail_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Sponsored Access Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Sponsored Access Unit: int
   index, party_id_sponsored_access_unit = eurex_t7_eti_fbe_v14_1.party_id_sponsored_access_unit.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Detail Executing Trader: Freetext
   index, party_detail_executing_trader = eurex_t7_eti_fbe_v14_1.party_detail_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Role Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Party Detail Role Qualifier: int
   index, party_detail_role_qualifier = eurex_t7_eti_fbe_v14_1.party_detail_role_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Party Detail Status: int
   index, party_detail_status = eurex_t7_eti_fbe_v14_1.party_detail_status.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Desk Id: 3 Byte Ascii String Nullable
+  -- Party Detail Desk Id: AlphaNumeric
   index, party_detail_desk_id = eurex_t7_eti_fbe_v14_1.party_detail_desk_id.dissect(buffer, index, packet, parent)
 
-  -- Party Sponsored Access Unit: 30 Byte Ascii String Nullable
+  -- Party Sponsored Access Unit: String
   index, party_sponsored_access_unit = eurex_t7_eti_fbe_v14_1.party_sponsored_access_unit.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -26783,7 +26783,7 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_user_response.fields = function(buffer, offset, packet, parent, size_of_inquire_user_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26793,13 +26793,13 @@ eurex_t7_eti_fbe_v14_1.inquire_user_response.fields = function(buffer, offset, p
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Entity Processed: 16 Byte Nullable
+  -- Last Entity Processed: data
   index, last_entity_processed = eurex_t7_eti_fbe_v14_1.last_entity_processed.dissect(buffer, index, packet, parent)
 
-  -- No Party Details: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Party Details: Counter
   index, no_party_details = eurex_t7_eti_fbe_v14_1.no_party_details.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -26862,19 +26862,19 @@ eurex_t7_eti_fbe_v14_1.sessions_grp_comp.fields = function(buffer, offset, packe
     iteration:set_generated()
   end
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = eurex_t7_eti_fbe_v14_1.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Sponsored Access Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Sponsored Access Unit: int
   index, party_id_sponsored_access_unit = eurex_t7_eti_fbe_v14_1.party_id_sponsored_access_unit.dissect(buffer, index, packet, parent)
 
-  -- Session Mode: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Session Mode: int
   index, session_mode = eurex_t7_eti_fbe_v14_1.session_mode.dissect(buffer, index, packet, parent)
 
-  -- Session Sub Mode: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Session Sub Mode: int
   index, session_sub_mode = eurex_t7_eti_fbe_v14_1.session_sub_mode.dissect(buffer, index, packet, parent)
 
-  -- Party Sponsored Access Unit: 30 Byte Ascii String Nullable
+  -- Party Sponsored Access Unit: String
   index, party_sponsored_access_unit = eurex_t7_eti_fbe_v14_1.party_sponsored_access_unit.dissect(buffer, index, packet, parent)
 
   return index
@@ -26920,7 +26920,7 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_session_list_response.fields = function(buffer, offset, packet, parent, size_of_inquire_session_list_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -26930,10 +26930,10 @@ eurex_t7_eti_fbe_v14_1.inquire_session_list_response.fields = function(buffer, o
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- No Sessions: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Sessions: Counter
   index, no_sessions = eurex_t7_eti_fbe_v14_1.no_sessions.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -26992,7 +26992,7 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_margin_based_risk_limit_response.fields = function(buffer, offset, packet, parent, size_of_inquire_margin_based_risk_limit_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27002,10 +27002,10 @@ eurex_t7_eti_fbe_v14_1.inquire_margin_based_risk_limit_response.fields = functio
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Margin Based Risk Limit Long: 8 Byte Signed Fixed Width Integer Nullable
+  -- Margin Based Risk Limit Long: float
   index, margin_based_risk_limit_long = eurex_t7_eti_fbe_v14_1.margin_based_risk_limit_long.dissect(buffer, index, packet, parent)
 
-  -- Margin Based Risk Limit Short: 8 Byte Signed Fixed Width Integer Nullable
+  -- Margin Based Risk Limit Short: float
   index, margin_based_risk_limit_short = eurex_t7_eti_fbe_v14_1.margin_based_risk_limit_short.dissect(buffer, index, packet, parent)
 
   return index
@@ -27062,28 +27062,28 @@ eurex_t7_eti_fbe_v14_1.mm_parameter_grp_comp.fields = function(buffer, offset, p
     iteration:set_generated()
   end
 
-  -- Exposure Duration: 8 Byte Signed Fixed Width Integer Nullable
+  -- Exposure Duration: int
   index, exposure_duration = eurex_t7_eti_fbe_v14_1.exposure_duration.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Delta: 8 Byte Signed Fixed Width Integer Nullable
+  -- Delta: Qty
   index, delta = eurex_t7_eti_fbe_v14_1.delta.dissect(buffer, index, packet, parent)
 
-  -- Vega: 8 Byte Signed Fixed Width Integer Nullable
+  -- Vega: Qty
   index, vega = eurex_t7_eti_fbe_v14_1.vega.dissect(buffer, index, packet, parent)
 
-  -- Pct Count: 4 Byte Signed Fixed Width Integer Nullable
+  -- Pct Count: int
   index, pct_count = eurex_t7_eti_fbe_v14_1.pct_count.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Mm Risk Limit Action Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Mm Risk Limit Action Type: int
   index, mm_risk_limit_action_type = eurex_t7_eti_fbe_v14_1.mm_risk_limit_action_type.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -27133,7 +27133,7 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_mm_parameter_response.fields = function(buffer, offset, packet, parent, size_of_inquire_mm_parameter_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27143,16 +27143,16 @@ eurex_t7_eti_fbe_v14_1.inquire_mm_parameter_response.fields = function(buffer, o
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mm Parameter Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mm Parameter Report Id: UTCTimestamp
   index, mm_parameter_report_id = eurex_t7_eti_fbe_v14_1.mm_parameter_report_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- No Mm Parameters: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Mm Parameters: Counter
   index, no_mm_parameters = eurex_t7_eti_fbe_v14_1.no_mm_parameters.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -27223,43 +27223,43 @@ eurex_t7_eti_fbe_v14_1.enrichment_rules_grp_comp.fields = function(buffer, offse
     iteration:set_generated()
   end
 
-  -- Party Id Sponsored Access Unit: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Sponsored Access Unit: int
   index, party_id_sponsored_access_unit = eurex_t7_eti_fbe_v14_1.party_id_sponsored_access_unit.dissect(buffer, index, packet, parent)
 
-  -- Enrichment Rule Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Enrichment Rule Id: int
   index, enrichment_rule_id = eurex_t7_eti_fbe_v14_1.enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Origination Market: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Party Id Origination Market: int
   index, party_id_origination_market = eurex_t7_eti_fbe_v14_1.party_id_origination_market.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Sponsored Access Unit: 30 Byte Ascii String Nullable
+  -- Party Sponsored Access Unit: String
   index, party_sponsored_access_unit = eurex_t7_eti_fbe_v14_1.party_sponsored_access_unit.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -27309,7 +27309,7 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_enrichment_rule_id_list_response.fields = function(buffer, offset, packet, parent, size_of_inquire_enrichment_rule_id_list_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27319,13 +27319,13 @@ eurex_t7_eti_fbe_v14_1.inquire_enrichment_rule_id_list_response.fields = functio
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Entity Processed: 16 Byte Nullable
+  -- Last Entity Processed: data
   index, last_entity_processed = eurex_t7_eti_fbe_v14_1.last_entity_processed.dissect(buffer, index, packet, parent)
 
-  -- No Enrichment Rules: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Enrichment Rules: Counter
   index, no_enrichment_rules = eurex_t7_eti_fbe_v14_1.no_enrichment_rules.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -27384,7 +27384,7 @@ end
 eurex_t7_eti_fbe_v14_1.heartbeat_notification.fields = function(buffer, offset, packet, parent, size_of_heartbeat_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27441,7 +27441,7 @@ end
 eurex_t7_eti_fbe_v14_1.forced_user_logout_notification.fields = function(buffer, offset, packet, parent, size_of_forced_user_logout_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27451,13 +27451,13 @@ eurex_t7_eti_fbe_v14_1.forced_user_logout_notification.fields = function(buffer,
   -- Notif Header Comp: Struct of 1 fields
   index, notif_header_comp = eurex_t7_eti_fbe_v14_1.notif_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Username: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Username: int
   index, username = eurex_t7_eti_fbe_v14_1.username.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = eurex_t7_eti_fbe_v14_1.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- User Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- User Status: int
   index, user_status = eurex_t7_eti_fbe_v14_1.user_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
@@ -27524,7 +27524,7 @@ end
 eurex_t7_eti_fbe_v14_1.forced_logout_notification.fields = function(buffer, offset, packet, parent, size_of_forced_logout_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27534,7 +27534,7 @@ eurex_t7_eti_fbe_v14_1.forced_logout_notification.fields = function(buffer, offs
   -- Notif Header Comp: Struct of 1 fields
   index, notif_header_comp = eurex_t7_eti_fbe_v14_1.notif_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = eurex_t7_eti_fbe_v14_1.var_text_len.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
@@ -27601,7 +27601,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_order_response.fields = function(buffer, offset, packet, parent, size_of_delete_order_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27611,43 +27611,43 @@ eurex_t7_eti_fbe_v14_1.delete_order_response.fields = function(buffer, offset, p
   -- Response Header Me Comp: Struct of 10 fields
   index, response_header_me_comp = eurex_t7_eti_fbe_v14_1.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Transaction Delay Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transaction Delay Indicator: int
   index, transaction_delay_indicator = eurex_t7_eti_fbe_v14_1.transaction_delay_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -27701,7 +27701,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_order_nr_response.fields = function(buffer, offset, packet, parent, size_of_delete_order_nr_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27711,43 +27711,43 @@ eurex_t7_eti_fbe_v14_1.delete_order_nr_response.fields = function(buffer, offset
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Transaction Delay Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Transaction Delay Indicator: int
   index, transaction_delay_indicator = eurex_t7_eti_fbe_v14_1.transaction_delay_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -27801,7 +27801,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_order_broadcast.fields = function(buffer, offset, packet, parent, size_of_delete_order_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27811,58 +27811,58 @@ eurex_t7_eti_fbe_v14_1.delete_order_broadcast.fields = function(buffer, offset, 
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = eurex_t7_eti_fbe_v14_1.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = eurex_t7_eti_fbe_v14_1.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = eurex_t7_eti_fbe_v14_1.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Fix Cl Ord Id: 20 Byte Ascii String Nullable
+  -- Fix Cl Ord Id: String
   index, fix_cl_ord_id = eurex_t7_eti_fbe_v14_1.fix_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -27916,7 +27916,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_all_quote_response.fields = function(buffer, offset, packet, parent, size_of_delete_all_quote_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -27926,13 +27926,13 @@ eurex_t7_eti_fbe_v14_1.delete_all_quote_response.fields = function(buffer, offse
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = eurex_t7_eti_fbe_v14_1.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- No Not Affected Securities: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Securities: Counter
   index, no_not_affected_securities = eurex_t7_eti_fbe_v14_1.no_not_affected_securities.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -27991,7 +27991,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_all_quote_broadcast.fields = function(buffer, offset, packet, parent, size_of_delete_all_quote_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28001,37 +28001,37 @@ eurex_t7_eti_fbe_v14_1.delete_all_quote_broadcast.fields = function(buffer, offs
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = eurex_t7_eti_fbe_v14_1.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = eurex_t7_eti_fbe_v14_1.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Executing Trader: int
   index, target_party_id_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- No Not Affected Securities: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Securities: Counter
   index, no_not_affected_securities = eurex_t7_eti_fbe_v14_1.no_not_affected_securities.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Reason: 1 Byte Unsigned Fixed Width Integer Enum with 17 values
+  -- Mass Action Reason: int
   index, mass_action_reason = eurex_t7_eti_fbe_v14_1.mass_action_reason.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = eurex_t7_eti_fbe_v14_1.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Desk Id: 3 Byte Ascii String Nullable
+  -- Target Party Id Desk Id: AlphaNumeric
   index, target_party_id_desk_id = eurex_t7_eti_fbe_v14_1.target_party_id_desk_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -28091,10 +28091,10 @@ eurex_t7_eti_fbe_v14_1.affected_order_requests_grp_comp.fields = function(buffer
     iteration:set_generated()
   end
 
-  -- Affected Order Request Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Affected Order Request Id: int
   index, affected_order_request_id = eurex_t7_eti_fbe_v14_1.affected_order_request_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -28145,10 +28145,10 @@ eurex_t7_eti_fbe_v14_1.not_affected_orders_grp_comp.fields = function(buffer, of
     iteration:set_generated()
   end
 
-  -- Not Affected Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Not Affected Order Id: int
   index, not_affected_order_id = eurex_t7_eti_fbe_v14_1.not_affected_order_id.dissect(buffer, index, packet, parent)
 
-  -- Not Aff Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Not Aff Orig Cl Ord Id: int
   index, not_aff_orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.not_aff_orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -28194,7 +28194,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_all_order_response.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28204,16 +28204,16 @@ eurex_t7_eti_fbe_v14_1.delete_all_order_response.fields = function(buffer, offse
   -- Response Header Me Comp: Struct of 10 fields
   index, response_header_me_comp = eurex_t7_eti_fbe_v14_1.response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = eurex_t7_eti_fbe_v14_1.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- No Not Affected Orders: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Orders: Counter
   index, no_not_affected_orders = eurex_t7_eti_fbe_v14_1.no_not_affected_orders.dissect(buffer, index, packet, parent)
 
-  -- No Affected Order Requests: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Affected Order Requests: Counter
   index, no_affected_order_requests = eurex_t7_eti_fbe_v14_1.no_affected_order_requests.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -28277,7 +28277,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_all_order_quote_event_broadcast.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_quote_event_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28287,22 +28287,22 @@ eurex_t7_eti_fbe_v14_1.delete_all_order_quote_event_broadcast.fields = function(
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = eurex_t7_eti_fbe_v14_1.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Reason: 1 Byte Unsigned Fixed Width Integer Enum with 17 values
+  -- Mass Action Reason: int
   index, mass_action_reason = eurex_t7_eti_fbe_v14_1.mass_action_reason.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = eurex_t7_eti_fbe_v14_1.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -28356,7 +28356,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_all_order_nr_response.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_nr_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28366,7 +28366,7 @@ eurex_t7_eti_fbe_v14_1.delete_all_order_nr_response.fields = function(buffer, of
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = eurex_t7_eti_fbe_v14_1.mass_action_report_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -28416,7 +28416,7 @@ end
 eurex_t7_eti_fbe_v14_1.delete_all_order_broadcast.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28426,43 +28426,43 @@ eurex_t7_eti_fbe_v14_1.delete_all_order_broadcast.fields = function(buffer, offs
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Report Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Action Report Id: UTCTimestamp
   index, mass_action_report_id = eurex_t7_eti_fbe_v14_1.mass_action_report_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Executing Trader: int
   index, target_party_id_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Entering Trader: int
   index, party_id_entering_trader = eurex_t7_eti_fbe_v14_1.party_id_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- No Not Affected Orders: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Not Affected Orders: Counter
   index, no_not_affected_orders = eurex_t7_eti_fbe_v14_1.no_not_affected_orders.dissect(buffer, index, packet, parent)
 
-  -- No Affected Order Requests: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Affected Order Requests: Counter
   index, no_affected_order_requests = eurex_t7_eti_fbe_v14_1.no_affected_order_requests.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = eurex_t7_eti_fbe_v14_1.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Reason: 1 Byte Unsigned Fixed Width Integer Enum with 17 values
+  -- Mass Action Reason: int
   index, mass_action_reason = eurex_t7_eti_fbe_v14_1.mass_action_reason.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = eurex_t7_eti_fbe_v14_1.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
   -- Repeating: Not Affected Orders Grp Comp
@@ -28522,7 +28522,7 @@ end
 eurex_t7_eti_fbe_v14_1.cross_request_response.fields = function(buffer, offset, packet, parent, size_of_cross_request_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28532,7 +28532,7 @@ eurex_t7_eti_fbe_v14_1.cross_request_response.fields = function(buffer, offset, 
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -28586,19 +28586,19 @@ eurex_t7_eti_fbe_v14_1.cross_request_ack_side_grp_comp.fields = function(buffer,
     iteration:set_generated()
   end
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Input Source: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Input Source: int
   index, input_source = eurex_t7_eti_fbe_v14_1.input_source.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -28648,7 +28648,7 @@ end
 eurex_t7_eti_fbe_v14_1.clip_response.fields = function(buffer, offset, packet, parent, size_of_clip_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28658,25 +28658,25 @@ eurex_t7_eti_fbe_v14_1.clip_response.fields = function(buffer, offset, packet, p
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Cross Request Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cross Request Id: int
   index, cross_request_id = eurex_t7_eti_fbe_v14_1.cross_request_id.dissect(buffer, index, packet, parent)
 
-  -- No Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Sides: Counter
   index, no_sides = eurex_t7_eti_fbe_v14_1.no_sides.dissect(buffer, index, packet, parent)
 
-  -- Implied Check Price Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Implied Check Price Indicator: int
   index, implied_check_price_indicator = eurex_t7_eti_fbe_v14_1.implied_check_price_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -28735,7 +28735,7 @@ end
 eurex_t7_eti_fbe_v14_1.clip_execution_notification.fields = function(buffer, offset, packet, parent, size_of_clip_execution_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28745,58 +28745,58 @@ eurex_t7_eti_fbe_v14_1.clip_execution_notification.fields = function(buffer, off
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Leaves Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leaves Qty: Qty
   index, leaves_qty = eurex_t7_eti_fbe_v14_1.leaves_qty.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- No Leg Execs: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Execs: Counter
   index, no_leg_execs = eurex_t7_eti_fbe_v14_1.no_leg_execs.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Match Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Match Type: int
   index, match_type = eurex_t7_eti_fbe_v14_1.match_type.dissect(buffer, index, packet, parent)
 
-  -- No Fills: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Fills: Counter
   index, no_fills = eurex_t7_eti_fbe_v14_1.no_fills.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -28860,7 +28860,7 @@ end
 eurex_t7_eti_fbe_v14_1.clip_deletion_notification.fields = function(buffer, offset, packet, parent, size_of_clip_deletion_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28870,43 +28870,43 @@ eurex_t7_eti_fbe_v14_1.clip_deletion_notification.fields = function(buffer, offs
   -- Rbc Header Me Comp: Struct of 10 fields
   index, rbc_header_me_comp = eurex_t7_eti_fbe_v14_1.rbc_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eti_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cxl Qty: Qty
   index, cxl_qty = eurex_t7_eti_fbe_v14_1.cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Exec Restatement Reason: 2 Byte Unsigned Fixed Width Integer Enum with 31 values
+  -- Exec Restatement Reason: int
   index, exec_restatement_reason = eurex_t7_eti_fbe_v14_1.exec_restatement_reason.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Status: 1 Byte Ascii String Enum with 6 values
+  -- Ord Status: char
   index, ord_status = eurex_t7_eti_fbe_v14_1.ord_status.dissect(buffer, index, packet, parent)
 
-  -- Exec Type: 1 Byte Ascii String Enum with 8 values
+  -- Exec Type: char
   index, exec_type = eurex_t7_eti_fbe_v14_1.exec_type.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -28960,7 +28960,7 @@ end
 eurex_t7_eti_fbe_v14_1.broadcast_error_notification.fields = function(buffer, offset, packet, parent, size_of_broadcast_error_notification)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -28970,19 +28970,19 @@ eurex_t7_eti_fbe_v14_1.broadcast_error_notification.fields = function(buffer, of
   -- Notif Header Comp: Struct of 1 fields
   index, notif_header_comp = eurex_t7_eti_fbe_v14_1.notif_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl Id Status: 4 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Appl Id Status: int
   index, appl_id_status = eurex_t7_eti_fbe_v14_1.appl_id_status.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Ref Appl Sub Id: int
   index, ref_appl_sub_id = eurex_t7_eti_fbe_v14_1.ref_appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Var Text Len: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Var Text Len: Counter
   index, var_text_len = eurex_t7_eti_fbe_v14_1.var_text_len.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Ref Appl Id: int
   index, ref_appl_id = eurex_t7_eti_fbe_v14_1.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Session Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Session Status: int
   index, session_status = eurex_t7_eti_fbe_v14_1.session_status.dissect(buffer, index, packet, parent)
 
   -- Runtime Size Of: Var Text
@@ -29058,34 +29058,34 @@ eurex_t7_eti_fbe_v14_1.new_basket_side_alloc_grp_comp.fields = function(buffer, 
     iteration:set_generated()
   end
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Individual Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Individual Alloc Id: int
   index, individual_alloc_id = eurex_t7_eti_fbe_v14_1.individual_alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Party Sub Id Type: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Sub Id Type: int
   index, party_sub_id_type = eurex_t7_eti_fbe_v14_1.party_sub_id_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Instrmt Match Side Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Instrmt Match Side Id: int
   index, instrmt_match_side_id = eurex_t7_eti_fbe_v14_1.instrmt_match_side_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Alloc Status: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Alloc Status: int
   index, trade_alloc_status = eurex_t7_eti_fbe_v14_1.trade_alloc_status.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -29144,34 +29144,34 @@ eurex_t7_eti_fbe_v14_1.old_basket_side_alloc_grp_comp.fields = function(buffer, 
     iteration:set_generated()
   end
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Individual Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Individual Alloc Id: int
   index, individual_alloc_id = eurex_t7_eti_fbe_v14_1.individual_alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Party Sub Id Type: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Sub Id Type: int
   index, party_sub_id_type = eurex_t7_eti_fbe_v14_1.party_sub_id_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Instrmt Match Side Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Instrmt Match Side Id: int
   index, instrmt_match_side_id = eurex_t7_eti_fbe_v14_1.instrmt_match_side_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Alloc Status: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Alloc Status: int
   index, trade_alloc_status = eurex_t7_eti_fbe_v14_1.trade_alloc_status.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -29234,46 +29234,46 @@ eurex_t7_eti_fbe_v14_1.new_basket_instrmt_match_side_grp_comp.fields = function(
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Price: PriceType
   index, clearing_trade_price = eurex_t7_eti_fbe_v14_1.clearing_trade_price.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Side Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Side Market Segment Id: int
   index, side_market_segment_id = eurex_t7_eti_fbe_v14_1.side_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Side Trd Sub Typ: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Trd Sub Typ: int
   index, side_trd_sub_typ = eurex_t7_eti_fbe_v14_1.side_trd_sub_typ.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Instrmt Match Side Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Instrmt Match Side Id: int
   index, instrmt_match_side_id = eurex_t7_eti_fbe_v14_1.instrmt_match_side_id.dissect(buffer, index, packet, parent)
 
-  -- Effect On Basket: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Effect On Basket: int
   index, effect_on_basket = eurex_t7_eti_fbe_v14_1.effect_on_basket.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Text: 20 Byte Ascii String Nullable
+  -- Trade Report Text: String
   index, trade_report_text = eurex_t7_eti_fbe_v14_1.trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -29336,46 +29336,46 @@ eurex_t7_eti_fbe_v14_1.old_basket_instrmt_match_side_grp_comp.fields = function(
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Price: PriceType
   index, clearing_trade_price = eurex_t7_eti_fbe_v14_1.clearing_trade_price.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Side Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Side Market Segment Id: int
   index, side_market_segment_id = eurex_t7_eti_fbe_v14_1.side_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Side Trd Sub Typ: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Trd Sub Typ: int
   index, side_trd_sub_typ = eurex_t7_eti_fbe_v14_1.side_trd_sub_typ.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Instrmt Match Side Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Instrmt Match Side Id: int
   index, instrmt_match_side_id = eurex_t7_eti_fbe_v14_1.instrmt_match_side_id.dissect(buffer, index, packet, parent)
 
-  -- Effect On Basket: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Effect On Basket: int
   index, effect_on_basket = eurex_t7_eti_fbe_v14_1.effect_on_basket.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Text: 20 Byte Ascii String Nullable
+  -- Trade Report Text: String
   index, trade_report_text = eurex_t7_eti_fbe_v14_1.trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -29429,19 +29429,19 @@ eurex_t7_eti_fbe_v14_1.basket_root_party_grp_comp.fields = function(buffer, offs
     iteration:set_generated()
   end
 
-  -- Root Party Sub Id Type: 2 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Root Party Sub Id Type: int
   index, root_party_sub_id_type = eurex_t7_eti_fbe_v14_1.root_party_sub_id_type.dissect(buffer, index, packet, parent)
 
-  -- Root Party Contra Firm: 5 Byte Ascii String Nullable
+  -- Root Party Contra Firm: AlphaNumeric
   index, root_party_contra_firm = eurex_t7_eti_fbe_v14_1.root_party_contra_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Contra Trader: 6 Byte Ascii String Nullable
+  -- Root Party Contra Trader: AlphaNumeric
   index, root_party_contra_trader = eurex_t7_eti_fbe_v14_1.root_party_contra_trader.dissect(buffer, index, packet, parent)
 
-  -- Basket Side Trade Report Id: 20 Byte Ascii String Nullable
+  -- Basket Side Trade Report Id: String
   index, basket_side_trade_report_id = eurex_t7_eti_fbe_v14_1.basket_side_trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -29493,31 +29493,31 @@ end
 eurex_t7_eti_fbe_v14_1.new_basket_data_bc_grp_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Basket Trd Match Id: int
   index, orig_basket_trd_match_id = eurex_t7_eti_fbe_v14_1.orig_basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Month Year: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Month Year: LocalMonthYearCod
   index, maturity_month_year = eurex_t7_eti_fbe_v14_1.maturity_month_year.dissect(buffer, index, packet, parent)
 
-  -- Optional Early Termination Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Optional Early Termination Indicator: int
   index, optional_early_termination_indicator = eurex_t7_eti_fbe_v14_1.optional_early_termination_indicator.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Basket Trade Report Type: int
   index, basket_trade_report_type = eurex_t7_eti_fbe_v14_1.basket_trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -29569,31 +29569,31 @@ end
 eurex_t7_eti_fbe_v14_1.old_basket_data_bc_grp_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Basket Trd Match Id: int
   index, orig_basket_trd_match_id = eurex_t7_eti_fbe_v14_1.orig_basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Month Year: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Month Year: LocalMonthYearCod
   index, maturity_month_year = eurex_t7_eti_fbe_v14_1.maturity_month_year.dissect(buffer, index, packet, parent)
 
-  -- Optional Early Termination Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Optional Early Termination Indicator: int
   index, optional_early_termination_indicator = eurex_t7_eti_fbe_v14_1.optional_early_termination_indicator.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Basket Trade Report Type: int
   index, basket_trade_report_type = eurex_t7_eti_fbe_v14_1.basket_trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -29643,7 +29643,7 @@ end
 eurex_t7_eti_fbe_v14_1.basket_roll_broadcast.fields = function(buffer, offset, packet, parent, size_of_basket_roll_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -29653,46 +29653,46 @@ eurex_t7_eti_fbe_v14_1.basket_roll_broadcast.fields = function(buffer, offset, p
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- No Old Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Old Basket Side Alloc: Counter
   index, no_old_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_old_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- No New Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No New Basket Side Alloc: Counter
   index, no_new_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_new_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- No Basket Root Party Grps Bc: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Root Party Grps Bc: Counter
   index, no_basket_root_party_grps_bc = eurex_t7_eti_fbe_v14_1.no_basket_root_party_grps_bc.dissect(buffer, index, packet, parent)
 
-  -- No Old Basket Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Old Basket Instrmt Match Sides: Counter
   index, no_old_basket_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_old_basket_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- No New Basket Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No New Basket Instrmt Match Sides: Counter
   index, no_new_basket_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_new_basket_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- Basket Anonymity: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Basket Anonymity: int
   index, basket_anonymity = eurex_t7_eti_fbe_v14_1.basket_anonymity.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
   -- Old Basket Data Bc Grp Comp: Struct of 9 fields
@@ -29773,7 +29773,7 @@ end
 eurex_t7_eti_fbe_v14_1.basket_response.fields = function(buffer, offset, packet, parent, size_of_basket_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -29783,10 +29783,10 @@ eurex_t7_eti_fbe_v14_1.basket_response.fields = function(buffer, offset, packet,
   -- Response Header Comp: Struct of 4 fields
   index, response_header_comp = eurex_t7_eti_fbe_v14_1.response_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -29840,19 +29840,19 @@ eurex_t7_eti_fbe_v14_1.basket_exec_grp_comp.fields = function(buffer, offset, pa
     iteration:set_generated()
   end
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Side Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Side Market Segment Id: int
   index, side_market_segment_id = eurex_t7_eti_fbe_v14_1.side_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Alloc Id: int
   index, alloc_id = eurex_t7_eti_fbe_v14_1.alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Side Trd Sub Typ: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Trd Sub Typ: int
   index, side_trd_sub_typ = eurex_t7_eti_fbe_v14_1.side_trd_sub_typ.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -29902,7 +29902,7 @@ end
 eurex_t7_eti_fbe_v14_1.basket_execution_broadcast.fields = function(buffer, offset, packet, parent, size_of_basket_execution_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -29912,43 +29912,43 @@ eurex_t7_eti_fbe_v14_1.basket_execution_broadcast.fields = function(buffer, offs
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Basket Trd Match Id: int
   index, orig_basket_trd_match_id = eurex_t7_eti_fbe_v14_1.orig_basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Optional Early Termination Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Optional Early Termination Indicator: int
   index, optional_early_termination_indicator = eurex_t7_eti_fbe_v14_1.optional_early_termination_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instrmt Match Sides: Counter
   index, no_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Basket Side Trade Report Id: 20 Byte Ascii String Nullable
+  -- Basket Side Trade Report Id: String
   index, basket_side_trade_report_id = eurex_t7_eti_fbe_v14_1.basket_side_trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -30007,7 +30007,7 @@ end
 eurex_t7_eti_fbe_v14_1.basket_delete_broadcast.fields = function(buffer, offset, packet, parent, size_of_basket_delete_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -30017,34 +30017,34 @@ eurex_t7_eti_fbe_v14_1.basket_delete_broadcast.fields = function(buffer, offset,
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Delete Reason: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Delete Reason: int
   index, delete_reason = eurex_t7_eti_fbe_v14_1.delete_reason.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -30106,31 +30106,31 @@ eurex_t7_eti_fbe_v14_1.basket_side_alloc_grp_comp.fields = function(buffer, offs
     iteration:set_generated()
   end
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Individual Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Individual Alloc Id: int
   index, individual_alloc_id = eurex_t7_eti_fbe_v14_1.individual_alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Party Sub Id Type: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Sub Id Type: int
   index, party_sub_id_type = eurex_t7_eti_fbe_v14_1.party_sub_id_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Instrmt Match Side Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Instrmt Match Side Id: int
   index, instrmt_match_side_id = eurex_t7_eti_fbe_v14_1.instrmt_match_side_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Alloc Status: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Alloc Status: int
   index, trade_alloc_status = eurex_t7_eti_fbe_v14_1.trade_alloc_status.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -30193,46 +30193,46 @@ eurex_t7_eti_fbe_v14_1.instrmt_match_side_grp_comp.fields = function(buffer, off
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Clearing Trade Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Clearing Trade Price: PriceType
   index, clearing_trade_price = eurex_t7_eti_fbe_v14_1.clearing_trade_price.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Side Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Side Market Segment Id: int
   index, side_market_segment_id = eurex_t7_eti_fbe_v14_1.side_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Side Trd Sub Typ: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Trd Sub Typ: int
   index, side_trd_sub_typ = eurex_t7_eti_fbe_v14_1.side_trd_sub_typ.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Instrmt Match Side Id: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Instrmt Match Side Id: int
   index, instrmt_match_side_id = eurex_t7_eti_fbe_v14_1.instrmt_match_side_id.dissect(buffer, index, packet, parent)
 
-  -- Effect On Basket: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Effect On Basket: int
   index, effect_on_basket = eurex_t7_eti_fbe_v14_1.effect_on_basket.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Text: 20 Byte Ascii String Nullable
+  -- Trade Report Text: String
   index, trade_report_text = eurex_t7_eti_fbe_v14_1.trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -30282,7 +30282,7 @@ end
 eurex_t7_eti_fbe_v14_1.basket_broadcast.fields = function(buffer, offset, packet, parent, size_of_basket_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -30292,58 +30292,58 @@ eurex_t7_eti_fbe_v14_1.basket_broadcast.fields = function(buffer, offset, packet
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Month Year: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Month Year: LocalMonthYearCod
   index, maturity_month_year = eurex_t7_eti_fbe_v14_1.maturity_month_year.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- No Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Side Alloc: Counter
   index, no_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Basket Trade Report Type: int
   index, basket_trade_report_type = eurex_t7_eti_fbe_v14_1.basket_trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- No Basket Root Party Grps Bc: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Root Party Grps Bc: Counter
   index, no_basket_root_party_grps_bc = eurex_t7_eti_fbe_v14_1.no_basket_root_party_grps_bc.dissect(buffer, index, packet, parent)
 
-  -- No Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instrmt Match Sides: Counter
   index, no_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- Basket Anonymity: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Basket Anonymity: int
   index, basket_anonymity = eurex_t7_eti_fbe_v14_1.basket_anonymity.dissect(buffer, index, packet, parent)
 
-  -- Optional Early Termination Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Optional Early Termination Indicator: int
   index, optional_early_termination_indicator = eurex_t7_eti_fbe_v14_1.optional_early_termination_indicator.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -30442,97 +30442,97 @@ eurex_t7_eti_fbe_v14_1.basket_side_alloc_ext_bc_grp_comp.fields = function(buffe
     iteration:set_generated()
   end
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Side Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Side Market Segment Id: int
   index, side_market_segment_id = eurex_t7_eti_fbe_v14_1.side_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Alloc Id: int
   index, alloc_id = eurex_t7_eti_fbe_v14_1.alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Side Trd Sub Typ: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Trd Sub Typ: int
   index, side_trd_sub_typ = eurex_t7_eti_fbe_v14_1.side_trd_sub_typ.dissect(buffer, index, packet, parent)
 
-  -- Party Sub Id Type: 2 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Sub Id Type: int
   index, party_sub_id_type = eurex_t7_eti_fbe_v14_1.party_sub_id_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Effect On Basket: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Effect On Basket: int
   index, effect_on_basket = eurex_t7_eti_fbe_v14_1.effect_on_basket.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Trade Alloc Status: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Alloc Status: int
   index, trade_alloc_status = eurex_t7_eti_fbe_v14_1.trade_alloc_status.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -30582,7 +30582,7 @@ end
 eurex_t7_eti_fbe_v14_1.basket_approve_broadcast.fields = function(buffer, offset, packet, parent, size_of_basket_approve_broadcast)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -30592,58 +30592,58 @@ eurex_t7_eti_fbe_v14_1.basket_approve_broadcast.fields = function(buffer, offset
   -- Rbc Header Comp: Struct of 8 fields
   index, rbc_header_comp = eurex_t7_eti_fbe_v14_1.rbc_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Basket Trd Match Id: int
   index, orig_basket_trd_match_id = eurex_t7_eti_fbe_v14_1.orig_basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Transact Time: UTCTimestamp
   index, transact_time = eurex_t7_eti_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- No Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Side Alloc: Counter
   index, no_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Basket Trade Report Type: int
   index, basket_trade_report_type = eurex_t7_eti_fbe_v14_1.basket_trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Optional Early Termination Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Optional Early Termination Indicator: int
   index, optional_early_termination_indicator = eurex_t7_eti_fbe_v14_1.optional_early_termination_indicator.dissect(buffer, index, packet, parent)
 
-  -- Message Event Source: 1 Byte Ascii String Enum with 4 values
+  -- Message Event Source: char
   index, message_event_source = eurex_t7_eti_fbe_v14_1.message_event_source.dissect(buffer, index, packet, parent)
 
-  -- No Basket Root Party Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Root Party Grps: Counter
   index, no_basket_root_party_grps = eurex_t7_eti_fbe_v14_1.no_basket_root_party_grps.dissect(buffer, index, packet, parent)
 
-  -- Party Id Entering Firm: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Entering Firm: int
   index, party_id_entering_firm = eurex_t7_eti_fbe_v14_1.party_id_entering_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Entering Trader: 6 Byte Ascii String Nullable
+  -- Party Entering Trader: AlphaNumeric
   index, party_entering_trader = eurex_t7_eti_fbe_v14_1.party_entering_trader.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -30707,7 +30707,7 @@ end
 eurex_t7_eti_fbe_v14_1.add_scaled_simple_instrument_response.fields = function(buffer, offset, packet, parent, size_of_add_scaled_simple_instrument_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -30717,34 +30717,34 @@ eurex_t7_eti_fbe_v14_1.add_scaled_simple_instrument_response.fields = function(b
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Related Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Security Id: int
   index, related_security_id = eurex_t7_eti_fbe_v14_1.related_security_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Update Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Update Time: UTCTimestamp
   index, last_update_time = eurex_t7_eti_fbe_v14_1.last_update_time.dissect(buffer, index, packet, parent)
 
-  -- Security Response Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Security Response Id: UTCTimestamp
   index, security_response_id = eurex_t7_eti_fbe_v14_1.security_response_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Quantity Scaling Factor: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Quantity Scaling Factor: int
   index, quantity_scaling_factor = eurex_t7_eti_fbe_v14_1.quantity_scaling_factor.dissect(buffer, index, packet, parent)
 
-  -- Multileg Model: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multileg Model: int
   index, multileg_model = eurex_t7_eti_fbe_v14_1.multileg_model.dissect(buffer, index, packet, parent)
 
-  -- Implied Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Implied Market Indicator: int
   index, implied_market_indicator = eurex_t7_eti_fbe_v14_1.implied_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -30798,7 +30798,7 @@ end
 eurex_t7_eti_fbe_v14_1.add_flexible_instrument_response.fields = function(buffer, offset, packet, parent, size_of_add_flexible_instrument_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -30808,40 +30808,40 @@ eurex_t7_eti_fbe_v14_1.add_flexible_instrument_response.fields = function(buffer
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Response Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Security Response Id: UTCTimestamp
   index, security_response_id = eurex_t7_eti_fbe_v14_1.security_response_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Strike Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Strike Price: PriceType
   index, strike_price = eurex_t7_eti_fbe_v14_1.strike_price.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Date: LocalMktDate
   index, maturity_date = eurex_t7_eti_fbe_v14_1.maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Contract Date: LocalMktDate
   index, contract_date = eurex_t7_eti_fbe_v14_1.contract_date.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Settl Method: 1 Byte Ascii String Enum with 2 values
+  -- Settl Method: char
   index, settl_method = eurex_t7_eti_fbe_v14_1.settl_method.dissect(buffer, index, packet, parent)
 
-  -- Opt Attribute: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Opt Attribute: int
   index, opt_attribute = eurex_t7_eti_fbe_v14_1.opt_attribute.dissect(buffer, index, packet, parent)
 
-  -- Put Or Call: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Put Or Call: int
   index, put_or_call = eurex_t7_eti_fbe_v14_1.put_or_call.dissect(buffer, index, packet, parent)
 
-  -- Exercise Style: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Exercise Style: int
   index, exercise_style = eurex_t7_eti_fbe_v14_1.exercise_style.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -30901,25 +30901,25 @@ eurex_t7_eti_fbe_v14_1.instrmt_leg_grp_comp.fields = function(buffer, offset, pa
     iteration:set_generated()
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = eurex_t7_eti_fbe_v14_1.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Price: PriceType
   index, leg_price = eurex_t7_eti_fbe_v14_1.leg_price.dissect(buffer, index, packet, parent)
 
-  -- Leg Symbol: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Symbol: int
   index, leg_symbol = eurex_t7_eti_fbe_v14_1.leg_symbol.dissect(buffer, index, packet, parent)
 
-  -- Leg Ratio Qty: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Leg Ratio Qty: int
   index, leg_ratio_qty = eurex_t7_eti_fbe_v14_1.leg_ratio_qty.dissect(buffer, index, packet, parent)
 
-  -- Leg Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Side: int
   index, leg_side = eurex_t7_eti_fbe_v14_1.leg_side.dissect(buffer, index, packet, parent)
 
-  -- Leg Security Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Security Type: int
   index, leg_security_type = eurex_t7_eti_fbe_v14_1.leg_security_type.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -30969,7 +30969,7 @@ end
 eurex_t7_eti_fbe_v14_1.add_complex_instrument_response.fields = function(buffer, offset, packet, parent, size_of_add_complex_instrument_response)
   local index = offset
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -30979,49 +30979,49 @@ eurex_t7_eti_fbe_v14_1.add_complex_instrument_response.fields = function(buffer,
   -- Nr Response Header Me Comp: Struct of 8 fields
   index, nr_response_header_me_comp = eurex_t7_eti_fbe_v14_1.nr_response_header_me_comp.dissect(buffer, index, packet, parent)
 
-  -- Low Limit Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Low Limit Price: PriceType
   index, low_limit_price = eurex_t7_eti_fbe_v14_1.low_limit_price.dissect(buffer, index, packet, parent)
 
-  -- High Limit Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- High Limit Price: PriceType
   index, high_limit_price = eurex_t7_eti_fbe_v14_1.high_limit_price.dissect(buffer, index, packet, parent)
 
-  -- Related Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Px: PriceType
   index, related_px = eurex_t7_eti_fbe_v14_1.related_px.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Update Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Update Time: UTCTimestamp
   index, last_update_time = eurex_t7_eti_fbe_v14_1.last_update_time.dissect(buffer, index, packet, parent)
 
-  -- Security Response Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Security Response Id: UTCTimestamp
   index, security_response_id = eurex_t7_eti_fbe_v14_1.security_response_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Number Of Securities: 4 Byte Signed Fixed Width Integer Nullable
+  -- Number Of Securities: int
   index, number_of_securities = eurex_t7_eti_fbe_v14_1.number_of_securities.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eurex_t7_eti_fbe_v14_1.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Quantity Scaling Factor: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Quantity Scaling Factor: int
   index, quantity_scaling_factor = eurex_t7_eti_fbe_v14_1.quantity_scaling_factor.dissect(buffer, index, packet, parent)
 
-  -- Multileg Model: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multileg Model: int
   index, multileg_model = eurex_t7_eti_fbe_v14_1.multileg_model.dissect(buffer, index, packet, parent)
 
-  -- Implied Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Implied Market Indicator: int
   index, implied_market_indicator = eurex_t7_eti_fbe_v14_1.implied_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- No Leg Onbooks: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Onbooks: Counter
   index, no_leg_onbooks = eurex_t7_eti_fbe_v14_1.no_leg_onbooks.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -31184,10 +31184,10 @@ end
 eurex_t7_eti_fbe_v14_1.message_header.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Body Len: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Body Len: int
   index, body_len = eurex_t7_eti_fbe_v14_1.body_len.dissect(buffer, index, packet, parent)
 
-  -- Template Id: 2 Byte Unsigned Fixed Width Integer Enum with 152 values
+  -- Template Id: int
   index, template_id = eurex_t7_eti_fbe_v14_1.template_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -31341,10 +31341,10 @@ end
 eurex_t7_eti_fbe_v14_1.request_header_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Msg Seq Num: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Msg Seq Num: int
   index, msg_seq_num = eurex_t7_eti_fbe_v14_1.msg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Sender Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Sender Sub Id: int
   index, sender_sub_id = eurex_t7_eti_fbe_v14_1.sender_sub_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -31390,10 +31390,10 @@ end
 eurex_t7_eti_fbe_v14_1.user_logout_request.fields = function(buffer, offset, packet, parent, size_of_user_logout_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -31403,10 +31403,10 @@ eurex_t7_eti_fbe_v14_1.user_logout_request.fields = function(buffer, offset, pac
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Username: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Username: int
   index, username = eurex_t7_eti_fbe_v14_1.username.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -31460,10 +31460,10 @@ end
 eurex_t7_eti_fbe_v14_1.user_login_request_encrypted.fields = function(buffer, offset, packet, parent, size_of_user_login_request_encrypted)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -31473,10 +31473,10 @@ eurex_t7_eti_fbe_v14_1.user_login_request_encrypted.fields = function(buffer, of
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Username: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Username: int
   index, username = eurex_t7_eti_fbe_v14_1.username.dissect(buffer, index, packet, parent)
 
-  -- Encrypted Password: 684 Byte Ascii String Nullable
+  -- Encrypted Password: String
   index, encrypted_password = eurex_t7_eti_fbe_v14_1.encrypted_password.dissect(buffer, index, packet, parent)
 
   return index
@@ -31526,10 +31526,10 @@ end
 eurex_t7_eti_fbe_v14_1.user_login_request.fields = function(buffer, offset, packet, parent, size_of_user_login_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -31539,13 +31539,13 @@ eurex_t7_eti_fbe_v14_1.user_login_request.fields = function(buffer, offset, pack
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Username: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Username: int
   index, username = eurex_t7_eti_fbe_v14_1.username.dissect(buffer, index, packet, parent)
 
-  -- Password: 32 Byte Ascii String Nullable
+  -- Password: String
   index, password = eurex_t7_eti_fbe_v14_1.password.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -31599,10 +31599,10 @@ end
 eurex_t7_eti_fbe_v14_1.upload_tes_trade_request.fields = function(buffer, offset, packet, parent, size_of_upload_tes_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -31612,106 +31612,106 @@ eurex_t7_eti_fbe_v14_1.upload_tes_trade_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Quantity: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Trade Quantity: Qty
   index, related_trade_quantity = eurex_t7_eti_fbe_v14_1.related_trade_quantity.dissect(buffer, index, packet, parent)
 
-  -- Underlying Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Qty: Qty
   index, underlying_qty = eurex_t7_eti_fbe_v14_1.underlying_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Settlement Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Settlement Date: LocalMktDate
   index, underlying_settlement_date = eurex_t7_eti_fbe_v14_1.underlying_settlement_date.dissect(buffer, index, packet, parent)
 
-  -- Underlying Maturity Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Maturity Date: LocalMktDate
   index, underlying_maturity_date = eurex_t7_eti_fbe_v14_1.underlying_maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Related Trade Id: int
   index, related_trade_id = eurex_t7_eti_fbe_v14_1.related_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Side Allocs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Side Allocs: Counter
   index, no_side_allocs = eurex_t7_eti_fbe_v14_1.no_side_allocs.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- No Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Events: Counter
   index, no_events = eurex_t7_eti_fbe_v14_1.no_events.dissect(buffer, index, packet, parent)
 
-  -- No Instr Attrib: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instr Attrib: Counter
   index, no_instr_attrib = eurex_t7_eti_fbe_v14_1.no_instr_attrib.dissect(buffer, index, packet, parent)
 
-  -- No Underlying Stips: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Underlying Stips: Counter
   index, no_underlying_stips = eurex_t7_eti_fbe_v14_1.no_underlying_stips.dissect(buffer, index, packet, parent)
 
-  -- Skip Validations: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Skip Validations: int
   index, skip_validations = eurex_t7_eti_fbe_v14_1.skip_validations.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Trade Platform: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Trade Platform: int
   index, trade_platform = eurex_t7_eti_fbe_v14_1.trade_platform.dissect(buffer, index, packet, parent)
 
-  -- Hedge Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Hedge Type: int
   index, hedge_type = eurex_t7_eti_fbe_v14_1.hedge_type.dissect(buffer, index, packet, parent)
 
-  -- Party Id Settlement Location: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Party Id Settlement Location: int
   index, party_id_settlement_location = eurex_t7_eti_fbe_v14_1.party_id_settlement_location.dissect(buffer, index, packet, parent)
 
-  -- Value Check Type Min Lot Size: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Value Check Type Min Lot Size: int
   index, value_check_type_min_lot_size = eurex_t7_eti_fbe_v14_1.value_check_type_min_lot_size.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Text: 20 Byte Ascii String Nullable
+  -- Trade Report Text: String
   index, trade_report_text = eurex_t7_eti_fbe_v14_1.trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Id: 12 Byte Ascii String Nullable
+  -- Underlying Security Id: ISIN
   index, underlying_security_id = eurex_t7_eti_fbe_v14_1.underlying_security_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Desc: 30 Byte Ascii String Nullable
+  -- Underlying Security Desc: String
   index, underlying_security_desc = eurex_t7_eti_fbe_v14_1.underlying_security_desc.dissect(buffer, index, packet, parent)
 
-  -- Underlying Currency: 3 Byte Ascii String Nullable
+  -- Underlying Currency: CurrencyType
   index, underlying_currency = eurex_t7_eti_fbe_v14_1.underlying_currency.dissect(buffer, index, packet, parent)
 
-  -- Underlying Issuer: 30 Byte Ascii String Nullable
+  -- Underlying Issuer: String
   index, underlying_issuer = eurex_t7_eti_fbe_v14_1.underlying_issuer.dissect(buffer, index, packet, parent)
 
-  -- Swap Clearer: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Swap Clearer: int
   index, swap_clearer = eurex_t7_eti_fbe_v14_1.swap_clearer.dissect(buffer, index, packet, parent)
 
   -- Repeating: Side Alloc Ext Grp Comp
@@ -31790,19 +31790,19 @@ eurex_t7_eti_fbe_v14_1.rra_update_base_party_grp_comp.fields = function(buffer, 
     iteration:set_generated()
   end
 
-  -- Remaining Risk Allowance Base Long: 8 Byte Signed Fixed Width Integer Nullable
+  -- Remaining Risk Allowance Base Long: float
   index, remaining_risk_allowance_base_long = eurex_t7_eti_fbe_v14_1.remaining_risk_allowance_base_long.dissect(buffer, index, packet, parent)
 
-  -- Remaining Risk Allowance Base Short: 8 Byte Signed Fixed Width Integer Nullable
+  -- Remaining Risk Allowance Base Short: float
   index, remaining_risk_allowance_base_short = eurex_t7_eti_fbe_v14_1.remaining_risk_allowance_base_short.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Risk Limit Id: int
   index, risk_limit_id = eurex_t7_eti_fbe_v14_1.risk_limit_id.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Executing Unit: 5 Byte Ascii String Nullable
+  -- Party Detail Executing Unit: AlphaNumeric
   index, party_detail_executing_unit = eurex_t7_eti_fbe_v14_1.party_detail_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -31852,10 +31852,10 @@ end
 eurex_t7_eti_fbe_v14_1.update_remaining_risk_allowance_base_request.fields = function(buffer, offset, packet, parent, size_of_update_remaining_risk_allowance_base_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -31865,13 +31865,13 @@ eurex_t7_eti_fbe_v14_1.update_remaining_risk_allowance_base_request.fields = fun
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- No Party Risk Limits: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Party Risk Limits: Counter
   index, no_party_risk_limits = eurex_t7_eti_fbe_v14_1.no_party_risk_limits.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -31930,10 +31930,10 @@ end
 eurex_t7_eti_fbe_v14_1.unsubscribe_request.fields = function(buffer, offset, packet, parent, size_of_unsubscribe_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -31943,10 +31943,10 @@ eurex_t7_eti_fbe_v14_1.unsubscribe_request.fields = function(buffer, offset, pac
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Sub Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Ref Appl Sub Id: int
   index, ref_appl_sub_id = eurex_t7_eti_fbe_v14_1.ref_appl_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -32000,10 +32000,10 @@ end
 eurex_t7_eti_fbe_v14_1.subscribe_request.fields = function(buffer, offset, packet, parent, size_of_subscribe_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32013,13 +32013,13 @@ eurex_t7_eti_fbe_v14_1.subscribe_request.fields = function(buffer, offset, packe
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Subscription Scope: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Subscription Scope: int
   index, subscription_scope = eurex_t7_eti_fbe_v14_1.subscription_scope.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Ref Appl Id: int
   index, ref_appl_id = eurex_t7_eti_fbe_v14_1.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -32073,10 +32073,10 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_update_negotiation_request.fields = function(buffer, offset, packet, parent, size_of_srqs_update_negotiation_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32086,67 +32086,67 @@ eurex_t7_eti_fbe_v14_1.srqs_update_negotiation_request.fields = function(buffer,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- No Target Party I Ds: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Target Party I Ds: Counter
   index, no_target_party_i_ds = eurex_t7_eti_fbe_v14_1.no_target_party_i_ds.dissect(buffer, index, packet, parent)
 
-  -- Number Of Resp Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Number Of Resp Disclosure Instruction: int
   index, number_of_resp_disclosure_instruction = eurex_t7_eti_fbe_v14_1.number_of_resp_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Show Last Deal On Closure: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Show Last Deal On Closure: int
   index, show_last_deal_on_closure = eurex_t7_eti_fbe_v14_1.show_last_deal_on_closure.dissect(buffer, index, packet, parent)
 
-  -- Quote Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Type: int
   index, quote_type = eurex_t7_eti_fbe_v14_1.quote_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Quote Sub Type: int
   index, quote_sub_type = eurex_t7_eti_fbe_v14_1.quote_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Respondent Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Respondent Type: int
   index, respondent_type = eurex_t7_eti_fbe_v14_1.respondent_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Aggregation Trans Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Trade Aggregation Trans Type: int
   index, trade_aggregation_trans_type = eurex_t7_eti_fbe_v14_1.trade_aggregation_trans_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Condition: 1 Byte Ascii String Enum with 4 values
+  -- Quote Condition: char
   index, quote_condition = eurex_t7_eti_fbe_v14_1.quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Party Order Origination Trader: 132 Byte Ascii String Nullable
+  -- Party Order Origination Trader: Freetext
   index, party_order_origination_trader = eurex_t7_eti_fbe_v14_1.party_order_origination_trader.dissect(buffer, index, packet, parent)
 
-  -- Charge Id: 132 Byte Ascii String Nullable
+  -- Charge Id: Freetext
   index, charge_id = eurex_t7_eti_fbe_v14_1.charge_id.dissect(buffer, index, packet, parent)
 
   -- Repeating: Target Parties Comp
@@ -32201,10 +32201,10 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_update_deal_status_request.fields = function(buffer, offset, packet, parent, size_of_srqs_update_deal_status_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32214,40 +32214,40 @@ eurex_t7_eti_fbe_v14_1.srqs_update_deal_status_request.fields = function(buffer,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Underlying Price Stip Value: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Price Stip Value: PriceType
   index, underlying_price_stip_value = eurex_t7_eti_fbe_v14_1.underlying_price_stip_value.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: Qty
   index, last_qty = eurex_t7_eti_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trade Id: int
   index, trade_id = eurex_t7_eti_fbe_v14_1.trade_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trd Rpt Status: 1 Byte Unsigned Fixed Width Integer Enum with 8 values
+  -- Trd Rpt Status: int
   index, trd_rpt_status = eurex_t7_eti_fbe_v14_1.trd_rpt_status.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -32301,10 +32301,10 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_quoting_status_request.fields = function(buffer, offset, packet, parent, size_of_srqs_quoting_status_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32314,22 +32314,22 @@ eurex_t7_eti_fbe_v14_1.srqs_quoting_status_request.fields = function(buffer, off
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Quoting Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quoting Status: int
   index, quoting_status = eurex_t7_eti_fbe_v14_1.quoting_status.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
   return index
@@ -32379,10 +32379,10 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_quote_snapshot_request.fields = function(buffer, offset, packet, parent, size_of_srqs_quote_snapshot_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32439,10 +32439,10 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_open_negotiation_request.fields = function(buffer, offset, packet, parent, size_of_srqs_open_negotiation_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32452,97 +32452,97 @@ eurex_t7_eti_fbe_v14_1.srqs_open_negotiation_request.fields = function(buffer, o
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Valid Until Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Valid Until Time: UTCTimestamp
   index, valid_until_time = eurex_t7_eti_fbe_v14_1.valid_until_time.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eurex_t7_eti_fbe_v14_1.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Type: int
   index, quote_type = eurex_t7_eti_fbe_v14_1.quote_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Quote Sub Type: int
   index, quote_sub_type = eurex_t7_eti_fbe_v14_1.quote_sub_type.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- No Target Party I Ds: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Target Party I Ds: Counter
   index, no_target_party_i_ds = eurex_t7_eti_fbe_v14_1.no_target_party_i_ds.dissect(buffer, index, packet, parent)
 
-  -- Number Of Resp Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Number Of Resp Disclosure Instruction: int
   index, number_of_resp_disclosure_instruction = eurex_t7_eti_fbe_v14_1.number_of_resp_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Respondent Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Respondent Type: int
   index, respondent_type = eurex_t7_eti_fbe_v14_1.respondent_type.dissect(buffer, index, packet, parent)
 
-  -- Show Last Deal On Closure: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Show Last Deal On Closure: int
   index, show_last_deal_on_closure = eurex_t7_eti_fbe_v14_1.show_last_deal_on_closure.dissect(buffer, index, packet, parent)
 
-  -- Bid Px Is Locked: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Bid Px Is Locked: int
   index, bid_px_is_locked = eurex_t7_eti_fbe_v14_1.bid_px_is_locked.dissect(buffer, index, packet, parent)
 
-  -- Offer Px Is Locked: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Offer Px Is Locked: int
   index, offer_px_is_locked = eurex_t7_eti_fbe_v14_1.offer_px_is_locked.dissect(buffer, index, packet, parent)
 
-  -- Side Is Locked: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Is Locked: int
   index, side_is_locked = eurex_t7_eti_fbe_v14_1.side_is_locked.dissect(buffer, index, packet, parent)
 
-  -- Order Qty Is Locked: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Qty Is Locked: int
   index, order_qty_is_locked = eurex_t7_eti_fbe_v14_1.order_qty_is_locked.dissect(buffer, index, packet, parent)
 
-  -- Trade Aggregation Trans Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Trade Aggregation Trans Type: int
   index, trade_aggregation_trans_type = eurex_t7_eti_fbe_v14_1.trade_aggregation_trans_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Condition: 1 Byte Ascii String Enum with 4 values
+  -- Quote Condition: char
   index, quote_condition = eurex_t7_eti_fbe_v14_1.quote_condition.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Quote Req Id: 20 Byte Ascii String Nullable
+  -- Quote Req Id: String
   index, quote_req_id = eurex_t7_eti_fbe_v14_1.quote_req_id.dissect(buffer, index, packet, parent)
 
-  -- Party Order Origination Trader: 132 Byte Ascii String Nullable
+  -- Party Order Origination Trader: Freetext
   index, party_order_origination_trader = eurex_t7_eti_fbe_v14_1.party_order_origination_trader.dissect(buffer, index, packet, parent)
 
-  -- Charge Id: 132 Byte Ascii String Nullable
+  -- Charge Id: Freetext
   index, charge_id = eurex_t7_eti_fbe_v14_1.charge_id.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -32606,10 +32606,10 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_inquire_smart_respondent_request.fields = function(buffer, offset, packet, parent, size_of_srqs_inquire_smart_respondent_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32619,19 +32619,19 @@ eurex_t7_eti_fbe_v14_1.srqs_inquire_smart_respondent_request.fields = function(b
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Eurex Volume Ranking: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Eurex Volume Ranking: int
   index, eurex_volume_ranking = eurex_t7_eti_fbe_v14_1.eurex_volume_ranking.dissect(buffer, index, packet, parent)
 
-  -- Enlight Rfq Avg Resp Time Ranking: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Enlight Rfq Avg Resp Time Ranking: int
   index, enlight_rfq_avg_resp_time_ranking = eurex_t7_eti_fbe_v14_1.enlight_rfq_avg_resp_time_ranking.dissect(buffer, index, packet, parent)
 
-  -- Enlight Rfq Avg Resp Rate Ranking: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Enlight Rfq Avg Resp Rate Ranking: int
   index, enlight_rfq_avg_resp_rate_ranking = eurex_t7_eti_fbe_v14_1.enlight_rfq_avg_resp_rate_ranking.dissect(buffer, index, packet, parent)
 
-  -- Trade To Quote Ratio Ranking: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trade To Quote Ratio Ranking: int
   index, trade_to_quote_ratio_ranking = eurex_t7_eti_fbe_v14_1.trade_to_quote_ratio_ranking.dissect(buffer, index, packet, parent)
 
   return index
@@ -32684,16 +32684,16 @@ eurex_t7_eti_fbe_v14_1.srqs_hit_quote_grp_comp.fields = function(buffer, offset,
     iteration:set_generated()
   end
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = eurex_t7_eti_fbe_v14_1.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -32743,10 +32743,10 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_hit_quote_request.fields = function(buffer, offset, packet, parent, size_of_srqs_hit_quote_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32756,106 +32756,106 @@ eurex_t7_eti_fbe_v14_1.srqs_hit_quote_request.fields = function(buffer, offset, 
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Valid Until Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Valid Until Time: UTCTimestamp
   index, valid_until_time = eurex_t7_eti_fbe_v14_1.valid_until_time.dissect(buffer, index, packet, parent)
 
-  -- Underlying Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Qty: Qty
   index, underlying_qty = eurex_t7_eti_fbe_v14_1.underlying_qty.dissect(buffer, index, packet, parent)
 
-  -- Underlying Price Stip Value: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Price Stip Value: PriceType
   index, underlying_price_stip_value = eurex_t7_eti_fbe_v14_1.underlying_price_stip_value.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Hedging Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Hedging Instruction: int
   index, hedging_instruction = eurex_t7_eti_fbe_v14_1.hedging_instruction.dissect(buffer, index, packet, parent)
 
-  -- No Srqs Quote Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Srqs Quote Grps: Counter
   index, no_srqs_quote_grps = eurex_t7_eti_fbe_v14_1.no_srqs_quote_grps.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Firm Trade Id: 20 Byte Ascii String Nullable
+  -- Firm Trade Id: String
   index, firm_trade_id = eurex_t7_eti_fbe_v14_1.firm_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party End Client Identification: 20 Byte Ascii String Nullable
+  -- Party End Client Identification: String
   index, party_end_client_identification = eurex_t7_eti_fbe_v14_1.party_end_client_identification.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -32914,10 +32914,10 @@ end
 eurex_t7_eti_fbe_v14_1.srqs_enter_quote_request.fields = function(buffer, offset, packet, parent, size_of_srqs_enter_quote_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -32927,100 +32927,100 @@ eurex_t7_eti_fbe_v14_1.srqs_enter_quote_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Underlying Delta Percentage: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Delta Percentage: floatDecimal4
   index, underlying_delta_percentage = eurex_t7_eti_fbe_v14_1.underlying_delta_percentage.dissect(buffer, index, packet, parent)
 
-  -- Bid Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Size: Qty
   index, bid_size = eurex_t7_eti_fbe_v14_1.bid_size.dissect(buffer, index, packet, parent)
 
-  -- Offer Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Size: Qty
   index, offer_size = eurex_t7_eti_fbe_v14_1.offer_size.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Quote Ref Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Quote Ref Price: PriceType
   index, quote_ref_price = eurex_t7_eti_fbe_v14_1.quote_ref_price.dissect(buffer, index, packet, parent)
 
-  -- Valid Until Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Valid Until Time: UTCTimestamp
   index, valid_until_time = eurex_t7_eti_fbe_v14_1.valid_until_time.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Negotiation Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Negotiation Id: int
   index, negotiation_id = eurex_t7_eti_fbe_v14_1.negotiation_id.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Free Text 5: 132 Byte Ascii String Nullable
+  -- Free Text 5: Freetext
   index, free_text_5 = eurex_t7_eti_fbe_v14_1.free_text_5.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -33074,10 +33074,10 @@ end
 eurex_t7_eti_fbe_v14_1.reverse_tes_trade_request.fields = function(buffer, offset, packet, parent, size_of_reverse_tes_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33087,28 +33087,28 @@ eurex_t7_eti_fbe_v14_1.reverse_tes_trade_request.fields = function(buffer, offse
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Reversal Reason Text: 132 Byte Ascii String Nullable
+  -- Reversal Reason Text: Freetext
   index, reversal_reason_text = eurex_t7_eti_fbe_v14_1.reversal_reason_text.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -33162,10 +33162,10 @@ end
 eurex_t7_eti_fbe_v14_1.retransmit_request.fields = function(buffer, offset, packet, parent, size_of_retransmit_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33175,19 +33175,19 @@ eurex_t7_eti_fbe_v14_1.retransmit_request.fields = function(buffer, offset, pack
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Appl Beg Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl Beg Seq Num: SeqNum
   index, appl_beg_seq_num = eurex_t7_eti_fbe_v14_1.appl_beg_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Appl End Seq Num: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Appl End Seq Num: SeqNum
   index, appl_end_seq_num = eurex_t7_eti_fbe_v14_1.appl_end_seq_num.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Ref Appl Id: int
   index, ref_appl_id = eurex_t7_eti_fbe_v14_1.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -33241,10 +33241,10 @@ end
 eurex_t7_eti_fbe_v14_1.retransmit_me_message_request.fields = function(buffer, offset, packet, parent, size_of_retransmit_me_message_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33254,22 +33254,22 @@ eurex_t7_eti_fbe_v14_1.retransmit_me_message_request.fields = function(buffer, o
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Subscription Scope: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Subscription Scope: int
   index, subscription_scope = eurex_t7_eti_fbe_v14_1.subscription_scope.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Ref Appl Id: 1 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Ref Appl Id: int
   index, ref_appl_id = eurex_t7_eti_fbe_v14_1.ref_appl_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Beg Msg Id: 16 Byte Nullable
+  -- Appl Beg Msg Id: data
   index, appl_beg_msg_id = eurex_t7_eti_fbe_v14_1.appl_beg_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Appl End Msg Id: 16 Byte Nullable
+  -- Appl End Msg Id: data
   index, appl_end_msg_id = eurex_t7_eti_fbe_v14_1.appl_end_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -33323,10 +33323,10 @@ end
 eurex_t7_eti_fbe_v14_1.rfq_request.fields = function(buffer, offset, packet, parent, size_of_rfq_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33336,22 +33336,22 @@ eurex_t7_eti_fbe_v14_1.rfq_request.fields = function(buffer, offset, packet, par
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -33405,10 +33405,10 @@ end
 eurex_t7_eti_fbe_v14_1.quote_activation_request.fields = function(buffer, offset, packet, parent, size_of_quote_activation_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33418,31 +33418,31 @@ eurex_t7_eti_fbe_v14_1.quote_activation_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Mass Action Type: int
   index, mass_action_type = eurex_t7_eti_fbe_v14_1.mass_action_type.dissect(buffer, index, packet, parent)
 
-  -- Mass Action Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Mass Action Sub Type: int
   index, mass_action_sub_type = eurex_t7_eti_fbe_v14_1.mass_action_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -33498,13 +33498,13 @@ eurex_t7_eti_fbe_v14_1.risk_limit_qty_grp_comp.fields = function(buffer, offset,
     iteration:set_generated()
   end
 
-  -- Risk Limit Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Risk Limit Qty: Qty
   index, risk_limit_qty = eurex_t7_eti_fbe_v14_1.risk_limit_qty.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Limit Type: int
   index, risk_limit_type = eurex_t7_eti_fbe_v14_1.risk_limit_type.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -33554,10 +33554,10 @@ end
 eurex_t7_eti_fbe_v14_1.pre_trade_risk_limits_definition_request.fields = function(buffer, offset, packet, parent, size_of_pre_trade_risk_limits_definition_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33567,28 +33567,28 @@ eurex_t7_eti_fbe_v14_1.pre_trade_risk_limits_definition_request.fields = functio
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Netting Coefficient: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Netting Coefficient: floatDecimal4
   index, netting_coefficient = eurex_t7_eti_fbe_v14_1.netting_coefficient.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Platform: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Limit Platform: int
   index, risk_limit_platform = eurex_t7_eti_fbe_v14_1.risk_limit_platform.dissect(buffer, index, packet, parent)
 
-  -- No Risk Limits Qty: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Risk Limits Qty: Counter
   index, no_risk_limits_qty = eurex_t7_eti_fbe_v14_1.no_risk_limits_qty.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Party Detail Status: int
   index, party_detail_status = eurex_t7_eti_fbe_v14_1.party_detail_status.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Group Status: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Limit Group Status: int
   index, risk_limit_group_status = eurex_t7_eti_fbe_v14_1.risk_limit_group_status.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Group: 3 Byte Ascii String Nullable
+  -- Risk Limit Group: AlphaNumeric
   index, risk_limit_group = eurex_t7_eti_fbe_v14_1.risk_limit_group.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Executing Unit: 5 Byte Ascii String Nullable
+  -- Party Detail Executing Unit: AlphaNumeric
   index, party_detail_executing_unit = eurex_t7_eti_fbe_v14_1.party_detail_executing_unit.dissect(buffer, index, packet, parent)
 
   -- Repeating: Risk Limit Qty Grp Comp
@@ -33643,10 +33643,10 @@ end
 eurex_t7_eti_fbe_v14_1.ping_request.fields = function(buffer, offset, packet, parent, size_of_ping_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33656,10 +33656,10 @@ eurex_t7_eti_fbe_v14_1.ping_request.fields = function(buffer, offset, packet, pa
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -33713,10 +33713,10 @@ end
 eurex_t7_eti_fbe_v14_1.new_order_short_request.fields = function(buffer, offset, packet, parent, size_of_new_order_short_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33726,113 +33726,113 @@ eurex_t7_eti_fbe_v14_1.new_order_short_request.fields = function(buffer, offset,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Match Inst Cross Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Inst Cross Id: int
   index, match_inst_cross_id = eurex_t7_eti_fbe_v14_1.match_inst_cross_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = eurex_t7_eti_fbe_v14_1.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = eurex_t7_eti_fbe_v14_1.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Value Check Type Value: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Value Check Type Value: int
   index, value_check_type_value = eurex_t7_eti_fbe_v14_1.value_check_type_value.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad1.size
   end
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Enrichment Rule Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Enrichment Rule Id: int
   index, enrichment_rule_id = eurex_t7_eti_fbe_v14_1.enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Self Match Prevention Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Self Match Prevention Instruction: int
   index, self_match_prevention_instruction = eurex_t7_eti_fbe_v14_1.self_match_prevention_instruction.dissect(buffer, index, packet, parent)
 
-  -- Cross Match Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Cross Match Instruction: int
   index, cross_match_instruction = eurex_t7_eti_fbe_v14_1.cross_match_instruction.dissect(buffer, index, packet, parent)
 
-  -- Pad2v1: 2 Byte
+  -- Pad2v1: String
   if show.padding then
     index, pad2v1 = eurex_t7_eti_fbe_v14_1.pad2v1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad2v1.size
   end
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4v1: 4 Byte
+  -- Pad4v1: String
   if show.padding then
     index, pad4v1 = eurex_t7_eti_fbe_v14_1.pad4v1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad4v1.size
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = eurex_t7_eti_fbe_v14_1.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Time In Force: int
   index, time_in_force = eurex_t7_eti_fbe_v14_1.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Pad1v1: 1 Byte
+  -- Pad1v1: String
   if show.padding then
     index, pad1v1 = eurex_t7_eti_fbe_v14_1.pad1v1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad1v1.size
   end
 
-  -- Check Sum Correction: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Check Sum Correction: int
   index, check_sum_correction = eurex_t7_eti_fbe_v14_1.check_sum_correction.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -33886,10 +33886,10 @@ end
 eurex_t7_eti_fbe_v14_1.new_order_request.fields = function(buffer, offset, packet, parent, size_of_new_order_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -33899,153 +33899,153 @@ eurex_t7_eti_fbe_v14_1.new_order_request.fields = function(buffer, offset, packe
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Stop Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Stop Px: PriceType
   index, stop_px = eurex_t7_eti_fbe_v14_1.stop_px.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Match Inst Cross Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Inst Cross Id: int
   index, match_inst_cross_id = eurex_t7_eti_fbe_v14_1.match_inst_cross_id.dissect(buffer, index, packet, parent)
 
-  -- Expire Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Date: LocalMktDate
   index, expire_date = eurex_t7_eti_fbe_v14_1.expire_date.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = eurex_t7_eti_fbe_v14_1.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Self Match Prevention Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Self Match Prevention Instruction: int
   index, self_match_prevention_instruction = eurex_t7_eti_fbe_v14_1.self_match_prevention_instruction.dissect(buffer, index, packet, parent)
 
-  -- Cross Match Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Cross Match Instruction: int
   index, cross_match_instruction = eurex_t7_eti_fbe_v14_1.cross_match_instruction.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = eurex_t7_eti_fbe_v14_1.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Ord Type: int
   index, ord_type = eurex_t7_eti_fbe_v14_1.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = eurex_t7_eti_fbe_v14_1.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Value Check Type Value: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Value Check Type Value: int
   index, value_check_type_value = eurex_t7_eti_fbe_v14_1.value_check_type_value.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Fix Cl Ord Id: 20 Byte Ascii String Nullable
+  -- Fix Cl Ord Id: String
   index, fix_cl_ord_id = eurex_t7_eti_fbe_v14_1.fix_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Party End Client Identification: 20 Byte Ascii String Nullable
+  -- Party End Client Identification: String
   index, party_end_client_identification = eurex_t7_eti_fbe_v14_1.party_end_client_identification.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Risk Reduction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Risk Reduction: int
   index, order_attribute_risk_reduction = eurex_t7_eti_fbe_v14_1.order_attribute_risk_reduction.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad2v2.size
   end
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- No Leg Onbooks: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Onbooks: Counter
   index, no_leg_onbooks = eurex_t7_eti_fbe_v14_1.no_leg_onbooks.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = eurex_t7_eti_fbe_v14_1.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Time In Force: int
   index, time_in_force = eurex_t7_eti_fbe_v14_1.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad1.size
   end
 
-  -- Check Sum Correction: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Check Sum Correction: int
   index, check_sum_correction = eurex_t7_eti_fbe_v14_1.check_sum_correction.dissect(buffer, index, packet, parent)
 
-  -- Pad2v3: 2 Byte
+  -- Pad2v3: String
   if show.padding then
     index, pad2v3 = eurex_t7_eti_fbe_v14_1.pad2v3.dissect(buffer, index, packet, parent)
   else
@@ -34110,25 +34110,25 @@ eurex_t7_eti_fbe_v14_1.side_alloc_grp_comp.fields = function(buffer, offset, pac
     iteration:set_generated()
   end
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Individual Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Individual Alloc Id: int
   index, individual_alloc_id = eurex_t7_eti_fbe_v14_1.individual_alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Enrichment Rule Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Enrichment Rule Id: int
   index, tes_enrichment_rule_id = eurex_t7_eti_fbe_v14_1.tes_enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -34178,10 +34178,10 @@ end
 eurex_t7_eti_fbe_v14_1.modify_tes_trade_request.fields = function(buffer, offset, packet, parent, size_of_modify_tes_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -34191,52 +34191,52 @@ eurex_t7_eti_fbe_v14_1.modify_tes_trade_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Side Allocs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Side Allocs: Counter
   index, no_side_allocs = eurex_t7_eti_fbe_v14_1.no_side_allocs.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- Swap Clearer: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Swap Clearer: int
   index, swap_clearer = eurex_t7_eti_fbe_v14_1.swap_clearer.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Text: 20 Byte Ascii String Nullable
+  -- Trade Report Text: String
   index, trade_report_text = eurex_t7_eti_fbe_v14_1.trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -34300,10 +34300,10 @@ end
 eurex_t7_eti_fbe_v14_1.modify_order_short_request.fields = function(buffer, offset, packet, parent, size_of_modify_order_short_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -34313,116 +34313,116 @@ eurex_t7_eti_fbe_v14_1.modify_order_short_request.fields = function(buffer, offs
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Match Inst Cross Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Inst Cross Id: int
   index, match_inst_cross_id = eurex_t7_eti_fbe_v14_1.match_inst_cross_id.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = eurex_t7_eti_fbe_v14_1.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = eurex_t7_eti_fbe_v14_1.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Value Check Type Value: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Value Check Type Value: int
   index, value_check_type_value = eurex_t7_eti_fbe_v14_1.value_check_type_value.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad1.size
   end
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Enrichment Rule Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Enrichment Rule Id: int
   index, enrichment_rule_id = eurex_t7_eti_fbe_v14_1.enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Self Match Prevention Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Self Match Prevention Instruction: int
   index, self_match_prevention_instruction = eurex_t7_eti_fbe_v14_1.self_match_prevention_instruction.dissect(buffer, index, packet, parent)
 
-  -- Cross Match Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Cross Match Instruction: int
   index, cross_match_instruction = eurex_t7_eti_fbe_v14_1.cross_match_instruction.dissect(buffer, index, packet, parent)
 
-  -- Pad2v1: 2 Byte
+  -- Pad2v1: String
   if show.padding then
     index, pad2v1 = eurex_t7_eti_fbe_v14_1.pad2v1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad2v1.size
   end
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4v1: 4 Byte
+  -- Pad4v1: String
   if show.padding then
     index, pad4v1 = eurex_t7_eti_fbe_v14_1.pad4v1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad4v1.size
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = eurex_t7_eti_fbe_v14_1.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Time In Force: int
   index, time_in_force = eurex_t7_eti_fbe_v14_1.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Pad1v1: 1 Byte
+  -- Pad1v1: String
   if show.padding then
     index, pad1v1 = eurex_t7_eti_fbe_v14_1.pad1v1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad1v1.size
   end
 
-  -- Check Sum Correction: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Check Sum Correction: int
   index, check_sum_correction = eurex_t7_eti_fbe_v14_1.check_sum_correction.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -34476,10 +34476,10 @@ end
 eurex_t7_eti_fbe_v14_1.modify_order_request.fields = function(buffer, offset, packet, parent, size_of_modify_order_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -34489,169 +34489,169 @@ eurex_t7_eti_fbe_v14_1.modify_order_request.fields = function(buffer, offset, pa
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Stop Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Stop Px: PriceType
   index, stop_px = eurex_t7_eti_fbe_v14_1.stop_px.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Match Inst Cross Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Inst Cross Id: int
   index, match_inst_cross_id = eurex_t7_eti_fbe_v14_1.match_inst_cross_id.dissect(buffer, index, packet, parent)
 
-  -- Expire Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Expire Date: LocalMktDate
   index, expire_date = eurex_t7_eti_fbe_v14_1.expire_date.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = eurex_t7_eti_fbe_v14_1.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Ownership Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Ownership Indicator: int
   index, ownership_indicator = eurex_t7_eti_fbe_v14_1.ownership_indicator.dissect(buffer, index, packet, parent)
 
-  -- Appl Seq Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Appl Seq Indicator: int
   index, appl_seq_indicator = eurex_t7_eti_fbe_v14_1.appl_seq_indicator.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Ord Type: int
   index, ord_type = eurex_t7_eti_fbe_v14_1.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = eurex_t7_eti_fbe_v14_1.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Value Check Type Value: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Value Check Type Value: int
   index, value_check_type_value = eurex_t7_eti_fbe_v14_1.value_check_type_value.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Fix Cl Ord Id: 20 Byte Ascii String Nullable
+  -- Fix Cl Ord Id: String
   index, fix_cl_ord_id = eurex_t7_eti_fbe_v14_1.fix_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Party End Client Identification: 20 Byte Ascii String Nullable
+  -- Party End Client Identification: String
   index, party_end_client_identification = eurex_t7_eti_fbe_v14_1.party_end_client_identification.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Self Match Prevention Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Self Match Prevention Instruction: int
   index, self_match_prevention_instruction = eurex_t7_eti_fbe_v14_1.self_match_prevention_instruction.dissect(buffer, index, packet, parent)
 
-  -- Cross Match Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Cross Match Instruction: int
   index, cross_match_instruction = eurex_t7_eti_fbe_v14_1.cross_match_instruction.dissect(buffer, index, packet, parent)
 
-  -- No Leg Onbooks: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Onbooks: Counter
   index, no_leg_onbooks = eurex_t7_eti_fbe_v14_1.no_leg_onbooks.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad2v2.size
   end
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad4.size
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Exec Inst: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Exec Inst: int
   index, exec_inst = eurex_t7_eti_fbe_v14_1.exec_inst.dissect(buffer, index, packet, parent)
 
-  -- Time In Force: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Time In Force: int
   index, time_in_force = eurex_t7_eti_fbe_v14_1.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Pad1v1: 1 Byte
+  -- Pad1v1: String
   if show.padding then
     index, pad1v1 = eurex_t7_eti_fbe_v14_1.pad1v1.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad1v1.size
   end
 
-  -- Check Sum Correction: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Check Sum Correction: int
   index, check_sum_correction = eurex_t7_eti_fbe_v14_1.check_sum_correction.dissect(buffer, index, packet, parent)
 
-  -- Pad2v3: 2 Byte
+  -- Pad2v3: String
   if show.padding then
     index, pad2v3 = eurex_t7_eti_fbe_v14_1.pad2v3.dissect(buffer, index, packet, parent)
   else
@@ -34710,10 +34710,10 @@ end
 eurex_t7_eti_fbe_v14_1.modify_basket_trade_request.fields = function(buffer, offset, packet, parent, size_of_modify_basket_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -34723,43 +34723,43 @@ eurex_t7_eti_fbe_v14_1.modify_basket_trade_request.fields = function(buffer, off
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Month Year: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Month Year: LocalMonthYearCod
   index, maturity_month_year = eurex_t7_eti_fbe_v14_1.maturity_month_year.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- No Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Side Alloc: Counter
   index, no_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- No Basket Root Party Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Root Party Grps: Counter
   index, no_basket_root_party_grps = eurex_t7_eti_fbe_v14_1.no_basket_root_party_grps.dissect(buffer, index, packet, parent)
 
-  -- No Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instrmt Match Sides: Counter
   index, no_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- Optional Early Termination Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Optional Early Termination Indicator: int
   index, optional_early_termination_indicator = eurex_t7_eti_fbe_v14_1.optional_early_termination_indicator.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
   -- Repeating: Basket Root Party Grp Comp
@@ -34828,19 +34828,19 @@ eurex_t7_eti_fbe_v14_1.quote_entry_grp_comp.fields = function(buffer, offset, pa
     iteration:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eti_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Bid Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Size: Qty
   index, bid_size = eurex_t7_eti_fbe_v14_1.bid_size.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eti_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Size: Qty
   index, offer_size = eurex_t7_eti_fbe_v14_1.offer_size.dissect(buffer, index, packet, parent)
 
   return index
@@ -34886,10 +34886,10 @@ end
 eurex_t7_eti_fbe_v14_1.mass_quote_request.fields = function(buffer, offset, packet, parent, size_of_mass_quote_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -34899,55 +34899,55 @@ eurex_t7_eti_fbe_v14_1.mass_quote_request.fields = function(buffer, offset, pack
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Quote Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Quote Id: int
   index, quote_id = eurex_t7_eti_fbe_v14_1.quote_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Match Inst Cross Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Inst Cross Id: int
   index, match_inst_cross_id = eurex_t7_eti_fbe_v14_1.match_inst_cross_id.dissect(buffer, index, packet, parent)
 
-  -- Enrichment Rule Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Enrichment Rule Id: int
   index, enrichment_rule_id = eurex_t7_eti_fbe_v14_1.enrichment_rule_id.dissect(buffer, index, packet, parent)
 
-  -- Self Match Prevention Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Self Match Prevention Instruction: int
   index, self_match_prevention_instruction = eurex_t7_eti_fbe_v14_1.self_match_prevention_instruction.dissect(buffer, index, packet, parent)
 
-  -- Cross Match Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Cross Match Instruction: int
   index, cross_match_instruction = eurex_t7_eti_fbe_v14_1.cross_match_instruction.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = eurex_t7_eti_fbe_v14_1.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Value Check Type Value: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Value Check Type Value: int
   index, value_check_type_value = eurex_t7_eti_fbe_v14_1.value_check_type_value.dissect(buffer, index, packet, parent)
 
-  -- Quote Size Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Quote Size Type: int
   index, quote_size_type = eurex_t7_eti_fbe_v14_1.quote_size_type.dissect(buffer, index, packet, parent)
 
-  -- Quote Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Quote Type: int
   index, quote_type = eurex_t7_eti_fbe_v14_1.quote_type.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- No Quote Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Quote Entries: Counter
   index, no_quote_entries = eurex_t7_eti_fbe_v14_1.no_quote_entries.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -35013,32 +35013,32 @@ eurex_t7_eti_fbe_v14_1.order_entry_grp_comp.fields = function(buffer, offset, pa
     iteration:set_generated()
   end
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad4.size
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -35088,10 +35088,10 @@ end
 eurex_t7_eti_fbe_v14_1.mass_order.fields = function(buffer, offset, packet, parent, size_of_mass_order)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35101,88 +35101,88 @@ eurex_t7_eti_fbe_v14_1.mass_order.fields = function(buffer, offset, packet, pare
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Mass Order Request Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Mass Order Request Id: int
   index, mass_order_request_id = eurex_t7_eti_fbe_v14_1.mass_order_request_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = eurex_t7_eti_fbe_v14_1.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Value Check Type Value: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Value Check Type Value: int
   index, value_check_type_value = eurex_t7_eti_fbe_v14_1.value_check_type_value.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Risk Reduction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Risk Reduction: int
   index, order_attribute_risk_reduction = eurex_t7_eti_fbe_v14_1.order_attribute_risk_reduction.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = eurex_t7_eti_fbe_v14_1.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Party End Client Identification: 20 Byte Ascii String Nullable
+  -- Party End Client Identification: String
   index, party_end_client_identification = eurex_t7_eti_fbe_v14_1.party_end_client_identification.dissect(buffer, index, packet, parent)
 
-  -- No Order Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Order Entries: Counter
   index, no_order_entries = eurex_t7_eti_fbe_v14_1.no_order_entries.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -35241,10 +35241,10 @@ end
 eurex_t7_eti_fbe_v14_1.mm_parameter_definition_request.fields = function(buffer, offset, packet, parent, size_of_mm_parameter_definition_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35254,35 +35254,35 @@ eurex_t7_eti_fbe_v14_1.mm_parameter_definition_request.fields = function(buffer,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Exposure Duration: 8 Byte Signed Fixed Width Integer Nullable
+  -- Exposure Duration: int
   index, exposure_duration = eurex_t7_eti_fbe_v14_1.exposure_duration.dissect(buffer, index, packet, parent)
 
-  -- Cum Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Cum Qty: Qty
   index, cum_qty = eurex_t7_eti_fbe_v14_1.cum_qty.dissect(buffer, index, packet, parent)
 
-  -- Delta: 8 Byte Signed Fixed Width Integer Nullable
+  -- Delta: Qty
   index, delta = eurex_t7_eti_fbe_v14_1.delta.dissect(buffer, index, packet, parent)
 
-  -- Vega: 8 Byte Signed Fixed Width Integer Nullable
+  -- Vega: Qty
   index, vega = eurex_t7_eti_fbe_v14_1.vega.dissect(buffer, index, packet, parent)
 
-  -- Mm Risk Limit Action Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Mm Risk Limit Action Type: int
   index, mm_risk_limit_action_type = eurex_t7_eti_fbe_v14_1.mm_risk_limit_action_type.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eti_fbe_v14_1.pad3.size
   end
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Pct Count: 4 Byte Signed Fixed Width Integer Nullable
+  -- Pct Count: int
   index, pct_count = eurex_t7_eti_fbe_v14_1.pct_count.dissect(buffer, index, packet, parent)
 
   return index
@@ -35332,10 +35332,10 @@ end
 eurex_t7_eti_fbe_v14_1.logout_request.fields = function(buffer, offset, packet, parent, size_of_logout_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35392,10 +35392,10 @@ end
 eurex_t7_eti_fbe_v14_1.logon_request_encrypted.fields = function(buffer, offset, packet, parent, size_of_logon_request_encrypted)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35405,46 +35405,46 @@ eurex_t7_eti_fbe_v14_1.logon_request_encrypted.fields = function(buffer, offset,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Heart Bt Int: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Heart Bt Int: int
   index, heart_bt_int = eurex_t7_eti_fbe_v14_1.heart_bt_int.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = eurex_t7_eti_fbe_v14_1.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Default Cstm Appl Ver Id: 30 Byte Ascii String Nullable
+  -- Default Cstm Appl Ver Id: Freetext
   index, default_cstm_appl_ver_id = eurex_t7_eti_fbe_v14_1.default_cstm_appl_ver_id.dissect(buffer, index, packet, parent)
 
-  -- Encrypted Password: 684 Byte Ascii String Nullable
+  -- Encrypted Password: String
   index, encrypted_password = eurex_t7_eti_fbe_v14_1.encrypted_password.dissect(buffer, index, packet, parent)
 
-  -- Appl Usage Orders: 1 Byte Ascii String Enum with 4 values
+  -- Appl Usage Orders: char
   index, appl_usage_orders = eurex_t7_eti_fbe_v14_1.appl_usage_orders.dissect(buffer, index, packet, parent)
 
-  -- Appl Usage Quotes: 1 Byte Ascii String Enum with 4 values
+  -- Appl Usage Quotes: char
   index, appl_usage_quotes = eurex_t7_eti_fbe_v14_1.appl_usage_quotes.dissect(buffer, index, packet, parent)
 
-  -- Order Routing Indicator: 1 Byte Ascii String Enum with 2 values
+  -- Order Routing Indicator: char
   index, order_routing_indicator = eurex_t7_eti_fbe_v14_1.order_routing_indicator.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Name: 30 Byte Ascii String Nullable
+  -- Fix Engine Name: Freetext
   index, fix_engine_name = eurex_t7_eti_fbe_v14_1.fix_engine_name.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Version: 30 Byte Ascii String Nullable
+  -- Fix Engine Version: Freetext
   index, fix_engine_version = eurex_t7_eti_fbe_v14_1.fix_engine_version.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Vendor: 30 Byte Ascii String Nullable
+  -- Fix Engine Vendor: Freetext
   index, fix_engine_vendor = eurex_t7_eti_fbe_v14_1.fix_engine_vendor.dissect(buffer, index, packet, parent)
 
-  -- Application System Name: 30 Byte Ascii String Nullable
+  -- Application System Name: Freetext
   index, application_system_name = eurex_t7_eti_fbe_v14_1.application_system_name.dissect(buffer, index, packet, parent)
 
-  -- Application System Version: 30 Byte Ascii String Nullable
+  -- Application System Version: Freetext
   index, application_system_version = eurex_t7_eti_fbe_v14_1.application_system_version.dissect(buffer, index, packet, parent)
 
-  -- Application System Vendor: 30 Byte Ascii String Nullable
+  -- Application System Vendor: Freetext
   index, application_system_vendor = eurex_t7_eti_fbe_v14_1.application_system_vendor.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -35498,10 +35498,10 @@ end
 eurex_t7_eti_fbe_v14_1.logon_request.fields = function(buffer, offset, packet, parent, size_of_logon_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35511,46 +35511,46 @@ eurex_t7_eti_fbe_v14_1.logon_request.fields = function(buffer, offset, packet, p
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Heart Bt Int: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Heart Bt Int: int
   index, heart_bt_int = eurex_t7_eti_fbe_v14_1.heart_bt_int.dissect(buffer, index, packet, parent)
 
-  -- Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Session Id: int
   index, party_id_session_id = eurex_t7_eti_fbe_v14_1.party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Default Cstm Appl Ver Id: 30 Byte Ascii String Nullable
+  -- Default Cstm Appl Ver Id: Freetext
   index, default_cstm_appl_ver_id = eurex_t7_eti_fbe_v14_1.default_cstm_appl_ver_id.dissect(buffer, index, packet, parent)
 
-  -- Password: 32 Byte Ascii String Nullable
+  -- Password: String
   index, password = eurex_t7_eti_fbe_v14_1.password.dissect(buffer, index, packet, parent)
 
-  -- Appl Usage Orders: 1 Byte Ascii String Enum with 4 values
+  -- Appl Usage Orders: char
   index, appl_usage_orders = eurex_t7_eti_fbe_v14_1.appl_usage_orders.dissect(buffer, index, packet, parent)
 
-  -- Appl Usage Quotes: 1 Byte Ascii String Enum with 4 values
+  -- Appl Usage Quotes: char
   index, appl_usage_quotes = eurex_t7_eti_fbe_v14_1.appl_usage_quotes.dissect(buffer, index, packet, parent)
 
-  -- Order Routing Indicator: 1 Byte Ascii String Enum with 2 values
+  -- Order Routing Indicator: char
   index, order_routing_indicator = eurex_t7_eti_fbe_v14_1.order_routing_indicator.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Name: 30 Byte Ascii String Nullable
+  -- Fix Engine Name: Freetext
   index, fix_engine_name = eurex_t7_eti_fbe_v14_1.fix_engine_name.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Version: 30 Byte Ascii String Nullable
+  -- Fix Engine Version: Freetext
   index, fix_engine_version = eurex_t7_eti_fbe_v14_1.fix_engine_version.dissect(buffer, index, packet, parent)
 
-  -- Fix Engine Vendor: 30 Byte Ascii String Nullable
+  -- Fix Engine Vendor: Freetext
   index, fix_engine_vendor = eurex_t7_eti_fbe_v14_1.fix_engine_vendor.dissect(buffer, index, packet, parent)
 
-  -- Application System Name: 30 Byte Ascii String Nullable
+  -- Application System Name: Freetext
   index, application_system_name = eurex_t7_eti_fbe_v14_1.application_system_name.dissect(buffer, index, packet, parent)
 
-  -- Application System Version: 30 Byte Ascii String Nullable
+  -- Application System Version: Freetext
   index, application_system_version = eurex_t7_eti_fbe_v14_1.application_system_version.dissect(buffer, index, packet, parent)
 
-  -- Application System Vendor: 30 Byte Ascii String Nullable
+  -- Application System Vendor: Freetext
   index, application_system_vendor = eurex_t7_eti_fbe_v14_1.application_system_vendor.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -35604,10 +35604,10 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_user_request.fields = function(buffer, offset, packet, parent, size_of_inquire_user_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35617,7 +35617,7 @@ eurex_t7_eti_fbe_v14_1.inquire_user_request.fields = function(buffer, offset, pa
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Entity Processed: 16 Byte Nullable
+  -- Last Entity Processed: data
   index, last_entity_processed = eurex_t7_eti_fbe_v14_1.last_entity_processed.dissect(buffer, index, packet, parent)
 
   return index
@@ -35667,10 +35667,10 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_session_list_request.fields = function(buffer, offset, packet, parent, size_of_inquire_session_list_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35727,10 +35727,10 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_pre_trade_risk_limits_request.fields = function(buffer, offset, packet, parent, size_of_inquire_pre_trade_risk_limits_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35740,19 +35740,19 @@ eurex_t7_eti_fbe_v14_1.inquire_pre_trade_risk_limits_request.fields = function(b
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Platform: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Risk Limit Platform: int
   index, risk_limit_platform = eurex_t7_eti_fbe_v14_1.risk_limit_platform.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Unit: 5 Byte Ascii String Nullable
+  -- Party Executing Unit: String
   index, party_executing_unit = eurex_t7_eti_fbe_v14_1.party_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Risk Limit Group: 3 Byte Ascii String Nullable
+  -- Risk Limit Group: AlphaNumeric
   index, risk_limit_group = eurex_t7_eti_fbe_v14_1.risk_limit_group.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -35806,10 +35806,10 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_margin_based_risk_limit_request.fields = function(buffer, offset, packet, parent, size_of_inquire_margin_based_risk_limit_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35819,13 +35819,13 @@ eurex_t7_eti_fbe_v14_1.inquire_margin_based_risk_limit_request.fields = function
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Partition Id: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Partition Id: int
   index, partition_id = eurex_t7_eti_fbe_v14_1.partition_id.dissect(buffer, index, packet, parent)
 
-  -- Party Detail Executing Unit: 5 Byte Ascii String Nullable
+  -- Party Detail Executing Unit: AlphaNumeric
   index, party_detail_executing_unit = eurex_t7_eti_fbe_v14_1.party_detail_executing_unit.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -35879,10 +35879,10 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_mm_parameter_request.fields = function(buffer, offset, packet, parent, size_of_inquire_mm_parameter_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35892,10 +35892,10 @@ eurex_t7_eti_fbe_v14_1.inquire_mm_parameter_request.fields = function(buffer, of
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -35945,10 +35945,10 @@ end
 eurex_t7_eti_fbe_v14_1.inquire_enrichment_rule_id_list_request.fields = function(buffer, offset, packet, parent, size_of_inquire_enrichment_rule_id_list_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -35958,7 +35958,7 @@ eurex_t7_eti_fbe_v14_1.inquire_enrichment_rule_id_list_request.fields = function
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Last Entity Processed: 16 Byte Nullable
+  -- Last Entity Processed: data
   index, last_entity_processed = eurex_t7_eti_fbe_v14_1.last_entity_processed.dissect(buffer, index, packet, parent)
 
   return index
@@ -36008,10 +36008,10 @@ end
 eurex_t7_eti_fbe_v14_1.heartbeat.fields = function(buffer, offset, packet, parent, size_of_heartbeat)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -36065,10 +36065,10 @@ end
 eurex_t7_eti_fbe_v14_1.enter_tes_trade_request.fields = function(buffer, offset, packet, parent, size_of_enter_tes_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -36078,97 +36078,97 @@ eurex_t7_eti_fbe_v14_1.enter_tes_trade_request.fields = function(buffer, offset,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eti_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eurex_t7_eti_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Underlying Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Px: PriceType
   index, underlying_px = eurex_t7_eti_fbe_v14_1.underlying_px.dissect(buffer, index, packet, parent)
 
-  -- Related Close Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Close Price: floatDecimal6
   index, related_close_price = eurex_t7_eti_fbe_v14_1.related_close_price.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Quantity: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Trade Quantity: Qty
   index, related_trade_quantity = eurex_t7_eti_fbe_v14_1.related_trade_quantity.dissect(buffer, index, packet, parent)
 
-  -- Underlying Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Underlying Qty: Qty
   index, underlying_qty = eurex_t7_eti_fbe_v14_1.underlying_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Settlement Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Settlement Date: LocalMktDate
   index, underlying_settlement_date = eurex_t7_eti_fbe_v14_1.underlying_settlement_date.dissect(buffer, index, packet, parent)
 
-  -- Underlying Maturity Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Underlying Maturity Date: LocalMktDate
   index, underlying_maturity_date = eurex_t7_eti_fbe_v14_1.underlying_maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Related Trade Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Related Trade Id: int
   index, related_trade_id = eurex_t7_eti_fbe_v14_1.related_trade_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Publish Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trade Publish Indicator: int
   index, trade_publish_indicator = eurex_t7_eti_fbe_v14_1.trade_publish_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Side Allocs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Side Allocs: Counter
   index, no_side_allocs = eurex_t7_eti_fbe_v14_1.no_side_allocs.dissect(buffer, index, packet, parent)
 
-  -- No Events: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Events: Counter
   index, no_events = eurex_t7_eti_fbe_v14_1.no_events.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eti_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- No Instr Attrib: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instr Attrib: Counter
   index, no_instr_attrib = eurex_t7_eti_fbe_v14_1.no_instr_attrib.dissect(buffer, index, packet, parent)
 
-  -- No Underlying Stips: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Underlying Stips: Counter
   index, no_underlying_stips = eurex_t7_eti_fbe_v14_1.no_underlying_stips.dissect(buffer, index, packet, parent)
 
-  -- Party Id Settlement Location: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Party Id Settlement Location: int
   index, party_id_settlement_location = eurex_t7_eti_fbe_v14_1.party_id_settlement_location.dissect(buffer, index, packet, parent)
 
-  -- Hedge Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Hedge Type: int
   index, hedge_type = eurex_t7_eti_fbe_v14_1.hedge_type.dissect(buffer, index, packet, parent)
 
-  -- Swap Clearer: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Swap Clearer: int
   index, swap_clearer = eurex_t7_eti_fbe_v14_1.swap_clearer.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Text: 20 Byte Ascii String Nullable
+  -- Trade Report Text: String
   index, trade_report_text = eurex_t7_eti_fbe_v14_1.trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Id: 12 Byte Ascii String Nullable
+  -- Underlying Security Id: ISIN
   index, underlying_security_id = eurex_t7_eti_fbe_v14_1.underlying_security_id.dissect(buffer, index, packet, parent)
 
-  -- Underlying Security Desc: 30 Byte Ascii String Nullable
+  -- Underlying Security Desc: String
   index, underlying_security_desc = eurex_t7_eti_fbe_v14_1.underlying_security_desc.dissect(buffer, index, packet, parent)
 
-  -- Underlying Currency: 3 Byte Ascii String Nullable
+  -- Underlying Currency: CurrencyType
   index, underlying_currency = eurex_t7_eti_fbe_v14_1.underlying_currency.dissect(buffer, index, packet, parent)
 
-  -- Underlying Issuer: 30 Byte Ascii String Nullable
+  -- Underlying Issuer: String
   index, underlying_issuer = eurex_t7_eti_fbe_v14_1.underlying_issuer.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -36250,16 +36250,16 @@ eurex_t7_eti_fbe_v14_1.side_cross_leg_grp_comp.fields = function(buffer, offset,
     iteration:set_generated()
   end
 
-  -- Leg Input Source: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Leg Input Source: int
   index, leg_input_source = eurex_t7_eti_fbe_v14_1.leg_input_source.dissect(buffer, index, packet, parent)
 
-  -- Leg Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Leg Position Effect: char
   index, leg_position_effect = eurex_t7_eti_fbe_v14_1.leg_position_effect.dissect(buffer, index, packet, parent)
 
-  -- Leg Account: 2 Byte Ascii String Nullable
+  -- Leg Account: String
   index, leg_account = eurex_t7_eti_fbe_v14_1.leg_account.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -36338,94 +36338,94 @@ eurex_t7_eti_fbe_v14_1.cross_request_side_grp_comp.fields = function(buffer, off
     iteration:set_generated()
   end
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Maximum Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Maximum Price: PriceType
   index, maximum_price = eurex_t7_eti_fbe_v14_1.maximum_price.dissect(buffer, index, packet, parent)
 
-  -- Match Inst Cross Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Match Inst Cross Id: int
   index, match_inst_cross_id = eurex_t7_eti_fbe_v14_1.match_inst_cross_id.dissect(buffer, index, packet, parent)
 
-  -- Input Source: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Input Source: int
   index, input_source = eurex_t7_eti_fbe_v14_1.input_source.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Self Match Prevention Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Self Match Prevention Instruction: int
   index, self_match_prevention_instruction = eurex_t7_eti_fbe_v14_1.self_match_prevention_instruction.dissect(buffer, index, packet, parent)
 
-  -- Cross Match Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Cross Match Instruction: int
   index, cross_match_instruction = eurex_t7_eti_fbe_v14_1.cross_match_instruction.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Risk Reduction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Risk Reduction: int
   index, order_attribute_risk_reduction = eurex_t7_eti_fbe_v14_1.order_attribute_risk_reduction.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Side Compliance Text: 20 Byte Ascii String Nullable
+  -- Side Compliance Text: Freetext
   index, side_compliance_text = eurex_t7_eti_fbe_v14_1.side_compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Party End Client Identification: 20 Byte Ascii String Nullable
+  -- Party End Client Identification: String
   index, party_end_client_identification = eurex_t7_eti_fbe_v14_1.party_end_client_identification.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -36475,10 +36475,10 @@ end
 eurex_t7_eti_fbe_v14_1.enter_clip_request.fields = function(buffer, offset, packet, parent, size_of_enter_clip_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -36488,61 +36488,61 @@ eurex_t7_eti_fbe_v14_1.enter_clip_request.fields = function(buffer, offset, pack
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Cross Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cross Id: int
   index, cross_id = eurex_t7_eti_fbe_v14_1.cross_id.dissect(buffer, index, packet, parent)
 
-  -- Cross Request Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cross Request Id: int
   index, cross_request_id = eurex_t7_eti_fbe_v14_1.cross_request_id.dissect(buffer, index, packet, parent)
 
-  -- No Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Sides: Counter
   index, no_sides = eurex_t7_eti_fbe_v14_1.no_sides.dissect(buffer, index, packet, parent)
 
-  -- No Cross Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Cross Legs: Counter
   index, no_cross_legs = eurex_t7_eti_fbe_v14_1.no_cross_legs.dissect(buffer, index, packet, parent)
 
-  -- Cross Request Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Cross Request Type: int
   index, cross_request_type = eurex_t7_eti_fbe_v14_1.cross_request_type.dissect(buffer, index, packet, parent)
 
-  -- Cross Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Cross Type: int
   index, cross_type = eurex_t7_eti_fbe_v14_1.cross_type.dissect(buffer, index, packet, parent)
 
-  -- Cross Prioritization: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Cross Prioritization: int
   index, cross_prioritization = eurex_t7_eti_fbe_v14_1.cross_prioritization.dissect(buffer, index, packet, parent)
 
-  -- Side Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side Disclosure Instruction: int
   index, side_disclosure_instruction = eurex_t7_eti_fbe_v14_1.side_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Price Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Price Disclosure Instruction: int
   index, price_disclosure_instruction = eurex_t7_eti_fbe_v14_1.price_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Order Qty Disclosure Instruction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Qty Disclosure Instruction: int
   index, order_qty_disclosure_instruction = eurex_t7_eti_fbe_v14_1.order_qty_disclosure_instruction.dissect(buffer, index, packet, parent)
 
-  -- Price Validity Check Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Price Validity Check Type: int
   index, price_validity_check_type = eurex_t7_eti_fbe_v14_1.price_validity_check_type.dissect(buffer, index, packet, parent)
 
-  -- Value Check Type Value: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Value Check Type Value: int
   index, value_check_type_value = eurex_t7_eti_fbe_v14_1.value_check_type_value.dissect(buffer, index, packet, parent)
 
-  -- Root Party Contra Firm: 5 Byte Ascii String Nullable
+  -- Root Party Contra Firm: AlphaNumeric
   index, root_party_contra_firm = eurex_t7_eti_fbe_v14_1.root_party_contra_firm.dissect(buffer, index, packet, parent)
 
-  -- Root Party Contra Trader: 6 Byte Ascii String Nullable
+  -- Root Party Contra Trader: AlphaNumeric
   index, root_party_contra_trader = eurex_t7_eti_fbe_v14_1.root_party_contra_trader.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -36606,10 +36606,10 @@ end
 eurex_t7_eti_fbe_v14_1.enter_basket_trade_request.fields = function(buffer, offset, packet, parent, size_of_enter_basket_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -36619,46 +36619,46 @@ eurex_t7_eti_fbe_v14_1.enter_basket_trade_request.fields = function(buffer, offs
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Month Year: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Month Year: LocalMonthYearCod
   index, maturity_month_year = eurex_t7_eti_fbe_v14_1.maturity_month_year.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- No Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Side Alloc: Counter
   index, no_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Basket Trade Report Type: int
   index, basket_trade_report_type = eurex_t7_eti_fbe_v14_1.basket_trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Optional Early Termination Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Optional Early Termination Indicator: int
   index, optional_early_termination_indicator = eurex_t7_eti_fbe_v14_1.optional_early_termination_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Basket Root Party Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Root Party Grps: Counter
   index, no_basket_root_party_grps = eurex_t7_eti_fbe_v14_1.no_basket_root_party_grps.dissect(buffer, index, packet, parent)
 
-  -- No Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instrmt Match Sides: Counter
   index, no_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- Basket Anonymity: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Basket Anonymity: int
   index, basket_anonymity = eurex_t7_eti_fbe_v14_1.basket_anonymity.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -36727,10 +36727,10 @@ end
 eurex_t7_eti_fbe_v14_1.delete_tes_trade_request.fields = function(buffer, offset, packet, parent, size_of_delete_tes_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -36740,28 +36740,28 @@ eurex_t7_eti_fbe_v14_1.delete_tes_trade_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -36815,10 +36815,10 @@ end
 eurex_t7_eti_fbe_v14_1.delete_order_request.fields = function(buffer, offset, packet, parent, size_of_delete_order_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -36828,46 +36828,46 @@ eurex_t7_eti_fbe_v14_1.delete_order_request.fields = function(buffer, offset, pa
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Orig Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Orig Cl Ord Id: int
   index, orig_cl_ord_id = eurex_t7_eti_fbe_v14_1.orig_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Fix Cl Ord Id: 20 Byte Ascii String Nullable
+  -- Fix Cl Ord Id: String
   index, fix_cl_ord_id = eurex_t7_eti_fbe_v14_1.fix_cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -36921,10 +36921,10 @@ end
 eurex_t7_eti_fbe_v14_1.delete_clip_request.fields = function(buffer, offset, packet, parent, size_of_delete_clip_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -36934,34 +36934,34 @@ eurex_t7_eti_fbe_v14_1.delete_clip_request.fields = function(buffer, offset, pac
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Cl Ord Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Cl Ord Id: int
   index, cl_ord_id = eurex_t7_eti_fbe_v14_1.cl_ord_id.dissect(buffer, index, packet, parent)
 
-  -- Order Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Order Id: int
   index, order_id = eurex_t7_eti_fbe_v14_1.order_id.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Cross Request Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Cross Request Id: int
   index, cross_request_id = eurex_t7_eti_fbe_v14_1.cross_request_id.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -37015,10 +37015,10 @@ end
 eurex_t7_eti_fbe_v14_1.delete_basket_trade_request.fields = function(buffer, offset, packet, parent, size_of_delete_basket_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -37028,25 +37028,25 @@ eurex_t7_eti_fbe_v14_1.delete_basket_trade_request.fields = function(buffer, off
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eti_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
@@ -37100,10 +37100,10 @@ end
 eurex_t7_eti_fbe_v14_1.delete_all_quote_request.fields = function(buffer, offset, packet, parent, size_of_delete_all_quote_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -37113,25 +37113,25 @@ eurex_t7_eti_fbe_v14_1.delete_all_quote_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -37185,10 +37185,10 @@ end
 eurex_t7_eti_fbe_v14_1.delete_all_order_request.fields = function(buffer, offset, packet, parent, size_of_delete_all_order_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -37198,37 +37198,37 @@ eurex_t7_eti_fbe_v14_1.delete_all_order_request.fields = function(buffer, offset
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eti_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Session Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Session Id: int
   index, target_party_id_session_id = eurex_t7_eti_fbe_v14_1.target_party_id_session_id.dissect(buffer, index, packet, parent)
 
-  -- Target Party Id Executing Trader: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Target Party Id Executing Trader: int
   index, target_party_id_executing_trader = eurex_t7_eti_fbe_v14_1.target_party_id_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
   return index
@@ -37278,10 +37278,10 @@ end
 eurex_t7_eti_fbe_v14_1.cross_request.fields = function(buffer, offset, packet, parent, size_of_cross_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -37291,16 +37291,16 @@ eurex_t7_eti_fbe_v14_1.cross_request.fields = function(buffer, offset, packet, p
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eti_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Order Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Order Qty: Qty
   index, order_qty = eurex_t7_eti_fbe_v14_1.order_qty.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
   return index
@@ -37348,19 +37348,19 @@ end
 eurex_t7_eti_fbe_v14_1.new_basket_data_grp_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Month Year: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Month Year: LocalMonthYearCod
   index, maturity_month_year = eurex_t7_eti_fbe_v14_1.maturity_month_year.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Basket Trade Report Type: int
   index, basket_trade_report_type = eurex_t7_eti_fbe_v14_1.basket_trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
@@ -37410,25 +37410,25 @@ end
 eurex_t7_eti_fbe_v14_1.old_basket_data_grp_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Month Year: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Month Year: LocalMonthYearCod
   index, maturity_month_year = eurex_t7_eti_fbe_v14_1.maturity_month_year.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Basket Trade Report Type: int
   index, basket_trade_report_type = eurex_t7_eti_fbe_v14_1.basket_trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -37478,10 +37478,10 @@ end
 eurex_t7_eti_fbe_v14_1.basket_roll_request.fields = function(buffer, offset, packet, parent, size_of_basket_roll_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -37491,37 +37491,37 @@ eurex_t7_eti_fbe_v14_1.basket_roll_request.fields = function(buffer, offset, pac
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- No Old Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Old Basket Side Alloc: Counter
   index, no_old_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_old_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- No New Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No New Basket Side Alloc: Counter
   index, no_new_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_new_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- No Basket Root Party Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Root Party Grps: Counter
   index, no_basket_root_party_grps = eurex_t7_eti_fbe_v14_1.no_basket_root_party_grps.dissect(buffer, index, packet, parent)
 
-  -- No Old Basket Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Old Basket Instrmt Match Sides: Counter
   index, no_old_basket_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_old_basket_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- No New Basket Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No New Basket Instrmt Match Sides: Counter
   index, no_new_basket_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_new_basket_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2v2: 2 Byte
+  -- Pad2v2: String
   if show.padding then
     index, pad2v2 = eurex_t7_eti_fbe_v14_1.pad2v2.dissect(buffer, index, packet, parent)
   else
@@ -37606,10 +37606,10 @@ end
 eurex_t7_eti_fbe_v14_1.approve_tes_trade_request.fields = function(buffer, offset, packet, parent, size_of_approve_tes_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -37619,109 +37619,109 @@ eurex_t7_eti_fbe_v14_1.approve_tes_trade_request.fields = function(buffer, offse
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Alloc Id: int
   index, alloc_id = eurex_t7_eti_fbe_v14_1.alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Risk Reduction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Risk Reduction: int
   index, order_attribute_risk_reduction = eurex_t7_eti_fbe_v14_1.order_attribute_risk_reduction.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Party End Client Identification: 20 Byte Ascii String Nullable
+  -- Party End Client Identification: String
   index, party_end_client_identification = eurex_t7_eti_fbe_v14_1.party_end_client_identification.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -37775,10 +37775,10 @@ end
 eurex_t7_eti_fbe_v14_1.approve_reverse_tes_trade_request.fields = function(buffer, offset, packet, parent, size_of_approve_reverse_tes_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -37788,28 +37788,28 @@ eurex_t7_eti_fbe_v14_1.approve_reverse_tes_trade_request.fields = function(buffe
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Alloc Id: int
   index, alloc_id = eurex_t7_eti_fbe_v14_1.alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Tes Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Tes Exec Id: int
   index, tes_exec_id = eurex_t7_eti_fbe_v14_1.tes_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Related Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Related Market Segment Id: int
   index, related_market_segment_id = eurex_t7_eti_fbe_v14_1.related_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -37891,91 +37891,91 @@ eurex_t7_eti_fbe_v14_1.basket_side_alloc_ext_grp_comp.fields = function(buffer, 
     iteration:set_generated()
   end
 
-  -- Alloc Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Alloc Qty: Qty
   index, alloc_qty = eurex_t7_eti_fbe_v14_1.alloc_qty.dissect(buffer, index, packet, parent)
 
-  -- Party Id Client Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Client Id: int
   index, party_id_client_id = eurex_t7_eti_fbe_v14_1.party_id_client_id.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Party Id Investment Decision Maker: int
   index, party_id_investment_decision_maker = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Executing Trader: int
   index, executing_trader = eurex_t7_eti_fbe_v14_1.executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Package Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Package Id: int
   index, package_id = eurex_t7_eti_fbe_v14_1.package_id.dissect(buffer, index, packet, parent)
 
-  -- Side Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Side Market Segment Id: int
   index, side_market_segment_id = eurex_t7_eti_fbe_v14_1.side_market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Alloc Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Alloc Id: int
   index, alloc_id = eurex_t7_eti_fbe_v14_1.alloc_id.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eti_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Position Effect: 1 Byte Ascii String Enum with 2 values
+  -- Position Effect: char
   index, position_effect = eurex_t7_eti_fbe_v14_1.position_effect.dissect(buffer, index, packet, parent)
 
-  -- Trading Capacity: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trading Capacity: int
   index, trading_capacity = eurex_t7_eti_fbe_v14_1.trading_capacity.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Liquidity Provision: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Liquidity Provision: int
   index, order_attribute_liquidity_provision = eurex_t7_eti_fbe_v14_1.order_attribute_liquidity_provision.dissect(buffer, index, packet, parent)
 
-  -- Executing Trader Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Executing Trader Qualifier: int
   index, executing_trader_qualifier = eurex_t7_eti_fbe_v14_1.executing_trader_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Party Id Investment Decision Maker Qualifier: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Party Id Investment Decision Maker Qualifier: int
   index, party_id_investment_decision_maker_qualifier = eurex_t7_eti_fbe_v14_1.party_id_investment_decision_maker_qualifier.dissect(buffer, index, packet, parent)
 
-  -- Order Attribute Risk Reduction: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Attribute Risk Reduction: int
   index, order_attribute_risk_reduction = eurex_t7_eti_fbe_v14_1.order_attribute_risk_reduction.dissect(buffer, index, packet, parent)
 
-  -- Order Origination: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Order Origination: int
   index, order_origination = eurex_t7_eti_fbe_v14_1.order_origination.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Firm: 5 Byte Ascii String Nullable
+  -- Party Executing Firm: AlphaNumeric
   index, party_executing_firm = eurex_t7_eti_fbe_v14_1.party_executing_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Executing Trader: 6 Byte Ascii String Nullable
+  -- Party Executing Trader: AlphaNumeric
   index, party_executing_trader = eurex_t7_eti_fbe_v14_1.party_executing_trader.dissect(buffer, index, packet, parent)
 
-  -- Account: 2 Byte Ascii String Nullable
+  -- Account: String
   index, account = eurex_t7_eti_fbe_v14_1.account.dissect(buffer, index, packet, parent)
 
-  -- Free Text 1: 12 Byte Ascii String Nullable
+  -- Free Text 1: Freetext
   index, free_text_1 = eurex_t7_eti_fbe_v14_1.free_text_1.dissect(buffer, index, packet, parent)
 
-  -- Free Text 2: 12 Byte Ascii String Nullable
+  -- Free Text 2: Freetext
   index, free_text_2 = eurex_t7_eti_fbe_v14_1.free_text_2.dissect(buffer, index, packet, parent)
 
-  -- Free Text 3: 12 Byte Ascii String Nullable
+  -- Free Text 3: Freetext
   index, free_text_3 = eurex_t7_eti_fbe_v14_1.free_text_3.dissect(buffer, index, packet, parent)
 
-  -- Party Id Take Up Trading Firm: 5 Byte Ascii String Nullable
+  -- Party Id Take Up Trading Firm: AlphaNumeric
   index, party_id_take_up_trading_firm = eurex_t7_eti_fbe_v14_1.party_id_take_up_trading_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Order Origination Firm: 7 Byte Ascii String Nullable
+  -- Party Id Order Origination Firm: AlphaNumeric
   index, party_id_order_origination_firm = eurex_t7_eti_fbe_v14_1.party_id_order_origination_firm.dissect(buffer, index, packet, parent)
 
-  -- Party Id Beneficiary: 9 Byte Ascii String Nullable
+  -- Party Id Beneficiary: AlphaNumeric
   index, party_id_beneficiary = eurex_t7_eti_fbe_v14_1.party_id_beneficiary.dissect(buffer, index, packet, parent)
 
-  -- Party Id Position Account: 32 Byte Ascii String Nullable
+  -- Party Id Position Account: String
   index, party_id_position_account = eurex_t7_eti_fbe_v14_1.party_id_position_account.dissect(buffer, index, packet, parent)
 
-  -- Party Id Location Id: 2 Byte Ascii String Nullable
+  -- Party Id Location Id: String
   index, party_id_location_id = eurex_t7_eti_fbe_v14_1.party_id_location_id.dissect(buffer, index, packet, parent)
 
-  -- Cust Order Handling Inst: 1 Byte Ascii String Enum with 6 values
+  -- Cust Order Handling Inst: Freetext
   index, cust_order_handling_inst = eurex_t7_eti_fbe_v14_1.cust_order_handling_inst.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eti_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -38025,10 +38025,10 @@ end
 eurex_t7_eti_fbe_v14_1.approve_basket_trade_request.fields = function(buffer, offset, packet, parent, size_of_approve_basket_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -38038,37 +38038,37 @@ eurex_t7_eti_fbe_v14_1.approve_basket_trade_request.fields = function(buffer, of
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Root Party Sub Id Type: 2 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Root Party Sub Id Type: int
   index, root_party_sub_id_type = eurex_t7_eti_fbe_v14_1.root_party_sub_id_type.dissect(buffer, index, packet, parent)
 
-  -- No Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Side Alloc: Counter
   index, no_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Side Trade Report Id: 20 Byte Ascii String Nullable
+  -- Basket Side Trade Report Id: String
   index, basket_side_trade_report_id = eurex_t7_eti_fbe_v14_1.basket_side_trade_report_id.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eurex_t7_eti_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -38127,10 +38127,10 @@ end
 eurex_t7_eti_fbe_v14_1.amend_basket_trade_request.fields = function(buffer, offset, packet, parent, size_of_amend_basket_trade_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -38140,43 +38140,43 @@ eurex_t7_eti_fbe_v14_1.amend_basket_trade_request.fields = function(buffer, offs
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Basket Trd Match Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Trd Match Id: int
   index, basket_trd_match_id = eurex_t7_eti_fbe_v14_1.basket_trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Basket Exec Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Exec Id: int
   index, basket_exec_id = eurex_t7_eti_fbe_v14_1.basket_exec_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Month Year: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Month Year: LocalMonthYearCod
   index, maturity_month_year = eurex_t7_eti_fbe_v14_1.maturity_month_year.dissect(buffer, index, packet, parent)
 
-  -- Basket Profile Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Basket Profile Id: int
   index, basket_profile_id = eurex_t7_eti_fbe_v14_1.basket_profile_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 11 values
+  -- Trd Type: int
   index, trd_type = eurex_t7_eti_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- No Basket Side Alloc: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Side Alloc: Counter
   index, no_basket_side_alloc = eurex_t7_eti_fbe_v14_1.no_basket_side_alloc.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 10 values
+  -- Trade Report Type: int
   index, trade_report_type = eurex_t7_eti_fbe_v14_1.trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Basket Trade Report Type: int
   index, basket_trade_report_type = eurex_t7_eti_fbe_v14_1.basket_trade_report_type.dissect(buffer, index, packet, parent)
 
-  -- No Basket Root Party Grps: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Basket Root Party Grps: Counter
   index, no_basket_root_party_grps = eurex_t7_eti_fbe_v14_1.no_basket_root_party_grps.dissect(buffer, index, packet, parent)
 
-  -- No Instrmt Match Sides: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Instrmt Match Sides: Counter
   index, no_instrmt_match_sides = eurex_t7_eti_fbe_v14_1.no_instrmt_match_sides.dissect(buffer, index, packet, parent)
 
-  -- Basket Trade Report Text: 20 Byte Ascii String Nullable
+  -- Basket Trade Report Text: String
   index, basket_trade_report_text = eurex_t7_eti_fbe_v14_1.basket_trade_report_text.dissect(buffer, index, packet, parent)
 
-  -- Trade Report Id: 20 Byte Ascii String Nullable
+  -- Trade Report Id: String
   index, trade_report_id = eurex_t7_eti_fbe_v14_1.trade_report_id.dissect(buffer, index, packet, parent)
 
   -- Repeating: Basket Root Party Grp Comp
@@ -38241,10 +38241,10 @@ end
 eurex_t7_eti_fbe_v14_1.add_scaled_simple_instrument_request.fields = function(buffer, offset, packet, parent, size_of_add_scaled_simple_instrument_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -38254,25 +38254,25 @@ eurex_t7_eti_fbe_v14_1.add_scaled_simple_instrument_request.fields = function(bu
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Related Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Security Id: int
   index, related_security_id = eurex_t7_eti_fbe_v14_1.related_security_id.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Quantity Scaling Factor: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Quantity Scaling Factor: int
   index, quantity_scaling_factor = eurex_t7_eti_fbe_v14_1.quantity_scaling_factor.dissect(buffer, index, packet, parent)
 
-  -- Multileg Model: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multileg Model: int
   index, multileg_model = eurex_t7_eti_fbe_v14_1.multileg_model.dissect(buffer, index, packet, parent)
 
-  -- Display Name Alias: 190 Byte Ascii String Nullable
+  -- Display Name Alias: String
   index, display_name_alias = eurex_t7_eti_fbe_v14_1.display_name_alias.dissect(buffer, index, packet, parent)
 
-  -- Period Alias: 45 Byte Ascii String Nullable
+  -- Period Alias: String
   index, period_alias = eurex_t7_eti_fbe_v14_1.period_alias.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eti_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -38326,10 +38326,10 @@ end
 eurex_t7_eti_fbe_v14_1.add_flexible_instrument_request.fields = function(buffer, offset, packet, parent, size_of_add_flexible_instrument_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -38339,34 +38339,34 @@ eurex_t7_eti_fbe_v14_1.add_flexible_instrument_request.fields = function(buffer,
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Strike Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Strike Price: PriceType
   index, strike_price = eurex_t7_eti_fbe_v14_1.strike_price.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Maturity Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Date: LocalMktDate
   index, maturity_date = eurex_t7_eti_fbe_v14_1.maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Contract Date: LocalMktDate
   index, contract_date = eurex_t7_eti_fbe_v14_1.contract_date.dissect(buffer, index, packet, parent)
 
-  -- Settl Method: 1 Byte Ascii String Enum with 2 values
+  -- Settl Method: char
   index, settl_method = eurex_t7_eti_fbe_v14_1.settl_method.dissect(buffer, index, packet, parent)
 
-  -- Opt Attribute: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Opt Attribute: int
   index, opt_attribute = eurex_t7_eti_fbe_v14_1.opt_attribute.dissect(buffer, index, packet, parent)
 
-  -- Put Or Call: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Put Or Call: int
   index, put_or_call = eurex_t7_eti_fbe_v14_1.put_or_call.dissect(buffer, index, packet, parent)
 
-  -- Exercise Style: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Exercise Style: int
   index, exercise_style = eurex_t7_eti_fbe_v14_1.exercise_style.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eti_fbe_v14_1.pad4.dissect(buffer, index, packet, parent)
   else
@@ -38420,10 +38420,10 @@ end
 eurex_t7_eti_fbe_v14_1.add_complex_instrument_request.fields = function(buffer, offset, packet, parent, size_of_add_complex_instrument_request)
   local index = offset
 
-  -- Network Msg Id: 8 Byte Ascii String Nullable
+  -- Network Msg Id: String
   index, network_msg_id = eurex_t7_eti_fbe_v14_1.network_msg_id.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eti_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -38433,40 +38433,40 @@ eurex_t7_eti_fbe_v14_1.add_complex_instrument_request.fields = function(buffer, 
   -- Request Header Comp: Struct of 2 fields
   index, request_header_comp = eurex_t7_eti_fbe_v14_1.request_header_comp.dissect(buffer, index, packet, parent)
 
-  -- Related Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Px: PriceType
   index, related_px = eurex_t7_eti_fbe_v14_1.related_px.dissect(buffer, index, packet, parent)
 
-  -- Market Segment Id: 4 Byte Signed Fixed Width Integer Nullable
+  -- Market Segment Id: int
   index, market_segment_id = eurex_t7_eti_fbe_v14_1.market_segment_id.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eurex_t7_eti_fbe_v14_1.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Quantity Scaling Factor: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Quantity Scaling Factor: int
   index, quantity_scaling_factor = eurex_t7_eti_fbe_v14_1.quantity_scaling_factor.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eti_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- No Leg Onbooks: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Leg Onbooks: Counter
   index, no_leg_onbooks = eurex_t7_eti_fbe_v14_1.no_leg_onbooks.dissect(buffer, index, packet, parent)
 
-  -- Multileg Model: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multileg Model: int
   index, multileg_model = eurex_t7_eti_fbe_v14_1.multileg_model.dissect(buffer, index, packet, parent)
 
-  -- Enable Custom Commodity Strip: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Enable Custom Commodity Strip: int
   index, enable_custom_commodity_strip = eurex_t7_eti_fbe_v14_1.enable_custom_commodity_strip.dissect(buffer, index, packet, parent)
 
-  -- Compliance Text: 20 Byte Ascii String Nullable
+  -- Compliance Text: Freetext
   index, compliance_text = eurex_t7_eti_fbe_v14_1.compliance_text.dissect(buffer, index, packet, parent)
 
-  -- Display Name Alias: 190 Byte Ascii String Nullable
+  -- Display Name Alias: String
   index, display_name_alias = eurex_t7_eti_fbe_v14_1.display_name_alias.dissect(buffer, index, packet, parent)
 
-  -- Period Alias: 45 Byte Ascii String Nullable
+  -- Period Alias: String
   index, period_alias = eurex_t7_eti_fbe_v14_1.period_alias.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eti_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else

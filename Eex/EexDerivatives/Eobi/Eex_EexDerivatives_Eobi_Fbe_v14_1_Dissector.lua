@@ -4555,16 +4555,16 @@ eex_eexderivatives_eobi_fbe_v14_1.md_trade_entry_grp_comp.fields = function(buff
     unused:set_generated()
   end
 
-  -- Md Entry Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Md Entry Px: PriceType
   index, md_entry_px = eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.dissect(buffer, index, packet, parent)
 
-  -- Md Entry Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Md Entry Size: QuantityType
   index, md_entry_size = eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.dissect(buffer, index, packet, parent)
 
-  -- Md Entry Type: 1 Byte Unsigned Fixed Width Integer Enum with 14 values
+  -- Md Entry Type: int
   index, md_entry_type = eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eex_eexderivatives_eobi_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -4617,31 +4617,31 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trade_reversal.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Execution Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Execution Time: UTCTimestamp
   index, trd_reg_ts_execution_time = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Trade Condition: 2 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Trade Condition: int
   index, trade_condition = eex_eexderivatives_eobi_fbe_v14_1.trade_condition.dissect(buffer, index, packet, parent)
 
-  -- Md Origin Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Md Origin Type: int
   index, md_origin_type = eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.dissect(buffer, index, packet, parent)
 
-  -- No Md Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Md Entries: Counter
   index, no_md_entries = eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.dissect(buffer, index, packet, parent)
 
   -- Array Of: Md Trade Entry Grp Comp
@@ -4696,41 +4696,41 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trade_report.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Match Type: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Match Type: int
   index, match_type = eex_eexderivatives_eobi_fbe_v14_1.match_type.dissect(buffer, index, packet, parent)
 
-  -- Match Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Match Sub Type: int
   index, match_sub_type = eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Algorithmic Trade Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Algorithmic Trade Indicator: int
   index, algorithmic_trade_indicator = eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eex_eexderivatives_eobi_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad1.size
   end
 
-  -- Trade Condition: 2 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Trade Condition: int
   index, trade_condition = eex_eexderivatives_eobi_fbe_v14_1.trade_condition.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eex_eexderivatives_eobi_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -4785,25 +4785,25 @@ eex_eexderivatives_eobi_fbe_v14_1.top_of_book.fields = function(buffer, offset, 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eex_eexderivatives_eobi_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eex_eexderivatives_eobi_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Bid Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Size: QuantityType
   index, bid_size = eex_eexderivatives_eobi_fbe_v14_1.bid_size.dissect(buffer, index, packet, parent)
 
-  -- Offer Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Size: QuantityType
   index, offer_size = eex_eexderivatives_eobi_fbe_v14_1.offer_size.dissect(buffer, index, packet, parent)
 
-  -- Number Of Buy Orders: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Number Of Buy Orders: int
   index, number_of_buy_orders = eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.dissect(buffer, index, packet, parent)
 
-  -- Number Of Sell Orders: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Number Of Sell Orders: int
   index, number_of_sell_orders = eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.dissect(buffer, index, packet, parent)
 
   -- Pad4: 4 Byte
@@ -4864,50 +4864,50 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.tes_trade_report.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 12 values
+  -- Trd Type: int
   index, trd_type = eex_eexderivatives_eobi_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Condition: 2 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Trade Condition: int
   index, trade_condition = eex_eexderivatives_eobi_fbe_v14_1.trade_condition.dissect(buffer, index, packet, parent)
 
-  -- Multi Leg Reporting Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Multi Leg Reporting Type: int
   index, multi_leg_reporting_type = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.dissect(buffer, index, packet, parent)
 
-  -- Multi Leg Price Model: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multi Leg Price Model: int
   index, multi_leg_price_model = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eex_eexderivatives_eobi_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad6.size
   end
 
-  -- Non Disclosed Trade Volume: 8 Byte Signed Fixed Width Integer Nullable
+  -- Non Disclosed Trade Volume: QuantityType
   index, non_disclosed_trade_volume = eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.dissect(buffer, index, packet, parent)
 
-  -- Trans Bkd Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trans Bkd Time: UTCTimestamp
   index, trans_bkd_time = eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time.dissect(buffer, index, packet, parent)
 
-  -- Number Of Buy Sides: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Number Of Buy Sides: int
   index, number_of_buy_sides = eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.dissect(buffer, index, packet, parent)
 
-  -- Number Of Sell Sides: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Number Of Sell Sides: int
   index, number_of_sell_sides = eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.dissect(buffer, index, packet, parent)
 
   -- Pad4: 4 Byte
@@ -4960,29 +4960,29 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.order_details_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Display Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Display Qty: QuantityType
   index, display_qty = eex_eexderivatives_eobi_fbe_v14_1.display_qty.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eex_eexderivatives_eobi_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Ord Type: int
   index, ord_type = eex_eexderivatives_eobi_fbe_v14_1.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Hhi Indicator: 1 Byte Signed Fixed Width Integer Enum with 2 values
+  -- Hhi Indicator: int
   index, hhi_indicator = eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eex_eexderivatives_eobi_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad5.size
   end
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eex_eexderivatives_eobi_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
   return index
@@ -5066,16 +5066,16 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.quote_request.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eex_eexderivatives_eobi_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eex_eexderivatives_eobi_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -5129,28 +5129,28 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.product_summary.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Last Msg Seq Num Processed: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Msg Seq Num Processed: int
   index, last_msg_seq_num_processed = eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Id: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trading Session Id: int
   index, trading_session_id = eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trad Ses Status: int
   index, trad_ses_status = eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.dissect(buffer, index, packet, parent)
 
-  -- Market Condition: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Market Condition: int
   index, market_condition = eex_eexderivatives_eobi_fbe_v14_1.market_condition.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Tes Trad Ses Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Tes Trad Ses Status: int
   index, tes_trad_ses_status = eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eex_eexderivatives_eobi_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -5201,25 +5201,25 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.product_state_change.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trading Session Id: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trading Session Id: int
   index, trading_session_id = eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Enum with 7 values
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trad Ses Status: int
   index, trad_ses_status = eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.dissect(buffer, index, packet, parent)
 
-  -- Market Condition: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Market Condition: int
   index, market_condition = eex_eexderivatives_eobi_fbe_v14_1.market_condition.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Tes Trad Ses Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Tes Trad Ses Status: int
   index, tes_trad_ses_status = eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eex_eexderivatives_eobi_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -5275,34 +5275,34 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.partial_order_execution.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eex_eexderivatives_eobi_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Ord Type: int
   index, ord_type = eex_eexderivatives_eobi_fbe_v14_1.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Algorithmic Trade Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Algorithmic Trade Indicator: int
   index, algorithmic_trade_indicator = eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.dissect(buffer, index, packet, parent)
 
-  -- Hhi Indicator: 1 Byte Signed Fixed Width Integer Enum with 2 values
+  -- Hhi Indicator: int
   index, hhi_indicator = eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eex_eexderivatives_eobi_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
   return index
@@ -5346,16 +5346,16 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.order_modify_same_prio.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eex_eexderivatives_eobi_fbe_v14_1.request_time.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Prev Display Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Prev Display Qty: QuantityType
   index, prev_display_qty = eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Order Details Comp: Struct of 7 fields
@@ -5405,28 +5405,28 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.order_modify.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eex_eexderivatives_eobi_fbe_v14_1.request_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Prev Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Prev Time Priority: UTCTimestamp
   index, trd_reg_ts_prev_time_priority = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Prev Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Prev Price: PriceType
   index, prev_price = eex_eexderivatives_eobi_fbe_v14_1.prev_price.dissect(buffer, index, packet, parent)
 
-  -- Prev Display Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Prev Display Qty: QuantityType
   index, prev_display_qty = eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Order Details Comp: Struct of 7 fields
   index, order_details_comp = eex_eexderivatives_eobi_fbe_v14_1.order_details_comp.dissect(buffer, index, packet, parent)
 
-  -- Prev Price Hhi Indicator: 1 Byte Signed Fixed Width Integer Enum with 2 values
+  -- Prev Price Hhi Indicator: int
   index, prev_price_hhi_indicator = eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eex_eexderivatives_eobi_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -5471,7 +5471,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.order_mass_delete.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
@@ -5517,13 +5517,13 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.order_delete.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eex_eexderivatives_eobi_fbe_v14_1.request_time.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Order Details Comp: Struct of 7 fields
@@ -5568,10 +5568,10 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.order_add.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eex_eexderivatives_eobi_fbe_v14_1.request_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Order Details Comp: Struct of 7 fields
@@ -5635,34 +5635,34 @@ eex_eexderivatives_eobi_fbe_v14_1.sec_mass_stat_grp_comp.fields = function(buffe
     unused:set_generated()
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- High Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- High Px: PriceType
   index, high_px = eex_eexderivatives_eobi_fbe_v14_1.high_px.dissect(buffer, index, packet, parent)
 
-  -- Low Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Low Px: PriceType
   index, low_px = eex_eexderivatives_eobi_fbe_v14_1.low_px.dissect(buffer, index, packet, parent)
 
-  -- Security Status: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Security Status: int
   index, security_status = eex_eexderivatives_eobi_fbe_v14_1.security_status.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Status: 1 Byte Unsigned Fixed Width Integer Enum with 26 values
+  -- Security Trading Status: int
   index, security_trading_status = eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.dissect(buffer, index, packet, parent)
 
-  -- Market Condition: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Market Condition: int
   index, market_condition = eex_eexderivatives_eobi_fbe_v14_1.market_condition.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Event: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Security Trading Event: int
   index, security_trading_event = eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.dissect(buffer, index, packet, parent)
 
-  -- Sold Out Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Sold Out Indicator: int
   index, sold_out_indicator = eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.dissect(buffer, index, packet, parent)
 
-  -- Tes Security Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Tes Security Status: int
   index, tes_security_status = eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eex_eexderivatives_eobi_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
@@ -5718,40 +5718,40 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.mass_instrument_state_change.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Instrument Scope Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Instrument Scope Product Complex: int
   index, instrument_scope_product_complex = eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.dissect(buffer, index, packet, parent)
 
-  -- Security Mass Status: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Security Mass Status: int
   index, security_mass_status = eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.dissect(buffer, index, packet, parent)
 
-  -- Security Mass Trading Status: 1 Byte Unsigned Fixed Width Integer Enum with 26 values
+  -- Security Mass Trading Status: int
   index, security_mass_trading_status = eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.dissect(buffer, index, packet, parent)
 
-  -- Mass Market Condition: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Mass Market Condition: int
   index, mass_market_condition = eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Security Mass Trading Event: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Security Mass Trading Event: int
   index, security_mass_trading_event = eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.dissect(buffer, index, packet, parent)
 
-  -- Mass Sold Out Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Mass Sold Out Indicator: int
   index, mass_sold_out_indicator = eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.dissect(buffer, index, packet, parent)
 
-  -- Tes Security Mass Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Tes Security Mass Status: int
   index, tes_security_mass_status = eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = eex_eexderivatives_eobi_fbe_v14_1.last_fragment.dissect(buffer, index, packet, parent)
 
-  -- No Related Sym: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Related Sym: Counter
   index, no_related_sym = eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eex_eexderivatives_eobi_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -5820,31 +5820,31 @@ eex_eexderivatives_eobi_fbe_v14_1.md_instrument_entry_grp_comp.fields = function
     unused:set_generated()
   end
 
-  -- Md Entry Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Md Entry Px: PriceType
   index, md_entry_px = eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.dissect(buffer, index, packet, parent)
 
-  -- Md Entry Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Md Entry Size: QuantityType
   index, md_entry_size = eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.dissect(buffer, index, packet, parent)
 
-  -- Md Origin Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Md Origin Type: int
   index, md_origin_type = eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.dissect(buffer, index, packet, parent)
 
-  -- Md Entry Type: 1 Byte Unsigned Fixed Width Integer Enum with 14 values
+  -- Md Entry Type: int
   index, md_entry_type = eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.dissect(buffer, index, packet, parent)
 
-  -- Trade Condition: 2 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Trade Condition: int
   index, trade_condition = eex_eexderivatives_eobi_fbe_v14_1.trade_condition.dissect(buffer, index, packet, parent)
 
-  -- Trd Type: 2 Byte Unsigned Fixed Width Integer Enum with 12 values
+  -- Trd Type: int
   index, trd_type = eex_eexderivatives_eobi_fbe_v14_1.trd_type.dissect(buffer, index, packet, parent)
 
-  -- Multi Leg Reporting Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Multi Leg Reporting Type: int
   index, multi_leg_reporting_type = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.dissect(buffer, index, packet, parent)
 
-  -- Multi Leg Price Model: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Multi Leg Price Model: int
   index, multi_leg_price_model = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.dissect(buffer, index, packet, parent)
 
-  -- Non Disclosed Trade Volume: 8 Byte Signed Fixed Width Integer Nullable
+  -- Non Disclosed Trade Volume: QuantityType
   index, non_disclosed_trade_volume = eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.dissect(buffer, index, packet, parent)
 
   return index
@@ -5900,52 +5900,52 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.instrument_summary.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Update Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Update Time: UTCTimestamp
   index, last_update_time = eex_eexderivatives_eobi_fbe_v14_1.last_update_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Execution Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Execution Time: UTCTimestamp
   index, trd_reg_ts_execution_time = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time.dissect(buffer, index, packet, parent)
 
-  -- Tot No Orders: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Tot No Orders: Counter
   index, tot_no_orders = eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.dissect(buffer, index, packet, parent)
 
-  -- Security Status: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Security Status: int
   index, security_status = eex_eexderivatives_eobi_fbe_v14_1.security_status.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Status: 1 Byte Unsigned Fixed Width Integer Enum with 26 values
+  -- Security Trading Status: int
   index, security_trading_status = eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.dissect(buffer, index, packet, parent)
 
-  -- Market Condition: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Market Condition: int
   index, market_condition = eex_eexderivatives_eobi_fbe_v14_1.market_condition.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Event: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Security Trading Event: int
   index, security_trading_event = eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.dissect(buffer, index, packet, parent)
 
-  -- Sold Out Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Sold Out Indicator: int
   index, sold_out_indicator = eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.dissect(buffer, index, packet, parent)
 
-  -- High Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- High Px: PriceType
   index, high_px = eex_eexderivatives_eobi_fbe_v14_1.high_px.dissect(buffer, index, packet, parent)
 
-  -- Low Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Low Px: PriceType
   index, low_px = eex_eexderivatives_eobi_fbe_v14_1.low_px.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eex_eexderivatives_eobi_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- No Md Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Md Entries: Counter
   index, no_md_entries = eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.dissect(buffer, index, packet, parent)
 
-  -- Tes Security Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Tes Security Status: int
   index, tes_security_status = eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eex_eexderivatives_eobi_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -6006,47 +6006,47 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.instrument_state_change.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Security Status: 1 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Security Status: int
   index, security_status = eex_eexderivatives_eobi_fbe_v14_1.security_status.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Status: 1 Byte Unsigned Fixed Width Integer Enum with 26 values
+  -- Security Trading Status: int
   index, security_trading_status = eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.dissect(buffer, index, packet, parent)
 
-  -- Market Condition: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Market Condition: int
   index, market_condition = eex_eexderivatives_eobi_fbe_v14_1.market_condition.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Event: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Security Trading Event: int
   index, security_trading_event = eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.dissect(buffer, index, packet, parent)
 
-  -- Sold Out Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Sold Out Indicator: int
   index, sold_out_indicator = eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eex_eexderivatives_eobi_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad2.size
   end
 
-  -- High Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- High Px: PriceType
   index, high_px = eex_eexderivatives_eobi_fbe_v14_1.high_px.dissect(buffer, index, packet, parent)
 
-  -- Low Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Low Px: PriceType
   index, low_px = eex_eexderivatives_eobi_fbe_v14_1.low_px.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Tes Security Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Tes Security Status: int
   index, tes_security_status = eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eex_eexderivatives_eobi_fbe_v14_1.pad7.dissect(buffer, index, packet, parent)
   else
@@ -6091,7 +6091,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.heartbeat.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Last Msg Seq Num Processed: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Msg Seq Num Processed: int
   index, last_msg_seq_num_processed = eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.dissect(buffer, index, packet, parent)
 
   -- Pad4: 4 Byte
@@ -6147,34 +6147,34 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.full_order_execution.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eex_eexderivatives_eobi_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Ord Type: int
   index, ord_type = eex_eexderivatives_eobi_fbe_v14_1.ord_type.dissect(buffer, index, packet, parent)
 
-  -- Algorithmic Trade Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Algorithmic Trade Indicator: int
   index, algorithmic_trade_indicator = eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.dissect(buffer, index, packet, parent)
 
-  -- Hhi Indicator: 1 Byte Signed Fixed Width Integer Enum with 2 values
+  -- Hhi Indicator: int
   index, hhi_indicator = eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eex_eexderivatives_eobi_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
   return index
@@ -6216,13 +6216,13 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.remaining_order_details_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Prev Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Prev Time Priority: UTCTimestamp
   index, trd_reg_ts_prev_time_priority = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Display Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Display Qty: QuantityType
   index, display_qty = eex_eexderivatives_eobi_fbe_v14_1.display_qty.dissect(buffer, index, packet, parent)
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eex_eexderivatives_eobi_fbe_v14_1.price.dissect(buffer, index, packet, parent)
 
   return index
@@ -6275,54 +6275,54 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.execution_summary.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eex_eexderivatives_eobi_fbe_v14_1.request_time.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eex_eexderivatives_eobi_fbe_v14_1.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Aggressor Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Aggressor Side: int
   index, aggressor_side = eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eex_eexderivatives_eobi_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad1.size
   end
 
-  -- Trade Condition: 2 Byte Unsigned Fixed Width Integer Enum with 9 values
+  -- Trade Condition: int
   index, trade_condition = eex_eexderivatives_eobi_fbe_v14_1.trade_condition.dissect(buffer, index, packet, parent)
 
-  -- Trading Hhi Indicator: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- Trading Hhi Indicator: int
   index, trading_hhi_indicator = eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eex_eexderivatives_eobi_fbe_v14_1.pad3.dissect(buffer, index, packet, parent)
   else
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad3.size
   end
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
   -- Remaining Order Details Comp: Struct of 3 fields
   index, remaining_order_details_comp = eex_eexderivatives_eobi_fbe_v14_1.remaining_order_details_comp.dissect(buffer, index, packet, parent)
 
-  -- Resting Hidden Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Resting Hidden Qty: QuantityType
   index, resting_hidden_qty = eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.dissect(buffer, index, packet, parent)
 
-  -- Resting Cxl Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Resting Cxl Qty: QuantityType
   index, resting_cxl_qty = eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.dissect(buffer, index, packet, parent)
 
-  -- Aggressor Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Aggressor Time: UTCTimestamp
   index, aggressor_time = eex_eexderivatives_eobi_fbe_v14_1.aggressor_time.dissect(buffer, index, packet, parent)
 
   return index
@@ -6369,25 +6369,25 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.cross_request.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eex_eexderivatives_eobi_fbe_v14_1.side.dissect(buffer, index, packet, parent)
 
-  -- Cross Request Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Cross Request Type: int
   index, cross_request_type = eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.dissect(buffer, index, packet, parent)
 
-  -- Input Source: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Input Source: int
   index, input_source = eex_eexderivatives_eobi_fbe_v14_1.input_source.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eex_eexderivatives_eobi_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -6444,25 +6444,25 @@ eex_eexderivatives_eobi_fbe_v14_1.auction_clearing_price.fields = function(buffe
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: QuantityType
   index, last_qty = eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Imbalance Qty: 8 Byte Signed Fixed Width Integer Nullable
+  -- Imbalance Qty: QuantityType
   index, imbalance_qty = eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Status: 1 Byte Unsigned Fixed Width Integer Enum with 26 values
+  -- Security Trading Status: int
   index, security_trading_status = eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.dissect(buffer, index, packet, parent)
 
-  -- Potential Security Trading Event: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Potential Security Trading Event: int
   index, potential_security_trading_event = eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eex_eexderivatives_eobi_fbe_v14_1.pad6.dissect(buffer, index, packet, parent)
   else
@@ -6518,31 +6518,31 @@ eex_eexderivatives_eobi_fbe_v14_1.auction_bbo.fields = function(buffer, offset, 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eex_eexderivatives_eobi_fbe_v14_1.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eex_eexderivatives_eobi_fbe_v14_1.offer_px.dissect(buffer, index, packet, parent)
 
-  -- Bid Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Size: QuantityType
   index, bid_size = eex_eexderivatives_eobi_fbe_v14_1.bid_size.dissect(buffer, index, packet, parent)
 
-  -- Offer Size: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Size: QuantityType
   index, offer_size = eex_eexderivatives_eobi_fbe_v14_1.offer_size.dissect(buffer, index, packet, parent)
 
-  -- Potential Security Trading Event: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Potential Security Trading Event: int
   index, potential_security_trading_event = eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.dissect(buffer, index, packet, parent)
 
-  -- Bid Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Bid Ord Type: int
   index, bid_ord_type = eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.dissect(buffer, index, packet, parent)
 
-  -- Offer Ord Type: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Offer Ord Type: int
   index, offer_ord_type = eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.dissect(buffer, index, packet, parent)
 
-  -- Pad5: 5 Byte
+  -- Pad5: String
   if show.padding then
     index, pad5 = eex_eexderivatives_eobi_fbe_v14_1.pad5.dissect(buffer, index, packet, parent)
   else
@@ -6586,7 +6586,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.related_instrument_grp_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Related Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Security Id: int
   index, related_security_id = eex_eexderivatives_eobi_fbe_v14_1.related_security_id.dissect(buffer, index, packet, parent)
 
   return index
@@ -6633,26 +6633,26 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.add_scaled_simple_instrument.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Desc: 40 Byte Ascii String Nullable
+  -- Security Desc: String
   index, security_desc = eex_eexderivatives_eobi_fbe_v14_1.security_desc.dissect(buffer, index, packet, parent)
 
-  -- Security Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Security Type: int
   index, security_type = eex_eexderivatives_eobi_fbe_v14_1.security_type.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eex_eexderivatives_eobi_fbe_v14_1.pad1.dissect(buffer, index, packet, parent)
   else
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad1.size
   end
 
-  -- Quantity Scaling Factor: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Quantity Scaling Factor: int
   index, quantity_scaling_factor = eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.dissect(buffer, index, packet, parent)
 
   -- Pad4: 4 Byte
@@ -6714,40 +6714,40 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.add_flexible_instrument.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Desc: 40 Byte Ascii String Nullable
+  -- Security Desc: String
   index, security_desc = eex_eexderivatives_eobi_fbe_v14_1.security_desc.dissect(buffer, index, packet, parent)
 
-  -- Security Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Security Type: int
   index, security_type = eex_eexderivatives_eobi_fbe_v14_1.security_type.dissect(buffer, index, packet, parent)
 
-  -- Put Or Call: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Put Or Call: int
   index, put_or_call = eex_eexderivatives_eobi_fbe_v14_1.put_or_call.dissect(buffer, index, packet, parent)
 
-  -- Exercise Style: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Exercise Style: int
   index, exercise_style = eex_eexderivatives_eobi_fbe_v14_1.exercise_style.dissect(buffer, index, packet, parent)
 
-  -- Settl Method: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Settl Method: int
   index, settl_method = eex_eexderivatives_eobi_fbe_v14_1.settl_method.dissect(buffer, index, packet, parent)
 
-  -- Maturity Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Maturity Date: int
   index, maturity_date = eex_eexderivatives_eobi_fbe_v14_1.maturity_date.dissect(buffer, index, packet, parent)
 
-  -- Strike Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Strike Price: PriceType
   index, strike_price = eex_eexderivatives_eobi_fbe_v14_1.strike_price.dissect(buffer, index, packet, parent)
 
-  -- Opt Attribute: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Opt Attribute: int
   index, opt_attribute = eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.dissect(buffer, index, packet, parent)
 
-  -- Contract Date: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Contract Date: int
   index, contract_date = eex_eexderivatives_eobi_fbe_v14_1.contract_date.dissect(buffer, index, packet, parent)
 
-  -- Security Reference Data Supplement: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Security Reference Data Supplement: int
   index, security_reference_data_supplement = eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.dissect(buffer, index, packet, parent)
 
   -- Pad4: 4 Byte
@@ -6815,7 +6815,7 @@ eex_eexderivatives_eobi_fbe_v14_1.instrmt_leg_grp_comp.fields = function(buffer,
     unused:set_generated()
   end
 
-  -- Leg Symbol: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Symbol: int
   index, leg_symbol = eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.dissect(buffer, index, packet, parent)
 
   -- Pad4: 4 Byte
@@ -6825,28 +6825,28 @@ eex_eexderivatives_eobi_fbe_v14_1.instrmt_leg_grp_comp.fields = function(buffer,
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad4.size
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Price: PriceType
   index, leg_price = eex_eexderivatives_eobi_fbe_v14_1.leg_price.dissect(buffer, index, packet, parent)
 
-  -- Leg Ratio Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Ratio Qty: int
   index, leg_ratio_qty = eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.dissect(buffer, index, packet, parent)
 
-  -- Leg Security Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Security Type: int
   index, leg_security_type = eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.dissect(buffer, index, packet, parent)
 
-  -- Leg Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Side: int
   index, leg_side = eex_eexderivatives_eobi_fbe_v14_1.leg_side.dissect(buffer, index, packet, parent)
 
-  -- Related Price Type: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Related Price Type: int
   index, related_price_type = eex_eexderivatives_eobi_fbe_v14_1.related_price_type.dissect(buffer, index, packet, parent)
 
-  -- Trading Style: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trading Style: int
   index, trading_style = eex_eexderivatives_eobi_fbe_v14_1.trading_style.dissect(buffer, index, packet, parent)
 
-  -- Related Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Related Price: PriceType
   index, related_price = eex_eexderivatives_eobi_fbe_v14_1.related_price.dissect(buffer, index, packet, parent)
 
   return index
@@ -6897,41 +6897,41 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.add_complex_instrument.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Desc: 40 Byte Ascii String Nullable
+  -- Security Desc: String
   index, security_desc = eex_eexderivatives_eobi_fbe_v14_1.security_desc.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 15 values
+  -- Product Complex: int
   index, product_complex = eex_eexderivatives_eobi_fbe_v14_1.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Implied Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Implied Market Indicator: int
   index, implied_market_indicator = eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Quantity Scaling Factor: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Quantity Scaling Factor: int
   index, quantity_scaling_factor = eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.dissect(buffer, index, packet, parent)
 
-  -- Leg Ratio Multiplier: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Leg Ratio Multiplier: int
   index, leg_ratio_multiplier = eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eex_eexderivatives_eobi_fbe_v14_1.no_legs.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eex_eexderivatives_eobi_fbe_v14_1.pad2.dissect(buffer, index, packet, parent)
   else
     index = index + eex_eexderivatives_eobi_fbe_v14_1.pad2.size
   end
 
-  -- Last Fragment: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Last Fragment: int
   index, last_fragment = eex_eexderivatives_eobi_fbe_v14_1.last_fragment.dissect(buffer, index, packet, parent)
 
   -- Array Of: Instrmt Leg Grp Comp

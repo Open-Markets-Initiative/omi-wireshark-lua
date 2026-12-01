@@ -2227,16 +2227,16 @@ eurex_t7_eobi_fbe_v2_5.md_trade_entry_grp_comp.fields = function(buffer, offset,
     unused:set_generated()
   end
 
-  -- Md Entry Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Md Entry Px: PriceType
   index, md_entry_px = eurex_t7_eobi_fbe_v2_5.md_entry_px.dissect(buffer, index, packet, parent)
 
-  -- Md Entry Size: 4 Byte Signed Fixed Width Integer Nullable
+  -- Md Entry Size: int
   index, md_entry_size = eurex_t7_eobi_fbe_v2_5.md_entry_size.dissect(buffer, index, packet, parent)
 
-  -- Md Entry Type: 1 Byte Unsigned Fixed Width Integer Enum with 12 values
+  -- Md Entry Type: int
   index, md_entry_type = eurex_t7_eobi_fbe_v2_5.md_entry_type.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eobi_fbe_v2_5.pad3.dissect(buffer, index, packet, parent)
   else
@@ -2288,28 +2288,28 @@ end
 eurex_t7_eobi_fbe_v2_5.trade_reversal.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eurex_t7_eobi_fbe_v2_5.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eurex_t7_eobi_fbe_v2_5.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: int
   index, last_qty = eurex_t7_eobi_fbe_v2_5.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eobi_fbe_v2_5.last_px.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Execution Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Execution Time: UTCTimestamp
   index, trd_reg_ts_execution_time = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_execution_time.dissect(buffer, index, packet, parent)
 
-  -- No Md Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Md Entries: Counter
   index, no_md_entries = eurex_t7_eobi_fbe_v2_5.no_md_entries.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eobi_fbe_v2_5.pad7.dissect(buffer, index, packet, parent)
   else
@@ -2365,28 +2365,28 @@ end
 eurex_t7_eobi_fbe_v2_5.trade_report.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eurex_t7_eobi_fbe_v2_5.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eurex_t7_eobi_fbe_v2_5.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: int
   index, last_qty = eurex_t7_eobi_fbe_v2_5.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eobi_fbe_v2_5.last_px.dissect(buffer, index, packet, parent)
 
-  -- Match Type: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Match Type: int
   index, match_type = eurex_t7_eobi_fbe_v2_5.match_type.dissect(buffer, index, packet, parent)
 
-  -- Match Sub Type: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Match Sub Type: int
   index, match_sub_type = eurex_t7_eobi_fbe_v2_5.match_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Pad6: 6 Byte
+  -- Pad6: String
   if show.padding then
     index, pad6 = eurex_t7_eobi_fbe_v2_5.pad6.dissect(buffer, index, packet, parent)
   else
@@ -2436,13 +2436,13 @@ eurex_t7_eobi_fbe_v2_5.top_of_book.fields = function(buffer, offset, packet, par
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eurex_t7_eobi_fbe_v2_5.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eobi_fbe_v2_5.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eobi_fbe_v2_5.offer_px.dissect(buffer, index, packet, parent)
 
   return index
@@ -2486,23 +2486,23 @@ end
 eurex_t7_eobi_fbe_v2_5.order_details_comp.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Display Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Display Qty: int
   index, display_qty = eurex_t7_eobi_fbe_v2_5.display_qty.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eobi_fbe_v2_5.side.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eobi_fbe_v2_5.pad3.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eobi_fbe_v2_5.pad3.size
   end
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eobi_fbe_v2_5.price.dissect(buffer, index, packet, parent)
 
   return index
@@ -2586,16 +2586,16 @@ end
 eurex_t7_eobi_fbe_v2_5.quote_request.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: int
   index, last_qty = eurex_t7_eobi_fbe_v2_5.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eobi_fbe_v2_5.side.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eobi_fbe_v2_5.pad3.dissect(buffer, index, packet, parent)
   else
@@ -2646,19 +2646,19 @@ end
 eurex_t7_eobi_fbe_v2_5.product_summary.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Last Msg Seq Num Processed: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Msg Seq Num Processed: int
   index, last_msg_seq_num_processed = eurex_t7_eobi_fbe_v2_5.last_msg_seq_num_processed.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Id: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trading Session Id: int
   index, trading_session_id = eurex_t7_eobi_fbe_v2_5.trading_session_id.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = eurex_t7_eobi_fbe_v2_5.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trad Ses Status: int
   index, trad_ses_status = eurex_t7_eobi_fbe_v2_5.trad_ses_status.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eurex_t7_eobi_fbe_v2_5.fast_market_indicator.dissect(buffer, index, packet, parent)
 
   return index
@@ -2703,19 +2703,19 @@ end
 eurex_t7_eobi_fbe_v2_5.product_state_change.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trading Session Id: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Trading Session Id: int
   index, trading_session_id = eurex_t7_eobi_fbe_v2_5.trading_session_id.dissect(buffer, index, packet, parent)
 
-  -- Trading Session Sub Id: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Trading Session Sub Id: int
   index, trading_session_sub_id = eurex_t7_eobi_fbe_v2_5.trading_session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Trad Ses Status: 1 Byte Unsigned Fixed Width Integer Enum with 4 values
+  -- Trad Ses Status: int
   index, trad_ses_status = eurex_t7_eobi_fbe_v2_5.trad_ses_status.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eurex_t7_eobi_fbe_v2_5.fast_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eobi_fbe_v2_5.pad4.dissect(buffer, index, packet, parent)
   else
@@ -2769,32 +2769,32 @@ end
 eurex_t7_eobi_fbe_v2_5.partial_order_execution.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eobi_fbe_v2_5.side.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eobi_fbe_v2_5.pad7.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eobi_fbe_v2_5.pad7.size
   end
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eobi_fbe_v2_5.price.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eurex_t7_eobi_fbe_v2_5.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: int
   index, last_qty = eurex_t7_eobi_fbe_v2_5.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eobi_fbe_v2_5.last_px.dissect(buffer, index, packet, parent)
 
   return index
@@ -2839,23 +2839,23 @@ end
 eurex_t7_eobi_fbe_v2_5.order_modify_same_prio.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Time In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time In: UTCTimestamp
   index, trd_reg_ts_time_in = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_time_in.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eurex_t7_eobi_fbe_v2_5.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Prev Display Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Prev Display Qty: int
   index, prev_display_qty = eurex_t7_eobi_fbe_v2_5.prev_display_qty.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eobi_fbe_v2_5.pad4.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eobi_fbe_v2_5.pad4.size
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
   -- Order Details Comp: Struct of 5 fields
@@ -2904,26 +2904,26 @@ end
 eurex_t7_eobi_fbe_v2_5.order_modify.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Time In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time In: UTCTimestamp
   index, trd_reg_ts_time_in = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_time_in.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Prev Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Prev Time Priority: UTCTimestamp
   index, trd_reg_ts_prev_time_priority = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_prev_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Prev Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Prev Price: PriceType
   index, prev_price = eurex_t7_eobi_fbe_v2_5.prev_price.dissect(buffer, index, packet, parent)
 
-  -- Prev Display Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Prev Display Qty: int
   index, prev_display_qty = eurex_t7_eobi_fbe_v2_5.prev_display_qty.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eobi_fbe_v2_5.pad4.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eobi_fbe_v2_5.pad4.size
   end
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
   -- Order Details Comp: Struct of 5 fields
@@ -2967,7 +2967,7 @@ end
 eurex_t7_eobi_fbe_v2_5.order_mass_delete.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
@@ -3013,13 +3013,13 @@ end
 eurex_t7_eobi_fbe_v2_5.order_delete.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Time In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time In: UTCTimestamp
   index, trd_reg_ts_time_in = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_time_in.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eurex_t7_eobi_fbe_v2_5.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
   -- Order Details Comp: Struct of 5 fields
@@ -3064,10 +3064,10 @@ end
 eurex_t7_eobi_fbe_v2_5.order_add.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Trd Reg Ts Time In: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time In: UTCTimestamp
   index, trd_reg_ts_time_in = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_time_in.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
   -- Order Details Comp: Struct of 5 fields
@@ -3125,16 +3125,16 @@ eurex_t7_eobi_fbe_v2_5.md_instrument_entry_grp_comp.fields = function(buffer, of
     unused:set_generated()
   end
 
-  -- Md Entry Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Md Entry Px: PriceType
   index, md_entry_px = eurex_t7_eobi_fbe_v2_5.md_entry_px.dissect(buffer, index, packet, parent)
 
-  -- Md Entry Size: 4 Byte Signed Fixed Width Integer Nullable
+  -- Md Entry Size: int
   index, md_entry_size = eurex_t7_eobi_fbe_v2_5.md_entry_size.dissect(buffer, index, packet, parent)
 
-  -- Md Entry Type: 1 Byte Unsigned Fixed Width Integer Enum with 12 values
+  -- Md Entry Type: int
   index, md_entry_type = eurex_t7_eobi_fbe_v2_5.md_entry_type.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eobi_fbe_v2_5.pad3.dissect(buffer, index, packet, parent)
   else
@@ -3187,31 +3187,31 @@ end
 eurex_t7_eobi_fbe_v2_5.instrument_summary.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Update Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Update Time: UTCTimestamp
   index, last_update_time = eurex_t7_eobi_fbe_v2_5.last_update_time.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Execution Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Execution Time: UTCTimestamp
   index, trd_reg_ts_execution_time = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_execution_time.dissect(buffer, index, packet, parent)
 
-  -- Tot No Orders: 2 Byte Unsigned Fixed Width Integer Nullable
+  -- Tot No Orders: Counter
   index, tot_no_orders = eurex_t7_eobi_fbe_v2_5.tot_no_orders.dissect(buffer, index, packet, parent)
 
-  -- Security Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Security Status: int
   index, security_status = eurex_t7_eobi_fbe_v2_5.security_status.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Status: 1 Byte Unsigned Fixed Width Integer Enum with 13 values
+  -- Security Trading Status: int
   index, security_trading_status = eurex_t7_eobi_fbe_v2_5.security_trading_status.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eurex_t7_eobi_fbe_v2_5.fast_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Md Entries: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Md Entries: Counter
   index, no_md_entries = eurex_t7_eobi_fbe_v2_5.no_md_entries.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eobi_fbe_v2_5.pad2.dissect(buffer, index, packet, parent)
   else
@@ -3265,16 +3265,16 @@ end
 eurex_t7_eobi_fbe_v2_5.instrument_state_change.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Security Status: 1 Byte Unsigned Fixed Width Integer Enum with 5 values
+  -- Security Status: int
   index, security_status = eurex_t7_eobi_fbe_v2_5.security_status.dissect(buffer, index, packet, parent)
 
-  -- Security Trading Status: 1 Byte Unsigned Fixed Width Integer Enum with 13 values
+  -- Security Trading Status: int
   index, security_trading_status = eurex_t7_eobi_fbe_v2_5.security_trading_status.dissect(buffer, index, packet, parent)
 
-  -- Fast Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Fast Market Indicator: int
   index, fast_market_indicator = eurex_t7_eobi_fbe_v2_5.fast_market_indicator.dissect(buffer, index, packet, parent)
 
   -- Pad5: 5 Byte
@@ -3325,10 +3325,10 @@ end
 eurex_t7_eobi_fbe_v2_5.heartbeat.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Last Msg Seq Num Processed: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Last Msg Seq Num Processed: int
   index, last_msg_seq_num_processed = eurex_t7_eobi_fbe_v2_5.last_msg_seq_num_processed.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eobi_fbe_v2_5.pad4.dissect(buffer, index, packet, parent)
   else
@@ -3379,32 +3379,32 @@ end
 eurex_t7_eobi_fbe_v2_5.full_order_execution.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Side: int
   index, side = eurex_t7_eobi_fbe_v2_5.side.dissect(buffer, index, packet, parent)
 
-  -- Pad7: 7 Byte
+  -- Pad7: String
   if show.padding then
     index, pad7 = eurex_t7_eobi_fbe_v2_5.pad7.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eobi_fbe_v2_5.pad7.size
   end
 
-  -- Price: 8 Byte Signed Fixed Width Integer Nullable
+  -- Price: PriceType
   index, price = eurex_t7_eobi_fbe_v2_5.price.dissect(buffer, index, packet, parent)
 
-  -- Trd Reg Ts Time Priority: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Reg Ts Time Priority: UTCTimestamp
   index, trd_reg_ts_time_priority = eurex_t7_eobi_fbe_v2_5.trd_reg_ts_time_priority.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Trd Match Id: 4 Byte Unsigned Fixed Width Integer Nullable
+  -- Trd Match Id: int
   index, trd_match_id = eurex_t7_eobi_fbe_v2_5.trd_match_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: int
   index, last_qty = eurex_t7_eobi_fbe_v2_5.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eobi_fbe_v2_5.last_px.dissect(buffer, index, packet, parent)
 
   return index
@@ -3454,41 +3454,41 @@ end
 eurex_t7_eobi_fbe_v2_5.execution_summary.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Aggressor Timestamp: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Aggressor Timestamp: UTCTimestamp
   index, aggressor_timestamp = eurex_t7_eobi_fbe_v2_5.aggressor_timestamp.dissect(buffer, index, packet, parent)
 
-  -- Request Time: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Request Time: UTCTimestamp
   index, request_time = eurex_t7_eobi_fbe_v2_5.request_time.dissect(buffer, index, packet, parent)
 
-  -- Exec Id: 8 Byte Unsigned Fixed Width Integer Nullable
+  -- Exec Id: UTCTimestamp
   index, exec_id = eurex_t7_eobi_fbe_v2_5.exec_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: int
   index, last_qty = eurex_t7_eobi_fbe_v2_5.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Aggressor Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Aggressor Side: int
   index, aggressor_side = eurex_t7_eobi_fbe_v2_5.aggressor_side.dissect(buffer, index, packet, parent)
 
-  -- Trade Condition: 1 Byte Unsigned Fixed Width Integer Enum with 2 values
+  -- Trade Condition: int
   index, trade_condition = eurex_t7_eobi_fbe_v2_5.trade_condition.dissect(buffer, index, packet, parent)
 
-  -- Pad2: 2 Byte
+  -- Pad2: String
   if show.padding then
     index, pad2 = eurex_t7_eobi_fbe_v2_5.pad2.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eobi_fbe_v2_5.pad2.size
   end
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eobi_fbe_v2_5.last_px.dissect(buffer, index, packet, parent)
 
-  -- Resting Hidden Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Resting Hidden Qty: int
   index, resting_hidden_qty = eurex_t7_eobi_fbe_v2_5.resting_hidden_qty.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eobi_fbe_v2_5.pad4.dissect(buffer, index, packet, parent)
   else
@@ -3535,13 +3535,13 @@ end
 eurex_t7_eobi_fbe_v2_5.cross_request.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Last Qty: int
   index, last_qty = eurex_t7_eobi_fbe_v2_5.last_qty.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eobi_fbe_v2_5.pad4.dissect(buffer, index, packet, parent)
   else
@@ -3593,10 +3593,10 @@ eurex_t7_eobi_fbe_v2_5.auction_clearing_price.fields = function(buffer, offset, 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eurex_t7_eobi_fbe_v2_5.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Last Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Last Px: PriceType
   index, last_px = eurex_t7_eobi_fbe_v2_5.last_px.dissect(buffer, index, packet, parent)
 
   return index
@@ -3642,13 +3642,13 @@ eurex_t7_eobi_fbe_v2_5.auction_bbo.fields = function(buffer, offset, packet, par
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eurex_t7_eobi_fbe_v2_5.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
-  -- Bid Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Bid Px: PriceType
   index, bid_px = eurex_t7_eobi_fbe_v2_5.bid_px.dissect(buffer, index, packet, parent)
 
-  -- Offer Px: 8 Byte Signed Fixed Width Integer Nullable
+  -- Offer Px: PriceType
   index, offer_px = eurex_t7_eobi_fbe_v2_5.offer_px.dissect(buffer, index, packet, parent)
 
   return index
@@ -3705,26 +3705,26 @@ eurex_t7_eobi_fbe_v2_5.instrmt_leg_grp_comp.fields = function(buffer, offset, pa
     unused:set_generated()
   end
 
-  -- Leg Symbol: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Symbol: int
   index, leg_symbol = eurex_t7_eobi_fbe_v2_5.leg_symbol.dissect(buffer, index, packet, parent)
 
-  -- Pad4: 4 Byte
+  -- Pad4: String
   if show.padding then
     index, pad4 = eurex_t7_eobi_fbe_v2_5.pad4.dissect(buffer, index, packet, parent)
   else
     index = index + eurex_t7_eobi_fbe_v2_5.pad4.size
   end
 
-  -- Leg Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Leg Security Id: int
   index, leg_security_id = eurex_t7_eobi_fbe_v2_5.leg_security_id.dissect(buffer, index, packet, parent)
 
-  -- Leg Ratio Qty: 4 Byte Signed Fixed Width Integer Nullable
+  -- Leg Ratio Qty: int
   index, leg_ratio_qty = eurex_t7_eobi_fbe_v2_5.leg_ratio_qty.dissect(buffer, index, packet, parent)
 
-  -- Leg Side: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Leg Side: int
   index, leg_side = eurex_t7_eobi_fbe_v2_5.leg_side.dissect(buffer, index, packet, parent)
 
-  -- Pad3: 3 Byte
+  -- Pad3: String
   if show.padding then
     index, pad3 = eurex_t7_eobi_fbe_v2_5.pad3.dissect(buffer, index, packet, parent)
   else
@@ -3775,25 +3775,25 @@ end
 eurex_t7_eobi_fbe_v2_5.add_complex_instrument.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Security Id: 8 Byte Signed Fixed Width Integer Nullable
+  -- Security Id: int
   index, security_id = eurex_t7_eobi_fbe_v2_5.security_id.dissect(buffer, index, packet, parent)
 
   -- Transact Time: 8 Byte Unsigned Fixed Width Integer Nullable
   index, transact_time = eurex_t7_eobi_fbe_v2_5.transact_time.dissect(buffer, index, packet, parent)
 
-  -- Security Sub Type: 4 Byte Signed Fixed Width Integer Nullable
+  -- Security Sub Type: int
   index, security_sub_type = eurex_t7_eobi_fbe_v2_5.security_sub_type.dissect(buffer, index, packet, parent)
 
-  -- Product Complex: 1 Byte Unsigned Fixed Width Integer Enum with 6 values
+  -- Product Complex: int
   index, product_complex = eurex_t7_eobi_fbe_v2_5.product_complex.dissect(buffer, index, packet, parent)
 
-  -- Implied Market Indicator: 1 Byte Unsigned Fixed Width Integer Enum with 3 values
+  -- Implied Market Indicator: int
   index, implied_market_indicator = eurex_t7_eobi_fbe_v2_5.implied_market_indicator.dissect(buffer, index, packet, parent)
 
-  -- No Legs: 1 Byte Unsigned Fixed Width Integer Nullable
+  -- No Legs: Counter
   index, no_legs = eurex_t7_eobi_fbe_v2_5.no_legs.dissect(buffer, index, packet, parent)
 
-  -- Pad1: 1 Byte
+  -- Pad1: String
   if show.padding then
     index, pad1 = eurex_t7_eobi_fbe_v2_5.pad1.dissect(buffer, index, packet, parent)
   else

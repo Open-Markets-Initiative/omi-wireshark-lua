@@ -3091,8 +3091,17 @@ coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.size =
   coinbase_deribit_marketdataapi_sbe_v0_1.day_of_month.size
 
 -- Display: Logical Expiry
-coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.display = function(packet, parent, length)
-  return ""
+coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.display = function(packet, parent, year, month, day, week)
+  if year == 0 then
+    return "No Value"
+  end
+
+  local text = string.format("%04d", year)
+  if month ~= 0 then text = text..string.format("-%02d", month) end
+  if day ~= 0 then text = text..string.format("-%02d", day) end
+  if week ~= 0 then text = text.." week "..week end
+
+  return text
 end
 
 -- Dissect Fields: Logical Expiry
@@ -3111,7 +3120,7 @@ coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.fields = function(buffer,
   -- Day Of Month: int16
   index, day_of_month = coinbase_deribit_marketdataapi_sbe_v0_1.day_of_month.dissect(buffer, index, packet, parent)
 
-  return index
+  return index, year, month, day_of_month, week_of_month
 end
 
 -- Dissect: Logical Expiry
@@ -3119,10 +3128,10 @@ coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.dissect = function(buffer
   if show.structs then
     -- Optionally add element to protocol tree
     parent = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v0_1.fields.logical_expiry, buffer(offset, 0))
-    local index = coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.fields(buffer, offset, packet, parent)
+    local index, year, month, day, week = coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.fields(buffer, offset, packet, parent)
     local length = index - offset
     parent:set_len(length)
-    local display = coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.display(packet, parent, length)
+    local display = coinbase_deribit_marketdataapi_sbe_v0_1.logical_expiry.display(packet, parent, year, month, day, week)
     parent:append_text(display)
 
     return index, parent
