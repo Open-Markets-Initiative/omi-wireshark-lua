@@ -512,6 +512,11 @@ asx_asxderivatives_ntp_itch_v1_05.buyer_participant_id.display = function(value)
     return "Buyer Participant Id: Anonymous (<whitespace>)"
   end
 
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Buyer Participant Id: No Value"
+  end
+
   return "Buyer Participant Id: Unknown("..value..")"
 end
 
@@ -521,6 +526,11 @@ asx_asxderivatives_ntp_itch_v1_05.buyer_participant_id.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_ntp_itch_v1_05.buyer_participant_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 and range:raw() ~= "\32\32\32" then
+    display = "Buyer Participant Id: No Value"
+  end
 
   parent:add(omi_asx_asxderivatives_ntp_itch_v1_05.fields.buyer_participant_id, range, value, display)
 
@@ -636,6 +646,11 @@ asx_asxderivatives_ntp_itch_v1_05.counter_party_id.display = function(value)
     return "Counter Party Id: Anonymous (<whitespace>)"
   end
 
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Counter Party Id: No Value"
+  end
+
   return "Counter Party Id: Unknown("..value..")"
 end
 
@@ -645,6 +660,11 @@ asx_asxderivatives_ntp_itch_v1_05.counter_party_id.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_ntp_itch_v1_05.counter_party_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 and range:raw() ~= "\32\32\32" then
+    display = "Counter Party Id: No Value"
+  end
 
   parent:add(omi_asx_asxderivatives_ntp_itch_v1_05.fields.counter_party_id, range, value, display)
 
@@ -1631,6 +1651,11 @@ asx_asxderivatives_ntp_itch_v1_05.participant_id_buyer.display = function(value)
     return "Participant Id Buyer: Anonymous (<whitespace>)"
   end
 
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id Buyer: No Value"
+  end
+
   return "Participant Id Buyer: Unknown("..value..")"
 end
 
@@ -1640,6 +1665,11 @@ asx_asxderivatives_ntp_itch_v1_05.participant_id_buyer.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_ntp_itch_v1_05.participant_id_buyer.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 and range:raw() ~= "\32\32\32" then
+    display = "Participant Id Buyer: No Value"
+  end
 
   parent:add(omi_asx_asxderivatives_ntp_itch_v1_05.fields.participant_id_buyer, range, value, display)
 
@@ -1658,6 +1688,11 @@ asx_asxderivatives_ntp_itch_v1_05.participant_id_seller.display = function(value
     return "Participant Id Seller: Anonymous (<whitespace>)"
   end
 
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id Seller: No Value"
+  end
+
   return "Participant Id Seller: Unknown("..value..")"
 end
 
@@ -1667,6 +1702,11 @@ asx_asxderivatives_ntp_itch_v1_05.participant_id_seller.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_ntp_itch_v1_05.participant_id_seller.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 and range:raw() ~= "\32\32\32" then
+    display = "Participant Id Seller: No Value"
+  end
 
   parent:add(omi_asx_asxderivatives_ntp_itch_v1_05.fields.participant_id_seller, range, value, display)
 
@@ -2074,6 +2114,11 @@ asx_asxderivatives_ntp_itch_v1_05.seller_participant_id.display = function(value
     return "Seller Participant Id: Anonymous (<whitespace>)"
   end
 
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Seller Participant Id: No Value"
+  end
+
   return "Seller Participant Id: Unknown("..value..")"
 end
 
@@ -2083,6 +2128,11 @@ asx_asxderivatives_ntp_itch_v1_05.seller_participant_id.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxderivatives_ntp_itch_v1_05.seller_participant_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 and range:raw() ~= "\32\32\32" then
+    display = "Seller Participant Id: No Value"
+  end
 
   parent:add(omi_asx_asxderivatives_ntp_itch_v1_05.fields.seller_participant_id, range, value, display)
 
@@ -2287,8 +2337,21 @@ end
 asx_asxderivatives_ntp_itch_v1_05.side_leg.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_ntp_itch_v1_05.side_leg.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_ISO_8859_1)
+  end
+
   local display = asx_asxderivatives_ntp_itch_v1_05.side_leg.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 and range:raw() ~= "\32" then
+    display = "Side Leg: No Value"
+  end
 
   parent:add(omi_asx_asxderivatives_ntp_itch_v1_05.fields.side_leg, range, value, display)
 

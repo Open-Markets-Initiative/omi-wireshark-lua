@@ -326,6 +326,13 @@ nasdaq_iseoptions_spreadorders_itch_v2_1.accepted_sequence_number.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_iseoptions_spreadorders_itch_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_iseoptions_spreadorders_itch_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -513,6 +520,11 @@ nasdaq_iseoptions_spreadorders_itch_v2_1.cmta.size = 6
 
 -- Display: Cmta
 nasdaq_iseoptions_spreadorders_itch_v2_1.cmta.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Cmta: No Value"
+  end
+
   return "Cmta: "..value
 end
 
@@ -522,6 +534,11 @@ nasdaq_iseoptions_spreadorders_itch_v2_1.cmta.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_spreadorders_itch_v2_1.cmta.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Cmta: No Value"
+  end
 
   parent:add(omi_nasdaq_iseoptions_spreadorders_itch_v2_1.fields.cmta, range, value, display)
 
@@ -793,6 +810,11 @@ nasdaq_iseoptions_spreadorders_itch_v2_1.giveup.size = 6
 
 -- Display: Giveup
 nasdaq_iseoptions_spreadorders_itch_v2_1.giveup.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Giveup: No Value"
+  end
+
   return "Giveup: "..value
 end
 
@@ -802,6 +824,11 @@ nasdaq_iseoptions_spreadorders_itch_v2_1.giveup.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_spreadorders_itch_v2_1.giveup.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Giveup: No Value"
+  end
 
   parent:add(omi_nasdaq_iseoptions_spreadorders_itch_v2_1.fields.giveup, range, value, display)
 
@@ -1183,6 +1210,11 @@ nasdaq_iseoptions_spreadorders_itch_v2_1.owner_id.size = 6
 
 -- Display: Owner Id
 nasdaq_iseoptions_spreadorders_itch_v2_1.owner_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Owner Id: No Value"
+  end
+
   return "Owner Id: "..value
 end
 
@@ -1192,6 +1224,11 @@ nasdaq_iseoptions_spreadorders_itch_v2_1.owner_id.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_iseoptions_spreadorders_itch_v2_1.owner_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Owner Id: No Value"
+  end
 
   parent:add(omi_nasdaq_iseoptions_spreadorders_itch_v2_1.fields.owner_id, range, value, display)
 
@@ -1317,6 +1354,13 @@ nasdaq_iseoptions_spreadorders_itch_v2_1.requested_sequence_number.dissect = fun
   local length = nasdaq_iseoptions_spreadorders_itch_v2_1.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_iseoptions_spreadorders_itch_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

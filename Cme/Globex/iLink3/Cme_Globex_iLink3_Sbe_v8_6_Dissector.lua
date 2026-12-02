@@ -1050,6 +1050,11 @@ cme_globex_ilink3_sbe_v8_6.cmta_giveup_cd.dissect = function(buffer, offset, pac
 
   local display = cme_globex_ilink3_sbe_v8_6.cmta_giveup_cd.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cmta Giveup Cd: No Value"
+  end
+
   parent:add(omi_cme_globex_ilink3_sbe_v8_6.fields.cmta_giveup_cd, range, value, display)
 
   return offset + length, value
@@ -1327,6 +1332,11 @@ cme_globex_ilink3_sbe_v8_6.cust_order_handling_inst.dissect = function(buffer, o
 
   local display = cme_globex_ilink3_sbe_v8_6.cust_order_handling_inst.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cust Order Handling Inst: No Value"
+  end
+
   parent:add(omi_cme_globex_ilink3_sbe_v8_6.fields.cust_order_handling_inst, range, value, display)
 
   return offset + length, value
@@ -1584,6 +1594,11 @@ cme_globex_ilink3_sbe_v8_6.dk_reason.dissect = function(buffer, offset, packet, 
   end
 
   local display = cme_globex_ilink3_sbe_v8_6.dk_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Dk Reason: No Value"
+  end
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_6.fields.dk_reason, range, value, display)
 
@@ -1908,6 +1923,11 @@ cme_globex_ilink3_sbe_v8_6.execution_mode.dissect = function(buffer, offset, pac
   end
 
   local display = cme_globex_ilink3_sbe_v8_6.execution_mode.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Mode: No Value"
+  end
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_6.fields.execution_mode, range, value, display)
 
@@ -3215,6 +3235,11 @@ cme_globex_ilink3_sbe_v8_6.mass_action_ord_typ.dissect = function(buffer, offset
   end
 
   local display = cme_globex_ilink3_sbe_v8_6.mass_action_ord_typ.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mass Action Ord Typ: No Value"
+  end
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_6.fields.mass_action_ord_typ, range, value, display)
 
@@ -6276,6 +6301,11 @@ cme_globex_ilink3_sbe_v8_6.self_match_prevention_instruction.dissect = function(
   end
 
   local display = cme_globex_ilink3_sbe_v8_6.self_match_prevention_instruction.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Self Match Prevention Instruction: No Value"
+  end
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_6.fields.self_match_prevention_instruction, range, value, display)
 

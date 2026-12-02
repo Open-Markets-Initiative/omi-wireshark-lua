@@ -1596,6 +1596,11 @@ nyse_amexequities_imbalancesfeed_xdp_v2_2_a.session_state.dissect = function(buf
 
   local display = nyse_amexequities_imbalancesfeed_xdp_v2_2_a.session_state.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session State: No Value"
+  end
+
   parent:add(omi_nyse_amexequities_imbalancesfeed_xdp_v2_2_a.fields.session_state, range, value, display)
 
   return offset + length, value

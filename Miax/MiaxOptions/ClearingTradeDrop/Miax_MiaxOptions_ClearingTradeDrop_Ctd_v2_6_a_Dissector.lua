@@ -285,6 +285,11 @@ miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.allocation_id.size = 4
 
 -- Display: Allocation Id
 miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.allocation_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Allocation Id: No Value"
+  end
+
   return "Allocation Id: "..value
 end
 
@@ -294,6 +299,11 @@ miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.allocation_id.dissect = function(b
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.allocation_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Allocation Id: No Value"
+  end
 
   parent:add(omi_miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.fields.allocation_id, range, value, display)
 
@@ -1385,6 +1395,11 @@ miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.fix_order_id.size = 30
 
 -- Display: Fix Order Id
 miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.fix_order_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Fix Order Id: No Value"
+  end
+
   return "Fix Order Id: "..value
 end
 
@@ -1394,6 +1409,11 @@ miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.fix_order_id.dissect = function(bu
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.fix_order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Fix Order Id: No Value"
+  end
 
   parent:add(omi_miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.fields.fix_order_id, range, value, display)
 
@@ -2743,6 +2763,11 @@ miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.security_symbol.size = 6
 
 -- Display: Security Symbol
 miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.security_symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Security Symbol: No Value"
+  end
+
   return "Security Symbol: "..value
 end
 
@@ -2752,6 +2777,11 @@ miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.security_symbol.dissect = function
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.security_symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Security Symbol: No Value"
+  end
 
   parent:add(omi_miax_miaxoptions_clearingtradedrop_ctd_v2_6_a.fields.security_symbol, range, value, display)
 

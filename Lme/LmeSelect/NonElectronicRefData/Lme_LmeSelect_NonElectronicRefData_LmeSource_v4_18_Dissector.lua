@@ -200,6 +200,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.cfi_code.size = 6
 
 -- Display: Cfi Code
 lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.cfi_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Cfi Code: No Value"
+  end
+
   return "Cfi Code: "..value
 end
 
@@ -209,6 +214,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.cfi_code.dissect = function(b
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.cfi_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Cfi Code: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.fields.cfi_code, range, value, display)
 
@@ -384,6 +394,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.isin.size = 12
 
 -- Display: Isin
 lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.isin.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin: No Value"
+  end
+
   return "Isin: "..value
 end
 
@@ -393,6 +408,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.isin.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.isin.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.fields.isin, range, value, display)
 
@@ -787,8 +807,21 @@ end
 lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.option_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.option_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Option Type: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.fields.option_type, range, value, display)
 
@@ -884,6 +917,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.price_code.size = 2
 
 -- Display: Price Code
 lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.price_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Price Code: No Value"
+  end
+
   return "Price Code: "..value
 end
 
@@ -893,6 +931,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.price_code.dissect = function
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.price_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price Code: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.fields.price_code, range, value, display)
 
@@ -930,6 +973,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.prompt_date_label.size = 6
 
 -- Display: Prompt Date Label
 lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.prompt_date_label.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Prompt Date Label: No Value"
+  end
+
   return "Prompt Date Label: "..value
 end
 
@@ -939,6 +987,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.prompt_date_label.dissect = f
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.prompt_date_label.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Prompt Date Label: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.fields.prompt_date_label, range, value, display)
 
@@ -965,8 +1018,21 @@ end
 lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.prompt_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.prompt_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.prompt_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Prompt Type: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.fields.prompt_type, range, value, display)
 
@@ -1026,21 +1092,44 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.ring_session = {}
 lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.ring_session.size = 2
 
 -- Display: Ring Session
-lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.ring_session.labels = {
-  ["R1"] = "Ring Session: First Morning Ring (R1)",
-  ["R2"] = "Ring Session: Second Morning Ring (R2)",
-  ["R3"] = "Ring Session: First Afternoon Ring (R3)",
-  ["K1"] = "Ring Session: Morning Kerb Session (K1)",
-  ["K2"] = "Ring Session: Afternoon Kerb Session (K2)",
-  ["C1"] = "Ring Session: Basis Ring 1 (C1)",
-  ["C2"] = "Ring Session: Basis Ring 2 (C2)",
-  ["C3"] = "Ring Session: Basis Ring 3 (C3)",
-  ["D1"] = "Ring Session: Basis Kerb 1 (D1)",
-  ["D2"] = "Ring Session: Basis Kerb 2 (D2)",
-}
-
 lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.ring_session.display = function(value)
-  return lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.ring_session.labels[value] or "Ring Session: Unknown("..value..")"
+  if value == "R1" then
+    return "Ring Session: First Morning Ring (R1)"
+  end
+  if value == "R2" then
+    return "Ring Session: Second Morning Ring (R2)"
+  end
+  if value == "R3" then
+    return "Ring Session: First Afternoon Ring (R3)"
+  end
+  if value == "K1" then
+    return "Ring Session: Morning Kerb Session (K1)"
+  end
+  if value == "K2" then
+    return "Ring Session: Afternoon Kerb Session (K2)"
+  end
+  if value == "C1" then
+    return "Ring Session: Basis Ring 1 (C1)"
+  end
+  if value == "C2" then
+    return "Ring Session: Basis Ring 2 (C2)"
+  end
+  if value == "C3" then
+    return "Ring Session: Basis Ring 3 (C3)"
+  end
+  if value == "D1" then
+    return "Ring Session: Basis Kerb 1 (D1)"
+  end
+  if value == "D2" then
+    return "Ring Session: Basis Kerb 2 (D2)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Ring Session: No Value"
+  end
+
+  return "Ring Session: Unknown("..value..")"
 end
 
 -- Dissect: Ring Session
@@ -1049,6 +1138,11 @@ lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.ring_session.dissect = functi
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.ring_session.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Ring Session: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_nonelectronicrefdata_lmesource_v4_18.fields.ring_session, range, value, display)
 

@@ -1177,6 +1177,11 @@ cboe_edgxoptions_complex_spin_v2_1_61.underlying.size = 8
 
 -- Display: Underlying
 cboe_edgxoptions_complex_spin_v2_1_61.underlying.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying: No Value"
+  end
+
   return "Underlying: "..value
 end
 
@@ -1186,6 +1191,11 @@ cboe_edgxoptions_complex_spin_v2_1_61.underlying.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_edgxoptions_complex_spin_v2_1_61.underlying.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Underlying: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_complex_spin_v2_1_61.fields.underlying, range, value, display)
 

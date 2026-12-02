@@ -132,6 +132,13 @@ cixats_cixaspen_rerequest_aspen_v1_1.market_day_identifier.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")

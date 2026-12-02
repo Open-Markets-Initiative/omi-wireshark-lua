@@ -379,6 +379,13 @@ finra_trace_atds_dfi_v2_1.advances_all_securities.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_all_securities, range, value, "Advances All Securities: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_all_securities, range, value, "Advances All Securities: Not Applicable")
@@ -409,6 +416,13 @@ finra_trace_atds_dfi_v2_1.advances_fannie_mae.dissect = function(buffer, offset,
   local length = finra_trace_atds_dfi_v2_1.advances_fannie_mae.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_fannie_mae, range, value, "Advances Fannie Mae: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -441,6 +455,13 @@ finra_trace_atds_dfi_v2_1.advances_fhlb.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_fhlb, range, value, "Advances Fhlb: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_fhlb, range, value, "Advances Fhlb: Not Applicable")
@@ -471,6 +492,13 @@ finra_trace_atds_dfi_v2_1.advances_freddie_mac.dissect = function(buffer, offset
   local length = finra_trace_atds_dfi_v2_1.advances_freddie_mac.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_freddie_mac, range, value, "Advances Freddie Mac: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -599,6 +627,13 @@ finra_trace_atds_dfi_v2_1.change_indicator.dissect = function(buffer, offset, pa
   local length = finra_trace_atds_dfi_v2_1.change_indicator.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1039,6 +1074,13 @@ finra_trace_atds_dfi_v2_1.day.dissect = function(buffer, offset, packet, parent)
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.day, range, value, "Day: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
@@ -1069,6 +1111,13 @@ finra_trace_atds_dfi_v2_1.declines_all_securities.dissect = function(buffer, off
   local length = finra_trace_atds_dfi_v2_1.declines_all_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_all_securities, range, value, "Declines All Securities: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1101,6 +1150,13 @@ finra_trace_atds_dfi_v2_1.declines_fannie_mae.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_fannie_mae, range, value, "Declines Fannie Mae: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_fannie_mae, range, value, "Declines Fannie Mae: Not Applicable")
@@ -1131,6 +1187,13 @@ finra_trace_atds_dfi_v2_1.declines_fhlb.dissect = function(buffer, offset, packe
   local length = finra_trace_atds_dfi_v2_1.declines_fhlb.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_fhlb, range, value, "Declines Fhlb: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1163,6 +1226,13 @@ finra_trace_atds_dfi_v2_1.declines_freddie_mac.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_freddie_mac, range, value, "Declines Freddie Mac: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_freddie_mac, range, value, "Declines Freddie Mac: Not Applicable")
@@ -1193,6 +1263,13 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_all_securities.dissect = function(
   local length = finra_trace_atds_dfi_v2_1.fifty_two_week_high_all_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_all_securities, range, value, "Fifty Two Week High All Securities: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1225,6 +1302,13 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_fannie_mae.dissect = function(buff
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_fannie_mae, range, value, "Fifty Two Week High Fannie Mae: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_fannie_mae, range, value, "Fifty Two Week High Fannie Mae: Not Applicable")
@@ -1255,6 +1339,13 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_fhlb.dissect = function(buffer, of
   local length = finra_trace_atds_dfi_v2_1.fifty_two_week_high_fhlb.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_fhlb, range, value, "Fifty Two Week High Fhlb: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1287,6 +1378,13 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_freddie_mac.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_freddie_mac, range, value, "Fifty Two Week High Freddie Mac: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_freddie_mac, range, value, "Fifty Two Week High Freddie Mac: Not Applicable")
@@ -1317,6 +1415,13 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_all_securities.dissect = function(b
   local length = finra_trace_atds_dfi_v2_1.fifty_two_week_low_all_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_all_securities, range, value, "Fifty Two Week Low All Securities: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1349,6 +1454,13 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_fannie_mae.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_fannie_mae, range, value, "Fifty Two Week Low Fannie Mae: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_fannie_mae, range, value, "Fifty Two Week Low Fannie Mae: Not Applicable")
@@ -1380,6 +1492,13 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_fhlb.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_fhlb, range, value, "Fifty Two Week Low Fhlb: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_fhlb, range, value, "Fifty Two Week Low Fhlb: Not Applicable")
@@ -1410,6 +1529,13 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_freddie_mac.dissect = function(buff
   local length = finra_trace_atds_dfi_v2_1.fifty_two_week_low_freddie_mac.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_freddie_mac, range, value, "Fifty Two Week Low Freddie Mac: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1616,6 +1742,13 @@ finra_trace_atds_dfi_v2_1.hour.dissect = function(buffer, offset, packet, parent
   local length = finra_trace_atds_dfi_v2_1.hour.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.hour, range, value, "Hour: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1990,6 +2123,13 @@ finra_trace_atds_dfi_v2_1.minute.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.minute, range, value, "Minute: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
@@ -2021,6 +2161,13 @@ finra_trace_atds_dfi_v2_1.month.dissect = function(buffer, offset, packet, paren
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.month, range, value, "Month: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.month, range, value, "Month: Not Applicable")
@@ -2051,6 +2198,13 @@ finra_trace_atds_dfi_v2_1.original_trade_identifier.dissect = function(buffer, o
   local length = finra_trace_atds_dfi_v2_1.original_trade_identifier.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2341,6 +2495,13 @@ finra_trace_atds_dfi_v2_1.second.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.second, range, value, "Second: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
@@ -2545,6 +2706,13 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_buy.dissect = f
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: Not Applicable")
@@ -2575,6 +2743,13 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_sell.dissect = 
   local length = finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_sell.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_affiliate_sell, range, value, "Total Number Of Transactions Affiliate Sell: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2607,6 +2782,13 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_all_securities.dissect = 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: Not Applicable")
@@ -2637,6 +2819,13 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_buy.dissect = fu
   local length = finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_buy.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_customer_buy, range, value, "Total Number Of Transactions Customer Buy: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2669,6 +2858,13 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_sell.dissect = f
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: Not Applicable")
@@ -2699,6 +2895,13 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_inter_dealer.dissect = fu
   local length = finra_trace_atds_dfi_v2_1.total_number_of_transactions_inter_dealer.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_inter_dealer, range, value, "Total Number Of Transactions Inter Dealer: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2731,6 +2934,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_buy.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: Not Applicable")
@@ -2761,6 +2971,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_sell.dissect = funct
   local length = finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_sell.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_affiliate_sell, range, value, "Total Securities Traded Affiliate Sell: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2793,6 +3010,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_all_securities.dissect = funct
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: Not Applicable")
@@ -2823,6 +3047,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_customer_buy.dissect = functio
   local length = finra_trace_atds_dfi_v2_1.total_securities_traded_customer_buy.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_customer_buy, range, value, "Total Securities Traded Customer Buy: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2855,6 +3086,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_customer_sell.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, "Total Securities Traded Customer Sell: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, "Total Securities Traded Customer Sell: Not Applicable")
@@ -2885,6 +3123,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_fannie_mae.dissect = function(
   local length = finra_trace_atds_dfi_v2_1.total_securities_traded_fannie_mae.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_fannie_mae, range, value, "Total Securities Traded Fannie Mae: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2917,6 +3162,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_fhlb.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_fhlb, range, value, "Total Securities Traded Fhlb: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_fhlb, range, value, "Total Securities Traded Fhlb: Not Applicable")
@@ -2947,6 +3199,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_freddie_mac.dissect = function
   local length = finra_trace_atds_dfi_v2_1.total_securities_traded_freddie_mac.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_freddie_mac, range, value, "Total Securities Traded Freddie Mac: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2979,6 +3238,13 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_inter_dealer.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: Not Applicable")
@@ -3009,6 +3275,13 @@ finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.dissect = function(buffer, 
   local length = finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3041,6 +3314,13 @@ finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: Not Applicable")
@@ -3071,6 +3351,13 @@ finra_trace_atds_dfi_v2_1.total_volume_all_securities.dissect = function(buffer,
   local length = finra_trace_atds_dfi_v2_1.total_volume_all_securities.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3103,6 +3390,13 @@ finra_trace_atds_dfi_v2_1.total_volume_customer_buy.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: Not Applicable")
@@ -3133,6 +3427,13 @@ finra_trace_atds_dfi_v2_1.total_volume_customer_sell.dissect = function(buffer, 
   local length = finra_trace_atds_dfi_v2_1.total_volume_customer_sell.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3165,6 +3466,13 @@ finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fannie_mae, range, value, "Total Volume Fannie Mae: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fannie_mae, range, value, "Total Volume Fannie Mae: Not Applicable")
@@ -3195,6 +3503,13 @@ finra_trace_atds_dfi_v2_1.total_volume_fhlb.dissect = function(buffer, offset, p
   local length = finra_trace_atds_dfi_v2_1.total_volume_fhlb.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fhlb, range, value, "Total Volume Fhlb: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3227,6 +3542,13 @@ finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_freddie_mac, range, value, "Total Volume Freddie Mac: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_freddie_mac, range, value, "Total Volume Freddie Mac: Not Applicable")
@@ -3258,6 +3580,13 @@ finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: Not Applicable")
@@ -3288,6 +3617,13 @@ finra_trace_atds_dfi_v2_1.trade_identifier.dissect = function(buffer, offset, pa
   local length = finra_trace_atds_dfi_v2_1.trade_identifier.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3349,6 +3685,13 @@ finra_trace_atds_dfi_v2_1.unchanged_all_securities.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: Not Applicable")
@@ -3379,6 +3722,13 @@ finra_trace_atds_dfi_v2_1.unchanged_fannie_mae.dissect = function(buffer, offset
   local length = finra_trace_atds_dfi_v2_1.unchanged_fannie_mae.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_fannie_mae, range, value, "Unchanged Fannie Mae: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3411,6 +3761,13 @@ finra_trace_atds_dfi_v2_1.unchanged_fhlb.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_fhlb, range, value, "Unchanged Fhlb: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_fhlb, range, value, "Unchanged Fhlb: Not Applicable")
@@ -3441,6 +3798,13 @@ finra_trace_atds_dfi_v2_1.unchanged_freddie_mac.dissect = function(buffer, offse
   local length = finra_trace_atds_dfi_v2_1.unchanged_freddie_mac.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_freddie_mac, range, value, "Unchanged Freddie Mac: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3502,6 +3866,13 @@ finra_trace_atds_dfi_v2_1.year.dissect = function(buffer, offset, packet, parent
   local length = finra_trace_atds_dfi_v2_1.year.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_atds_dfi_v2_1.fields.year, range, value, "Year: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

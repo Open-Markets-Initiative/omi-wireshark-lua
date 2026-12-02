@@ -275,6 +275,13 @@ nasdaq_ntxequities_orders_ouch_v4_2.accepted_sequence_number.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -764,6 +771,11 @@ nasdaq_ntxequities_orders_ouch_v4_2.firm.size = 4
 
 -- Display: Firm
 nasdaq_ntxequities_orders_ouch_v4_2.firm.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Firm: No Value"
+  end
+
   return "Firm: "..value
 end
 
@@ -773,6 +785,11 @@ nasdaq_ntxequities_orders_ouch_v4_2.firm.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_ntxequities_orders_ouch_v4_2.firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Firm: No Value"
+  end
 
   parent:add(omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.firm, range, value, display)
 
@@ -1208,6 +1225,13 @@ nasdaq_ntxequities_orders_ouch_v4_2.requested_sequence_number.dissect = function
   local length = nasdaq_ntxequities_orders_ouch_v4_2.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_ntxequities_orders_ouch_v4_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2030,7 +2054,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.replaced_message.fields = function(buffer, o
   -- Time In Force: 4 Byte Unsigned Fixed Width Integer
   index, time_in_force = nasdaq_ntxequities_orders_ouch_v4_2.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Firm: 4 Byte Ascii String
+  -- Firm: 4 Byte Ascii String Nullable
   index, firm = nasdaq_ntxequities_orders_ouch_v4_2.firm.dissect(buffer, index, packet, parent)
 
   -- Display: 1 Byte Ascii String Enum with 10 values
@@ -2133,7 +2157,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.accepted_message.fields = function(buffer, o
   -- Time In Force: 4 Byte Unsigned Fixed Width Integer
   index, time_in_force = nasdaq_ntxequities_orders_ouch_v4_2.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Firm: 4 Byte Ascii String
+  -- Firm: 4 Byte Ascii String Nullable
   index, firm = nasdaq_ntxequities_orders_ouch_v4_2.firm.dissect(buffer, index, packet, parent)
 
   -- Display: 1 Byte Ascii String Enum with 10 values
@@ -2955,7 +2979,7 @@ nasdaq_ntxequities_orders_ouch_v4_2.enter_order_message.fields = function(buffer
   -- Time In Force: 4 Byte Unsigned Fixed Width Integer
   index, time_in_force = nasdaq_ntxequities_orders_ouch_v4_2.time_in_force.dissect(buffer, index, packet, parent)
 
-  -- Firm: 4 Byte Ascii String
+  -- Firm: 4 Byte Ascii String Nullable
   index, firm = nasdaq_ntxequities_orders_ouch_v4_2.firm.dissect(buffer, index, packet, parent)
 
   -- Display: 1 Byte Ascii String Enum with 10 values

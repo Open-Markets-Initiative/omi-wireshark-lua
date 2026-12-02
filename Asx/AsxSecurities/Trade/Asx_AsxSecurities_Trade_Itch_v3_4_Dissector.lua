@@ -612,6 +612,11 @@ asx_asxsecurities_trade_itch_v3_4.long_name.size = 32
 
 -- Display: Long Name
 asx_asxsecurities_trade_itch_v3_4.long_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Long Name: No Value"
+  end
+
   return "Long Name: "..value
 end
 
@@ -621,6 +626,11 @@ asx_asxsecurities_trade_itch_v3_4.long_name.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_itch_v3_4.long_name.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Long Name: No Value"
+  end
 
   parent:add(omi_asx_asxsecurities_trade_itch_v3_4.fields.long_name, range, value, display)
 
@@ -1034,6 +1044,11 @@ asx_asxsecurities_trade_itch_v3_4.participant_id_counterparty.size = 7
 
 -- Display: Participant Id Counterparty
 asx_asxsecurities_trade_itch_v3_4.participant_id_counterparty.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id Counterparty: No Value"
+  end
+
   return "Participant Id Counterparty: "..value
 end
 
@@ -1043,6 +1058,11 @@ asx_asxsecurities_trade_itch_v3_4.participant_id_counterparty.dissect = function
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_itch_v3_4.participant_id_counterparty.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id Counterparty: No Value"
+  end
 
   parent:add(omi_asx_asxsecurities_trade_itch_v3_4.fields.participant_id_counterparty, range, value, display)
 
@@ -1057,6 +1077,11 @@ asx_asxsecurities_trade_itch_v3_4.participant_id_owner.size = 7
 
 -- Display: Participant Id Owner
 asx_asxsecurities_trade_itch_v3_4.participant_id_owner.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id Owner: No Value"
+  end
+
   return "Participant Id Owner: "..value
 end
 
@@ -1066,6 +1091,11 @@ asx_asxsecurities_trade_itch_v3_4.participant_id_owner.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_itch_v3_4.participant_id_owner.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id Owner: No Value"
+  end
 
   parent:add(omi_asx_asxsecurities_trade_itch_v3_4.fields.participant_id_owner, range, value, display)
 
@@ -1350,8 +1380,21 @@ end
 asx_asxsecurities_trade_itch_v3_4.side.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_itch_v3_4.side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_ISO_8859_1)
+  end
+
   local display = asx_asxsecurities_trade_itch_v3_4.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_asx_asxsecurities_trade_itch_v3_4.fields.side, range, value, display)
 

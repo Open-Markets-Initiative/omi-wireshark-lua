@@ -4188,6 +4188,11 @@ nyse_nationalequities_binarygateway_pillarstream_v5_17.settlement_type.dissect =
 
   local display = nyse_nationalequities_binarygateway_pillarstream_v5_17.settlement_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Settlement Type: No Value"
+  end
+
   parent:add(omi_nyse_nationalequities_binarygateway_pillarstream_v5_17.fields.settlement_type, range, value, display)
 
   return offset + length, value

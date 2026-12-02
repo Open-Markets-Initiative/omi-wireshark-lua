@@ -218,6 +218,13 @@ nasdaq_nsmequities_matchview_asciiitch_v1_1.ask_price.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_1.fields.ask_price, range, value, "Ask Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_1.fields.ask_price, range, value, "Ask Price: Not Applicable")
@@ -255,6 +262,13 @@ nasdaq_nsmequities_matchview_asciiitch_v1_1.bid_price.dissect = function(buffer,
   local length = nasdaq_nsmequities_matchview_asciiitch_v1_1.bid_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_1.fields.bid_price, range, value, "Bid Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -460,6 +474,13 @@ nasdaq_nsmequities_matchview_asciiitch_v1_1.timestamp.dissect = function(buffer,
   local length = nasdaq_nsmequities_matchview_asciiitch_v1_1.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_matchview_asciiitch_v1_1.fields.timestamp, range, value, "Timestamp: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

@@ -371,6 +371,13 @@ nasdaq_nsmequities_orders_ouch_v5_0.accepted_sequence_number.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -1433,6 +1440,11 @@ nasdaq_nsmequities_orders_ouch_v5_0.firm.size = 4
 
 -- Display: Firm
 nasdaq_nsmequities_orders_ouch_v5_0.firm.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Firm: No Value"
+  end
+
   return "Firm: "..value
 end
 
@@ -1442,6 +1454,11 @@ nasdaq_nsmequities_orders_ouch_v5_0.firm.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_orders_ouch_v5_0.firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Firm: No Value"
+  end
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.firm, range, value, display)
 
@@ -1495,8 +1512,21 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nasdaq_nsmequities_orders_ouch_v5_0.handle_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Handle Inst: No Value"
+  end
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.handle_inst, range, value, display)
 
@@ -2663,6 +2693,13 @@ nasdaq_nsmequities_orders_ouch_v5_0.requested_sequence_number.dissect = function
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
@@ -2887,6 +2924,11 @@ nasdaq_nsmequities_orders_ouch_v5_0.symbol.size = 8
 
 -- Display: Symbol
 nasdaq_nsmequities_orders_ouch_v5_0.symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Symbol: No Value"
+  end
+
   return "Symbol: "..value
 end
 
@@ -2896,6 +2938,11 @@ nasdaq_nsmequities_orders_ouch_v5_0.symbol.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_nsmequities_orders_ouch_v5_0.symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Symbol: No Value"
+  end
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.symbol, range, value, display)
 

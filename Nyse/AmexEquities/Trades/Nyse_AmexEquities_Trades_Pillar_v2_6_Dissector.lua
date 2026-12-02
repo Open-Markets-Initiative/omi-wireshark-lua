@@ -1708,6 +1708,11 @@ nyse_amexequities_trades_pillar_v2_6.session_state.dissect = function(buffer, of
 
   local display = nyse_amexequities_trades_pillar_v2_6.session_state.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session State: No Value"
+  end
+
   parent:add(omi_nyse_amexequities_trades_pillar_v2_6.fields.session_state, range, value, display)
 
   return offset + length, value

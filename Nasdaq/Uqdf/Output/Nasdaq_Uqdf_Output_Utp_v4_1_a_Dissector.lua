@@ -307,6 +307,11 @@ nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.size = 4
 
 -- Display: Adf Market Participant Identifier
 nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Adf Market Participant Identifier: No Value"
+  end
+
   return "Adf Market Participant Identifier: "..value
 end
 
@@ -316,6 +321,11 @@ nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.dissect = functi
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_uqdf_output_utp_v4_1_a.adf_market_participant_identifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Adf Market Participant Identifier: No Value"
+  end
 
   parent:add(omi_nasdaq_uqdf_output_utp_v4_1_a.fields.adf_market_participant_identifier, range, value, display)
 

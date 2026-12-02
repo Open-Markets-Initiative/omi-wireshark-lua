@@ -1247,6 +1247,11 @@ cme_brokertec_ilink3_sbe_v8_8.cmta_giveup_cd.dissect = function(buffer, offset, 
 
   local display = cme_brokertec_ilink3_sbe_v8_8.cmta_giveup_cd.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cmta Giveup Cd: No Value"
+  end
+
   parent:add(omi_cme_brokertec_ilink3_sbe_v8_8.fields.cmta_giveup_cd, range, value, display)
 
   return offset + length, value
@@ -1523,6 +1528,11 @@ cme_brokertec_ilink3_sbe_v8_8.cust_order_handling_inst.dissect = function(buffer
   end
 
   local display = cme_brokertec_ilink3_sbe_v8_8.cust_order_handling_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cust Order Handling Inst: No Value"
+  end
 
   parent:add(omi_cme_brokertec_ilink3_sbe_v8_8.fields.cust_order_handling_inst, range, value, display)
 
@@ -1820,6 +1830,11 @@ cme_brokertec_ilink3_sbe_v8_8.dk_reason.dissect = function(buffer, offset, packe
   end
 
   local display = cme_brokertec_ilink3_sbe_v8_8.dk_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Dk Reason: No Value"
+  end
 
   parent:add(omi_cme_brokertec_ilink3_sbe_v8_8.fields.dk_reason, range, value, display)
 
@@ -2153,6 +2168,11 @@ cme_brokertec_ilink3_sbe_v8_8.execution_mode.dissect = function(buffer, offset, 
   end
 
   local display = cme_brokertec_ilink3_sbe_v8_8.execution_mode.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Mode: No Value"
+  end
 
   parent:add(omi_cme_brokertec_ilink3_sbe_v8_8.fields.execution_mode, range, value, display)
 
@@ -3500,6 +3520,11 @@ cme_brokertec_ilink3_sbe_v8_8.mass_action_ord_typ.dissect = function(buffer, off
 
   local display = cme_brokertec_ilink3_sbe_v8_8.mass_action_ord_typ.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mass Action Ord Typ: No Value"
+  end
+
   parent:add(omi_cme_brokertec_ilink3_sbe_v8_8.fields.mass_action_ord_typ, range, value, display)
 
   return offset + length, value
@@ -4602,6 +4627,11 @@ cme_brokertec_ilink3_sbe_v8_8.ord_type_optional.dissect = function(buffer, offse
   end
 
   local display = cme_brokertec_ilink3_sbe_v8_8.ord_type_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ord Type Optional: No Value"
+  end
 
   parent:add(omi_cme_brokertec_ilink3_sbe_v8_8.fields.ord_type_optional, range, value, display)
 
@@ -6697,6 +6727,11 @@ cme_brokertec_ilink3_sbe_v8_8.self_match_prevention_instruction.dissect = functi
   end
 
   local display = cme_brokertec_ilink3_sbe_v8_8.self_match_prevention_instruction.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Self Match Prevention Instruction: No Value"
+  end
 
   parent:add(omi_cme_brokertec_ilink3_sbe_v8_8.fields.self_match_prevention_instruction, range, value, display)
 

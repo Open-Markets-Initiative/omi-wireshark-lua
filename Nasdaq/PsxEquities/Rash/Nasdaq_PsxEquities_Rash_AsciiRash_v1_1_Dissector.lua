@@ -342,6 +342,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.accepted_sequence_number.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -625,6 +632,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.discretion_peg_difference.dissect = funct
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.discretion_peg_difference, range, value, "Discretion Peg Difference: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.discretion_peg_difference, range, value, "Discretion Peg Difference: Not Applicable")
@@ -720,6 +734,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.discretion_price.dissect = function(buffe
   local length = nasdaq_psxequities_rash_asciirash_v1_1.discretion_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.discretion_price, range, value, "Discretion Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -918,6 +939,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.match_number.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.match_number, range, value, "Match Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.match_number, range, value, "Match Number: Not Applicable")
@@ -948,6 +976,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.max_floor.dissect = function(buffer, offs
   local length = nasdaq_psxequities_rash_asciirash_v1_1.max_floor.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.max_floor, range, value, "Max Floor: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -980,6 +1015,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.min_qty.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.min_qty, range, value, "Min Qty: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.min_qty, range, value, "Min Qty: Not Applicable")
@@ -1010,6 +1052,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.order_reference_number.dissect = function
   local length = nasdaq_psxequities_rash_asciirash_v1_1.order_reference_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.order_reference_number, range, value, "Order Reference Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1140,6 +1189,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.peg_difference.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.peg_difference, range, value, "Peg Difference: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.peg_difference, range, value, "Peg Difference: Not Applicable")
@@ -1236,6 +1292,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.price.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.price, range, value, "Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.price, range, value, "Price: Not Applicable")
@@ -1267,6 +1330,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.random_reserve.dissect = function(buffer,
   local length = nasdaq_psxequities_rash_asciirash_v1_1.random_reserve.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.random_reserve, range, value, "Random Reserve: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1394,6 +1464,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.requested_sequence_number.dissect = funct
   local length = nasdaq_psxequities_rash_asciirash_v1_1.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1573,6 +1650,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.shares.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.shares, range, value, "Shares: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.shares, range, value, "Shares: Not Applicable")
@@ -1603,6 +1687,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.shares_order_qty.dissect = function(buffe
   local length = nasdaq_psxequities_rash_asciirash_v1_1.shares_order_qty.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.shares_order_qty, range, value, "Shares Order Qty: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1688,6 +1779,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.time_in_force.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.time_in_force, range, value, "Time In Force: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.time_in_force, range, value, "Time In Force: Not Applicable")
@@ -1756,6 +1854,13 @@ nasdaq_psxequities_rash_asciirash_v1_1.timestamp.dissect = function(buffer, offs
   local length = nasdaq_psxequities_rash_asciirash_v1_1.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_rash_asciirash_v1_1.fields.timestamp, range, value, "Timestamp: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

@@ -1291,6 +1291,11 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.old_pan.size = 10
 
 -- Display: Old Pan
 nse_nsecd_dropcopy_nnfdirect_v1_7.old_pan.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Old Pan: No Value"
+  end
+
   return "Old Pan: "..value
 end
 
@@ -1300,6 +1305,11 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.old_pan.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.old_pan.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Old Pan: No Value"
+  end
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.old_pan, range, value, display)
 

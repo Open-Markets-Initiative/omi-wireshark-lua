@@ -2143,8 +2143,21 @@ end
 asx_asxderivatives_t24_itch_v1_13.side.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxderivatives_t24_itch_v1_13.side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_ISO_8859_1)
+  end
+
   local display = asx_asxderivatives_t24_itch_v1_13.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_asx_asxderivatives_t24_itch_v1_13.fields.side, range, value, display)
 

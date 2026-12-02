@@ -3554,6 +3554,11 @@ bme_bmeequities_topofbook_bmegate_v1_6.protocol_version.dissect = function(buffe
 
   local display = bme_bmeequities_topofbook_bmegate_v1_6.protocol_version.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Protocol Version: No Value"
+  end
+
   parent:add(omi_bme_bmeequities_topofbook_bmegate_v1_6.fields.protocol_version, range, value, display)
 
   return offset + length, value

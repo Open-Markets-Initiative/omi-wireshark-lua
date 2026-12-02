@@ -554,6 +554,11 @@ bse_bseindia_eti_fbe_v1_6_14.account.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.account, range, value, display)
 
   return offset + length, value
@@ -727,6 +732,11 @@ bse_bseindia_eti_fbe_v1_6_14.algo_id.dissect = function(buffer, offset, packet, 
   end
 
   local display = bse_bseindia_eti_fbe_v1_6_14.algo_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Algo Id: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.algo_id, range, value, display)
 
@@ -1363,6 +1373,11 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_name.dissect = function(buffer, 
 
   local display = bse_bseindia_eti_fbe_v1_6_14.application_system_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Application System Name: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_name, range, value, display)
 
   return offset + length, value
@@ -1402,6 +1417,11 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_vendor.dissect = function(buffer
 
   local display = bse_bseindia_eti_fbe_v1_6_14.application_system_vendor.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Application System Vendor: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_vendor, range, value, display)
 
   return offset + length, value
@@ -1440,6 +1460,11 @@ bse_bseindia_eti_fbe_v1_6_14.application_system_version.dissect = function(buffe
   end
 
   local display = bse_bseindia_eti_fbe_v1_6_14.application_system_version.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Application System Version: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.application_system_version, range, value, display)
 
@@ -1635,6 +1660,11 @@ bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.business_unit_symbol.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Business Unit Symbol: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.business_unit_symbol, range, value, display)
 
   return offset + length, value
@@ -1769,6 +1799,11 @@ bse_bseindia_eti_fbe_v1_6_14.client_code.dissect = function(buffer, offset, pack
 
   local display = bse_bseindia_eti_fbe_v1_6_14.client_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Code: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.client_code, range, value, display)
 
   return offset + length, value
@@ -1807,6 +1842,11 @@ bse_bseindia_eti_fbe_v1_6_14.cp_code.dissect = function(buffer, offset, packet, 
   end
 
   local display = bse_bseindia_eti_fbe_v1_6_14.cp_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cp Code: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.cp_code, range, value, display)
 
@@ -1966,6 +2006,11 @@ bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id.dissect = function(buffer,
   end
 
   local display = bse_bseindia_eti_fbe_v1_6_14.default_cstm_appl_ver_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Cstm Appl Ver Id: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.default_cstm_appl_ver_id, range, value, display)
 
@@ -2817,6 +2862,11 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_name.dissect = function(buffer, offset, 
 
   local display = bse_bseindia_eti_fbe_v1_6_14.fix_engine_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Engine Name: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_name, range, value, display)
 
   return offset + length, value
@@ -2855,6 +2905,11 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_vendor.dissect = function(buffer, offset
   end
 
   local display = bse_bseindia_eti_fbe_v1_6_14.fix_engine_vendor.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Engine Vendor: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_vendor, range, value, display)
 
@@ -2895,6 +2950,11 @@ bse_bseindia_eti_fbe_v1_6_14.fix_engine_version.dissect = function(buffer, offse
 
   local display = bse_bseindia_eti_fbe_v1_6_14.fix_engine_version.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Engine Version: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.fix_engine_version, range, value, display)
 
   return offset + length, value
@@ -2922,6 +2982,11 @@ bse_bseindia_eti_fbe_v1_6_14.free_text_3.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.free_text_3.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text 3: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.free_text_3, range, value, display)
 
@@ -3074,6 +3139,11 @@ bse_bseindia_eti_fbe_v1_6_14.headline.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.headline.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Headline: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.headline, range, value, display)
 
   return offset + length, value
@@ -3165,6 +3235,11 @@ bse_bseindia_eti_fbe_v1_6_14.initialization_vector.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.initialization_vector.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Initialization Vector: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.initialization_vector, range, value, display)
 
@@ -3379,6 +3454,11 @@ bse_bseindia_eti_fbe_v1_6_14.leg_account.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.leg_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Account: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.leg_account, range, value, display)
 
@@ -4171,6 +4251,11 @@ bse_bseindia_eti_fbe_v1_6_14.network_msg_id.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.network_msg_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Network Msg Id: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.network_msg_id, range, value, display)
 
   return offset + length, value
@@ -4209,6 +4294,11 @@ bse_bseindia_eti_fbe_v1_6_14.new_password.dissect = function(buffer, offset, pac
   end
 
   local display = bse_bseindia_eti_fbe_v1_6_14.new_password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "New Password: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.new_password, range, value, display)
 
@@ -5391,6 +5481,11 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_beneficiary.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Id Beneficiary: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_beneficiary, range, value, display)
 
   return offset + length, value
@@ -5536,6 +5631,11 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_location_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Id Location Id: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_location_id, range, value, display)
 
   return offset + length, value
@@ -5563,6 +5663,11 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.dissect = function(
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_order_origination_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Id Order Origination Firm: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_order_origination_firm, range, value, display)
 
@@ -5620,6 +5725,11 @@ bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.party_id_take_up_trading_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Id Take Up Trading Firm: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.party_id_take_up_trading_firm, range, value, display)
 
   return offset + length, value
@@ -5658,6 +5768,11 @@ bse_bseindia_eti_fbe_v1_6_14.password.dissect = function(buffer, offset, packet,
   end
 
   local display = bse_bseindia_eti_fbe_v1_6_14.password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.password, range, value, display)
 
@@ -6679,6 +6794,11 @@ bse_bseindia_eti_fbe_v1_6_14.regulatory_text.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.regulatory_text.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Regulatory Text: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.regulatory_text, range, value, display)
 
   return offset + length, value
@@ -6856,6 +6976,11 @@ bse_bseindia_eti_fbe_v1_6_14.requesting_party_clearing_firm.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.requesting_party_clearing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Requesting Party Clearing Firm: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.requesting_party_clearing_firm, range, value, display)
 
   return offset + length, value
@@ -6883,6 +7008,11 @@ bse_bseindia_eti_fbe_v1_6_14.requesting_party_entering_firm.dissect = function(b
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.requesting_party_entering_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Requesting Party Entering Firm: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.requesting_party_entering_firm, range, value, display)
 
@@ -7069,6 +7199,11 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_firm.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Clearing Firm: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_clearing_firm, range, value, display)
 
   return offset + length, value
@@ -7096,6 +7231,11 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_organization.dissect = function
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_clearing_organization.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Clearing Organization: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_clearing_organization, range, value, display)
 
@@ -7125,6 +7265,11 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_executing_firm.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_executing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Executing Firm: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_executing_firm, range, value, display)
 
   return offset + length, value
@@ -7153,6 +7298,11 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_executing_trader.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_executing_trader.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Executing Trader: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_executing_trader, range, value, display)
 
   return offset + length, value
@@ -7180,6 +7330,11 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_beneficiary.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_id_beneficiary.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Id Beneficiary: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_beneficiary, range, value, display)
 
@@ -7293,6 +7448,11 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_order_origination_firm.dissect = func
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_id_order_origination_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Id Order Origination Firm: No Value"
+  end
+
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_order_origination_firm, range, value, display)
 
   return offset + length, value
@@ -7348,6 +7508,11 @@ bse_bseindia_eti_fbe_v1_6_14.root_party_id_take_up_trading_firm.dissect = functi
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.root_party_id_take_up_trading_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Id Take Up Trading Firm: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.root_party_id_take_up_trading_firm, range, value, display)
 
@@ -7550,6 +7715,11 @@ bse_bseindia_eti_fbe_v1_6_14.security_key.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.security_key.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Key: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.security_key, range, value, display)
 
@@ -8326,6 +8496,11 @@ bse_bseindia_eti_fbe_v1_6_14.target_party_id_desk_id.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = bse_bseindia_eti_fbe_v1_6_14.target_party_id_desk_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Target Party Id Desk Id: No Value"
+  end
 
   parent:add(omi_bse_bseindia_eti_fbe_v1_6_14.fields.target_party_id_desk_id, range, value, display)
 
@@ -19370,140 +19545,195 @@ bse_bseindia_eti_fbe_v1_6_14.client_packet.fingerprint = function(buffer)
   end
 
   local template_id = buffer(4, 2):le_uint()
+  local body_len = buffer(0, 4):le_uint()
 
   -- Debt Inquiry Request
   if template_id == 10390 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Delete All Order Request
   if template_id == 10120 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Delete All Quote Request
   if template_id == 10408 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Delete Order Complex Request
   if template_id == 10123 then
-    return true
+    if body_len == 96 then
+      return true
+    end
   end
 
   -- Delete Order Single Request
   if template_id == 10109 then
-    return true
+    if body_len == 96 then
+      return true
+    end
   end
 
   -- Gateway Request
   if template_id == 10020 then
-    return true
+    if body_len == 96 then
+      return true
+    end
   end
 
   -- Heartbeat
   if template_id == 10011 then
-    return true
+    if body_len == 16 then
+      return true
+    end
   end
 
   -- Inquire Session List Request
   if template_id == 10035 then
-    return true
+    if body_len == 24 then
+      return true
+    end
   end
 
   -- Logon Request
   if template_id == 10000 then
-    return true
+    if body_len == 280 then
+      return true
+    end
   end
 
   -- Logout Request
   if template_id == 10002 then
-    return true
+    if body_len == 24 then
+      return true
+    end
   end
 
   -- Mass Quote Request
   if template_id == 10405 then
-    return true
+    if body_len >= 96 and body_len <= 10296 then
+      return true
+    end
   end
 
   -- Modify Order Complex Request
   if template_id == 10114 then
-    return true
+    if body_len >= 240 and body_len <= 2280 then
+      return true
+    end
   end
 
   -- Modify Order Single Request
   if template_id == 10106 then
-    return true
+    if body_len == 248 then
+      return true
+    end
   end
 
   -- Modify Order Single Short Request
   if template_id == 10126 then
-    return true
+    if body_len == 136 then
+      return true
+    end
   end
 
   -- Multi Leg Order Request
   if template_id == 10991 then
-    return true
+    if body_len >= 88 and body_len <= 10288 then
+      return true
+    end
   end
 
   -- New Order Complex Request
   if template_id == 10113 then
-    return true
+    if body_len >= 216 and body_len <= 2256 then
+      return true
+    end
   end
 
   -- New Order Single Request
   if template_id == 10100 then
-    return true
+    if body_len == 216 then
+      return true
+    end
   end
 
   -- New Order Single Short Request
   if template_id == 10125 then
-    return true
+    if body_len == 112 then
+      return true
+    end
   end
 
   -- Retransmit Me Message Request
   if template_id == 10026 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Retransmit Request
   if template_id == 10008 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Session Password Change Request
   if template_id == 10997 then
-    return true
+    if body_len == 96 then
+      return true
+    end
   end
 
   -- Session Registration Request
   if template_id == 10053 then
-    return true
+    if body_len == 40 then
+      return true
+    end
   end
 
   -- Subscribe Request
   if template_id == 10025 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Unsubscribe Request
   if template_id == 10006 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- User Login Request
   if template_id == 10018 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- User Logout Request
   if template_id == 10029 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- User Password Change Request
   if template_id == 10996 then
-    return true
+    if body_len == 96 then
+      return true
+    end
   end
 
   return false
@@ -19516,6 +19746,7 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.fingerprint = function(buffer)
   end
 
   local template_id = buffer(4, 2):le_uint()
+  local body_len = buffer(0, 4):le_uint()
 
   -- Broadcast Error Notification
   if template_id == 10032 then
@@ -19524,52 +19755,72 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.fingerprint = function(buffer)
 
   -- Debt Inquiry Response
   if template_id == 10391 then
-    return true
+    if body_len == 120 then
+      return true
+    end
   end
 
   -- Delete All Order Broadcast
   if template_id == 10122 then
-    return true
+    if body_len >= 128 and body_len <= 1048688 then
+      return true
+    end
   end
 
   -- Delete All Order Nr Response
   if template_id == 10124 then
-    return true
+    if body_len == 72 then
+      return true
+    end
   end
 
   -- Delete All Order Quote Event Broadcast
   if template_id == 10308 then
-    return true
+    if body_len == 80 then
+      return true
+    end
   end
 
   -- Delete All Order Response
   if template_id == 10121 then
-    return true
+    if body_len >= 96 and body_len <= 1048656 then
+      return true
+    end
   end
 
   -- Delete All Quote Broadcast
   if template_id == 10410 then
-    return true
+    if body_len >= 128 and body_len <= 524408 then
+      return true
+    end
   end
 
   -- Delete All Quote Response
   if template_id == 10409 then
-    return true
+    if body_len >= 80 and body_len <= 524360 then
+      return true
+    end
   end
 
   -- Delete Order Broadcast
   if template_id == 10112 then
-    return true
+    if body_len == 128 then
+      return true
+    end
   end
 
   -- Delete Order Nr Response
   if template_id == 10111 then
-    return true
+    if body_len == 120 then
+      return true
+    end
   end
 
   -- Delete Order Response
   if template_id == 10110 then
-    return true
+    if body_len == 136 then
+      return true
+    end
   end
 
   -- Forced Logout Notification
@@ -19579,57 +19830,79 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.fingerprint = function(buffer)
 
   -- Gateway Response
   if template_id == 10022 then
-    return true
+    if body_len == 104 then
+      return true
+    end
   end
 
   -- Gw Order Acknowledgement
   if template_id == 10990 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Heartbeat Notification
   if template_id == 10023 then
-    return true
+    if body_len == 16 then
+      return true
+    end
   end
 
   -- Inquire Session List Response
   if template_id == 10036 then
-    return true
+    if body_len >= 40 and body_len <= 524320 then
+      return true
+    end
   end
 
   -- Logon Response
   if template_id == 10001 then
-    return true
+    if body_len == 104 then
+      return true
+    end
   end
 
   -- Logout Response
   if template_id == 10003 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Mass Quote Response
   if template_id == 10406 then
-    return true
+    if body_len >= 88 and body_len <= 6208 then
+      return true
+    end
   end
 
   -- Modify Order Nr Response
   if template_id == 10108 then
-    return true
+    if body_len == 168 then
+      return true
+    end
   end
 
   -- Modify Order Response
   if template_id == 10107 then
-    return true
+    if body_len == 192 then
+      return true
+    end
   end
 
   -- Multi Leg Exec Report Broadcast
   if template_id == 10994 then
-    return true
+    if body_len >= 128 and body_len <= 2119688 then
+      return true
+    end
   end
 
   -- Multi Leg Exec Response
   if template_id == 10993 then
-    return true
+    if body_len >= 120 and body_len <= 2113560 then
+      return true
+    end
   end
 
   -- Multi Leg Order Reject
@@ -19639,12 +19912,16 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.fingerprint = function(buffer)
 
   -- New Order Nr Response
   if template_id == 10102 then
-    return true
+    if body_len == 152 then
+      return true
+    end
   end
 
   -- New Order Response
   if template_id == 10101 then
-    return true
+    if body_len == 184 then
+      return true
+    end
   end
 
   -- News Broadcast
@@ -19654,27 +19931,37 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.fingerprint = function(buffer)
 
   -- Order Exec Notification
   if template_id == 10104 then
-    return true
+    if body_len >= 216 and body_len <= 2107536 then
+      return true
+    end
   end
 
   -- Order Exec Report Broadcast
   if template_id == 10117 then
-    return true
+    if body_len >= 352 and body_len <= 2109712 then
+      return true
+    end
   end
 
   -- Order Exec Response
   if template_id == 10103 then
-    return true
+    if body_len >= 200 and body_len <= 2107520 then
+      return true
+    end
   end
 
   -- Quote Exec Report Broadcast
   if template_id == 10412 then
-    return true
+    if body_len >= 72 and body_len <= 26592 then
+      return true
+    end
   end
 
   -- Quote Execution Report
   if template_id == 10407 then
-    return true
+    if body_len >= 72 and body_len <= 2123712 then
+      return true
+    end
   end
 
   -- Reject
@@ -19684,12 +19971,16 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.fingerprint = function(buffer)
 
   -- Retransmit Me Message Response
   if template_id == 10027 then
-    return true
+    if body_len == 72 then
+      return true
+    end
   end
 
   -- Retransmit Response
   if template_id == 10009 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Risk Collateral Alert Admin Broadcast
@@ -19704,17 +19995,23 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.fingerprint = function(buffer)
 
   -- Risk Notification Broadcast
   if template_id == 10033 then
-    return true
+    if body_len == 112 then
+      return true
+    end
   end
 
   -- Service Availability Broadcast
   if template_id == 10030 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Session Password Change Response
   if template_id == 10995 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Session Registration Response
@@ -19724,52 +20021,72 @@ bse_bseindia_eti_fbe_v1_6_14.server_packet.fingerprint = function(buffer)
 
   -- Subscribe Response
   if template_id == 10005 then
-    return true
+    if body_len == 40 then
+      return true
+    end
   end
 
   -- Tm Trading Session Status Broadcast
   if template_id == 10501 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Throttle Update Notification
   if template_id == 10028 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Trade Broadcast
   if template_id == 10500 then
-    return true
+    if body_len == 352 then
+      return true
+    end
   end
 
   -- Trade Enhancement Broadcast
   if template_id == 10989 then
-    return true
+    if body_len == 128 then
+      return true
+    end
   end
 
   -- Trading Session Status Broadcast
   if template_id == 10307 then
-    return true
+    if body_len == 88 then
+      return true
+    end
   end
 
   -- Unsubscribe Response
   if template_id == 10007 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- User Login Response
   if template_id == 10019 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- User Logout Response
   if template_id == 10024 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- User Password Change Response
   if template_id == 10043 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   return false

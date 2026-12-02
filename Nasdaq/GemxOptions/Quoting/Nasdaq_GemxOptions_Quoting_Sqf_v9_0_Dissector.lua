@@ -408,6 +408,13 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.accepted_sequence_number.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -1212,6 +1219,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.firm_id.size = 4
 
 -- Display: Firm Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.firm_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Firm Id: No Value"
+  end
+
   return "Firm Id: "..value
 end
 
@@ -1221,6 +1233,11 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.firm_id.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.firm_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Firm Id: No Value"
+  end
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.firm_id, range, value, display)
 
@@ -1243,6 +1260,13 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.heartbeat_timeout.dissect = function(buffer,
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.heartbeat_timeout.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.heartbeat_timeout, range, value, "Heartbeat Timeout: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2400,6 +2424,13 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.requested_sequence_number.dissect = function
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

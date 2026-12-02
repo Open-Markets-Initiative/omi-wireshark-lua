@@ -320,6 +320,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.aggressor_side.dissect = function(buffer, o
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.aggressor_side.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Aggressor Side: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.aggressor_side, range, value, display)
 
   return offset + length, value
@@ -567,6 +572,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.credit_code.dissect = function(buffer, offs
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.credit_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Credit Code: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.credit_code, range, value, display)
 
   return offset + length, value
@@ -634,6 +644,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.currency_1.dissect = function(buffer, offse
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.currency_1.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Currency 1: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.currency_1, range, value, display)
 
   return offset + length, value
@@ -672,6 +687,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.currency_2.dissect = function(buffer, offse
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.currency_2.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Currency 2: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.currency_2, range, value, display)
 
@@ -987,6 +1007,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_id.dissect = function(buf
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.iceberg_tip_delay_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Iceberg Tip Delay Id: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.iceberg_tip_delay_id, range, value, display)
 
   return offset + length, value
@@ -1171,6 +1196,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id.dissect = function(buffer, 
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Security Id: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_security_id, range, value, display)
 
   return offset + length, value
@@ -1213,6 +1243,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id_source.dissect = function(b
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.leg_security_id_source.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Security Id Source: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_security_id_source, range, value, display)
 
@@ -1280,6 +1315,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_type.dissect = function(buffer, o
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Settl Type: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_settl_type, range, value, display)
 
@@ -1550,6 +1590,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_id.dissect = function(buffer, offs
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Md Entry Id: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_id, range, value, display)
 
@@ -1823,6 +1868,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_optional.dissect = function(b
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_type_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Md Entry Type Optional: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_type_optional, range, value, display)
 
@@ -2613,6 +2663,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.new_password.dissect = function(buffer, off
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.new_password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "New Password: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.new_password, range, value, display)
 
   return offset + length, value
@@ -2828,6 +2883,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.party_id.dissect = function(buffer, offset,
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.party_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Id: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_id, range, value, display)
 
   return offset + length, value
@@ -2870,6 +2930,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.party_id_source.dissect = function(buffer, 
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.party_id_source.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Id Source: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_id_source, range, value, display)
 
@@ -2939,6 +3004,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.password.dissect = function(buffer, offset,
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.password, range, value, display)
 
@@ -3237,6 +3307,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id.dissect = function(buffer, 
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Alt Id: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_alt_id, range, value, display)
 
   return offset + length, value
@@ -3282,6 +3357,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id_source.dissect = function(b
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_alt_id_source.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Alt Id Source: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_alt_id_source, range, value, display)
 
@@ -3361,6 +3441,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_id_optional.dissect = function(buf
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_id_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Id Optional: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_id_optional, range, value, display)
 
   return offset + length, value
@@ -3415,6 +3500,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_reject_reason.dissect = function(b
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_reject_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Reject Reason: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_reject_reason, range, value, display)
 
@@ -3547,6 +3637,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_response_type.dissect = function(b
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_response_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Response Type: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_response_type, range, value, display)
 
   return offset + length, value
@@ -3599,6 +3694,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_status.dissect = function(buffer, 
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Status: No Value"
+  end
+
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_status, range, value, display)
 
   return offset + length, value
@@ -3637,6 +3737,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.security_type.dissect = function(buffer, of
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.security_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Type: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_type, range, value, display)
 
@@ -3743,6 +3848,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.settl_type.dissect = function(buffer, offse
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.settl_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Settl Type: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.settl_type, range, value, display)
 
@@ -3874,6 +3984,11 @@ lseg_ndfmatching_marketdata_sbe_v1_6.symbol.dissect = function(buffer, offset, p
   end
 
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol: No Value"
+  end
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.symbol, range, value, display)
 

@@ -310,6 +310,13 @@ nasdaq_utp_snapshot_utp_v5_0.accepted_sequence_number.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_utp_snapshot_utp_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_utp_snapshot_utp_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -378,6 +385,11 @@ nasdaq_utp_snapshot_utp_v5_0.adf_market_participant_identifier.size = 4
 
 -- Display: Adf Market Participant Identifier
 nasdaq_utp_snapshot_utp_v5_0.adf_market_participant_identifier.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Adf Market Participant Identifier: No Value"
+  end
+
   return "Adf Market Participant Identifier: "..value
 end
 
@@ -387,6 +399,11 @@ nasdaq_utp_snapshot_utp_v5_0.adf_market_participant_identifier.dissect = functio
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_utp_snapshot_utp_v5_0.adf_market_participant_identifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Adf Market Participant Identifier: No Value"
+  end
 
   parent:add(omi_nasdaq_utp_snapshot_utp_v5_0.fields.adf_market_participant_identifier, range, value, display)
 
@@ -2492,6 +2509,13 @@ nasdaq_utp_snapshot_utp_v5_0.requested_sequence_number.dissect = function(buffer
   local length = nasdaq_utp_snapshot_utp_v5_0.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_utp_snapshot_utp_v5_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

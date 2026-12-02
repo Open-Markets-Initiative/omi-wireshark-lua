@@ -359,8 +359,21 @@ end
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.customer_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.customer_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.customer_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Customer Indicator: No Value"
+  end
 
   parent:add(omi_cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.fields.customer_indicator, range, value, display)
 
@@ -623,6 +636,11 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.participant_id.size = 4
 
 -- Display: Participant Id
 cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.participant_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id: No Value"
+  end
+
   return "Participant Id: "..value
 end
 
@@ -632,6 +650,11 @@ cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.participant_id.dissect = fu
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.participant_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id: No Value"
+  end
 
   parent:add(omi_cboe_byxequities_multicastdepthofbook_pitch_v2_41_66.fields.participant_id, range, value, display)
 

@@ -439,6 +439,13 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.match_number.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.match_number, range, value, "Match Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.match_number, range, value, "Match Number: Not Applicable")
@@ -539,6 +546,13 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.reference.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.reference, range, value, "Reference: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.reference, range, value, "Reference: Not Applicable")
@@ -592,6 +606,13 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.shares.dissect = function(buffer, offset,
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.shares, range, value, "Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -669,6 +690,13 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.time_in_force.dissect = function(buffer, 
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.time_in_force.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.time_in_force, range, value, "Time In Force: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

@@ -260,6 +260,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.cross_price.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.cross_price, range, value, "Cross Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.cross_price, range, value, "Cross Price: Not Applicable")
@@ -326,6 +333,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.current_reference_price.dissect =
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.current_reference_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.current_reference_price, range, value, "Current Reference Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -428,6 +442,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.far_price.dissect = function(buff
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.far_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.far_price, range, value, "Far Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -542,6 +563,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.imbalance_shares.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.imbalance_shares, range, value, "Imbalance Shares: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.imbalance_shares, range, value, "Imbalance Shares: Not Applicable")
@@ -605,6 +633,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.match_number.dissect = function(b
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.match_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.match_number, range, value, "Match Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -721,6 +756,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.near_price.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.near_price, range, value, "Near Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.near_price, range, value, "Near Price: Not Applicable")
@@ -752,6 +794,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.paired_shares.dissect = function(
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.paired_shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.paired_shares, range, value, "Paired Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -984,6 +1033,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.round_lot_size.dissect = function
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.round_lot_size, range, value, "Round Lot Size: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
@@ -1089,6 +1145,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.shares.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.shares, range, value, "Shares: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.shares, range, value, "Shares: Not Applicable")
@@ -1180,6 +1243,13 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.timestamp.dissect = function(buff
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2012.fields.timestamp, range, value, "Timestamp: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

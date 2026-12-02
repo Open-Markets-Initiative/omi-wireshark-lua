@@ -469,8 +469,21 @@ end
 hkex_hkexsecurities_indexrefresh_omd_v1_46.index_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_indexrefresh_omd_v1_46.index_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = hkex_hkexsecurities_indexrefresh_omd_v1_46.index_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Index Status: No Value"
+  end
 
   parent:add(omi_hkex_hkexsecurities_indexrefresh_omd_v1_46.fields.index_status, range, value, display)
 

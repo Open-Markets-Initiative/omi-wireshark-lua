@@ -299,6 +299,11 @@ eurex_t7_edci_fbe_v13_0.affected_fix_cl_ord_id.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.affected_fix_cl_ord_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Affected Fix Cl Ord Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.affected_fix_cl_ord_id, range, value, display)
 
   return offset + length, value
@@ -326,6 +331,11 @@ eurex_t7_edci_fbe_v13_0.affected_fix_orig_cl_ord_id.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.affected_fix_orig_cl_ord_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Affected Fix Orig Cl Ord Id: No Value"
+  end
 
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.affected_fix_orig_cl_ord_id, range, value, display)
 
@@ -730,6 +740,11 @@ eurex_t7_edci_fbe_v13_0.default_cstm_appl_ver_id.dissect = function(buffer, offs
 
   local display = eurex_t7_edci_fbe_v13_0.default_cstm_appl_ver_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Cstm Appl Ver Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.default_cstm_appl_ver_id, range, value, display)
 
   return offset + length, value
@@ -761,6 +776,11 @@ eurex_t7_edci_fbe_v13_0.default_cstm_appl_ver_sub_id.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.default_cstm_appl_ver_sub_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Cstm Appl Ver Sub Id: No Value"
+  end
 
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.default_cstm_appl_ver_sub_id, range, value, display)
 
@@ -1146,6 +1166,11 @@ eurex_t7_edci_fbe_v13_0.fix_cl_ord_id.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.fix_cl_ord_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Cl Ord Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.fix_cl_ord_id, range, value, display)
 
   return offset + length, value
@@ -1173,6 +1198,11 @@ eurex_t7_edci_fbe_v13_0.fix_orig_cl_ord_id.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.fix_orig_cl_ord_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Orig Cl Ord Id: No Value"
+  end
 
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.fix_orig_cl_ord_id, range, value, display)
 
@@ -1202,6 +1232,11 @@ eurex_t7_edci_fbe_v13_0.free_text_1.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.free_text_1.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text 1: No Value"
+  end
+
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.free_text_1, range, value, display)
 
   return offset + length, value
@@ -1230,6 +1265,11 @@ eurex_t7_edci_fbe_v13_0.free_text_2.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.free_text_2.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text 2: No Value"
+  end
+
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.free_text_2, range, value, display)
 
   return offset + length, value
@@ -1257,6 +1297,11 @@ eurex_t7_edci_fbe_v13_0.free_text_3.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.free_text_3.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text 3: No Value"
+  end
 
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.free_text_3, range, value, display)
 
@@ -1984,6 +2029,11 @@ eurex_t7_edci_fbe_v13_0.party_end_client_identification.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.party_end_client_identification.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party End Client Identification: No Value"
+  end
+
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.party_end_client_identification, range, value, display)
 
   return offset + length, value
@@ -2011,6 +2061,11 @@ eurex_t7_edci_fbe_v13_0.party_executing_firm.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_edci_fbe_v13_0.party_executing_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Executing Firm: No Value"
+  end
 
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.party_executing_firm, range, value, display)
 
@@ -2223,6 +2278,11 @@ eurex_t7_edci_fbe_v13_0.password.dissect = function(buffer, offset, packet, pare
   end
 
   local display = eurex_t7_edci_fbe_v13_0.password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
 
   parent:add(omi_eurex_t7_edci_fbe_v13_0.fields.password, range, value, display)
 
@@ -4972,20 +5032,27 @@ eurex_t7_edci_fbe_v13_0.client_packet.fingerprint = function(buffer)
   end
 
   local template_id = buffer(4, 2):le_uint()
+  local body_len = buffer(0, 4):le_uint()
 
   -- Heartbeat
   if template_id == 10011 then
-    return true
+    if body_len == 8 then
+      return true
+    end
   end
 
   -- Logon Request
   if template_id == 10000 then
-    return true
+    if body_len == 88 then
+      return true
+    end
   end
 
   -- Logout Request
   if template_id == 10002 then
-    return true
+    if body_len == 16 then
+      return true
+    end
   end
 
   return false
@@ -4998,10 +5065,13 @@ eurex_t7_edci_fbe_v13_0.server_packet.fingerprint = function(buffer)
   end
 
   local template_id = buffer(4, 2):le_uint()
+  local body_len = buffer(0, 4):le_uint()
 
   -- Delete Order Broadcast
   if template_id == 10902 then
-    return true
+    if body_len >= 40 and body_len <= 5767120 then
+      return true
+    end
   end
 
   -- Forced Logout Notification
@@ -5011,27 +5081,37 @@ eurex_t7_edci_fbe_v13_0.server_packet.fingerprint = function(buffer)
 
   -- Heartbeat Notification
   if template_id == 10023 then
-    return true
+    if body_len == 16 then
+      return true
+    end
   end
 
   -- Logon Response
   if template_id == 10001 then
-    return true
+    if body_len == 80 then
+      return true
+    end
   end
 
   -- Logout Response
   if template_id == 10003 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Order Exec Report Broadcast
   if template_id == 10901 then
-    return true
+    if body_len >= 272 and body_len <= 6392 then
+      return true
+    end
   end
 
   -- Partition List Notification
   if template_id == 10037 then
-    return true
+    if body_len >= 24 and body_len <= 2064 then
+      return true
+    end
   end
 
   -- Reject
@@ -5041,12 +5121,16 @@ eurex_t7_edci_fbe_v13_0.server_packet.fingerprint = function(buffer)
 
   -- Session List Notification
   if template_id == 10036 then
-    return true
+    if body_len >= 24 and body_len <= 1048584 then
+      return true
+    end
   end
 
   -- Session Status Broadcast
   if template_id == 10903 then
-    return true
+    if body_len == 40 then
+      return true
+    end
   end
 
   return false

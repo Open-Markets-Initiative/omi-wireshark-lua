@@ -280,6 +280,13 @@ jpx_osederivatives_geniuminet_ouch_v5_0.accepted_sequence_number.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -363,6 +370,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_account.size = 16
 
 -- Display: Client Account
 jpx_osederivatives_geniuminet_ouch_v5_0.client_account.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Client Account: No Value"
+  end
+
   return "Client Account: "..value
 end
 
@@ -372,6 +384,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.client_account.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.client_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Account: No Value"
+  end
 
   parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.client_account, range, value, display)
 
@@ -440,6 +457,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.customer_info.size = 15
 
 -- Display: Customer Info
 jpx_osederivatives_geniuminet_ouch_v5_0.customer_info.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Customer Info: No Value"
+  end
+
   return "Customer Info: "..value
 end
 
@@ -449,6 +471,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.customer_info.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.customer_info.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Customer Info: No Value"
+  end
 
   parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.customer_info, range, value, display)
 
@@ -511,6 +538,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.exchange_info.size = 32
 
 -- Display: Exchange Info
 jpx_osederivatives_geniuminet_ouch_v5_0.exchange_info.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Exchange Info: No Value"
+  end
+
   return "Exchange Info: "..value
 end
 
@@ -520,6 +552,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.exchange_info.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.exchange_info.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Exchange Info: No Value"
+  end
 
   parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.exchange_info, range, value, display)
 
@@ -685,6 +722,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_token.size = 14
 
 -- Display: Order Token
 jpx_osederivatives_geniuminet_ouch_v5_0.order_token.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Order Token: No Value"
+  end
+
   return "Order Token: "..value
 end
 
@@ -694,6 +736,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.order_token.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.order_token.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Order Token: No Value"
+  end
 
   parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.order_token, range, value, display)
 
@@ -1050,6 +1097,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.replacement_order_token.size = 14
 
 -- Display: Replacement Order Token
 jpx_osederivatives_geniuminet_ouch_v5_0.replacement_order_token.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Replacement Order Token: No Value"
+  end
+
   return "Replacement Order Token: "..value
 end
 
@@ -1059,6 +1111,11 @@ jpx_osederivatives_geniuminet_ouch_v5_0.replacement_order_token.dissect = functi
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = jpx_osederivatives_geniuminet_ouch_v5_0.replacement_order_token.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Replacement Order Token: No Value"
+  end
 
   parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.replacement_order_token, range, value, display)
 
@@ -1081,6 +1138,13 @@ jpx_osederivatives_geniuminet_ouch_v5_0.requested_sequence_number.dissect = func
   local length = jpx_osederivatives_geniuminet_ouch_v5_0.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_jpx_osederivatives_geniuminet_ouch_v5_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

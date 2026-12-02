@@ -389,6 +389,13 @@ finra_trace_spds144a_dfi_v2_1.change_indicator.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: Not Applicable")
@@ -425,8 +432,21 @@ end
 finra_trace_spds144a_dfi_v2_1.contra_party_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.contra_party_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = finra_trace_spds144a_dfi_v2_1.contra_party_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Contra Party Type: No Value"
+  end
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.contra_party_type, range, value, display)
 
@@ -663,6 +683,13 @@ finra_trace_spds144a_dfi_v2_1.day.dissect = function(buffer, offset, packet, par
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.day, range, value, "Day: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
@@ -838,6 +865,13 @@ finra_trace_spds144a_dfi_v2_1.hour.dissect = function(buffer, offset, packet, pa
   local length = finra_trace_spds144a_dfi_v2_1.hour.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.hour, range, value, "Hour: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1062,6 +1096,13 @@ finra_trace_spds144a_dfi_v2_1.minute.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.minute, range, value, "Minute: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
@@ -1093,6 +1134,13 @@ finra_trace_spds144a_dfi_v2_1.month.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.month, range, value, "Month: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.month, range, value, "Month: Not Applicable")
@@ -1123,6 +1171,13 @@ finra_trace_spds144a_dfi_v2_1.original_trade_identifier.dissect = function(buffe
   local length = finra_trace_spds144a_dfi_v2_1.original_trade_identifier.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1319,8 +1374,21 @@ end
 finra_trace_spds144a_dfi_v2_1.reporting_party_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.reporting_party_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = finra_trace_spds144a_dfi_v2_1.reporting_party_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Reporting Party Type: No Value"
+  end
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.reporting_party_type, range, value, display)
 
@@ -1422,6 +1490,13 @@ finra_trace_spds144a_dfi_v2_1.second.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.second, range, value, "Second: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
@@ -1502,8 +1577,21 @@ end
 finra_trace_spds144a_dfi_v2_1.side.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = finra_trace_spds144a_dfi_v2_1.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.side, range, value, display)
 
@@ -1627,6 +1715,13 @@ finra_trace_spds144a_dfi_v2_1.trade_identifier.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: Not Applicable")
@@ -1686,6 +1781,13 @@ finra_trace_spds144a_dfi_v2_1.year.dissect = function(buffer, offset, packet, pa
   local length = finra_trace_spds144a_dfi_v2_1.year.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.year, range, value, "Year: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

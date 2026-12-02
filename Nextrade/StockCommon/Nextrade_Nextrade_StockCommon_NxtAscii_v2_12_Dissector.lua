@@ -508,6 +508,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.a_base_price_to_trigger_dynamic_vi.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.a_base_price_to_trigger_dynamic_vi, range, value, "A Base Price To Trigger Dynamic Vi: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.a_base_price_to_trigger_dynamic_vi, range, value, "A Base Price To Trigger Dynamic Vi: Not Applicable")
@@ -538,6 +545,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.a_base_price_to_trigger_static_vi.d
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.a_base_price_to_trigger_static_vi.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.a_base_price_to_trigger_static_vi, range, value, "A Base Price To Trigger Static Vi: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -570,6 +584,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.a_designated_number_for_an_issue_fr
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.a_designated_number_for_an_issue_from_krx, range, value, "A Designated Number For An Issue From Krx: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.a_designated_number_for_an_issue_from_krx, range, value, "A Designated Number For An Issue From Krx: Not Applicable")
@@ -600,6 +621,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.a_price_change_against_the_previous
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.a_price_change_against_the_previous_day.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.a_price_change_against_the_previous_day, range, value, "A Price Change Against The Previous Day: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -769,6 +797,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.accumulated_ask_trading_volume.diss
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.accumulated_ask_trading_volume, range, value, "Accumulated Ask Trading Volume: Not Applicable")
@@ -844,6 +879,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.accumulated_bid_trading_volume.diss
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.accumulated_bid_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.accumulated_bid_trading_volume, range, value, "Accumulated Bid Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -921,6 +963,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.accumulated_trading_volume.dissect 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
@@ -997,6 +1046,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.after_market_accumulated_trading_vo
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.after_market_accumulated_trading_volume, range, value, "After Market Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.after_market_accumulated_trading_volume, range, value, "After Market Accumulated Trading Volume: Not Applicable")
@@ -1019,6 +1075,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.after_market_possibility.size = 1
 
 -- Display: After Market Possibility
 nextrade_nextrade_stockcommon_nxtascii_v2_12.after_market_possibility.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "After Market Possibility: No Value"
+  end
+
   return "After Market Possibility: "..value
 end
 
@@ -1026,8 +1087,21 @@ end
 nextrade_nextrade_stockcommon_nxtascii_v2_12.after_market_possibility.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.after_market_possibility.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.after_market_possibility.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "After Market Possibility: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.after_market_possibility, range, value, display)
 
@@ -1088,6 +1162,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.announcement_of_estimated_trading_p
 
 -- Display: Announcement Of Estimated Trading Price
 nextrade_nextrade_stockcommon_nxtascii_v2_12.announcement_of_estimated_trading_price.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Announcement Of Estimated Trading Price: No Value"
+  end
+
   return "Announcement Of Estimated Trading Price: "..value
 end
 
@@ -1095,8 +1174,21 @@ end
 nextrade_nextrade_stockcommon_nxtascii_v2_12.announcement_of_estimated_trading_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.announcement_of_estimated_trading_price.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.announcement_of_estimated_trading_price.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Announcement Of Estimated Trading Price: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.announcement_of_estimated_trading_price, range, value, display)
 
@@ -1164,6 +1256,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.appraised_price.dissect = function(
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.appraised_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.appraised_price, range, value, "Appraised Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1287,6 +1386,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.arbitrage_ask_principal_trading_vol
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.arbitrage_ask_principal_trading_volume, range, value, "Arbitrage Ask Principal Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.arbitrage_ask_principal_trading_volume, range, value, "Arbitrage Ask Principal Trading Volume: Not Applicable")
@@ -1362,6 +1468,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.arbitrage_ask_trust_trading_volume.
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.arbitrage_ask_trust_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.arbitrage_ask_trust_trading_volume, range, value, "Arbitrage Ask Trust Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1439,6 +1552,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.arbitrage_bid_principal_trading_vol
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.arbitrage_bid_principal_trading_volume, range, value, "Arbitrage Bid Principal Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.arbitrage_bid_principal_trading_volume, range, value, "Arbitrage Bid Principal Trading Volume: Not Applicable")
@@ -1515,6 +1635,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.arbitrage_bid_trust_trading_volume.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.arbitrage_bid_trust_trading_volume, range, value, "Arbitrage Bid Trust Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.arbitrage_bid_trust_trading_volume, range, value, "Arbitrage Bid Trust Trading Volume: Not Applicable")
@@ -1545,6 +1672,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_1_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_1_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_1_price, range, value, "Ask Level 1 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1577,6 +1711,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_1_volume.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: Not Applicable")
@@ -1607,6 +1748,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_10_price.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_10_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_10_price, range, value, "Ask Level 10 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1639,6 +1787,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_10_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_10_volume, range, value, "Ask Level 10 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_10_volume, range, value, "Ask Level 10 Volume: Not Applicable")
@@ -1669,6 +1824,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_2_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_2_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_2_price, range, value, "Ask Level 2 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1701,6 +1863,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_2_volume.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: Not Applicable")
@@ -1731,6 +1900,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_3_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_3_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_3_price, range, value, "Ask Level 3 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1763,6 +1939,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_3_volume.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_3_volume, range, value, "Ask Level 3 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_3_volume, range, value, "Ask Level 3 Volume: Not Applicable")
@@ -1793,6 +1976,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_4_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_4_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_4_price, range, value, "Ask Level 4 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1825,6 +2015,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_4_volume.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: Not Applicable")
@@ -1855,6 +2052,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_5_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_5_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_5_price, range, value, "Ask Level 5 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1887,6 +2091,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_5_volume.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_5_volume, range, value, "Ask Level 5 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_5_volume, range, value, "Ask Level 5 Volume: Not Applicable")
@@ -1917,6 +2128,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_6_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_6_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_6_price, range, value, "Ask Level 6 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1949,6 +2167,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_6_volume.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: Not Applicable")
@@ -1979,6 +2204,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_7_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_7_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_7_price, range, value, "Ask Level 7 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2011,6 +2243,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_7_volume.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_7_volume, range, value, "Ask Level 7 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_7_volume, range, value, "Ask Level 7 Volume: Not Applicable")
@@ -2041,6 +2280,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_8_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_8_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_8_price, range, value, "Ask Level 8 Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2073,6 +2319,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_8_volume.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: Not Applicable")
@@ -2104,6 +2357,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_9_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_9_price, range, value, "Ask Level 9 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_9_price, range, value, "Ask Level 9 Price: Not Applicable")
@@ -2134,6 +2394,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_9_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_level_9_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_level_9_volume, range, value, "Ask Level 9 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2391,6 +2658,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_trading_volume_1.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_trading_volume_1, range, value, "Ask Trading Volume 1: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_trading_volume_1, range, value, "Ask Trading Volume 1: Not Applicable")
@@ -2421,6 +2695,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_trading_volume_2.dissect = func
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_trading_volume_2.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_trading_volume_2, range, value, "Ask Trading Volume 2: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2453,6 +2734,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_trading_volume_3.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_trading_volume_3, range, value, "Ask Trading Volume 3: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_trading_volume_3, range, value, "Ask Trading Volume 3: Not Applicable")
@@ -2484,6 +2772,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_trading_volume_4.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_trading_volume_4, range, value, "Ask Trading Volume 4: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_trading_volume_4, range, value, "Ask Trading Volume 4: Not Applicable")
@@ -2514,6 +2809,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_trading_volume_5.dissect = func
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.ask_trading_volume_5.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.ask_trading_volume_5, range, value, "Ask Trading Volume 5: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2569,6 +2871,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.base_price.dissect = function(buffe
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.base_price, range, value, "Base Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.base_price, range, value, "Base Price: Not Applicable")
@@ -2614,6 +2923,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.basket_trading_in_the_pre_opening_m
 
 -- Display: Basket Trading In The Pre Opening Market
 nextrade_nextrade_stockcommon_nxtascii_v2_12.basket_trading_in_the_pre_opening_market.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Basket Trading In The Pre Opening Market: No Value"
+  end
+
   return "Basket Trading In The Pre Opening Market: "..value
 end
 
@@ -2621,8 +2935,21 @@ end
 nextrade_nextrade_stockcommon_nxtascii_v2_12.basket_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.basket_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.basket_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Basket Trading In The Pre Opening Market: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.basket_trading_in_the_pre_opening_market, range, value, display)
 
@@ -2645,6 +2972,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.best_favorable_order_permission_typ
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.best_favorable_order_permission_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2677,6 +3011,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_1_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_1_price, range, value, "Bid Level 1 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_1_price, range, value, "Bid Level 1 Price: Not Applicable")
@@ -2707,6 +3048,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_1_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_1_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_1_volume, range, value, "Bid Level 1 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2739,6 +3087,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_10_price.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_10_price, range, value, "Bid Level 10 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_10_price, range, value, "Bid Level 10 Price: Not Applicable")
@@ -2769,6 +3124,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_10_volume.dissect = funct
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_10_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_10_volume, range, value, "Bid Level 10 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2801,6 +3163,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_2_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_2_price, range, value, "Bid Level 2 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_2_price, range, value, "Bid Level 2 Price: Not Applicable")
@@ -2831,6 +3200,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_2_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_2_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_2_volume, range, value, "Bid Level 2 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2863,6 +3239,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_3_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_3_price, range, value, "Bid Level 3 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_3_price, range, value, "Bid Level 3 Price: Not Applicable")
@@ -2893,6 +3276,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_3_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_3_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_3_volume, range, value, "Bid Level 3 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2925,6 +3315,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_4_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_4_price, range, value, "Bid Level 4 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_4_price, range, value, "Bid Level 4 Price: Not Applicable")
@@ -2955,6 +3352,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_4_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_4_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_4_volume, range, value, "Bid Level 4 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2987,6 +3391,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_5_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_5_price, range, value, "Bid Level 5 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_5_price, range, value, "Bid Level 5 Price: Not Applicable")
@@ -3017,6 +3428,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_5_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_5_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_5_volume, range, value, "Bid Level 5 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3049,6 +3467,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_6_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_6_price, range, value, "Bid Level 6 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_6_price, range, value, "Bid Level 6 Price: Not Applicable")
@@ -3079,6 +3504,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_6_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_6_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_6_volume, range, value, "Bid Level 6 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3111,6 +3543,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_7_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_7_price, range, value, "Bid Level 7 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_7_price, range, value, "Bid Level 7 Price: Not Applicable")
@@ -3141,6 +3580,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_7_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_7_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_7_volume, range, value, "Bid Level 7 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3173,6 +3619,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_8_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_8_price, range, value, "Bid Level 8 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_8_price, range, value, "Bid Level 8 Price: Not Applicable")
@@ -3203,6 +3656,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_8_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_8_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_8_volume, range, value, "Bid Level 8 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3235,6 +3695,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_9_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_9_price, range, value, "Bid Level 9 Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_9_price, range, value, "Bid Level 9 Price: Not Applicable")
@@ -3265,6 +3732,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_9_volume.dissect = functi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_level_9_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_level_9_volume, range, value, "Bid Level 9 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3522,6 +3996,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_trading_volume_1.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_trading_volume_1, range, value, "Bid Trading Volume 1: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_trading_volume_1, range, value, "Bid Trading Volume 1: Not Applicable")
@@ -3552,6 +4033,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_trading_volume_2.dissect = func
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_trading_volume_2.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_trading_volume_2, range, value, "Bid Trading Volume 2: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3584,6 +4072,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_trading_volume_3.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_trading_volume_3, range, value, "Bid Trading Volume 3: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_trading_volume_3, range, value, "Bid Trading Volume 3: Not Applicable")
@@ -3614,6 +4109,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_trading_volume_4.dissect = func
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_trading_volume_4.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_trading_volume_4, range, value, "Bid Trading Volume 4: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3646,6 +4148,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.bid_trading_volume_5.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_trading_volume_5, range, value, "Bid Trading Volume 5: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.bid_trading_volume_5, range, value, "Bid Trading Volume 5: Not Applicable")
@@ -3668,6 +4177,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.block_trading_in_the_pre_opening_ma
 
 -- Display: Block Trading In The Pre Opening Market
 nextrade_nextrade_stockcommon_nxtascii_v2_12.block_trading_in_the_pre_opening_market.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Block Trading In The Pre Opening Market: No Value"
+  end
+
   return "Block Trading In The Pre Opening Market: "..value
 end
 
@@ -3675,8 +4189,21 @@ end
 nextrade_nextrade_stockcommon_nxtascii_v2_12.block_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.block_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.block_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Block Trading In The Pre Opening Market: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.block_trading_in_the_pre_opening_market, range, value, display)
 
@@ -3699,6 +4226,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.board_event_group_code.dissect = fu
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.board_event_group_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3800,6 +4334,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_arbitrage_quantity.dissect
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_arbitrage_quantity, range, value, "Buy Side Arbitrage Quantity: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_arbitrage_quantity, range, value, "Buy Side Arbitrage Quantity: Not Applicable")
@@ -3830,6 +4371,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_arbitrage_trading_remainin
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_arbitrage_trading_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_arbitrage_trading_remaining_quantity, range, value, "Buy Side Arbitrage Trading Remaining Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -3907,6 +4455,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_arbitrage_volume.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_arbitrage_volume, range, value, "Buy Side Arbitrage Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_arbitrage_volume, range, value, "Buy Side Arbitrage Volume: Not Applicable")
@@ -3938,6 +4493,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_non_arbitrage_quantity.dis
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_non_arbitrage_quantity, range, value, "Buy Side Non Arbitrage Quantity: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_non_arbitrage_quantity, range, value, "Buy Side Non Arbitrage Quantity: Not Applicable")
@@ -3968,6 +4530,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_non_arbitrage_remaining_qu
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_non_arbitrage_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_non_arbitrage_remaining_quantity, range, value, "Buy Side Non Arbitrage Remaining Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4044,6 +4613,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_non_arbitrage_volume.disse
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.buy_side_non_arbitrage_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.buy_side_non_arbitrage_volume, range, value, "Buy Side Non Arbitrage Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4240,6 +4816,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price.dissect = function(bu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price, range, value, "Closing Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price, range, value, "Closing Price: Not Applicable")
@@ -4270,6 +4853,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_base_price_of_buy_in.
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_base_price_of_buy_in.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price_base_price_of_buy_in, range, value, "Closing Price Base Price Of Buy In: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4302,6 +4892,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_lower_limit_of_buy_in
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price_lower_limit_of_buy_in, range, value, "Closing Price Lower Limit Of Buy In: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price_lower_limit_of_buy_in, range, value, "Closing Price Lower Limit Of Buy In: Not Applicable")
@@ -4324,6 +4921,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_in_the_pre_op
 
 -- Display: Closing Price Trading In The Pre Opening Market
 nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_in_the_pre_opening_market.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Closing Price Trading In The Pre Opening Market: No Value"
+  end
+
   return "Closing Price Trading In The Pre Opening Market: "..value
 end
 
@@ -4331,8 +4933,21 @@ end
 nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Closing Price Trading In The Pre Opening Market: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price_trading_in_the_pre_opening_market, range, value, display)
 
@@ -4347,6 +4962,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_possibility_i
 
 -- Display: Closing Price Trading Possibility In The After Hours
 nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_possibility_in_the_after_hours.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Closing Price Trading Possibility In The After Hours: No Value"
+  end
+
   return "Closing Price Trading Possibility In The After Hours: "..value
 end
 
@@ -4354,8 +4974,21 @@ end
 nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_possibility_in_the_after_hours.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_possibility_in_the_after_hours.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_trading_possibility_in_the_after_hours.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Closing Price Trading Possibility In The After Hours: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price_trading_possibility_in_the_after_hours, range, value, display)
 
@@ -4402,6 +5035,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_upper_limit_of_buy_in
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price_upper_limit_of_buy_in, range, value, "Closing Price Upper Limit Of Buy In: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price_upper_limit_of_buy_in, range, value, "Closing Price Upper Limit Of Buy In: Not Applicable")
@@ -4432,6 +5072,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_weighted_stock_price_
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.closing_price_weighted_stock_price_average.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.closing_price_weighted_stock_price_average, range, value, "Closing Price Weighted Stock Price Average: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4464,6 +5111,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.competition_board_trade_permission_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.competition_board_trade_permission_code, range, value, "Competition Board Trade Permission Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.competition_board_trade_permission_code, range, value, "Competition Board Trade Permission Code: Not Applicable")
@@ -4494,6 +5148,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.conditioned_order_permission_type_c
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.conditioned_order_permission_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4594,6 +5255,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.covered_short_selling_trading_volum
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.covered_short_selling_trading_volume, range, value, "Covered Short Selling Trading Volume: Not Applicable")
@@ -4671,6 +5339,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.current_price.dissect = function(bu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.current_price, range, value, "Current Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.current_price, range, value, "Current Price: Not Applicable")
@@ -4716,6 +5391,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.delisting_date.size = 8
 
 -- Display: Delisting Date
 nextrade_nextrade_stockcommon_nxtascii_v2_12.delisting_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Delisting Date: No Value"
+  end
+
   return "Delisting Date: "..value
 end
 
@@ -4725,6 +5405,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.delisting_date.dissect = function(b
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding))
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.delisting_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Delisting Date: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.delisting_date, range, value, display)
 
@@ -4930,6 +5615,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.estimated_trading_price.dissect = f
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.estimated_trading_price, range, value, "Estimated Trading Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.estimated_trading_price, range, value, "Estimated Trading Price: Not Applicable")
@@ -4960,6 +5652,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.estimated_trading_volume.dissect = 
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.estimated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5211,6 +5910,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.exercising_period.size = 8
 
 -- Display: Exercising Period
 nextrade_nextrade_stockcommon_nxtascii_v2_12.exercising_period.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Exercising Period: No Value"
+  end
+
   return "Exercising Period: "..value
 end
 
@@ -5220,6 +5924,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.exercising_period.dissect = functio
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding))
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.exercising_period.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Exercising Period: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.exercising_period, range, value, display)
 
@@ -5280,6 +5989,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.expiration_date_for_right.size = 8
 
 -- Display: Expiration Date For Right
 nextrade_nextrade_stockcommon_nxtascii_v2_12.expiration_date_for_right.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Expiration Date For Right: No Value"
+  end
+
   return "Expiration Date For Right: "..value
 end
 
@@ -5289,6 +6003,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.expiration_date_for_right.dissect =
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding))
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.expiration_date_for_right.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Expiration Date For Right: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.expiration_date_for_right, range, value, display)
 
@@ -5358,6 +6077,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.first_best_order_permission_type.di
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.first_best_order_permission_type, range, value, "First Best Order Permission Type: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.first_best_order_permission_type, range, value, "First Best Order Permission Type: Not Applicable")
@@ -5411,6 +6137,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.highest_order_price.dissect = funct
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.highest_order_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.highest_order_price, range, value, "Highest Order Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5756,6 +6489,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.isin_code_of_a_common_stock.size = 
 
 -- Display: Isin Code Of A Common Stock
 nextrade_nextrade_stockcommon_nxtascii_v2_12.isin_code_of_a_common_stock.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin Code Of A Common Stock: No Value"
+  end
+
   return "Isin Code Of A Common Stock: "..value
 end
 
@@ -5765,6 +6503,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.isin_code_of_a_common_stock.dissect
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding))
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.isin_code_of_a_common_stock.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin Code Of A Common Stock: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.isin_code_of_a_common_stock, range, value, display)
 
@@ -5810,6 +6553,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.issuing_price.dissect = function(bu
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.issuing_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.issuing_price, range, value, "Issuing Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5888,6 +6638,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.limit_order_permission_type_code.di
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: Not Applicable")
@@ -5965,6 +6722,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.lot_size_after_hours_trading.dissec
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: Not Applicable")
@@ -6019,6 +6783,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.lower_limit_price.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.lower_limit_price, range, value, "Lower Limit Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.lower_limit_price, range, value, "Lower Limit Price: Not Applicable")
@@ -6049,6 +6820,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.lower_limit_price_on_the_single_pri
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, "Lower Limit Price On The Single Price Trade In The Off Hours Session: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6081,6 +6859,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.lowest_order_price.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.lowest_order_price, range, value, "Lowest Order Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.lowest_order_price, range, value, "Lowest Order Price: Not Applicable")
@@ -6111,6 +6896,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.lp_holding_quantity.dissect = funct
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.lp_holding_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6210,6 +7002,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.main_market_accumulated_trading_vol
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.main_market_accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.main_market_accumulated_trading_volume, range, value, "Main Market Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6357,6 +7156,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.market_price_order_permission_type_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: Not Applicable")
@@ -6410,6 +7216,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.member_firm_trust_principal_type_co
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.member_firm_trust_principal_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.member_firm_trust_principal_type_code, range, value, "Member Firm Trust Principal Type Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -6695,6 +7508,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.message_sequence_number.dissect = f
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
@@ -6726,6 +7546,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.mid_price.dissect = function(buffer
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.mid_price, range, value, "Mid Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.mid_price, range, value, "Mid Price: Not Applicable")
@@ -6756,6 +7583,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.mid_price_order_permission_type_cod
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.mid_price_order_permission_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.mid_price_order_permission_type_code, range, value, "Mid Price Order Permission Type Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -6925,6 +7759,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.non_arbitrage_ask_principal_trading
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.non_arbitrage_ask_principal_trading_volume, range, value, "Non Arbitrage Ask Principal Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.non_arbitrage_ask_principal_trading_volume, range, value, "Non Arbitrage Ask Principal Trading Volume: Not Applicable")
@@ -7000,6 +7841,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.non_arbitrage_ask_trust_trading_vol
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.non_arbitrage_ask_trust_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.non_arbitrage_ask_trust_trading_volume, range, value, "Non Arbitrage Ask Trust Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7077,6 +7925,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.non_arbitrage_bid_principal_trading
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.non_arbitrage_bid_principal_trading_volume, range, value, "Non Arbitrage Bid Principal Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.non_arbitrage_bid_principal_trading_volume, range, value, "Non Arbitrage Bid Principal Trading Volume: Not Applicable")
@@ -7153,6 +8008,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.non_arbitrage_bid_trust_trading_vol
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.non_arbitrage_bid_trust_trading_volume, range, value, "Non Arbitrage Bid Trust Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.non_arbitrage_bid_trust_trading_volume, range, value, "Non Arbitrage Bid Trust Trading Volume: Not Applicable")
@@ -7183,6 +8045,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_for_movement_calcu
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_for_movement_calculation.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_for_movement_calculation, range, value, "Number Of Issues For Movement Calculation: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7215,6 +8084,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_having_quotes.diss
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_having_quotes, range, value, "Number Of Issues Having Quotes: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_having_quotes, range, value, "Number Of Issues Having Quotes: Not Applicable")
@@ -7245,6 +8121,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_going_down.diss
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_going_down.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_going_down, range, value, "Number Of Issues Of Going Down: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7277,6 +8160,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_going_up.dissec
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_going_up, range, value, "Number Of Issues Of Going Up: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_going_up, range, value, "Number Of Issues Of Going Up: Not Applicable")
@@ -7307,6 +8197,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_lower_limit.dis
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_lower_limit.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_lower_limit, range, value, "Number Of Issues Of Lower Limit: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7339,6 +8236,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_steadiness.diss
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_steadiness, range, value, "Number Of Issues Of Steadiness: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_steadiness, range, value, "Number Of Issues Of Steadiness: Not Applicable")
@@ -7369,6 +8273,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_upper_limit.dis
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_upper_limit.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_upper_limit, range, value, "Number Of Issues Of Upper Limit: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7401,6 +8312,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_which_quotes_ar
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_which_quotes_are_decreasing, range, value, "Number Of Issues Of Which Quotes Are Decreasing: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_which_quotes_are_decreasing, range, value, "Number Of Issues Of Which Quotes Are Decreasing: Not Applicable")
@@ -7432,6 +8350,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_issues_of_which_quotes_ar
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_which_quotes_are_increasing, range, value, "Number Of Issues Of Which Quotes Are Increasing: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_issues_of_which_quotes_are_increasing, range, value, "Number Of Issues Of Which Quotes Are Increasing: Not Applicable")
@@ -7462,6 +8387,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_listed_shares.dissect = f
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.number_of_listed_shares.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.number_of_listed_shares, range, value, "Number Of Listed Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7517,6 +8449,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.opening_price.dissect = function(bu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.opening_price, range, value, "Opening Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.opening_price, range, value, "Opening Price: Not Applicable")
@@ -7539,6 +8478,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.other_stock_type_code.size = 1
 
 -- Display: Other Stock Type Code
 nextrade_nextrade_stockcommon_nxtascii_v2_12.other_stock_type_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Other Stock Type Code: No Value"
+  end
+
   return "Other Stock Type Code: "..value
 end
 
@@ -7546,8 +8490,21 @@ end
 nextrade_nextrade_stockcommon_nxtascii_v2_12.other_stock_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.other_stock_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.other_stock_type_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Other Stock Type Code: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.other_stock_type_code, range, value, display)
 
@@ -7683,6 +8640,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.pre_market_accumulated_trading_volu
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.pre_market_accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.pre_market_accumulated_trading_volume, range, value, "Pre Market Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8041,6 +9005,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_arbitrage_quantity.dissec
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_arbitrage_quantity, range, value, "Sell Side Arbitrage Quantity: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_arbitrage_quantity, range, value, "Sell Side Arbitrage Quantity: Not Applicable")
@@ -8071,6 +9042,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_arbitrage_trading_remaini
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_arbitrage_trading_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_arbitrage_trading_remaining_quantity, range, value, "Sell Side Arbitrage Trading Remaining Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8148,6 +9126,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_arbitrage_volume.dissect 
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_arbitrage_volume, range, value, "Sell Side Arbitrage Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_arbitrage_volume, range, value, "Sell Side Arbitrage Volume: Not Applicable")
@@ -8179,6 +9164,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_non_arbitrage_quantity.di
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_non_arbitrage_quantity, range, value, "Sell Side Non Arbitrage Quantity: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_non_arbitrage_quantity, range, value, "Sell Side Non Arbitrage Quantity: Not Applicable")
@@ -8209,6 +9201,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_non_arbitrage_remaining_q
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_non_arbitrage_remaining_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_non_arbitrage_remaining_quantity, range, value, "Sell Side Non Arbitrage Remaining Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8285,6 +9284,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_non_arbitrage_volume.diss
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.sell_side_non_arbitrage_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.sell_side_non_arbitrage_volume, range, value, "Sell Side Non Arbitrage Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8501,6 +9507,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.step_applied.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.step_applied, range, value, "Step Applied: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.step_applied, range, value, "Step Applied: Not Applicable")
@@ -8532,6 +9545,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.stop_limit_price_order_permission_t
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: Not Applicable")
@@ -8562,6 +9582,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.substitute_price_of_securities.diss
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.substitute_price_of_securities.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.substitute_price_of_securities, range, value, "Substitute Price Of Securities: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8640,6 +9667,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.the_best_ask.dissect = function(buf
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.the_best_ask, range, value, "The Best Ask: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.the_best_ask, range, value, "The Best Ask: Not Applicable")
@@ -8670,6 +9704,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.the_best_bid.dissect = function(buf
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.the_best_bid.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.the_best_bid, range, value, "The Best Bid: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8748,6 +9789,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.todays_high.dissect = function(buff
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.todays_high, range, value, "Todays High: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.todays_high, range, value, "Todays High: Not Applicable")
@@ -8778,6 +9826,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.todays_low.dissect = function(buffe
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.todays_low.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.todays_low, range, value, "Todays Low: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8810,6 +9865,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.total_ask_volume.dissect = function
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_ask_volume, range, value, "Total Ask Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_ask_volume, range, value, "Total Ask Volume: Not Applicable")
@@ -8840,6 +9902,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.total_bid_volume.dissect = function
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.total_bid_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_bid_volume, range, value, "Total Bid Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8872,6 +9941,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.total_mid_price_ask_volume_total_as
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_mid_price_ask_volume_total_ask_volume_on_mid_price, range, value, "Total Mid Price Ask Volume Total Ask Volume On Mid Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_mid_price_ask_volume_total_ask_volume_on_mid_price, range, value, "Total Mid Price Ask Volume Total Ask Volume On Mid Price: Not Applicable")
@@ -8902,6 +9978,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.total_mid_price_bid_volume_total_bi
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_mid_price_bid_volume_total_bid_volume_on_mid_price, range, value, "Total Mid Price Bid Volume Total Bid Volume On Mid Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -8934,6 +10017,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.total_number_of_instruments_of_the_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: Not Applicable")
@@ -8965,6 +10055,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.total_number_of_issues.dissect = fu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_number_of_issues, range, value, "Total Number Of Issues: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_number_of_issues, range, value, "Total Number Of Issues: Not Applicable")
@@ -8995,6 +10092,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.total_number_of_tradable_issues_on_
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.total_number_of_tradable_issues_on_competitive_trading.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.total_number_of_tradable_issues_on_competitive_trading, range, value, "Total Number Of Tradable Issues On Competitive Trading: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -9195,6 +10299,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.trading_price.dissect = function(bu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.trading_price, range, value, "Trading Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.trading_price, range, value, "Trading Price: Not Applicable")
@@ -9225,6 +10336,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.trading_volume.dissect = function(b
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.trading_volume, range, value, "Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -9280,6 +10398,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.unit_of_volume_in_main_board.dissec
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: Not Applicable")
@@ -9302,6 +10427,11 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.unit_trading.size = 1
 
 -- Display: Unit Trading
 nextrade_nextrade_stockcommon_nxtascii_v2_12.unit_trading.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Unit Trading: No Value"
+  end
+
   return "Unit Trading: "..value
 end
 
@@ -9309,8 +10439,21 @@ end
 nextrade_nextrade_stockcommon_nxtascii_v2_12.unit_trading.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.unit_trading.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtascii_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtascii_v2_12.unit_trading.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Unit Trading: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.unit_trading, range, value, display)
 
@@ -9333,6 +10476,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.upper_limit_price.dissect = functio
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.upper_limit_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.upper_limit_price, range, value, "Upper Limit Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -9364,6 +10514,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.upper_limit_price_on_the_single_pri
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, "Upper Limit Price On The Single Price Trade In The Off Hours Session: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -9486,6 +10643,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.uptick_rule_applied_covered_short_s
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, "Uptick Rule Applied Covered Short Selling Trading Volume: Not Applicable")
@@ -9562,6 +10726,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.uptick_rule_unapplied_covered_short
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, "Uptick Rule Unapplied Covered Short Selling Trading Volume: Not Applicable")
@@ -9616,6 +10787,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.vi_triggering_price.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.vi_triggering_price, range, value, "Vi Triggering Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.vi_triggering_price, range, value, "Vi Triggering Price: Not Applicable")
@@ -9669,6 +10847,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.yesterdays_accumulated_trading_amou
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.yesterdays_accumulated_trading_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.yesterdays_accumulated_trading_amount, range, value, "Yesterdays Accumulated Trading Amount: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -9746,6 +10931,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.yesterdays_closing_price_krx.dissec
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.yesterdays_closing_price_krx, range, value, "Yesterdays Closing Price Krx: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.yesterdays_closing_price_krx, range, value, "Yesterdays Closing Price Krx: Not Applicable")
@@ -9776,6 +10968,13 @@ nextrade_nextrade_stockcommon_nxtascii_v2_12.yesterdays_closing_price_nxt.dissec
   local length = nextrade_nextrade_stockcommon_nxtascii_v2_12.yesterdays_closing_price_nxt.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nextrade_nextrade_stockcommon_nxtascii_v2_12.fields.yesterdays_closing_price_nxt, range, value, "Yesterdays Closing Price Nxt: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

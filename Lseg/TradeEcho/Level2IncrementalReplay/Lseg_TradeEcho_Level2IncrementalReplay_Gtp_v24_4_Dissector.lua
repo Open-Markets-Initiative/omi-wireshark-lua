@@ -285,6 +285,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.currency.dissect = function(buf
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Currency: No Value"
+  end
+
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.currency, range, value, display)
 
   return offset + length, value
@@ -356,6 +361,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.event_code.dissect = function(b
   end
 
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.event_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Event Code: No Value"
+  end
 
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.event_code, range, value, display)
 
@@ -430,6 +440,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.isin.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.isin.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin: No Value"
+  end
 
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.isin, range, value, display)
 
@@ -511,6 +526,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.login_status.dissect = function
   end
 
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.login_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Status: No Value"
+  end
 
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.login_status, range, value, display)
 
@@ -670,6 +690,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.new_end_time.dissect = function
   local value = trim_right_spaces(range:string())
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.new_end_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "New End Time: No Value"
+  end
+
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.new_end_time, range, value, display)
 
   return offset + length, value
@@ -775,6 +800,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.participant.dissect = function(
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.participant.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant: No Value"
+  end
 
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.participant, range, value, display)
 
@@ -946,6 +976,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.replay_status.dissect = functio
   end
 
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.replay_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Replay Status: No Value"
+  end
 
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.replay_status, range, value, display)
 
@@ -1182,6 +1217,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.segment.dissect = function(buff
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.segment.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
+
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.segment, range, value, display)
 
   return offset + length, value
@@ -1274,6 +1314,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.side.dissect = function(buffer,
   end
 
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.side, range, value, display)
 
@@ -1411,6 +1456,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.tick_id.dissect = function(buff
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.tick_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Tick Id: No Value"
+  end
+
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.tick_id, range, value, display)
 
   return offset + length, value
@@ -1483,6 +1533,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.trading_status.dissect = functi
 
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.trading_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Status: No Value"
+  end
+
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.trading_status, range, value, display)
 
   return offset + length, value
@@ -1534,6 +1589,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.username.dissect = function(buf
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.username.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Username: No Value"
+  end
+
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.username, range, value, display)
 
   return offset + length, value
@@ -1561,6 +1621,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_instrument_id.dissect = f
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_instrument_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Venue Instrument Id: No Value"
+  end
 
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.venue_instrument_id, range, value, display)
 
@@ -1596,6 +1661,11 @@ lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_of_publication.dissect = 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_tradeecho_level2incrementalreplay_gtp_v24_4.venue_of_publication.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Venue Of Publication: No Value"
+  end
 
   parent:add(omi_lseg_tradeecho_level2incrementalreplay_gtp_v24_4.fields.venue_of_publication, range, value, display)
 

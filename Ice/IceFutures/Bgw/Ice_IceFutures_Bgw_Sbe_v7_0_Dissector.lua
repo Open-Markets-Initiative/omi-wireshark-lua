@@ -565,6 +565,11 @@ ice_icefutures_bgw_sbe_v7_0.alloc_handl_inst.dissect = function(buffer, offset, 
 
   local display = ice_icefutures_bgw_sbe_v7_0.alloc_handl_inst.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Alloc Handl Inst: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.alloc_handl_inst, range, value, display)
 
   return offset + length, value
@@ -603,6 +608,11 @@ ice_icefutures_bgw_sbe_v7_0.allocation_account.dissect = function(buffer, offset
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.allocation_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Allocation Account: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.allocation_account, range, value, display)
 
@@ -1030,6 +1040,11 @@ ice_icefutures_bgw_sbe_v7_0.block_details_trade_type.dissect = function(buffer, 
 
   local display = ice_icefutures_bgw_sbe_v7_0.block_details_trade_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Block Details Trade Type: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_trade_type, range, value, display)
 
   return offset + length, value
@@ -1409,6 +1424,11 @@ ice_icefutures_bgw_sbe_v7_0.clearing_account_optional.dissect = function(buffer,
 
   local display = ice_icefutures_bgw_sbe_v7_0.clearing_account_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Account Optional: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.clearing_account_optional, range, value, display)
 
   return offset + length, value
@@ -1730,6 +1750,11 @@ ice_icefutures_bgw_sbe_v7_0.cross_type_optional.dissect = function(buffer, offse
 
   local display = ice_icefutures_bgw_sbe_v7_0.cross_type_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Type Optional: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_type_optional, range, value, display)
 
   return offset + length, value
@@ -1864,6 +1889,11 @@ ice_icefutures_bgw_sbe_v7_0.currency.dissect = function(buffer, offset, packet, 
 
   local display = ice_icefutures_bgw_sbe_v7_0.currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Currency: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.currency, range, value, display)
 
   return offset + length, value
@@ -1922,6 +1952,11 @@ ice_icefutures_bgw_sbe_v7_0.cust_order_handling_inst.dissect = function(buffer, 
 
   local display = ice_icefutures_bgw_sbe_v7_0.cust_order_handling_inst.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cust Order Handling Inst: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.cust_order_handling_inst, range, value, display)
 
   return offset + length, value
@@ -1960,6 +1995,11 @@ ice_icefutures_bgw_sbe_v7_0.customer_account_ref_id.dissect = function(buffer, o
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.customer_account_ref_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Customer Account Ref Id: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.customer_account_ref_id, range, value, display)
 
@@ -2279,6 +2319,11 @@ ice_icefutures_bgw_sbe_v7_0.exec_inst.dissect = function(buffer, offset, packet,
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.exec_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Exec Inst: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_inst, range, value, display)
 
@@ -2962,6 +3007,11 @@ ice_icefutures_bgw_sbe_v7_0.implied_type.dissect = function(buffer, offset, pack
 
   local display = ice_icefutures_bgw_sbe_v7_0.implied_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Implied Type: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.implied_type, range, value, display)
 
   return offset + length, value
@@ -3110,6 +3160,11 @@ ice_icefutures_bgw_sbe_v7_0.ip_address.dissect = function(buffer, offset, packet
 
   local display = ice_icefutures_bgw_sbe_v7_0.ip_address.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ip Address: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_address, range, value, display)
 
   return offset + length, value
@@ -3148,6 +3203,11 @@ ice_icefutures_bgw_sbe_v7_0.ip_session_token.dissect = function(buffer, offset, 
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.ip_session_token.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ip Session Token: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.ip_session_token, range, value, display)
 
@@ -3384,6 +3444,11 @@ ice_icefutures_bgw_sbe_v7_0.leg_memo_field.dissect = function(buffer, offset, pa
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.leg_memo_field.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Memo Field: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_memo_field, range, value, display)
 
@@ -3705,6 +3770,11 @@ ice_icefutures_bgw_sbe_v7_0.leg_security_id.dissect = function(buffer, offset, p
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.leg_security_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Security Id: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_security_id, range, value, display)
 
@@ -4480,6 +4550,11 @@ ice_icefutures_bgw_sbe_v7_0.memo.dissect = function(buffer, offset, packet, pare
 
   local display = ice_icefutures_bgw_sbe_v7_0.memo.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Memo: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.memo, range, value, display)
 
   return offset + length, value
@@ -5137,6 +5212,11 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_comp_id.dissect = function(buffer, offs
 
   local display = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_comp_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "On Behalf Of Comp Id: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_comp_id, range, value, display)
 
   return offset + length, value
@@ -5175,6 +5255,11 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.dissect = functio
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_location_i_d_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "On Behalf Of Location I D Optional: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_location_i_d_optional, range, value, display)
 
@@ -5253,6 +5338,11 @@ ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.dissect = function(buf
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.on_behalf_of_sub_i_d_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "On Behalf Of Sub I D Optional: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.on_behalf_of_sub_i_d_optional, range, value, display)
 
@@ -5858,6 +5948,11 @@ ice_icefutures_bgw_sbe_v7_0.position_effect.dissect = function(buffer, offset, p
 
   local display = ice_icefutures_bgw_sbe_v7_0.position_effect.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Position Effect: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.position_effect, range, value, display)
 
   return offset + length, value
@@ -6271,6 +6366,11 @@ ice_icefutures_bgw_sbe_v7_0.product_type.dissect = function(buffer, offset, pack
 
   local display = ice_icefutures_bgw_sbe_v7_0.product_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Product Type: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.product_type, range, value, display)
 
   return offset + length, value
@@ -6489,6 +6589,11 @@ ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason_text.dissect = function(bu
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Entry Reject Reason Text: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entry_reject_reason_text, range, value, display)
 
@@ -7114,6 +7219,11 @@ ice_icefutures_bgw_sbe_v7_0.security_alt_id.dissect = function(buffer, offset, p
 
   local display = ice_icefutures_bgw_sbe_v7_0.security_alt_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Alt Id: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id, range, value, display)
 
   return offset + length, value
@@ -7152,6 +7262,11 @@ ice_icefutures_bgw_sbe_v7_0.security_alt_id_source.dissect = function(buffer, of
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.security_alt_id_source.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Alt Id Source: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_alt_id_source, range, value, display)
 
@@ -7651,6 +7766,11 @@ ice_icefutures_bgw_sbe_v7_0.self_match_prevention_instruction.dissect = function
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.self_match_prevention_instruction.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Self Match Prevention Instruction: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.self_match_prevention_instruction, range, value, display)
 
@@ -8512,6 +8632,11 @@ ice_icefutures_bgw_sbe_v7_0.text.dissect = function(buffer, offset, packet, pare
 
   local display = ice_icefutures_bgw_sbe_v7_0.text.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.text, range, value, display)
 
   return offset + length, value
@@ -8718,6 +8843,11 @@ ice_icefutures_bgw_sbe_v7_0.trade_type.dissect = function(buffer, offset, packet
 
   local display = ice_icefutures_bgw_sbe_v7_0.trade_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Type: No Value"
+  end
+
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.trade_type, range, value, display)
 
   return offset + length, value
@@ -8792,6 +8922,11 @@ ice_icefutures_bgw_sbe_v7_0.transact_details.dissect = function(buffer, offset, 
   end
 
   local display = ice_icefutures_bgw_sbe_v7_0.transact_details.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Transact Details: No Value"
+  end
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_details, range, value, display)
 

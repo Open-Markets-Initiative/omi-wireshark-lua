@@ -1214,6 +1214,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_counterparty.si
 
 -- Display: Participant Id Counterparty
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_counterparty.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id Counterparty: No Value"
+  end
+
   return "Participant Id Counterparty: "..value
 end
 
@@ -1223,6 +1228,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_counterparty.di
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_counterparty.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id Counterparty: No Value"
+  end
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.participant_id_counterparty, range, value, display)
 
@@ -1237,6 +1247,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_owner.size = 7
 
 -- Display: Participant Id Owner
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_owner.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id Owner: No Value"
+  end
+
   return "Participant Id Owner: "..value
 end
 
@@ -1246,6 +1261,11 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_owner.dissect =
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.participant_id_owner.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id Owner: No Value"
+  end
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.participant_id_owner, range, value, display)
 

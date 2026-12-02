@@ -200,6 +200,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.account.dissect = function(buffer
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.account, range, value, display)
 
   return offset + length, value
@@ -238,6 +243,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.client_order_id.dissect = functio
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.client_order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Order Id: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.client_order_id, range, value, display)
 
@@ -278,6 +288,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.comp_id.dissect = function(buffer
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.comp_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Comp Id: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.comp_id, range, value, display)
 
   return offset + length, value
@@ -316,6 +331,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_id.dissect = function(buffe
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Id: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.cross_id, range, value, display)
 
@@ -459,6 +479,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_id.dissect = function(b
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Id: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.execution_id, range, value, display)
 
   return offset + length, value
@@ -499,30 +524,68 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type = {}
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type.size = 1
 
 -- Display: Execution Type
-jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type.labels = {
-  ["0"] = "Execution Type: New (0)",
-  ["4"] = "Execution Type: Cancelled (4)",
-  ["5"] = "Execution Type: Amended Modified (5)",
-  ["8"] = "Execution Type: Rejected (8)",
-  ["9"] = "Execution Type: Suspended (9)",
-  ["C"] = "Execution Type: Expired (C)",
-  ["F"] = "Execution Type: Trade (F)",
-  ["G"] = "Execution Type: Trade Correct (G)",
-  ["H"] = "Execution Type: Trade Cancel (H)",
-  ["D"] = "Execution Type: Restated (D)",
-  ["L"] = "Execution Type: Triggered (L)",
-}
-
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type.display = function(value)
-  return jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type.labels[value] or "Execution Type: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Execution Type: No Value"
+  end
+
+  if value == "0" then
+    return "Execution Type: New (0)"
+  end
+  if value == "4" then
+    return "Execution Type: Cancelled (4)"
+  end
+  if value == "5" then
+    return "Execution Type: Amended Modified (5)"
+  end
+  if value == "8" then
+    return "Execution Type: Rejected (8)"
+  end
+  if value == "9" then
+    return "Execution Type: Suspended (9)"
+  end
+  if value == "C" then
+    return "Execution Type: Expired (C)"
+  end
+  if value == "F" then
+    return "Execution Type: Trade (F)"
+  end
+  if value == "G" then
+    return "Execution Type: Trade Correct (G)"
+  end
+  if value == "H" then
+    return "Execution Type: Trade Cancel (H)"
+  end
+  if value == "D" then
+    return "Execution Type: Restated (D)"
+  end
+  if value == "L" then
+    return "Execution Type: Triggered (L)"
+  end
+
+  return "Execution Type: Unknown("..value..")"
 end
 
 -- Dissect: Execution Type
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Type: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.execution_type, range, value, display)
 
@@ -563,6 +626,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.firm_list.dissect = function(buff
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.firm_list.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Firm List: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.firm_list, range, value, display)
 
   return offset + length, value
@@ -602,6 +670,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.headline.dissect = function(buffe
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.headline.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Headline: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.headline, range, value, display)
 
   return offset + length, value
@@ -640,6 +713,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.instruments.dissect = function(bu
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.instruments.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instruments: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.instruments, range, value, display)
 
@@ -882,6 +960,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.new_password.dissect = function(b
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.new_password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "New Password: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.new_password, range, value, display)
 
   return offset + length, value
@@ -947,6 +1030,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_id.dissect = function(buffe
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Id: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.order_id, range, value, display)
 
@@ -1020,6 +1108,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.orig_time.dissect = function(buff
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.orig_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Orig Time: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.orig_time, range, value, display)
 
   return offset + length, value
@@ -1081,6 +1174,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.password.dissect = function(buffe
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.password, range, value, display)
 
@@ -1167,6 +1265,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.public_order_id.dissect = functio
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.public_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Public Order Id: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.public_order_id, range, value, display)
 
   return offset + length, value
@@ -1205,6 +1308,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.reason.dissect = function(buffer,
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reason: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.reason, range, value, display)
 
@@ -1268,6 +1376,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_reason.dissect = function(
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reject Reason: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.reject_reason, range, value, display)
 
   return offset + length, value
@@ -1329,6 +1442,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.self_trade_prevention_key.dissect
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.self_trade_prevention_key.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Self Trade Prevention Key: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.self_trade_prevention_key, range, value, display)
 
@@ -1472,6 +1590,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.text.dissect = function(buffer, o
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.text.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.text, range, value, display)
 
   return offset + length, value
@@ -1510,6 +1633,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.trader_mnemonic.dissect = functio
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.trader_mnemonic.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trader Mnemonic: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.trader_mnemonic, range, value, display)
 
@@ -1655,6 +1783,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.underlyings.dissect = function(bu
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.underlyings.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlyings: No Value"
+  end
+
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.underlyings, range, value, display)
 
   return offset + length, value
@@ -1722,6 +1855,11 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.user_list.dissect = function(buff
   end
 
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.user_list.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "User List: No Value"
+  end
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.user_list, range, value, display)
 

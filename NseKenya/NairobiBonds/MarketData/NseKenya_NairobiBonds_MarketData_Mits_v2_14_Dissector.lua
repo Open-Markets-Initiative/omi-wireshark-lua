@@ -746,6 +746,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_characters.dissect = fu
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Announcement Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.announcement_characters, range, value, display)
 
   return offset + length, value
@@ -1136,6 +1141,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_characters.dissect = functio
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Who Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_who_characters, range, value, display)
 
   return offset + length, value
@@ -1410,6 +1420,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.classification_characters.dissect = 
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.classification_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Classification Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.classification_characters, range, value, display)
 
   return offset + length, value
@@ -1472,6 +1487,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_characters.diss
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Member Code Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.clearing_member_code_characters, range, value, display)
 
   return offset + length, value
@@ -1533,6 +1553,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_characte
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Member Description Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.clearing_member_description_characters, range, value, display)
 
@@ -1736,6 +1761,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_characters.dissect = fu
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Country Code Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.country_code_characters, range, value, display)
 
@@ -2166,6 +2196,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_characters.dissect 
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Description P 50 Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.description_p_50_characters, range, value, display)
 
   return offset + length, value
@@ -2228,6 +2263,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_characters.dissect 
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Description P 62 Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.description_p_62_characters, range, value, display)
 
   return offset + length, value
@@ -2289,6 +2329,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_characters.dissect = fu
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Display Name Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.display_name_characters, range, value, display)
 
@@ -2540,6 +2585,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_characters.dis
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "First Trade Reference Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.first_trade_reference_characters, range, value, display)
 
   return offset + length, value
@@ -2693,6 +2743,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_characters.dissect
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Group Description Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.group_description_characters, range, value, display)
 
@@ -3078,6 +3133,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_characters.dis
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Index Sequence Number Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.index_sequence_number_characters, range, value, display)
 
   return offset + length, value
@@ -3163,6 +3223,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_characters.dissect = fu
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Indices Code Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.indices_code_characters, range, value, display)
 
   return offset + length, value
@@ -3224,6 +3289,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_characters.disse
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Indices Description Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.indices_description_characters, range, value, display)
 
@@ -3407,6 +3477,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_characters.disse
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instrument Name P 5 Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_name_p_5_characters, range, value, display)
 
   return offset + length, value
@@ -3492,6 +3567,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_characters.diss
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instrument Type Code Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_type_code_characters, range, value, display)
 
   return offset + length, value
@@ -3553,6 +3633,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_characters.diss
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instrument Type Name Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_type_name_characters, range, value, display)
 
@@ -3776,6 +3861,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_characters.dissect = funct
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Isin Code Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.isin_code_characters, range, value, display)
 
@@ -4373,6 +4463,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_characters.dissect =
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Member Code P 5 Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.member_code_p_5_characters, range, value, display)
 
   return offset + length, value
@@ -4434,6 +4529,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_characters.dissect =
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Member Code P 6 Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.member_code_p_6_characters, range, value, display)
 
@@ -4549,6 +4649,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_characters.di
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Message Category Value Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.message_category_value_characters, range, value, display)
 
   return offset + length, value
@@ -4634,6 +4739,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_characters.dissect = f
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Message P 250 Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.message_p_250_characters, range, value, display)
 
   return offset + length, value
@@ -4695,6 +4805,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_characters.dissect = f
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Message P 255 Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.message_p_255_characters, range, value, display)
 
@@ -5867,6 +5982,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_characters.di
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reference Message Type Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.reference_message_type_characters, range, value, display)
 
   return offset + length, value
@@ -6182,6 +6302,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_charac
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Secondary Instrument Name P 5 Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.secondary_instrument_name_p_5_characters, range, value, display)
 
   return offset + length, value
@@ -6267,6 +6392,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sector_characters.dissect = function
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sector_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sector Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sector_characters, range, value, display)
 
   return offset + length, value
@@ -6328,6 +6458,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_characters.dissect = f
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Type Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.security_type_characters, range, value, display)
 
@@ -6547,6 +6682,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_characters.dissect = functi
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Who Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_who_characters, range, value, display)
 
@@ -6787,6 +6927,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_characters.dissect = fun
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sor Account Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sor_account_characters, range, value, display)
 
@@ -7149,6 +7294,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_characters.dissect = func
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text P 250 Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.text_p_250_characters, range, value, display)
 
   return offset + length, value
@@ -7210,6 +7360,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_characters.dissect = funct
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text P 50 Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.text_p_50_characters, range, value, display)
 
@@ -7392,6 +7547,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_characters.diss
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Session Name Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.trading_session_name_characters, range, value, display)
 
@@ -7839,6 +7999,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_characters.dis
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_characters.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Vetting Agent Contact Characters: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.vetting_agent_contact_characters, range, value, display)
 
   return offset + length, value
@@ -7900,6 +8065,11 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_characters.dissec
   end
 
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_characters.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Vetting Agent Name Characters: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.vetting_agent_name_characters, range, value, display)
 

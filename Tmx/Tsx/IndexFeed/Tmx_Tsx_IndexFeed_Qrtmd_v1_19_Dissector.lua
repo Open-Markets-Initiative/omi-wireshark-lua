@@ -212,6 +212,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.ask_price.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.ask_price, range, value, "Ask Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.ask_price, range, value, "Ask Price: Not Applicable")
@@ -249,6 +256,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.bid_price.dissect = function(buffer, offset, packe
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.bid_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.bid_price, range, value, "Bid Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -344,6 +358,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.high_level.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.high_level, range, value, "High Level: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.high_level, range, value, "High Level: Not Applicable")
@@ -405,6 +426,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.last_level.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.last_level, range, value, "Last Level: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.last_level, range, value, "Last Level: Not Applicable")
@@ -442,6 +470,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.low_level.dissect = function(buffer, offset, packe
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.low_level.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.low_level, range, value, "Low Level: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -501,6 +536,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.message_length.dissect = function(buffer, offset, 
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.message_length.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.message_length, range, value, "Message Length: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -567,6 +609,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.net_change.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.net_change, range, value, "Net Change: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.net_change, range, value, "Net Change: Not Applicable")
@@ -604,6 +653,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.open_level.dissect = function(buffer, offset, pack
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.open_level.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.open_level, range, value, "Open Level: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -643,6 +699,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.pe.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.pe, range, value, "Pe: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.pe, range, value, "Pe: Not Applicable")
@@ -680,6 +743,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.percent_trading.dissect = function(buffer, offset,
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.percent_trading.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.percent_trading, range, value, "Percent Trading: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -790,6 +860,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.sequence_number.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.sequence_number, range, value, "Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
@@ -862,6 +939,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.settlement_value.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.settlement_value, range, value, "Settlement Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.settlement_value, range, value, "Settlement Value: Not Applicable")
@@ -899,6 +983,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.special_opening_quote.dissect = function(buffer, o
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.special_opening_quote.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.special_opening_quote, range, value, "Special Opening Quote: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -959,6 +1050,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.value.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.value, range, value, "Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.value, range, value, "Value: Not Applicable")
@@ -989,6 +1087,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.volume.dissect = function(buffer, offset, packet, 
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.volume, range, value, "Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1026,6 +1131,13 @@ tmx_tsx_indexfeed_qrtmd_v1_19.yield.dissect = function(buffer, offset, packet, p
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.yield.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.yield, range, value, "Yield: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

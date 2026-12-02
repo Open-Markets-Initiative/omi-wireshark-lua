@@ -256,6 +256,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.ask_price_extended.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.ask_price_extended, range, value, "Ask Price Extended: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.ask_price_extended, range, value, "Ask Price Extended: Not Applicable")
@@ -293,6 +300,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.ask_price_long.dissect = function(buffe
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.ask_price_long.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.ask_price_long, range, value, "Ask Price Long: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -332,6 +346,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.ask_price_short.dissect = function(buff
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.ask_price_short, range, value, "Ask Price Short: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.ask_price_short, range, value, "Ask Price Short: Not Applicable")
@@ -364,6 +385,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.ask_quantity_long.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.ask_quantity_long, range, value, "Ask Quantity Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.ask_quantity_long, range, value, "Ask Quantity Long: Not Applicable")
@@ -394,6 +422,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.ask_quantity_short.dissect = function(b
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.ask_quantity_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.ask_quantity_short, range, value, "Ask Quantity Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -431,6 +466,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.bid_price_extended.dissect = function(b
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.bid_price_extended.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.bid_price_extended, range, value, "Bid Price Extended: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -470,6 +512,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.bid_price_long.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.bid_price_long, range, value, "Bid Price Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.bid_price_long, range, value, "Bid Price Long: Not Applicable")
@@ -508,6 +557,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.bid_price_short.dissect = function(buff
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.bid_price_short, range, value, "Bid Price Short: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.bid_price_short, range, value, "Bid Price Short: Not Applicable")
@@ -540,6 +596,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.bid_quantity_long.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.bid_quantity_long, range, value, "Bid Quantity Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.bid_quantity_long, range, value, "Bid Quantity Long: Not Applicable")
@@ -570,6 +633,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.bid_quantity_short.dissect = function(b
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.bid_quantity_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.bid_quantity_short, range, value, "Bid Quantity Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -602,6 +672,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.cumulative_volume_long.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.cumulative_volume_long, range, value, "Cumulative Volume Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.cumulative_volume_long, range, value, "Cumulative Volume Long: Not Applicable")
@@ -632,6 +709,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.cumulative_volume_short.dissect = funct
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.cumulative_volume_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.cumulative_volume_short, range, value, "Cumulative Volume Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -701,6 +785,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_price_extended.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_price_extended, range, value, "Last Price Extended: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_price_extended, range, value, "Last Price Extended: Not Applicable")
@@ -738,6 +829,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_price_long.dissect = function(buff
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.last_price_long.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_price_long, range, value, "Last Price Long: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -777,6 +875,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_price_short.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_price_short, range, value, "Last Price Short: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_price_short, range, value, "Last Price Short: Not Applicable")
@@ -809,6 +914,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_quantity_long.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_quantity_long, range, value, "Last Quantity Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_quantity_long, range, value, "Last Quantity Long: Not Applicable")
@@ -839,6 +951,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_quantity_short.dissect = function(
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.last_quantity_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_quantity_short, range, value, "Last Quantity Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -905,6 +1024,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_trade_price_long.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_trade_price_long, range, value, "Last Trade Price Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_trade_price_long, range, value, "Last Trade Price Long: Not Applicable")
@@ -943,6 +1069,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_trade_price_short.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_trade_price_short, range, value, "Last Trade Price Short: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_trade_price_short, range, value, "Last Trade Price Short: Not Applicable")
@@ -974,6 +1107,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_trade_size.dissect = function(buff
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.last_trade_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_trade_size, range, value, "Last Trade Size: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1043,6 +1183,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.last_trade_time.dissect = function(buff
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.last_trade_time.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.last_trade_time, range, value, "Last Trade Time: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1127,6 +1274,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.milliseconds.dissect = function(buffer,
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.milliseconds.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.milliseconds, range, value, "Milliseconds: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1315,6 +1469,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.seconds.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.seconds, range, value, "Seconds: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.seconds, range, value, "Seconds: Not Applicable")
@@ -1475,6 +1636,13 @@ cboe_edgaequities_top_asciipitch_v1_3_10.timestamp.dissect = function(buffer, of
   local length = cboe_edgaequities_top_asciipitch_v1_3_10.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.timestamp, range, value, "Timestamp: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

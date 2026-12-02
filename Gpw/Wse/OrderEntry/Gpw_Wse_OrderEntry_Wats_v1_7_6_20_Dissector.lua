@@ -264,6 +264,11 @@ gpw_wse_orderentry_wats_v1_7_6_20.account.dissect = function(buffer, offset, pac
   local value = range:string()
   local display = gpw_wse_orderentry_wats_v1_7_6_20.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.account, range, value, display)
 
   return offset + length, value

@@ -276,6 +276,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.accepted_sequence_number.dissect = fun
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -498,6 +505,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.itch_sequence_number.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.itch_sequence_number, range, value, "Itch Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.itch_sequence_number, range, value, "Itch Sequence Number: Not Applicable")
@@ -612,6 +626,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.millisecond.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.millisecond, range, value, "Millisecond: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.millisecond, range, value, "Millisecond: Not Applicable")
@@ -642,6 +663,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.order_reference_number.dissect = funct
   local length = nasdaq_psxequities_totalview_glimpse_v3_2.order_reference_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.order_reference_number, range, value, "Order Reference Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -702,6 +730,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.price.dissect = function(buffer, offse
   local length = nasdaq_psxequities_totalview_glimpse_v3_2.price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.price, range, value, "Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -810,6 +845,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.requested_sequence_number.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
@@ -886,6 +928,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.round_lot_size.dissect = function(buff
   local length = nasdaq_psxequities_totalview_glimpse_v3_2.round_lot_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.round_lot_size, range, value, "Round Lot Size: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -975,6 +1024,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.second.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.second, range, value, "Second: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.second, range, value, "Second: Not Applicable")
@@ -1036,6 +1092,13 @@ nasdaq_psxequities_totalview_glimpse_v3_2.shares.dissect = function(buffer, offs
   local length = nasdaq_psxequities_totalview_glimpse_v3_2.shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.shares, range, value, "Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

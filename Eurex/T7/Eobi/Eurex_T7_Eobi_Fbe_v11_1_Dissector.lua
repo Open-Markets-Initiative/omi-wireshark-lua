@@ -2899,6 +2899,11 @@ eurex_t7_eobi_fbe_v11_1.security_desc.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_eobi_fbe_v11_1.security_desc.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Desc: No Value"
+  end
+
   parent:add(omi_eurex_t7_eobi_fbe_v11_1.fields.security_desc, range, value, display)
 
   return offset + length, value

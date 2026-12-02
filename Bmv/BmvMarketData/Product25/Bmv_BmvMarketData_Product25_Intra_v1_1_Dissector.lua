@@ -884,6 +884,11 @@ bmv_bmvmarketdata_product25_intra_v1_1.group.size = 8
 
 -- Display: Group
 bmv_bmvmarketdata_product25_intra_v1_1.group.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Group: No Value"
+  end
+
   return "Group: "..value
 end
 
@@ -893,6 +898,11 @@ bmv_bmvmarketdata_product25_intra_v1_1.group.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bmv_bmvmarketdata_product25_intra_v1_1.group.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Group: No Value"
+  end
 
   parent:add(omi_bmv_bmvmarketdata_product25_intra_v1_1.fields.group, range, value, display)
 
@@ -919,8 +929,21 @@ end
 bmv_bmvmarketdata_product25_intra_v1_1.indicator.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product25_intra_v1_1.indicator.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_ISO_8859_1)
+  end
+
   local display = bmv_bmvmarketdata_product25_intra_v1_1.indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Indicator: No Value"
+  end
 
   parent:add(omi_bmv_bmvmarketdata_product25_intra_v1_1.fields.indicator, range, value, display)
 
@@ -2245,6 +2268,11 @@ bmv_bmvmarketdata_product25_intra_v1_1.sets_price.size = 1
 
 -- Display: Sets Price
 bmv_bmvmarketdata_product25_intra_v1_1.sets_price.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Sets Price: No Value"
+  end
+
   return "Sets Price: "..value
 end
 
@@ -2252,8 +2280,21 @@ end
 bmv_bmvmarketdata_product25_intra_v1_1.sets_price.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product25_intra_v1_1.sets_price.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(ENC_ISO_8859_1)
+  end
+
   local display = bmv_bmvmarketdata_product25_intra_v1_1.sets_price.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Sets Price: No Value"
+  end
 
   parent:add(omi_bmv_bmvmarketdata_product25_intra_v1_1.fields.sets_price, range, value, display)
 

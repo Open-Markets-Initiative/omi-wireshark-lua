@@ -243,6 +243,13 @@ nasdaq_psxequities_drop_asciidrop_v2_2.accepted_sequence_number.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -510,6 +517,13 @@ nasdaq_psxequities_drop_asciidrop_v2_2.match_number.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_2.fields.match_number, range, value, "Match Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_2.fields.match_number, range, value, "Match Number: Not Applicable")
@@ -633,6 +647,13 @@ nasdaq_psxequities_drop_asciidrop_v2_2.reference.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_2.fields.reference, range, value, "Reference: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_2.fields.reference, range, value, "Reference: Not Applicable")
@@ -709,6 +730,13 @@ nasdaq_psxequities_drop_asciidrop_v2_2.requested_sequence_number.dissect = funct
   local length = nasdaq_psxequities_drop_asciidrop_v2_2.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -794,6 +822,13 @@ nasdaq_psxequities_drop_asciidrop_v2_2.shares.dissect = function(buffer, offset,
   local length = nasdaq_psxequities_drop_asciidrop_v2_2.shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_2.fields.shares, range, value, "Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

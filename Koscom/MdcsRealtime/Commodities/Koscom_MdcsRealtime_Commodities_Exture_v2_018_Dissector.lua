@@ -418,6 +418,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.a_designated_number_for_an_issue.d
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
@@ -631,6 +638,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_trading_value_short.di
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.accumulated_trading_value_short, range, value, "Accumulated Trading Value Short: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.accumulated_trading_value_short, range, value, "Accumulated Trading Value Short: Not Applicable")
@@ -661,6 +675,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_trading_volume.dissect
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -799,6 +820,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_1_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_1_volume, range, value, "Ask Level 1 Volume: Not Applicable")
@@ -867,6 +895,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_10_volume.dissect = func
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_10_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_10_volume, range, value, "Ask Level 10 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -937,6 +972,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_2_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_2_volume, range, value, "Ask Level 2 Volume: Not Applicable")
@@ -1005,6 +1047,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_3_volume.dissect = funct
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_3_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_3_volume, range, value, "Ask Level 3 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1075,6 +1124,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_4_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_4_volume, range, value, "Ask Level 4 Volume: Not Applicable")
@@ -1143,6 +1199,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_5_volume.dissect = funct
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_5_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_5_volume, range, value, "Ask Level 5 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1213,6 +1276,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_6_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_6_volume, range, value, "Ask Level 6 Volume: Not Applicable")
@@ -1281,6 +1351,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_7_volume.dissect = funct
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_7_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_7_volume, range, value, "Ask Level 7 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1351,6 +1428,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_8_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_8_volume, range, value, "Ask Level 8 Volume: Not Applicable")
@@ -1420,6 +1504,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.ask_level_9_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_9_volume, range, value, "Ask Level 9 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.ask_level_9_volume, range, value, "Ask Level 9 Volume: Not Applicable")
@@ -1473,6 +1564,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.auction_bid_volume.dissect = funct
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.auction_bid_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.auction_bid_volume, range, value, "Auction Bid Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1542,6 +1640,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.auction_volume.dissect = function(
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.auction_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.auction_volume, range, value, "Auction Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2187,6 +2292,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_1_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_1_volume, range, value, "Bid Level 1 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_1_volume, range, value, "Bid Level 1 Volume: Not Applicable")
@@ -2255,6 +2367,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_10_volume.dissect = func
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_10_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_10_volume, range, value, "Bid Level 10 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2325,6 +2444,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_2_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_2_volume, range, value, "Bid Level 2 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_2_volume, range, value, "Bid Level 2 Volume: Not Applicable")
@@ -2393,6 +2519,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_3_volume.dissect = funct
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_3_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_3_volume, range, value, "Bid Level 3 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2463,6 +2596,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_4_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_4_volume, range, value, "Bid Level 4 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_4_volume, range, value, "Bid Level 4 Volume: Not Applicable")
@@ -2531,6 +2671,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_5_volume.dissect = funct
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_5_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_5_volume, range, value, "Bid Level 5 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2601,6 +2748,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_6_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_6_volume, range, value, "Bid Level 6 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_6_volume, range, value, "Bid Level 6 Volume: Not Applicable")
@@ -2669,6 +2823,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_7_volume.dissect = funct
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_7_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_7_volume, range, value, "Bid Level 7 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2739,6 +2900,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_8_volume.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_8_volume, range, value, "Bid Level 8 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_8_volume, range, value, "Bid Level 8 Volume: Not Applicable")
@@ -2807,6 +2975,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_9_volume.dissect = funct
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.bid_level_9_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.bid_level_9_volume, range, value, "Bid Level 9 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2982,6 +3157,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.board_event_group_code.dissect = f
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.board_event_group_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.board_event_group_code, range, value, "Board Event Group Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4222,6 +4404,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.estimated_trading_volume.dissect =
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.estimated_trading_volume, range, value, "Estimated Trading Volume: Not Applicable")
@@ -4646,6 +4835,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index_market_capitalization.dissec
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
@@ -4676,6 +4872,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.index_number_of_securities.dissect
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.index_number_of_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4776,6 +4979,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.issued_amount.dissect = function(b
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.issued_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.issued_amount, range, value, "Issued Amount: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4998,6 +5208,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_1_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_1_volume, range, value, "Lp Ask Level 1 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_1_volume, range, value, "Lp Ask Level 1 Volume: Not Applicable")
@@ -5028,6 +5245,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_10_volume.dissect = f
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_10_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_10_volume, range, value, "Lp Ask Level 10 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5060,6 +5284,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_2_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_2_volume, range, value, "Lp Ask Level 2 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_2_volume, range, value, "Lp Ask Level 2 Volume: Not Applicable")
@@ -5090,6 +5321,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_3_volume.dissect = fu
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_3_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_3_volume, range, value, "Lp Ask Level 3 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5122,6 +5360,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_4_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_4_volume, range, value, "Lp Ask Level 4 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_4_volume, range, value, "Lp Ask Level 4 Volume: Not Applicable")
@@ -5152,6 +5397,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_5_volume.dissect = fu
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_5_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_5_volume, range, value, "Lp Ask Level 5 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5184,6 +5436,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_6_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_6_volume, range, value, "Lp Ask Level 6 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_6_volume, range, value, "Lp Ask Level 6 Volume: Not Applicable")
@@ -5214,6 +5473,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_7_volume.dissect = fu
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_7_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_7_volume, range, value, "Lp Ask Level 7 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5246,6 +5512,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_8_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_8_volume, range, value, "Lp Ask Level 8 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_8_volume, range, value, "Lp Ask Level 8 Volume: Not Applicable")
@@ -5276,6 +5549,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_9_volume.dissect = fu
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_ask_level_9_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_ask_level_9_volume, range, value, "Lp Ask Level 9 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5308,6 +5588,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_1_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_1_volume, range, value, "Lp Bid Level 1 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_1_volume, range, value, "Lp Bid Level 1 Volume: Not Applicable")
@@ -5338,6 +5625,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_10_volume.dissect = f
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_10_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_10_volume, range, value, "Lp Bid Level 10 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5370,6 +5664,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_2_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_2_volume, range, value, "Lp Bid Level 2 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_2_volume, range, value, "Lp Bid Level 2 Volume: Not Applicable")
@@ -5400,6 +5701,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_3_volume.dissect = fu
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_3_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_3_volume, range, value, "Lp Bid Level 3 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5432,6 +5740,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_4_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_4_volume, range, value, "Lp Bid Level 4 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_4_volume, range, value, "Lp Bid Level 4 Volume: Not Applicable")
@@ -5462,6 +5777,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_5_volume.dissect = fu
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_5_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_5_volume, range, value, "Lp Bid Level 5 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5494,6 +5816,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_6_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_6_volume, range, value, "Lp Bid Level 6 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_6_volume, range, value, "Lp Bid Level 6 Volume: Not Applicable")
@@ -5524,6 +5853,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_7_volume.dissect = fu
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_7_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_7_volume, range, value, "Lp Bid Level 7 Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5556,6 +5892,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_8_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_8_volume, range, value, "Lp Bid Level 8 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_8_volume, range, value, "Lp Bid Level 8 Volume: Not Applicable")
@@ -5587,6 +5930,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_bid_level_9_volume.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_9_volume, range, value, "Lp Bid Level 9 Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_bid_level_9_volume, range, value, "Lp Bid Level 9 Volume: Not Applicable")
@@ -5617,6 +5967,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.lp_holding_quantity.dissect = func
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.lp_holding_quantity.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.lp_holding_quantity, range, value, "Lp Holding Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5904,6 +6261,11 @@ koscom_mdcsrealtime_commodities_exture_v2_018.message_sequence_number.dissect = 
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_commodities_exture_v2_018.text_encoding))
   local display = koscom_mdcsrealtime_commodities_exture_v2_018.message_sequence_number.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Message Sequence Number: No Value"
+  end
+
   parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
@@ -5970,6 +6332,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_block_trade_trading_vol
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_block_trade_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.negotiated_block_trade_trading_volume, range, value, "Negotiated Block Trade Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6047,6 +6416,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.negotiated_trade_accumulated_tradi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.negotiated_trade_accumulated_trading_volume, range, value, "Negotiated Trade Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.negotiated_trade_accumulated_trading_volume, range, value, "Negotiated Trade Accumulated Trading Volume: Not Applicable")
@@ -6077,6 +6453,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.number_of_bidders.dissect = functi
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.number_of_bidders.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.number_of_bidders, range, value, "Number Of Bidders: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6464,6 +6847,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.step_applied.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.step_applied, range, value, "Step Applied: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.step_applied, range, value, "Step Applied: Not Applicable")
@@ -6654,6 +7044,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_accumulated_trading_volume.d
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.total_accumulated_trading_volume, range, value, "Total Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.total_accumulated_trading_volume, range, value, "Total Accumulated Trading Volume: Not Applicable")
@@ -6685,6 +7082,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_ask_volume.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.total_ask_volume, range, value, "Total Ask Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.total_ask_volume, range, value, "Total Ask Volume: Not Applicable")
@@ -6715,6 +7119,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_bid_volume.dissect = functio
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.total_bid_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.total_bid_volume, range, value, "Total Bid Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6836,6 +7247,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.total_number_of_instruments_of_the
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.total_number_of_instruments_of_the_contract.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7133,6 +7551,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.trading_volume.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.trading_volume, range, value, "Trading Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.trading_volume, range, value, "Trading Volume: Not Applicable")
@@ -7190,6 +7615,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.unit_of_volume_in_main_board.disse
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.unit_of_volume_in_main_board.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -7297,6 +7729,13 @@ koscom_mdcsrealtime_commodities_exture_v2_018.volume_in_the_bid_invitation.disse
   local length = koscom_mdcsrealtime_commodities_exture_v2_018.volume_in_the_bid_invitation.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_commodities_exture_v2_018.fields.volume_in_the_bid_invitation, range, value, "Volume In The Bid Invitation: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

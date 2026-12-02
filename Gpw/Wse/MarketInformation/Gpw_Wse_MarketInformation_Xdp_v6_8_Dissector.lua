@@ -50,7 +50,7 @@ omi_gpw_wse_marketinformation_xdp_v6_8.fields.delivery_flag = ProtoField.new("De
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.delivery_type = ProtoField.new("Delivery Type", "gpw.wse.marketinformation.xdp.v6.8.deliverytype", ftypes.STRING, nil, nil, nil, "Indicates the type of delivery for a derivatives instrument only (otherwise left blank i.e")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.delta = ProtoField.new("Delta", "gpw.wse.marketinformation.xdp.v6.8.delta", ftypes.UINT32, nil, nil, nil, "Value of Delta indicator from the current session")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.delta_scale_code = ProtoField.new("Delta Scale Code", "gpw.wse.marketinformation.xdp.v6.8.deltascalecode", ftypes.UINT8, nil, nil, nil, "Applicable to the delta")
-omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary = ProtoField.new("Depositary", "gpw.wse.marketinformation.xdp.v6.8.depositary", ftypes.STRING, nil, nil, nil, "A depository organization of the instrument, 5 characters padded with zeros. The document gives Null - Not significant for an entry that is not populated, without stating its form on the wire, so no sentinel is declared")
+omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary = ProtoField.new("Depositary", "gpw.wse.marketinformation.xdp.v6.8.depositary", ftypes.STRING, nil, nil, nil, "A depository organization of the instrument, 5 characters padded with zeros. The document gives Null - Not significant for an entry that is not populated, and '00000' - No depository organization as a value of its own; its nulls are binary NULLs (page 2, All FILLERs in XDP messages are filled with binary NULLs; page 31, blank (binary null))")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary_list = ProtoField.new("Depositary List", "gpw.wse.marketinformation.xdp.v6.8.depositarylist", ftypes.STRING, nil, nil, nil, "The possible main depository organizations of an instrument. Section 1.2.10.3 gives the entry width, max 5 characters padded with zeros, and the field width, 25 bytes, so the run is five entries; the document does not state the count in words. Used by the clearing house to determine the relevant system for settling trades")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend = ProtoField.new("Dividend", "gpw.wse.marketinformation.xdp.v6.8.dividend", ftypes.STRING, nil, nil, nil, "This field informs that the instruments are traded the first time after determining the right to dividend")
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend_rate = ProtoField.new("Dividend Rate", "gpw.wse.marketinformation.xdp.v6.8.dividendrate", ftypes.UINT32, nil, nil, nil, "Dividend rate for the company is given on the basis of dividends paid by companies being the base instrument for futures and options")
@@ -1241,8 +1241,21 @@ end
 gpw_wse_marketinformation_xdp_v6_8.delivery_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.delivery_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = gpw_wse_marketinformation_xdp_v6_8.delivery_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Delivery Type: No Value"
+  end
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.delivery_type, range, value, display)
 
@@ -1327,6 +1340,11 @@ gpw_wse_marketinformation_xdp_v6_8.depositary.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.depositary.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Depositary: Not Significant"
+  end
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary, range, value, display)
 
@@ -1498,8 +1516,21 @@ end
 gpw_wse_marketinformation_xdp_v6_8.exercise_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.exercise_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = gpw_wse_marketinformation_xdp_v6_8.exercise_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Exercise Type: No Value"
+  end
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.exercise_type, range, value, display)
 
@@ -3808,8 +3839,21 @@ end
 gpw_wse_marketinformation_xdp_v6_8.option_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = gpw_wse_marketinformation_xdp_v6_8.option_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Option Type: No Value"
+  end
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.option_type, range, value, display)
 
@@ -3851,6 +3895,11 @@ gpw_wse_marketinformation_xdp_v6_8.order_entry_rejection.dissect = function(buff
   end
 
   local display = gpw_wse_marketinformation_xdp_v6_8.order_entry_rejection.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Entry Rejection: Not Provided"
+  end
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.order_entry_rejection, range, value, display)
 
@@ -4574,129 +4623,368 @@ gpw_wse_marketinformation_xdp_v6_8.sector = {}
 gpw_wse_marketinformation_xdp_v6_8.sector.size = 3
 
 -- Display: Sector
-gpw_wse_marketinformation_xdp_v6_8.sector.labels = {
-  ["111"] = "Sector: Commercial Banks (111)",
-  ["112"] = "Sector: Cooperative Banks (112)",
-  ["113"] = "Sector: Mortgage Banks (113)",
-  ["114"] = "Sector: Government And International Banks (114)",
-  ["119"] = "Sector: Banks Other (119)",
-  ["121"] = "Sector: Insurance Offices (121)",
-  ["129"] = "Sector: Insurance Other (129)",
-  ["131"] = "Sector: Exchanges And Brokers (131)",
-  ["132"] = "Sector: Asset Management (132)",
-  ["139"] = "Sector: Capital Market Other (139)",
-  ["141"] = "Sector: Real Estate Sales (141)",
-  ["142"] = "Sector: Real Estate Rent (142)",
-  ["149"] = "Sector: Real Estate Other (149)",
-  ["150"] = "Sector: Leasing Factoring (150)",
-  ["160"] = "Sector: Mortgage (160)",
-  ["170"] = "Sector: Financial Services (170)",
-  ["180"] = "Sector: Investment (180)",
-  ["190"] = "Sector: Financials Other (190)",
-  ["211"] = "Sector: Oil Gas Exploration And Production (211)",
-  ["212"] = "Sector: Oil Gas Refining And Transportation (212)",
-  ["219"] = "Sector: Oil Gas Other (219)",
-  ["221"] = "Sector: Power Engineering (221)",
-  ["222"] = "Sector: Eco Energy (222)",
-  ["229"] = "Sector: Energy Other (229)",
-  ["230"] = "Sector: Water Multi Utilities (230)",
-  ["290"] = "Sector: Oil Energy Other (290)",
-  ["311"] = "Sector: Basic Chemicals (311)",
-  ["312"] = "Sector: Specialty Chemicals (312)",
-  ["319"] = "Sector: Chemicals Other (319)",
-  ["321"] = "Sector: Carbon Mining (321)",
-  ["322"] = "Sector: Metals Mining (322)",
-  ["329"] = "Sector: Mining Other (329)",
-  ["331"] = "Sector: Steel Metallurgy (331)",
-  ["332"] = "Sector: Non Ferrous Metallurgy (332)",
-  ["339"] = "Sector: Metallurgy Other (339)",
-  ["340"] = "Sector: Basic Materials (340)",
-  ["351"] = "Sector: Plastic (351)",
-  ["352"] = "Sector: Rubber (352)",
-  ["359"] = "Sector: Rubber Plastic Other (359)",
-  ["361"] = "Sector: Forestry (361)",
-  ["362"] = "Sector: Paper Packing (362)",
-  ["369"] = "Sector: Paper Forestry Other (369)",
-  ["370"] = "Sector: Recycling (370)",
-  ["390"] = "Sector: Chemicals Materials Other (390)",
-  ["411"] = "Sector: General Construction (411)",
-  ["412"] = "Sector: Industry Construction (412)",
-  ["413"] = "Sector: Engineering (413)",
-  ["414"] = "Sector: Construction Materials (414)",
-  ["415"] = "Sector: Building Products (415)",
-  ["419"] = "Sector: Construction Other (419)",
-  ["421"] = "Sector: Electro Machinery (421)",
-  ["422"] = "Sector: Industrial Machinery (422)",
-  ["423"] = "Sector: Metals Products (423)",
-  ["424"] = "Sector: Farm Heavy Trucks (424)",
-  ["429"] = "Sector: Machinery Other (429)",
-  ["431"] = "Sector: Transport (431)",
-  ["432"] = "Sector: Logistics (432)",
-  ["439"] = "Sector: Transportation Other (439)",
-  ["441"] = "Sector: Electro Products (441)",
-  ["442"] = "Sector: Steel Products (442)",
-  ["443"] = "Sector: Chemical Products (443)",
-  ["449"] = "Sector: Industrial Supplies Other (449)",
-  ["450"] = "Sector: Industry Services (450)",
-  ["490"] = "Sector: Industrials Other (490)",
-  ["511"] = "Sector: Food (511)",
-  ["512"] = "Sector: Drinks (512)",
-  ["513"] = "Sector: Agricultural Products And Fishing (513)",
-  ["519"] = "Sector: Food Drinks Other (519)",
-  ["521"] = "Sector: Clothes Footwear (521)",
-  ["522"] = "Sector: Cosmetics Household Chemicals (522)",
-  ["529"] = "Sector: Clothes Cosmetics Other (529)",
-  ["531"] = "Sector: Household Durables (531)",
-  ["532"] = "Sector: Electrical Electronic Equipment (532)",
-  ["539"] = "Sector: Consumer Durables Other (539)",
-  ["541"] = "Sector: Auto Parts (541)",
-  ["549"] = "Sector: Automobiles Parts Other (549)",
-  ["590"] = "Sector: Consumer Goods Other (590)",
-  ["611"] = "Sector: Consumer Staples (611)",
-  ["612"] = "Sector: Computers Electronics (612)",
-  ["619"] = "Sector: Wholesale Trade Other (619)",
-  ["621"] = "Sector: Consumer Discretionary (621)",
-  ["622"] = "Sector: Consumer Electronics (622)",
-  ["629"] = "Sector: General Retailers Other (629)",
-  ["631"] = "Sector: Hotels Restaurants (631)",
-  ["632"] = "Sector: Travel Agencies (632)",
-  ["633"] = "Sector: Sports Clubs (633)",
-  ["634"] = "Sector: Sport Leisure (634)",
-  ["639"] = "Sector: Leisure Facilities Other (639)",
-  ["641"] = "Sector: Radio Tv (641)",
-  ["642"] = "Sector: Publishing (642)",
-  ["643"] = "Sector: Advertising (643)",
-  ["644"] = "Sector: Internet (644)",
-  ["649"] = "Sector: Media Other (649)",
-  ["650"] = "Sector: Video Games (650)",
-  ["660"] = "Sector: E Trade (660)",
-  ["690"] = "Sector: Trade Services Other (690)",
-  ["710"] = "Sector: Health Care Services (710)",
-  ["720"] = "Sector: Health Care Equipment (720)",
-  ["730"] = "Sector: Pharmaceuticals (730)",
-  ["740"] = "Sector: Pharmaceuticals Wholesales (740)",
-  ["750"] = "Sector: Biotechnology (750)",
-  ["790"] = "Sector: Health Care Other (790)",
-  ["810"] = "Sector: Telecom (810)",
-  ["821"] = "Sector: Software (821)",
-  ["822"] = "Sector: It Systems (822)",
-  ["823"] = "Sector: Hardware (823)",
-  ["829"] = "Sector: It Other (829)",
-  ["830"] = "Sector: New Technology (830)",
-  ["890"] = "Sector: Technology Other (890)",
-  ["910"] = "Sector: State (910)",
-  ["921"] = "Sector: Voivodship (921)",
-  ["922"] = "Sector: County (922)",
-  ["923"] = "Sector: County State (923)",
-  ["924"] = "Sector: Community (924)",
-  ["929"] = "Sector: Local Government Other (929)",
-  ["930"] = "Sector: Central Banks (930)",
-  ["990"] = "Sector: Government Other (990)",
-  ["000"] = "Sector: Non Classified (000)",
-}
-
 gpw_wse_marketinformation_xdp_v6_8.sector.display = function(value)
-  return gpw_wse_marketinformation_xdp_v6_8.sector.labels[value] or "Sector: Unknown("..value..")"
+  if value == "111" then
+    return "Sector: Commercial Banks (111)"
+  end
+  if value == "112" then
+    return "Sector: Cooperative Banks (112)"
+  end
+  if value == "113" then
+    return "Sector: Mortgage Banks (113)"
+  end
+  if value == "114" then
+    return "Sector: Government And International Banks (114)"
+  end
+  if value == "119" then
+    return "Sector: Banks Other (119)"
+  end
+  if value == "121" then
+    return "Sector: Insurance Offices (121)"
+  end
+  if value == "129" then
+    return "Sector: Insurance Other (129)"
+  end
+  if value == "131" then
+    return "Sector: Exchanges And Brokers (131)"
+  end
+  if value == "132" then
+    return "Sector: Asset Management (132)"
+  end
+  if value == "139" then
+    return "Sector: Capital Market Other (139)"
+  end
+  if value == "141" then
+    return "Sector: Real Estate Sales (141)"
+  end
+  if value == "142" then
+    return "Sector: Real Estate Rent (142)"
+  end
+  if value == "149" then
+    return "Sector: Real Estate Other (149)"
+  end
+  if value == "150" then
+    return "Sector: Leasing Factoring (150)"
+  end
+  if value == "160" then
+    return "Sector: Mortgage (160)"
+  end
+  if value == "170" then
+    return "Sector: Financial Services (170)"
+  end
+  if value == "180" then
+    return "Sector: Investment (180)"
+  end
+  if value == "190" then
+    return "Sector: Financials Other (190)"
+  end
+  if value == "211" then
+    return "Sector: Oil Gas Exploration And Production (211)"
+  end
+  if value == "212" then
+    return "Sector: Oil Gas Refining And Transportation (212)"
+  end
+  if value == "219" then
+    return "Sector: Oil Gas Other (219)"
+  end
+  if value == "221" then
+    return "Sector: Power Engineering (221)"
+  end
+  if value == "222" then
+    return "Sector: Eco Energy (222)"
+  end
+  if value == "229" then
+    return "Sector: Energy Other (229)"
+  end
+  if value == "230" then
+    return "Sector: Water Multi Utilities (230)"
+  end
+  if value == "290" then
+    return "Sector: Oil Energy Other (290)"
+  end
+  if value == "311" then
+    return "Sector: Basic Chemicals (311)"
+  end
+  if value == "312" then
+    return "Sector: Specialty Chemicals (312)"
+  end
+  if value == "319" then
+    return "Sector: Chemicals Other (319)"
+  end
+  if value == "321" then
+    return "Sector: Carbon Mining (321)"
+  end
+  if value == "322" then
+    return "Sector: Metals Mining (322)"
+  end
+  if value == "329" then
+    return "Sector: Mining Other (329)"
+  end
+  if value == "331" then
+    return "Sector: Steel Metallurgy (331)"
+  end
+  if value == "332" then
+    return "Sector: Non Ferrous Metallurgy (332)"
+  end
+  if value == "339" then
+    return "Sector: Metallurgy Other (339)"
+  end
+  if value == "340" then
+    return "Sector: Basic Materials (340)"
+  end
+  if value == "351" then
+    return "Sector: Plastic (351)"
+  end
+  if value == "352" then
+    return "Sector: Rubber (352)"
+  end
+  if value == "359" then
+    return "Sector: Rubber Plastic Other (359)"
+  end
+  if value == "361" then
+    return "Sector: Forestry (361)"
+  end
+  if value == "362" then
+    return "Sector: Paper Packing (362)"
+  end
+  if value == "369" then
+    return "Sector: Paper Forestry Other (369)"
+  end
+  if value == "370" then
+    return "Sector: Recycling (370)"
+  end
+  if value == "390" then
+    return "Sector: Chemicals Materials Other (390)"
+  end
+  if value == "411" then
+    return "Sector: General Construction (411)"
+  end
+  if value == "412" then
+    return "Sector: Industry Construction (412)"
+  end
+  if value == "413" then
+    return "Sector: Engineering (413)"
+  end
+  if value == "414" then
+    return "Sector: Construction Materials (414)"
+  end
+  if value == "415" then
+    return "Sector: Building Products (415)"
+  end
+  if value == "419" then
+    return "Sector: Construction Other (419)"
+  end
+  if value == "421" then
+    return "Sector: Electro Machinery (421)"
+  end
+  if value == "422" then
+    return "Sector: Industrial Machinery (422)"
+  end
+  if value == "423" then
+    return "Sector: Metals Products (423)"
+  end
+  if value == "424" then
+    return "Sector: Farm Heavy Trucks (424)"
+  end
+  if value == "429" then
+    return "Sector: Machinery Other (429)"
+  end
+  if value == "431" then
+    return "Sector: Transport (431)"
+  end
+  if value == "432" then
+    return "Sector: Logistics (432)"
+  end
+  if value == "439" then
+    return "Sector: Transportation Other (439)"
+  end
+  if value == "441" then
+    return "Sector: Electro Products (441)"
+  end
+  if value == "442" then
+    return "Sector: Steel Products (442)"
+  end
+  if value == "443" then
+    return "Sector: Chemical Products (443)"
+  end
+  if value == "449" then
+    return "Sector: Industrial Supplies Other (449)"
+  end
+  if value == "450" then
+    return "Sector: Industry Services (450)"
+  end
+  if value == "490" then
+    return "Sector: Industrials Other (490)"
+  end
+  if value == "511" then
+    return "Sector: Food (511)"
+  end
+  if value == "512" then
+    return "Sector: Drinks (512)"
+  end
+  if value == "513" then
+    return "Sector: Agricultural Products And Fishing (513)"
+  end
+  if value == "519" then
+    return "Sector: Food Drinks Other (519)"
+  end
+  if value == "521" then
+    return "Sector: Clothes Footwear (521)"
+  end
+  if value == "522" then
+    return "Sector: Cosmetics Household Chemicals (522)"
+  end
+  if value == "529" then
+    return "Sector: Clothes Cosmetics Other (529)"
+  end
+  if value == "531" then
+    return "Sector: Household Durables (531)"
+  end
+  if value == "532" then
+    return "Sector: Electrical Electronic Equipment (532)"
+  end
+  if value == "539" then
+    return "Sector: Consumer Durables Other (539)"
+  end
+  if value == "541" then
+    return "Sector: Auto Parts (541)"
+  end
+  if value == "549" then
+    return "Sector: Automobiles Parts Other (549)"
+  end
+  if value == "590" then
+    return "Sector: Consumer Goods Other (590)"
+  end
+  if value == "611" then
+    return "Sector: Consumer Staples (611)"
+  end
+  if value == "612" then
+    return "Sector: Computers Electronics (612)"
+  end
+  if value == "619" then
+    return "Sector: Wholesale Trade Other (619)"
+  end
+  if value == "621" then
+    return "Sector: Consumer Discretionary (621)"
+  end
+  if value == "622" then
+    return "Sector: Consumer Electronics (622)"
+  end
+  if value == "629" then
+    return "Sector: General Retailers Other (629)"
+  end
+  if value == "631" then
+    return "Sector: Hotels Restaurants (631)"
+  end
+  if value == "632" then
+    return "Sector: Travel Agencies (632)"
+  end
+  if value == "633" then
+    return "Sector: Sports Clubs (633)"
+  end
+  if value == "634" then
+    return "Sector: Sport Leisure (634)"
+  end
+  if value == "639" then
+    return "Sector: Leisure Facilities Other (639)"
+  end
+  if value == "641" then
+    return "Sector: Radio Tv (641)"
+  end
+  if value == "642" then
+    return "Sector: Publishing (642)"
+  end
+  if value == "643" then
+    return "Sector: Advertising (643)"
+  end
+  if value == "644" then
+    return "Sector: Internet (644)"
+  end
+  if value == "649" then
+    return "Sector: Media Other (649)"
+  end
+  if value == "650" then
+    return "Sector: Video Games (650)"
+  end
+  if value == "660" then
+    return "Sector: E Trade (660)"
+  end
+  if value == "690" then
+    return "Sector: Trade Services Other (690)"
+  end
+  if value == "710" then
+    return "Sector: Health Care Services (710)"
+  end
+  if value == "720" then
+    return "Sector: Health Care Equipment (720)"
+  end
+  if value == "730" then
+    return "Sector: Pharmaceuticals (730)"
+  end
+  if value == "740" then
+    return "Sector: Pharmaceuticals Wholesales (740)"
+  end
+  if value == "750" then
+    return "Sector: Biotechnology (750)"
+  end
+  if value == "790" then
+    return "Sector: Health Care Other (790)"
+  end
+  if value == "810" then
+    return "Sector: Telecom (810)"
+  end
+  if value == "821" then
+    return "Sector: Software (821)"
+  end
+  if value == "822" then
+    return "Sector: It Systems (822)"
+  end
+  if value == "823" then
+    return "Sector: Hardware (823)"
+  end
+  if value == "829" then
+    return "Sector: It Other (829)"
+  end
+  if value == "830" then
+    return "Sector: New Technology (830)"
+  end
+  if value == "890" then
+    return "Sector: Technology Other (890)"
+  end
+  if value == "910" then
+    return "Sector: State (910)"
+  end
+  if value == "921" then
+    return "Sector: Voivodship (921)"
+  end
+  if value == "922" then
+    return "Sector: County (922)"
+  end
+  if value == "923" then
+    return "Sector: County State (923)"
+  end
+  if value == "924" then
+    return "Sector: Community (924)"
+  end
+  if value == "929" then
+    return "Sector: Local Government Other (929)"
+  end
+  if value == "930" then
+    return "Sector: Central Banks (930)"
+  end
+  if value == "990" then
+    return "Sector: Government Other (990)"
+  end
+  if value == "000" then
+    return "Sector: Non Classified (000)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Sector: No Value"
+  end
+
+  return "Sector: Unknown("..value..")"
 end
 
 -- Dissect: Sector
@@ -4705,6 +4993,11 @@ gpw_wse_marketinformation_xdp_v6_8.sector.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = gpw_wse_marketinformation_xdp_v6_8.sector.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Sector: No Value"
+  end
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.sector, range, value, display)
 

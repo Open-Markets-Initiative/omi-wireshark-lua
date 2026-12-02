@@ -996,6 +996,11 @@ hkex_hkexderivatives_combined_omd_v1_47.effective_exp_date.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexderivatives_combined_omd_v1_47.effective_exp_date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Effective Exp Date: No Value"
+  end
+
   parent:add(omi_hkex_hkexderivatives_combined_omd_v1_47.fields.effective_exp_date, range, value, display)
 
   return offset + length, value

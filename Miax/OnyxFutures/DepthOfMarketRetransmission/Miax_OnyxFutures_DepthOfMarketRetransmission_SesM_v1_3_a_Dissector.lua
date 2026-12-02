@@ -2546,16 +2546,29 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure = {}
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure.size = 5
 
 -- Display: Unit Of Measure
-miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure.labels = {
-  ["BU"] = "Unit Of Measure: Bushels (BU)",
-  ["USD"] = "Unit Of Measure: Usd (USD)",
-  ["FUT"] = "Unit Of Measure: Futures Contract (FUT)",
-  ["ST"] = "Unit Of Measure: Short Tons (ST)",
-  ["LB"] = "Unit Of Measure: Pounds (LB)",
-}
-
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure.display = function(value)
-  return miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure.labels[value] or "Unit Of Measure: Unknown("..value..")"
+  if value == "BU" then
+    return "Unit Of Measure: Bushels (BU)"
+  end
+  if value == "USD" then
+    return "Unit Of Measure: Usd (USD)"
+  end
+  if value == "FUT" then
+    return "Unit Of Measure: Futures Contract (FUT)"
+  end
+  if value == "ST" then
+    return "Unit Of Measure: Short Tons (ST)"
+  end
+  if value == "LB" then
+    return "Unit Of Measure: Pounds (LB)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Unit Of Measure: No Value"
+  end
+
+  return "Unit Of Measure: Unknown("..value..")"
 end
 
 -- Dissect: Unit Of Measure
@@ -2564,6 +2577,11 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure.dissect
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Unit Of Measure: No Value"
+  end
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.unit_of_measure, range, value, display)
 

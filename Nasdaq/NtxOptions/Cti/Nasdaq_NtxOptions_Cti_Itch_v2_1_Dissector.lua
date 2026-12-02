@@ -340,6 +340,13 @@ nasdaq_ntxoptions_cti_itch_v2_1.accepted_sequence_number.dissect = function(buff
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_ntxoptions_cti_itch_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxoptions_cti_itch_v2_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -953,6 +960,11 @@ nasdaq_ntxoptions_cti_itch_v2_1.customer_strategy_leg.size = 10
 
 -- Display: Customer Strategy Leg
 nasdaq_ntxoptions_cti_itch_v2_1.customer_strategy_leg.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Customer Strategy Leg: No Value"
+  end
+
   return "Customer Strategy Leg: "..value
 end
 
@@ -962,6 +974,11 @@ nasdaq_ntxoptions_cti_itch_v2_1.customer_strategy_leg.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_ntxoptions_cti_itch_v2_1.customer_strategy_leg.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Customer Strategy Leg: No Value"
+  end
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v2_1.fields.customer_strategy_leg, range, value, display)
 
@@ -1629,6 +1646,11 @@ nasdaq_ntxoptions_cti_itch_v2_1.order_id.size = 30
 
 -- Display: Order Id
 nasdaq_ntxoptions_cti_itch_v2_1.order_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Order Id: No Value"
+  end
+
   return "Order Id: "..value
 end
 
@@ -1638,6 +1660,11 @@ nasdaq_ntxoptions_cti_itch_v2_1.order_id.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_ntxoptions_cti_itch_v2_1.order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Order Id: No Value"
+  end
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v2_1.fields.order_id, range, value, display)
 
@@ -2080,6 +2107,13 @@ nasdaq_ntxoptions_cti_itch_v2_1.requested_sequence_number.dissect = function(buf
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_ntxoptions_cti_itch_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxoptions_cti_itch_v2_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
@@ -2240,6 +2274,11 @@ nasdaq_ntxoptions_cti_itch_v2_1.security_symbol.size = 5
 
 -- Display: Security Symbol
 nasdaq_ntxoptions_cti_itch_v2_1.security_symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Security Symbol: No Value"
+  end
+
   return "Security Symbol: "..value
 end
 
@@ -2249,6 +2288,11 @@ nasdaq_ntxoptions_cti_itch_v2_1.security_symbol.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_ntxoptions_cti_itch_v2_1.security_symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Security Symbol: No Value"
+  end
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v2_1.fields.security_symbol, range, value, display)
 

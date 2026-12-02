@@ -3687,6 +3687,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.account.dissect = function(buffe
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.account, range, value, display)
 
   return offset + length, value
@@ -3758,6 +3763,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.attributed_quote.dissect = funct
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.attributed_quote.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Attributed Quote: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.attributed_quote, range, value, display)
 
@@ -3833,6 +3843,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.auto_match.dissect = function(bu
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.auto_match.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Auto Match: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.auto_match, range, value, display)
 
@@ -3938,6 +3953,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.base_liquidity_indicat.dissect =
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.base_liquidity_indicat.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Base Liquidity Indicat: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.base_liquidity_indicat, range, value, display)
 
   return offset + length, value
@@ -3987,6 +4007,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.base_liquidity_indicator.dissect
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.base_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Base Liquidity Indicator: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.base_liquidity_indicator, range, value, display)
 
   return offset + length, value
@@ -4029,6 +4054,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cancel_orig_on_reject.dissect = 
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cancel_orig_on_reject.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Orig On Reject: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cancel_orig_on_reject, range, value, display)
 
@@ -4166,6 +4196,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cancel_reason.dissect = function
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cancel_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Reason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cancel_reason, range, value, display)
 
   return offset + length, value
@@ -4302,6 +4337,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cancel_reject_reason.dissect = f
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cancel_reject_reason, range, value, display)
 
   return offset + length, value
@@ -4374,6 +4414,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cancel_subreason.dissect = funct
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cancel_subreason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Subreason: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cancel_subreason, range, value, display)
 
@@ -4459,6 +4504,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.capacity.dissect = function(buff
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.capacity.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Capacity: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.capacity, range, value, display)
 
   return offset + length, value
@@ -4497,6 +4547,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cl_ord.dissect = function(buffer
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cl_ord.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cl Ord: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cl_ord, range, value, display)
 
@@ -4537,6 +4592,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cl_ord_id.dissect = function(buf
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cl_ord_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cl Ord Id: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cl_ord_id, range, value, display)
 
   return offset + length, value
@@ -4575,6 +4635,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.clearing_account.dissect = funct
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.clearing_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Account: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.clearing_account, range, value, display)
 
@@ -4615,6 +4680,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.clearing_firm.dissect = function
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.clearing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Firm: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.clearing_firm, range, value, display)
 
   return offset + length, value
@@ -4654,6 +4724,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.clearing_optional_data.dissect =
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.clearing_optional_data.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Optional Data: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.clearing_optional_data, range, value, display)
 
   return offset + length, value
@@ -4692,6 +4767,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.client_id_attr.dissect = functio
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.client_id_attr.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Id Attr: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.client_id_attr, range, value, display)
 
@@ -4759,6 +4839,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.combo_order.dissect = function(b
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.combo_order.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Combo Order: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.combo_order, range, value, display)
 
   return offset + length, value
@@ -4801,6 +4886,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.compression.dissect = function(b
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.compression.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Compression: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.compression, range, value, display)
 
@@ -4859,6 +4949,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.contra_broker.dissect = function
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.contra_broker.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Broker: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.contra_broker, range, value, display)
 
   return offset + length, value
@@ -4894,6 +4989,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.contra_capacity.dissect = functi
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.contra_capacity.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Capacity: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.contra_capacity, range, value, display)
 
@@ -4933,6 +5033,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.contra_trader.dissect = function
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.contra_trader.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Trader: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.contra_trader, range, value, display)
 
@@ -5029,6 +5134,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_exclusion_indicator.dissec
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_exclusion_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Exclusion Indicator: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cross_exclusion_indicator, range, value, display)
 
   return offset + length, value
@@ -5067,6 +5177,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_id.dissect = function(buff
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Id: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cross_id, range, value, display)
 
@@ -5107,6 +5222,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_initiator.dissect = functi
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_initiator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Initiator: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cross_initiator, range, value, display)
 
   return offset + length, value
@@ -5145,6 +5265,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_on_behalf_of_id.dissect = 
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_on_behalf_of_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross On Behalf Of Id: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cross_on_behalf_of_id, range, value, display)
 
@@ -5188,6 +5313,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_prioritization.dissect = f
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_prioritization.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Prioritization: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cross_prioritization, range, value, display)
 
@@ -5240,6 +5370,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_type.dissect = function(bu
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.cross_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Type: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.cross_type, range, value, display)
 
@@ -5434,6 +5569,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.display_indicator.dissect = func
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.display_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Display Indicator: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.display_indicator, range, value, display)
 
   return offset + length, value
@@ -5554,6 +5694,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.echo_text.dissect = function(buf
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.echo_text.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Echo Text: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.echo_text, range, value, display)
 
   return offset + length, value
@@ -5592,6 +5737,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_buy_clearing_firm.dissect
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_buy_clearing_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Equity Buy Clearing Firm: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.equity_buy_clearing_firm, range, value, display)
 
@@ -5645,6 +5795,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_ex_destination.dissect = 
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_ex_destination.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Equity Ex Destination: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.equity_ex_destination, range, value, display)
 
   return offset + length, value
@@ -5688,6 +5843,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_leg_short_sell.dissect = 
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_leg_short_sell.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Equity Leg Short Sell: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.equity_leg_short_sell, range, value, display)
 
   return offset + length, value
@@ -5727,6 +5887,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_party_id.dissect = functi
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_party_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Equity Party Id: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.equity_party_id, range, value, display)
 
   return offset + length, value
@@ -5765,6 +5930,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_sell_clearing_firm.dissec
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_sell_clearing_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Equity Sell Clearing Firm: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.equity_sell_clearing_firm, range, value, display)
 
@@ -5894,6 +6064,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_trade_venue.dissect = fun
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.equity_trade_venue.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Equity Trade Venue: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.equity_trade_venue, range, value, display)
 
   return offset + length, value
@@ -6014,6 +6189,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.ex_destination.dissect = functio
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.ex_destination.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ex Destination: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.ex_destination, range, value, display)
 
   return offset + length, value
@@ -6089,6 +6269,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.exec_inst.dissect = function(buf
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.exec_inst.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Exec Inst: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.exec_inst, range, value, display)
 
   return offset + length, value
@@ -6128,6 +6313,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.exec_leg_cfi_code.dissect = func
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.exec_leg_cfi_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Exec Leg Cfi Code: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.exec_leg_cfi_code, range, value, display)
 
@@ -6214,6 +6404,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fee_code.dissect = function(buff
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fee_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fee Code: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.fee_code, range, value, display)
 
   return offset + length, value
@@ -6252,6 +6447,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.floor_destination.dissect = func
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.floor_destination.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Floor Destination: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.floor_destination, range, value, display)
 
@@ -6301,6 +6501,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.floor_routing_inst.dissect = fun
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.floor_routing_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 and range:raw() ~= "\32" then
+    display = "Floor Routing Inst: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.floor_routing_inst, range, value, display)
 
@@ -6364,6 +6569,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.floor_trader_acronym.dissect = f
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.floor_trader_acronym.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Floor Trader Acronym: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.floor_trader_acronym, range, value, display)
 
   return offset + length, value
@@ -6403,6 +6613,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.frequent_trader_id.dissect = fun
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.frequent_trader_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Frequent Trader Id: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.frequent_trader_id, range, value, display)
 
   return offset + length, value
@@ -6441,6 +6656,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.give_up_firm_id.dissect = functi
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.give_up_firm_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Give Up Firm Id: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.give_up_firm_id, range, value, display)
 
@@ -6508,6 +6728,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.held.dissect = function(buffer, 
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.held.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Held: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.held, range, value, display)
 
   return offset + length, value
@@ -6550,6 +6775,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.last_priority.dissect = function
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.last_priority.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Last Priority: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.last_priority, range, value, display)
 
@@ -6689,6 +6919,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_cfi_code.dissect = function(
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_cfi_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Cfi Code: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.leg_cfi_code, range, value, display)
 
   return offset + length, value
@@ -6761,6 +6996,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_position_effect.dissect = fu
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_position_effect.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Position Effect: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.leg_position_effect, range, value, display)
 
   return offset + length, value
@@ -6800,6 +7040,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_position_effects.dissect = f
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_position_effects.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Position Effects: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.leg_position_effects, range, value, display)
 
   return offset + length, value
@@ -6838,6 +7083,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_position_effects_ext.dissect
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_position_effects_ext.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Position Effects Ext: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.leg_position_effects_ext, range, value, display)
 
@@ -6904,6 +7154,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_side.dissect = function(buff
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Side: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.leg_side, range, value, display)
 
@@ -6973,6 +7228,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_symbol.dissect = function(bu
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.leg_symbol.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Symbol: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.leg_symbol, range, value, display)
 
   return offset + length, value
@@ -7037,6 +7297,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.login_response_status.dissect = 
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.login_response_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Response Status: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.login_response_status, range, value, display)
 
   return offset + length, value
@@ -7075,6 +7340,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.login_response_text.dissect = fu
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.login_response_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Response Text: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.login_response_text, range, value, display)
 
@@ -7125,6 +7395,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.logout_reason.dissect = function
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.logout_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Logout Reason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.logout_reason, range, value, display)
 
   return offset + length, value
@@ -7163,6 +7438,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.logout_reason_text.dissect = fun
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.logout_reason_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Logout Reason Text: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.logout_reason_text, range, value, display)
 
@@ -7203,6 +7483,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.marketing_fee_code.dissect = fun
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.marketing_fee_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Marketing Fee Code: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.marketing_fee_code, range, value, display)
 
   return offset + length, value
@@ -7242,6 +7527,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.mass_cancel_id.dissect = functio
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.mass_cancel_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mass Cancel Id: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.mass_cancel_id, range, value, display)
 
   return offset + length, value
@@ -7280,6 +7570,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.mass_cancel_inst.dissect = funct
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.mass_cancel_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mass Cancel Inst: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.mass_cancel_inst, range, value, display)
 
@@ -7323,6 +7618,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.mass_cancel_lock_out.dissect = f
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.mass_cancel_lock_out.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mass Cancel Lock Out: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.mass_cancel_lock_out, range, value, display)
 
@@ -7758,6 +8058,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.modify_reject_reason.dissect = f
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.modify_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Modify Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.modify_reject_reason, range, value, display)
 
   return offset + length, value
@@ -7800,6 +8105,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.multi_class_sprd.dissect = funct
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.multi_class_sprd.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Multi Class Sprd: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.multi_class_sprd, range, value, display)
 
@@ -7849,6 +8159,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.multileg_reporting_type.dissect 
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.multileg_reporting_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Multileg Reporting Type: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.multileg_reporting_type, range, value, display)
 
@@ -8241,6 +8556,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.open_close.dissect = function(bu
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.open_close.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Open Close: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.open_close, range, value, display)
 
   return offset + length, value
@@ -8289,6 +8609,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.ord_type.dissect = function(buff
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.ord_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ord Type: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.ord_type, range, value, display)
 
@@ -8351,6 +8676,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.order_origin.dissect = function(
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.order_origin.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Origin: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.order_origin, range, value, display)
 
@@ -8534,6 +8864,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.order_reject_reason.dissect = fu
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.order_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.order_reject_reason, range, value, display)
 
   return offset + length, value
@@ -8572,6 +8907,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.orig_cl_ord_id.dissect = functio
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Orig Cl Ord Id: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.orig_cl_ord_id, range, value, display)
 
@@ -8638,6 +8978,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.ors.dissect = function(buffer, o
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.ors.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ors: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.ors, range, value, display)
 
@@ -8724,6 +9069,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.password.dissect = function(buff
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.password, range, value, display)
 
   return offset + length, value
@@ -8776,6 +9126,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.posting_instruction.dissect = fu
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.posting_instruction.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Posting Instruction: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.posting_instruction, range, value, display)
 
   return offset + length, value
@@ -8814,6 +9169,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.prevent_match.dissect = function
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.prevent_match.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Prevent Match: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.prevent_match, range, value, display)
 
@@ -8918,6 +9278,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.price_type.dissect = function(bu
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.price_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Price Type: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.price_type, range, value, display)
 
@@ -9055,6 +9420,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.purge_reject_reason.dissect = fu
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.purge_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Purge Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.purge_reject_reason, range, value, display)
 
   return offset + length, value
@@ -9097,6 +9467,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.put_or_call.dissect = function(b
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.put_or_call.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Put Or Call: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.put_or_call, range, value, display)
 
@@ -9239,6 +9614,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.quote_reject_reason.dissect = fu
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.quote_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.quote_reject_reason, range, value, display)
 
   return offset + length, value
@@ -9339,6 +9719,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.quote_result.dissect = function(
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.quote_result.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Result: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.quote_result, range, value, display)
 
   return offset + length, value
@@ -9378,6 +9763,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.quote_update_id.dissect = functi
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.quote_update_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Update Id: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.quote_update_id, range, value, display)
 
   return offset + length, value
@@ -9416,6 +9806,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.reject_text.dissect = function(b
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.reject_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reject Text: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.reject_text, range, value, display)
 
@@ -9665,6 +10060,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.restatement_reason.dissect = fun
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.restatement_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Restatement Reason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.restatement_reason, range, value, display)
 
   return offset + length, value
@@ -9708,6 +10108,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.revised_legs.dissect = function(
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.revised_legs.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Revised Legs: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.revised_legs, range, value, display)
 
   return offset + length, value
@@ -9746,6 +10151,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.risk_reset.dissect = function(bu
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.risk_reset.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Risk Reset: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.risk_reset, range, value, display)
 
@@ -9820,6 +10230,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.risk_reset_result.dissect = func
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.risk_reset_result.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 and range:raw() ~= "\32" then
+    display = "Risk Reset Result: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.risk_reset_result, range, value, display)
 
   return offset + length, value
@@ -9859,6 +10274,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.risk_root.dissect = function(buf
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.risk_root.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Risk Root: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.risk_root, range, value, display)
 
   return offset + length, value
@@ -9897,6 +10317,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.risk_status_id.dissect = functio
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.risk_status_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Risk Status Id: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.risk_status_id, range, value, display)
 
@@ -9938,6 +10363,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.rout_strategy.dissect = function
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.rout_strategy.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Rout Strategy: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.rout_strategy, range, value, display)
 
   return offset + length, value
@@ -9976,6 +10406,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.route_delivery_method.dissect = 
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.route_delivery_method.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Route Delivery Method: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.route_delivery_method, range, value, display)
 
@@ -10016,6 +10451,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.routing_firm_id.dissect = functi
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.routing_firm_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Firm Id: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.routing_firm_id, range, value, display)
 
   return offset + length, value
@@ -10054,6 +10494,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.routing_inst.dissect = function(
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.routing_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Inst: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.routing_inst, range, value, display)
 
@@ -10167,6 +10612,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.sender_location_id.dissect = fun
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.sender_location_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 and range:raw() ~= "\32" then
+    display = "Sender Location Id: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.sender_location_id, range, value, display)
 
   return offset + length, value
@@ -10236,6 +10686,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.session_eligibility.dissect = fu
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.session_eligibility.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session Eligibility: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.session_eligibility, range, value, display)
 
   return offset + length, value
@@ -10274,6 +10729,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.session_sub_id.dissect = functio
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.session_sub_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session Sub Id: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.session_sub_id, range, value, display)
 
@@ -10323,6 +10783,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.side.dissect = function(buffer, 
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.side, range, value, display)
 
@@ -10435,6 +10900,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.stop_px_type.dissect = function(
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.stop_px_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Stop Px Type: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.stop_px_type, range, value, display)
 
   return offset + length, value
@@ -10495,6 +10965,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.strategy_id.dissect = function(b
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.strategy_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Strategy Id: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.strategy_id, range, value, display)
 
@@ -10577,6 +11052,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.sub_liquidity_indicato.dissect =
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.sub_liquidity_indicato.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sub Liquidity Indicato: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.sub_liquidity_indicato, range, value, display)
 
   return offset + length, value
@@ -10637,6 +11117,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.sub_liquidity_indicator.dissect 
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.sub_liquidity_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sub Liquidity Indicator: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.sub_liquidity_indicator, range, value, display)
 
@@ -10711,6 +11196,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.subreason.dissect = function(buf
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.subreason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Subreason: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.subreason, range, value, display)
 
   return offset + length, value
@@ -10750,6 +11240,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.symbol_long.dissect = function(b
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.symbol_long.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol Long: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.symbol_long, range, value, display)
 
   return offset + length, value
@@ -10788,6 +11283,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.symbol_short.dissect = function(
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.symbol_short.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol Short: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.symbol_short, range, value, display)
 
@@ -10851,6 +11351,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.target_party_id.dissect = functi
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.target_party_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Target Party Id: No Value"
+  end
+
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.target_party_id, range, value, display)
 
   return offset + length, value
@@ -10889,6 +11394,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.text.dissect = function(buffer, 
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.text, range, value, display)
 
@@ -10932,6 +11442,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.tied_hedge.dissect = function(bu
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.tied_hedge.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Tied Hedge: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.tied_hedge, range, value, display)
 
@@ -10990,6 +11505,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.time_in_force.dissect = function
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.time_in_force.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Time In Force: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.time_in_force, range, value, display)
 
@@ -11071,6 +11591,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.trade_through_alert_type.dissect
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.trade_through_alert_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Through Alert Type: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.trade_through_alert_type, range, value, display)
 
@@ -11179,6 +11704,11 @@ cboe_edgxoptions_binaryorderentry_boe_v2_11_115.username.dissect = function(buff
   end
 
   local display = cboe_edgxoptions_binaryorderentry_boe_v2_11_115.username.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Username: No Value"
+  end
 
   parent:add(omi_cboe_edgxoptions_binaryorderentry_boe_v2_11_115.fields.username, range, value, display)
 

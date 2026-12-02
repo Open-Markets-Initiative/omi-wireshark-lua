@@ -304,6 +304,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.account.dissect = function(buffer, off
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.account, range, value, display)
 
   return offset + length, value
@@ -595,6 +600,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.bid_id.dissect = function(buffer, offs
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.bid_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Bid Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.bid_id, range, value, display)
 
   return offset + length, value
@@ -818,6 +828,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.client_order_id.dissect = function(buf
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Order Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.client_order_id, range, value, display)
 
   return offset + length, value
@@ -856,6 +871,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.contra_firm.dissect = function(buffer,
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.contra_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Firm: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.contra_firm, range, value, display)
 
@@ -923,6 +943,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.contra_trader.dissect = function(buffe
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.contra_trader.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Trader: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.contra_trader, range, value, display)
 
   return offset + length, value
@@ -961,6 +986,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.counterparty.dissect = function(buffer
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.counterparty.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Counterparty: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.counterparty, range, value, display)
 
@@ -1161,6 +1191,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.execution_id.dissect = function(buffer
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.execution_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.execution_id, range, value, display)
 
   return offset + length, value
@@ -1260,6 +1295,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.execution_report_ref_id.dissect = func
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.execution_report_ref_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Report Ref Id: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.execution_report_ref_id, range, value, display)
 
@@ -1600,6 +1640,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.market_maker.dissect = function(buffer
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.market_maker.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Maker: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.market_maker, range, value, display)
 
   return offset + length, value
@@ -1638,6 +1683,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.market_maker_firm.dissect = function(b
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.market_maker_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Maker Firm: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.market_maker_firm, range, value, display)
 
@@ -1700,6 +1750,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.market_makers.dissect = function(buffe
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.market_makers.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Makers: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.market_makers, range, value, display)
 
@@ -2017,6 +2072,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.new_password.dissect = function(buffer
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.new_password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "New Password: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.new_password, range, value, display)
 
   return offset + length, value
@@ -2107,6 +2167,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.offer_id.dissect = function(buffer, of
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.offer_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Offer Id: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.offer_id, range, value, display)
 
@@ -2278,6 +2343,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.order_id.dissect = function(buffer, of
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.order_id, range, value, display)
 
   return offset + length, value
@@ -2444,6 +2514,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.original_client_order_id.dissect = fun
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.original_client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Original Client Order Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
@@ -2567,6 +2642,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.password.dissect = function(buffer, of
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.password, range, value, display)
 
   return offset + length, value
@@ -2605,6 +2685,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.password_expiry_day_count.dissect = fu
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.password_expiry_day_count.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password Expiry Day Count: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.password_expiry_day_count, range, value, display)
 
@@ -2701,6 +2786,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.public_order_id.dissect = function(buf
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.public_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Public Order Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.public_order_id, range, value, display)
 
   return offset + length, value
@@ -2768,6 +2858,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.quote_msg_id.dissect = function(buffer
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.quote_msg_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Msg Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.quote_msg_id, range, value, display)
 
   return offset + length, value
@@ -2806,6 +2901,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.quote_req_id.dissect = function(buffer
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.quote_req_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Req Id: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.quote_req_id, range, value, display)
 
@@ -2940,6 +3040,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.reason.dissect = function(buffer, offs
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reason: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.reason, range, value, display)
 
   return offset + length, value
@@ -3001,6 +3106,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.reject_reason.dissect = function(buffe
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.reject_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reject Reason: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.reject_reason, range, value, display)
 
@@ -3329,6 +3439,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.rfq_id.dissect = function(buffer, offs
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.rfq_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Rfq Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.rfq_id, range, value, display)
 
   return offset + length, value
@@ -3459,6 +3574,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.segment.dissect = function(buffer, off
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.segment, range, value, display)
 
@@ -3740,6 +3860,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.trader_id.dissect = function(buffer, o
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.trader_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trader Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.trader_id, range, value, display)
 
   return offset + length, value
@@ -3807,6 +3932,11 @@ lseg_lse24_nativetradinggateway_ntgi_v1_0.user_name.dissect = function(buffer, o
   end
 
   local display = lseg_lse24_nativetradinggateway_ntgi_v1_0.user_name.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "User Name: No Value"
+  end
 
   parent:add(omi_lseg_lse24_nativetradinggateway_ntgi_v1_0.fields.user_name, range, value, display)
 

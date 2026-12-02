@@ -798,6 +798,11 @@ asx_asxsecurities_mdf_itch_v1_0.cfi_code.size = 6
 
 -- Display: Cfi Code
 asx_asxsecurities_mdf_itch_v1_0.cfi_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Cfi Code: No Value"
+  end
+
   return "Cfi Code: "..value
 end
 
@@ -807,6 +812,11 @@ asx_asxsecurities_mdf_itch_v1_0.cfi_code.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_mdf_itch_v1_0.cfi_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Cfi Code: No Value"
+  end
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.cfi_code, range, value, display)
 

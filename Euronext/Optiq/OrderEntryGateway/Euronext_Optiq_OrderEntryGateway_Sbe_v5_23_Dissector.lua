@@ -619,6 +619,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.account_number.dissect = function(buf
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.account_number.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account Number: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.account_number, range, value, display)
 
   return offset + length, value
@@ -657,6 +662,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.account_number_cross.dissect = functi
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.account_number_cross.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account Number Cross: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.account_number_cross, range, value, display)
 
@@ -1490,6 +1500,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.centralisation_date.dissect = functio
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.centralisation_date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Centralisation Date: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.centralisation_date, range, value, display)
 
   return offset + length, value
@@ -1551,6 +1566,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.clearing_firm_id.dissect = function(b
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.clearing_firm_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Firm Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.clearing_firm_id, range, value, display)
 
@@ -1638,6 +1658,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.client_id.dissect = function(buffer, 
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.client_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.client_id, range, value, display)
 
@@ -1868,6 +1893,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.counterpart_firm_id.dissect = functio
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.counterpart_firm_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Counterpart Firm Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.counterpart_firm_id, range, value, display)
 
@@ -2147,6 +2177,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.end_client.dissect = function(buffer,
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.end_client.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "End Client: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.end_client, range, value, display)
 
   return offset + length, value
@@ -2213,6 +2248,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.entering_counterparty.dissect = funct
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.entering_counterparty.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Entering Counterparty: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.entering_counterparty, range, value, display)
 
@@ -2560,6 +2600,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.family_id.dissect = function(buffer, 
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.family_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Family Id: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.family_id, range, value, display)
 
   return offset + length, value
@@ -2694,6 +2739,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.firm_id_optional.dissect = function(b
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.firm_id_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Firm Id Optional: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.firm_id_optional, range, value, display)
 
   return offset + length, value
@@ -2784,6 +2834,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.free_text.dissect = function(buffer, 
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.free_text.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.free_text, range, value, display)
 
   return offset + length, value
@@ -2822,6 +2877,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.free_text_cross.dissect = function(bu
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.free_text_cross.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text Cross: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.free_text_cross, range, value, display)
 
@@ -2978,6 +3038,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.instrument_group_code.dissect = funct
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.instrument_group_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instrument Group Code: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.instrument_group_code, range, value, display)
 
@@ -3643,6 +3708,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.leg_last_trading_date.dissect = funct
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.leg_last_trading_date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Last Trading Date: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.leg_last_trading_date, range, value, display)
 
   return offset + length, value
@@ -4130,6 +4200,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.long_client_id.dissect = function(buf
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.long_client_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Long Client Id: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.long_client_id, range, value, display)
 
   return offset + length, value
@@ -4265,6 +4340,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.maturity.dissect = function(buffer, o
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.maturity.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Maturity: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.maturity, range, value, display)
 
   return offset + length, value
@@ -4339,6 +4419,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.mi_cof_secondary_listing.dissect = fu
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.mi_cof_secondary_listing.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mi Cof Secondary Listing: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.mi_cof_secondary_listing, range, value, display)
 
@@ -5586,6 +5671,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.package_id.dissect = function(buffer,
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.package_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Package Id: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.package_id, range, value, display)
 
   return offset + length, value
@@ -5680,6 +5770,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.parent_trade_unique_identifier.dissec
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.parent_trade_unique_identifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Parent Trade Unique Identifier: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.parent_trade_unique_identifier, range, value, display)
 
@@ -5923,6 +6018,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.principal_code.dissect = function(buf
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.principal_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Principal Code: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.principal_code, range, value, display)
 
   return offset + length, value
@@ -5961,6 +6061,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.principal_code_cross.dissect = functi
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.principal_code_cross.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Principal Code Cross: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.principal_code_cross, range, value, display)
 
@@ -6766,6 +6871,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.software_provider.dissect = function(
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.software_provider.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Software Provider: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.software_provider, range, value, display)
 
   return offset + length, value
@@ -7251,6 +7361,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.strategy_code_optional.dissect = func
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.strategy_code_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Strategy Code Optional: No Value"
+  end
+
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.strategy_code_optional, range, value, display)
 
   return offset + length, value
@@ -7677,6 +7792,11 @@ euronext_optiq_orderentrygateway_sbe_v5_23.trade_unique_identifier.dissect = fun
   end
 
   local display = euronext_optiq_orderentrygateway_sbe_v5_23.trade_unique_identifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Unique Identifier: No Value"
+  end
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v5_23.fields.trade_unique_identifier, range, value, display)
 

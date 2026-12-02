@@ -531,6 +531,11 @@ gpw_bondspot_quotes_xdp_v6_8.quote_condition.dissect = function(buffer, offset, 
 
   local display = gpw_bondspot_quotes_xdp_v6_8.quote_condition.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Condition: Not Provided Not Applicable"
+  end
+
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.quote_condition, range, value, display)
 
   return offset + length, value

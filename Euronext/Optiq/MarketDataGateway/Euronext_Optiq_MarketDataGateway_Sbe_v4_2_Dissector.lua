@@ -923,6 +923,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.block_trade_code.dissect = function(bu
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.block_trade_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Block Trade Code: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.block_trade_code, range, value, display)
 
   return offset + length, value
@@ -1054,6 +1059,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.cfi_optional.dissect = function(buffer
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.cfi_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cfi Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.cfi_optional, range, value, display)
 
@@ -1492,6 +1502,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.contract_type.dissect = function(buffe
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.contract_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contract Type: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.contract_type, range, value, display)
 
   return offset + length, value
@@ -1569,6 +1584,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.country_of_exchange_optional.dissect =
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.country_of_exchange_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Country Of Exchange Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.country_of_exchange_optional, range, value, display)
 
@@ -1703,6 +1723,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.currency_optional.dissect = function(b
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.currency_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Currency Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.currency_optional, range, value, display)
 
@@ -1911,6 +1936,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.depositary_list.dissect = function(buf
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.depositary_list.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Depositary List: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.depositary_list, range, value, display)
 
   return offset + length, value
@@ -1988,6 +2018,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_instrument_trading_code_op
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.derivatives_instrument_trading_code_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Derivatives Instrument Trading Code Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.derivatives_instrument_trading_code_optional, range, value, display)
 
@@ -2105,6 +2140,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.dividend_currency.dissect = function(b
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.dividend_currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Dividend Currency: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.dividend_currency, range, value, display)
 
@@ -2333,6 +2373,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_agency_cross_trade_indic
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_agency_cross_trade_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Agency Cross Trade Indicator: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_agency_cross_trade_indicator, range, value, display)
 
   return offset + length, value
@@ -2378,6 +2423,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_algorithmic_indicator.di
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_algorithmic_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Algorithmic Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_algorithmic_indicator, range, value, display)
 
@@ -2427,6 +2477,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_benchmark_indicator.diss
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_benchmark_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Benchmark Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_benchmark_indicator, range, value, display)
 
@@ -2480,6 +2535,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_contributionto_price.dis
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_contributionto_price.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Contributionto Price: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_contributionto_price, range, value, display)
 
   return offset + length, value
@@ -2525,6 +2585,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_duplicative_indicator.di
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_duplicative_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Duplicative Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_duplicative_indicator, range, value, display)
 
@@ -2623,6 +2688,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_modification_indicator.d
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_modification_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Modification Indicator: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_modification_indicator, range, value, display)
 
   return offset + length, value
@@ -2687,6 +2757,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_negotiation_indicator.di
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_negotiation_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Negotiation Indicator: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_negotiation_indicator, range, value, display)
 
   return offset + length, value
@@ -2735,6 +2810,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_off_book_automated_indic
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_off_book_automated_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Off Book Automated Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_off_book_automated_indicator, range, value, display)
 
@@ -2812,6 +2892,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_post_trade_deferral.diss
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_post_trade_deferral.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Post Trade Deferral: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_post_trade_deferral, range, value, display)
 
   return offset + length, value
@@ -2873,6 +2958,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_publication_mode.dissect
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_publication_mode.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Publication Mode: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_publication_mode, range, value, display)
 
   return offset + length, value
@@ -2918,6 +3008,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_special_dividend_indicat
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_special_dividend_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Special Dividend Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_special_dividend_indicator, range, value, display)
 
@@ -2992,6 +3087,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_trading_mode.dissect = f
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_trading_mode.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Trading Mode: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_trading_mode, range, value, display)
 
   return offset + length, value
@@ -3046,6 +3146,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_transaction_category.dis
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.efficient_mmt_transaction_category.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efficient Mmt Transaction Category: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.efficient_mmt_transaction_category, range, value, display)
 
@@ -3487,6 +3592,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.expiry_date.dissect = function(buffer,
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.expiry_date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Expiry Date: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.expiry_date, range, value, display)
 
   return offset + length, value
@@ -3616,6 +3726,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.full_instrument_name.dissect = functio
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.full_instrument_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Full Instrument Name: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.full_instrument_name, range, value, display)
 
   return offset + length, value
@@ -3717,6 +3832,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.gross_of_cdsc_indicator.dissect = func
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.gross_of_cdsc_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Gross Of Cdsc Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.gross_of_cdsc_indicator, range, value, display)
 
@@ -3842,6 +3962,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.icb.dissect = function(buffer, offset,
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.icb.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Icb: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.icb, range, value, display)
 
   return offset + length, value
@@ -3880,6 +4005,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.icb_code.dissect = function(buffer, of
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.icb_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Icb Code: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.icb_code, range, value, display)
 
@@ -4344,6 +4474,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.instrument_trading_code.dissect = func
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.instrument_trading_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instrument Trading Code: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.instrument_trading_code, range, value, display)
 
   return offset + length, value
@@ -4449,6 +4584,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.isin_code_optional.dissect = function(
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.isin_code_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Isin Code Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.isin_code_optional, range, value, display)
 
@@ -4572,6 +4712,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.issuing_country.dissect = function(buf
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.issuing_country.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Issuing Country: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.issuing_country, range, value, display)
 
@@ -4966,6 +5111,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_instrument_name.dissect = functio
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.long_instrument_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Long Instrument Name: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.long_instrument_name, range, value, display)
 
   return offset + length, value
@@ -5005,6 +5155,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_issuer_name.dissect = function(bu
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.long_issuer_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Long Issuer Name: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.long_issuer_name, range, value, display)
 
   return offset + length, value
@@ -5043,6 +5198,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.long_trade_reference.dissect = functio
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.long_trade_reference.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Long Trade Reference: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.long_trade_reference, range, value, display)
 
@@ -5180,6 +5340,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.main_depositary.dissect = function(buf
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.main_depositary.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Main Depositary: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.main_depositary, range, value, display)
 
   return offset + length, value
@@ -5264,6 +5429,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.market_of_reference_mic.dissect = func
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.market_of_reference_mic.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Of Reference Mic: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.market_of_reference_mic, range, value, display)
 
   return offset + length, value
@@ -5344,6 +5514,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.maturity_date_optional.dissect = funct
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.maturity_date_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Maturity Date Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.maturity_date_optional, range, value, display)
 
@@ -5538,6 +5713,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mic_list.dissect = function(buffer, of
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mic_list.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mic List: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mic_list, range, value, display)
 
   return offset + length, value
@@ -5576,6 +5756,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mic_optional.dissect = function(buffer
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mic_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mic Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mic_optional, range, value, display)
 
@@ -5616,6 +5801,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_clearing_flag.dissect = function
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_clearing_flag.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Clearing Flag: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_clearing_flag, range, value, display)
 
   return offset + length, value
@@ -5655,6 +5845,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_currency.dissect = function(buff
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Currency: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_currency, range, value, display)
 
   return offset + length, value
@@ -5693,6 +5888,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_emission_allowance_type.dissect 
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_emission_allowance_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Emission Allowance Type: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_emission_allowance_type, range, value, display)
 
@@ -5811,6 +6011,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_optional.dissect =
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Instrument Id Optional: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_instrument_id_optional, range, value, display)
 
   return offset + length, value
@@ -5889,6 +6094,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_type_optional.diss
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_instrument_id_type_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Instrument Id Type Optional: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_instrument_id_type_optional, range, value, display)
 
   return offset + length, value
@@ -5927,6 +6137,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_notional_amount.dissect = functi
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_notional_amount.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Notional Amount: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_notional_amount, range, value, display)
 
@@ -6006,6 +6221,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price_notation.dissect = functio
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price_notation.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Price Notation: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_price_notation, range, value, display)
 
   return offset + length, value
@@ -6045,6 +6265,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price_optional.dissect = functio
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_price_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Price Optional: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_price_optional, range, value, display)
 
   return offset + length, value
@@ -6083,6 +6308,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_qty_in_msrmt_unit_notation.disse
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_qty_in_msrmt_unit_notation.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Qty In Msrmt Unit Notation: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_qty_in_msrmt_unit_notation, range, value, display)
 
@@ -6161,6 +6391,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mifid_quantity_measurement_unit.dissec
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mifid_quantity_measurement_unit.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mifid Quantity Measurement Unit: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mifid_quantity_measurement_unit, range, value, display)
 
@@ -6291,6 +6526,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_agency_cross_trade_indicator.disse
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_agency_cross_trade_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Agency Cross Trade Indicator: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_agency_cross_trade_indicator, range, value, display)
 
   return offset + length, value
@@ -6329,6 +6569,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_algorithmic_indicator.dissect = fu
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_algorithmic_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Algorithmic Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_algorithmic_indicator, range, value, display)
 
@@ -6369,6 +6614,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_benchmark_indicator.dissect = func
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_benchmark_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Benchmark Indicator: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_benchmark_indicator, range, value, display)
 
   return offset + length, value
@@ -6408,6 +6658,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_contributionto_price.dissect = fun
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_contributionto_price.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Contributionto Price: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_contributionto_price, range, value, display)
 
   return offset + length, value
@@ -6446,6 +6701,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_duplicative_indicator.dissect = fu
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_duplicative_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Duplicative Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_duplicative_indicator, range, value, display)
 
@@ -6570,6 +6830,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_modification_indicator_optional.di
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_modification_indicator_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Modification Indicator Optional: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_modification_indicator_optional, range, value, display)
 
   return offset + length, value
@@ -6608,6 +6873,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_negotiation_indicator.dissect = fu
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_negotiation_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Negotiation Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_negotiation_indicator, range, value, display)
 
@@ -6658,6 +6928,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_off_book_automated_indicator.disse
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_off_book_automated_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Off Book Automated Indicator: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_off_book_automated_indicator, range, value, display)
 
   return offset + length, value
@@ -6696,6 +6971,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_post_trade_deferral.dissect = func
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_post_trade_deferral.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Post Trade Deferral: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_post_trade_deferral, range, value, display)
 
@@ -6736,6 +7016,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_publication_mode.dissect = functio
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_publication_mode.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Publication Mode: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_publication_mode, range, value, display)
 
   return offset + length, value
@@ -6774,6 +7059,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_special_dividend_indicator.dissect
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_special_dividend_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Special Dividend Indicator: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_special_dividend_indicator, range, value, display)
 
@@ -6848,6 +7138,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_trading_mode.dissect = function(bu
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_trading_mode.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Trading Mode: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_trading_mode, range, value, display)
 
   return offset + length, value
@@ -6886,6 +7181,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mmt_transaction_category.dissect = fun
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mmt_transaction_category.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mmt Transaction Category: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mmt_transaction_category, range, value, display)
 
@@ -6926,6 +7226,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mnemonic.dissect = function(buffer, of
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mnemonic.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mnemonic: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mnemonic, range, value, display)
 
   return offset + length, value
@@ -6964,6 +7269,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.mother_stock_isin.dissect = function(b
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.mother_stock_isin.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mother Stock Isin: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.mother_stock_isin, range, value, display)
 
@@ -7088,6 +7398,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.next_meeting.dissect = function(buffer
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.next_meeting.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Next Meeting: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.next_meeting, range, value, display)
 
   return offset + length, value
@@ -7126,6 +7441,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.nominal_currency.dissect = function(bu
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.nominal_currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Nominal Currency: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.nominal_currency, range, value, display)
 
@@ -7193,6 +7513,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.notional_currency.dissect = function(b
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.notional_currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Notional Currency: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.notional_currency, range, value, display)
 
@@ -7374,6 +7699,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.opened_closed_fund.dissect = function(
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.opened_closed_fund.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Opened Closed Fund: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.opened_closed_fund, range, value, display)
 
@@ -8447,6 +8777,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.publication_date_time.dissect = functi
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.publication_date_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Publication Date Time: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.publication_date_time, range, value, display)
 
   return offset + length, value
@@ -8536,6 +8871,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.quantity_notation.dissect = function(b
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.quantity_notation.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quantity Notation: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.quantity_notation, range, value, display)
 
@@ -9209,6 +9549,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.second_notional_currency.dissect = fun
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.second_notional_currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Second Notional Currency: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.second_notional_currency, range, value, display)
 
   return offset + length, value
@@ -9270,6 +9615,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.security_condition.dissect = function(
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.security_condition.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Condition: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.security_condition, range, value, display)
 
   return offset + length, value
@@ -9308,6 +9658,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.sedol_code.dissect = function(buffer, 
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.sedol_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sedol Code: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.sedol_code, range, value, display)
 
@@ -9435,6 +9790,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.settlement_delay.dissect = function(bu
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.settlement_delay.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Settlement Delay: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.settlement_delay, range, value, display)
 
   return offset + length, value
@@ -9470,6 +9830,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.settlement_method.dissect = function(b
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.settlement_method.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Settlement Method: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.settlement_method, range, value, display)
 
@@ -9936,6 +10301,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.strike_currency.dissect = function(buf
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.strike_currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Strike Currency: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.strike_currency, range, value, display)
 
   return offset + length, value
@@ -10183,6 +10553,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.tax_description_attaching_to_a_dividen
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.tax_description_attaching_to_a_dividend.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Tax Description Attaching To A Dividend: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.tax_description_attaching_to_a_dividend, range, value, display)
 
   return offset + length, value
@@ -10417,6 +10792,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trade_reference.dissect = function(buf
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.trade_reference.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Reference: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.trade_reference, range, value, display)
 
   return offset + length, value
@@ -10601,6 +10981,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.trading_currency_optional.dissect = fu
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.trading_currency_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Currency Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.trading_currency_optional, range, value, display)
 
@@ -10932,6 +11317,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.type_of_corporate_event.dissect = func
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.type_of_corporate_event.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Type Of Corporate Event: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.type_of_corporate_event, range, value, display)
 
   return offset + length, value
@@ -11020,6 +11410,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.type_of_market_admission.dissect = fun
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.type_of_market_admission.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Type Of Market Admission: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.type_of_market_admission, range, value, display)
 
   return offset + length, value
@@ -11058,6 +11453,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_derivatives_instrument_trad
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.underlying_derivatives_instrument_trading_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlying Derivatives Instrument Trading Code: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.underlying_derivatives_instrument_trading_code, range, value, display)
 
@@ -11126,6 +11526,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_index_name.dissect = functi
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.underlying_index_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlying Index Name: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.underlying_index_name, range, value, display)
 
   return offset + length, value
@@ -11164,6 +11569,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_index_term.dissect = functi
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.underlying_index_term.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlying Index Term: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.underlying_index_term, range, value, display)
 
@@ -11204,6 +11614,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_isin_code.dissect = functio
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.underlying_isin_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlying Isin Code: No Value"
+  end
+
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.underlying_isin_code, range, value, display)
 
   return offset + length, value
@@ -11242,6 +11657,11 @@ euronext_optiq_marketdatagateway_sbe_v4_2.underlying_mic.dissect = function(buff
   end
 
   local display = euronext_optiq_marketdatagateway_sbe_v4_2.underlying_mic.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlying Mic: No Value"
+  end
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v4_2.fields.underlying_mic, range, value, display)
 

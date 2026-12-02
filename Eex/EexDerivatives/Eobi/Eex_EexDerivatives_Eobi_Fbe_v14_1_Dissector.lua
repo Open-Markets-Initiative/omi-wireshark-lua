@@ -3152,6 +3152,11 @@ eex_eexderivatives_eobi_fbe_v14_1.security_desc.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_desc.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Desc: No Value"
+  end
+
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_desc, range, value, display)
 
   return offset + length, value

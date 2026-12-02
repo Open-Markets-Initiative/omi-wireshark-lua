@@ -1016,6 +1016,11 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fix_order_id.size = 30
 
 -- Display: Fix Order Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fix_order_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Fix Order Id: No Value"
+  end
+
   return "Fix Order Id: "..value
 end
 
@@ -1025,6 +1030,11 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fix_order_id.dissect = function(b
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fix_order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Fix Order Id: No Value"
+  end
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.fix_order_id, range, value, display)
 

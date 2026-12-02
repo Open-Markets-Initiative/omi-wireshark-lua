@@ -1137,6 +1137,11 @@ nyse_nyseequities_bqt_xdp_v1_7_a.market_state.dissect = function(buffer, offset,
 
   local display = nyse_nyseequities_bqt_xdp_v1_7_a.market_state.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market State: No Value"
+  end
+
   parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.market_state, range, value, display)
 
   return offset + length, value
@@ -1640,6 +1645,11 @@ nyse_nyseequities_bqt_xdp_v1_7_a.quote_condition.dissect = function(buffer, offs
   end
 
   local display = nyse_nyseequities_bqt_xdp_v1_7_a.quote_condition.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Condition: Empty Quote"
+  end
 
   parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.quote_condition, range, value, display)
 
@@ -2155,6 +2165,11 @@ nyse_nyseequities_bqt_xdp_v1_7_a.session_state.dissect = function(buffer, offset
 
   local display = nyse_nyseequities_bqt_xdp_v1_7_a.session_state.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session State: No Value"
+  end
+
   parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.session_state, range, value, display)
 
   return offset + length, value
@@ -2340,6 +2355,11 @@ nyse_nyseequities_bqt_xdp_v1_7_a.ssr_state.dissect = function(buffer, offset, pa
   end
 
   local display = nyse_nyseequities_bqt_xdp_v1_7_a.ssr_state.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ssr State: No Value"
+  end
 
   parent:add(omi_nyse_nyseequities_bqt_xdp_v1_7_a.fields.ssr_state, range, value, display)
 

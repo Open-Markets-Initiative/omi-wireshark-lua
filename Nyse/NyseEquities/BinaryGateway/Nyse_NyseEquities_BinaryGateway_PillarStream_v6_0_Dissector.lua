@@ -4175,6 +4175,11 @@ nyse_nyseequities_binarygateway_pillarstream_v6_0.settlement_type.dissect = func
 
   local display = nyse_nyseequities_binarygateway_pillarstream_v6_0.settlement_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Settlement Type: No Value"
+  end
+
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v6_0.fields.settlement_type, range, value, display)
 
   return offset + length, value

@@ -229,6 +229,11 @@ moex_asts_instrumentdefinitions_simba_v1_13.board.dissect = function(buffer, off
   local value = trim_right_spaces(range:string())
   local display = moex_asts_instrumentdefinitions_simba_v1_13.board.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Board: No Value"
+  end
+
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.board, range, value, display)
 
   return offset + length, value
@@ -256,6 +261,11 @@ moex_asts_instrumentdefinitions_simba_v1_13.currency.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = moex_asts_instrumentdefinitions_simba_v1_13.currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Currency: No Value"
+  end
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.currency, range, value, display)
 
@@ -837,6 +847,11 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_type.dissect = function(buf
   local value = trim_right_spaces(range:string())
   local display = moex_asts_instrumentdefinitions_simba_v1_13.security_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Security Type: No Value"
+  end
+
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_type, range, value, display)
 
   return offset + length, value
@@ -895,6 +910,11 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_currency.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = moex_asts_instrumentdefinitions_simba_v1_13.settl_currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Settl Currency: No Value"
+  end
+
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_currency, range, value, display)
 
   return offset + length, value
@@ -923,6 +943,11 @@ moex_asts_instrumentdefinitions_simba_v1_13.settl_type.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = moex_asts_instrumentdefinitions_simba_v1_13.settl_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Settl Type: No Value"
+  end
+
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.settl_type, range, value, display)
 
   return offset + length, value
@@ -950,6 +975,11 @@ moex_asts_instrumentdefinitions_simba_v1_13.symbol.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = moex_asts_instrumentdefinitions_simba_v1_13.symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Symbol: No Value"
+  end
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.symbol, range, value, display)
 

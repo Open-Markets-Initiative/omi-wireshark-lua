@@ -3888,6 +3888,11 @@ cme_globex_streamlined_sbe_v5_8.security_alt_id_source_optional.dissect = functi
 
   local display = cme_globex_streamlined_sbe_v5_8.security_alt_id_source_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Alt Id Source Optional: No Value"
+  end
+
   parent:add(omi_cme_globex_streamlined_sbe_v5_8.fields.security_alt_id_source_optional, range, value, display)
 
   return offset + length, value
@@ -5090,6 +5095,11 @@ cme_globex_streamlined_sbe_v5_8.user_defined_instrument.dissect = function(buffe
   end
 
   local display = cme_globex_streamlined_sbe_v5_8.user_defined_instrument.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "User Defined Instrument: No Value"
+  end
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_8.fields.user_defined_instrument, range, value, display)
 

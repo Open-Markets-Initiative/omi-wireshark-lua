@@ -444,6 +444,11 @@ cboe_c1options_complex_pitch_v2_1_18.client_id.size = 4
 
 -- Display: Client Id
 cboe_c1options_complex_pitch_v2_1_18.client_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Client Id: No Value"
+  end
+
   return "Client Id: "..value
 end
 
@@ -453,6 +458,11 @@ cboe_c1options_complex_pitch_v2_1_18.client_id.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_complex_pitch_v2_1_18.client_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Client Id: No Value"
+  end
 
   parent:add(omi_cboe_c1options_complex_pitch_v2_1_18.fields.client_id, range, value, display)
 
@@ -1152,6 +1162,11 @@ cboe_c1options_complex_pitch_v2_1_18.participant_id.size = 4
 
 -- Display: Participant Id
 cboe_c1options_complex_pitch_v2_1_18.participant_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id: No Value"
+  end
+
   return "Participant Id: "..value
 end
 
@@ -1161,6 +1176,11 @@ cboe_c1options_complex_pitch_v2_1_18.participant_id.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_complex_pitch_v2_1_18.participant_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id: No Value"
+  end
 
   parent:add(omi_cboe_c1options_complex_pitch_v2_1_18.fields.participant_id, range, value, display)
 
@@ -1576,6 +1596,11 @@ cboe_c1options_complex_pitch_v2_1_18.underlying.size = 8
 
 -- Display: Underlying
 cboe_c1options_complex_pitch_v2_1_18.underlying.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying: No Value"
+  end
+
   return "Underlying: "..value
 end
 
@@ -1585,6 +1610,11 @@ cboe_c1options_complex_pitch_v2_1_18.underlying.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_complex_pitch_v2_1_18.underlying.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Underlying: No Value"
+  end
 
   parent:add(omi_cboe_c1options_complex_pitch_v2_1_18.fields.underlying, range, value, display)
 

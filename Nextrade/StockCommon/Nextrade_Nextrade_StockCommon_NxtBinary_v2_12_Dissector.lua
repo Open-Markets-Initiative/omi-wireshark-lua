@@ -791,6 +791,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.after_market_possibility.size = 1
 
 -- Display: After Market Possibility
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.after_market_possibility.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "After Market Possibility: No Value"
+  end
+
   return "After Market Possibility: "..value
 end
 
@@ -798,8 +803,21 @@ end
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.after_market_possibility.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtbinary_v2_12.after_market_possibility.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.after_market_possibility.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "After Market Possibility: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.after_market_possibility, range, value, display)
 
@@ -860,6 +878,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.announcement_of_estimated_trading_
 
 -- Display: Announcement Of Estimated Trading Price
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.announcement_of_estimated_trading_price.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Announcement Of Estimated Trading Price: No Value"
+  end
+
   return "Announcement Of Estimated Trading Price: "..value
 end
 
@@ -867,8 +890,21 @@ end
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.announcement_of_estimated_trading_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtbinary_v2_12.announcement_of_estimated_trading_price.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.announcement_of_estimated_trading_price.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Announcement Of Estimated Trading Price: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.announcement_of_estimated_trading_price, range, value, display)
 
@@ -1918,6 +1954,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.basket_trading_in_the_pre_opening_
 
 -- Display: Basket Trading In The Pre Opening Market
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.basket_trading_in_the_pre_opening_market.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Basket Trading In The Pre Opening Market: No Value"
+  end
+
   return "Basket Trading In The Pre Opening Market: "..value
 end
 
@@ -1925,8 +1966,21 @@ end
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.basket_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtbinary_v2_12.basket_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.basket_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Basket Trading In The Pre Opening Market: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.basket_trading_in_the_pre_opening_market, range, value, display)
 
@@ -2654,6 +2708,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.block_trading_in_the_pre_opening_m
 
 -- Display: Block Trading In The Pre Opening Market
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.block_trading_in_the_pre_opening_market.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Block Trading In The Pre Opening Market: No Value"
+  end
+
   return "Block Trading In The Pre Opening Market: "..value
 end
 
@@ -2661,8 +2720,21 @@ end
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.block_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtbinary_v2_12.block_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.block_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Block Trading In The Pre Opening Market: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.block_trading_in_the_pre_opening_market, range, value, display)
 
@@ -3164,6 +3236,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_in_the_pre_o
 
 -- Display: Closing Price Trading In The Pre Opening Market
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_in_the_pre_opening_market.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Closing Price Trading In The Pre Opening Market: No Value"
+  end
+
   return "Closing Price Trading In The Pre Opening Market: "..value
 end
 
@@ -3171,8 +3248,21 @@ end
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Closing Price Trading In The Pre Opening Market: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.closing_price_trading_in_the_pre_opening_market, range, value, display)
 
@@ -3187,6 +3277,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_possibility_
 
 -- Display: Closing Price Trading Possibility In The After Hours
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_possibility_in_the_after_hours.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Closing Price Trading Possibility In The After Hours: No Value"
+  end
+
   return "Closing Price Trading Possibility In The After Hours: "..value
 end
 
@@ -3194,8 +3289,21 @@ end
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_possibility_in_the_after_hours.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_possibility_in_the_after_hours.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.closing_price_trading_possibility_in_the_after_hours.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Closing Price Trading Possibility In The After Hours: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.closing_price_trading_possibility_in_the_after_hours, range, value, display)
 
@@ -3486,6 +3594,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.delisting_date.size = 8
 
 -- Display: Delisting Date
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.delisting_date.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Delisting Date: No Value"
+  end
+
   return "Delisting Date: "..value
 end
 
@@ -3495,6 +3608,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.delisting_date.dissect = function(
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.delisting_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Delisting Date: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.delisting_date, range, value, display)
 
@@ -3877,6 +3995,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.exercising_period.size = 8
 
 -- Display: Exercising Period
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.exercising_period.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Exercising Period: No Value"
+  end
+
   return "Exercising Period: "..value
 end
 
@@ -3886,6 +4009,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.exercising_period.dissect = functi
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.exercising_period.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Exercising Period: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.exercising_period, range, value, display)
 
@@ -3946,6 +4074,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.expiration_date_for_right.size = 8
 
 -- Display: Expiration Date For Right
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.expiration_date_for_right.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Expiration Date For Right: No Value"
+  end
+
   return "Expiration Date For Right: "..value
 end
 
@@ -3955,6 +4088,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.expiration_date_for_right.dissect 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.expiration_date_for_right.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Expiration Date For Right: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.expiration_date_for_right, range, value, display)
 
@@ -4406,6 +4544,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.isin_code_of_a_common_stock.size =
 
 -- Display: Isin Code Of A Common Stock
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.isin_code_of_a_common_stock.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin Code Of A Common Stock: No Value"
+  end
+
   return "Isin Code Of A Common Stock: "..value
 end
 
@@ -4415,6 +4558,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.isin_code_of_a_common_stock.dissec
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding))
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.isin_code_of_a_common_stock.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Isin Code Of A Common Stock: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.isin_code_of_a_common_stock, range, value, display)
 
@@ -5855,6 +6003,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.other_stock_type_code.size = 1
 
 -- Display: Other Stock Type Code
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.other_stock_type_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Other Stock Type Code: No Value"
+  end
+
   return "Other Stock Type Code: "..value
 end
 
@@ -5862,8 +6015,21 @@ end
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.other_stock_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtbinary_v2_12.other_stock_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.other_stock_type_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Other Stock Type Code: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.other_stock_type_code, range, value, display)
 
@@ -7338,6 +7504,11 @@ nextrade_nextrade_stockcommon_nxtbinary_v2_12.unit_trading.size = 1
 
 -- Display: Unit Trading
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.unit_trading.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Unit Trading: No Value"
+  end
+
   return "Unit Trading: "..value
 end
 
@@ -7345,8 +7516,21 @@ end
 nextrade_nextrade_stockcommon_nxtbinary_v2_12.unit_trading.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_stockcommon_nxtbinary_v2_12.unit_trading.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string(nextrade_nextrade_stockcommon_nxtbinary_v2_12.text_encoding)
+  end
+
   local display = nextrade_nextrade_stockcommon_nxtbinary_v2_12.unit_trading.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Unit Trading: No Value"
+  end
 
   parent:add(omi_nextrade_nextrade_stockcommon_nxtbinary_v2_12.fields.unit_trading, range, value, display)
 

@@ -379,6 +379,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.account_account_optional.dissect = fun
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.account_account_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account Account Optional: No Value"
+  end
+
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.account_account_optional, range, value, display)
 
   return offset + length, value
@@ -417,6 +422,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.account_string_16_optional.dissect = f
   end
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.account_string_16_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account String 16 Optional: No Value"
+  end
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.account_string_16_optional, range, value, display)
 
@@ -549,6 +559,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.aiq.dissect = function(buffer, offset,
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.aiq.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Aiq: No Value"
+  end
+
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.aiq, range, value, display)
 
   return offset + length, value
@@ -587,6 +602,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.aiq_default.dissect = function(buffer,
   end
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.aiq_default.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Aiq Default: No Value"
+  end
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.aiq_default, range, value, display)
 
@@ -1227,6 +1247,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_account_optional.dissect = fu
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.clearing_account_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Account Optional: No Value"
+  end
+
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.clearing_account_optional, range, value, display)
 
   return offset + length, value
@@ -1321,6 +1346,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.contra_clearing_account.dissect = func
   end
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.contra_clearing_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Clearing Account: No Value"
+  end
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.contra_clearing_account, range, value, display)
 
@@ -1735,6 +1765,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_account.dissect = function(buf
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.default_account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Account: No Value"
+  end
+
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_account, range, value, display)
 
   return offset + length, value
@@ -1849,6 +1884,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_clearing_account.dissect = fun
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.default_clearing_account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Clearing Account: No Value"
+  end
+
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_clearing_account, range, value, display)
 
   return offset + length, value
@@ -1888,6 +1928,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_mpid.dissect = function(buffer
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.default_mpid.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Mpid: No Value"
+  end
+
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_mpid, range, value, display)
 
   return offset + length, value
@@ -1926,6 +1971,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.default_optional_data.dissect = functi
   end
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.default_optional_data.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Optional Data: No Value"
+  end
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.default_optional_data, range, value, display)
 
@@ -2507,6 +2557,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.market_participant_id_optional.dissect
   end
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.market_participant_id_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Participant Id Optional: No Value"
+  end
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.market_participant_id_optional, range, value, display)
 
@@ -3100,6 +3155,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.optional_data.dissect = function(buffe
   end
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.optional_data.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Optional Data: No Value"
+  end
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.optional_data, range, value, display)
 
@@ -4585,6 +4645,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.routing_firm_id.dissect = function(buf
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.routing_firm_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Firm Id: No Value"
+  end
+
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.routing_firm_id, range, value, display)
 
   return offset + length, value
@@ -4906,6 +4971,11 @@ iex_iexoptions_binaryorderentry_sbe_v1_03.target_party_id.dissect = function(buf
   end
 
   local display = iex_iexoptions_binaryorderentry_sbe_v1_03.target_party_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Target Party Id: No Value"
+  end
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_03.fields.target_party_id, range, value, display)
 

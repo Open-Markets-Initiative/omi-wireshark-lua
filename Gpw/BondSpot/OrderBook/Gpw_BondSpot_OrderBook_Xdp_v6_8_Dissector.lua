@@ -549,6 +549,11 @@ gpw_bondspot_orderbook_xdp_v6_8.order_type.dissect = function(buffer, offset, pa
 
   local display = gpw_bondspot_orderbook_xdp_v6_8.order_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Type: Not Provided Case Of Order Deletion Independently Of Reason"
+  end
+
   parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.order_type, range, value, display)
 
   return offset + length, value
@@ -763,8 +768,21 @@ end
 gpw_bondspot_orderbook_xdp_v6_8.side.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_orderbook_xdp_v6_8.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = gpw_bondspot_orderbook_xdp_v6_8.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_gpw_bondspot_orderbook_xdp_v6_8.fields.side, range, value, display)
 

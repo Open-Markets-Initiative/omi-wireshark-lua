@@ -222,6 +222,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.ask_price.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.ask_price, range, value, "Ask Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.ask_price, range, value, "Ask Price: Not Applicable")
@@ -253,6 +260,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.ask_size.dissect = function(buffer, offset, packe
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.ask_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.ask_size, range, value, "Ask Size: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -291,6 +305,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.bid_price.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.bid_price, range, value, "Bid Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.bid_price, range, value, "Bid Price: Not Applicable")
@@ -323,6 +344,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.bid_size.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.bid_size, range, value, "Bid Size: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.bid_size, range, value, "Bid Size: Not Applicable")
@@ -353,6 +381,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.board_lot.dissect = function(buffer, offset, pack
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.board_lot.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.board_lot, range, value, "Board Lot: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -412,6 +447,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.buyer_id.dissect = function(buffer, offset, packe
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.buyer_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.buyer_id, range, value, "Buyer Id: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -671,6 +713,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.face_value.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.face_value, range, value, "Face Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.face_value, range, value, "Face Value: Not Applicable")
@@ -735,6 +784,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.last_sale.dissect = function(buffer, offset, pack
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.last_sale.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.last_sale, range, value, "Last Sale: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -828,6 +884,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.message_length.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.message_length, range, value, "Message Length: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.message_length, range, value, "Message Length: Not Applicable")
@@ -917,6 +980,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.min_po_qty.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.min_po_qty, range, value, "Min Po Qty: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.min_po_qty, range, value, "Min Po Qty: Not Applicable")
@@ -1002,6 +1072,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.original_trade_id.dissect = function(buffer, offs
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.original_trade_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.original_trade_id, range, value, "Original Trade Id: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1141,6 +1218,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.seller_id.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.seller_id, range, value, "Seller Id: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.seller_id, range, value, "Seller Id: Not Applicable")
@@ -1171,6 +1255,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.sequence_number.dissect = function(buffer, offset
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.sequence_number, range, value, "Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1279,6 +1370,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.stock_group.dissect = function(buffer, offset, pa
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.stock_group.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.stock_group, range, value, "Stock Group: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1415,6 +1513,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.total_number_of_stock_groups.dissect = function(b
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: Not Applicable")
@@ -1446,6 +1551,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.total_number_of_symbols.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.total_number_of_symbols, range, value, "Total Number Of Symbols: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.total_number_of_symbols, range, value, "Total Number Of Symbols: Not Applicable")
@@ -1476,6 +1588,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_id.dissect = function(buffer, offset, packe
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.trade_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.trade_id, range, value, "Trade Id: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1513,6 +1632,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_price.dissect = function(buffer, offset, pa
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.trade_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.trade_price, range, value, "Trade Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1622,6 +1748,13 @@ tmx_tsxalpha_level1_qrtmd_v2_1.volume.dissect = function(buffer, offset, packet,
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.volume, range, value, "Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

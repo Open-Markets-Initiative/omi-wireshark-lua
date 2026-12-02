@@ -1197,6 +1197,11 @@ qse_qsecash_marketdata_xdp_v2_6.depositary_list.dissect = function(buffer, offse
 
   local display = qse_qsecash_marketdata_xdp_v2_6.depositary_list.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Depositary List: No Value"
+  end
+
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.depositary_list, range, value, display)
 
   return offset + length, value
@@ -1534,6 +1539,11 @@ qse_qsecash_marketdata_xdp_v2_6.first_settlement_date.size = 8
 
 -- Display: First Settlement Date
 qse_qsecash_marketdata_xdp_v2_6.first_settlement_date.display = function(value)
+  -- Check if field has value
+  if value == '' then
+    return "First Settlement Date: No Value"
+  end
+
   if #value < 8 then
     return "First Settlement Date: "..value
   end
@@ -1558,6 +1568,11 @@ qse_qsecash_marketdata_xdp_v2_6.first_settlement_date.dissect = function(buffer,
   end
 
   local display = qse_qsecash_marketdata_xdp_v2_6.first_settlement_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "First Settlement Date: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_settlement_date, range, value, display)
 
@@ -2485,8 +2500,21 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_state_tcs.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instrument State Tcs: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_state_tcs, range, value, display)
 
@@ -2512,8 +2540,21 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_trading_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instrument Trading Status: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_trading_status, range, value, display)
 
@@ -3776,8 +3817,21 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = qse_qsecash_marketdata_xdp_v2_6.order_entry_rejection.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Entry Rejection: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_entry_rejection, range, value, display)
 
@@ -4153,8 +4207,21 @@ end
 qse_qsecash_marketdata_xdp_v2_6.period_side.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.period_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = qse_qsecash_marketdata_xdp_v2_6.period_side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Period Side: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.period_side, range, value, display)
 
@@ -4508,8 +4575,21 @@ end
 qse_qsecash_marketdata_xdp_v2_6.quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = qse_qsecash_marketdata_xdp_v2_6.quote_condition.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Condition: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_condition, range, value, display)
 
@@ -4904,6 +4984,11 @@ qse_qsecash_marketdata_xdp_v2_6.side.size = 1
 
 -- Display: Side
 qse_qsecash_marketdata_xdp_v2_6.side.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Side: No Value"
+  end
+
   return "Side: "..value
 end
 
@@ -4911,8 +4996,21 @@ end
 qse_qsecash_marketdata_xdp_v2_6.side.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = qse_qsecash_marketdata_xdp_v2_6.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.side, range, value, display)
 
@@ -4962,8 +5060,21 @@ end
 qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = qse_qsecash_marketdata_xdp_v2_6.small_trade_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Small Trade Indicator: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.small_trade_indicator, range, value, display)
 
@@ -5394,8 +5505,21 @@ end
 qse_qsecash_marketdata_xdp_v2_6.tick_direction.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.tick_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = qse_qsecash_marketdata_xdp_v2_6.tick_direction.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Tick Direction: No Value"
+  end
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.tick_direction, range, value, display)
 

@@ -181,6 +181,11 @@ lme_lmeselect_referencedata_lmesource_v4_18.cfi_code.size = 6
 
 -- Display: Cfi Code
 lme_lmeselect_referencedata_lmesource_v4_18.cfi_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Cfi Code: No Value"
+  end
+
   return "Cfi Code: "..value
 end
 
@@ -190,6 +195,11 @@ lme_lmeselect_referencedata_lmesource_v4_18.cfi_code.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencedata_lmesource_v4_18.cfi_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Cfi Code: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_referencedata_lmesource_v4_18.fields.cfi_code, range, value, display)
 
@@ -433,6 +443,11 @@ lme_lmeselect_referencedata_lmesource_v4_18.isin.size = 12
 
 -- Display: Isin
 lme_lmeselect_referencedata_lmesource_v4_18.isin.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Isin: No Value"
+  end
+
   return "Isin: "..value
 end
 
@@ -442,6 +457,11 @@ lme_lmeselect_referencedata_lmesource_v4_18.isin.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencedata_lmesource_v4_18.isin.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_referencedata_lmesource_v4_18.fields.isin, range, value, display)
 
@@ -993,8 +1013,21 @@ end
 lme_lmeselect_referencedata_lmesource_v4_18.option_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencedata_lmesource_v4_18.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = lme_lmeselect_referencedata_lmesource_v4_18.option_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Option Type: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_referencedata_lmesource_v4_18.fields.option_type, range, value, display)
 
@@ -1032,6 +1065,11 @@ lme_lmeselect_referencedata_lmesource_v4_18.price_code.size = 2
 
 -- Display: Price Code
 lme_lmeselect_referencedata_lmesource_v4_18.price_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Price Code: No Value"
+  end
+
   return "Price Code: "..value
 end
 
@@ -1041,6 +1079,11 @@ lme_lmeselect_referencedata_lmesource_v4_18.price_code.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencedata_lmesource_v4_18.price_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price Code: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_referencedata_lmesource_v4_18.fields.price_code, range, value, display)
 
@@ -1078,6 +1121,11 @@ lme_lmeselect_referencedata_lmesource_v4_18.prompt_date_label.size = 6
 
 -- Display: Prompt Date Label
 lme_lmeselect_referencedata_lmesource_v4_18.prompt_date_label.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Prompt Date Label: No Value"
+  end
+
   return "Prompt Date Label: "..value
 end
 
@@ -1087,6 +1135,11 @@ lme_lmeselect_referencedata_lmesource_v4_18.prompt_date_label.dissect = function
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referencedata_lmesource_v4_18.prompt_date_label.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Prompt Date Label: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_referencedata_lmesource_v4_18.fields.prompt_date_label, range, value, display)
 
@@ -1113,8 +1166,21 @@ end
 lme_lmeselect_referencedata_lmesource_v4_18.prompt_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencedata_lmesource_v4_18.prompt_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = lme_lmeselect_referencedata_lmesource_v4_18.prompt_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Prompt Type: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_referencedata_lmesource_v4_18.fields.prompt_type, range, value, display)
 

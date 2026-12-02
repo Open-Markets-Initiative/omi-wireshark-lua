@@ -288,6 +288,13 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.accumulated_trading_value.dissect
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: Not Applicable")
@@ -318,6 +325,13 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.accumulated_trading_volume.dissec
   local length = koscom_mdcsrealtime_indexproduct3_exture_v1_39.accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1828,6 +1842,13 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.index_market_capitalization.disse
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
@@ -1858,6 +1879,13 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.index_number_of_securities.dissec
   local length = koscom_mdcsrealtime_indexproduct3_exture_v1_39.index_number_of_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1912,6 +1940,13 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.issued_amount.dissect = function(
   local length = koscom_mdcsrealtime_indexproduct3_exture_v1_39.issued_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.issued_amount, range, value, "Issued Amount: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2197,6 +2232,11 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.message_sequence_number.dissect =
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_indexproduct3_exture_v1_39.text_encoding))
   local display = koscom_mdcsrealtime_indexproduct3_exture_v1_39.message_sequence_number.display(value, buffer, offset, packet, parent)
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Message Sequence Number: No Value"
+  end
 
   parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.message_sequence_number, range, value, display)
 

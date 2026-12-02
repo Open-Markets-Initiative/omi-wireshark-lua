@@ -324,6 +324,11 @@ n24x_24xequities_memo_sbe_v2_0.auction_type.dissect = function(buffer, offset, p
 
   local display = n24x_24xequities_memo_sbe_v2_0.auction_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Auction Type: No Value"
+  end
+
   parent:add(omi_n24x_24xequities_memo_sbe_v2_0.fields.auction_type, range, value, display)
 
   return offset + length, value
@@ -804,6 +809,11 @@ n24x_24xequities_memo_sbe_v2_0.display_method.dissect = function(buffer, offset,
   end
 
   local display = n24x_24xequities_memo_sbe_v2_0.display_method.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Display Method: No Value"
+  end
 
   parent:add(omi_n24x_24xequities_memo_sbe_v2_0.fields.display_method, range, value, display)
 
@@ -1311,6 +1321,11 @@ n24x_24xequities_memo_sbe_v2_0.link_id_optional.dissect = function(buffer, offse
 
   local display = n24x_24xequities_memo_sbe_v2_0.link_id_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Link Id Optional: No Value"
+  end
+
   parent:add(omi_n24x_24xequities_memo_sbe_v2_0.fields.link_id_optional, range, value, display)
 
   return offset + length, value
@@ -1350,6 +1365,11 @@ n24x_24xequities_memo_sbe_v2_0.locate_broker_optional.dissect = function(buffer,
 
   local display = n24x_24xequities_memo_sbe_v2_0.locate_broker_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Locate Broker Optional: No Value"
+  end
+
   parent:add(omi_n24x_24xequities_memo_sbe_v2_0.fields.locate_broker_optional, range, value, display)
 
   return offset + length, value
@@ -1385,6 +1405,11 @@ n24x_24xequities_memo_sbe_v2_0.locate_reqd.dissect = function(buffer, offset, pa
   end
 
   local display = n24x_24xequities_memo_sbe_v2_0.locate_reqd.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Locate Reqd: No Value"
+  end
 
   parent:add(omi_n24x_24xequities_memo_sbe_v2_0.fields.locate_reqd, range, value, display)
 
@@ -2131,6 +2156,11 @@ n24x_24xequities_memo_sbe_v2_0.origclordid_optional.dissect = function(buffer, o
 
   local display = n24x_24xequities_memo_sbe_v2_0.origclordid_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "OrigClOrdId Optional: No Value"
+  end
+
   parent:add(omi_n24x_24xequities_memo_sbe_v2_0.fields.origclordid_optional, range, value, display)
 
   return offset + length, value
@@ -2794,6 +2824,11 @@ n24x_24xequities_memo_sbe_v2_0.side_optional.dissect = function(buffer, offset, 
 
   local display = n24x_24xequities_memo_sbe_v2_0.side_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side Optional: No Value"
+  end
+
   parent:add(omi_n24x_24xequities_memo_sbe_v2_0.fields.side_optional, range, value, display)
 
   return offset + length, value
@@ -2957,6 +2992,11 @@ n24x_24xequities_memo_sbe_v2_0.symbol_sfx.dissect = function(buffer, offset, pac
   end
 
   local display = n24x_24xequities_memo_sbe_v2_0.symbol_sfx.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol Sfx: No Value"
+  end
 
   parent:add(omi_n24x_24xequities_memo_sbe_v2_0.fields.symbol_sfx, range, value, display)
 

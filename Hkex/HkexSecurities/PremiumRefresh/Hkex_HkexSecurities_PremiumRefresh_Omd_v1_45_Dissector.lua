@@ -1224,6 +1224,11 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_45.free_text.size = 38
 
 -- Display: Free Text
 hkex_hkexsecurities_premiumrefresh_omd_v1_45.free_text.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Free Text: No Value"
+  end
+
   return "Free Text: "..value
 end
 
@@ -1233,6 +1238,11 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_45.free_text.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_45.free_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Free Text: No Value"
+  end
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_45.fields.free_text, range, value, display)
 

@@ -877,6 +877,11 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.firm_id.size = 5
 
 -- Display: Firm Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_f.firm_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Firm Id: No Value"
+  end
+
   return "Firm Id: "..value
 end
 
@@ -886,6 +891,11 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_f.firm_id.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_f.firm_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Firm Id: No Value"
+  end
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_f.fields.firm_id, range, value, display)
 

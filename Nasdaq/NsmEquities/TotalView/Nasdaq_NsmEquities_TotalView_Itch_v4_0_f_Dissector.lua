@@ -322,6 +322,13 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.accepted_sequence_number.dissect = func
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -1525,6 +1532,13 @@ nasdaq_nsmequities_totalview_itch_v4_0_f.requested_sequence_number.dissect = fun
   local length = nasdaq_nsmequities_totalview_itch_v4_0_f.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_nsmequities_totalview_itch_v4_0_f.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

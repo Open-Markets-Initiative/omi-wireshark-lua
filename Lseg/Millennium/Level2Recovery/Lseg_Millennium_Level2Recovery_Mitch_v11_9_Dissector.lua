@@ -760,6 +760,11 @@ lseg_millennium_level2recovery_mitch_v11_9.segment.size = 6
 
 -- Display: Segment
 lseg_millennium_level2recovery_mitch_v11_9.segment.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Segment: No Value"
+  end
+
   return "Segment: "..value
 end
 
@@ -769,6 +774,11 @@ lseg_millennium_level2recovery_mitch_v11_9.segment.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lseg_millennium_level2recovery_mitch_v11_9.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.segment, range, value, display)
 

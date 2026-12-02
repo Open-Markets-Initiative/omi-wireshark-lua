@@ -1136,6 +1136,11 @@ bmv_bmvmarketdata_product40_intra_v1_1.maturity.size = 6
 
 -- Display: Maturity
 bmv_bmvmarketdata_product40_intra_v1_1.maturity.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Maturity: No Value"
+  end
+
   return "Maturity: "..value
 end
 
@@ -1145,6 +1150,11 @@ bmv_bmvmarketdata_product40_intra_v1_1.maturity.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bmv_bmvmarketdata_product40_intra_v1_1.maturity.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Maturity: No Value"
+  end
 
   parent:add(omi_bmv_bmvmarketdata_product40_intra_v1_1.fields.maturity, range, value, display)
 

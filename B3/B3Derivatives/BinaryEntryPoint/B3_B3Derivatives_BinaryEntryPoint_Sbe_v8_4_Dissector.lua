@@ -884,6 +884,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.asset.dissect = function(buffer, offs
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.asset.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Asset: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.asset, range, value, display)
 
   return offset + length, value
@@ -2221,6 +2226,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.execute_underlying_trade.dissect = fu
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.execute_underlying_trade.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execute Underlying Trade: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.execute_underlying_trade, range, value, display)
 
   return offset + length, value
@@ -2298,6 +2308,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.executing_trader_optional.dissect = f
   end
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.executing_trader_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Executing Trader Optional: No Value"
+  end
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.executing_trader_optional, range, value, display)
 
@@ -2664,6 +2679,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.leg_side.dissect = function(buffer, o
   end
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.leg_side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Leg Side: No Value"
+  end
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.leg_side, range, value, display)
 
@@ -3395,6 +3415,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.multi_leg_reporting_type.dissect = fu
   end
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.multi_leg_reporting_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Multi Leg Reporting Type: No Value"
+  end
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.multi_leg_reporting_type, range, value, display)
 
@@ -4596,6 +4621,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.ord_type_cross_ord_type_optional.diss
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.ord_type_cross_ord_type_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ord Type Cross Ord Type Optional: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.ord_type_cross_ord_type_optional, range, value, display)
 
   return offset + length, value
@@ -4659,6 +4689,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.order_category.dissect = function(buf
   end
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.order_category.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Category: No Value"
+  end
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.order_category, range, value, display)
 
@@ -5862,6 +5897,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.quote_status_response_to.dissect = fu
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.quote_status_response_to.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Status Response To: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.quote_status_response_to, range, value, display)
 
   return offset + length, value
@@ -6348,6 +6388,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.security_strategy_type.dissect = func
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.security_strategy_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Strategy Type: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.security_strategy_type, range, value, display)
 
   return offset + length, value
@@ -6639,6 +6684,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.settl_type_optional.dissect = functio
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.settl_type_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Settl Type Optional: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.settl_type_optional, range, value, display)
 
   return offset + length, value
@@ -6755,6 +6805,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.side_optional.dissect = function(buff
   end
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.side_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side Optional: No Value"
+  end
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.side_optional, range, value, display)
 
@@ -7244,6 +7299,11 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.time_in_force_optional.dissect = func
   end
 
   local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.time_in_force_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Time In Force Optional: No Value"
+  end
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.time_in_force_optional, range, value, display)
 

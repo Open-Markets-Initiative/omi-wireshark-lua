@@ -426,6 +426,13 @@ nasdaq_phlxoptions_otto_ouch_v3_0_0.accepted_sequence_number.dissect = function(
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_phlxoptions_otto_ouch_v3_0_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_phlxoptions_otto_ouch_v3_0_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -819,6 +826,11 @@ nasdaq_phlxoptions_otto_ouch_v3_0_0.cl_request_id.size = 16
 
 -- Display: Cl Request Id
 nasdaq_phlxoptions_otto_ouch_v3_0_0.cl_request_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Cl Request Id: No Value"
+  end
+
   return "Cl Request Id: "..value
 end
 
@@ -828,6 +840,11 @@ nasdaq_phlxoptions_otto_ouch_v3_0_0.cl_request_id.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_otto_ouch_v3_0_0.cl_request_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Cl Request Id: No Value"
+  end
 
   parent:add(omi_nasdaq_phlxoptions_otto_ouch_v3_0_0.fields.cl_request_id, range, value, display)
 
@@ -1809,6 +1826,11 @@ nasdaq_phlxoptions_otto_ouch_v3_0_0.firm_id.size = 4
 
 -- Display: Firm Id
 nasdaq_phlxoptions_otto_ouch_v3_0_0.firm_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Firm Id: No Value"
+  end
+
   return "Firm Id: "..value
 end
 
@@ -1818,6 +1840,11 @@ nasdaq_phlxoptions_otto_ouch_v3_0_0.firm_id.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_otto_ouch_v3_0_0.firm_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Firm Id: No Value"
+  end
 
   parent:add(omi_nasdaq_phlxoptions_otto_ouch_v3_0_0.fields.firm_id, range, value, display)
 
@@ -2790,6 +2817,11 @@ nasdaq_phlxoptions_otto_ouch_v3_0_0.preferred_party.size = 3
 
 -- Display: Preferred Party
 nasdaq_phlxoptions_otto_ouch_v3_0_0.preferred_party.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Preferred Party: No Value"
+  end
+
   return "Preferred Party: "..value
 end
 
@@ -2799,6 +2831,11 @@ nasdaq_phlxoptions_otto_ouch_v3_0_0.preferred_party.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_otto_ouch_v3_0_0.preferred_party.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Preferred Party: No Value"
+  end
 
   parent:add(omi_nasdaq_phlxoptions_otto_ouch_v3_0_0.fields.preferred_party, range, value, display)
 
@@ -3508,6 +3545,13 @@ nasdaq_phlxoptions_otto_ouch_v3_0_0.requested_sequence_number.dissect = function
   local length = nasdaq_phlxoptions_otto_ouch_v3_0_0.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_phlxoptions_otto_ouch_v3_0_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

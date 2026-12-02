@@ -1662,6 +1662,13 @@ cnsx_cse_multicast_mmd_v2_8.price_variation.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cnsx_cse_multicast_mmd_v2_8.fields.price_variation, range, value, "Price Variation: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cnsx_cse_multicast_mmd_v2_8.fields.price_variation, range, value, "Price Variation: Not Applicable")

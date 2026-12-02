@@ -811,6 +811,11 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.prompt_date_label.size = 6
 
 -- Display: Prompt Date Label
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.prompt_date_label.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Prompt Date Label: No Value"
+  end
+
   return "Prompt Date Label: "..value
 end
 
@@ -820,6 +825,11 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.prompt_date_label.dissect =
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.prompt_date_label.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Prompt Date Label: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.prompt_date_label, range, value, display)
 

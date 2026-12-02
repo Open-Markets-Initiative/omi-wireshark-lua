@@ -1606,6 +1606,11 @@ nyse_arcaequities_bbo_xdp_v2_4_c.session_state.dissect = function(buffer, offset
 
   local display = nyse_arcaequities_bbo_xdp_v2_4_c.session_state.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session State: No Value"
+  end
+
   parent:add(omi_nyse_arcaequities_bbo_xdp_v2_4_c.fields.session_state, range, value, display)
 
   return offset + length, value

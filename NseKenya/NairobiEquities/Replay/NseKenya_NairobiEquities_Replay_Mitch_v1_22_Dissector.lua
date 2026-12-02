@@ -672,6 +672,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.date.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_replay_mitch_v1_22.date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Date: No Value"
+  end
+
   parent:add(omi_nsekenya_nairobiequities_replay_mitch_v1_22.fields.date, range, value, display)
 
   return offset + length, value
@@ -777,6 +782,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.expiration_date.dissect = function(b
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_replay_mitch_v1_22.expiration_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Expiration Date: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobiequities_replay_mitch_v1_22.fields.expiration_date, range, value, display)
 
@@ -1080,6 +1090,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.issue_date.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_replay_mitch_v1_22.issue_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Issue Date: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobiequities_replay_mitch_v1_22.fields.issue_date, range, value, display)
 
@@ -2133,14 +2148,23 @@ nsekenya_nairobiequities_replay_mitch_v1_22.segment = {}
 nsekenya_nairobiequities_replay_mitch_v1_22.segment.size = 6
 
 -- Display: Segment
-nsekenya_nairobiequities_replay_mitch_v1_22.segment.labels = {
-  ["MBD"] = "Segment: Main Board (MBD)",
-  ["SBD"] = "Segment: Secondary Board (SBD)",
-  ["DBD"] = "Segment: Default Board (DBD)",
-}
-
 nsekenya_nairobiequities_replay_mitch_v1_22.segment.display = function(value)
-  return nsekenya_nairobiequities_replay_mitch_v1_22.segment.labels[value] or "Segment: Unknown("..value..")"
+  if value == "MBD" then
+    return "Segment: Main Board (MBD)"
+  end
+  if value == "SBD" then
+    return "Segment: Secondary Board (SBD)"
+  end
+  if value == "DBD" then
+    return "Segment: Default Board (DBD)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Segment: No Value"
+  end
+
+  return "Segment: Unknown("..value..")"
 end
 
 -- Dissect: Segment
@@ -2149,6 +2173,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.segment.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_replay_mitch_v1_22.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobiequities_replay_mitch_v1_22.fields.segment, range, value, display)
 
@@ -2444,6 +2473,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.symbol.size = 12
 
 -- Display: Symbol
 nsekenya_nairobiequities_replay_mitch_v1_22.symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Symbol: No Value"
+  end
+
   return "Symbol: "..value
 end
 
@@ -2453,6 +2487,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.symbol.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_replay_mitch_v1_22.symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Symbol: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobiequities_replay_mitch_v1_22.fields.symbol, range, value, display)
 
@@ -2618,6 +2657,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.trade_date.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_replay_mitch_v1_22.trade_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trade Date: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobiequities_replay_mitch_v1_22.fields.trade_date, range, value, display)
 
@@ -2806,6 +2850,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.underlying.size = 6
 
 -- Display: Underlying
 nsekenya_nairobiequities_replay_mitch_v1_22.underlying.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying: No Value"
+  end
+
   return "Underlying: "..value
 end
 
@@ -2815,6 +2864,11 @@ nsekenya_nairobiequities_replay_mitch_v1_22.underlying.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nsekenya_nairobiequities_replay_mitch_v1_22.underlying.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Underlying: No Value"
+  end
 
   parent:add(omi_nsekenya_nairobiequities_replay_mitch_v1_22.fields.underlying, range, value, display)
 

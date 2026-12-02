@@ -349,6 +349,11 @@ miax_miaxoptions_orderfeed_mach_v2_5.attributed_id.size = 4
 
 -- Display: Attributed Id
 miax_miaxoptions_orderfeed_mach_v2_5.attributed_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Attributed Id: No Value"
+  end
+
   return "Attributed Id: "..value
 end
 
@@ -358,6 +363,11 @@ miax_miaxoptions_orderfeed_mach_v2_5.attributed_id.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = miax_miaxoptions_orderfeed_mach_v2_5.attributed_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Attributed Id: No Value"
+  end
 
   parent:add(omi_miax_miaxoptions_orderfeed_mach_v2_5.fields.attributed_id, range, value, display)
 

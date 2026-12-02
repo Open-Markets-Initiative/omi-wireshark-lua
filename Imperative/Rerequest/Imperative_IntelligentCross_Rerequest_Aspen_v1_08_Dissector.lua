@@ -120,6 +120,13 @@ imperative_intelligentcross_rerequest_aspen_v1_08.market_day_identifier.dissect 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")

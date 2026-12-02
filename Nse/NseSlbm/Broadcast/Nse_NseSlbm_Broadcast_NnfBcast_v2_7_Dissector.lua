@@ -609,6 +609,11 @@ nse_nseslbm_broadcast_nnfbcast_v2_7.alpha_char.size = 2
 
 -- Display: Alpha Char
 nse_nseslbm_broadcast_nnfbcast_v2_7.alpha_char.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Alpha Char: No Value"
+  end
+
   return "Alpha Char: "..value
 end
 
@@ -618,6 +623,11 @@ nse_nseslbm_broadcast_nnfbcast_v2_7.alpha_char.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nseslbm_broadcast_nnfbcast_v2_7.alpha_char.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Alpha Char: No Value"
+  end
 
   parent:add(omi_nse_nseslbm_broadcast_nnfbcast_v2_7.fields.alpha_char, range, value, display)
 
@@ -1258,6 +1268,11 @@ nse_nseslbm_broadcast_nnfbcast_v2_7.broker_id.size = 5
 
 -- Display: Broker Id
 nse_nseslbm_broadcast_nnfbcast_v2_7.broker_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Broker Id: No Value"
+  end
+
   return "Broker Id: "..value
 end
 
@@ -1267,6 +1282,11 @@ nse_nseslbm_broadcast_nnfbcast_v2_7.broker_id.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nseslbm_broadcast_nnfbcast_v2_7.broker_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Broker Id: No Value"
+  end
 
   parent:add(omi_nse_nseslbm_broadcast_nnfbcast_v2_7.fields.broker_id, range, value, display)
 
@@ -1281,6 +1301,11 @@ nse_nseslbm_broadcast_nnfbcast_v2_7.broker_name.size = 25
 
 -- Display: Broker Name
 nse_nseslbm_broadcast_nnfbcast_v2_7.broker_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Broker Name: No Value"
+  end
+
   return "Broker Name: "..value
 end
 
@@ -1290,6 +1315,11 @@ nse_nseslbm_broadcast_nnfbcast_v2_7.broker_name.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nseslbm_broadcast_nnfbcast_v2_7.broker_name.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Broker Name: No Value"
+  end
 
   parent:add(omi_nse_nseslbm_broadcast_nnfbcast_v2_7.fields.broker_name, range, value, display)
 
@@ -4726,6 +4756,11 @@ nse_nseslbm_broadcast_nnfbcast_v2_7.trader_name.size = 26
 
 -- Display: Trader Name
 nse_nseslbm_broadcast_nnfbcast_v2_7.trader_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trader Name: No Value"
+  end
+
   return "Trader Name: "..value
 end
 
@@ -4735,6 +4770,11 @@ nse_nseslbm_broadcast_nnfbcast_v2_7.trader_name.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nseslbm_broadcast_nnfbcast_v2_7.trader_name.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trader Name: No Value"
+  end
 
   parent:add(omi_nse_nseslbm_broadcast_nnfbcast_v2_7.fields.trader_name, range, value, display)
 

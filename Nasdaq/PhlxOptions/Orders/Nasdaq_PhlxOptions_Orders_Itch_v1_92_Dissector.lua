@@ -332,6 +332,13 @@ nasdaq_phlxoptions_orders_itch_v1_92.accepted_sequence_number.dissect = function
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_92.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_92.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -1466,6 +1473,13 @@ nasdaq_phlxoptions_orders_itch_v1_92.requested_sequence_number.dissect = functio
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_92.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_92.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
@@ -1557,6 +1571,11 @@ nasdaq_phlxoptions_orders_itch_v1_92.security_symbol.size = 5
 
 -- Display: Security Symbol
 nasdaq_phlxoptions_orders_itch_v1_92.security_symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Security Symbol: No Value"
+  end
+
   return "Security Symbol: "..value
 end
 
@@ -1566,6 +1585,11 @@ nasdaq_phlxoptions_orders_itch_v1_92.security_symbol.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nasdaq_phlxoptions_orders_itch_v1_92.security_symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Security Symbol: No Value"
+  end
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_92.fields.security_symbol, range, value, display)
 

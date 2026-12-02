@@ -312,6 +312,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.ask_price.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.ask_price, range, value, "Ask Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.ask_price, range, value, "Ask Price: Not Applicable")
@@ -385,6 +392,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.ask_price_quote_numeric.dissect = functio
   local length = box_boxoptions_solamulticast_hsvf_v2_2.ask_price_quote_numeric.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -461,6 +475,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.ask_size.dissect = function(buffer, offse
 
   local display = box_boxoptions_solamulticast_hsvf_v2_2.ask_size.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Ask Size: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.ask_size, range, value, display)
 
   return offset + length, value
@@ -512,6 +531,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.bid_price.dissect = function(buffer, offs
   local length = box_boxoptions_solamulticast_hsvf_v2_2.bid_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.bid_price, range, value, "Bid Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -587,6 +613,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.bid_price_quote_numeric.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: Not Applicable")
@@ -656,6 +689,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.bid_size.dissect = function(buffer, offse
   value = value * (10 ^ power)
 
   local display = box_boxoptions_solamulticast_hsvf_v2_2.bid_size.display(value, buffer, offset, packet, parent)
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Bid Size: No Value"
+  end
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.bid_size, range, value, display)
 
@@ -759,6 +797,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.deletion_type.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.deletion_type, range, value, "Deletion Type: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.deletion_type, range, value, "Deletion Type: Not Applicable")
@@ -832,6 +877,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.dissect = function(
   local value = range:string()
   local display = box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "End Of The Exposition: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.end_of_the_exposition, range, value, display)
 
   return offset + length, value
@@ -876,6 +926,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.expiry_day.dissect = function(buffer, off
   local length = box_boxoptions_solamulticast_hsvf_v2_2.expiry_day.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.expiry_day, range, value, "Expiry Day: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -944,6 +1001,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.expiry_year.dissect = function(buffer, of
   local length = box_boxoptions_solamulticast_hsvf_v2_2.expiry_year.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.expiry_year, range, value, "Expiry Year: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1262,6 +1326,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.high_price.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.high_price, range, value, "High Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.high_price, range, value, "High Price: Not Applicable")
@@ -1424,6 +1495,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_sequential_number.disse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.improvement_phase_sequential_number, range, value, "Improvement Phase Sequential Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.improvement_phase_sequential_number, range, value, "Improvement Phase Sequential Number: Not Applicable")
@@ -1454,6 +1532,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price.dissect = function(bu
   local length = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.initial_order_price, range, value, "Initial Order Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1689,6 +1774,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.last_price.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.last_price, range, value, "Last Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.last_price, range, value, "Last Price: Not Applicable")
@@ -1785,6 +1877,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio.dissect = function(buffer, offs
   local length = box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.leg_ratio, range, value, "Leg Ratio: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1902,6 +2001,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order.dissect = func
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.limit_entered_for_an_order, range, value, "Limit Entered For An Order: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.limit_entered_for_an_order, range, value, "Limit Entered For An Order: Not Applicable")
@@ -2003,6 +2109,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.low_price.dissect = function(buffer, offs
   local length = box_boxoptions_solamulticast_hsvf_v2_2.low_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.low_price, range, value, "Low Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2106,6 +2219,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.max_number_of_contracts_per_order.dissect
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.max_number_of_contracts_per_order, range, value, "Max Number Of Contracts Per Order: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.max_number_of_contracts_per_order, range, value, "Max Number Of Contracts Per Order: Not Applicable")
@@ -2136,6 +2256,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price.dissect = function(bu
   local length = box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.max_threshold_price, range, value, "Max Threshold Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2239,6 +2366,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.maximum_number_of_contracts_per_order.dis
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.maximum_number_of_contracts_per_order, range, value, "Maximum Number Of Contracts Per Order: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.maximum_number_of_contracts_per_order, range, value, "Maximum Number Of Contracts Per Order: Not Applicable")
@@ -2269,6 +2403,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price.dissect = functio
   local length = box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2398,6 +2539,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.min_number_of_contracts_per_order.dissect
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.min_number_of_contracts_per_order, range, value, "Min Number Of Contracts Per Order: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.min_number_of_contracts_per_order, range, value, "Min Number Of Contracts Per Order: Not Applicable")
@@ -2428,6 +2576,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price.dissect = function(bu
   local length = box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.min_threshold_price, range, value, "Min Threshold Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2531,6 +2686,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.minimum_number_of_contracts_per_order.dis
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_number_of_contracts_per_order, range, value, "Minimum Number Of Contracts Per Order: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_number_of_contracts_per_order, range, value, "Minimum Number Of Contracts Per Order: Not Applicable")
@@ -2562,6 +2724,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.minimum_quantity_for_improvement_order.di
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_quantity_for_improvement_order, range, value, "Minimum Quantity For Improvement Order: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_quantity_for_improvement_order, range, value, "Minimum Quantity For Improvement Order: Not Applicable")
@@ -2592,6 +2761,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price.dissect = functio
   local length = box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2666,6 +2842,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.net_change.dissect = function(buffer, off
   local length = box_boxoptions_solamulticast_hsvf_v2_2.net_change.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.net_change, range, value, "Net Change: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2785,6 +2968,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.number_of_ask_orders.dissect = function(b
 
   local display = box_boxoptions_solamulticast_hsvf_v2_2.number_of_ask_orders.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Number Of Ask Orders: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.number_of_ask_orders, range, value, display)
 
   return offset + length, value
@@ -2823,6 +3011,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.number_of_bid_orders.dissect = function(b
 
   local display = box_boxoptions_solamulticast_hsvf_v2_2.number_of_bid_orders.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Number Of Bid Orders: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.number_of_bid_orders, range, value, display)
 
   return offset + length, value
@@ -2844,6 +3037,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.number_of_legs.dissect = function(buffer,
   local length = box_boxoptions_solamulticast_hsvf_v2_2.number_of_legs.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.number_of_legs, range, value, "Number Of Legs: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2876,6 +3076,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.number_of_levels.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.number_of_levels, range, value, "Number Of Levels: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.number_of_levels, range, value, "Number Of Levels: Not Applicable")
@@ -2906,6 +3113,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.open_price.dissect = function(buffer, off
   local length = box_boxoptions_solamulticast_hsvf_v2_2.open_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.open_price, range, value, "Open Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3060,6 +3274,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.order_quantity.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.order_quantity, range, value, "Order Quantity: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.order_quantity, range, value, "Order Quantity: Not Applicable")
@@ -3090,6 +3311,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.order_sequence_number.dissect = function(
   local length = box_boxoptions_solamulticast_hsvf_v2_2.order_sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.order_sequence_number, range, value, "Order Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3243,6 +3471,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.public_customer_ask_size.dissect = functi
 
   local display = box_boxoptions_solamulticast_hsvf_v2_2.public_customer_ask_size.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Public Customer Ask Size: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.public_customer_ask_size, range, value, display)
 
   return offset + length, value
@@ -3281,6 +3514,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.public_customer_bid_size.dissect = functi
 
   local display = box_boxoptions_solamulticast_hsvf_v2_2.public_customer_bid_size.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Public Customer Bid Size: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.public_customer_bid_size, range, value, display)
 
   return offset + length, value
@@ -3302,6 +3540,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.reference_price.dissect = function(buffer
   local length = box_boxoptions_solamulticast_hsvf_v2_2.reference_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.reference_price, range, value, "Reference Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3393,6 +3638,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.requested_size.dissect = function(buffer,
 
   local display = box_boxoptions_solamulticast_hsvf_v2_2.requested_size.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Requested Size: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.requested_size, range, value, display)
 
   return offset + length, value
@@ -3466,6 +3716,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.dissect = function(buffer,
   local value = range:string()
   local display = box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Scheduled Time: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.scheduled_time, range, value, display)
 
   return offset + length, value
@@ -3487,6 +3742,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.sequence_number.dissect = function(buffer
   local length = box_boxoptions_solamulticast_hsvf_v2_2.sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sequence_number, range, value, "Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3572,6 +3834,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.strike_price.dissect = function(buffer, o
   local length = box_boxoptions_solamulticast_hsvf_v2_2.strike_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.strike_price, range, value, "Strike Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3702,6 +3971,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.tick_increment.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.tick_increment, range, value, "Tick Increment: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.tick_increment, range, value, "Tick Increment: Not Applicable")
@@ -3781,6 +4057,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.time.dissect = function(buffer, offset, p
   local value = range:string()
   local display = box_boxoptions_solamulticast_hsvf_v2_2.time.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Time: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.time, range, value, display)
 
   return offset + length, value
@@ -3808,6 +4089,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.timestamp.dissect = function(buffer, offs
   local value = range:string()
   local display = box_boxoptions_solamulticast_hsvf_v2_2.timestamp.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Timestamp: No Value"
+  end
+
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.timestamp, range, value, display)
 
   return offset + length, value
@@ -3829,6 +4115,13 @@ box_boxoptions_solamulticast_hsvf_v2_2.trade_price.dissect = function(buffer, of
   local length = box_boxoptions_solamulticast_hsvf_v2_2.trade_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.trade_price, range, value, "Trade Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3931,6 +4224,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.dissect = functi
   local range = buffer(offset, length)
   local value = range:string()
   local display = box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.display(value, buffer, offset, packet, parent)
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Trading Engine Timestamp: No Value"
+  end
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.trading_engine_timestamp, range, value, display)
 
@@ -4179,6 +4477,11 @@ box_boxoptions_solamulticast_hsvf_v2_2.volume.dissect = function(buffer, offset,
   value = value * (10 ^ power)
 
   local display = box_boxoptions_solamulticast_hsvf_v2_2.volume.display(value, buffer, offset, packet, parent)
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Volume: No Value"
+  end
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.volume, range, value, display)
 

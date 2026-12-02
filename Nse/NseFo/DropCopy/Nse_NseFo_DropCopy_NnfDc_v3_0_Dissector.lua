@@ -392,6 +392,11 @@ nse_nsefo_dropcopy_nnfdc_v3_0.account_number_1.size = 10
 
 -- Display: Account Number 1
 nse_nsefo_dropcopy_nnfdc_v3_0.account_number_1.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Account Number 1: No Value"
+  end
+
   return "Account Number 1: "..value
 end
 
@@ -401,6 +406,11 @@ nse_nsefo_dropcopy_nnfdc_v3_0.account_number_1.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.account_number_1.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Account Number 1: No Value"
+  end
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.account_number_1, range, value, display)
 
@@ -1037,8 +1047,21 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.giveup_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.giveup_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.giveup_flag.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Giveup Flag: No Value"
+  end
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.giveup_flag, range, value, display)
 
@@ -1956,6 +1979,11 @@ nse_nsefo_dropcopy_nnfdc_v3_0.settlor_1.size = 12
 
 -- Display: Settlor 1
 nse_nsefo_dropcopy_nnfdc_v3_0.settlor_1.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Settlor 1: No Value"
+  end
+
   return "Settlor 1: "..value
 end
 
@@ -1965,6 +1993,11 @@ nse_nsefo_dropcopy_nnfdc_v3_0.settlor_1.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.settlor_1.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Settlor 1: No Value"
+  end
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.settlor_1, range, value, display)
 

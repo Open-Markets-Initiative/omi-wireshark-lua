@@ -263,6 +263,13 @@ nasdaq_nsmequities_nois_itch_v2_2_2022.current_reference_price.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2022.fields.current_reference_price, range, value, "Current Reference Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2022.fields.current_reference_price, range, value, "Current Reference Price: Not Applicable")
@@ -356,6 +363,13 @@ nasdaq_nsmequities_nois_itch_v2_2_2022.imbalance_shares.dissect = function(buffe
   local length = nasdaq_nsmequities_nois_itch_v2_2_2022.imbalance_shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2022.fields.imbalance_shares, range, value, "Imbalance Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -630,6 +644,13 @@ nasdaq_nsmequities_nois_itch_v2_2_2022.near_price.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2022.fields.near_price, range, value, "Near Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2022.fields.near_price, range, value, "Near Price: Not Applicable")
@@ -707,6 +728,13 @@ nasdaq_nsmequities_nois_itch_v2_2_2022.round_lot_size.dissect = function(buffer,
   local length = nasdaq_nsmequities_nois_itch_v2_2_2022.round_lot_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2022.fields.round_lot_size, range, value, "Round Lot Size: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

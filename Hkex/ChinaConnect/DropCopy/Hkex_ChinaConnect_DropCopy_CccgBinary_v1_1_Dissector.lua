@@ -332,6 +332,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.broker_location_id.dissect = function
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.broker_location_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Broker Location ID: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.broker_location_id, range, value, display)
 
   return offset + length, value
@@ -399,6 +404,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_reference_id.dissect 
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.business_reject_reference_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Business Reject Reference ID: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.business_reject_reference_id, range, value, display)
 
@@ -479,6 +489,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.client_order_id.dissect = function(bu
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Order ID: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.client_order_id, range, value, display)
 
   return offset + length, value
@@ -517,6 +532,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.comp_id.dissect = function(buffer, of
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.comp_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Comp ID: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.comp_id, range, value, display)
 
@@ -583,6 +603,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.counterparty_broker_id.dissect = func
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.counterparty_broker_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Counterparty Broker ID: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.counterparty_broker_id, range, value, display)
 
@@ -737,6 +762,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_id.dissect = function(buffe
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.execution_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution ID: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.execution_id, range, value, display)
 
@@ -1138,6 +1168,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_password.dissect = function(buffe
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.new_password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "New Password: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.new_password, range, value, display)
 
   return offset + length, value
@@ -1250,6 +1285,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_id.dissect = function(buffer, o
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order ID: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.order_id, range, value, display)
 
@@ -1410,6 +1450,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.original_client_order_id.dissect = fu
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.original_client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Original Client Order ID: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
@@ -1448,6 +1493,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.password.dissect = function(buffer, o
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.password, range, value, display)
 
@@ -1590,6 +1640,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_ip.dissect = function(buffer,
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.primary_ip.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Primary IP: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.primary_ip, range, value, display)
 
   return offset + length, value
@@ -1721,6 +1776,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_field_name.dissect = functi
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.reference_field_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reference Field Name: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.reference_field_name, range, value, display)
 
   return offset + length, value
@@ -1829,6 +1889,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_ip.dissect = function(buffe
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.secondary_ip.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Secondary IP: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.secondary_ip, range, value, display)
 
   return offset + length, value
@@ -1891,6 +1956,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_exchange.dissect = function(
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_exchange.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Exchange: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.security_exchange, range, value, display)
 
   return offset + length, value
@@ -1929,6 +1999,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id.dissect = function(buffer
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.security_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security ID: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.security_id, range, value, display)
 
@@ -2085,6 +2160,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.spsa_investor_id.dissect = function(b
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.spsa_investor_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "SPSA Investor ID: No Value"
+  end
+
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.spsa_investor_id, range, value, display)
 
   return offset + length, value
@@ -2197,6 +2277,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.submitting_broker_id.dissect = functi
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.submitting_broker_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Submitting Broker ID: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.submitting_broker_id, range, value, display)
 
@@ -2382,6 +2467,11 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_match_id.dissect = function(buf
   end
 
   local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.trade_match_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Match ID: No Value"
+  end
 
   parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.trade_match_id, range, value, display)
 

@@ -1695,6 +1695,11 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.free_text.size = 38
 
 -- Display: Free Text
 hkex_hkexsecurities_combinedretrans_omd_v1_47.free_text.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Free Text: No Value"
+  end
+
   return "Free Text: "..value
 end
 
@@ -1704,6 +1709,11 @@ hkex_hkexsecurities_combinedretrans_omd_v1_47.free_text.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = hkex_hkexsecurities_combinedretrans_omd_v1_47.free_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Free Text: No Value"
+  end
 
   parent:add(omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.free_text, range, value, display)
 
@@ -1917,8 +1927,21 @@ end
 hkex_hkexsecurities_combinedretrans_omd_v1_47.index_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_combinedretrans_omd_v1_47.index_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = hkex_hkexsecurities_combinedretrans_omd_v1_47.index_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Index Status: No Value"
+  end
 
   parent:add(omi_hkex_hkexsecurities_combinedretrans_omd_v1_47.fields.index_status, range, value, display)
 

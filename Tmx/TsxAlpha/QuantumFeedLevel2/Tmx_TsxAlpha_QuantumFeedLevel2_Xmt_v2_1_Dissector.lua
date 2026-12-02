@@ -1142,6 +1142,13 @@ tmx_tsxalpha_quantumfeedlevel2_xmt_v2_1.protocol_version.dissect = function(buff
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_tsxalpha_quantumfeedlevel2_xmt_v2_1.fields.protocol_version, range, value, "Protocol Version: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsxalpha_quantumfeedlevel2_xmt_v2_1.fields.protocol_version, range, value, "Protocol Version: Not Applicable")

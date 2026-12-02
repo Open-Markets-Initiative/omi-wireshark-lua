@@ -556,6 +556,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.account.dissect = function(buffer, off
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.account, range, value, display)
 
   return offset + length, value
@@ -631,6 +636,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.base_liquidity_indicator.dissect = fun
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.base_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Base Liquidity Indicator: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.base_liquidity_indicator, range, value, display)
 
   return offset + length, value
@@ -673,6 +683,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.cancel_orig_on_reject.dissect = functi
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.cancel_orig_on_reject.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Orig On Reject: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.cancel_orig_on_reject, range, value, display)
 
@@ -786,6 +801,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.cancel_reason.dissect = function(buffe
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.cancel_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Reason: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.cancel_reason, range, value, display)
 
   return offset + length, value
@@ -898,6 +918,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.cancel_reject_reason.dissect = functio
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.cancel_reject_reason, range, value, display)
 
   return offset + length, value
@@ -964,6 +989,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.capacity.dissect = function(buffer, of
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.capacity.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Capacity: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.capacity, range, value, display)
 
   return offset + length, value
@@ -1002,6 +1032,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.cl_ord_id.dissect = function(buffer, o
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.cl_ord_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cl Ord Id: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.cl_ord_id, range, value, display)
 
@@ -1042,6 +1077,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.clearing_account.dissect = function(bu
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.clearing_account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Account: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.clearing_account, range, value, display)
 
   return offset + length, value
@@ -1080,6 +1120,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.clearing_firm.dissect = function(buffe
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.clearing_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Firm: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.clearing_firm, range, value, display)
 
@@ -1172,6 +1217,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.clearing_symbol.dissect = function(buf
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.clearing_symbol.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Symbol: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.clearing_symbol, range, value, display)
 
   return offset + length, value
@@ -1233,6 +1283,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.contra_broker.dissect = function(buffe
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.contra_broker.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Broker: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.contra_broker, range, value, display)
 
@@ -1334,6 +1389,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.cti_code.dissect = function(buffer, of
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.cti_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cti Code: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.cti_code, range, value, display)
 
@@ -1564,6 +1624,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.fee_code.dissect = function(buffer, of
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.fee_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fee Code: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.fee_code, range, value, display)
 
   return offset + length, value
@@ -1602,6 +1667,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.frequent_trader_id.dissect = function(
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.frequent_trader_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Frequent Trader Id: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.frequent_trader_id, range, value, display)
 
@@ -1765,6 +1835,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.login_response_status.dissect = functi
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.login_response_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Response Status: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.login_response_status, range, value, display)
 
   return offset + length, value
@@ -1803,6 +1878,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.login_response_text.dissect = function
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.login_response_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Response Text: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.login_response_text, range, value, display)
 
@@ -1853,6 +1933,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.logout_reason.dissect = function(buffe
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.logout_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Logout Reason: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.logout_reason, range, value, display)
 
   return offset + length, value
@@ -1891,6 +1976,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.logout_reason_text.dissect = function(
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.logout_reason_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Logout Reason Text: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.logout_reason_text, range, value, display)
 
@@ -1935,6 +2025,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.manual_order_indicator.dissect = funct
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.manual_order_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Manual Order Indicator: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.manual_order_indicator, range, value, display)
 
   return offset + length, value
@@ -1974,6 +2069,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.mass_cancel_id.dissect = function(buff
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.mass_cancel_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mass Cancel Id: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.mass_cancel_id, range, value, display)
 
   return offset + length, value
@@ -2012,6 +2112,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.mass_cancel_inst.dissect = function(bu
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.mass_cancel_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mass Cancel Inst: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.mass_cancel_inst, range, value, display)
 
@@ -2343,6 +2448,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.modify_reject_reason.dissect = functio
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.modify_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Modify Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.modify_reject_reason, range, value, display)
 
   return offset + length, value
@@ -2388,6 +2498,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.multileg_reporting_type.dissect = func
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.multileg_reporting_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Multileg Reporting Type: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.multileg_reporting_type, range, value, display)
 
@@ -2663,6 +2778,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.oeoid.dissect = function(buffer, offse
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.oeoid.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Oeoid: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.oeoid, range, value, display)
 
   return offset + length, value
@@ -2709,6 +2829,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.open_close.dissect = function(buffer, 
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.open_close.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Open Close: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.open_close, range, value, display)
 
   return offset + length, value
@@ -2754,6 +2879,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.ord_type.dissect = function(buffer, of
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.ord_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ord Type: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.ord_type, range, value, display)
 
@@ -2913,6 +3043,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.order_reject_reason.dissect = function
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.order_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.order_reject_reason, range, value, display)
 
   return offset + length, value
@@ -2951,6 +3086,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.orig_cl_ord_id.dissect = function(buff
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Orig Cl Ord Id: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.orig_cl_ord_id, range, value, display)
 
@@ -3060,6 +3200,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.password.dissect = function(buffer, of
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.password, range, value, display)
 
   return offset + length, value
@@ -3103,6 +3248,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.pending_status.dissect = function(buff
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.pending_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Pending Status: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.pending_status, range, value, display)
 
   return offset + length, value
@@ -3141,6 +3291,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.prevent_match.dissect = function(buffe
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.prevent_match.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Prevent Match: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.prevent_match, range, value, display)
 
@@ -3209,6 +3364,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.product_name.dissect = function(buffer
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.product_name.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Product Name: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.product_name, range, value, display)
 
@@ -3322,6 +3482,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.purge_reject_reason.dissect = function
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.purge_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Purge Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.purge_reject_reason, range, value, display)
 
   return offset + length, value
@@ -3365,6 +3530,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.quote_liquidity_indicator.dissect = fu
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.quote_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Liquidity Indicator: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_liquidity_indicator, range, value, display)
 
   return offset + length, value
@@ -3401,6 +3571,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.quote_reject_reason.dissect = function
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.quote_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_reject_reason, range, value, display)
 
   return offset + length, value
@@ -3436,6 +3611,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.quote_restatement_reason.dissect = fun
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.quote_restatement_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Restatement Reason: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_restatement_reason, range, value, display)
 
@@ -3516,6 +3696,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.quote_result.dissect = function(buffer
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.quote_result.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Result: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_result, range, value, display)
 
   return offset + length, value
@@ -3554,6 +3739,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.quote_update_id.dissect = function(buf
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.quote_update_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Update Id: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.quote_update_id, range, value, display)
 
@@ -3733,6 +3923,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.risk_reset.dissect = function(buffer, 
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.risk_reset.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Risk Reset: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.risk_reset, range, value, display)
 
   return offset + length, value
@@ -3800,6 +3995,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.risk_reset_result.dissect = function(b
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.risk_reset_result.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 and range:raw() ~= "\32" then
+    display = "Risk Reset Result: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.risk_reset_result, range, value, display)
 
   return offset + length, value
@@ -3838,6 +4038,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.risk_status_id.dissect = function(buff
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.risk_status_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Risk Status Id: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.risk_status_id, range, value, display)
 
@@ -3947,6 +4152,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.session_sub_id.dissect = function(buff
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.session_sub_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session Sub Id: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.session_sub_id, range, value, display)
 
   return offset + length, value
@@ -3990,6 +4200,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.side.dissect = function(buffer, offset
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.side.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.side, range, value, display)
 
   return offset + length, value
@@ -4029,6 +4244,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.size_modifier.dissect = function(buffe
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.size_modifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Size Modifier: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.size_modifier, range, value, display)
 
@@ -4125,6 +4345,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.sub_liquidity_indicator.dissect = func
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.sub_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sub Liquidity Indicator: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.sub_liquidity_indicator, range, value, display)
 
   return offset + length, value
@@ -4163,6 +4388,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.symbol_long.dissect = function(buffer,
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.symbol_long.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol Long: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.symbol_long, range, value, display)
 
@@ -4203,6 +4433,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.symbol_short.dissect = function(buffer
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.symbol_short.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol Short: No Value"
+  end
+
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.symbol_short, range, value, display)
 
   return offset + length, value
@@ -4241,6 +4476,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.text.dissect = function(buffer, offset
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.text, range, value, display)
 
@@ -4293,6 +4533,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.time_in_force.dissect = function(buffe
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.time_in_force.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Time In Force: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.time_in_force, range, value, display)
 
@@ -4404,6 +4649,11 @@ cboe_cfefutures_binaryorderentry_boe_v1_3.username.dissect = function(buffer, of
   end
 
   local display = cboe_cfefutures_binaryorderentry_boe_v1_3.username.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Username: No Value"
+  end
 
   parent:add(omi_cboe_cfefutures_binaryorderentry_boe_v1_3.fields.username, range, value, display)
 

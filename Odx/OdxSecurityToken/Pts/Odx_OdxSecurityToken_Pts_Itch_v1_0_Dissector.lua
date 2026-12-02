@@ -286,6 +286,13 @@ odx_odxsecuritytoken_pts_itch_v1_0.accepted_sequence_number.dissect = function(b
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -1010,6 +1017,13 @@ odx_odxsecuritytoken_pts_itch_v1_0.requested_sequence_number.dissect = function(
   local length = odx_odxsecuritytoken_pts_itch_v1_0.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

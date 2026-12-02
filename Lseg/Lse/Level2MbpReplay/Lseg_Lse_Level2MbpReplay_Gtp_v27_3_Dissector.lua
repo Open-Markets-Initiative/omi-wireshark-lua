@@ -282,6 +282,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.auction_info.dissect = function(buffer, offse
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.auction_info.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Auction Info: No Value"
+  end
+
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.auction_info, range, value, display)
 
   return offset + length, value
@@ -336,6 +341,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.auction_type.dissect = function(buffer, offse
   end
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.auction_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Auction Type: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.auction_type, range, value, display)
 
@@ -416,6 +426,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.currency.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Currency: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.currency, range, value, display)
 
@@ -511,6 +526,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.event_code.dissect = function(buffer, offset,
   end
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.event_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Event Code: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.event_code, range, value, display)
 
@@ -696,6 +716,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.isin.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.isin.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin: No Value"
+  end
+
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.isin, range, value, display)
 
   return offset + length, value
@@ -776,6 +801,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.login_status.dissect = function(buffer, offse
   end
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.login_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Status: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.login_status, range, value, display)
 
@@ -944,6 +974,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.new_end_time.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.new_end_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "New End Time: No Value"
+  end
+
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.new_end_time, range, value, display)
 
   return offset + length, value
@@ -1048,6 +1083,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.opening_closing_price_indicator.dissect = fun
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.opening_closing_price_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Opening Closing Price Indicator: No Value"
+  end
+
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.opening_closing_price_indicator, range, value, display)
 
   return offset + length, value
@@ -1113,6 +1153,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.partition_id.dissect = function(buffer, offse
   end
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.partition_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Partition Id: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.partition_id, range, value, display)
 
@@ -1197,6 +1242,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.replay_status.dissect = function(buffer, offs
   end
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.replay_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Replay Status: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.replay_status, range, value, display)
 
@@ -1387,6 +1437,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.security_exchange.dissect = function(buffer, 
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.security_exchange.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Security Exchange: No Value"
+  end
+
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.security_exchange, range, value, display)
 
   return offset + length, value
@@ -1414,6 +1469,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.segment.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.segment, range, value, display)
 
@@ -1513,6 +1573,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.side.dissect = function(buffer, offset, packe
   end
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.side, range, value, display)
 
@@ -1770,6 +1835,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.tick_id.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.tick_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Tick Id: No Value"
+  end
+
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.tick_id, range, value, display)
 
   return offset + length, value
@@ -1861,6 +1931,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.trade_qualifier.dissect = function(buffer, of
   end
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.trade_qualifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 and range:raw() ~= "\32" then
+    display = "Trade Qualifier: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.trade_qualifier, range, value, display)
 
@@ -1999,6 +2074,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.trading_status.dissect = function(buffer, off
 
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.trading_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Status: No Value"
+  end
+
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.trading_status, range, value, display)
 
   return offset + length, value
@@ -2108,6 +2188,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.username.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.username.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Username: No Value"
+  end
+
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.username, range, value, display)
 
   return offset + length, value
@@ -2135,6 +2220,11 @@ lseg_lse_level2mbpreplay_gtp_v27_3.venue_instrument_id.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_level2mbpreplay_gtp_v27_3.venue_instrument_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Venue Instrument Id: No Value"
+  end
 
   parent:add(omi_lseg_lse_level2mbpreplay_gtp_v27_3.fields.venue_instrument_id, range, value, display)
 

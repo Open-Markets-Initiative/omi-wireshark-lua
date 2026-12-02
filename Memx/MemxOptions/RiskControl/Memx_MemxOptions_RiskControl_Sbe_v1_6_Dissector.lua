@@ -426,6 +426,11 @@ memx_memxoptions_riskcontrol_sbe_v1_6.clordid_optional.dissect = function(buffer
 
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.clordid_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "ClOrdId Optional: No Value"
+  end
+
   parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.clordid_optional, range, value, display)
 
   return offset + length, value
@@ -526,6 +531,11 @@ memx_memxoptions_riskcontrol_sbe_v1_6.efid_optional.dissect = function(buffer, o
   end
 
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.efid_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efid Optional: No Value"
+  end
 
   parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.efid_optional, range, value, display)
 
@@ -1843,6 +1853,11 @@ memx_memxoptions_riskcontrol_sbe_v1_6.underlier_optional.dissect = function(buff
   end
 
   local display = memx_memxoptions_riskcontrol_sbe_v1_6.underlier_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlier Optional: No Value"
+  end
 
   parent:add(omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.underlier_optional, range, value, display)
 

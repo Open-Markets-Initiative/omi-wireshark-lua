@@ -2322,6 +2322,11 @@ miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection_group.size = 1
 
 -- Display: Self Trade Protection Group
 miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection_group.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Self Trade Protection Group: No Value"
+  end
+
   return "Self Trade Protection Group: "..value
 end
 
@@ -2329,8 +2334,21 @@ end
 miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection_group.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = miax_pearlequities_expressorders_meo_v2_1_c.self_trade_protection_group.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Self Trade Protection Group: No Value"
+  end
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_1_c.fields.self_trade_protection_group, range, value, display)
 

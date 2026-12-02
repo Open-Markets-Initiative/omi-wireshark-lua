@@ -1068,6 +1068,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.account.dissect = function(buffer, of
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.account, range, value, display)
 
   return offset + length, value
@@ -1110,6 +1115,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.algorithmic_indicator.dissect = funct
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.algorithmic_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Algorithmic Indicator: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.algorithmic_indicator, range, value, display)
 
@@ -1209,6 +1219,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.capacity.dissect = function(buffer, o
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.capacity.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Capacity: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.capacity, range, value, display)
 
   return offset + length, value
@@ -1244,6 +1259,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.central_counterparty.dissect = functi
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.central_counterparty.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Central Counterparty: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.central_counterparty, range, value, display)
 
@@ -1284,6 +1304,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.clearing_firm.dissect = function(buff
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.clearing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Firm: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.clearing_firm, range, value, display)
 
   return offset + length, value
@@ -1322,6 +1347,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.contra_broker.dissect = function(buff
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.contra_broker.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Broker: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.contra_broker, range, value, display)
 
@@ -1385,6 +1415,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.currency.dissect = function(buffer, o
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Currency: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.currency, range, value, display)
 
   return offset + length, value
@@ -1434,6 +1469,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.deferral_reason.dissect = function(bu
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.deferral_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Deferral Reason: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.deferral_reason, range, value, display)
 
   return offset + length, value
@@ -1472,6 +1512,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.echo_text.dissect = function(buffer, 
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.echo_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Echo Text: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.echo_text, range, value, display)
 
@@ -1534,6 +1579,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.exec_inst.dissect = function(buffer, 
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.exec_inst.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Exec Inst: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.exec_inst, range, value, display)
 
   return offset + length, value
@@ -1580,6 +1630,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.execution_method.dissect = function(b
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.execution_method.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Method: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.execution_method, range, value, display)
 
   return offset + length, value
@@ -1618,6 +1673,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.fee_code.dissect = function(buffer, o
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.fee_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fee Code: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.fee_code, range, value, display)
 
@@ -1690,6 +1750,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.id_source.dissect = function(buffer, 
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.id_source.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Id Source: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.id_source, range, value, display)
 
@@ -1853,6 +1918,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_status.dissect = funct
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Response Status: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_response_status, range, value, display)
 
   return offset + length, value
@@ -1891,6 +1961,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_text.dissect = functio
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.login_response_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Response Text: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.login_response_text, range, value, display)
 
@@ -1941,6 +2016,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_reason.dissect = function(buff
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Logout Reason: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.logout_reason, range, value, display)
 
   return offset + length, value
@@ -1979,6 +2059,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_reason_text.dissect = function
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.logout_reason_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Logout Reason Text: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.logout_reason_text, range, value, display)
 
@@ -2568,6 +2653,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.party_id.dissect = function(buffer, o
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.party_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Id: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.party_id, range, value, display)
 
   return offset + length, value
@@ -2603,6 +2693,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.party_role.dissect = function(buffer,
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.party_role.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Role: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.party_role, range, value, display)
 
@@ -2643,6 +2738,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.password.dissect = function(buffer, o
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.password, range, value, display)
 
   return offset + length, value
@@ -2678,6 +2778,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.price_formation.dissect = function(bu
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.price_formation.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Price Formation: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.price_formation, range, value, display)
 
@@ -2717,6 +2822,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_id.dissect = function(buffer, o
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.quote_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Id: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.quote_id, range, value, display)
 
@@ -2763,6 +2873,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.reason.dissect = function(buffer, off
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reason: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.reason, range, value, display)
 
@@ -2895,6 +3010,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.security_exchange.dissect = function(
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.security_exchange.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Exchange: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.security_exchange, range, value, display)
 
   return offset + length, value
@@ -2933,6 +3053,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.security_id.dissect = function(buffer
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.security_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Id: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.security_id, range, value, display)
 
@@ -2996,6 +3121,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.session_sub_id.dissect = function(buf
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.session_sub_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session Sub Id: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.session_sub_id, range, value, display)
 
   return offset + length, value
@@ -3041,6 +3171,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.side.dissect = function(buffer, offse
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.side, range, value, display)
 
@@ -3108,6 +3243,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.status.dissect = function(buffer, off
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Status: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.status, range, value, display)
 
   return offset + length, value
@@ -3147,6 +3287,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.symbol.dissect = function(buffer, off
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.symbol.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.symbol, range, value, display)
 
   return offset + length, value
@@ -3185,6 +3330,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.text.dissect = function(buffer, offse
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.text, range, value, display)
 
@@ -3306,6 +3456,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_id.dissect = function(bu
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Report Id: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_id, range, value, display)
 
   return offset + length, value
@@ -3344,6 +3499,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_ref_id.dissect = functio
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.trade_report_ref_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Report Ref Id: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trade_report_ref_id, range, value, display)
 
@@ -3501,6 +3661,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.transaction_category.dissect = functi
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.transaction_category.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Transaction Category: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.transaction_category, range, value, display)
 
   return offset + length, value
@@ -3632,6 +3797,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.username.dissect = function(buffer, o
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.username.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Username: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.username, range, value, display)
 
   return offset + length, value
@@ -3687,6 +3857,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.venue_type.dissect = function(buffer,
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.venue_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Venue Type: No Value"
+  end
+
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.venue_type, range, value, display)
 
   return offset + length, value
@@ -3735,6 +3910,11 @@ cboe_cboeeurope_tradereporting_boe_v2_0_15.waiver_type.dissect = function(buffer
   end
 
   local display = cboe_cboeeurope_tradereporting_boe_v2_0_15.waiver_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Waiver Type: No Value"
+  end
 
   parent:add(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.waiver_type, range, value, display)
 

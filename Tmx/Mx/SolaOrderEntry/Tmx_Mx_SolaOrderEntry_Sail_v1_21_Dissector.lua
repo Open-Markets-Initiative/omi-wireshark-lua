@@ -468,6 +468,11 @@ tmx_mx_solaorderentry_sail_v1_21.account_type_filter.dissect = function(buffer, 
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.account_type_filter.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Account Type Filter: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.account_type_filter, range, value, display)
 
   return offset + length, value
@@ -545,6 +550,13 @@ tmx_mx_solaorderentry_sail_v1_21.additional_quantity.dissect = function(buffer, 
   local length = tmx_mx_solaorderentry_sail_v1_21.additional_quantity.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.additional_quantity, range, value, "Additional Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -638,6 +650,11 @@ tmx_mx_solaorderentry_sail_v1_21.anti_wash_instruction.dissect = function(buffer
 
   local display = tmx_mx_solaorderentry_sail_v1_21.anti_wash_instruction.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Anti Wash Instruction: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.anti_wash_instruction, range, value, display)
 
   return offset + length, value
@@ -687,6 +704,13 @@ tmx_mx_solaorderentry_sail_v1_21.calculation_time_interval.dissect = function(bu
   local length = tmx_mx_solaorderentry_sail_v1_21.calculation_time_interval.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.calculation_time_interval, range, value, "Calculation Time Interval: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -802,6 +826,13 @@ tmx_mx_solaorderentry_sail_v1_21.command_number.dissect = function(buffer, offse
   local length = tmx_mx_solaorderentry_sail_v1_21.command_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.command_number, range, value, "Command Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -990,6 +1021,11 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_limit.dissect = function(
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_limit.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Default Long Exposure Limit: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_long_exposure_limit, range, value, display)
 
   return offset + length, value
@@ -1047,6 +1083,13 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_position_limit.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_long_position_limit, range, value, "Default Long Position Limit: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_long_position_limit, range, value, "Default Long Position Limit: Not Applicable")
@@ -1077,6 +1120,13 @@ tmx_mx_solaorderentry_sail_v1_21.default_maximum_order_quantity.dissect = functi
   local length = tmx_mx_solaorderentry_sail_v1_21.default_maximum_order_quantity.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_maximum_order_quantity, range, value, "Default Maximum Order Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1145,6 +1195,11 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_limit.dissect = function(b
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_limit.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Default Net Exposure Limit: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_net_exposure_limit, range, value, display)
 
   return offset + length, value
@@ -1201,6 +1256,13 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_position_limit.dissect = function(b
   local length = tmx_mx_solaorderentry_sail_v1_21.default_net_position_limit.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_net_position_limit, range, value, "Default Net Position Limit: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1269,6 +1331,11 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_limit.dissect = function
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_limit.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Default Short Exposure Limit: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_short_exposure_limit, range, value, display)
 
   return offset + length, value
@@ -1326,6 +1393,13 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_position_limit.dissect = function
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_short_position_limit, range, value, "Default Short Position Limit: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_short_position_limit, range, value, "Default Short Position Limit: Not Applicable")
@@ -1362,6 +1436,13 @@ tmx_mx_solaorderentry_sail_v1_21.delta_maximum_value.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.delta_maximum_value, range, value, "Delta Maximum Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.delta_maximum_value, range, value, "Delta Maximum Value: Not Applicable")
@@ -1397,6 +1478,13 @@ tmx_mx_solaorderentry_sail_v1_21.delta_maximum_volume.dissect = function(buffer,
   local length = tmx_mx_solaorderentry_sail_v1_21.delta_maximum_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.delta_maximum_volume, range, value, "Delta Maximum Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1637,6 +1725,13 @@ tmx_mx_solaorderentry_sail_v1_21.error_code.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.error_code, range, value, "Error Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.error_code, range, value, "Error Code: Not Applicable")
@@ -1714,6 +1809,13 @@ tmx_mx_solaorderentry_sail_v1_21.error_position.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.error_position, range, value, "Error Position: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.error_position, range, value, "Error Position: Not Applicable")
@@ -1746,6 +1848,11 @@ tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.dissect = function(buffer, 
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Exchange Message Id: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.exchange_message_id, range, value, display)
 
   return offset + length, value
@@ -1769,6 +1876,11 @@ tmx_mx_solaorderentry_sail_v1_21.executing_participant.dissect = function(buffer
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.executing_participant.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Executing Participant: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.executing_participant, range, value, display)
 
   return offset + length, value
@@ -1790,6 +1902,13 @@ tmx_mx_solaorderentry_sail_v1_21.expected_last_user_sequence_id.dissect = functi
   local length = tmx_mx_solaorderentry_sail_v1_21.expected_last_user_sequence_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.expected_last_user_sequence_id, range, value, "Expected Last User Sequence Id: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1996,6 +2115,13 @@ tmx_mx_solaorderentry_sail_v1_21.gap_sequence_id.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.gap_sequence_id, range, value, "Gap Sequence Id: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.gap_sequence_id, range, value, "Gap Sequence Id: Not Applicable")
@@ -2063,6 +2189,11 @@ tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_limit.dissect = function(bu
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_limit.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Global Net Exposure Limit: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.global_net_exposure_limit, range, value, display)
 
   return offset + length, value
@@ -2108,6 +2239,11 @@ tmx_mx_solaorderentry_sail_v1_21.group_filter.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.group_filter.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Group Filter: No Value"
+  end
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.group_filter, range, value, display)
 
@@ -2229,6 +2365,11 @@ tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.dissect
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Id Code For The Counterpart Participant: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.id_code_for_the_counterpart_participant, range, value, display)
 
   return offset + length, value
@@ -2250,6 +2391,13 @@ tmx_mx_solaorderentry_sail_v1_21.inactivity_interval.dissect = function(buffer, 
   local length = tmx_mx_solaorderentry_sail_v1_21.inactivity_interval.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.inactivity_interval, range, value, "Inactivity Interval: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2305,6 +2453,11 @@ tmx_mx_solaorderentry_sail_v1_21.instrument_filter.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.instrument_filter.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Instrument Filter: No Value"
+  end
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.instrument_filter, range, value, display)
 
@@ -2385,6 +2538,13 @@ tmx_mx_solaorderentry_sail_v1_21.last_user_sequence_id_received.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: Not Applicable")
@@ -2420,6 +2580,13 @@ tmx_mx_solaorderentry_sail_v1_21.last_user_sequence_id_received_if_no_business_m
   local length = tmx_mx_solaorderentry_sail_v1_21.last_user_sequence_id_received_if_no_business_message_has_been_received_on_this_connection_this_field_is_equal_to_zeroes.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.last_user_sequence_id_received_if_no_business_message_has_been_received_on_this_connection_this_field_is_equal_to_zeroes, range, value, "Last User Sequence Id Received If No Business Message Has Been Received On This Connection This Field Is Equal To Zeroes: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2498,6 +2665,13 @@ tmx_mx_solaorderentry_sail_v1_21.leg_number.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.leg_number, range, value, "Leg Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.leg_number, range, value, "Leg Number: Not Applicable")
@@ -2528,6 +2702,13 @@ tmx_mx_solaorderentry_sail_v1_21.leg_quantity_ratio.dissect = function(buffer, o
   local length = tmx_mx_solaorderentry_sail_v1_21.leg_quantity_ratio.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.leg_quantity_ratio, range, value, "Leg Quantity Ratio: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2679,6 +2860,11 @@ tmx_mx_solaorderentry_sail_v1_21.long_exposure_limit.dissect = function(buffer, 
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.long_exposure_limit.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Long Exposure Limit: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.long_exposure_limit, range, value, display)
 
   return offset + length, value
@@ -2736,6 +2922,13 @@ tmx_mx_solaorderentry_sail_v1_21.long_position_limit.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.long_position_limit, range, value, "Long Position Limit: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.long_position_limit, range, value, "Long Position Limit: Not Applicable")
@@ -2773,6 +2966,13 @@ tmx_mx_solaorderentry_sail_v1_21.market_side.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.market_side, range, value, "Market Side: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.market_side, range, value, "Market Side: Not Applicable")
@@ -2804,6 +3004,13 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_number_trades.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_number_trades, range, value, "Maximum Number Trades: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_number_trades, range, value, "Maximum Number Trades: Not Applicable")
@@ -2834,6 +3041,13 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_order_quantity.dissect = function(buffe
   local length = tmx_mx_solaorderentry_sail_v1_21.maximum_order_quantity.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_order_quantity, range, value, "Maximum Order Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2871,6 +3085,13 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_total_value.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_total_value, range, value, "Maximum Total Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_total_value, range, value, "Maximum Total Value: Not Applicable")
@@ -2906,6 +3127,13 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_total_volume.dissect = function(buffer,
   local length = tmx_mx_solaorderentry_sail_v1_21.maximum_total_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_total_volume, range, value, "Maximum Total Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2943,6 +3171,11 @@ tmx_mx_solaorderentry_sail_v1_21.memo.dissect = function(buffer, offset, packet,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.memo.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Memo: No Value"
+  end
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.memo, range, value, display)
 
@@ -3108,6 +3341,13 @@ tmx_mx_solaorderentry_sail_v1_21.minimum_volume.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.minimum_volume, range, value, "Minimum Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.minimum_volume, range, value, "Minimum Volume: Not Applicable")
@@ -3161,6 +3401,13 @@ tmx_mx_solaorderentry_sail_v1_21.nb_of_instruments.dissect = function(buffer, of
   local length = tmx_mx_solaorderentry_sail_v1_21.nb_of_instruments.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.nb_of_instruments, range, value, "Nb Of Instruments: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3229,6 +3476,11 @@ tmx_mx_solaorderentry_sail_v1_21.net_exposure_limit.dissect = function(buffer, o
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.net_exposure_limit.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Net Exposure Limit: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.net_exposure_limit, range, value, display)
 
   return offset + length, value
@@ -3286,6 +3538,13 @@ tmx_mx_solaorderentry_sail_v1_21.net_position_limit.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.net_position_limit, range, value, "Net Position Limit: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.net_position_limit, range, value, "Net Position Limit: Not Applicable")
@@ -3316,6 +3575,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_commands.dissect = function(buffer, o
   local length = tmx_mx_solaorderentry_sail_v1_21.number_of_commands.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_commands, range, value, "Number Of Commands: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3348,6 +3614,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_group_limits.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_group_limits, range, value, "Number Of Group Limits: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_group_limits, range, value, "Number Of Group Limits: Not Applicable")
@@ -3378,6 +3651,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_instructions_present_in_the_message.d
   local length = tmx_mx_solaorderentry_sail_v1_21.number_of_instructions_present_in_the_message.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_instructions_present_in_the_message, range, value, "Number Of Instructions Present In The Message: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3410,6 +3690,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_legs.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_legs, range, value, "Number Of Legs: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
@@ -3440,6 +3727,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_message_types_to_be_received.dissect 
   local length = tmx_mx_solaorderentry_sail_v1_21.number_of_message_types_to_be_received.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_message_types_to_be_received, range, value, "Number Of Message Types To Be Received: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3472,6 +3766,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_quotes.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_quotes, range, value, "Number Of Quotes: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_quotes, range, value, "Number Of Quotes: Not Applicable")
@@ -3502,6 +3803,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_quotes_in_error.dissect = function(bu
   local length = tmx_mx_solaorderentry_sail_v1_21.number_of_quotes_in_error.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_quotes_in_error, range, value, "Number Of Quotes In Error: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3534,6 +3842,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_trader_teams.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_trader_teams, range, value, "Number Of Trader Teams: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_trader_teams, range, value, "Number Of Trader Teams: Not Applicable")
@@ -3565,6 +3880,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_traders_in_team.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_traders_in_team, range, value, "Number Of Traders In Team: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_traders_in_team, range, value, "Number Of Traders In Team: Not Applicable")
@@ -3595,6 +3917,13 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_usage_blocks.dissect = function(buffe
   local length = tmx_mx_solaorderentry_sail_v1_21.number_of_usage_blocks.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_usage_blocks, range, value, "Number Of Usage Blocks: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -3820,6 +4149,13 @@ tmx_mx_solaorderentry_sail_v1_21.preceding_user_sequence_id_received_zeroes_if_n
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.preceding_user_sequence_id_received_zeroes_if_none, range, value, "Preceding User Sequence Id Received Zeroes If None: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.preceding_user_sequence_id_received_zeroes_if_none, range, value, "Preceding User Sequence Id Received Zeroes If None: Not Applicable")
@@ -3857,6 +4193,11 @@ tmx_mx_solaorderentry_sail_v1_21.price.dissect = function(buffer, offset, packet
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.price.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.price, range, value, display)
 
   return offset + length, value
@@ -3884,6 +4225,11 @@ tmx_mx_solaorderentry_sail_v1_21.price_4.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.price_4.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price 4: No Value"
+  end
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.price_4, range, value, display)
 
@@ -3913,6 +4259,11 @@ tmx_mx_solaorderentry_sail_v1_21.price_6.dissect = function(buffer, offset, pack
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.price_6.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price 6: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.price_6, range, value, display)
 
   return offset + length, value
@@ -3940,6 +4291,11 @@ tmx_mx_solaorderentry_sail_v1_21.price_8.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.price_8.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price 8: No Value"
+  end
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.price_8, range, value, display)
 
@@ -4049,6 +4405,13 @@ tmx_mx_solaorderentry_sail_v1_21.quantity.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity, range, value, "Quantity: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity, range, value, "Quantity: Not Applicable")
@@ -4084,6 +4447,13 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_2.dissect = function(buffer, offset, p
   local length = tmx_mx_solaorderentry_sail_v1_21.quantity_2.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_2, range, value, "Quantity 2: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4121,6 +4491,13 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_4.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_4, range, value, "Quantity 4: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_4, range, value, "Quantity 4: Not Applicable")
@@ -4157,6 +4534,13 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_6.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_6, range, value, "Quantity 6: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_6, range, value, "Quantity 6: Not Applicable")
@@ -4187,6 +4571,13 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_remaining.dissect = function(buffer, o
   local length = tmx_mx_solaorderentry_sail_v1_21.quantity_remaining.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_remaining, range, value, "Quantity Remaining: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4310,6 +4701,13 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_traded.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_traded, range, value, "Quantity Traded: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_traded, range, value, "Quantity Traded: Not Applicable")
@@ -4387,6 +4785,13 @@ tmx_mx_solaorderentry_sail_v1_21.quote_number.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quote_number, range, value, "Quote Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quote_number, range, value, "Quote Number: Not Applicable")
@@ -4440,6 +4845,13 @@ tmx_mx_solaorderentry_sail_v1_21.received_user_sequence_id.dissect = function(bu
   local length = tmx_mx_solaorderentry_sail_v1_21.received_user_sequence_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.received_user_sequence_id, range, value, "Received User Sequence Id: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4524,6 +4936,11 @@ tmx_mx_solaorderentry_sail_v1_21.session_id.dissect = function(buffer, offset, p
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.session_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Session Id: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.session_id, range, value, display)
 
   return offset + length, value
@@ -4582,6 +4999,11 @@ tmx_mx_solaorderentry_sail_v1_21.short_exposure_limit.dissect = function(buffer,
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.short_exposure_limit.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Short Exposure Limit: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.short_exposure_limit, range, value, display)
 
   return offset + length, value
@@ -4638,6 +5060,13 @@ tmx_mx_solaorderentry_sail_v1_21.short_position_limit.dissect = function(buffer,
   local length = tmx_mx_solaorderentry_sail_v1_21.short_position_limit.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.short_position_limit, range, value, "Short Position Limit: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4945,6 +5374,13 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_trade_number.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.strategy_trade_number, range, value, "Strategy Trade Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.strategy_trade_number, range, value, "Strategy Trade Number: Not Applicable")
@@ -5058,6 +5494,13 @@ tmx_mx_solaorderentry_sail_v1_21.trade_number.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trade_number, range, value, "Trade Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trade_number, range, value, "Trade Number: Not Applicable")
@@ -5094,6 +5537,11 @@ tmx_mx_solaorderentry_sail_v1_21.trade_price.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = trim_left_spaces(range:string())
   local display = tmx_mx_solaorderentry_sail_v1_21.trade_price.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trade Price: No Value"
+  end
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trade_price, range, value, display)
 
@@ -5197,6 +5645,11 @@ tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.dissect =
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Trading Engine Timestamp Local Hhmmss: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trading_engine_timestamp_local_hhmmss, range, value, display)
 
   return offset + length, value
@@ -5223,6 +5676,11 @@ tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhm
   local range = buffer(offset, length)
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhmmss.display(value, buffer, offset, packet, parent)
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Trading Engine Timestamp Of The Trade Local Hhmmss: No Value"
+  end
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trading_engine_timestamp_of_the_trade_local_hhmmss, range, value, display)
 
@@ -5340,6 +5798,11 @@ tmx_mx_solaorderentry_sail_v1_21.usage_group.dissect = function(buffer, offset, 
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.usage_group.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Usage Group: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.usage_group, range, value, display)
 
   return offset + length, value
@@ -5393,6 +5856,11 @@ tmx_mx_solaorderentry_sail_v1_21.usage_trader.dissect = function(buffer, offset,
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.usage_trader.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when every byte is a space
+  if range:raw() == string.rep("\32", length) then
+    display = "Usage Trader: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.usage_trader, range, value, display)
 
   return offset + length, value
@@ -5443,6 +5911,11 @@ tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.dissect = f
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "User Message Timestamp Local Hhmmss: No Value"
+  end
+
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_message_timestamp_local_hhmmss, range, value, display)
 
   return offset + length, value
@@ -5469,6 +5942,13 @@ tmx_mx_solaorderentry_sail_v1_21.user_sequence_id.dissect = function(buffer, off
   local length = tmx_mx_solaorderentry_sail_v1_21.user_sequence_id.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_sequence_id, range, value, "User Sequence Id: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -5500,6 +5980,13 @@ tmx_mx_solaorderentry_sail_v1_21.user_sequence_id_first_user_sequence_id_for_nex
   local length = tmx_mx_solaorderentry_sail_v1_21.user_sequence_id_first_user_sequence_id_for_nextcurrent_heartbeat_period.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_sequence_id_first_user_sequence_id_for_nextcurrent_heartbeat_period, range, value, "User Sequence Id First User Sequence Id For Nextcurrent Heartbeat Period: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -5536,6 +6023,11 @@ tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.dissect = function(
   local range = buffer(offset, length)
   local value = range:string()
   local display = tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.display(value, buffer, offset, packet, parent)
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "User Timestamp Local Hhmmss: No Value"
+  end
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_timestamp_local_hhmmss, range, value, display)
 

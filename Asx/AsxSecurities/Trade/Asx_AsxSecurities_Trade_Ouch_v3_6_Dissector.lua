@@ -289,6 +289,13 @@ asx_asxsecurities_trade_ouch_v3_6.accepted_sequence_number.dissect = function(bu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -595,6 +602,11 @@ asx_asxsecurities_trade_ouch_v3_6.execution_venue.size = 4
 
 -- Display: Execution Venue
 asx_asxsecurities_trade_ouch_v3_6.execution_venue.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Execution Venue: No Value"
+  end
+
   return "Execution Venue: "..value
 end
 
@@ -604,6 +616,11 @@ asx_asxsecurities_trade_ouch_v3_6.execution_venue.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = asx_asxsecurities_trade_ouch_v3_6.execution_venue.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Execution Venue: No Value"
+  end
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.execution_venue, range, value, display)
 
@@ -1148,6 +1165,13 @@ asx_asxsecurities_trade_ouch_v3_6.requested_sequence_number.dissect = function(b
   local length = asx_asxsecurities_trade_ouch_v3_6.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

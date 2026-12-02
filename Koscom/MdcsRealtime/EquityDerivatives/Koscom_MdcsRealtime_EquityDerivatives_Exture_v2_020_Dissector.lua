@@ -493,6 +493,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.a_designated_number_for_an_i
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.a_designated_number_for_an_issue, range, value, "A Designated Number For An Issue: Not Applicable")
@@ -699,6 +706,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.accumulated_trading_quantity
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.accumulated_trading_quantity, range, value, "Accumulated Trading Quantity: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.accumulated_trading_quantity, range, value, "Accumulated Trading Quantity: Not Applicable")
@@ -774,6 +788,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.accumulated_trading_volume.d
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.accumulated_trading_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -897,6 +918,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.an_obligatory_time_interval_
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.an_obligatory_time_interval_to_place_an_order.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.an_obligatory_time_interval_to_place_an_order, range, value, "An Obligatory Time Interval To Place An Order: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1702,6 +1730,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.best_favorable_order_permiss
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.best_favorable_order_permission_type_code, range, value, "Best Favorable Order Permission Type Code: Not Applicable")
@@ -2047,6 +2082,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.buying_volume_block_trading_
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.buying_volume_block_trading_in_off_hours_session, range, value, "Buying Volume Block Trading In Off Hours Session: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.buying_volume_block_trading_in_off_hours_session, range, value, "Buying Volume Block Trading In Off Hours Session: Not Applicable")
@@ -2078,6 +2120,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.buying_volume_open_single_pr
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.buying_volume_open_single_price_session, range, value, "Buying Volume Open Single Price Session: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.buying_volume_open_single_price_session, range, value, "Buying Volume Open Single Price Session: Not Applicable")
@@ -2108,6 +2157,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.buying_volume_regular_sessio
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.buying_volume_regular_session.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.buying_volume_regular_session, range, value, "Buying Volume Regular Session: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -2799,6 +2855,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.conditioned_order_permission
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.conditioned_order_permission_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.conditioned_order_permission_type_code, range, value, "Conditioned Order Permission Type Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4038,6 +4101,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.first_best_order_permission_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.first_best_order_permission_type_code, range, value, "First Best Order Permission Type Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.first_best_order_permission_type_code, range, value, "First Best Order Permission Type Code: Not Applicable")
@@ -4242,6 +4312,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.index_accumulated_trading_va
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.index_accumulated_trading_value.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.index_accumulated_trading_value, range, value, "Index Accumulated Trading Value: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -4541,6 +4618,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.index_market_capitalization.
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
@@ -4594,6 +4678,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.index_number_of_securities.d
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.index_number_of_securities.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.index_number_of_securities, range, value, "Index Number Of Securities: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -4937,6 +5028,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.issued_amount.dissect = func
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.issued_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.issued_amount, range, value, "Issued Amount: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -5442,6 +5540,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.limit_order_permission_type_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.limit_order_permission_type_code, range, value, "Limit Order Permission Type Code: Not Applicable")
@@ -5586,6 +5691,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.lot_size_after_hours_trading
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.lot_size_after_hours_trading.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.lot_size_after_hours_trading, range, value, "Lot Size After Hours Trading: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6127,6 +6239,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.market_price_order_permissio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.market_price_order_permission_type_code, range, value, "Market Price Order Permission Type Code: Not Applicable")
@@ -6332,6 +6451,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.maximum_volume_of_multiple_o
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.maximum_volume_of_multiple_order, range, value, "Maximum Volume Of Multiple Order: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.maximum_volume_of_multiple_order, range, value, "Maximum Volume Of Multiple Order: Not Applicable")
@@ -6369,6 +6495,11 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.message_sequence_number.diss
   local value = trim_right_spaces(range:string(koscom_mdcsrealtime_equityderivatives_exture_v2_020.text_encoding))
   local display = koscom_mdcsrealtime_equityderivatives_exture_v2_020.message_sequence_number.display(value, buffer, offset, packet, parent)
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    display = "Message Sequence Number: No Value"
+  end
+
   parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.message_sequence_number, range, value, display)
 
   return offset + length, value
@@ -6390,6 +6521,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.mid_price_order_permission_t
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.mid_price_order_permission_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.mid_price_order_permission_type_code, range, value, "Mid Price Order Permission Type Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -6512,6 +6650,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.minimum_order_volume.dissect
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.minimum_order_volume, range, value, "Minimum Order Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.minimum_order_volume, range, value, "Minimum Order Volume: Not Applicable")
@@ -6542,6 +6687,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.monthly_cycle_of_coupon_paym
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.monthly_cycle_of_coupon_payment.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.monthly_cycle_of_coupon_payment, range, value, "Monthly Cycle Of Coupon Payment: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -6666,6 +6818,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.number_of_amortization.disse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.number_of_amortization, range, value, "Number Of Amortization: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.number_of_amortization, range, value, "Number Of Amortization: Not Applicable")
@@ -6696,6 +6855,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.number_of_listed_shares.diss
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.number_of_listed_shares.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.number_of_listed_shares, range, value, "Number Of Listed Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -6728,6 +6894,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.number_of_months_for_grace.d
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.number_of_months_for_grace, range, value, "Number Of Months For Grace: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.number_of_months_for_grace, range, value, "Number Of Months For Grace: Not Applicable")
@@ -6758,6 +6931,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.number_of_repo_trade_periods
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.number_of_repo_trade_periods.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.number_of_repo_trade_periods, range, value, "Number Of Repo Trade Periods: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7457,6 +7637,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_1.dissect 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_1, range, value, "Repo Trade Period 1: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_1, range, value, "Repo Trade Period 1: Not Applicable")
@@ -7487,6 +7674,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_10.dissect
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_10.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_10, range, value, "Repo Trade Period 10: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7519,6 +7713,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_2.dissect 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_2, range, value, "Repo Trade Period 2: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_2, range, value, "Repo Trade Period 2: Not Applicable")
@@ -7549,6 +7750,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_3.dissect 
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_3.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_3, range, value, "Repo Trade Period 3: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7581,6 +7789,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_4.dissect 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_4, range, value, "Repo Trade Period 4: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_4, range, value, "Repo Trade Period 4: Not Applicable")
@@ -7611,6 +7826,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_5.dissect 
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_5.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_5, range, value, "Repo Trade Period 5: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7643,6 +7865,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_6.dissect 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_6, range, value, "Repo Trade Period 6: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_6, range, value, "Repo Trade Period 6: Not Applicable")
@@ -7673,6 +7902,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_7.dissect 
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_7.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_7, range, value, "Repo Trade Period 7: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -7705,6 +7941,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_8.dissect 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_8, range, value, "Repo Trade Period 8: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_8, range, value, "Repo Trade Period 8: Not Applicable")
@@ -7735,6 +7978,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_9.dissect 
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.repo_trade_period_9.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.repo_trade_period_9, range, value, "Repo Trade Period 9: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -8117,6 +8367,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.spread_multiple_for_market_h
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.spread_multiple_for_market_holidays, range, value, "Spread Multiple For Market Holidays: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.spread_multiple_for_market_holidays, range, value, "Spread Multiple For Market Holidays: Not Applicable")
@@ -8147,6 +8404,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.stop_limit_price_order_permi
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.stop_limit_price_order_permission_type_code.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.stop_limit_price_order_permission_type_code, range, value, "Stop Limit Price Order Permission Type Code: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -8563,6 +8827,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.total_number_of_instruments_
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.total_number_of_instruments_of_the_contract.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.total_number_of_instruments_of_the_contract, range, value, "Total Number Of Instruments Of The Contract: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -9001,6 +9272,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.unit_of_volume_in_main_board
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.unit_of_volume_in_main_board, range, value, "Unit Of Volume In Main Board: Not Applicable")
@@ -9339,6 +9617,13 @@ koscom_mdcsrealtime_equityderivatives_exture_v2_020.yesterdays_accumulated_tradi
   local length = koscom_mdcsrealtime_equityderivatives_exture_v2_020.yesterdays_accumulated_trading_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_koscom_mdcsrealtime_equityderivatives_exture_v2_020.fields.yesterdays_accumulated_trading_amount, range, value, "Yesterdays Accumulated Trading Amount: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

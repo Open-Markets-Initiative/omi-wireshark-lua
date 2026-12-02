@@ -319,6 +319,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.client_order_id.dissect 
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Order Id: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.client_order_id, range, value, display)
 
   return offset + length, value
@@ -357,6 +362,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.common_symbol.dissect = 
   end
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.common_symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Common Symbol: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.common_symbol, range, value, display)
 
@@ -397,6 +407,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.comp_id.dissect = functi
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.comp_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Comp Id: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.comp_id, range, value, display)
 
   return offset + length, value
@@ -435,6 +450,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.counterparty.dissect = f
   end
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.counterparty.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Counterparty: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.counterparty, range, value, display)
 
@@ -586,6 +606,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_id.dissect = f
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Id: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_id, range, value, display)
 
   return offset + length, value
@@ -624,6 +649,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_ref_id.
   end
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.execution_report_ref_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Report Ref Id: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.execution_report_ref_id, range, value, display)
 
@@ -741,6 +771,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_reason.dissect = 
   end
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.logout_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Logout Reason: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.logout_reason, range, value, display)
 
@@ -1022,6 +1057,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.new_password.dissect = f
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.new_password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "New Password: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.new_password, range, value, display)
 
   return offset + length, value
@@ -1060,6 +1100,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_id.dissect = funct
   end
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Id: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.order_id, range, value, display)
 
@@ -1185,6 +1230,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password.dissect = funct
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.password, range, value, display)
 
   return offset + length, value
@@ -1223,6 +1273,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password_expiry_day_coun
   end
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.password_expiry_day_count.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password Expiry Day Count: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.password_expiry_day_count, range, value, display)
 
@@ -1294,6 +1349,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.public_order_id.dissect 
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.public_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Public Order Id: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.public_order_id, range, value, display)
 
   return offset + length, value
@@ -1355,6 +1415,11 @@ lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_reason.dissect = 
   end
 
   local display = lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.reject_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reject Reason: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_nativetradinggatewayrecovery_ntgi_v6_1_2.fields.reject_reason, range, value, display)
 

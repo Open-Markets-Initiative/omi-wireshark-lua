@@ -557,6 +557,11 @@ biva_bivaequities_totalview_itch_v1_12.group.size = 8
 
 -- Display: Group
 biva_bivaequities_totalview_itch_v1_12.group.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Group: No Value"
+  end
+
   return "Group: "..value
 end
 
@@ -566,6 +571,11 @@ biva_bivaequities_totalview_itch_v1_12.group.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_totalview_itch_v1_12.group.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Group: No Value"
+  end
 
   parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.group, range, value, display)
 
@@ -892,8 +902,21 @@ end
 biva_bivaequities_totalview_itch_v1_12.order_verb.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_totalview_itch_v1_12.order_verb.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = biva_bivaequities_totalview_itch_v1_12.order_verb.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Order Verb: No Value"
+  end
 
   parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.order_verb, range, value, display)
 
@@ -1288,6 +1311,11 @@ biva_bivaequities_totalview_itch_v1_12.quotation_basis.size = 3
 
 -- Display: Quotation Basis
 biva_bivaequities_totalview_itch_v1_12.quotation_basis.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Quotation Basis: No Value"
+  end
+
   return "Quotation Basis: "..value
 end
 
@@ -1297,6 +1325,11 @@ biva_bivaequities_totalview_itch_v1_12.quotation_basis.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = biva_bivaequities_totalview_itch_v1_12.quotation_basis.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Quotation Basis: No Value"
+  end
 
   parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.quotation_basis, range, value, display)
 
@@ -1699,6 +1732,11 @@ biva_bivaequities_totalview_itch_v1_12.turnover_ratio.size = 1
 
 -- Display: Turnover Ratio
 biva_bivaequities_totalview_itch_v1_12.turnover_ratio.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Turnover Ratio: No Value"
+  end
+
   return "Turnover Ratio: "..value
 end
 
@@ -1706,8 +1744,21 @@ end
 biva_bivaequities_totalview_itch_v1_12.turnover_ratio.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_totalview_itch_v1_12.turnover_ratio.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = biva_bivaequities_totalview_itch_v1_12.turnover_ratio.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Turnover Ratio: No Value"
+  end
 
   parent:add(omi_biva_bivaequities_totalview_itch_v1_12.fields.turnover_ratio, range, value, display)
 

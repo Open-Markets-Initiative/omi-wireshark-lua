@@ -275,6 +275,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_long.dis
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, "Auction Only Price Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, "Auction Only Price Long: Not Applicable")
@@ -312,6 +319,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_short.di
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_short, range, value, "Auction Only Price Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -377,6 +391,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.buy_shares.dissect = functi
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, "Buy Shares: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, "Buy Shares: Not Applicable")
@@ -407,6 +428,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.canceled_shares.dissect = f
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.canceled_shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.canceled_shares, range, value, "Canceled Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -441,8 +469,21 @@ end
 cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.customer_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.customer_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.customer_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Customer Indicator: No Value"
+  end
 
   parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.customer_indicator, range, value, display)
 
@@ -488,6 +529,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.executed_shares.dissect = f
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.executed_shares.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.executed_shares, range, value, "Executed Shares: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -580,6 +628,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_long.disse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, "Indicative Price Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, "Indicative Price Long: Not Applicable")
@@ -617,6 +672,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_short.diss
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_short, range, value, "Indicative Price Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -699,6 +761,11 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.participant_id.size = 4
 
 -- Display: Participant Id
 cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.participant_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id: No Value"
+  end
+
   return "Participant Id: "..value
 end
 
@@ -708,6 +775,11 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.participant_id.dissect = fu
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.participant_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id: No Value"
+  end
 
   parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.participant_id, range, value, display)
 
@@ -760,6 +832,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.price_long.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, "Price Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, "Price Long: Not Applicable")
@@ -797,6 +876,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.price_short.dissect = funct
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.price_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_short, range, value, "Price Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -836,6 +922,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_long.dissec
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, "Reference Price Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, "Reference Price Long: Not Applicable")
@@ -874,6 +967,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_short.disse
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, "Reference Price Short: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, "Reference Price Short: Not Applicable")
@@ -910,6 +1010,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.reg_sho_action.dissect = fu
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.reg_sho_action.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reg_sho_action, range, value, "Reg Sho Action: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1110,6 +1217,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.sell_shares.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, "Sell Shares: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, "Sell Shares: Not Applicable")
@@ -1229,6 +1343,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.shares_long.dissect = funct
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, "Shares Long: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, "Shares Long: Not Applicable")
@@ -1259,6 +1380,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.shares_short.dissect = func
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.shares_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short, range, value, "Shares Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1452,6 +1580,13 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.timestamp.dissect = functio
   local length = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.timestamp, range, value, "Timestamp: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

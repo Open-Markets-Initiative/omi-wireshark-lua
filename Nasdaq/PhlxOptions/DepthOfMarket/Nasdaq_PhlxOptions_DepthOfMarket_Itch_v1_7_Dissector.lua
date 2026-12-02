@@ -349,6 +349,13 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_sequence_number.dissect = fu
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -1751,6 +1758,13 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_sequence_number.dissect = f
   local length = nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

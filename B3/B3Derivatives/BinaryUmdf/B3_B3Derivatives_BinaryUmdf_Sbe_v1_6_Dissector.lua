@@ -692,6 +692,11 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.country_of_issue.dissect = function(buffer,
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.country_of_issue.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Country Of Issue: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.country_of_issue, range, value, display)
 
   return offset + length, value
@@ -1267,6 +1272,11 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.isin_number.dissect = function(buffer, offs
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.isin_number.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Isin Number: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.isin_number, range, value, display)
 
   return offset + length, value
@@ -1332,6 +1342,11 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.language_code.dissect = function(buffer, of
   end
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.language_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Language Code: No Value"
+  end
 
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.language_code, range, value, display)
 
@@ -3823,6 +3838,11 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.security_strategy_type.dissect = function(b
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.security_strategy_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Strategy Type: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.security_strategy_type, range, value, display)
 
   return offset + length, value
@@ -4174,6 +4194,11 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.settl_currency.dissect = function(buffer, o
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.settl_currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Settl Currency: No Value"
+  end
+
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.settl_currency, range, value, display)
 
   return offset + length, value
@@ -4304,6 +4329,11 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.strike_currency.dissect = function(buffer, 
   end
 
   local display = b3_b3derivatives_binaryumdf_sbe_v1_6.strike_currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Strike Currency: No Value"
+  end
 
   parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.strike_currency, range, value, display)
 

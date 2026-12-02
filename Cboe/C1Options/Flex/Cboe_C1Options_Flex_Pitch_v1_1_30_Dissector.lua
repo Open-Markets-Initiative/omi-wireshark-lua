@@ -470,8 +470,21 @@ end
 cboe_c1options_flex_pitch_v1_1_30.customer_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.customer_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = cboe_c1options_flex_pitch_v1_1_30.customer_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Customer Indicator: No Value"
+  end
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.customer_indicator, range, value, display)
 
@@ -1803,6 +1816,11 @@ cboe_c1options_flex_pitch_v1_1_30.underlying.size = 8
 
 -- Display: Underlying
 cboe_c1options_flex_pitch_v1_1_30.underlying.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying: No Value"
+  end
+
   return "Underlying: "..value
 end
 
@@ -1812,6 +1830,11 @@ cboe_c1options_flex_pitch_v1_1_30.underlying.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_c1options_flex_pitch_v1_1_30.underlying.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Underlying: No Value"
+  end
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.underlying, range, value, display)
 

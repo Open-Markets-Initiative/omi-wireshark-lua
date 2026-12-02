@@ -925,6 +925,11 @@ lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_label_2.size = 6
 
 -- Display: Prompt Date Label 2
 lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_label_2.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Prompt Date Label 2: No Value"
+  end
+
   return "Prompt Date Label 2: "..value
 end
 
@@ -934,6 +939,11 @@ lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_label_2.dissect = func
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_referenceprices_lmesource_v4_18.prompt_date_label_2.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Prompt Date Label 2: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_referenceprices_lmesource_v4_18.fields.prompt_date_label_2, range, value, display)
 

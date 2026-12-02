@@ -372,6 +372,11 @@ nyse_nysebonds_trades_abp_v1_07_a.cusip_isin.dissect = function(buffer, offset, 
 
   local display = nyse_nysebonds_trades_abp_v1_07_a.cusip_isin.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cusip Isin: No Value"
+  end
+
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.cusip_isin, range, value, display)
 
   return offset + length, value

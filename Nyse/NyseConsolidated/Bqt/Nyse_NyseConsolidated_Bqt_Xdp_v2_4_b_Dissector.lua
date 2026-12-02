@@ -1896,7 +1896,7 @@ nyse_nyseconsolidated_bqt_xdp_v2_4_b.quote_condition.size = 1
 nyse_nyseconsolidated_bqt_xdp_v2_4_b.quote_condition.display = function(value)
   -- Check if field has value
   if value == nil or value == 0 then
-    return "Quote Condition: No Value"
+    return "Quote Condition: Empty Quote"
   end
 
   if value == "C" then
@@ -1910,6 +1910,9 @@ nyse_nyseconsolidated_bqt_xdp_v2_4_b.quote_condition.display = function(value)
   end
   if value == "W" then
     return "Quote Condition: Slow On The Bid And Ask Due To Set Slow List (W)"
+  end
+  if value == 0 then
+    return "Quote Condition: Empty Quote"
   end
 
   return "Quote Condition: Unknown("..value..")"
@@ -1929,6 +1932,11 @@ nyse_nyseconsolidated_bqt_xdp_v2_4_b.quote_condition.dissect = function(buffer, 
   end
 
   local display = nyse_nyseconsolidated_bqt_xdp_v2_4_b.quote_condition.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Condition: Empty Quote"
+  end
 
   parent:add(omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.quote_condition, range, value, display)
 
@@ -2345,6 +2353,11 @@ nyse_nyseconsolidated_bqt_xdp_v2_4_b.session_state.dissect = function(buffer, of
   end
 
   local display = nyse_nyseconsolidated_bqt_xdp_v2_4_b.session_state.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session State: No Value"
+  end
 
   parent:add(omi_nyse_nyseconsolidated_bqt_xdp_v2_4_b.fields.session_state, range, value, display)
 

@@ -671,6 +671,11 @@ nse_nsefo_broadcast_nnfbcast_v9_50.alpha_char.size = 2
 
 -- Display: Alpha Char
 nse_nsefo_broadcast_nnfbcast_v9_50.alpha_char.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Alpha Char: No Value"
+  end
+
   return "Alpha Char: "..value
 end
 
@@ -680,6 +685,11 @@ nse_nsefo_broadcast_nnfbcast_v9_50.alpha_char.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_50.alpha_char.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Alpha Char: No Value"
+  end
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_50.fields.alpha_char, range, value, display)
 
@@ -1259,6 +1269,11 @@ nse_nsefo_broadcast_nnfbcast_v9_50.broker_number.size = 5
 
 -- Display: Broker Number
 nse_nsefo_broadcast_nnfbcast_v9_50.broker_number.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Broker Number: No Value"
+  end
+
   return "Broker Number: "..value
 end
 
@@ -1268,6 +1283,11 @@ nse_nsefo_broadcast_nnfbcast_v9_50.broker_number.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsefo_broadcast_nnfbcast_v9_50.broker_number.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Broker Number: No Value"
+  end
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_50.fields.broker_number, range, value, display)
 
@@ -1847,8 +1867,21 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_50.delete_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_50.delete_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsefo_broadcast_nnfbcast_v9_50.delete_flag.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Delete Flag: No Value"
+  end
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_50.fields.delete_flag, range, value, display)
 

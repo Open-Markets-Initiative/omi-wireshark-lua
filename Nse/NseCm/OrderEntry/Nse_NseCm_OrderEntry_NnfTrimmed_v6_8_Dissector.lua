@@ -384,6 +384,11 @@ nse_nsecm_orderentry_nnftrimmed_v6_8.broker_id.size = 5
 
 -- Display: Broker Id
 nse_nsecm_orderentry_nnftrimmed_v6_8.broker_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Broker Id: No Value"
+  end
+
   return "Broker Id: "..value
 end
 
@@ -393,6 +398,11 @@ nse_nsecm_orderentry_nnftrimmed_v6_8.broker_id.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecm_orderentry_nnftrimmed_v6_8.broker_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Broker Id: No Value"
+  end
 
   parent:add(omi_nse_nsecm_orderentry_nnftrimmed_v6_8.fields.broker_id, range, value, display)
 
@@ -1182,6 +1192,11 @@ nse_nsecm_orderentry_nnftrimmed_v6_8.suspended.size = 1
 
 -- Display: Suspended
 nse_nsecm_orderentry_nnftrimmed_v6_8.suspended.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Suspended: No Value"
+  end
+
   return "Suspended: "..value
 end
 
@@ -1189,8 +1204,21 @@ end
 nse_nsecm_orderentry_nnftrimmed_v6_8.suspended.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_orderentry_nnftrimmed_v6_8.suspended.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsecm_orderentry_nnftrimmed_v6_8.suspended.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Suspended: No Value"
+  end
 
   parent:add(omi_nse_nsecm_orderentry_nnftrimmed_v6_8.fields.suspended, range, value, display)
 

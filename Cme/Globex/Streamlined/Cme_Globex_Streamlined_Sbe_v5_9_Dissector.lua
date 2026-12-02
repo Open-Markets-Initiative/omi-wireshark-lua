@@ -5148,6 +5148,11 @@ cme_globex_streamlined_sbe_v5_9.user_defined_instrument.dissect = function(buffe
 
   local display = cme_globex_streamlined_sbe_v5_9.user_defined_instrument.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "User Defined Instrument: No Value"
+  end
+
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.user_defined_instrument, range, value, display)
 
   return offset + length, value

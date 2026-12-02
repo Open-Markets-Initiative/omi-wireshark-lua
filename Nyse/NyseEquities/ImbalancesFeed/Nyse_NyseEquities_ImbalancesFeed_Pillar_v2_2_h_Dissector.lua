@@ -1778,6 +1778,11 @@ nyse_nyseequities_imbalancesfeed_pillar_v2_2_h.session_state.dissect = function(
 
   local display = nyse_nyseequities_imbalancesfeed_pillar_v2_2_h.session_state.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session State: No Value"
+  end
+
   parent:add(omi_nyse_nyseequities_imbalancesfeed_pillar_v2_2_h.fields.session_state, range, value, display)
 
   return offset + length, value

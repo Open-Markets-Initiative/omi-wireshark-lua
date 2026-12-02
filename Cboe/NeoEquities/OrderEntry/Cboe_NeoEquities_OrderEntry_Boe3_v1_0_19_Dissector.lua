@@ -284,6 +284,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.account.dissect = function(buffer, offs
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.account, range, value, display)
 
   return offset + length, value
@@ -326,6 +331,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.anonymous.dissect = function(buffer, of
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.anonymous.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Anonymous: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.anonymous, range, value, display)
 
@@ -372,6 +382,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.base_liquidity_indicator.dissect = func
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.base_liquidity_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Base Liquidity Indicator: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.base_liquidity_indicator, range, value, display)
 
@@ -458,6 +473,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.broker_lei.dissect = function(buffer, o
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.broker_lei.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Broker Lei: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.broker_lei, range, value, display)
 
   return offset + length, value
@@ -496,6 +516,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_account.dissect = function(buffer, 
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Account: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_account, range, value, display)
 
@@ -536,6 +561,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_broker_lei.dissect = function(buffe
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_broker_lei.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Broker Lei: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_broker_lei, range, value, display)
 
   return offset + length, value
@@ -574,6 +604,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_customer_lei.dissect = function(buf
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_customer_lei.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Customer Lei: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_customer_lei, range, value, display)
 
@@ -637,6 +672,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_algorithm_id.dissect = function
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_algorithm_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Lei Algorithm Id: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_lei_algorithm_id, range, value, display)
 
   return offset + length, value
@@ -675,6 +715,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_customer_account.dissect = func
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_customer_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Lei Customer Account: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_lei_customer_account, range, value, display)
 
@@ -748,6 +793,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_routing_arrangemeant_indicator.
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_routing_arrangemeant_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Lei Routing Arrangemeant Indicator: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_lei_routing_arrangemeant_indicator, range, value, display)
 
   return offset + length, value
@@ -790,6 +840,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_routing_arrangement_indicator.d
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_lei_routing_arrangement_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Lei Routing Arrangement Indicator: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_lei_routing_arrangement_indicator, range, value, display)
 
@@ -852,6 +907,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_umir_account_type.dissect = functio
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_umir_account_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Umir Account Type: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_umir_account_type, range, value, display)
 
   return offset + length, value
@@ -895,6 +955,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.buy_umir_regulation_id.dissect = functi
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.buy_umir_regulation_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Buy Umir Regulation Id: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.buy_umir_regulation_id, range, value, display)
 
   return offset + length, value
@@ -937,6 +1002,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.bypass.dissect = function(buffer, offse
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.bypass.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Bypass: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.bypass, range, value, display)
 
@@ -983,6 +1053,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cancel_orig_on_reject.dissect = functio
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.cancel_orig_on_reject.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Orig On Reject: Apply Port Default"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.cancel_orig_on_reject, range, value, display)
 
@@ -1072,6 +1147,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cancel_reason.dissect = function(buffer
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.cancel_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Reason: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.cancel_reason, range, value, display)
 
   return offset + length, value
@@ -1160,6 +1240,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cancel_reject_reason.dissect = function
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cancel Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.cancel_reject_reason, range, value, display)
 
   return offset + length, value
@@ -1198,6 +1283,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cl_ord_id.dissect = function(buffer, of
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.cl_ord_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cl Ord Id: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.cl_ord_id, range, value, display)
 
@@ -1336,6 +1426,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cross_cl_ord_id.dissect = function(buff
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.cross_cl_ord_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Cl Ord Id: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.cross_cl_ord_id, range, value, display)
 
   return offset + length, value
@@ -1378,6 +1473,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cross_side.dissect = function(buffer, o
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.cross_side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Side: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.cross_side, range, value, display)
 
@@ -1436,6 +1536,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.cross_type.dissect = function(buffer, o
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.cross_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Cross Type: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.cross_type, range, value, display)
 
@@ -1499,6 +1604,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.customer_lei.dissect = function(buffer,
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.customer_lei.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Customer Lei: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.customer_lei, range, value, display)
 
   return offset + length, value
@@ -1541,6 +1651,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.display_indicator.dissect = function(bu
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.display_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Display Indicator: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.display_indicator, range, value, display)
 
@@ -1593,6 +1708,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.ex_destination.dissect = function(buffe
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.ex_destination.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ex Destination: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.ex_destination, range, value, display)
 
@@ -1710,6 +1830,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.exec_inst.dissect = function(buffer, of
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.exec_inst.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Exec Inst: No ExecInst"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.exec_inst, range, value, display)
 
   return offset + length, value
@@ -1821,6 +1946,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.fee_code.dissect = function(buffer, off
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.fee_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fee Code: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.fee_code, range, value, display)
 
   return offset + length, value
@@ -1928,6 +2058,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.handling_inst.dissect = function(buffer
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.handling_inst.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Handling Inst: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.handling_inst, range, value, display)
 
   return offset + length, value
@@ -1970,6 +2105,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.is_self_trade.dissect = function(buffer
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.is_self_trade.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Is Self Trade: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.is_self_trade, range, value, display)
 
@@ -2108,6 +2248,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.lei_algorithm_id.dissect = function(buf
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.lei_algorithm_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Lei Algorithm Id: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.lei_algorithm_id, range, value, display)
 
   return offset + length, value
@@ -2146,6 +2291,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.lei_customer_account.dissect = function
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.lei_customer_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Lei Customer Account: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.lei_customer_account, range, value, display)
 
@@ -2218,6 +2368,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.lei_routing_arrangement_indicator.disse
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.lei_routing_arrangement_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Lei Routing Arrangement Indicator: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.lei_routing_arrangement_indicator, range, value, display)
 
@@ -2292,6 +2447,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.login_response_text.dissect = function(
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.login_response_text.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Response Text: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.login_response_text, range, value, display)
 
   return offset + length, value
@@ -2359,6 +2519,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.logout_reason_text.dissect = function(b
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.logout_reason_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Logout Reason Text: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.logout_reason_text, range, value, display)
 
@@ -2434,6 +2599,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.matching_state_participation.dissect = 
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.matching_state_participation.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Matching State Participation: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.matching_state_participation, range, value, display)
 
@@ -2592,6 +2762,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.modify_reject_reason.dissect = function
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.modify_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Modify Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.modify_reject_reason, range, value, display)
 
   return offset + length, value
@@ -2634,6 +2809,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.ncib.dissect = function(buffer, offset,
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.ncib.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ncib: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.ncib, range, value, display)
 
@@ -2687,6 +2867,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.no_trade_feat.dissect = function(buffer
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.no_trade_feat.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "No Trade Feat: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.no_trade_feat, range, value, display)
 
   return offset + length, value
@@ -2725,6 +2910,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.no_trade_key.dissect = function(buffer,
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.no_trade_key.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "No Trade Key: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.no_trade_key, range, value, display)
 
@@ -2768,6 +2958,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.non_resident.dissect = function(buffer,
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.non_resident.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Non Resident: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.non_resident, range, value, display)
 
@@ -2843,6 +3038,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.ord_type.dissect = function(buffer, off
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.ord_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Ord Type: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.ord_type, range, value, display)
 
@@ -2978,6 +3178,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.order_reject_reason.dissect = function(
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.order_reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Reject Reason: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.order_reject_reason, range, value, display)
 
   return offset + length, value
@@ -3017,6 +3222,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.orig_cl_ord_id.dissect = function(buffe
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Orig Cl Ord Id: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.orig_cl_ord_id, range, value, display)
 
   return offset + length, value
@@ -3055,6 +3265,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.password.dissect = function(buffer, off
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.password, range, value, display)
 
@@ -3157,6 +3372,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.principal_trade.dissect = function(buff
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.principal_trade.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Principal Trade: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.principal_trade, range, value, display)
 
   return offset + length, value
@@ -3199,6 +3419,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.program_trade.dissect = function(buffer
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.program_trade.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Program Trade: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.program_trade, range, value, display)
 
@@ -3324,6 +3549,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.restatement_reason.dissect = function(b
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.restatement_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Restatement Reason: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.restatement_reason, range, value, display)
 
   return offset + length, value
@@ -3366,6 +3596,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.routing_inst.dissect = function(buffer,
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.routing_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Routing Inst: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.routing_inst, range, value, display)
 
@@ -3429,6 +3664,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_account.dissect = function(buffer,
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.sell_account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Account: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.sell_account, range, value, display)
 
   return offset + length, value
@@ -3468,6 +3708,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_broker_lei.dissect = function(buff
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.sell_broker_lei.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Broker Lei: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.sell_broker_lei, range, value, display)
 
   return offset + length, value
@@ -3506,6 +3751,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_customer_lei.dissect = function(bu
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.sell_customer_lei.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Customer Lei: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.sell_customer_lei, range, value, display)
 
@@ -3569,6 +3819,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_algorithm_id.dissect = functio
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_algorithm_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Lei Algorithm Id: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.sell_lei_algorithm_id, range, value, display)
 
   return offset + length, value
@@ -3607,6 +3862,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_customer_account.dissect = fun
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_customer_account.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Lei Customer Account: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.sell_lei_customer_account, range, value, display)
 
@@ -3680,6 +3940,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_routing_arrangement_indicator.
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.sell_lei_routing_arrangement_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Lei Routing Arrangement Indicator: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.sell_lei_routing_arrangement_indicator, range, value, display)
 
   return offset + length, value
@@ -3741,6 +4006,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_umir_account_type.dissect = functi
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.sell_umir_account_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Umir Account Type: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.sell_umir_account_type, range, value, display)
 
   return offset + length, value
@@ -3783,6 +4053,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.sell_umir_regulation_id.dissect = funct
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.sell_umir_regulation_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sell Umir Regulation Id: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.sell_umir_regulation_id, range, value, display)
 
@@ -3846,6 +4121,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.session_id.dissect = function(buffer, o
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.session_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session Id: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.session_id, range, value, display)
 
   return offset + length, value
@@ -3884,6 +4164,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.session_sub_id.dissect = function(buffe
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.session_sub_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session Sub Id: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.session_sub_id, range, value, display)
 
@@ -3966,6 +4251,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.short_marking_exempt.dissect = function
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.short_marking_exempt.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Short Marking Exempt: Not Short Marking Exempt"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.short_marking_exempt, range, value, display)
 
   return offset + length, value
@@ -4011,6 +4301,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.side.dissect = function(buffer, offset,
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.side, range, value, display)
 
@@ -4103,6 +4398,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.symbol.dissect = function(buffer, offse
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.symbol.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.symbol, range, value, display)
 
   return offset + length, value
@@ -4142,6 +4442,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.symbol_short.dissect = function(buffer,
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.symbol_short.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol Short: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.symbol_short, range, value, display)
 
   return offset + length, value
@@ -4180,6 +4485,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.text.dissect = function(buffer, offset,
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.text, range, value, display)
 
@@ -4241,6 +4551,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.time_in_force.dissect = function(buffer
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.time_in_force.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Time In Force: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.time_in_force, range, value, display)
 
@@ -4375,6 +4690,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.umir_account_type.dissect = function(bu
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.umir_account_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Umir Account Type: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.umir_account_type, range, value, display)
 
   return offset + length, value
@@ -4418,6 +4738,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.umir_regulation_id.dissect = function(b
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.umir_regulation_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Umir Regulation Id: No Value"
+  end
+
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.umir_regulation_id, range, value, display)
 
   return offset + length, value
@@ -4456,6 +4781,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.umir_user_id.dissect = function(buffer,
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.umir_user_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Umir User Id: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.umir_user_id, range, value, display)
 
@@ -4522,6 +4852,11 @@ cboe_neoequities_orderentry_boe3_v1_0_19.wash_trade.dissect = function(buffer, o
   end
 
   local display = cboe_neoequities_orderentry_boe3_v1_0_19.wash_trade.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Wash Trade: No Value"
+  end
 
   parent:add(omi_cboe_neoequities_orderentry_boe3_v1_0_19.fields.wash_trade, range, value, display)
 
@@ -5647,7 +5982,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.logout_response_message.fields = functi
   -- Logout Reason: 1 Byte Ascii String Enum with 3 values
   index, logout_reason = cboe_neoequities_orderentry_boe3_v1_0_19.logout_reason.dissect(buffer, index, packet, parent)
 
-  -- Logout Reason Text: 60 Byte Ascii String
+  -- Logout Reason Text: 60 Byte Ascii String Nullable
   index, logout_reason_text = cboe_neoequities_orderentry_boe3_v1_0_19.logout_reason_text.dissect(buffer, index, packet, parent)
 
   return index
@@ -5772,7 +6107,7 @@ cboe_neoequities_orderentry_boe3_v1_0_19.login_response_message.fields = functio
   -- Login Response Status: 1 Byte Ascii String Enum with 8 values
   index, login_response_status = cboe_neoequities_orderentry_boe3_v1_0_19.login_response_status.dissect(buffer, index, packet, parent)
 
-  -- Login Response Text: 60 Byte Ascii String
+  -- Login Response Text: 60 Byte Ascii String Nullable
   index, login_response_text = cboe_neoequities_orderentry_boe3_v1_0_19.login_response_text.dissect(buffer, index, packet, parent)
 
   -- Client Sequence: 4 Byte Unsigned Fixed Width Integer
@@ -6930,13 +7265,13 @@ end
 cboe_neoequities_orderentry_boe3_v1_0_19.login_request_message.fields = function(buffer, offset, packet, parent)
   local index = offset
 
-  -- Session Id: 4 Byte Ascii String
+  -- Session Id: 4 Byte Ascii String Nullable
   index, session_id = cboe_neoequities_orderentry_boe3_v1_0_19.session_id.dissect(buffer, index, packet, parent)
 
-  -- Session Sub Id: 4 Byte Ascii String
+  -- Session Sub Id: 4 Byte Ascii String Nullable
   index, session_sub_id = cboe_neoequities_orderentry_boe3_v1_0_19.session_sub_id.dissect(buffer, index, packet, parent)
 
-  -- Password: 10 Byte Ascii String
+  -- Password: 10 Byte Ascii String Nullable
   index, password = cboe_neoequities_orderentry_boe3_v1_0_19.password.dissect(buffer, index, packet, parent)
 
   -- Replay Unspecified Unit: 1 Byte Ascii String Enum with 3 values

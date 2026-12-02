@@ -1126,6 +1126,11 @@ memx_memxequities_memo_sbe_v1_6.locate_reqd.dissect = function(buffer, offset, p
 
   local display = memx_memxequities_memo_sbe_v1_6.locate_reqd.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Locate Reqd: No Value"
+  end
+
   parent:add(omi_memx_memxequities_memo_sbe_v1_6.fields.locate_reqd, range, value, display)
 
   return offset + length, value

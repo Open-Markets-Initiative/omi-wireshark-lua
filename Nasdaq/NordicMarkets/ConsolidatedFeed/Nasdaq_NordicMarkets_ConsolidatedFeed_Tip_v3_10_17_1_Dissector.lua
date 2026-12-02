@@ -28324,6 +28324,13 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_17_1.accepted_sequence_number.di
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_17_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_17_1.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
@@ -28501,6 +28508,13 @@ nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_17_1.requested_sequence_number.d
   local length = nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_17_1.requested_sequence_number.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_nasdaq_nordicmarkets_consolidatedfeed_tip_v3_10_17_1.fields.requested_sequence_number, range, value, "Requested Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")

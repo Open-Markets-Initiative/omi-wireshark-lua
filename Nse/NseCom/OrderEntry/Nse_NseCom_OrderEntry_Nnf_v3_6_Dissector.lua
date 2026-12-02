@@ -551,6 +551,11 @@ nse_nsecom_orderentry_nnf_v3_6.account_number.size = 10
 
 -- Display: Account Number
 nse_nsecom_orderentry_nnf_v3_6.account_number.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Account Number: No Value"
+  end
+
   return "Account Number: "..value
 end
 
@@ -560,6 +565,11 @@ nse_nsecom_orderentry_nnf_v3_6.account_number.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.account_number.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Account Number: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.account_number, range, value, display)
 
@@ -574,6 +584,11 @@ nse_nsecom_orderentry_nnf_v3_6.account_number_1.size = 10
 
 -- Display: Account Number 1
 nse_nsecom_orderentry_nnf_v3_6.account_number_1.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Account Number 1: No Value"
+  end
+
   return "Account Number 1: "..value
 end
 
@@ -583,6 +598,11 @@ nse_nsecom_orderentry_nnf_v3_6.account_number_1.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.account_number_1.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Account Number 1: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.account_number_1, range, value, display)
 
@@ -988,6 +1008,11 @@ nse_nsecom_orderentry_nnf_v3_6.broker_id.size = 5
 
 -- Display: Broker Id
 nse_nsecom_orderentry_nnf_v3_6.broker_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Broker Id: No Value"
+  end
+
   return "Broker Id: "..value
 end
 
@@ -997,6 +1022,11 @@ nse_nsecom_orderentry_nnf_v3_6.broker_id.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.broker_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Broker Id: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.broker_id, range, value, display)
 
@@ -1034,6 +1064,11 @@ nse_nsecom_orderentry_nnf_v3_6.broker_name.size = 25
 
 -- Display: Broker Name
 nse_nsecom_orderentry_nnf_v3_6.broker_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Broker Name: No Value"
+  end
+
   return "Broker Name: "..value
 end
 
@@ -1043,6 +1078,11 @@ nse_nsecom_orderentry_nnf_v3_6.broker_name.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.broker_name.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Broker Name: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.broker_name, range, value, display)
 
@@ -1057,6 +1097,11 @@ nse_nsecom_orderentry_nnf_v3_6.broker_status.size = 1
 
 -- Display: Broker Status
 nse_nsecom_orderentry_nnf_v3_6.broker_status.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Broker Status: No Value"
+  end
+
   return "Broker Status: "..value
 end
 
@@ -1064,8 +1109,21 @@ end
 nse_nsecom_orderentry_nnf_v3_6.broker_status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.broker_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsecom_orderentry_nnf_v3_6.broker_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Broker Status: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.broker_status, range, value, display)
 
@@ -1379,6 +1437,11 @@ nse_nsecom_orderentry_nnf_v3_6.clearing_status.size = 1
 
 -- Display: Clearing Status
 nse_nsecom_orderentry_nnf_v3_6.clearing_status.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Clearing Status: No Value"
+  end
+
   return "Clearing Status: "..value
 end
 
@@ -1386,8 +1449,21 @@ end
 nse_nsecom_orderentry_nnf_v3_6.clearing_status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.clearing_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsecom_orderentry_nnf_v3_6.clearing_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Clearing Status: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.clearing_status, range, value, display)
 
@@ -1402,6 +1478,11 @@ nse_nsecom_orderentry_nnf_v3_6.closeout_flag.size = 1
 
 -- Display: Closeout Flag
 nse_nsecom_orderentry_nnf_v3_6.closeout_flag.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Closeout Flag: No Value"
+  end
+
   return "Closeout Flag: "..value
 end
 
@@ -1409,8 +1490,21 @@ end
 nse_nsecom_orderentry_nnf_v3_6.closeout_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.closeout_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsecom_orderentry_nnf_v3_6.closeout_flag.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Closeout Flag: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.closeout_flag, range, value, display)
 
@@ -1448,6 +1542,11 @@ nse_nsecom_orderentry_nnf_v3_6.colour.size = 50
 
 -- Display: Colour
 nse_nsecom_orderentry_nnf_v3_6.colour.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Colour: No Value"
+  end
+
   return "Colour: "..value
 end
 
@@ -1457,6 +1556,11 @@ nse_nsecom_orderentry_nnf_v3_6.colour.dissect = function(buffer, offset, packet,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.colour.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Colour: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.colour, range, value, display)
 
@@ -1540,6 +1644,11 @@ nse_nsecom_orderentry_nnf_v3_6.counter_party_broker_id.size = 5
 
 -- Display: Counter Party Broker Id
 nse_nsecom_orderentry_nnf_v3_6.counter_party_broker_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Counter Party Broker Id: No Value"
+  end
+
   return "Counter Party Broker Id: "..value
 end
 
@@ -1549,6 +1658,11 @@ nse_nsecom_orderentry_nnf_v3_6.counter_party_broker_id.dissect = function(buffer
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.counter_party_broker_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Counter Party Broker Id: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.counter_party_broker_id, range, value, display)
 
@@ -2631,6 +2745,11 @@ nse_nsecom_orderentry_nnf_v3_6.host_switch_context.size = 1
 
 -- Display: Host Switch Context
 nse_nsecom_orderentry_nnf_v3_6.host_switch_context.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Host Switch Context: No Value"
+  end
+
   return "Host Switch Context: "..value
 end
 
@@ -2638,8 +2757,21 @@ end
 nse_nsecom_orderentry_nnf_v3_6.host_switch_context.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.host_switch_context.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsecom_orderentry_nnf_v3_6.host_switch_context.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Host Switch Context: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.host_switch_context, range, value, display)
 
@@ -3349,6 +3481,11 @@ nse_nsecom_orderentry_nnf_v3_6.modified_cancelled_by.size = 1
 
 -- Display: Modified Cancelled By
 nse_nsecom_orderentry_nnf_v3_6.modified_cancelled_by.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Modified Cancelled By: No Value"
+  end
+
   return "Modified Cancelled By: "..value
 end
 
@@ -3356,8 +3493,21 @@ end
 nse_nsecom_orderentry_nnf_v3_6.modified_cancelled_by.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.modified_cancelled_by.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = nse_nsecom_orderentry_nnf_v3_6.modified_cancelled_by.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Modified Cancelled By: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.modified_cancelled_by, range, value, display)
 
@@ -3372,6 +3522,11 @@ nse_nsecom_orderentry_nnf_v3_6.new_password.size = 8
 
 -- Display: New Password
 nse_nsecom_orderentry_nnf_v3_6.new_password.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "New Password: No Value"
+  end
+
   return "New Password: "..value
 end
 
@@ -3381,6 +3536,11 @@ nse_nsecom_orderentry_nnf_v3_6.new_password.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.new_password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "New Password: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.new_password, range, value, display)
 
@@ -5245,6 +5405,11 @@ nse_nsecom_orderentry_nnf_v3_6.settlor.size = 12
 
 -- Display: Settlor
 nse_nsecom_orderentry_nnf_v3_6.settlor.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Settlor: No Value"
+  end
+
   return "Settlor: "..value
 end
 
@@ -5254,6 +5419,11 @@ nse_nsecom_orderentry_nnf_v3_6.settlor.dissect = function(buffer, offset, packet
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.settlor.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Settlor: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.settlor, range, value, display)
 
@@ -5268,6 +5438,11 @@ nse_nsecom_orderentry_nnf_v3_6.settlor_1.size = 12
 
 -- Display: Settlor 1
 nse_nsecom_orderentry_nnf_v3_6.settlor_1.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Settlor 1: No Value"
+  end
+
   return "Settlor 1: "..value
 end
 
@@ -5277,6 +5452,11 @@ nse_nsecom_orderentry_nnf_v3_6.settlor_1.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.settlor_1.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Settlor 1: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.settlor_1, range, value, display)
 
@@ -5905,6 +6085,11 @@ nse_nsecom_orderentry_nnf_v3_6.trader_name.size = 26
 
 -- Display: Trader Name
 nse_nsecom_orderentry_nnf_v3_6.trader_name.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Trader Name: No Value"
+  end
+
   return "Trader Name: "..value
 end
 
@@ -5914,6 +6099,11 @@ nse_nsecom_orderentry_nnf_v3_6.trader_name.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nse_nsecom_orderentry_nnf_v3_6.trader_name.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trader Name: No Value"
+  end
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.trader_name, range, value, display)
 

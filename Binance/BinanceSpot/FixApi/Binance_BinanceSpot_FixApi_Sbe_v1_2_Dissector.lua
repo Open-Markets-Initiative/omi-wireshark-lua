@@ -579,6 +579,11 @@ binance_binancespot_fixapi_sbe_v1_2.aggressor_side.dissect = function(buffer, of
 
   local display = binance_binancespot_fixapi_sbe_v1_2.aggressor_side.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Aggressor Side: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.aggressor_side, range, value, display)
 
   return offset + length, value
@@ -1231,6 +1236,11 @@ binance_binancespot_fixapi_sbe_v1_2.effective_self_trade_prevention_mode.dissect
 
   local display = binance_binancespot_fixapi_sbe_v1_2.effective_self_trade_prevention_mode.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Effective Self Trade Prevention Mode: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.effective_self_trade_prevention_mode, range, value, display)
 
   return offset + length, value
@@ -1480,6 +1490,11 @@ binance_binancespot_fixapi_sbe_v1_2.exec_inst.dissect = function(buffer, offset,
   end
 
   local display = binance_binancespot_fixapi_sbe_v1_2.exec_inst.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Exec Inst: No Value"
+  end
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.exec_inst, range, value, display)
 
@@ -2114,6 +2129,11 @@ binance_binancespot_fixapi_sbe_v1_2.limit_reset_interval_resolution.dissect = fu
 
   local display = binance_binancespot_fixapi_sbe_v1_2.limit_reset_interval_resolution.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Limit Reset Interval Resolution: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.limit_reset_interval_resolution, range, value, display)
 
   return offset + length, value
@@ -2686,6 +2706,11 @@ binance_binancespot_fixapi_sbe_v1_2.match_type.dissect = function(buffer, offset
 
   local display = binance_binancespot_fixapi_sbe_v1_2.match_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Match Type: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.match_type, range, value, display)
 
   return offset + length, value
@@ -2955,6 +2980,11 @@ binance_binancespot_fixapi_sbe_v1_2.md_req_rej_reason.dissect = function(buffer,
   end
 
   local display = binance_binancespot_fixapi_sbe_v1_2.md_req_rej_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Md Req Rej Reason: No Value"
+  end
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.md_req_rej_reason, range, value, display)
 
@@ -3524,6 +3554,11 @@ binance_binancespot_fixapi_sbe_v1_2.order_capacity.dissect = function(buffer, of
 
   local display = binance_binancespot_fixapi_sbe_v1_2.order_capacity.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Capacity: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.order_capacity, range, value, display)
 
   return offset + length, value
@@ -3832,6 +3867,11 @@ binance_binancespot_fixapi_sbe_v1_2.peg_offset_type.dissect = function(buffer, o
 
   local display = binance_binancespot_fixapi_sbe_v1_2.peg_offset_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Peg Offset Type: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.peg_offset_type, range, value, display)
 
   return offset + length, value
@@ -3908,6 +3948,11 @@ binance_binancespot_fixapi_sbe_v1_2.peg_price_type.dissect = function(buffer, of
   end
 
   local display = binance_binancespot_fixapi_sbe_v1_2.peg_price_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Peg Price Type: No Value"
+  end
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.peg_price_type, range, value, display)
 
@@ -4664,6 +4709,11 @@ binance_binancespot_fixapi_sbe_v1_2.self_trade_prevention_mode.dissect = functio
 
   local display = binance_binancespot_fixapi_sbe_v1_2.self_trade_prevention_mode.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Self Trade Prevention Mode: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.self_trade_prevention_mode, range, value, display)
 
   return offset + length, value
@@ -5305,6 +5355,11 @@ binance_binancespot_fixapi_sbe_v1_2.time_in_force.dissect = function(buffer, off
 
   local display = binance_binancespot_fixapi_sbe_v1_2.time_in_force.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Time In Force: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.time_in_force, range, value, display)
 
   return offset + length, value
@@ -5541,6 +5596,11 @@ binance_binancespot_fixapi_sbe_v1_2.trigger_action.dissect = function(buffer, of
 
   local display = binance_binancespot_fixapi_sbe_v1_2.trigger_action.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trigger Action: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.trigger_action, range, value, display)
 
   return offset + length, value
@@ -5618,6 +5678,11 @@ binance_binancespot_fixapi_sbe_v1_2.trigger_price_direction.dissect = function(b
 
   local display = binance_binancespot_fixapi_sbe_v1_2.trigger_price_direction.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trigger Price Direction: No Value"
+  end
+
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.trigger_price_direction, range, value, display)
 
   return offset + length, value
@@ -5663,6 +5728,11 @@ binance_binancespot_fixapi_sbe_v1_2.trigger_price_type.dissect = function(buffer
   end
 
   local display = binance_binancespot_fixapi_sbe_v1_2.trigger_price_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trigger Price Type: No Value"
+  end
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.trigger_price_type, range, value, display)
 
@@ -5737,6 +5807,11 @@ binance_binancespot_fixapi_sbe_v1_2.trigger_type.dissect = function(buffer, offs
   end
 
   local display = binance_binancespot_fixapi_sbe_v1_2.trigger_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trigger Type: No Value"
+  end
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.trigger_type, range, value, display)
 

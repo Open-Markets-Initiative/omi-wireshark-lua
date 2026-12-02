@@ -615,6 +615,11 @@ ltse_ltseequities_memo_sbe_v1_12.display_method.dissect = function(buffer, offse
 
   local display = ltse_ltseequities_memo_sbe_v1_12.display_method.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Display Method: No Value"
+  end
+
   parent:add(omi_ltse_ltseequities_memo_sbe_v1_12.fields.display_method, range, value, display)
 
   return offset + length, value
@@ -1214,6 +1219,11 @@ ltse_ltseequities_memo_sbe_v1_12.link_id_optional.dissect = function(buffer, off
 
   local display = ltse_ltseequities_memo_sbe_v1_12.link_id_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Link Id Optional: No Value"
+  end
+
   parent:add(omi_ltse_ltseequities_memo_sbe_v1_12.fields.link_id_optional, range, value, display)
 
   return offset + length, value
@@ -1253,6 +1263,11 @@ ltse_ltseequities_memo_sbe_v1_12.locate_broker_optional.dissect = function(buffe
 
   local display = ltse_ltseequities_memo_sbe_v1_12.locate_broker_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Locate Broker Optional: No Value"
+  end
+
   parent:add(omi_ltse_ltseequities_memo_sbe_v1_12.fields.locate_broker_optional, range, value, display)
 
   return offset + length, value
@@ -1288,6 +1303,11 @@ ltse_ltseequities_memo_sbe_v1_12.locate_reqd.dissect = function(buffer, offset, 
   end
 
   local display = ltse_ltseequities_memo_sbe_v1_12.locate_reqd.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Locate Reqd: No Value"
+  end
 
   parent:add(omi_ltse_ltseequities_memo_sbe_v1_12.fields.locate_reqd, range, value, display)
 
@@ -1575,6 +1595,11 @@ ltse_ltseequities_memo_sbe_v1_12.mpid_optional.dissect = function(buffer, offset
   end
 
   local display = ltse_ltseequities_memo_sbe_v1_12.mpid_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mpid Optional: No Value"
+  end
 
   parent:add(omi_ltse_ltseequities_memo_sbe_v1_12.fields.mpid_optional, range, value, display)
 
@@ -2027,6 +2052,11 @@ ltse_ltseequities_memo_sbe_v1_12.origclordid_optional.dissect = function(buffer,
   end
 
   local display = ltse_ltseequities_memo_sbe_v1_12.origclordid_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "OrigClOrdId Optional: No Value"
+  end
 
   parent:add(omi_ltse_ltseequities_memo_sbe_v1_12.fields.origclordid_optional, range, value, display)
 
@@ -2589,6 +2619,11 @@ ltse_ltseequities_memo_sbe_v1_12.side_optional.dissect = function(buffer, offset
 
   local display = ltse_ltseequities_memo_sbe_v1_12.side_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side Optional: No Value"
+  end
+
   parent:add(omi_ltse_ltseequities_memo_sbe_v1_12.fields.side_optional, range, value, display)
 
   return offset + length, value
@@ -2752,6 +2787,11 @@ ltse_ltseequities_memo_sbe_v1_12.symbol_sfx.dissect = function(buffer, offset, p
   end
 
   local display = ltse_ltseequities_memo_sbe_v1_12.symbol_sfx.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol Sfx: No Value"
+  end
 
   parent:add(omi_ltse_ltseequities_memo_sbe_v1_12.fields.symbol_sfx, range, value, display)
 

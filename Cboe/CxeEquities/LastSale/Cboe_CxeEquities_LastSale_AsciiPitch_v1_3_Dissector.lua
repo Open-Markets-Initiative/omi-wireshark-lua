@@ -283,6 +283,13 @@ cboe_cxeequities_lastsale_asciipitch_v1_3.executed_shares.dissect = function(buf
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.executed_shares, range, value, "Executed Shares: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
@@ -463,6 +470,13 @@ cboe_cxeequities_lastsale_asciipitch_v1_3.price.dissect = function(buffer, offse
   local length = cboe_cxeequities_lastsale_asciipitch_v1_3.price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.price, range, value, "Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -839,6 +853,13 @@ cboe_cxeequities_lastsale_asciipitch_v1_3.timestamp.dissect = function(buffer, o
   local length = cboe_cxeequities_lastsale_asciipitch_v1_3.timestamp.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_3.fields.timestamp, range, value, "Timestamp: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

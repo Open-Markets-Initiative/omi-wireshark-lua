@@ -583,6 +583,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.account_number.dissect = function(buffe
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.account_number.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account Number: No Value"
+  end
+
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.account_number, range, value, display)
 
   return offset + length, value
@@ -1661,6 +1666,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.clearing_account.dissect = function(buf
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.clearing_account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Account: No Value"
+  end
+
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.clearing_account, range, value, display)
 
   return offset + length, value
@@ -1738,6 +1748,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.clearing_firm_id_optional.dissect = fun
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.clearing_firm_id_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Clearing Firm Id Optional: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.clearing_firm_id_optional, range, value, display)
 
@@ -1858,6 +1873,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.client_id.dissect = function(buffer, of
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.client_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.client_id, range, value, display)
 
@@ -2032,6 +2052,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.counterpart_firm_id.dissect = function(
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.counterpart_firm_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Counterpart Firm Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.counterpart_firm_id, range, value, display)
 
@@ -2301,6 +2326,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.desk_id.dissect = function(buffer, offs
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.desk_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Desk Id: No Value"
+  end
+
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.desk_id, range, value, display)
 
   return offset + length, value
@@ -2434,6 +2464,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.end_client.dissect = function(buffer, o
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.end_client.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "End Client: No Value"
+  end
+
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.end_client, range, value, display)
 
   return offset + length, value
@@ -2472,6 +2507,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.entering_counterparty.dissect = functio
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.entering_counterparty.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Entering Counterparty: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.entering_counterparty, range, value, display)
 
@@ -2697,6 +2737,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.event_investor_id.dissect = function(bu
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.event_investor_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Event Investor Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.event_investor_id, range, value, display)
 
@@ -3100,6 +3145,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.free_text.dissect = function(buffer, of
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.free_text.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text: No Value"
+  end
+
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.free_text, range, value, display)
 
   return offset + length, value
@@ -3406,6 +3456,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.investor_id.dissect = function(buffer, 
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.investor_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Investor Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.investor_id, range, value, display)
 
@@ -3913,6 +3968,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.long_client_id.dissect = function(buffe
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.long_client_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Long Client Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.long_client_id, range, value, display)
 
@@ -5251,6 +5311,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.original_investor_id.dissect = function
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.original_investor_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Original Investor Id: No Value"
+  end
+
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.original_investor_id, range, value, display)
 
   return offset + length, value
@@ -5412,6 +5477,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.parent_trade_unique_identifier.dissect 
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.parent_trade_unique_identifier.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Parent Trade Unique Identifier: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.parent_trade_unique_identifier, range, value, display)
 
@@ -5728,6 +5798,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.principal_code.dissect = function(buffe
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.principal_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Principal Code: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.principal_code, range, value, display)
 
@@ -6228,6 +6303,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.sender_location_id.dissect = function(b
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.sender_location_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Sender Location Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.sender_location_id, range, value, display)
 
@@ -7178,6 +7258,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.trade_unique_identifier.dissect = funct
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.trade_unique_identifier.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Unique Identifier: No Value"
+  end
+
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.trade_unique_identifier, range, value, display)
 
   return offset + length, value
@@ -7216,6 +7301,11 @@ euronext_optiq_dropcopygateway_sbe_v5_36.trader_id.dissect = function(buffer, of
   end
 
   local display = euronext_optiq_dropcopygateway_sbe_v5_36.trader_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trader Id: No Value"
+  end
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.trader_id, range, value, display)
 

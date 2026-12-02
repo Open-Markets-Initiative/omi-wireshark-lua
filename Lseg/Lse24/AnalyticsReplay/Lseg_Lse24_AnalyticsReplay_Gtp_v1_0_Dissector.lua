@@ -439,6 +439,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.currency.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Currency: No Value"
+  end
+
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.currency, range, value, display)
 
   return offset + length, value
@@ -533,6 +538,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.event_code.dissect = function(buffer, offset
   end
 
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.event_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Event Code: No Value"
+  end
 
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.event_code, range, value, display)
 
@@ -631,6 +641,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.isin.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.isin.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin: No Value"
+  end
+
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.isin, range, value, display)
 
   return offset + length, value
@@ -711,6 +726,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.login_status.dissect = function(buffer, offs
   end
 
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.login_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Status: No Value"
+  end
 
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.login_status, range, value, display)
 
@@ -864,6 +884,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.new_end_time.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.new_end_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "New End Time: No Value"
+  end
+
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.new_end_time, range, value, display)
 
   return offset + length, value
@@ -930,6 +955,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.partition_id.dissect = function(buffer, offs
 
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.partition_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Partition Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.partition_id, range, value, display)
 
   return offset + length, value
@@ -984,6 +1014,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.replay_status.dissect = function(buffer, off
   end
 
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.replay_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Replay Status: No Value"
+  end
 
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.replay_status, range, value, display)
 
@@ -1151,6 +1186,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.security_exchange.dissect = function(buffer,
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.security_exchange.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Security Exchange: No Value"
+  end
+
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.security_exchange, range, value, display)
 
   return offset + length, value
@@ -1178,6 +1218,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.segment.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.segment, range, value, display)
 
@@ -1487,6 +1532,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.tick_id.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.tick_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Tick Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.tick_id, range, value, display)
 
   return offset + length, value
@@ -1613,6 +1663,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.trading_status.dissect = function(buffer, of
 
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.trading_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Status: No Value"
+  end
+
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.trading_status, range, value, display)
 
   return offset + length, value
@@ -1641,6 +1696,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.username.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.username.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Username: No Value"
+  end
+
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.username, range, value, display)
 
   return offset + length, value
@@ -1668,6 +1728,11 @@ lseg_lse24_analyticsreplay_gtp_v1_0.venue_instrument_id.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_analyticsreplay_gtp_v1_0.venue_instrument_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Venue Instrument Id: No Value"
+  end
 
   parent:add(omi_lseg_lse24_analyticsreplay_gtp_v1_0.fields.venue_instrument_id, range, value, display)
 

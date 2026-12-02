@@ -741,6 +741,11 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.participant_id.size = 4
 
 -- Display: Participant Id
 cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.participant_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant Id: No Value"
+  end
+
   return "Participant Id: "..value
 end
 
@@ -750,6 +755,11 @@ cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.participant_id.dissect = func
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.participant_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant Id: No Value"
+  end
 
   parent:add(omi_cboe_bzxequities_multicastdepthofbook_spin_v2_20_4.fields.participant_id, range, value, display)
 

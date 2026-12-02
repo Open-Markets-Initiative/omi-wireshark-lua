@@ -461,6 +461,11 @@ jpx_tseequities_marketbyorder_flex_v1_3.issue_code.size = 12
 
 -- Display: Issue Code
 jpx_tseequities_marketbyorder_flex_v1_3.issue_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Issue Code: No Value"
+  end
+
   return "Issue Code: "..value
 end
 
@@ -470,6 +475,11 @@ jpx_tseequities_marketbyorder_flex_v1_3.issue_code.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_marketbyorder_flex_v1_3.issue_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Issue Code: No Value"
+  end
 
   parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_3.fields.issue_code, range, value, display)
 
@@ -2632,7 +2642,7 @@ jpx_tseequities_marketbyorder_flex_v1_3.packet_header.fields = function(buffer, 
   -- Sequence Number: Bn
   index, sequence_number = jpx_tseequities_marketbyorder_flex_v1_3.sequence_number.dissect(buffer, index, packet, parent)
 
-  -- Issue Code: 12 Byte Ascii String
+  -- Issue Code: 12 Byte Ascii String Nullable
   index, issue_code = jpx_tseequities_marketbyorder_flex_v1_3.issue_code.dissect(buffer, index, packet, parent)
 
   -- Update Number: 4 Byte Unsigned Fixed Width Integer

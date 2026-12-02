@@ -1028,6 +1028,11 @@ memx_memxoptions_memo_sbe_v1_3.efid_optional.dissect = function(buffer, offset, 
 
   local display = memx_memxoptions_memo_sbe_v1_3.efid_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Efid Optional: No Value"
+  end
+
   parent:add(omi_memx_memxoptions_memo_sbe_v1_3.fields.efid_optional, range, value, display)
 
   return offset + length, value
@@ -1963,6 +1968,11 @@ memx_memxoptions_memo_sbe_v1_3.open_or_close_optional.dissect = function(buffer,
 
   local display = memx_memxoptions_memo_sbe_v1_3.open_or_close_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Open Or Close Optional: No Value"
+  end
+
   parent:add(omi_memx_memxoptions_memo_sbe_v1_3.fields.open_or_close_optional, range, value, display)
 
   return offset + length, value
@@ -2079,6 +2089,11 @@ memx_memxoptions_memo_sbe_v1_3.options_security_id_optional.dissect = function(b
   end
 
   local display = memx_memxoptions_memo_sbe_v1_3.options_security_id_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Options Security Id Optional: No Value"
+  end
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_3.fields.options_security_id_optional, range, value, display)
 
@@ -2450,6 +2465,11 @@ memx_memxoptions_memo_sbe_v1_3.origclordid_optional.dissect = function(buffer, o
   end
 
   local display = memx_memxoptions_memo_sbe_v1_3.origclordid_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "OrigClOrdId Optional: No Value"
+  end
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_3.fields.origclordid_optional, range, value, display)
 
@@ -3128,6 +3148,11 @@ memx_memxoptions_memo_sbe_v1_3.side_optional.dissect = function(buffer, offset, 
 
   local display = memx_memxoptions_memo_sbe_v1_3.side_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side Optional: No Value"
+  end
+
   parent:add(omi_memx_memxoptions_memo_sbe_v1_3.fields.side_optional, range, value, display)
 
   return offset + length, value
@@ -3574,6 +3599,11 @@ memx_memxoptions_memo_sbe_v1_3.underlier_optional.dissect = function(buffer, off
   end
 
   local display = memx_memxoptions_memo_sbe_v1_3.underlier_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlier Optional: No Value"
+  end
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_3.fields.underlier_optional, range, value, display)
 

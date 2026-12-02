@@ -259,6 +259,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.aggregated_number_of_orders_and_quo
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.aggregated_number_of_orders_and_quotes.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Aggregated Number Of Orders And Quotes: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.aggregated_number_of_orders_and_quotes, range, value, display)
 
   return offset + length, value
@@ -509,6 +514,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.flags.dissect = function(buffer, of
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.flags.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Flags: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.flags, range, value, display)
 
   return offset + length, value
@@ -570,6 +580,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.instrument_identification_code.diss
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.instrument_identification_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instrument Identification Code: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.instrument_identification_code, range, value, display)
 
@@ -688,6 +703,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.market_maker.dissect = function(buf
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.market_maker.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Maker: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.market_maker, range, value, display)
 
   return offset + length, value
@@ -766,6 +786,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.missing_price.dissect = function(bu
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.missing_price.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Missing Price: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.missing_price, range, value, display)
 
   return offset + length, value
@@ -804,6 +829,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notation_of_the_quantity_in_measure
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.notation_of_the_quantity_in_measurement_unit.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Notation Of The Quantity In Measurement Unit: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notation_of_the_quantity_in_measurement_unit, range, value, display)
 
@@ -844,6 +874,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notional_amount.dissect = function(
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.notional_amount.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Notional Amount: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notional_amount, range, value, display)
 
   return offset + length, value
@@ -883,6 +918,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.notional_currency.dissect = functio
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.notional_currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Notional Currency: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.notional_currency, range, value, display)
 
   return offset + length, value
@@ -921,6 +961,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.number_of_transactions.dissect = fu
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.number_of_transactions.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Number Of Transactions: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.number_of_transactions, range, value, display)
 
@@ -1119,6 +1164,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price.dissect = function(buffer, of
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.price.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Price: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price, range, value, display)
 
   return offset + length, value
@@ -1157,6 +1207,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price_currency.dissect = function(b
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.price_currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Price Currency: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price_currency, range, value, display)
 
@@ -1197,6 +1252,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.price_notation.dissect = function(b
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.price_notation.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Price Notation: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.price_notation, range, value, display)
 
   return offset + length, value
@@ -1235,6 +1295,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.publication_date_and_time.dissect =
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.publication_date_and_time.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Publication Date And Time: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.publication_date_and_time, range, value, display)
 
@@ -1275,6 +1340,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity.dissect = function(buffer,
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.quantity.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quantity: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity, range, value, display)
 
   return offset + length, value
@@ -1314,6 +1384,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity_currency.dissect = functio
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.quantity_currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quantity Currency: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity_currency, range, value, display)
 
   return offset + length, value
@@ -1352,6 +1427,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.quantity_in_measurement_unit.dissec
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.quantity_in_measurement_unit.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quantity In Measurement Unit: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.quantity_in_measurement_unit, range, value, display)
 
@@ -1441,6 +1521,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.side.dissect = function(buffer, off
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.side, range, value, display)
 
@@ -1680,6 +1765,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.third_country_trading_venue_executi
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.third_country_trading_venue_execution.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Third Country Trading Venue Execution: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.third_country_trading_venue_execution, range, value, display)
 
   return offset + length, value
@@ -1718,6 +1808,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_date_and_time.dissect = fun
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.trading_date_and_time.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Date And Time: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_date_and_time, range, value, display)
 
@@ -1758,6 +1853,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_phase.dissect = function(bu
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.trading_phase.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Phase: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_phase, range, value, display)
 
   return offset + length, value
@@ -1796,6 +1896,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_system.dissect = function(b
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.trading_system.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading System: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_system, range, value, display)
 
@@ -1836,6 +1941,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.trading_system_type.dissect = funct
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.trading_system_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading System Type: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.trading_system_type, range, value, display)
 
   return offset + length, value
@@ -1874,6 +1984,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.transaction_identification_code.dis
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.transaction_identification_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Transaction Identification Code: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.transaction_identification_code, range, value, display)
 
@@ -1914,6 +2029,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.transaction_to_be_cleared.dissect =
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.transaction_to_be_cleared.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Transaction To Be Cleared: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.transaction_to_be_cleared, range, value, display)
 
   return offset + length, value
@@ -1952,6 +2072,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.update_date_and_time.dissect = func
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.update_date_and_time.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Update Date And Time: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.update_date_and_time, range, value, display)
 
@@ -1992,6 +2117,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue.dissect = function(buffer, of
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.venue.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Venue: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue, range, value, display)
 
   return offset + length, value
@@ -2031,6 +2161,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_execution.dissect = functi
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_execution.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Venue Of Execution: No Value"
+  end
+
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue_of_execution, range, value, display)
 
   return offset + length, value
@@ -2069,6 +2204,11 @@ euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_publication.dissect = func
   end
 
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.venue_of_publication.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Venue Of Publication: No Value"
+  end
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.venue_of_publication, range, value, display)
 

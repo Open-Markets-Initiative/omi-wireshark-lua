@@ -163,6 +163,11 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.grade_code.size = 4
 
 -- Display: Grade Code
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.grade_code.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Grade Code: No Value"
+  end
+
   return "Grade Code: "..value
 end
 
@@ -172,6 +177,11 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.grade_code.dissect = functi
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.grade_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Grade Code: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.grade_code, range, value, display)
 
@@ -209,6 +219,11 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.location.size = 4
 
 -- Display: Location
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.location.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Location: No Value"
+  end
+
   return "Location: "..value
 end
 
@@ -218,6 +233,11 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.location.dissect = function
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.location.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Location: No Value"
+  end
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.location, range, value, display)
 

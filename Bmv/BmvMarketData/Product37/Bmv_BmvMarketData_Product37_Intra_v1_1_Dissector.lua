@@ -598,6 +598,11 @@ bmv_bmvmarketdata_product37_intra_v1_1.participant.size = 5
 
 -- Display: Participant
 bmv_bmvmarketdata_product37_intra_v1_1.participant.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant: No Value"
+  end
+
   return "Participant: "..value
 end
 
@@ -607,6 +612,11 @@ bmv_bmvmarketdata_product37_intra_v1_1.participant.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_ISO_8859_1))
   local display = bmv_bmvmarketdata_product37_intra_v1_1.participant.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant: No Value"
+  end
 
   parent:add(omi_bmv_bmvmarketdata_product37_intra_v1_1.fields.participant, range, value, display)
 

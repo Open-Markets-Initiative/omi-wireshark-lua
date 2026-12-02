@@ -1202,6 +1202,11 @@ nyse_options_topfeed_xdp_v1_3_a.participant.size = 4
 
 -- Display: Participant
 nyse_options_topfeed_xdp_v1_3_a.participant.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Participant: No Value"
+  end
+
   return "Participant: "..value
 end
 
@@ -1211,6 +1216,11 @@ nyse_options_topfeed_xdp_v1_3_a.participant.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nyse_options_topfeed_xdp_v1_3_a.participant.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant: No Value"
+  end
 
   parent:add(omi_nyse_options_topfeed_xdp_v1_3_a.fields.participant, range, value, display)
 

@@ -734,6 +734,11 @@ eurex_t7_xti_fbe_v12_1.account.dissect = function(buffer, offset, packet, parent
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.account, range, value, display)
 
   return offset + length, value
@@ -1586,6 +1591,11 @@ eurex_t7_xti_fbe_v12_1.application_system_name.dissect = function(buffer, offset
 
   local display = eurex_t7_xti_fbe_v12_1.application_system_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Application System Name: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.application_system_name, range, value, display)
 
   return offset + length, value
@@ -1625,6 +1635,11 @@ eurex_t7_xti_fbe_v12_1.application_system_vendor.dissect = function(buffer, offs
 
   local display = eurex_t7_xti_fbe_v12_1.application_system_vendor.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Application System Vendor: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.application_system_vendor, range, value, display)
 
   return offset + length, value
@@ -1663,6 +1678,11 @@ eurex_t7_xti_fbe_v12_1.application_system_version.dissect = function(buffer, off
   end
 
   local display = eurex_t7_xti_fbe_v12_1.application_system_version.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Application System Version: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.application_system_version, range, value, display)
 
@@ -2326,6 +2346,11 @@ eurex_t7_xti_fbe_v12_1.closure_reason.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.closure_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Closure Reason: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.closure_reason, range, value, display)
 
   return offset + length, value
@@ -2465,6 +2490,11 @@ eurex_t7_xti_fbe_v12_1.currency.dissect = function(buffer, offset, packet, paren
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Currency: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.currency, range, value, display)
 
   return offset + length, value
@@ -2582,6 +2612,11 @@ eurex_t7_xti_fbe_v12_1.default_cstm_appl_ver_id.dissect = function(buffer, offse
 
   local display = eurex_t7_xti_fbe_v12_1.default_cstm_appl_ver_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Cstm Appl Ver Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.default_cstm_appl_ver_id, range, value, display)
 
   return offset + length, value
@@ -2613,6 +2648,11 @@ eurex_t7_xti_fbe_v12_1.default_cstm_appl_ver_sub_id.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.default_cstm_appl_ver_sub_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Default Cstm Appl Ver Sub Id: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.default_cstm_appl_ver_sub_id, range, value, display)
 
@@ -2842,6 +2882,11 @@ eurex_t7_xti_fbe_v12_1.encrypted_password.dissect = function(buffer, offset, pac
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.encrypted_password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Encrypted Password: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.encrypted_password, range, value, display)
 
@@ -3649,6 +3694,11 @@ eurex_t7_xti_fbe_v12_1.firm_negotiation_id.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.firm_negotiation_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Firm Negotiation Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.firm_negotiation_id, range, value, display)
 
   return offset + length, value
@@ -3677,6 +3727,11 @@ eurex_t7_xti_fbe_v12_1.firm_trade_id.dissect = function(buffer, offset, packet, 
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.firm_trade_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Firm Trade Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.firm_trade_id, range, value, display)
 
   return offset + length, value
@@ -3704,6 +3759,11 @@ eurex_t7_xti_fbe_v12_1.fix_cl_ord_id.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.fix_cl_ord_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Cl Ord Id: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.fix_cl_ord_id, range, value, display)
 
@@ -3744,6 +3804,11 @@ eurex_t7_xti_fbe_v12_1.fix_engine_name.dissect = function(buffer, offset, packet
 
   local display = eurex_t7_xti_fbe_v12_1.fix_engine_name.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Engine Name: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.fix_engine_name, range, value, display)
 
   return offset + length, value
@@ -3782,6 +3847,11 @@ eurex_t7_xti_fbe_v12_1.fix_engine_vendor.dissect = function(buffer, offset, pack
   end
 
   local display = eurex_t7_xti_fbe_v12_1.fix_engine_vendor.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Engine Vendor: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.fix_engine_vendor, range, value, display)
 
@@ -3822,6 +3892,11 @@ eurex_t7_xti_fbe_v12_1.fix_engine_version.dissect = function(buffer, offset, pac
 
   local display = eurex_t7_xti_fbe_v12_1.fix_engine_version.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Fix Engine Version: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.fix_engine_version, range, value, display)
 
   return offset + length, value
@@ -3849,6 +3924,11 @@ eurex_t7_xti_fbe_v12_1.free_text_1.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.free_text_1.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text 1: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.free_text_1, range, value, display)
 
@@ -3878,6 +3958,11 @@ eurex_t7_xti_fbe_v12_1.free_text_2.dissect = function(buffer, offset, packet, pa
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.free_text_2.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text 2: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.free_text_2, range, value, display)
 
   return offset + length, value
@@ -3905,6 +3990,11 @@ eurex_t7_xti_fbe_v12_1.free_text_4.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.free_text_4.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text 4: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.free_text_4, range, value, display)
 
@@ -3934,6 +4024,11 @@ eurex_t7_xti_fbe_v12_1.free_text_5.dissect = function(buffer, offset, packet, pa
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.free_text_5.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Free Text 5: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.free_text_5, range, value, display)
 
   return offset + length, value
@@ -3961,6 +4056,11 @@ eurex_t7_xti_fbe_v12_1.headline.dissect = function(buffer, offset, packet, paren
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.headline.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Headline: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.headline, range, value, display)
 
@@ -5072,6 +5172,11 @@ eurex_t7_xti_fbe_v12_1.network_msg_id.dissect = function(buffer, offset, packet,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.network_msg_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Network Msg Id: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.network_msg_id, range, value, display)
 
@@ -6923,6 +7028,11 @@ eurex_t7_xti_fbe_v12_1.party_detail_desk_id.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_detail_desk_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Detail Desk Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_detail_desk_id, range, value, display)
 
   return offset + length, value
@@ -6951,6 +7061,11 @@ eurex_t7_xti_fbe_v12_1.party_detail_executing_trader.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_detail_executing_trader.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Detail Executing Trader: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_detail_executing_trader, range, value, display)
 
   return offset + length, value
@@ -6978,6 +7093,11 @@ eurex_t7_xti_fbe_v12_1.party_detail_executing_unit.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_detail_executing_unit.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Detail Executing Unit: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_detail_executing_unit, range, value, display)
 
@@ -7132,6 +7252,11 @@ eurex_t7_xti_fbe_v12_1.party_entering_firm.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_entering_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Entering Firm: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_entering_firm, range, value, display)
 
   return offset + length, value
@@ -7159,6 +7284,11 @@ eurex_t7_xti_fbe_v12_1.party_entering_trader.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_entering_trader.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Entering Trader: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_entering_trader, range, value, display)
 
@@ -7188,6 +7318,11 @@ eurex_t7_xti_fbe_v12_1.party_executing_firm.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_executing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Executing Firm: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_executing_firm, range, value, display)
 
   return offset + length, value
@@ -7216,6 +7351,11 @@ eurex_t7_xti_fbe_v12_1.party_executing_trader.dissect = function(buffer, offset,
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_executing_trader.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Executing Trader: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_executing_trader, range, value, display)
 
   return offset + length, value
@@ -7243,6 +7383,11 @@ eurex_t7_xti_fbe_v12_1.party_executing_unit.dissect = function(buffer, offset, p
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_executing_unit.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Executing Unit: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_executing_unit, range, value, display)
 
@@ -7534,6 +7679,11 @@ eurex_t7_xti_fbe_v12_1.party_specialist_firm.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_specialist_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Specialist Firm: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_specialist_firm, range, value, display)
 
   return offset + length, value
@@ -7561,6 +7711,11 @@ eurex_t7_xti_fbe_v12_1.party_specialist_trader.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.party_specialist_trader.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Party Specialist Trader: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.party_specialist_trader, range, value, display)
 
@@ -7600,6 +7755,11 @@ eurex_t7_xti_fbe_v12_1.password.dissect = function(buffer, offset, packet, paren
   end
 
   local display = eurex_t7_xti_fbe_v12_1.password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.password, range, value, display)
 
@@ -8494,6 +8654,11 @@ eurex_t7_xti_fbe_v12_1.quote_req_id.dissect = function(buffer, offset, packet, p
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.quote_req_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Req Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.quote_req_id, range, value, display)
 
   return offset + length, value
@@ -8933,6 +9098,11 @@ eurex_t7_xti_fbe_v12_1.regulatory_trade_id.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.regulatory_trade_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Regulatory Trade Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.regulatory_trade_id, range, value, display)
 
   return offset + length, value
@@ -8991,6 +9161,11 @@ eurex_t7_xti_fbe_v12_1.requesting_party_clearing_firm.dissect = function(buffer,
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.requesting_party_clearing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Requesting Party Clearing Firm: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.requesting_party_clearing_firm, range, value, display)
 
   return offset + length, value
@@ -9018,6 +9193,11 @@ eurex_t7_xti_fbe_v12_1.requesting_party_entering_firm.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.requesting_party_entering_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Requesting Party Entering Firm: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.requesting_party_entering_firm, range, value, display)
 
@@ -9047,6 +9227,11 @@ eurex_t7_xti_fbe_v12_1.requesting_party_executing_firm.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.requesting_party_executing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Requesting Party Executing Firm: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.requesting_party_executing_firm, range, value, display)
 
   return offset + length, value
@@ -9074,6 +9259,11 @@ eurex_t7_xti_fbe_v12_1.requesting_party_executing_trader.dissect = function(buff
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.requesting_party_executing_trader.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Requesting Party Executing Trader: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.requesting_party_executing_trader, range, value, display)
 
@@ -9443,6 +9633,11 @@ eurex_t7_xti_fbe_v12_1.risk_limit_group.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.risk_limit_group.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Risk Limit Group: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.risk_limit_group, range, value, display)
 
   return offset + length, value
@@ -9679,6 +9874,11 @@ eurex_t7_xti_fbe_v12_1.root_party_clearing_firm.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_clearing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Clearing Firm: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_clearing_firm, range, value, display)
 
   return offset + length, value
@@ -9706,6 +9906,11 @@ eurex_t7_xti_fbe_v12_1.root_party_contra_firm.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_contra_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Contra Firm: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_contra_firm, range, value, display)
 
@@ -9735,6 +9940,11 @@ eurex_t7_xti_fbe_v12_1.root_party_contra_firm_kv_number.dissect = function(buffe
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_contra_firm_kv_number.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Contra Firm Kv Number: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_contra_firm_kv_number, range, value, display)
 
   return offset + length, value
@@ -9763,6 +9973,11 @@ eurex_t7_xti_fbe_v12_1.root_party_contra_settlement_account.dissect = function(b
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_contra_settlement_account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Contra Settlement Account: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_contra_settlement_account, range, value, display)
 
   return offset + length, value
@@ -9790,6 +10005,11 @@ eurex_t7_xti_fbe_v12_1.root_party_contra_settlement_firm.dissect = function(buff
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_contra_settlement_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Contra Settlement Firm: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_contra_settlement_firm, range, value, display)
 
@@ -9877,6 +10097,11 @@ eurex_t7_xti_fbe_v12_1.root_party_contra_settlement_location.dissect = function(
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_contra_settlement_location.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Contra Settlement Location: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_contra_settlement_location, range, value, display)
 
   return offset + length, value
@@ -9904,6 +10129,11 @@ eurex_t7_xti_fbe_v12_1.root_party_entering_trader.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_entering_trader.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Entering Trader: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_entering_trader, range, value, display)
 
@@ -9933,6 +10163,11 @@ eurex_t7_xti_fbe_v12_1.root_party_executing_firm.dissect = function(buffer, offs
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_executing_firm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Executing Firm: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_executing_firm, range, value, display)
 
   return offset + length, value
@@ -9961,6 +10196,11 @@ eurex_t7_xti_fbe_v12_1.root_party_executing_firm_kv_number.dissect = function(bu
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_executing_firm_kv_number.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Executing Firm Kv Number: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_executing_firm_kv_number, range, value, display)
 
   return offset + length, value
@@ -9988,6 +10228,11 @@ eurex_t7_xti_fbe_v12_1.root_party_executing_trader.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_executing_trader.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Executing Trader: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_executing_trader, range, value, display)
 
@@ -10185,6 +10430,11 @@ eurex_t7_xti_fbe_v12_1.root_party_id_execution_venue.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_id_execution_venue.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Id Execution Venue: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_id_execution_venue, range, value, display)
 
   return offset + length, value
@@ -10330,6 +10580,11 @@ eurex_t7_xti_fbe_v12_1.root_party_settlement_account.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_settlement_account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Settlement Account: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_settlement_account, range, value, display)
 
   return offset + length, value
@@ -10357,6 +10612,11 @@ eurex_t7_xti_fbe_v12_1.root_party_settlement_firm.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_settlement_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Settlement Firm: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_settlement_firm, range, value, display)
 
@@ -10443,6 +10703,11 @@ eurex_t7_xti_fbe_v12_1.root_party_settlement_location.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.root_party_settlement_location.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Root Party Settlement Location: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.root_party_settlement_location, range, value, display)
 
@@ -11150,6 +11415,11 @@ eurex_t7_xti_fbe_v12_1.settl_currency.dissect = function(buffer, offset, packet,
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.settl_currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Settl Currency: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.settl_currency, range, value, display)
 
   return offset + length, value
@@ -11719,6 +11989,11 @@ eurex_t7_xti_fbe_v12_1.target_party_entering_trader.dissect = function(buffer, o
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.target_party_entering_trader.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Target Party Entering Trader: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.target_party_entering_trader, range, value, display)
 
   return offset + length, value
@@ -11746,6 +12021,11 @@ eurex_t7_xti_fbe_v12_1.target_party_executing_firm.dissect = function(buffer, of
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.target_party_executing_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Target Party Executing Firm: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.target_party_executing_firm, range, value, display)
 
@@ -11775,6 +12055,11 @@ eurex_t7_xti_fbe_v12_1.target_party_executing_trader.dissect = function(buffer, 
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.target_party_executing_trader.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Target Party Executing Trader: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.target_party_executing_trader, range, value, display)
 
   return offset + length, value
@@ -11802,6 +12087,11 @@ eurex_t7_xti_fbe_v12_1.target_party_id_desk_id.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.target_party_id_desk_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Target Party Id Desk Id: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.target_party_id_desk_id, range, value, display)
 
@@ -12880,6 +13170,11 @@ eurex_t7_xti_fbe_v12_1.trade_report_id.dissect = function(buffer, offset, packet
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.trade_report_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Report Id: No Value"
+  end
+
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.trade_report_id, range, value, display)
 
   return offset + length, value
@@ -12907,6 +13202,11 @@ eurex_t7_xti_fbe_v12_1.trade_report_text.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = eurex_t7_xti_fbe_v12_1.trade_report_text.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trade Report Text: No Value"
+  end
 
   parent:add(omi_eurex_t7_xti_fbe_v12_1.fields.trade_report_text, range, value, display)
 
@@ -29780,250 +30080,349 @@ eurex_t7_xti_fbe_v12_1.client_packet.fingerprint = function(buffer)
   end
 
   local template_id = buffer(4, 2):le_uint()
+  local body_len = buffer(0, 4):le_uint()
 
   -- Approve Tes Trade Request
   if template_id == 10603 then
-    return true
+    if body_len == 160 then
+      return true
+    end
   end
 
   -- Cross Request
   if template_id == 10118 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Delete All Order Request
   if template_id == 10120 then
-    return true
+    if body_len == 72 then
+      return true
+    end
   end
 
   -- Delete All Quote Request
   if template_id == 10408 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Delete Order Single Request
   if template_id == 10109 then
-    return true
+    if body_len == 120 then
+      return true
+    end
   end
 
   -- Delete Tes Trade Request
   if template_id == 10602 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Enter Tes Trade Request
   if template_id == 10600 then
-    return true
+    if body_len >= 112 and body_len <= 8272 then
+      return true
+    end
   end
 
   -- Heartbeat
   if template_id == 10011 then
-    return true
+    if body_len == 16 then
+      return true
+    end
   end
 
   -- Inquire Enrichment Rule Id List Request
   if template_id == 10040 then
-    return true
+    if body_len == 40 then
+      return true
+    end
   end
 
   -- Inquire Pre Trade Risk Limits Request
   if template_id == 10311 then
-    return true
+    if body_len == 40 then
+      return true
+    end
   end
 
   -- Inquire Session List Request
   if template_id == 10035 then
-    return true
+    if body_len == 24 then
+      return true
+    end
   end
 
   -- Inquire User Request
   if template_id == 10038 then
-    return true
+    if body_len == 40 then
+      return true
+    end
   end
 
   -- Issuer Security State Change Request
   if template_id == 10314 then
-    return true
+    if body_len >= 48 and body_len <= 4128 then
+      return true
+    end
   end
 
   -- Logon Request
   if template_id == 10000 then
-    return true
+    if body_len == 280 then
+      return true
+    end
   end
 
   -- Logon Request Encrypted
   if template_id == 19000 then
-    return true
+    if body_len == 936 then
+      return true
+    end
   end
 
   -- Logout Request
   if template_id == 10002 then
-    return true
+    if body_len == 24 then
+      return true
+    end
   end
 
   -- Mass Quote Request
   if template_id == 10405 then
-    return true
+    if body_len >= 72 and body_len <= 10272 then
+      return true
+    end
   end
 
   -- Modify Order Request
   if template_id == 10140 then
-    return true
+    if body_len == 256 then
+      return true
+    end
   end
 
   -- Modify Order Short Request
   if template_id == 10141 then
-    return true
+    if body_len == 120 then
+      return true
+    end
   end
 
   -- Modify Order Single Request
   if template_id == 10106 then
-    return true
+    if body_len == 248 then
+      return true
+    end
   end
 
   -- Modify Order Single Short Request
   if template_id == 10126 then
-    return true
+    if body_len == 112 then
+      return true
+    end
   end
 
   -- Modify Tes Trade Request
   if template_id == 10601 then
-    return true
+    if body_len >= 104 and body_len <= 8264 then
+      return true
+    end
   end
 
   -- New Order Request
   if template_id == 10138 then
-    return true
+    if body_len == 248 then
+      return true
+    end
   end
 
   -- New Order Short Request
   if template_id == 10139 then
-    return true
+    if body_len == 112 then
+      return true
+    end
   end
 
   -- New Order Single Request
   if template_id == 10100 then
-    return true
+    if body_len == 240 then
+      return true
+    end
   end
 
   -- New Order Single Short Request
   if template_id == 10125 then
-    return true
+    if body_len == 104 then
+      return true
+    end
   end
 
   -- Ping Request
   if template_id == 10320 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Pre Trade Risk Limits Definition Request
   if template_id == 10312 then
-    return true
+    if body_len >= 40 and body_len <= 4120 then
+      return true
+    end
   end
 
   -- Quote Activation Request
   if template_id == 10403 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Rfq Request
   if template_id == 10401 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Retransmit Me Message Request
   if template_id == 10026 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Retransmit Request
   if template_id == 10008 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Single Quote Request
   if template_id == 10418 then
-    return true
+    if body_len == 160 then
+      return true
+    end
   end
 
   -- Specialist Rfq Reject Request
   if template_id == 10421 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Specialist Rfq Reply Request
   if template_id == 10422 then
-    return true
+    if body_len == 88 then
+      return true
+    end
   end
 
   -- Specialist Security State Change Request
   if template_id == 10317 then
-    return true
+    if body_len == 40 then
+      return true
+    end
   end
 
   -- Subscribe Request
   if template_id == 10025 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Unsubscribe Request
   if template_id == 10006 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- User Login Request
   if template_id == 10018 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- User Login Request Encrypted
   if template_id == 19018 then
-    return true
+    if body_len == 712 then
+      return true
+    end
   end
 
   -- User Logout Request
   if template_id == 10029 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Xetra En Light Approve Deal Request
   if template_id == 10819 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Xetra En Light Delete All Quote Request
   if template_id == 10821 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Xetra En Light Enter Quote Request
   if template_id == 10802 then
-    return true
+    if body_len == 160 then
+      return true
+    end
   end
 
   -- Xetra En Light Hit Quote Request
   if template_id == 10804 then
-    return true
+    if body_len == 160 then
+      return true
+    end
   end
 
   -- Xetra En Light Open Negotiation Request
   if template_id == 10800 then
-    return true
+    if body_len >= 336 and body_len <= 4416 then
+      return true
+    end
   end
 
   -- Xetra En Light Quote Snapshot Request
   if template_id == 10820 then
-    return true
+    if body_len == 24 then
+      return true
+    end
   end
 
   -- Xetra En Light Quoting Status Request
   if template_id == 10817 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Xetra En Light Update Negotiation Request
   if template_id == 10801 then
-    return true
+    if body_len >= 304 and body_len <= 4384 then
+      return true
+    end
   end
 
   return false
@@ -30036,6 +30435,7 @@ eurex_t7_xti_fbe_v12_1.server_packet.fingerprint = function(buffer)
   end
 
   local template_id = buffer(4, 2):le_uint()
+  local body_len = buffer(0, 4):le_uint()
 
   -- Broadcast Error Notification
   if template_id == 10032 then
@@ -30044,57 +30444,79 @@ eurex_t7_xti_fbe_v12_1.server_packet.fingerprint = function(buffer)
 
   -- Cross Request Response
   if template_id == 10119 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Delete All Order Broadcast
   if template_id == 10122 then
-    return true
+    if body_len >= 120 and body_len <= 2621520 then
+      return true
+    end
   end
 
   -- Delete All Order Nr Response
   if template_id == 10124 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Delete All Order Quote Event Broadcast
   if template_id == 10308 then
-    return true
+    if body_len == 88 then
+      return true
+    end
   end
 
   -- Delete All Order Response
   if template_id == 10121 then
-    return true
+    if body_len >= 88 and body_len <= 2621488 then
+      return true
+    end
   end
 
   -- Delete All Quote Broadcast
   if template_id == 10410 then
-    return true
+    if body_len >= 104 and body_len <= 524384 then
+      return true
+    end
   end
 
   -- Delete All Quote Response
   if template_id == 10409 then
-    return true
+    if body_len >= 72 and body_len <= 524352 then
+      return true
+    end
   end
 
   -- Delete Order Broadcast
   if template_id == 10112 then
-    return true
+    if body_len == 184 then
+      return true
+    end
   end
 
   -- Delete Order Nr Response
   if template_id == 10111 then
-    return true
+    if body_len == 128 then
+      return true
+    end
   end
 
   -- Delete Order Response
   if template_id == 10110 then
-    return true
+    if body_len == 144 then
+      return true
+    end
   end
 
   -- Extended Deletion Report
   if template_id == 10128 then
-    return true
+    if body_len == 336 then
+      return true
+    end
   end
 
   -- Forced Logout Notification
@@ -30109,32 +30531,44 @@ eurex_t7_xti_fbe_v12_1.server_packet.fingerprint = function(buffer)
 
   -- Heartbeat Notification
   if template_id == 10023 then
-    return true
+    if body_len == 16 then
+      return true
+    end
   end
 
   -- Inquire Enrichment Rule Id List Response
   if template_id == 10041 then
-    return true
+    if body_len >= 56 and body_len <= 3145736 then
+      return true
+    end
   end
 
   -- Inquire Session List Response
   if template_id == 10036 then
-    return true
+    if body_len >= 40 and body_len <= 524320 then
+      return true
+    end
   end
 
   -- Inquire User Response
   if template_id == 10039 then
-    return true
+    if body_len >= 56 and body_len <= 1048616 then
+      return true
+    end
   end
 
   -- Issuer Notification
   if template_id == 10316 then
-    return true
+    if body_len == 128 then
+      return true
+    end
   end
 
   -- Issuer Security State Change Response
   if template_id == 10315 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Legal Notification Broadcast
@@ -30149,32 +30583,44 @@ eurex_t7_xti_fbe_v12_1.server_packet.fingerprint = function(buffer)
 
   -- Logout Response
   if template_id == 10003 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Mass Quote Response
   if template_id == 10406 then
-    return true
+    if body_len >= 80 and body_len <= 6200 then
+      return true
+    end
   end
 
   -- Modify Order Nr Response
   if template_id == 10108 then
-    return true
+    if body_len >= 152 and body_len <= 6272 then
+      return true
+    end
   end
 
   -- Modify Order Response
   if template_id == 10107 then
-    return true
+    if body_len >= 176 and body_len <= 6296 then
+      return true
+    end
   end
 
   -- New Order Nr Response
   if template_id == 10102 then
-    return true
+    if body_len >= 120 and body_len <= 6240 then
+      return true
+    end
   end
 
   -- New Order Response
   if template_id == 10101 then
-    return true
+    if body_len >= 152 and body_len <= 6272 then
+      return true
+    end
   end
 
   -- News Broadcast
@@ -30184,72 +30630,100 @@ eurex_t7_xti_fbe_v12_1.server_packet.fingerprint = function(buffer)
 
   -- Order Exec Notification
   if template_id == 10104 then
-    return true
+    if body_len >= 176 and body_len <= 14456 then
+      return true
+    end
   end
 
   -- Order Exec Report Broadcast
   if template_id == 10117 then
-    return true
+    if body_len >= 352 and body_len <= 14632 then
+      return true
+    end
   end
 
   -- Order Exec Response
   if template_id == 10103 then
-    return true
+    if body_len >= 184 and body_len <= 14464 then
+      return true
+    end
   end
 
   -- Party Action Report
   if template_id == 10042 then
-    return true
+    if body_len == 72 then
+      return true
+    end
   end
 
   -- Party Entitlements Update Report
   if template_id == 10034 then
-    return true
+    if body_len == 88 then
+      return true
+    end
   end
 
   -- Ping Response
   if template_id == 10321 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Pre Trade Risk Limit Response
   if template_id == 10313 then
-    return true
+    if body_len >= 80 and body_len <= 10280 then
+      return true
+    end
   end
 
   -- Quote Activation Notification
   if template_id == 10411 then
-    return true
+    if body_len >= 88 and body_len <= 524368 then
+      return true
+    end
   end
 
   -- Quote Activation Response
   if template_id == 10404 then
-    return true
+    if body_len >= 72 and body_len <= 524352 then
+      return true
+    end
   end
 
   -- Quote Execution Report
   if template_id == 10407 then
-    return true
+    if body_len >= 80 and body_len <= 12320 then
+      return true
+    end
   end
 
   -- Rfq Broadcast
   if template_id == 10415 then
-    return true
+    if body_len == 104 then
+      return true
+    end
   end
 
   -- Rfq Reject Notification
   if template_id == 10420 then
-    return true
+    if body_len == 104 then
+      return true
+    end
   end
 
   -- Rfq Response
   if template_id == 10402 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Rfq Specialist Broadcast
   if template_id == 10419 then
-    return true
+    if body_len == 112 then
+      return true
+    end
   end
 
   -- Reject
@@ -30259,62 +30733,86 @@ eurex_t7_xti_fbe_v12_1.server_packet.fingerprint = function(buffer)
 
   -- Retransmit Me Message Response
   if template_id == 10027 then
-    return true
+    if body_len == 72 then
+      return true
+    end
   end
 
   -- Retransmit Response
   if template_id == 10009 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Service Availability Broadcast
   if template_id == 10030 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Service Availability Market Broadcast
   if template_id == 10044 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Specialist Delete All Order Broadcast
   if template_id == 10137 then
-    return true
+    if body_len >= 88 and body_len <= 2097208 then
+      return true
+    end
   end
 
   -- Specialist Instrument Event Notification
   if template_id == 10319 then
-    return true
+    if body_len == 88 then
+      return true
+    end
   end
 
   -- Specialist Order Book Notification
   if template_id == 10136 then
-    return true
+    if body_len >= 264 and body_len <= 8424 then
+      return true
+    end
   end
 
   -- Specialist Rfq Reply Notification
   if template_id == 10424 then
-    return true
+    if body_len == 136 then
+      return true
+    end
   end
 
   -- Specialist Rfq Reply Response
   if template_id == 10423 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Specialist Security State Change Response
   if template_id == 10318 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Status Broadcast
   if template_id == 10045 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Subscribe Response
   if template_id == 10005 then
-    return true
+    if body_len == 40 then
+      return true
+    end
   end
 
   -- Tes Approve Broadcast
@@ -30329,147 +30827,205 @@ eurex_t7_xti_fbe_v12_1.server_packet.fingerprint = function(buffer)
 
   -- Tes Delete Broadcast
   if template_id == 10606 then
-    return true
+    if body_len == 88 then
+      return true
+    end
   end
 
   -- Tes Execution Broadcast
   if template_id == 10610 then
-    return true
+    if body_len == 72 then
+      return true
+    end
   end
 
   -- Tes Response
   if template_id == 10611 then
-    return true
+    if body_len == 56 then
+      return true
+    end
   end
 
   -- Tes Trade Broadcast
   if template_id == 10614 then
-    return true
+    if body_len == 440 then
+      return true
+    end
   end
 
   -- Tes Trading Session Status Broadcast
   if template_id == 10615 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Tm Trading Session Status Broadcast
   if template_id == 10501 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Throttle Update Notification
   if template_id == 10028 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Trade Broadcast
   if template_id == 10500 then
-    return true
+    if body_len == 504 then
+      return true
+    end
   end
 
   -- Trading Session Status Broadcast
   if template_id == 10307 then
-    return true
+    if body_len == 96 then
+      return true
+    end
   end
 
   -- Trailing Stop Update Notification
   if template_id == 10127 then
-    return true
+    if body_len == 160 then
+      return true
+    end
   end
 
   -- Unsubscribe Response
   if template_id == 10007 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- User Login Response
   if template_id == 10019 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- User Logout Response
   if template_id == 10024 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Xetra En Light Approve Deal Notification
   if template_id == 10818 then
-    return true
+    if body_len == 128 then
+      return true
+    end
   end
 
   -- Xetra En Light Create Deal Notification
   if template_id == 10808 then
-    return true
+    if body_len >= 240 and body_len <= 10440 then
+      return true
+    end
   end
 
   -- Xetra En Light Deal Response
   if template_id == 10805 then
-    return true
+    if body_len == 104 then
+      return true
+    end
   end
 
   -- Xetra En Light Deal Status Notification
   if template_id == 10825 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Xetra En Light Delete All Quote Notification
   if template_id == 10824 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   -- Xetra En Light Negotiation Notification
   if template_id == 10813 then
-    return true
+    if body_len == 272 then
+      return true
+    end
   end
 
   -- Xetra En Light Negotiation Requester Notification
   if template_id == 10812 then
-    return true
+    if body_len >= 528 and body_len <= 4608 then
+      return true
+    end
   end
 
   -- Xetra En Light Negotiation Status Notification
   if template_id == 10815 then
-    return true
+    if body_len == 80 then
+      return true
+    end
   end
 
   -- Xetra En Light Open Negotiation Notification
   if template_id == 10811 then
-    return true
+    if body_len == 296 then
+      return true
+    end
   end
 
   -- Xetra En Light Open Negotiation Requester Notification
   if template_id == 10810 then
-    return true
+    if body_len >= 400 and body_len <= 4480 then
+      return true
+    end
   end
 
   -- Xetra En Light Quote Notification
   if template_id == 10807 then
-    return true
+    if body_len == 192 then
+      return true
+    end
   end
 
   -- Xetra En Light Quote Requester Notification
   if template_id == 10816 then
-    return true
+    if body_len >= 80 and body_len <= 28640 then
+      return true
+    end
   end
 
   -- Xetra En Light Quote Response
   if template_id == 10803 then
-    return true
+    if body_len == 64 then
+      return true
+    end
   end
 
   -- Xetra En Light Quote Snapshot Notification
   if template_id == 10823 then
-    return true
+    if body_len >= 48 and body_len <= 28608 then
+      return true
+    end
   end
 
   -- Xetra En Light Response
   if template_id == 10822 then
-    return true
+    if body_len == 32 then
+      return true
+    end
   end
 
   -- Xetra En Light Status Broadcast
   if template_id == 10814 then
-    return true
+    if body_len == 48 then
+      return true
+    end
   end
 
   return false

@@ -325,6 +325,11 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.contra_pid.size = 4
 
 -- Display: Contra Pid
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.contra_pid.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Contra Pid: No Value"
+  end
+
   return "Contra Pid: "..value
 end
 
@@ -334,6 +339,11 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.contra_pid.dissect = function(
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.contra_pid.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Contra Pid: No Value"
+  end
 
   parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.contra_pid, range, value, display)
 
@@ -551,6 +561,11 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.pid.size = 4
 
 -- Display: Pid
 cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.pid.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Pid: No Value"
+  end
+
   return "Pid: "..value
 end
 
@@ -560,6 +575,11 @@ cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.pid.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.pid.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Pid: No Value"
+  end
 
   parent:add(omi_cboe_cxaequities_multicasttopofbook_pitch_v1_0_10.fields.pid, range, value, display)
 

@@ -341,6 +341,11 @@ miax_emeraldoptions_ais_mach_v1_0_a.attributable_id.size = 4
 
 -- Display: Attributable Id
 miax_emeraldoptions_ais_mach_v1_0_a.attributable_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Attributable Id: No Value"
+  end
+
   return "Attributable Id: "..value
 end
 
@@ -350,6 +355,11 @@ miax_emeraldoptions_ais_mach_v1_0_a.attributable_id.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = miax_emeraldoptions_ais_mach_v1_0_a.attributable_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Attributable Id: No Value"
+  end
 
   parent:add(omi_miax_emeraldoptions_ais_mach_v1_0_a.fields.attributable_id, range, value, display)
 

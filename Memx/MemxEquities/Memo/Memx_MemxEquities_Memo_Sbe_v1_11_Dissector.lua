@@ -619,6 +619,11 @@ memx_memxequities_memo_sbe_v1_11.display_method.dissect = function(buffer, offse
 
   local display = memx_memxequities_memo_sbe_v1_11.display_method.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Display Method: No Value"
+  end
+
   parent:add(omi_memx_memxequities_memo_sbe_v1_11.fields.display_method, range, value, display)
 
   return offset + length, value
@@ -1218,6 +1223,11 @@ memx_memxequities_memo_sbe_v1_11.link_id_optional.dissect = function(buffer, off
 
   local display = memx_memxequities_memo_sbe_v1_11.link_id_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Link Id Optional: No Value"
+  end
+
   parent:add(omi_memx_memxequities_memo_sbe_v1_11.fields.link_id_optional, range, value, display)
 
   return offset + length, value
@@ -1253,6 +1263,11 @@ memx_memxequities_memo_sbe_v1_11.locate_reqd.dissect = function(buffer, offset, 
   end
 
   local display = memx_memxequities_memo_sbe_v1_11.locate_reqd.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Locate Reqd: No Value"
+  end
 
   parent:add(omi_memx_memxequities_memo_sbe_v1_11.fields.locate_reqd, range, value, display)
 
@@ -1540,6 +1555,11 @@ memx_memxequities_memo_sbe_v1_11.mpid_optional.dissect = function(buffer, offset
   end
 
   local display = memx_memxequities_memo_sbe_v1_11.mpid_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Mpid Optional: No Value"
+  end
 
   parent:add(omi_memx_memxequities_memo_sbe_v1_11.fields.mpid_optional, range, value, display)
 
@@ -1990,6 +2010,11 @@ memx_memxequities_memo_sbe_v1_11.origclordid_optional.dissect = function(buffer,
   end
 
   local display = memx_memxequities_memo_sbe_v1_11.origclordid_optional.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "OrigClOrdId Optional: No Value"
+  end
 
   parent:add(omi_memx_memxequities_memo_sbe_v1_11.fields.origclordid_optional, range, value, display)
 
@@ -2552,6 +2577,11 @@ memx_memxequities_memo_sbe_v1_11.side_optional.dissect = function(buffer, offset
 
   local display = memx_memxequities_memo_sbe_v1_11.side_optional.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side Optional: No Value"
+  end
+
   parent:add(omi_memx_memxequities_memo_sbe_v1_11.fields.side_optional, range, value, display)
 
   return offset + length, value
@@ -2715,6 +2745,11 @@ memx_memxequities_memo_sbe_v1_11.symbol_sfx.dissect = function(buffer, offset, p
   end
 
   local display = memx_memxequities_memo_sbe_v1_11.symbol_sfx.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Symbol Sfx: No Value"
+  end
 
   parent:add(omi_memx_memxequities_memo_sbe_v1_11.fields.symbol_sfx, range, value, display)
 

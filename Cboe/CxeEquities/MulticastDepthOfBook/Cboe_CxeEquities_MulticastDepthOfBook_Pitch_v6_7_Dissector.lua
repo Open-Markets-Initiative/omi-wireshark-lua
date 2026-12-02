@@ -494,6 +494,11 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_7.execution_venue.size = 4
 
 -- Display: Execution Venue
 cboe_cxeequities_multicastdepthofbook_pitch_v6_7.execution_venue.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Execution Venue: No Value"
+  end
+
   return "Execution Venue: "..value
 end
 
@@ -503,6 +508,11 @@ cboe_cxeequities_multicastdepthofbook_pitch_v6_7.execution_venue.dissect = funct
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = cboe_cxeequities_multicastdepthofbook_pitch_v6_7.execution_venue.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Execution Venue: No Value"
+  end
 
   parent:add(omi_cboe_cxeequities_multicastdepthofbook_pitch_v6_7.fields.execution_venue, range, value, display)
 

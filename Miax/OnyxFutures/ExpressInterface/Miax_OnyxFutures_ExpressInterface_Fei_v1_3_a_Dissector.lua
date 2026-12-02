@@ -283,6 +283,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.account.dissect = function(buffer, 
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.account, range, value, display)
 
   return offset + length, value
@@ -501,6 +506,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.client_order_id.dissect = function(
   end
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.client_order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Order Id: No Value"
+  end
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.client_order_id, range, value, display)
 
@@ -988,6 +998,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.liquidity_indicator.dissect = funct
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Liquidity Indicator: No Value"
+  end
+
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.liquidity_indicator, range, value, display)
 
   return offset + length, value
@@ -1428,6 +1443,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.operator_id.dissect = function(buff
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.operator_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Operator Id: No Value"
+  end
+
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.operator_id, range, value, display)
 
   return offset + length, value
@@ -1466,6 +1486,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.operator_location.dissect = functio
   end
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.operator_location.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Operator Location: No Value"
+  end
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.operator_location, range, value, display)
 
@@ -1755,6 +1780,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.original_client_order_id.dissect = 
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.original_client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Original Client Order Id: No Value"
+  end
+
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
@@ -1823,6 +1853,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.product_group_code.dissect = functi
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.product_group_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Product Group Code: No Value"
+  end
+
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.product_group_code, range, value, display)
 
   return offset + length, value
@@ -1867,6 +1902,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.purge_group.size = 1
 
 -- Display: Purge Group
 miax_onyxfutures_expressinterface_fei_v1_3_a.purge_group.display = function(value)
+  -- Check if field has value
+  if value == nil or value == 0 or value == " " then
+    return "Purge Group: No Value"
+  end
+
   return "Purge Group: "..value
 end
 
@@ -1874,8 +1914,21 @@ end
 miax_onyxfutures_expressinterface_fei_v1_3_a.purge_group.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_3_a.purge_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.purge_group.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Purge Group: No Value"
+  end
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.purge_group, range, value, display)
 
@@ -2198,6 +2251,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.self_trade_protection_group.dissect
   end
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.self_trade_protection_group.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Self Trade Protection Group: No Value"
+  end
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.self_trade_protection_group, range, value, display)
 
@@ -2603,6 +2661,11 @@ miax_onyxfutures_expressinterface_fei_v1_3_a.text_memo.dissect = function(buffer
   end
 
   local display = miax_onyxfutures_expressinterface_fei_v1_3_a.text_memo.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text Memo: No Value"
+  end
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_3_a.fields.text_memo, range, value, display)
 

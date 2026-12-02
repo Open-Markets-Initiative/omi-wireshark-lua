@@ -233,6 +233,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.account.dissect = function(buffer, off
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.account, range, value, display)
 
   return offset + length, value
@@ -356,6 +361,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.client_order_id.dissect = function(buf
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Order Id: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.client_order_id, range, value, display)
 
   return offset + length, value
@@ -394,6 +404,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.comp_id.dissect = function(buffer, off
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.comp_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Comp Id: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.comp_id, range, value, display)
 
@@ -509,6 +524,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.execution_id.dissect = function(buffer
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.execution_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Id: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.execution_id, range, value, display)
 
   return offset + length, value
@@ -549,30 +569,68 @@ jse_itac_enhancednativetrading_ntgi_v4_04.execution_type = {}
 jse_itac_enhancednativetrading_ntgi_v4_04.execution_type.size = 1
 
 -- Display: Execution Type
-jse_itac_enhancednativetrading_ntgi_v4_04.execution_type.labels = {
-  ["0"] = "Execution Type: New (0)",
-  ["4"] = "Execution Type: Cancelled (4)",
-  ["5"] = "Execution Type: Amended Modified (5)",
-  ["8"] = "Execution Type: Rejected (8)",
-  ["9"] = "Execution Type: Suspended (9)",
-  ["C"] = "Execution Type: Expired (C)",
-  ["F"] = "Execution Type: Trade (F)",
-  ["G"] = "Execution Type: Trade Correct (G)",
-  ["H"] = "Execution Type: Trade Cancel (H)",
-  ["D"] = "Execution Type: Restated (D)",
-  ["L"] = "Execution Type: Triggered (L)",
-}
-
 jse_itac_enhancednativetrading_ntgi_v4_04.execution_type.display = function(value)
-  return jse_itac_enhancednativetrading_ntgi_v4_04.execution_type.labels[value] or "Execution Type: Unknown("..value..")"
+  -- Check if field has value
+  if value == nil or value == 0 then
+    return "Execution Type: No Value"
+  end
+
+  if value == "0" then
+    return "Execution Type: New (0)"
+  end
+  if value == "4" then
+    return "Execution Type: Cancelled (4)"
+  end
+  if value == "5" then
+    return "Execution Type: Amended Modified (5)"
+  end
+  if value == "8" then
+    return "Execution Type: Rejected (8)"
+  end
+  if value == "9" then
+    return "Execution Type: Suspended (9)"
+  end
+  if value == "C" then
+    return "Execution Type: Expired (C)"
+  end
+  if value == "F" then
+    return "Execution Type: Trade (F)"
+  end
+  if value == "G" then
+    return "Execution Type: Trade Correct (G)"
+  end
+  if value == "H" then
+    return "Execution Type: Trade Cancel (H)"
+  end
+  if value == "D" then
+    return "Execution Type: Restated (D)"
+  end
+  if value == "L" then
+    return "Execution Type: Triggered (L)"
+  end
+
+  return "Execution Type: Unknown("..value..")"
 end
 
 -- Dissect: Execution Type
 jse_itac_enhancednativetrading_ntgi_v4_04.execution_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_enhancednativetrading_ntgi_v4_04.execution_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.execution_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Type: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.execution_type, range, value, display)
 
@@ -613,6 +671,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.expire_time.dissect = function(buffer,
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.expire_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Expire Time: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.expire_time, range, value, display)
 
   return offset + length, value
@@ -626,6 +689,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.far_maturity_date.size = 8
 
 -- Display: Far Maturity Date
 jse_itac_enhancednativetrading_ntgi_v4_04.far_maturity_date.display = function(value)
+  -- Check if field has value
+  if value == '' then
+    return "Far Maturity Date: No Value"
+  end
+
   if #value < 8 then
     return "Far Maturity Date: "..value
   end
@@ -650,6 +718,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.far_maturity_date.dissect = function(b
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.far_maturity_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Far Maturity Date: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.far_maturity_date, range, value, display)
 
@@ -713,6 +786,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.firm_list.dissect = function(buffer, o
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.firm_list.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Firm List: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.firm_list, range, value, display)
 
   return offset + length, value
@@ -752,6 +830,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.headline.dissect = function(buffer, of
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.headline.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Headline: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.headline, range, value, display)
 
   return offset + length, value
@@ -790,6 +873,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.instruments.dissect = function(buffer,
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.instruments.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Instruments: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.instruments, range, value, display)
 
@@ -975,6 +1063,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.maturity_date.size = 8
 
 -- Display: Maturity Date
 jse_itac_enhancednativetrading_ntgi_v4_04.maturity_date.display = function(value)
+  -- Check if field has value
+  if value == '' then
+    return "Maturity Date: No Value"
+  end
+
   if #value < 8 then
     return "Maturity Date: "..value
   end
@@ -999,6 +1092,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.maturity_date.dissect = function(buffe
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.maturity_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Maturity Date: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.maturity_date, range, value, display)
 
@@ -1213,6 +1311,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.new_password.dissect = function(buffer
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.new_password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "New Password: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.new_password, range, value, display)
 
   return offset + length, value
@@ -1281,6 +1384,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.order_id_alpha_12.dissect = function(b
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.order_id_alpha_12.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Id Alpha 12: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.order_id_alpha_12, range, value, display)
 
@@ -1476,6 +1584,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.orig_client_order_id.dissect = functio
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.orig_client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Orig Client Order Id: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.orig_client_order_id, range, value, display)
 
   return offset + length, value
@@ -1515,6 +1628,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.orig_time.dissect = function(buffer, o
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.orig_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Orig Time: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.orig_time, range, value, display)
 
   return offset + length, value
@@ -1553,6 +1671,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.original_client_order_id.dissect = fun
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.original_client_order_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Original Client Order Id: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.original_client_order_id, range, value, display)
 
@@ -1615,6 +1738,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.password.dissect = function(buffer, of
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.password.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.password, range, value, display)
 
@@ -1701,6 +1829,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.reason.dissect = function(buffer, offs
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reason: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.reason, range, value, display)
 
   return offset + length, value
@@ -1739,6 +1872,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.reference_instrument.dissect = functio
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.reference_instrument.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reference Instrument: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.reference_instrument, range, value, display)
 
@@ -1859,6 +1997,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.reject_reason.dissect = function(buffe
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.reject_reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reject Reason: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.reject_reason, range, value, display)
 
   return offset + length, value
@@ -1898,6 +2041,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.rfq_id.dissect = function(buffer, offs
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.rfq_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Rfq Id: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.rfq_id, range, value, display)
 
   return offset + length, value
@@ -1936,6 +2084,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.secondary_trade_report_id.dissect = fu
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.secondary_trade_report_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Secondary Trade Report Id: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.secondary_trade_report_id, range, value, display)
 
@@ -1998,6 +2151,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.security_request_id.dissect = function
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.security_request_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Security Request Id: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.security_request_id, range, value, display)
 
@@ -2096,6 +2254,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.segment.dissect = function(buffer, off
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.segment, range, value, display)
 
@@ -2297,6 +2460,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.text.dissect = function(buffer, offset
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.text.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Text: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.text, range, value, display)
 
   return offset + length, value
@@ -2372,6 +2540,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.trader_mnemonic.dissect = function(buf
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.trader_mnemonic.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trader Mnemonic: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.trader_mnemonic, range, value, display)
 
@@ -2516,6 +2689,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.underlyings.dissect = function(buffer,
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.underlyings.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Underlyings: No Value"
+  end
+
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.underlyings, range, value, display)
 
   return offset + length, value
@@ -2583,6 +2761,11 @@ jse_itac_enhancednativetrading_ntgi_v4_04.user_list.dissect = function(buffer, o
   end
 
   local display = jse_itac_enhancednativetrading_ntgi_v4_04.user_list.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "User List: No Value"
+  end
 
   parent:add(omi_jse_itac_enhancednativetrading_ntgi_v4_04.fields.user_list, range, value, display)
 

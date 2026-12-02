@@ -330,6 +330,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.auction_type.dissect = function(buffer, of
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.auction_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Auction Type: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.auction_type, range, value, display)
 
   return offset + length, value
@@ -532,6 +537,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.closing_price_indicator.dissect = function
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.closing_price_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Closing Price Indicator: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.closing_price_indicator, range, value, display)
 
   return offset + length, value
@@ -583,6 +593,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.country_of_register.dissect = function(buf
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.country_of_register.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Country Of Register: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.country_of_register, range, value, display)
 
   return offset + length, value
@@ -610,6 +625,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.currency.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Currency: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.currency, range, value, display)
 
@@ -661,6 +681,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.description.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.description.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Description: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.description, range, value, display)
 
@@ -763,6 +788,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.event_code.dissect = function(buffer, offs
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.event_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Event Code: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.event_code, range, value, display)
 
   return offset + length, value
@@ -790,6 +820,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.ex_marker_code.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.ex_marker_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Ex Marker Code: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.ex_marker_code, range, value, display)
 
@@ -874,6 +909,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.expiration_date.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.expiration_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Expiration Date: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.expiration_date, range, value, display)
 
@@ -1030,6 +1070,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.group_id.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.group_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Group Id: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.group_id, range, value, display)
 
   return offset + length, value
@@ -1166,6 +1211,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.imbalance_direction.dissect = function(buf
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.imbalance_direction.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Imbalance Direction: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.imbalance_direction, range, value, display)
 
   return offset + length, value
@@ -1246,6 +1296,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.isin.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.isin.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.isin, range, value, display)
 
   return offset + length, value
@@ -1306,6 +1361,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.last_price_in_preceding_session_date.disse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.last_price_in_preceding_session_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Last Price In Preceding Session Date: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.last_price_in_preceding_session_date, range, value, display)
 
@@ -1443,6 +1503,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.listing_end_date.dissect = function(buffer
   local value = trim_right_spaces(range:string())
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.listing_end_date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Listing End Date: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.listing_end_date, range, value, display)
 
   return offset + length, value
@@ -1474,6 +1539,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.listing_start_date.dissect = function(buff
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.listing_start_date.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Listing Start Date: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.listing_start_date, range, value, display)
 
@@ -1532,6 +1602,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.login_status.dissect = function(buffer, of
   end
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.login_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Login Status: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.login_status, range, value, display)
 
@@ -1755,6 +1830,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.new_end_time.dissect = function(buffer, of
   local value = trim_right_spaces(range:string())
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.new_end_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "New End Time: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.new_end_time, range, value, display)
 
   return offset + length, value
@@ -1917,6 +1997,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.opening_price_indicator.dissect = function
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.opening_price_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Opening Price Indicator: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.opening_price_indicator, range, value, display)
 
   return offset + length, value
@@ -1998,6 +2083,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.participant.dissect = function(buffer, off
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.participant.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Participant: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.participant, range, value, display)
 
   return offset + length, value
@@ -2033,6 +2123,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.partition_id.dissect = function(buffer, of
   end
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.partition_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Partition Id: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.partition_id, range, value, display)
 
@@ -2149,6 +2244,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.recovery_status.dissect = function(buffer,
   end
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.recovery_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Recovery Status: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.recovery_status, range, value, display)
 
@@ -2478,6 +2578,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.security_exchange.dissect = function(buffe
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.security_exchange.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Security Exchange: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.security_exchange, range, value, display)
 
   return offset + length, value
@@ -2577,6 +2682,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.sedol.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.sedol.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Sedol: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.sedol, range, value, display)
 
   return offset + length, value
@@ -2604,6 +2714,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.segment.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.segment, range, value, display)
 
@@ -2726,6 +2841,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.side.dissect = function(buffer, offset, pa
   end
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.side.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Side: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.side, range, value, display)
 
@@ -2922,6 +3042,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.symbol.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.symbol.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Symbol: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.symbol, range, value, display)
 
   return offset + length, value
@@ -2995,6 +3120,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.tick_id.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.tick_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Tick Id: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.tick_id, range, value, display)
 
@@ -3204,6 +3334,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.trade_qualifier.dissect = function(buffer,
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.trade_qualifier.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 and range:raw() ~= "\32" then
+    display = "Trade Qualifier: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
@@ -3341,6 +3476,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.trading_status.dissect = function(buffer, 
 
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.trading_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Status: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.trading_status, range, value, display)
 
   return offset + length, value
@@ -3450,6 +3590,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.username.dissect = function(buffer, offset
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.username.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Username: No Value"
+  end
+
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.username, range, value, display)
 
   return offset + length, value
@@ -3477,6 +3622,11 @@ lseg_lse24_level2mborecovery_gtp_v1_0.venue_instrument_id.dissect = function(buf
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse24_level2mborecovery_gtp_v1_0.venue_instrument_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Venue Instrument Id: No Value"
+  end
 
   parent:add(omi_lseg_lse24_level2mborecovery_gtp_v1_0.fields.venue_instrument_id, range, value, display)
 

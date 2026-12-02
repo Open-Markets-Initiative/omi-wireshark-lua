@@ -321,6 +321,13 @@ finra_finraorf_tdds_dfi_v2_0.closing_price.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.closing_price, range, value, "Closing Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.closing_price, range, value, "Closing Price: Not Applicable")
@@ -466,6 +473,13 @@ finra_finraorf_tdds_dfi_v2_0.daily_high_price.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.daily_high_price, range, value, "Daily High Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.daily_high_price, range, value, "Daily High Price: Not Applicable")
@@ -519,6 +533,13 @@ finra_finraorf_tdds_dfi_v2_0.daily_low_price.dissect = function(buffer, offset, 
   local length = finra_finraorf_tdds_dfi_v2_0.daily_low_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.daily_low_price, range, value, "Daily Low Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -574,6 +595,13 @@ finra_finraorf_tdds_dfi_v2_0.day.dissect = function(buffer, offset, packet, pare
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.day, range, value, "Day: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.day, range, value, "Day: Not Applicable")
@@ -604,6 +632,13 @@ finra_finraorf_tdds_dfi_v2_0.high_price.dissect = function(buffer, offset, packe
   local length = finra_finraorf_tdds_dfi_v2_0.high_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.high_price, range, value, "High Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -659,6 +694,13 @@ finra_finraorf_tdds_dfi_v2_0.hour.dissect = function(buffer, offset, packet, par
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.hour, range, value, "Hour: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.hour, range, value, "Hour: Not Applicable")
@@ -689,6 +731,13 @@ finra_finraorf_tdds_dfi_v2_0.last_sale_price.dissect = function(buffer, offset, 
   local length = finra_finraorf_tdds_dfi_v2_0.last_sale_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.last_sale_price, range, value, "Last Sale Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -776,6 +825,13 @@ finra_finraorf_tdds_dfi_v2_0.low_price.dissect = function(buffer, offset, packet
   local length = finra_finraorf_tdds_dfi_v2_0.low_price.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.low_price, range, value, "Low Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -957,6 +1013,13 @@ finra_finraorf_tdds_dfi_v2_0.message_sequence_number.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
@@ -987,6 +1050,13 @@ finra_finraorf_tdds_dfi_v2_0.millisecond.dissect = function(buffer, offset, pack
   local length = finra_finraorf_tdds_dfi_v2_0.millisecond.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.millisecond, range, value, "Millisecond: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1019,6 +1089,13 @@ finra_finraorf_tdds_dfi_v2_0.minute.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.minute, range, value, "Minute: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.minute, range, value, "Minute: Not Applicable")
@@ -1050,6 +1127,13 @@ finra_finraorf_tdds_dfi_v2_0.month.dissect = function(buffer, offset, packet, pa
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.month, range, value, "Month: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.month, range, value, "Month: Not Applicable")
@@ -1080,6 +1164,13 @@ finra_finraorf_tdds_dfi_v2_0.net_change_amount.dissect = function(buffer, offset
   local length = finra_finraorf_tdds_dfi_v2_0.net_change_amount.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.net_change_amount, range, value, "Net Change Amount: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1167,6 +1258,13 @@ finra_finraorf_tdds_dfi_v2_0.original_message_sequence_number.dissect = function
   local length = finra_finraorf_tdds_dfi_v2_0.original_message_sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.original_message_sequence_number, range, value, "Original Message Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1262,6 +1360,13 @@ finra_finraorf_tdds_dfi_v2_0.report_volume.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.report_volume, range, value, "Report Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.report_volume, range, value, "Report Volume: Not Applicable")
@@ -1292,6 +1397,13 @@ finra_finraorf_tdds_dfi_v2_0.report_volume_short.dissect = function(buffer, offs
   local length = finra_finraorf_tdds_dfi_v2_0.report_volume_short.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.report_volume_short, range, value, "Report Volume Short: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1495,6 +1607,13 @@ finra_finraorf_tdds_dfi_v2_0.second.dissect = function(buffer, offset, packet, p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.second, range, value, "Second: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.second, range, value, "Second: Not Applicable")
@@ -1571,6 +1690,13 @@ finra_finraorf_tdds_dfi_v2_0.sellers_sale_days.dissect = function(buffer, offset
   local length = finra_finraorf_tdds_dfi_v2_0.sellers_sale_days.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.sellers_sale_days, range, value, "Sellers Sale Days: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1670,6 +1796,13 @@ finra_finraorf_tdds_dfi_v2_0.total_security_volume.dissect = function(buffer, of
   local length = finra_finraorf_tdds_dfi_v2_0.total_security_volume.size
   local range = buffer(offset, length)
   local value = ascii_to_uint64(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = UInt64.new("0")
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.total_security_volume, range, value, "Total Security Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = UInt64.new("0")
@@ -1778,6 +1911,13 @@ finra_finraorf_tdds_dfi_v2_0.trade_price_short.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.trade_price_short, range, value, "Trade Price Short: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.trade_price_short, range, value, "Trade Price Short: Not Applicable")
@@ -1853,6 +1993,13 @@ finra_finraorf_tdds_dfi_v2_0.year.dissect = function(buffer, offset, packet, par
   local length = finra_finraorf_tdds_dfi_v2_0.year.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.year, range, value, "Year: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

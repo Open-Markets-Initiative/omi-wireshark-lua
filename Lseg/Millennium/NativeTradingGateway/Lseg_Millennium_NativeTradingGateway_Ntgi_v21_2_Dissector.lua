@@ -304,6 +304,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.account.dissect = function(buffe
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.account.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Account: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.account, range, value, display)
 
   return offset + length, value
@@ -595,6 +600,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_id.dissect = function(buffer
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.bid_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Bid Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.bid_id, range, value, display)
 
   return offset + length, value
@@ -818,6 +828,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.client_order_id.dissect = functi
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Client Order Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.client_order_id, range, value, display)
 
   return offset + length, value
@@ -856,6 +871,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_firm.dissect = function(b
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Firm: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.contra_firm, range, value, display)
 
@@ -923,6 +943,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_trader.dissect = function
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.contra_trader.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Contra Trader: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.contra_trader, range, value, display)
 
   return offset + length, value
@@ -961,6 +986,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.counterparty.dissect = function(
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.counterparty.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Counterparty: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.counterparty, range, value, display)
 
@@ -1161,6 +1191,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_id.dissect = function(
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_id, range, value, display)
 
   return offset + length, value
@@ -1260,6 +1295,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_ref_id.dissect 
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.execution_report_ref_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Execution Report Ref Id: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.execution_report_ref_id, range, value, display)
 
@@ -1600,6 +1640,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker.dissect = function(
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Maker: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_maker, range, value, display)
 
   return offset + length, value
@@ -1638,6 +1683,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_firm.dissect = func
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.market_maker_firm.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Maker Firm: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_maker_firm, range, value, display)
 
@@ -1700,6 +1750,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.market_makers.dissect = function
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.market_makers.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Makers: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.market_makers, range, value, display)
 
@@ -2017,6 +2072,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.new_password.dissect = function(
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.new_password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "New Password: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.new_password, range, value, display)
 
   return offset + length, value
@@ -2107,6 +2167,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_id.dissect = function(buff
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.offer_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Offer Id: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.offer_id, range, value, display)
 
@@ -2278,6 +2343,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.order_id.dissect = function(buff
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Order Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.order_id, range, value, display)
 
   return offset + length, value
@@ -2444,6 +2514,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.original_client_order_id.dissect
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.original_client_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Original Client Order Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.original_client_order_id, range, value, display)
 
   return offset + length, value
@@ -2567,6 +2642,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.password.dissect = function(buff
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.password.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.password, range, value, display)
 
   return offset + length, value
@@ -2605,6 +2685,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.password_expiry_day_count.dissec
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.password_expiry_day_count.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Password Expiry Day Count: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.password_expiry_day_count, range, value, display)
 
@@ -2701,6 +2786,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.public_order_id.dissect = functi
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.public_order_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Public Order Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.public_order_id, range, value, display)
 
   return offset + length, value
@@ -2768,6 +2858,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_msg_id.dissect = function(
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_msg_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Msg Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_msg_id, range, value, display)
 
   return offset + length, value
@@ -2806,6 +2901,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_req_id.dissect = function(
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.quote_req_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Quote Req Id: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.quote_req_id, range, value, display)
 
@@ -2940,6 +3040,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reason.dissect = function(buffer
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reason.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reason: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reason, range, value, display)
 
   return offset + length, value
@@ -3001,6 +3106,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_reason.dissect = function
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.reject_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reject Reason: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.reject_reason, range, value, display)
 
@@ -3329,6 +3439,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_id.dissect = function(buffer
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.rfq_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Rfq Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_id, range, value, display)
 
   return offset + length, value
@@ -3459,6 +3574,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.segment.dissect = function(buffe
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.segment, range, value, display)
 
@@ -3740,6 +3860,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.trader_id.dissect = function(buf
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.trader_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trader Id: No Value"
+  end
+
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.trader_id, range, value, display)
 
   return offset + length, value
@@ -3807,6 +3932,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.user_name.dissect = function(buf
   end
 
   local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.user_name.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "User Name: No Value"
+  end
 
   parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.user_name, range, value, display)
 

@@ -261,6 +261,11 @@ lseg_turquoise_level1_gtp_v24_4.auction_info.dissect = function(buffer, offset, 
 
   local display = lseg_turquoise_level1_gtp_v24_4.auction_info.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Auction Info: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.auction_info, range, value, display)
 
   return offset + length, value
@@ -300,6 +305,11 @@ lseg_turquoise_level1_gtp_v24_4.auction_type.dissect = function(buffer, offset, 
   end
 
   local display = lseg_turquoise_level1_gtp_v24_4.auction_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Auction Type: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.auction_type, range, value, display)
 
@@ -445,6 +455,11 @@ lseg_turquoise_level1_gtp_v24_4.cross_id.dissect = function(buffer, offset, pack
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_turquoise_level1_gtp_v24_4.cross_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Cross Id: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.cross_id, range, value, display)
 
   return offset + length, value
@@ -500,6 +515,11 @@ lseg_turquoise_level1_gtp_v24_4.currency.dissect = function(buffer, offset, pack
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_turquoise_level1_gtp_v24_4.currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Currency: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.currency, range, value, display)
 
@@ -572,6 +592,11 @@ lseg_turquoise_level1_gtp_v24_4.event_code.dissect = function(buffer, offset, pa
   end
 
   local display = lseg_turquoise_level1_gtp_v24_4.event_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Event Code: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.event_code, range, value, display)
 
@@ -710,6 +735,11 @@ lseg_turquoise_level1_gtp_v24_4.isin.dissect = function(buffer, offset, packet, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_turquoise_level1_gtp_v24_4.isin.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.isin, range, value, display)
 
@@ -886,6 +916,11 @@ lseg_turquoise_level1_gtp_v24_4.new_end_time.dissect = function(buffer, offset, 
   local value = trim_right_spaces(range:string())
   local display = lseg_turquoise_level1_gtp_v24_4.new_end_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "New End Time: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.new_end_time, range, value, display)
 
   return offset + length, value
@@ -1054,6 +1089,11 @@ lseg_turquoise_level1_gtp_v24_4.opening_closing_price_indicator.dissect = functi
   end
 
   local display = lseg_turquoise_level1_gtp_v24_4.opening_closing_price_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Opening Closing Price Indicator: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.opening_closing_price_indicator, range, value, display)
 
@@ -1329,6 +1369,11 @@ lseg_turquoise_level1_gtp_v24_4.segment.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_turquoise_level1_gtp_v24_4.segment.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.segment, range, value, display)
 
   return offset + length, value
@@ -1588,6 +1633,11 @@ lseg_turquoise_level1_gtp_v24_4.tick_id.dissect = function(buffer, offset, packe
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_turquoise_level1_gtp_v24_4.tick_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Tick Id: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.tick_id, range, value, display)
 
   return offset + length, value
@@ -1677,6 +1727,11 @@ lseg_turquoise_level1_gtp_v24_4.trade_qualifier.dissect = function(buffer, offse
 
   local display = lseg_turquoise_level1_gtp_v24_4.trade_qualifier.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 and range:raw() ~= "\32" then
+    display = "Trade Qualifier: No Value"
+  end
+
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
@@ -1763,6 +1818,11 @@ lseg_turquoise_level1_gtp_v24_4.trading_status.dissect = function(buffer, offset
   end
 
   local display = lseg_turquoise_level1_gtp_v24_4.trading_status.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Status: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.trading_status, range, value, display)
 
@@ -1872,6 +1932,11 @@ lseg_turquoise_level1_gtp_v24_4.venue_instrument_id.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_turquoise_level1_gtp_v24_4.venue_instrument_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Venue Instrument Id: No Value"
+  end
 
   parent:add(omi_lseg_turquoise_level1_gtp_v24_4.fields.venue_instrument_id, range, value, display)
 

@@ -304,6 +304,13 @@ athex_athexsecurities_realtime_ids_v5_2.accrued_interest.dissect = function(buff
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.accrued_interest, range, value, "Accrued Interest: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.accrued_interest, range, value, "Accrued Interest: Not Applicable")
@@ -335,6 +342,13 @@ athex_athexsecurities_realtime_ids_v5_2.ask_orders.dissect = function(buffer, of
   local length = athex_athexsecurities_realtime_ids_v5_2.ask_orders.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ask_orders, range, value, "Ask Orders: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -372,6 +386,13 @@ athex_athexsecurities_realtime_ids_v5_2.ask_price.dissect = function(buffer, off
   local length = athex_athexsecurities_realtime_ids_v5_2.ask_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ask_price, range, value, "Ask Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -411,6 +432,13 @@ athex_athexsecurities_realtime_ids_v5_2.ask_size.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ask_size, range, value, "Ask Size: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ask_size, range, value, "Ask Size: Not Applicable")
@@ -442,6 +470,13 @@ athex_athexsecurities_realtime_ids_v5_2.bid_orders.dissect = function(buffer, of
   local length = athex_athexsecurities_realtime_ids_v5_2.bid_orders.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.bid_orders, range, value, "Bid Orders: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -480,6 +515,13 @@ athex_athexsecurities_realtime_ids_v5_2.bid_price.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.bid_price, range, value, "Bid Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.bid_price, range, value, "Bid Price: Not Applicable")
@@ -517,6 +559,13 @@ athex_athexsecurities_realtime_ids_v5_2.bid_size.dissect = function(buffer, offs
   local length = athex_athexsecurities_realtime_ids_v5_2.bid_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.bid_size, range, value, "Bid Size: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -635,6 +684,13 @@ athex_athexsecurities_realtime_ids_v5_2.buy_order_number.dissect = function(buff
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.buy_order_number, range, value, "Buy Order Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.buy_order_number, range, value, "Buy Order Number: Not Applicable")
@@ -701,6 +757,13 @@ athex_athexsecurities_realtime_ids_v5_2.cancelled_trade_price.dissect = function
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, "Cancelled Trade Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, "Cancelled Trade Price: Not Applicable")
@@ -738,6 +801,13 @@ athex_athexsecurities_realtime_ids_v5_2.cancelled_volume.dissect = function(buff
   local length = athex_athexsecurities_realtime_ids_v5_2.cancelled_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.cancelled_volume, range, value, "Cancelled Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -777,6 +847,13 @@ athex_athexsecurities_realtime_ids_v5_2.ceiling_price.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ceiling_price, range, value, "Ceiling Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ceiling_price, range, value, "Ceiling Price: Not Applicable")
@@ -814,6 +891,13 @@ athex_athexsecurities_realtime_ids_v5_2.closing.dissect = function(buffer, offse
   local length = athex_athexsecurities_realtime_ids_v5_2.closing.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.closing, range, value, "Closing: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -853,6 +937,13 @@ athex_athexsecurities_realtime_ids_v5_2.closing_price.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.closing_price, range, value, "Closing Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.closing_price, range, value, "Closing Price: Not Applicable")
@@ -890,6 +981,13 @@ athex_athexsecurities_realtime_ids_v5_2.condition_volume.dissect = function(buff
   local length = athex_athexsecurities_realtime_ids_v5_2.condition_volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.condition_volume, range, value, "Condition Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1002,6 +1100,13 @@ athex_athexsecurities_realtime_ids_v5_2.floor_price.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.floor_price, range, value, "Floor Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.floor_price, range, value, "Floor Price: Not Applicable")
@@ -1092,6 +1197,13 @@ athex_athexsecurities_realtime_ids_v5_2.high.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.high, range, value, "High: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.high, range, value, "High: Not Applicable")
@@ -1129,6 +1241,13 @@ athex_athexsecurities_realtime_ids_v5_2.index_price.dissect = function(buffer, o
   local length = athex_athexsecurities_realtime_ids_v5_2.index_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.index_price, range, value, "Index Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1197,6 +1316,13 @@ athex_athexsecurities_realtime_ids_v5_2.last.dissect = function(buffer, offset, 
   local length = athex_athexsecurities_realtime_ids_v5_2.last.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.last, range, value, "Last: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1281,6 +1407,13 @@ athex_athexsecurities_realtime_ids_v5_2.low.dissect = function(buffer, offset, p
   local length = athex_athexsecurities_realtime_ids_v5_2.low.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.low, range, value, "Low: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1399,6 +1532,13 @@ athex_athexsecurities_realtime_ids_v5_2.matched_volume.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.matched_volume, range, value, "Matched Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.matched_volume, range, value, "Matched Volume: Not Applicable")
@@ -1470,6 +1610,13 @@ athex_athexsecurities_realtime_ids_v5_2.message_sequence_number.dissect = functi
   local length = athex_athexsecurities_realtime_ids_v5_2.message_sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1641,6 +1788,13 @@ athex_athexsecurities_realtime_ids_v5_2.notional_amount.dissect = function(buffe
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
@@ -1672,6 +1826,13 @@ athex_athexsecurities_realtime_ids_v5_2.open_interest.dissect = function(buffer,
   local length = athex_athexsecurities_realtime_ids_v5_2.open_interest.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.open_interest, range, value, "Open Interest: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1709,6 +1870,13 @@ athex_athexsecurities_realtime_ids_v5_2.opening_price.dissect = function(buffer,
   local length = athex_athexsecurities_realtime_ids_v5_2.opening_price.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.opening_price, range, value, "Opening Price: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1797,6 +1965,13 @@ athex_athexsecurities_realtime_ids_v5_2.order_number.dissect = function(buffer, 
   local length = athex_athexsecurities_realtime_ids_v5_2.order_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.order_number, range, value, "Order Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2020,6 +2195,13 @@ athex_athexsecurities_realtime_ids_v5_2.price.dissect = function(buffer, offset,
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.price, range, value, "Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.price, range, value, "Price: Not Applicable")
@@ -2129,6 +2311,13 @@ athex_athexsecurities_realtime_ids_v5_2.quote_levels.dissect = function(buffer, 
   local length = athex_athexsecurities_realtime_ids_v5_2.quote_levels.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.quote_levels, range, value, "Quote Levels: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2241,6 +2430,13 @@ athex_athexsecurities_realtime_ids_v5_2.sell_order_number.dissect = function(buf
   local length = athex_athexsecurities_realtime_ids_v5_2.sell_order_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.sell_order_number, range, value, "Sell Order Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2397,6 +2593,13 @@ athex_athexsecurities_realtime_ids_v5_2.start_of_day_price.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.start_of_day_price, range, value, "Start Of Day Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.start_of_day_price, range, value, "Start Of Day Price: Not Applicable")
@@ -2452,6 +2655,13 @@ athex_athexsecurities_realtime_ids_v5_2.text_size_in_english.dissect = function(
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.text_size_in_english, range, value, "Text Size In English: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.text_size_in_english, range, value, "Text Size In English: Not Applicable")
@@ -2482,6 +2692,13 @@ athex_athexsecurities_realtime_ids_v5_2.text_size_in_local.dissect = function(bu
   local length = athex_athexsecurities_realtime_ids_v5_2.text_size_in_local.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.text_size_in_local, range, value, "Text Size In Local: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2569,6 +2786,13 @@ athex_athexsecurities_realtime_ids_v5_2.total_value.dissect = function(buffer, o
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.total_value, range, value, "Total Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.total_value, range, value, "Total Value: Not Applicable")
@@ -2607,6 +2831,13 @@ athex_athexsecurities_realtime_ids_v5_2.total_volume.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.total_volume, range, value, "Total Volume: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.total_volume, range, value, "Total Volume: Not Applicable")
@@ -2638,6 +2869,13 @@ athex_athexsecurities_realtime_ids_v5_2.trade_number.dissect = function(buffer, 
   local length = athex_athexsecurities_realtime_ids_v5_2.trade_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.trade_number, range, value, "Trade Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2778,6 +3016,13 @@ athex_athexsecurities_realtime_ids_v5_2.volume.dissect = function(buffer, offset
   local length = athex_athexsecurities_realtime_ids_v5_2.volume.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.volume, range, value, "Volume: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

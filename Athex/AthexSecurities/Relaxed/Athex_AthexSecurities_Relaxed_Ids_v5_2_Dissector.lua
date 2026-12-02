@@ -814,6 +814,13 @@ athex_athexsecurities_relaxed_ids_v5_2.message_sequence_number.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
@@ -1045,6 +1052,13 @@ athex_athexsecurities_relaxed_ids_v5_2.otc_post_trade_indicator.dissect = functi
   local length = athex_athexsecurities_relaxed_ids_v5_2.otc_post_trade_indicator.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.otc_post_trade_indicator, range, value, "Otc Post Trade Indicator: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

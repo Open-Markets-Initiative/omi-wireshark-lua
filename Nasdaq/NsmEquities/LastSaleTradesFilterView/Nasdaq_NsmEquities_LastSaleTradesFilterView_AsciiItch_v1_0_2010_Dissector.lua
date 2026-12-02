@@ -405,6 +405,13 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.corrected_trade_
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.corrected_trade_price, range, value, "Corrected Trade Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.corrected_trade_price, range, value, "Corrected Trade Price: Not Applicable")
@@ -436,6 +443,13 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.corrected_trade_
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.corrected_trade_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.corrected_trade_size, range, value, "Corrected Trade Size: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -990,6 +1004,13 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.original_trade_p
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.original_trade_price, range, value, "Original Trade Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.original_trade_price, range, value, "Original Trade Price: Not Applicable")
@@ -1021,6 +1042,13 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.original_trade_s
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.original_trade_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.original_trade_size, range, value, "Original Trade Size: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1404,6 +1432,13 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.timestamp.dissec
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.timestamp, range, value, "Timestamp: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.timestamp, range, value, "Timestamp: Not Applicable")
@@ -1464,6 +1499,13 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.trade_price.diss
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.trade_price, range, value, "Trade Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.trade_price, range, value, "Trade Price: Not Applicable")
@@ -1495,6 +1537,13 @@ nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.trade_size.disse
   local length = nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.trade_size.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_nasdaq_nsmequities_lastsaletradesfilterview_asciiitch_v1_0_2010.fields.trade_size, range, value, "Trade Size: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0

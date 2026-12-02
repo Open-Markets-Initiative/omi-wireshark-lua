@@ -442,13 +442,20 @@ jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification = {
 jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification.size = 2
 
 -- Display: Issue Classification Large Classification
-jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification.labels = {
-  ["01"] = "Issue Classification Large Classification: Stockrelated (01)",
-  ["02"] = "Issue Classification Large Classification: Cbrelated (02)",
-}
-
 jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification.display = function(value)
-  return jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification.labels[value] or "Issue Classification Large Classification: Unknown("..value..")"
+  if value == "01" then
+    return "Issue Classification Large Classification: Stockrelated (01)"
+  end
+  if value == "02" then
+    return "Issue Classification Large Classification: Cbrelated (02)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Issue Classification Large Classification: No Value"
+  end
+
+  return "Issue Classification Large Classification: Unknown("..value..")"
 end
 
 -- Dissect: Issue Classification Large Classification
@@ -457,6 +464,11 @@ jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification.dis
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Issue Classification Large Classification: No Value"
+  end
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.issue_classification_large_classification, range, value, display)
 
@@ -471,6 +483,11 @@ jpx_tseequities_tostnet_flex_v19_5.issue_classification_medium_classification.si
 
 -- Display: Issue Classification Medium Classification
 jpx_tseequities_tostnet_flex_v19_5.issue_classification_medium_classification.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Issue Classification Medium Classification: No Value"
+  end
+
   return "Issue Classification Medium Classification: "..value
 end
 
@@ -480,6 +497,11 @@ jpx_tseequities_tostnet_flex_v19_5.issue_classification_medium_classification.di
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_tostnet_flex_v19_5.issue_classification_medium_classification.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Issue Classification Medium Classification: No Value"
+  end
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.issue_classification_medium_classification, range, value, display)
 
@@ -631,6 +653,13 @@ jpx_tseequities_tostnet_flex_v19_5.message_length.dissect = function(buffer, off
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.message_length, range, value, "Message Length: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.message_length, range, value, "Message Length: Not Applicable")
@@ -693,6 +722,13 @@ jpx_tseequities_tostnet_flex_v19_5.multicast_group_number.dissect = function(buf
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: Not Applicable")
@@ -751,6 +787,11 @@ jpx_tseequities_tostnet_flex_v19_5.precise_time.dissect = function(buffer, offse
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_tostnet_flex_v19_5.precise_time.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Precise Time: No Value"
+  end
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.precise_time, range, value, display)
 
@@ -827,6 +868,13 @@ jpx_tseequities_tostnet_flex_v19_5.price_value.dissect = function(buffer, offset
   local length = jpx_tseequities_tostnet_flex_v19_5.price_value.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.price_value, range, value, "Price Value: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -933,6 +981,13 @@ jpx_tseequities_tostnet_flex_v19_5.sequence_number.dissect = function(buffer, of
   local length = jpx_tseequities_tostnet_flex_v19_5.sequence_number.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1284,6 +1339,11 @@ jpx_tseequities_tostnet_flex_v19_5.time.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_tostnet_flex_v19_5.time.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Time: No Value"
+  end
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.time, range, value, display)
 
@@ -2122,7 +2182,7 @@ jpx_tseequities_tostnet_flex_v19_5.issue_classification.fields = function(buffer
   -- Issue Classification Large Classification: 2 Byte Ascii String Enum with 2 values
   index, issue_classification_large_classification = jpx_tseequities_tostnet_flex_v19_5.issue_classification_large_classification.dissect(buffer, index, packet, parent)
 
-  -- Issue Classification Medium Classification: 2 Byte Ascii String
+  -- Issue Classification Medium Classification: 2 Byte Ascii String Nullable
   index, issue_classification_medium_classification = jpx_tseequities_tostnet_flex_v19_5.issue_classification_medium_classification.dissect(buffer, index, packet, parent)
 
   return index

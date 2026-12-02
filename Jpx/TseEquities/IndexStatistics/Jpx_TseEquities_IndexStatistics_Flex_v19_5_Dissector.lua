@@ -611,6 +611,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.current_price_value.dissect = functio
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, "Current Price Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, "Current Price Value: Not Applicable")
@@ -648,6 +655,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison.dissect = funct
   local length = jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison, range, value, "Day On Day Comparison: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -687,6 +701,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison_rate.dissect = 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, "Day On Day Comparison Rate: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, "Day On Day Comparison Rate: Not Applicable")
@@ -725,6 +746,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average_value.dissect = 
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, "Direct Yield Average Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, "Direct Yield Average Value: Not Applicable")
@@ -762,6 +790,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value.dissect = fu
   local length = jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average_value, range, value, "Divergence Average Value: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1128,6 +1163,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_value.dissect = function(buffer
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, "Index Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, "Index Value: Not Applicable")
@@ -1271,13 +1313,20 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classifica
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classification.size = 2
 
 -- Display: Issue Classification Large Classification
-jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classification.labels = {
-  ["01"] = "Issue Classification Large Classification: Stockrelated (01)",
-  ["02"] = "Issue Classification Large Classification: Cbrelated (02)",
-}
-
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classification.display = function(value)
-  return jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classification.labels[value] or "Issue Classification Large Classification: Unknown("..value..")"
+  if value == "01" then
+    return "Issue Classification Large Classification: Stockrelated (01)"
+  end
+  if value == "02" then
+    return "Issue Classification Large Classification: Cbrelated (02)"
+  end
+
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Issue Classification Large Classification: No Value"
+  end
+
+  return "Issue Classification Large Classification: Unknown("..value..")"
 end
 
 -- Dissect: Issue Classification Large Classification
@@ -1286,6 +1335,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classifica
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classification.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Issue Classification Large Classification: No Value"
+  end
 
   parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification_large_classification, range, value, display)
 
@@ -1300,6 +1354,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_medium_classific
 
 -- Display: Issue Classification Medium Classification
 jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_medium_classification.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Issue Classification Medium Classification: No Value"
+  end
+
   return "Issue Classification Medium Classification: "..value
 end
 
@@ -1309,6 +1368,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_medium_classific
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_medium_classification.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Issue Classification Medium Classification: No Value"
+  end
 
   parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.issue_classification_medium_classification, range, value, display)
 
@@ -1360,6 +1424,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_length.dissect = function(buf
   local length = jpx_tseequities_indexstatistics_flex_v19_5.message_length.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_length, range, value, "Message Length: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1423,6 +1494,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.multicast_group_number.dissect = func
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: Not Applicable")
@@ -1459,6 +1537,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change.dissect = function(buffer,
   local length = jpx_tseequities_indexstatistics_flex_v19_5.net_change.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change, range, value, "Net Change: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1525,6 +1610,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate.dissect = function(bu
   local length = jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_rate, range, value, "Net Change Rate: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1762,6 +1854,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_average_value.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, "Parity Average Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, "Parity Average Value: Not Applicable")
@@ -1845,6 +1944,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.ratio.dissect = function(buffer, offs
   local length = jpx_tseequities_indexstatistics_flex_v19_5.ratio.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ratio, range, value, "Ratio: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2107,6 +2213,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.sequence_number.dissect = function(bu
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
@@ -2213,6 +2326,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_average_value.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, "Simple Average Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, "Simple Average Value: Not Applicable")
@@ -2251,6 +2371,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_value.diss
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, "Simple Stock Price Average Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, "Simple Stock Price Average Value: Not Applicable")
@@ -2288,6 +2415,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value.dissect = function
   local length = jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_value, range, value, "Simple Yield Value: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2733,6 +2867,11 @@ jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmm.dissect = function(buff
   local value = trim_right_spaces(range:string())
   local display = jpx_tseequities_indexstatistics_flex_v19_5.time_c_6_hhmm.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Time C 6 Hhmm: No Value"
+  end
+
   parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.time_c_6_hhmm, range, value, display)
 
   return offset + length, value
@@ -2810,6 +2949,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.total_market_value_amount.dissect = f
   local length = jpx_tseequities_indexstatistics_flex_v19_5.total_market_value_amount.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value_amount, range, value, "Total Market Value Amount: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -2994,6 +3140,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_value.dissect = functi
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, "Vwap By Market Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, "Vwap By Market Value: Not Applicable")
@@ -3032,6 +3185,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_value.di
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, "Weighted Stock Price Average Value: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, "Weighted Stock Price Average Value: Not Applicable")
@@ -3069,6 +3229,13 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_value.dissect = functi
   local length = jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_value.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Blank digits hold no value
+  if range:raw() == string.rep("\32", length) then
+    value = 0
+    parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_value, range, value, "Weighted Yield Value: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -6563,7 +6730,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.issue_classification.fields = functio
   -- Issue Classification Large Classification: 2 Byte Ascii String Enum with 2 values
   index, issue_classification_large_classification = jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_large_classification.dissect(buffer, index, packet, parent)
 
-  -- Issue Classification Medium Classification: 2 Byte Ascii String
+  -- Issue Classification Medium Classification: 2 Byte Ascii String Nullable
   index, issue_classification_medium_classification = jpx_tseequities_indexstatistics_flex_v19_5.issue_classification_medium_classification.dissect(buffer, index, packet, parent)
 
   return index

@@ -421,8 +421,21 @@ end
 jse_itac_marketdata_mitch_v4_07.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+
+  -- parse as byte
+  local value = range:uint()
+
+  -- check if value is non zero
+  if value ~= 0 then
+    value = range:string()
+  end
+
   local display = jse_itac_marketdata_mitch_v4_07.auction_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Auction Type: No Value"
+  end
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.auction_type, range, value, display)
 
@@ -755,6 +768,11 @@ jse_itac_marketdata_mitch_v4_07.expiration_date.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.expiration_date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Expiration Date: No Value"
+  end
+
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.expiration_date, range, value, display)
 
   return offset + length, value
@@ -1068,6 +1086,11 @@ jse_itac_marketdata_mitch_v4_07.issue_date.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.issue_date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Issue Date: No Value"
+  end
+
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.issue_date, range, value, display)
 
   return offset + length, value
@@ -1081,6 +1104,11 @@ jse_itac_marketdata_mitch_v4_07.issuer.size = 6
 
 -- Display: Issuer
 jse_itac_marketdata_mitch_v4_07.issuer.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Issuer: No Value"
+  end
+
   return "Issuer: "..value
 end
 
@@ -1090,6 +1118,11 @@ jse_itac_marketdata_mitch_v4_07.issuer.dissect = function(buffer, offset, packet
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.issuer.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Issuer: No Value"
+  end
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.issuer, range, value, display)
 
@@ -1133,6 +1166,11 @@ jse_itac_marketdata_mitch_v4_07.leg_1_symbol.size = 25
 
 -- Display: Leg 1 Symbol
 jse_itac_marketdata_mitch_v4_07.leg_1_symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Leg 1 Symbol: No Value"
+  end
+
   return "Leg 1 Symbol: "..value
 end
 
@@ -1142,6 +1180,11 @@ jse_itac_marketdata_mitch_v4_07.leg_1_symbol.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.leg_1_symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Leg 1 Symbol: No Value"
+  end
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.leg_1_symbol, range, value, display)
 
@@ -1156,6 +1199,11 @@ jse_itac_marketdata_mitch_v4_07.leg_2_symbol.size = 25
 
 -- Display: Leg 2 Symbol
 jse_itac_marketdata_mitch_v4_07.leg_2_symbol.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Leg 2 Symbol: No Value"
+  end
+
   return "Leg 2 Symbol: "..value
 end
 
@@ -1165,6 +1213,11 @@ jse_itac_marketdata_mitch_v4_07.leg_2_symbol.dissect = function(buffer, offset, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.leg_2_symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Leg 2 Symbol: No Value"
+  end
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.leg_2_symbol, range, value, display)
 
@@ -1613,6 +1666,11 @@ jse_itac_marketdata_mitch_v4_07.off_book_rfq_trade_type.size = 4
 
 -- Display: Off Book Rfq Trade Type
 jse_itac_marketdata_mitch_v4_07.off_book_rfq_trade_type.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Off Book Rfq Trade Type: No Value"
+  end
+
   return "Off Book Rfq Trade Type: "..value
 end
 
@@ -1622,6 +1680,11 @@ jse_itac_marketdata_mitch_v4_07.off_book_rfq_trade_type.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.off_book_rfq_trade_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Off Book Rfq Trade Type: No Value"
+  end
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.off_book_rfq_trade_type, range, value, display)
 
@@ -2323,6 +2386,11 @@ jse_itac_marketdata_mitch_v4_07.segment.size = 6
 
 -- Display: Segment
 jse_itac_marketdata_mitch_v4_07.segment.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Segment: No Value"
+  end
+
   return "Segment: "..value
 end
 
@@ -2332,6 +2400,11 @@ jse_itac_marketdata_mitch_v4_07.segment.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.segment.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.segment, range, value, display)
 
@@ -2835,6 +2908,11 @@ jse_itac_marketdata_mitch_v4_07.trade_date.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.trade_date.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trade Date: No Value"
+  end
+
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_date, range, value, display)
 
   return offset + length, value
@@ -2998,6 +3076,11 @@ jse_itac_marketdata_mitch_v4_07.underlying.size = 25
 
 -- Display: Underlying
 jse_itac_marketdata_mitch_v4_07.underlying.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Underlying: No Value"
+  end
+
   return "Underlying: "..value
 end
 
@@ -3007,6 +3090,11 @@ jse_itac_marketdata_mitch_v4_07.underlying.dissect = function(buffer, offset, pa
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = jse_itac_marketdata_mitch_v4_07.underlying.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Underlying: No Value"
+  end
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.underlying, range, value, display)
 

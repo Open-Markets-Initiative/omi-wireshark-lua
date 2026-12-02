@@ -305,6 +305,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.agency_cross_indicator.dissect = function(buf
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.agency_cross_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Agency Cross Indicator: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.agency_cross_indicator, range, value, display)
 
   return offset + length, value
@@ -347,6 +352,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.algorithmic_indicator.dissect = function(buff
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.algorithmic_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Algorithmic Indicator: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.algorithmic_indicator, range, value, display)
 
@@ -402,6 +412,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.auction_type.dissect = function(buffer, offse
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.auction_type.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Auction Type: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.auction_type, range, value, display)
 
@@ -460,6 +475,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.currency.dissect = function(buffer, offset, p
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.currency.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Currency: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.currency, range, value, display)
 
   return offset + length, value
@@ -500,6 +520,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.deferral_enrichment_type.dissect = function(b
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.deferral_enrichment_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Deferral Enrichment Type: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.deferral_enrichment_type, range, value, display)
 
   return offset + length, value
@@ -539,6 +564,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.duplicative_indicator.dissect = function(buff
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.duplicative_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Duplicative Indicator: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.duplicative_indicator, range, value, display)
 
@@ -611,6 +641,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.event_code.dissect = function(buffer, offset,
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.event_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Event Code: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.event_code, range, value, display)
 
@@ -686,6 +721,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.instrument_identification_code.dissect = func
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.instrument_identification_code.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Instrument Identification Code: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.instrument_identification_code, range, value, display)
 
   return offset + length, value
@@ -718,6 +758,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.instrument_identification_code_type.dissect =
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.instrument_identification_code_type.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Instrument Identification Code Type: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.instrument_identification_code_type, range, value, display)
 
   return offset + length, value
@@ -745,6 +790,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.isin.dissect = function(buffer, offset, packe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.isin.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Isin: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.isin, range, value, display)
 
@@ -800,6 +850,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.market_closing_price_flag.dissect = function(
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.market_closing_price_flag.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Market Closing Price Flag: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.market_closing_price_flag, range, value, display)
 
@@ -866,6 +921,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.market_mechanism.dissect = function(buffer, o
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.market_mechanism.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Market Mechanism: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.market_mechanism, range, value, display)
 
@@ -978,6 +1038,13 @@ lseg_lse_mifid2posttrade_gtp_v26_2.mifid_price.dissect = function(buffer, offset
   local range = buffer(offset, length)
   local value = tonumber(range:string())
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    value = 0
+    parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.mifid_price, range, value, "Mifid Price: No Value")
+    return offset + length, value
+  end
+
   if value == nil then
     value = 0
     local item = parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.mifid_price, range, value, "Mifid Price: Not Applicable")
@@ -1015,6 +1082,13 @@ lseg_lse_mifid2posttrade_gtp_v26_2.mifid_quantity.dissect = function(buffer, off
   local length = lseg_lse_mifid2posttrade_gtp_v26_2.mifid_quantity.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    value = 0
+    parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.mifid_quantity, range, value, "Mifid Quantity: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1105,6 +1179,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.modification_indicator.dissect = function(buf
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.modification_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Modification Indicator: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.modification_indicator, range, value, display)
 
   return offset + length, value
@@ -1145,6 +1224,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.negotiation_indicator.dissect = function(buff
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.negotiation_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Negotiation Indicator: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.negotiation_indicator, range, value, display)
 
   return offset + length, value
@@ -1177,6 +1261,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.new_end_time.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.new_end_time.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "New End Time: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.new_end_time, range, value, display)
 
   return offset + length, value
@@ -1205,6 +1294,13 @@ lseg_lse_mifid2posttrade_gtp_v26_2.notional_amount.dissect = function(buffer, of
   local length = lseg_lse_mifid2posttrade_gtp_v26_2.notional_amount.size
   local range = buffer(offset, length)
   local value = tonumber(range:string())
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    value = 0
+    parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.notional_amount, range, value, "Notional Amount: No Value")
+    return offset + length, value
+  end
 
   if value == nil then
     value = 0
@@ -1242,6 +1338,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.notional_currency.dissect = function(buffer, 
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.notional_currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Notional Currency: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.notional_currency, range, value, display)
 
@@ -1282,6 +1383,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.off_book_automated_indicator.dissect = functi
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.off_book_automated_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Off Book Automated Indicator: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.off_book_automated_indicator, range, value, display)
 
@@ -1349,6 +1455,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.partition_id.dissect = function(buffer, offse
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.partition_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Partition Id: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.partition_id, range, value, display)
 
   return offset + length, value
@@ -1388,6 +1499,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.post_trade_deferral_reason.dissect = function
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.post_trade_deferral_reason.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Post Trade Deferral Reason: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.post_trade_deferral_reason, range, value, display)
 
@@ -1429,6 +1545,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.price_formation_indicator.dissect = function(
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.price_formation_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Price Formation Indicator: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.price_formation_indicator, range, value, display)
 
   return offset + length, value
@@ -1456,6 +1577,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.price_major_currency.dissect = function(buffe
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.price_major_currency.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price Major Currency: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.price_major_currency, range, value, display)
 
@@ -1492,6 +1618,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.price_notation.dissect = function(buffer, off
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.price_notation.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Price Notation: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.price_notation, range, value, display)
 
   return offset + length, value
@@ -1523,6 +1654,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.pt_algo_trade.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.pt_algo_trade.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Pt Algo Trade: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.pt_algo_trade, range, value, display)
 
@@ -1556,6 +1692,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.pt_amendment_flag.dissect = function(buffer, 
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.pt_amendment_flag.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Pt Amendment Flag: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.pt_amendment_flag, range, value, display)
 
   return offset + length, value
@@ -1588,6 +1729,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.pt_cancellation_flag.dissect = function(buffe
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.pt_cancellation_flag.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Pt Cancellation Flag: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.pt_cancellation_flag, range, value, display)
 
   return offset + length, value
@@ -1616,6 +1762,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.pt_ref_price_waiver_flag.dissect = function(b
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.pt_ref_price_waiver_flag.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Pt Ref Price Waiver Flag: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.pt_ref_price_waiver_flag, range, value, display)
 
   return offset + length, value
@@ -1643,6 +1794,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.publication_date_and_time.dissect = function(
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.publication_date_and_time.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Publication Date And Time: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.publication_date_and_time, range, value, display)
 
@@ -1686,6 +1842,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.reference_price_indicator.dissect = function(
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.reference_price_indicator.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Reference Price Indicator: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.reference_price_indicator, range, value, display)
 
@@ -1922,6 +2083,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.segment.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.segment.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Segment: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.segment, range, value, display)
 
   return offset + length, value
@@ -2045,6 +2211,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.special_dividend_indicator.dissect = function
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.special_dividend_indicator.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Special Dividend Indicator: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.special_dividend_indicator, range, value, display)
 
   return offset + length, value
@@ -2125,6 +2296,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.tick_id.dissect = function(buffer, offset, pa
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.tick_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Tick Id: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.tick_id, range, value, display)
 
   return offset + length, value
@@ -2191,6 +2367,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.trade_qualifier.dissect = function(buffer, of
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.trade_qualifier.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 and range:raw() ~= "\32" then
+    display = "Trade Qualifier: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.trade_qualifier, range, value, display)
 
   return offset + length, value
@@ -2218,6 +2399,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.trading_date_and_time.dissect = function(buff
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.trading_date_and_time.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Trading Date And Time: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.trading_date_and_time, range, value, display)
 
@@ -2273,6 +2459,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.trading_mode.dissect = function(buffer, offse
   end
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.trading_mode.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Mode: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.trading_mode, range, value, display)
 
@@ -2377,6 +2568,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.trading_status.dissect = function(buffer, off
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.trading_status.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Trading Status: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.trading_status, range, value, display)
 
   return offset + length, value
@@ -2420,6 +2616,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.transaction_category.dissect = function(buffe
 
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.transaction_category.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Transaction Category: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.transaction_category, range, value, display)
 
   return offset + length, value
@@ -2447,6 +2648,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.transaction_identification_code.dissect = fun
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.transaction_identification_code.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Transaction Identification Code: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.transaction_identification_code, range, value, display)
 
@@ -2476,6 +2682,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.venue_instrument_id.dissect = function(buffer
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.venue_instrument_id.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Venue Instrument Id: No Value"
+  end
+
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.venue_instrument_id, range, value, display)
 
   return offset + length, value
@@ -2503,6 +2714,11 @@ lseg_lse_mifid2posttrade_gtp_v26_2.venue_of_execution.dissect = function(buffer,
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string(ENC_WINDOWS_1252))
   local display = lseg_lse_mifid2posttrade_gtp_v26_2.venue_of_execution.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Venue Of Execution: No Value"
+  end
 
   parent:add(omi_lseg_lse_mifid2posttrade_gtp_v26_2.fields.venue_of_execution, range, value, display)
 

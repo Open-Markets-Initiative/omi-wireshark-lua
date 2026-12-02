@@ -207,6 +207,11 @@ moex_asts_orderlistincremental_simba_v1_2.board.dissect = function(buffer, offse
   local value = trim_right_spaces(range:string())
   local display = moex_asts_orderlistincremental_simba_v1_2.board.display(value, buffer, offset, packet, parent)
 
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Board: No Value"
+  end
+
   parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.board, range, value, display)
 
   return offset + length, value
@@ -787,6 +792,11 @@ moex_asts_orderlistincremental_simba_v1_2.symbol.dissect = function(buffer, offs
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = moex_asts_orderlistincremental_simba_v1_2.symbol.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Symbol: No Value"
+  end
 
   parent:add(omi_moex_asts_orderlistincremental_simba_v1_2.fields.symbol, range, value, display)
 

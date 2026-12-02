@@ -705,6 +705,11 @@ nyse_arcaequities_integratedfeedretransmission_pillar_v2_5_h.firm_id.size = 5
 
 -- Display: Firm Id
 nyse_arcaequities_integratedfeedretransmission_pillar_v2_5_h.firm_id.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Firm Id: No Value"
+  end
+
   return "Firm Id: "..value
 end
 
@@ -714,6 +719,11 @@ nyse_arcaequities_integratedfeedretransmission_pillar_v2_5_h.firm_id.dissect = f
   local range = buffer(offset, length)
   local value = trim_right_spaces(range:string())
   local display = nyse_arcaequities_integratedfeedretransmission_pillar_v2_5_h.firm_id.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Firm Id: No Value"
+  end
 
   parent:add(omi_nyse_arcaequities_integratedfeedretransmission_pillar_v2_5_h.fields.firm_id, range, value, display)
 
@@ -2036,6 +2046,11 @@ nyse_arcaequities_integratedfeedretransmission_pillar_v2_5_h.session_state.disse
   end
 
   local display = nyse_arcaequities_integratedfeedretransmission_pillar_v2_5_h.session_state.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a null character
+  if range:range(0, 1):uint() == 0 then
+    display = "Session State: No Value"
+  end
 
   parent:add(omi_nyse_arcaequities_integratedfeedretransmission_pillar_v2_5_h.fields.session_state, range, value, display)
 
