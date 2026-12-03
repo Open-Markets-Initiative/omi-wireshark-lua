@@ -144,6 +144,7 @@ omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.fields.system_event_message = Proto
 
 -- Lseg TradeEcho Mifid2PostTrade Gtp 24.4 Generated Fields
 omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.fields.message_index = ProtoField.new("Message Index", "lseg.tradeecho.mifid2posttrade.gtp.v24.4.messageindex", ftypes.UINT16)
+omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "lseg.tradeecho.mifid2posttrade.gtp.v24.4.messagesequencenumber", ftypes.UINT64)
 
 -- Lseg TradeEcho Mifid2PostTrade Gtp 24.4 Expert Info
 lseg_tradeecho_mifid2posttrade_gtp_v24_4.experts = {}
@@ -177,6 +178,7 @@ show.application_messages = true
 show.headers = true
 show.padding = false
 show.indexes = true
+show.sequences = true
 
 -- Register Lseg TradeEcho Mifid2PostTrade Gtp 24.4 Show Options
 omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
@@ -184,6 +186,7 @@ omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_application_messages = P
 omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
 omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_padding = Pref.bool("Show Padding", show.padding, "Parse and add Padding to protocol tree")
 omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_indexes = Pref.bool("Show Indexes", show.indexes, "Show generated repeating group index counts in the protocol tree")
+omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_sequences = Pref.bool("Show Sequence Numbers", show.sequences, "Show each message's own feed sequence number in the protocol tree")
 
 omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.timestamp_format = Pref.enum("Timestamp Format", 3, "Display format for this protocol's timestamps", timestamp_format_enum, false)
 
@@ -205,6 +208,9 @@ function omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs_changed()
   end
   if show.indexes ~= omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_indexes then
     show.indexes = omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_indexes
+  end
+  if show.sequences ~= omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_sequences then
+    show.sequences = omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.show_sequences
   end
   if lseg_tradeecho_mifid2posttrade_gtp_v24_4.timestamp_format ~= omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.timestamp_format then
     lseg_tradeecho_mifid2posttrade_gtp_v24_4.timestamp_format = omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.prefs.timestamp_format
@@ -4912,6 +4918,12 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.message.fields = function(buffer, offse
     iteration:set_generated()
   end
 
+  -- Implicit Message Sequence Number
+  if message_index ~= nil and show.sequences and lseg_tradeecho_mifid2posttrade_gtp_v24_4.packet_sequence ~= nil then
+    local sequence = parent:add(omi_lseg_tradeecho_mifid2posttrade_gtp_v24_4.fields.message_sequence_number, UInt64.new(lseg_tradeecho_mifid2posttrade_gtp_v24_4.packet_sequence + message_index - 1))
+    sequence:set_generated()
+  end
+
   -- Message Header: Struct of 2 fields
   index, message_header = lseg_tradeecho_mifid2posttrade_gtp_v24_4.message_header.dissect(buffer, index, packet, parent)
 
@@ -4984,6 +4996,9 @@ lseg_tradeecho_mifid2posttrade_gtp_v24_4.unit_header.fields = function(buffer, o
 
   -- Sequence Number: 4 Byte Unsigned Fixed Width Integer
   index, sequence_number = lseg_tradeecho_mifid2posttrade_gtp_v24_4.sequence_number.dissect(buffer, index, packet, parent)
+
+  -- Sequence base for the packet's messages
+  lseg_tradeecho_mifid2posttrade_gtp_v24_4.packet_sequence = sequence_number
 
   return index
 end

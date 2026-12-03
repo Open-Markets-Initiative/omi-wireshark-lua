@@ -3668,7 +3668,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.start_of_message.size = 1
 
 -- Display: Start Of Message
 lseg_millennium_nativetradinggateway_ntgi_v21_2.start_of_message.display = function(value)
-  return "Start Of Message: "..value
+  if value == 2 then
+    return "Start Of Message: Start (2)"
+  end
+
+  return "Start Of Message: Unknown("..value..")"
 end
 
 -- Dissect: Start Of Message
@@ -6378,10 +6382,30 @@ end
 -- Protocol Heuristics
 -----------------------------------------------------------------------
 
+-- Verify Start Of Message Field
+lseg_millennium_nativetradinggateway_ntgi_v21_2.start_of_message.verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 0 + 1 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(0, 1):int()
+
+  if value == 2 then
+    return true
+  end
+
+  return false
+end
+
 -- Dissector Heuristic for Lseg Millennium NativeTradingGateway Ntgi 21.2 (Tcp)
 local function omi_lseg_millennium_nativetradinggateway_ntgi_v21_2_tcp_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not lseg_millennium_nativetradinggateway_ntgi_v21_2.packet.requiredsize(buffer) then return false end
+
+  -- Verify Start Of Message
+  if not lseg_millennium_nativetradinggateway_ntgi_v21_2.start_of_message.verify(buffer) then return false end
 
   -- Protocol is valid, set conversation and dissect this packet
   packet.conversation = omi_lseg_millennium_nativetradinggateway_ntgi_v21_2

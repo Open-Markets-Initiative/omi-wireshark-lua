@@ -171,7 +171,6 @@ omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.packet = ProtoField.n
 -- Lseg Millennium NativeTradingGateway 21.3 Application Messages
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.business_reject_message = ProtoField.new("Business Reject Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.businessrejectmessage", ftypes.STRING, nil, nil, nil, "Indicates that an application message could not be processed.")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.execution_report_message = ProtoField.new("Execution Report Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.executionreportmessage", ftypes.STRING, nil, nil, nil, "Indicates order accepted, rejected, executed, expired, cancelled, cancel/replaced, restated or suspended, or a trade cancel.")
-omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Allows the client and server to exercise the communication line during periods of inactivity and verify that the interfaces at each end are available.")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.logon_message = ProtoField.new("Logon Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to establish a session.")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a client's Logon.")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.logout_message = ProtoField.new("Logout Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.logoutmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to terminate a session.")
@@ -191,6 +190,9 @@ omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.reject_message = Prot
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.rfq_execution_report_message = ProtoField.new("Rfq Execution Report Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.rfqexecutionreportmessage", ftypes.STRING, nil, nil, nil, "Allows the system to notify the Requester and the Market Maker about a trade or the status of the quote.")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.rfq_quote_message = ProtoField.new("Rfq Quote Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.rfqquotemessage", ftypes.STRING, nil, nil, nil, "Carries an RFQ Quote. Sent by the Market Maker to accept an RFQ, and by the server to deliver the quote to the Requester.")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.system_status_message = ProtoField.new("System Status Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.systemstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates service non availability of a partition, disseminated on the recovery and realtime channels.")
+
+-- Lseg Millennium NativeTradingGateway 21.3 Session Messages
+omi_lseg_millennium_nativetradinggateway_ntgi_v21_3.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.millennium.nativetradinggateway.ntgi.v21.3.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Either side keeps the connection alive")
 
 -- Lseg Millennium NativeTradingGateway Ntgi 21.3 Expert Info
 lseg_millennium_nativetradinggateway_ntgi_v21_3.experts = {}
@@ -3064,8 +3066,14 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_code = {}
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_code.size = 4
 
 -- Display: Reject Code
+lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_code.labels = {
+  [0] = "Reject Code: Accepted (0)",
+  [1] = "Reject Code: Invalid User Or Credentials (1)",
+  [2] = "Reject Code: User Already Logged In (2)",
+}
+
 lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_code.display = function(value)
-  return "Reject Code: "..value
+  return lseg_millennium_nativetradinggateway_ntgi_v21_3.reject_code.labels[value] or "Reject Code: Unknown("..value..")"
 end
 
 -- Dissect: Reject Code
@@ -3675,7 +3683,11 @@ lseg_millennium_nativetradinggateway_ntgi_v21_3.start_of_message.size = 1
 
 -- Display: Start Of Message
 lseg_millennium_nativetradinggateway_ntgi_v21_3.start_of_message.display = function(value)
-  return "Start Of Message: "..value
+  if value == 2 then
+    return "Start Of Message: Start (2)"
+  end
+
+  return "Start Of Message: Unknown("..value..")"
 end
 
 -- Dissect: Start Of Message
@@ -6385,10 +6397,30 @@ end
 -- Protocol Heuristics
 -----------------------------------------------------------------------
 
+-- Verify Start Of Message Field
+lseg_millennium_nativetradinggateway_ntgi_v21_3.start_of_message.verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 0 + 1 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(0, 1):int()
+
+  if value == 2 then
+    return true
+  end
+
+  return false
+end
+
 -- Dissector Heuristic for Lseg Millennium NativeTradingGateway Ntgi 21.3 (Tcp)
 local function omi_lseg_millennium_nativetradinggateway_ntgi_v21_3_tcp_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not lseg_millennium_nativetradinggateway_ntgi_v21_3.packet.requiredsize(buffer) then return false end
+
+  -- Verify Start Of Message
+  if not lseg_millennium_nativetradinggateway_ntgi_v21_3.start_of_message.verify(buffer) then return false end
 
   -- Protocol is valid, set conversation and dissect this packet
   packet.conversation = omi_lseg_millennium_nativetradinggateway_ntgi_v21_3
