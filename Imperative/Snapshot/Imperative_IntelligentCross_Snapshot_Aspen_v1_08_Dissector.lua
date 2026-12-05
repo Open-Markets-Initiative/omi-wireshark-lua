@@ -71,7 +71,8 @@ omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_state_message
 -- Imperative IntelligentCross Snapshot Aspen 1.08 Expert Info
 imperative_intelligentcross_snapshot_aspen_v1_08.experts = {}
 imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number = ProtoExpert.new("imperative.intelligentcross.snapshot.aspen.v1.08.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts = { imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number }
+imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small = ProtoExpert.new("imperative.intelligentcross.snapshot.aspen.v1.08.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts = { imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number, imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small }
 
 -----------------------------------------------------------------------
 -- Imperative IntelligentCross Snapshot Aspen 1.08 Formatting
@@ -1916,9 +1917,43 @@ function omi_imperative_intelligentcross_snapshot_aspen_v1_08.dissector(buffer, 
   packet.cols.protocol = omi_imperative_intelligentcross_snapshot_aspen_v1_08.name
 
   local role = imperative_intelligentcross_snapshot_aspen_v1_08.role(packet, buffer)
-  local dissect = imperative_intelligentcross_snapshot_aspen_v1_08.server_packet.dissect
+
   if role == "initiator" then
-    dissect = imperative_intelligentcross_snapshot_aspen_v1_08.client_packet.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index, 2):le_uint()
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 3 then
+        parent:add_proto_expert_info(imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small, "Client Packet of "..size.." bytes ends inside its Client Packet Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08, buffer(index, size), omi_imperative_intelligentcross_snapshot_aspen_v1_08.description, "("..size.." Bytes)")
+      imperative_intelligentcross_snapshot_aspen_v1_08.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -1929,13 +1964,19 @@ function omi_imperative_intelligentcross_snapshot_aspen_v1_08.dissector(buffer, 
     local remaining = length - index
 
     -- The message length lives in the header: wait for the header before reading it
-    if remaining < imperative_intelligentcross_snapshot_aspen_v1_08.client_packet_header.size then
+    if remaining < imperative_intelligentcross_snapshot_aspen_v1_08.server_packet_header.size then
       packet.desegment_offset = index
       packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
       return length
     end
 
     local size = buffer(index, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 3 then
+      parent:add_proto_expert_info(imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small, "Server Packet of "..size.." bytes ends inside its Server Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -1944,7 +1985,7 @@ function omi_imperative_intelligentcross_snapshot_aspen_v1_08.dissector(buffer, 
     end
 
     local protocol = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08, buffer(index, size), omi_imperative_intelligentcross_snapshot_aspen_v1_08.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    imperative_intelligentcross_snapshot_aspen_v1_08.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

@@ -1637,9 +1637,25 @@ function omi_athex_oasis_controlchannel_iocp_v5_1.dissector(buffer, packet, pare
   packet.cols.protocol = omi_athex_oasis_controlchannel_iocp_v5_1.name
 
   local role = athex_oasis_controlchannel_iocp_v5_1.role(packet, buffer)
-  local dissect = athex_oasis_controlchannel_iocp_v5_1.server_packet.dissect
+
   if role == "initiator" then
-    dissect = athex_oasis_controlchannel_iocp_v5_1.client_packet.dissect
+    local length = buffer:len()
+    local offset = 0
+
+    -- Dissect each message the segment carries
+    while offset < length do
+      local protocol = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1, buffer(offset), omi_athex_oasis_controlchannel_iocp_v5_1.description, "("..(length - offset).." Bytes)")
+      local consumed = athex_oasis_controlchannel_iocp_v5_1.client_packet.dissect(buffer(offset):tvb(), packet, protocol)
+
+      if consumed == nil or consumed <= 0 then
+        return offset
+      end
+
+      protocol:set_len(consumed)
+      offset = offset + consumed
+    end
+
+    return offset
   end
 
   local length = buffer:len()
@@ -1648,7 +1664,7 @@ function omi_athex_oasis_controlchannel_iocp_v5_1.dissector(buffer, packet, pare
   -- Dissect each message the segment carries
   while offset < length do
     local protocol = parent:add(omi_athex_oasis_controlchannel_iocp_v5_1, buffer(offset), omi_athex_oasis_controlchannel_iocp_v5_1.description, "("..(length - offset).." Bytes)")
-    local consumed = dissect(buffer(offset):tvb(), packet, protocol)
+    local consumed = athex_oasis_controlchannel_iocp_v5_1.server_packet.dissect(buffer(offset):tvb(), packet, protocol)
 
     if consumed == nil or consumed <= 0 then
       return offset

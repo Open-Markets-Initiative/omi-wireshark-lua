@@ -172,7 +172,8 @@ omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_group_index 
 -- SmallX SmallFutures OrderBookFeed Sbe 2.2 Expert Info
 smallx_smallfutures_orderbookfeed_sbe_v2_2.experts = {}
 smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded = ProtoExpert.new("smallx.smallfutures.orderbookfeed.sbe.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts = { smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded }
+smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes = ProtoExpert.new("smallx.smallfutures.orderbookfeed.sbe.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts = { smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- SmallX SmallFutures OrderBookFeed Sbe 2.2 Formatting
@@ -5452,6 +5453,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.dissect = function(buffer, 
     local decoded, failure = pcall(smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.fields, bounded, offset, packet, parent, size_of_sbe_frame, sbe_frame_index)
     if not decoded then
       undecoded(failure, parent, smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, "Sbe Frame does not decode within its "..size_of_sbe_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes, "Sbe Frame reads "..(failure - offset).." of its "..size_of_sbe_frame.." bytes")
     end
     parent:set_len(size_of_sbe_frame)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.display(buffer, packet, parent)
@@ -5463,6 +5466,8 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.dissect = function(buffer, 
     local decoded, failure = pcall(smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.fields, bounded, offset, packet, parent, size_of_sbe_frame, sbe_frame_index)
     if not decoded then
       undecoded(failure, parent, smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, "Sbe Frame does not decode within its "..size_of_sbe_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes, "Sbe Frame reads "..(failure - offset).." of its "..size_of_sbe_frame.." bytes")
     end
 
     return index

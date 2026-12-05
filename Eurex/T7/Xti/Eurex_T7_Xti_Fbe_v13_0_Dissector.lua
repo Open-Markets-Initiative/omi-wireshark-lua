@@ -616,7 +616,9 @@ omi_eurex_t7_xti_fbe_v13_0.fields.xetra_en_light_target_parties_comp_index = Pro
 -- Eurex T7 Xti Fbe 13.0 Expert Info
 eurex_t7_xti_fbe_v13_0.experts = {}
 eurex_t7_xti_fbe_v13_0.experts.undecoded = ProtoExpert.new("eurex.t7.xti.fbe.v13.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_eurex_t7_xti_fbe_v13_0.experts = { eurex_t7_xti_fbe_v13_0.experts.undecoded }
+eurex_t7_xti_fbe_v13_0.experts.trailing_bytes = ProtoExpert.new("eurex.t7.xti.fbe.v13.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+eurex_t7_xti_fbe_v13_0.experts.body_len_too_small = ProtoExpert.new("eurex.t7.xti.fbe.v13.0.bodylentoosmall", "Body Len smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eurex_t7_xti_fbe_v13_0.experts = { eurex_t7_xti_fbe_v13_0.experts.undecoded, eurex_t7_xti_fbe_v13_0.experts.trailing_bytes, eurex_t7_xti_fbe_v13_0.experts.body_len_too_small }
 
 -----------------------------------------------------------------------
 -- Eurex T7 Xti Fbe 13.0 Formatting
@@ -24855,6 +24857,8 @@ eurex_t7_xti_fbe_v13_0.server_message.dissect = function(buffer, offset, packet,
     local decoded, failure = pcall(eurex_t7_xti_fbe_v13_0.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, eurex_t7_xti_fbe_v13_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(eurex_t7_xti_fbe_v13_0.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = eurex_t7_xti_fbe_v13_0.server_message.display(buffer, packet, parent)
@@ -24866,6 +24870,8 @@ eurex_t7_xti_fbe_v13_0.server_message.dissect = function(buffer, offset, packet,
     local decoded, failure = pcall(eurex_t7_xti_fbe_v13_0.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, eurex_t7_xti_fbe_v13_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(eurex_t7_xti_fbe_v13_0.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -24913,6 +24919,12 @@ eurex_t7_xti_fbe_v13_0.server_packet.dissect = function(buffer, packet, parent)
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_message = server_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_message < 6 then
+      parent:add_proto_expert_info(eurex_t7_xti_fbe_v13_0.experts.body_len_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -30572,6 +30584,8 @@ eurex_t7_xti_fbe_v13_0.client_message.dissect = function(buffer, offset, packet,
     local decoded, failure = pcall(eurex_t7_xti_fbe_v13_0.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, eurex_t7_xti_fbe_v13_0.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(eurex_t7_xti_fbe_v13_0.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = eurex_t7_xti_fbe_v13_0.client_message.display(buffer, packet, parent)
@@ -30583,6 +30597,8 @@ eurex_t7_xti_fbe_v13_0.client_message.dissect = function(buffer, offset, packet,
     local decoded, failure = pcall(eurex_t7_xti_fbe_v13_0.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, eurex_t7_xti_fbe_v13_0.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(eurex_t7_xti_fbe_v13_0.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -30630,6 +30646,12 @@ eurex_t7_xti_fbe_v13_0.client_packet.dissect = function(buffer, packet, parent)
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_message = client_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_message < 6 then
+      parent:add_proto_expert_info(eurex_t7_xti_fbe_v13_0.experts.body_len_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -30745,14 +30767,16 @@ function omi_eurex_t7_xti_fbe_v13_0.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_eurex_t7_xti_fbe_v13_0.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_eurex_t7_xti_fbe_v13_0, buffer(), omi_eurex_t7_xti_fbe_v13_0.description, "("..buffer:len().." Bytes)")
   local role = eurex_t7_xti_fbe_v13_0.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_eurex_t7_xti_fbe_v13_0, buffer(), omi_eurex_t7_xti_fbe_v13_0.description, "("..buffer:len().." Bytes)")
     return eurex_t7_xti_fbe_v13_0.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_eurex_t7_xti_fbe_v13_0, buffer(), omi_eurex_t7_xti_fbe_v13_0.description, "("..buffer:len().." Bytes)")
   return eurex_t7_xti_fbe_v13_0.server_packet.dissect(buffer, packet, protocol)
 end
 

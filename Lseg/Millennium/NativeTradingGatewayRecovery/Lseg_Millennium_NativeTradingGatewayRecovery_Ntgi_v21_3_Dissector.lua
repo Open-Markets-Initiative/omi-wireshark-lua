@@ -147,7 +147,6 @@ omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.packet = Prot
 
 -- Lseg Millennium NativeTradingGatewayRecovery 21.3 Application Messages
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.execution_report_message = ProtoField.new("Execution Report Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.executionreportmessage", ftypes.STRING, nil, nil, nil, "Indicates order accepted, rejected, executed, expired, cancelled, cancel/replaced, restated or suspended, or a trade cancel.")
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Allows the client and server to exercise the communication line during periods of inactivity and verify that the interfaces at each end are available.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logon_message = ProtoField.new("Logon Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logonmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to establish a session.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logon_reply_message = ProtoField.new("Logon Reply Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logonreplymessage", ftypes.STRING, nil, nil, nil, "Allows the server to acknowledge a client's Logon.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.logout_message = ProtoField.new("Logout Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.logoutmessage", ftypes.STRING, nil, nil, nil, "Allows the client and server to terminate a session.")
@@ -165,10 +164,15 @@ omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rfq_execution
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rfq_quote_message = ProtoField.new("Rfq Quote Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.rfqquotemessage", ftypes.STRING, nil, nil, nil, "Carries an RFQ Quote. Sent by the Market Maker to accept an RFQ, and by the server to deliver the quote to the Requester.")
 omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.system_status_message = ProtoField.new("System Status Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.systemstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates service non availability of a partition, disseminated on the recovery and realtime channels.")
 
+-- Lseg Millennium NativeTradingGatewayRecovery 21.3 Session Messages
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Either side keeps the connection alive")
+
 -- Lseg Millennium NativeTradingGatewayRecovery Ntgi 21.3 Expert Info
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts = {}
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.undecoded = ProtoExpert.new("lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts = { lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.undecoded }
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.trailing_bytes = ProtoExpert.new("lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.message_length_too_small = ProtoExpert.new("lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts = { lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.undecoded, lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.trailing_bytes, lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Lseg Millennium NativeTradingGatewayRecovery Ntgi 21.3 Formatting
@@ -2604,8 +2608,15 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code = {}
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.size = 4
 
 -- Display: Reject Code
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.labels = {
+  [0] = "Reject Code: Accepted (0)",
+  [1] = "Reject Code: Invalid User Or Credentials (1)",
+  [2] = "Reject Code: User Already Logged In (2)",
+  [23] = "Reject Code: User Not Logged In (23)",
+}
+
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.display = function(value)
-  return "Reject Code: "..value
+  return lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.labels[value] or "Reject Code: Unknown("..value..")"
 end
 
 -- Dissect: Reject Code
@@ -5064,6 +5075,8 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message.dissect = functi
     local decoded, failure = pcall(lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message.display(buffer, packet, parent)
@@ -5075,6 +5088,8 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message.dissect = functi
     local decoded, failure = pcall(lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -5122,6 +5137,12 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.packet.dissect = functio
 
     -- Are minimum number of bytes are available?
     local available, size_of_message = message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_message < 4 then
+      parent:add_proto_expert_info(lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

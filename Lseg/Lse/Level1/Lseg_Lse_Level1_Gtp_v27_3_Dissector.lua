@@ -116,7 +116,10 @@ omi_lseg_lse_level1_gtp_v27_3.fields.message_sequence_number = ProtoField.new("M
 -- Lseg Lse Level1 Gtp 27.3 Expert Info
 lseg_lse_level1_gtp_v27_3.experts = {}
 lseg_lse_level1_gtp_v27_3.experts.undecoded = ProtoExpert.new("lseg.lse.level1.gtp.v27.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_lse_level1_gtp_v27_3.experts = { lseg_lse_level1_gtp_v27_3.experts.undecoded }
+lseg_lse_level1_gtp_v27_3.experts.trailing_bytes = ProtoExpert.new("lseg.lse.level1.gtp.v27.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+lseg_lse_level1_gtp_v27_3.experts.message_length_too_small = ProtoExpert.new("lseg.lse.level1.gtp.v27.3.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+lseg_lse_level1_gtp_v27_3.experts.uncounted = ProtoExpert.new("lseg.lse.level1.gtp.v27.3.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_lse_level1_gtp_v27_3.experts = { lseg_lse_level1_gtp_v27_3.experts.undecoded, lseg_lse_level1_gtp_v27_3.experts.trailing_bytes, lseg_lse_level1_gtp_v27_3.experts.message_length_too_small, lseg_lse_level1_gtp_v27_3.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- Lseg Lse Level1 Gtp 27.3 Formatting
@@ -3150,6 +3153,8 @@ lseg_lse_level1_gtp_v27_3.message.dissect = function(buffer, offset, packet, par
     local decoded, failure = pcall(lseg_lse_level1_gtp_v27_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, lseg_lse_level1_gtp_v27_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_lse_level1_gtp_v27_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_lse_level1_gtp_v27_3.message.display(buffer, packet, parent)
@@ -3161,6 +3166,8 @@ lseg_lse_level1_gtp_v27_3.message.dissect = function(buffer, offset, packet, par
     local decoded, failure = pcall(lseg_lse_level1_gtp_v27_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, lseg_lse_level1_gtp_v27_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_lse_level1_gtp_v27_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3242,8 +3249,9 @@ lseg_lse_level1_gtp_v27_3.packet.dissect = function(buffer, packet, parent)
 
   -- Message: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < message_count do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -3254,8 +3262,24 @@ lseg_lse_level1_gtp_v27_3.packet.dissect = function(buffer, packet, parent)
     -- Dependency element: Message Length
     local message_length = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_length < 3 then
+      parent:add_proto_expert_info(lseg_lse_level1_gtp_v27_3.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = lseg_lse_level1_gtp_v27_3.message.dissect(buffer, index, packet, parent, message_length, message_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= message_count and index < end_of_payload then
+    parent:add_proto_expert_info(lseg_lse_level1_gtp_v27_3.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

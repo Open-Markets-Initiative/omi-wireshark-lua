@@ -53,6 +53,11 @@ omi_cboe_neoequities_spinserver_pitch_v1_0_14.fields.trade_replay_response_messa
 -- Cboe NeoEquities SpinServer Pitch 1.0.14 Generated Fields
 omi_cboe_neoequities_spinserver_pitch_v1_0_14.fields.message_index = ProtoField.new("Message Index", "cboe.neoequities.spinserver.pitch.v1.0.14.messageindex", ftypes.UINT16)
 
+-- Cboe NeoEquities SpinServer Pitch 1.0.14 Expert Info
+cboe_neoequities_spinserver_pitch_v1_0_14.experts = {}
+cboe_neoequities_spinserver_pitch_v1_0_14.experts.length_too_small = ProtoExpert.new("cboe.neoequities.spinserver.pitch.v1.0.14.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_neoequities_spinserver_pitch_v1_0_14.experts = { cboe_neoequities_spinserver_pitch_v1_0_14.experts.length_too_small }
+
 -----------------------------------------------------------------------
 -- Declare Dissection Options
 -----------------------------------------------------------------------
@@ -1263,6 +1268,12 @@ function omi_cboe_neoequities_spinserver_pitch_v1_0_14.dissector(buffer, packet,
     end
 
     local size = buffer(index, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 8 then
+      parent:add_proto_expert_info(cboe_neoequities_spinserver_pitch_v1_0_14.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

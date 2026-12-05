@@ -271,8 +271,10 @@ omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttles_group_index = 
 -- Hkex ChinaConnect OrderEntry CccgBinary 1.4 Expert Info
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts = {}
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.undecoded = ProtoExpert.new("hkex.chinaconnect.orderentry.cccgbinary.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.trailing_bytes = ProtoExpert.new("hkex.chinaconnect.orderentry.cccgbinary.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.length_too_small = ProtoExpert.new("hkex.chinaconnect.orderentry.cccgbinary.v1.4.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.checksum_incorrect = ProtoExpert.new("hkex.chinaconnect.orderentry.cccgbinary.v1.4.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts = { hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.undecoded, hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.checksum_incorrect }
+omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts = { hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.undecoded, hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.trailing_bytes, hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.length_too_small, hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.checksum_incorrect }
 
 -----------------------------------------------------------------------
 -- Hkex ChinaConnect OrderEntry CccgBinary 1.4 Formatting
@@ -8562,6 +8564,8 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message.dissect = function(buffer, 
     local decoded, failure = pcall(hkex_chinaconnect_orderentry_cccgbinary_v1_4.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message.display(buffer, packet, parent)
@@ -8573,6 +8577,8 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message.dissect = function(buffer, 
     local decoded, failure = pcall(hkex_chinaconnect_orderentry_cccgbinary_v1_4.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -8620,6 +8626,12 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.packet.dissect = function(buffer, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_message = message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_message < 48 then
+      parent:add_proto_expert_info(hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

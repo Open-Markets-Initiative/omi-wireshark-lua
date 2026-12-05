@@ -213,7 +213,8 @@ omi_nasdaq_utp_input_utp_v4_0.fields.short_form_return_price_level_attachment_in
 -- Nasdaq Utp Input Utp 4.0 Expert Info
 nasdaq_utp_input_utp_v4_0.experts = {}
 nasdaq_utp_input_utp_v4_0.experts.not_a_number = ProtoExpert.new("nasdaq.utp.input.utp.v4.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_utp_input_utp_v4_0.experts = { nasdaq_utp_input_utp_v4_0.experts.not_a_number }
+nasdaq_utp_input_utp_v4_0.experts.packet_length_too_small = ProtoExpert.new("nasdaq.utp.input.utp.v4.0.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_utp_input_utp_v4_0.experts = { nasdaq_utp_input_utp_v4_0.experts.not_a_number, nasdaq_utp_input_utp_v4_0.experts.packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Nasdaq Utp Input Utp 4.0 Formatting
@@ -7946,9 +7947,43 @@ function omi_nasdaq_utp_input_utp_v4_0.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_nasdaq_utp_input_utp_v4_0.name
 
   local role = nasdaq_utp_input_utp_v4_0.role(packet, buffer)
-  local dissect = nasdaq_utp_input_utp_v4_0.server_packet.dissect
+
   if role == "initiator" then
-    dissect = nasdaq_utp_input_utp_v4_0.client_packet.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < nasdaq_utp_input_utp_v4_0.client_tcp_packet_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index, 2):uint() + 2
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 3 then
+        parent:add_proto_expert_info(nasdaq_utp_input_utp_v4_0.experts.packet_length_too_small, "Client Packet of "..size.." bytes ends inside its Client Tcp Packet Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_nasdaq_utp_input_utp_v4_0, buffer(index, size), omi_nasdaq_utp_input_utp_v4_0.description, "("..size.." Bytes)")
+      nasdaq_utp_input_utp_v4_0.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -7959,13 +7994,19 @@ function omi_nasdaq_utp_input_utp_v4_0.dissector(buffer, packet, parent)
     local remaining = length - index
 
     -- The message length lives in the header: wait for the header before reading it
-    if remaining < nasdaq_utp_input_utp_v4_0.client_tcp_packet_header.size then
+    if remaining < nasdaq_utp_input_utp_v4_0.server_tcp_packet_header.size then
       packet.desegment_offset = index
       packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
       return length
     end
 
     local size = buffer(index, 2):uint() + 2
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 3 then
+      parent:add_proto_expert_info(nasdaq_utp_input_utp_v4_0.experts.packet_length_too_small, "Server Packet of "..size.." bytes ends inside its Server Tcp Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -7974,7 +8015,7 @@ function omi_nasdaq_utp_input_utp_v4_0.dissector(buffer, packet, parent)
     end
 
     local protocol = parent:add(omi_nasdaq_utp_input_utp_v4_0, buffer(index, size), omi_nasdaq_utp_input_utp_v4_0.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    nasdaq_utp_input_utp_v4_0.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

@@ -500,9 +500,11 @@ omi_nse_nseix_orderentry_nnfdirect_v1_12.fields.server_message_data_encrypted = 
 -- Nse NseIx OrderEntry NnfDirect 1.12 Expert Info
 nse_nseix_orderentry_nnfdirect_v1_12.experts = {}
 nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded = ProtoExpert.new("nse.nseix.orderentry.nnfdirect.v1.12.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes = ProtoExpert.new("nse.nseix.orderentry.nnfdirect.v1.12.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nseix_orderentry_nnfdirect_v1_12.experts.packet_length_too_small = ProtoExpert.new("nse.nseix.orderentry.nnfdirect.v1.12.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
 nse_nseix_orderentry_nnfdirect_v1_12.experts.checksum_incorrect = ProtoExpert.new("nse.nseix.orderentry.nnfdirect.v1.12.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 nse_nseix_orderentry_nnfdirect_v1_12.experts.registration_checksum_incorrect = ProtoExpert.new("nse.nseix.orderentry.nnfdirect.v1.12.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_nse_nseix_orderentry_nnfdirect_v1_12.experts = { nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, nse_nseix_orderentry_nnfdirect_v1_12.experts.checksum_incorrect, nse_nseix_orderentry_nnfdirect_v1_12.experts.registration_checksum_incorrect }
+omi_nse_nseix_orderentry_nnfdirect_v1_12.experts = { nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, nse_nseix_orderentry_nnfdirect_v1_12.experts.packet_length_too_small, nse_nseix_orderentry_nnfdirect_v1_12.experts.checksum_incorrect, nse_nseix_orderentry_nnfdirect_v1_12.experts.registration_checksum_incorrect }
 
 -----------------------------------------------------------------------
 -- Nse NseIx OrderEntry NnfDirect 1.12 Formatting
@@ -8664,11 +8666,14 @@ nse_nseix_orderentry_nnfdirect_v1_12.transaction_code.labels = {
   [2074] = "Transaction Code: Order Modification Confirmation Message (2074)",
   [2085] = "Transaction Code: Order Modification Confirmation Message (2085)",
   [2001] = "Transaction Code: Order Response Message (2001)",
+  [2008] = "Transaction Code: Order Response Message (2008)",
+  [2009] = "Transaction Code: Order Response Message (2009)",
   [2012] = "Transaction Code: Order Response Message (2012)",
   [2041] = "Transaction Code: Order Response Message (2041)",
   [2042] = "Transaction Code: Order Response Message (2042)",
   [2071] = "Transaction Code: Order Response Message (2071)",
   [2072] = "Transaction Code: Order Response Message (2072)",
+  [2076] = "Transaction Code: Order Response Message (2076)",
   [2087] = "Transaction Code: Order Response Message (2087)",
   [2088] = "Transaction Code: Order Response Message (2088)",
   [2089] = "Transaction Code: Order Response Message (2089)",
@@ -13248,7 +13253,13 @@ nse_nseix_orderentry_nnfdirect_v1_12.message_download_data.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, download_payload = nse_nseix_orderentry_nnfdirect_v1_12.download_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -13267,6 +13278,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.message_download_data.dissect = function(bu
     local decoded, failure = pcall(nse_nseix_orderentry_nnfdirect_v1_12.message_download_data.fields, bounded, offset, packet, parent, size_of_message_download_data)
     if not decoded then
       undecoded(failure, parent, nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, "Message Download Data does not decode within its "..size_of_message_download_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, "Message Download Data reads "..(failure - offset).." of its "..size_of_message_download_data.." bytes")
     end
     parent:set_len(size_of_message_download_data)
     local display = nse_nseix_orderentry_nnfdirect_v1_12.message_download_data.display(buffer, packet, parent)
@@ -13278,6 +13291,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.message_download_data.dissect = function(bu
     local decoded, failure = pcall(nse_nseix_orderentry_nnfdirect_v1_12.message_download_data.fields, bounded, offset, packet, parent, size_of_message_download_data)
     if not decoded then
       undecoded(failure, parent, nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, "Message Download Data does not decode within its "..size_of_message_download_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, "Message Download Data reads "..(failure - offset).." of its "..size_of_message_download_data.." bytes")
     end
 
     return index
@@ -13450,7 +13465,13 @@ nse_nseix_orderentry_nnfdirect_v1_12.local_database_data.fields = function(buffe
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, data_payload = nse_nseix_orderentry_nnfdirect_v1_12.data_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -13469,6 +13490,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.local_database_data.dissect = function(buff
     local decoded, failure = pcall(nse_nseix_orderentry_nnfdirect_v1_12.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
     parent:set_len(size_of_local_database_data)
     local display = nse_nseix_orderentry_nnfdirect_v1_12.local_database_data.display(buffer, packet, parent)
@@ -13480,6 +13503,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.local_database_data.dissect = function(buff
     local decoded, failure = pcall(nse_nseix_orderentry_nnfdirect_v1_12.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
 
     return index
@@ -14344,11 +14369,14 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_message_payload.dispatch = {
   [2074] = nse_nseix_orderentry_nnfdirect_v1_12.order_modification_confirmation_message.dissect,
   [2085] = nse_nseix_orderentry_nnfdirect_v1_12.order_modification_confirmation_message.dissect,
   [2001] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
+  [2008] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
+  [2009] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
   [2012] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
   [2041] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
   [2042] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
   [2071] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
   [2072] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
+  [2076] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
   [2087] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
   [2088] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
   [2089] = nse_nseix_orderentry_nnfdirect_v1_12.order_response_message.dissect,
@@ -14790,6 +14818,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_direct_packet.dissect = function(buf
     local decoded, failure = pcall(nse_nseix_orderentry_nnfdirect_v1_12.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
     parent:set_len(size_of_server_direct_packet)
     local display = nse_nseix_orderentry_nnfdirect_v1_12.server_direct_packet.display(buffer, packet, parent)
@@ -14801,6 +14831,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_direct_packet.dissect = function(buf
     local decoded, failure = pcall(nse_nseix_orderentry_nnfdirect_v1_12.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
 
     return index
@@ -14848,6 +14880,12 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_packet.dissect = function(buffer, pa
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_direct_packet = server_direct_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_direct_packet < 6 then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.packet_length_too_small, "Server Direct Packet of "..size_of_server_direct_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -16441,6 +16479,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.client_direct_packet.dissect = function(buf
     local decoded, failure = pcall(nse_nseix_orderentry_nnfdirect_v1_12.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
     parent:set_len(size_of_client_direct_packet)
     local display = nse_nseix_orderentry_nnfdirect_v1_12.client_direct_packet.display(buffer, packet, parent)
@@ -16452,6 +16492,8 @@ nse_nseix_orderentry_nnfdirect_v1_12.client_direct_packet.dissect = function(buf
     local decoded, failure = pcall(nse_nseix_orderentry_nnfdirect_v1_12.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nseix_orderentry_nnfdirect_v1_12.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
 
     return index
@@ -16499,6 +16541,12 @@ nse_nseix_orderentry_nnfdirect_v1_12.client_packet.dissect = function(buffer, pa
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_direct_packet = client_direct_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_direct_packet < 6 then
+      parent:add_proto_expert_info(nse_nseix_orderentry_nnfdirect_v1_12.experts.packet_length_too_small, "Client Direct Packet of "..size_of_client_direct_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -16615,14 +16663,16 @@ function omi_nse_nseix_orderentry_nnfdirect_v1_12.dissector(buffer, packet, pare
   -- Set protocol name
   packet.cols.protocol = omi_nse_nseix_orderentry_nnfdirect_v1_12.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nseix_orderentry_nnfdirect_v1_12, buffer(), omi_nse_nseix_orderentry_nnfdirect_v1_12.description, "("..buffer:len().." Bytes)")
   local role = nse_nseix_orderentry_nnfdirect_v1_12.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nse_nseix_orderentry_nnfdirect_v1_12, buffer(), omi_nse_nseix_orderentry_nnfdirect_v1_12.description, "("..buffer:len().." Bytes)")
     return nse_nseix_orderentry_nnfdirect_v1_12.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nseix_orderentry_nnfdirect_v1_12, buffer(), omi_nse_nseix_orderentry_nnfdirect_v1_12.description, "("..buffer:len().." Bytes)")
   return nse_nseix_orderentry_nnfdirect_v1_12.server_packet.dissect(buffer, packet, protocol)
 end
 
@@ -17148,6 +17198,16 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_packet.fingerprint = function(buffer
     end
 
     -- Order Response Message
+    if transaction_code == 2008 then
+      return true
+    end
+
+    -- Order Response Message
+    if transaction_code == 2009 then
+      return true
+    end
+
+    -- Order Response Message
     if transaction_code == 2012 then
       return true
     end
@@ -17169,6 +17229,11 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_packet.fingerprint = function(buffer
 
     -- Order Response Message
     if transaction_code == 2072 then
+      return true
+    end
+
+    -- Order Response Message
+    if transaction_code == 2076 then
       return true
     end
 
@@ -17603,6 +17668,16 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_packet.fingerprint = function(buffer
   end
 
   -- Order Response Message
+  if transaction_code == 2008 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2009 then
+    return true
+  end
+
+  -- Order Response Message
   if transaction_code == 2012 then
     return true
   end
@@ -17624,6 +17699,11 @@ nse_nseix_orderentry_nnfdirect_v1_12.server_packet.fingerprint = function(buffer
 
   -- Order Response Message
   if transaction_code == 2072 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2076 then
     return true
   end
 

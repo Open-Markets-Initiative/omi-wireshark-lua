@@ -101,6 +101,11 @@ omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.two_side_update_expanded_sho
 omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.message_index = ProtoField.new("Message Index", "cboe.c1options.multicasttop.spin.v1.2.64.messageindex", ftypes.UINT16)
 omi_cboe_c1options_multicasttop_spin_v1_2_64.fields.timestamp = ProtoField.new("Timestamp", "cboe.c1options.multicasttop.spin.v1.2.64.timestamp", ftypes.UINT64)
 
+-- Cboe C1Options MulticastTop Spin 1.2.64 Expert Info
+cboe_c1options_multicasttop_spin_v1_2_64.experts = {}
+cboe_c1options_multicasttop_spin_v1_2_64.experts.length_too_small = ProtoExpert.new("cboe.c1options.multicasttop.spin.v1.2.64.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c1options_multicasttop_spin_v1_2_64.experts = { cboe_c1options_multicasttop_spin_v1_2_64.experts.length_too_small }
+
 -----------------------------------------------------------------------
 -- Cboe C1Options MulticastTop Spin 1.2.64 Formatting
 -----------------------------------------------------------------------
@@ -2882,6 +2887,12 @@ function omi_cboe_c1options_multicasttop_spin_v1_2_64.dissector(buffer, packet, 
     end
 
     local size = buffer(index, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 8 then
+      parent:add_proto_expert_info(cboe_c1options_multicasttop_spin_v1_2_64.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

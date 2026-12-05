@@ -93,7 +93,9 @@ omi_jpx_fseequities_marketbyorder_flex_v1_1.fields.timestamp = ProtoField.new("T
 -- Jpx FseEquities MarketByOrder Flex 1.1 Expert Info
 jpx_fseequities_marketbyorder_flex_v1_1.experts = {}
 jpx_fseequities_marketbyorder_flex_v1_1.experts.undecoded = ProtoExpert.new("jpx.fseequities.marketbyorder.flex.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_jpx_fseequities_marketbyorder_flex_v1_1.experts = { jpx_fseequities_marketbyorder_flex_v1_1.experts.undecoded }
+jpx_fseequities_marketbyorder_flex_v1_1.experts.trailing_bytes = ProtoExpert.new("jpx.fseequities.marketbyorder.flex.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+jpx_fseequities_marketbyorder_flex_v1_1.experts.packet_length_too_small = ProtoExpert.new("jpx.fseequities.marketbyorder.flex.v1.1.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jpx_fseequities_marketbyorder_flex_v1_1.experts = { jpx_fseequities_marketbyorder_flex_v1_1.experts.undecoded, jpx_fseequities_marketbyorder_flex_v1_1.experts.trailing_bytes, jpx_fseequities_marketbyorder_flex_v1_1.experts.packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Jpx FseEquities MarketByOrder Flex 1.1 Formatting
@@ -2484,6 +2486,8 @@ jpx_fseequities_marketbyorder_flex_v1_1.message.dissect = function(buffer, offse
     local decoded, failure = pcall(jpx_fseequities_marketbyorder_flex_v1_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, jpx_fseequities_marketbyorder_flex_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(jpx_fseequities_marketbyorder_flex_v1_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = jpx_fseequities_marketbyorder_flex_v1_1.message.display(buffer, packet, parent)
@@ -2495,6 +2499,8 @@ jpx_fseequities_marketbyorder_flex_v1_1.message.dissect = function(buffer, offse
     local decoded, failure = pcall(jpx_fseequities_marketbyorder_flex_v1_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, jpx_fseequities_marketbyorder_flex_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(jpx_fseequities_marketbyorder_flex_v1_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -2654,6 +2660,12 @@ function omi_jpx_fseequities_marketbyorder_flex_v1_1.dissector(buffer, packet, p
       end
 
       local size = buffer(index, 2):uint() + 2
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 3 then
+        parent:add_proto_expert_info(jpx_fseequities_marketbyorder_flex_v1_1.experts.packet_length_too_small, "Tcp Packet of "..size.." bytes ends inside its Tcp Packet Header")
+        return length
+      end
+
       -- A message split across segments: ask TCP for exactly the bytes still missing
       if remaining < size then
         packet.desegment_offset = index

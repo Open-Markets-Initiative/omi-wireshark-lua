@@ -750,7 +750,8 @@ omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.scaled_trade_price = ProtoFie
 tmx_mx_solatcpretransmission_hsvf_v1_11.experts = {}
 tmx_mx_solatcpretransmission_hsvf_v1_11.experts.not_a_number = ProtoExpert.new("tmx.mx.solatcpretransmission.hsvf.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded = ProtoExpert.new("tmx.mx.solatcpretransmission.hsvf.v1.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_mx_solatcpretransmission_hsvf_v1_11.experts = { tmx_mx_solatcpretransmission_hsvf_v1_11.experts.not_a_number, tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded }
+tmx_mx_solatcpretransmission_hsvf_v1_11.experts.trailing_bytes = ProtoExpert.new("tmx.mx.solatcpretransmission.hsvf.v1.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tmx_mx_solatcpretransmission_hsvf_v1_11.experts = { tmx_mx_solatcpretransmission_hsvf_v1_11.experts.not_a_number, tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded, tmx_mx_solatcpretransmission_hsvf_v1_11.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Tmx Mx SolaTcpRetransmission Hsvf 1.11 Formatting
@@ -35795,6 +35796,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.server_sola_frame.dissect = function(buf
     local decoded, failure = pcall(tmx_mx_solatcpretransmission_hsvf_v1_11.server_sola_frame.fields, bounded, offset, packet, parent, size_of_server_sola_frame)
     if not decoded then
       undecoded(failure, parent, tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded, "Server Sola Frame does not decode within its "..size_of_server_sola_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_mx_solatcpretransmission_hsvf_v1_11.experts.trailing_bytes, "Server Sola Frame reads "..(failure - offset).." of its "..size_of_server_sola_frame.." bytes")
     end
     parent:set_len(size_of_server_sola_frame)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_11.server_sola_frame.display(buffer, packet, parent)
@@ -35806,6 +35809,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.server_sola_frame.dissect = function(buf
     local decoded, failure = pcall(tmx_mx_solatcpretransmission_hsvf_v1_11.server_sola_frame.fields, bounded, offset, packet, parent, size_of_server_sola_frame)
     if not decoded then
       undecoded(failure, parent, tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded, "Server Sola Frame does not decode within its "..size_of_server_sola_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_mx_solatcpretransmission_hsvf_v1_11.experts.trailing_bytes, "Server Sola Frame reads "..(failure - offset).." of its "..size_of_server_sola_frame.." bytes")
     end
 
     return index
@@ -36105,6 +36110,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.client_sola_frame.dissect = function(buf
     local decoded, failure = pcall(tmx_mx_solatcpretransmission_hsvf_v1_11.client_sola_frame.fields, bounded, offset, packet, parent, size_of_client_sola_frame)
     if not decoded then
       undecoded(failure, parent, tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded, "Client Sola Frame does not decode within its "..size_of_client_sola_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_mx_solatcpretransmission_hsvf_v1_11.experts.trailing_bytes, "Client Sola Frame reads "..(failure - offset).." of its "..size_of_client_sola_frame.." bytes")
     end
     parent:set_len(size_of_client_sola_frame)
     local display = tmx_mx_solatcpretransmission_hsvf_v1_11.client_sola_frame.display(buffer, packet, parent)
@@ -36116,6 +36123,8 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.client_sola_frame.dissect = function(buf
     local decoded, failure = pcall(tmx_mx_solatcpretransmission_hsvf_v1_11.client_sola_frame.fields, bounded, offset, packet, parent, size_of_client_sola_frame)
     if not decoded then
       undecoded(failure, parent, tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded, "Client Sola Frame does not decode within its "..size_of_client_sola_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_mx_solatcpretransmission_hsvf_v1_11.experts.trailing_bytes, "Client Sola Frame reads "..(failure - offset).." of its "..size_of_client_sola_frame.." bytes")
     end
 
     return index
@@ -36280,14 +36289,16 @@ function omi_tmx_mx_solatcpretransmission_hsvf_v1_11.dissector(buffer, packet, p
   -- Set protocol name
   packet.cols.protocol = omi_tmx_mx_solatcpretransmission_hsvf_v1_11.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11, buffer(), omi_tmx_mx_solatcpretransmission_hsvf_v1_11.description, "("..buffer:len().." Bytes)")
   local role = tmx_mx_solatcpretransmission_hsvf_v1_11.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11, buffer(), omi_tmx_mx_solatcpretransmission_hsvf_v1_11.description, "("..buffer:len().." Bytes)")
     return tmx_mx_solatcpretransmission_hsvf_v1_11.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11, buffer(), omi_tmx_mx_solatcpretransmission_hsvf_v1_11.description, "("..buffer:len().." Bytes)")
   return tmx_mx_solatcpretransmission_hsvf_v1_11.server_packet.dissect(buffer, packet, protocol)
 end
 

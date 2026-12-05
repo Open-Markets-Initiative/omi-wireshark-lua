@@ -225,7 +225,8 @@ omi_box_boxoptions_solaunicast_hsvf_v4_5_1.fields.scaled_trade_price = ProtoFiel
 box_boxoptions_solaunicast_hsvf_v4_5_1.experts = {}
 box_boxoptions_solaunicast_hsvf_v4_5_1.experts.not_a_number = ProtoExpert.new("box.boxoptions.solaunicast.hsvf.v4.5.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 box_boxoptions_solaunicast_hsvf_v4_5_1.experts.undecoded = ProtoExpert.new("box.boxoptions.solaunicast.hsvf.v4.5.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_box_boxoptions_solaunicast_hsvf_v4_5_1.experts = { box_boxoptions_solaunicast_hsvf_v4_5_1.experts.not_a_number, box_boxoptions_solaunicast_hsvf_v4_5_1.experts.undecoded }
+box_boxoptions_solaunicast_hsvf_v4_5_1.experts.trailing_bytes = ProtoExpert.new("box.boxoptions.solaunicast.hsvf.v4.5.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_box_boxoptions_solaunicast_hsvf_v4_5_1.experts = { box_boxoptions_solaunicast_hsvf_v4_5_1.experts.not_a_number, box_boxoptions_solaunicast_hsvf_v4_5_1.experts.undecoded, box_boxoptions_solaunicast_hsvf_v4_5_1.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Box BoxOptions SolaUnicast Hsvf 4.5.1 Formatting
@@ -9606,6 +9607,8 @@ box_boxoptions_solaunicast_hsvf_v4_5_1.sola_frame.dissect = function(buffer, off
     local decoded, failure = pcall(box_boxoptions_solaunicast_hsvf_v4_5_1.sola_frame.fields, bounded, offset, packet, parent, size_of_sola_frame)
     if not decoded then
       undecoded(failure, parent, box_boxoptions_solaunicast_hsvf_v4_5_1.experts.undecoded, "Sola Frame does not decode within its "..size_of_sola_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(box_boxoptions_solaunicast_hsvf_v4_5_1.experts.trailing_bytes, "Sola Frame reads "..(failure - offset).." of its "..size_of_sola_frame.." bytes")
     end
     parent:set_len(size_of_sola_frame)
     local display = box_boxoptions_solaunicast_hsvf_v4_5_1.sola_frame.display(buffer, packet, parent)
@@ -9617,6 +9620,8 @@ box_boxoptions_solaunicast_hsvf_v4_5_1.sola_frame.dissect = function(buffer, off
     local decoded, failure = pcall(box_boxoptions_solaunicast_hsvf_v4_5_1.sola_frame.fields, bounded, offset, packet, parent, size_of_sola_frame)
     if not decoded then
       undecoded(failure, parent, box_boxoptions_solaunicast_hsvf_v4_5_1.experts.undecoded, "Sola Frame does not decode within its "..size_of_sola_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(box_boxoptions_solaunicast_hsvf_v4_5_1.experts.trailing_bytes, "Sola Frame reads "..(failure - offset).." of its "..size_of_sola_frame.." bytes")
     end
 
     return index

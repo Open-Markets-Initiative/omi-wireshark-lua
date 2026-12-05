@@ -60,7 +60,9 @@ omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol_index_mapping_message = ProtoF
 -- Nyse NyseBonds Quote Pdp 1.2.a Expert Info
 nyse_nysebonds_quote_pdp_v1_2_a.experts = {}
 nyse_nysebonds_quote_pdp_v1_2_a.experts.undecoded = ProtoExpert.new("nyse.nysebonds.quote.pdp.v1.2.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nysebonds_quote_pdp_v1_2_a.experts = { nyse_nysebonds_quote_pdp_v1_2_a.experts.undecoded }
+nyse_nysebonds_quote_pdp_v1_2_a.experts.trailing_bytes = ProtoExpert.new("nyse.nysebonds.quote.pdp.v1.2.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nyse_nysebonds_quote_pdp_v1_2_a.experts.msg_size_too_small = ProtoExpert.new("nyse.nysebonds.quote.pdp.v1.2.a.msgsizetoosmall", "Msg Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nysebonds_quote_pdp_v1_2_a.experts = { nyse_nysebonds_quote_pdp_v1_2_a.experts.undecoded, nyse_nysebonds_quote_pdp_v1_2_a.experts.trailing_bytes, nyse_nysebonds_quote_pdp_v1_2_a.experts.msg_size_too_small }
 
 -----------------------------------------------------------------------
 -- Nyse NyseBonds Quote Pdp 1.2.a Formatting
@@ -1498,6 +1500,8 @@ nyse_nysebonds_quote_pdp_v1_2_a.message.dissect = function(buffer, offset, packe
     local decoded, failure = pcall(nyse_nysebonds_quote_pdp_v1_2_a.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, nyse_nysebonds_quote_pdp_v1_2_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nyse_nysebonds_quote_pdp_v1_2_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nyse_nysebonds_quote_pdp_v1_2_a.message.display(buffer, packet, parent)
@@ -1509,6 +1513,8 @@ nyse_nysebonds_quote_pdp_v1_2_a.message.dissect = function(buffer, offset, packe
     local decoded, failure = pcall(nyse_nysebonds_quote_pdp_v1_2_a.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, nyse_nysebonds_quote_pdp_v1_2_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nyse_nysebonds_quote_pdp_v1_2_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -1534,6 +1540,7 @@ nyse_nysebonds_quote_pdp_v1_2_a.packet.dissect = function(buffer, packet, parent
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -1547,8 +1554,19 @@ nyse_nysebonds_quote_pdp_v1_2_a.packet.dissect = function(buffer, packet, parent
     -- Runtime Size Of: Message
     local size_of_message = msg_size + 2
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_message < 16 then
+      parent:add_proto_expert_info(nyse_nysebonds_quote_pdp_v1_2_a.experts.msg_size_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Message: Struct of 2 fields
     index, message = nyse_nysebonds_quote_pdp_v1_2_a.message.dissect(buffer, index, packet, parent, size_of_message)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

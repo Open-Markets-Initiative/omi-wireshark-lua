@@ -95,7 +95,8 @@ omi_nasdaq_ntxequities_rash_asciirash_v1_0.fields.system_event_message = ProtoFi
 nasdaq_ntxequities_rash_asciirash_v1_0.experts = {}
 nasdaq_ntxequities_rash_asciirash_v1_0.experts.not_a_number = ProtoExpert.new("nasdaq.ntxequities.rash.asciirash.v1.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 nasdaq_ntxequities_rash_asciirash_v1_0.experts.undecoded = ProtoExpert.new("nasdaq.ntxequities.rash.asciirash.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_ntxequities_rash_asciirash_v1_0.experts = { nasdaq_ntxequities_rash_asciirash_v1_0.experts.not_a_number, nasdaq_ntxequities_rash_asciirash_v1_0.experts.undecoded }
+nasdaq_ntxequities_rash_asciirash_v1_0.experts.trailing_bytes = ProtoExpert.new("nasdaq.ntxequities.rash.asciirash.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_ntxequities_rash_asciirash_v1_0.experts = { nasdaq_ntxequities_rash_asciirash_v1_0.experts.not_a_number, nasdaq_ntxequities_rash_asciirash_v1_0.experts.undecoded, nasdaq_ntxequities_rash_asciirash_v1_0.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Nasdaq NtxEquities Rash AsciiRash 1.0 Formatting
@@ -2749,6 +2750,8 @@ nasdaq_ntxequities_rash_asciirash_v1_0.server_frame.dissect = function(buffer, o
     local decoded, failure = pcall(nasdaq_ntxequities_rash_asciirash_v1_0.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_ntxequities_rash_asciirash_v1_0.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_ntxequities_rash_asciirash_v1_0.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = nasdaq_ntxequities_rash_asciirash_v1_0.server_frame.display(buffer, packet, parent)
@@ -2760,6 +2763,8 @@ nasdaq_ntxequities_rash_asciirash_v1_0.server_frame.dissect = function(buffer, o
     local decoded, failure = pcall(nasdaq_ntxequities_rash_asciirash_v1_0.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_ntxequities_rash_asciirash_v1_0.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_ntxequities_rash_asciirash_v1_0.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -3352,6 +3357,8 @@ nasdaq_ntxequities_rash_asciirash_v1_0.client_frame.dissect = function(buffer, o
     local decoded, failure = pcall(nasdaq_ntxequities_rash_asciirash_v1_0.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_ntxequities_rash_asciirash_v1_0.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_ntxequities_rash_asciirash_v1_0.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = nasdaq_ntxequities_rash_asciirash_v1_0.client_frame.display(buffer, packet, parent)
@@ -3363,6 +3370,8 @@ nasdaq_ntxequities_rash_asciirash_v1_0.client_frame.dissect = function(buffer, o
     local decoded, failure = pcall(nasdaq_ntxequities_rash_asciirash_v1_0.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_ntxequities_rash_asciirash_v1_0.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_ntxequities_rash_asciirash_v1_0.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index
@@ -3527,14 +3536,16 @@ function omi_nasdaq_ntxequities_rash_asciirash_v1_0.dissector(buffer, packet, pa
   -- Set protocol name
   packet.cols.protocol = omi_nasdaq_ntxequities_rash_asciirash_v1_0.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_ntxequities_rash_asciirash_v1_0, buffer(), omi_nasdaq_ntxequities_rash_asciirash_v1_0.description, "("..buffer:len().." Bytes)")
   local role = nasdaq_ntxequities_rash_asciirash_v1_0.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nasdaq_ntxequities_rash_asciirash_v1_0, buffer(), omi_nasdaq_ntxequities_rash_asciirash_v1_0.description, "("..buffer:len().." Bytes)")
     return nasdaq_ntxequities_rash_asciirash_v1_0.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nasdaq_ntxequities_rash_asciirash_v1_0, buffer(), omi_nasdaq_ntxequities_rash_asciirash_v1_0.description, "("..buffer:len().." Bytes)")
   return nasdaq_ntxequities_rash_asciirash_v1_0.server_packet.dissect(buffer, packet, protocol)
 end
 

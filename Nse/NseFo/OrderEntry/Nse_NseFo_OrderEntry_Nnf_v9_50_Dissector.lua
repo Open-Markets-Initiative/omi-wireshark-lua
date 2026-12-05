@@ -652,7 +652,9 @@ omi_nse_nsefo_orderentry_nnf_v9_50.fields.user_limits_index = ProtoField.new("Us
 -- Nse NseFo OrderEntry Nnf 9.50 Expert Info
 nse_nsefo_orderentry_nnf_v9_50.experts = {}
 nse_nsefo_orderentry_nnf_v9_50.experts.undecoded = ProtoExpert.new("nse.nsefo.orderentry.nnf.v9.50.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsefo_orderentry_nnf_v9_50.experts = { nse_nsefo_orderentry_nnf_v9_50.experts.undecoded }
+nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes = ProtoExpert.new("nse.nsefo.orderentry.nnf.v9.50.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsefo_orderentry_nnf_v9_50.experts.message_length_too_small = ProtoExpert.new("nse.nsefo.orderentry.nnf.v9.50.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsefo_orderentry_nnf_v9_50.experts = { nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, nse_nsefo_orderentry_nnf_v9_50.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Nse NseFo OrderEntry Nnf 9.50 Formatting
@@ -12039,7 +12041,13 @@ nse_nsefo_orderentry_nnf_v9_50.returned_request.fields = function(buffer, offset
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, returned_request_payload = nse_nsefo_orderentry_nnf_v9_50.returned_request_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -12058,6 +12066,8 @@ nse_nsefo_orderentry_nnf_v9_50.returned_request.dissect = function(buffer, offse
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.returned_request.fields, bounded, offset, packet, parent, size_of_returned_request)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Returned Request does not decode within its "..size_of_returned_request.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Returned Request reads "..(failure - offset).." of its "..size_of_returned_request.." bytes")
     end
     parent:set_len(size_of_returned_request)
     local display = nse_nsefo_orderentry_nnf_v9_50.returned_request.display(buffer, packet, parent)
@@ -12069,6 +12079,8 @@ nse_nsefo_orderentry_nnf_v9_50.returned_request.dissect = function(buffer, offse
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.returned_request.fields, bounded, offset, packet, parent, size_of_returned_request)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Returned Request does not decode within its "..size_of_returned_request.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Returned Request reads "..(failure - offset).." of its "..size_of_returned_request.." bytes")
     end
 
     return index
@@ -16123,7 +16135,13 @@ nse_nsefo_orderentry_nnf_v9_50.download_record_bytes.fields = function(buffer, o
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, download_payload = nse_nsefo_orderentry_nnf_v9_50.download_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -16176,7 +16194,13 @@ nse_nsefo_orderentry_nnf_v9_50.download_logon_record.fields = function(buffer, o
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, download_logon_payload = nse_nsefo_orderentry_nnf_v9_50.download_logon_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -16688,6 +16712,8 @@ nse_nsefo_orderentry_nnf_v9_50.message_download_data.dissect = function(buffer, 
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.message_download_data.fields, bounded, offset, packet, parent, size_of_message_download_data)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Message Download Data does not decode within its "..size_of_message_download_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Message Download Data reads "..(failure - offset).." of its "..size_of_message_download_data.." bytes")
     end
     parent:set_len(size_of_message_download_data)
     local display = nse_nsefo_orderentry_nnf_v9_50.message_download_data.display(buffer, packet, parent)
@@ -16699,6 +16725,8 @@ nse_nsefo_orderentry_nnf_v9_50.message_download_data.dissect = function(buffer, 
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.message_download_data.fields, bounded, offset, packet, parent, size_of_message_download_data)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Message Download Data does not decode within its "..size_of_message_download_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Message Download Data reads "..(failure - offset).." of its "..size_of_message_download_data.." bytes")
     end
 
     return index
@@ -16876,7 +16904,13 @@ nse_nsefo_orderentry_nnf_v9_50.local_database_record_bytes.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, data_payload = nse_nsefo_orderentry_nnf_v9_50.data_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -17921,6 +17955,8 @@ nse_nsefo_orderentry_nnf_v9_50.local_database_data.dissect = function(buffer, of
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
     parent:set_len(size_of_local_database_data)
     local display = nse_nsefo_orderentry_nnf_v9_50.local_database_data.display(buffer, packet, parent)
@@ -17932,6 +17968,8 @@ nse_nsefo_orderentry_nnf_v9_50.local_database_data.dissect = function(buffer, of
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
 
     return index
@@ -19236,6 +19274,8 @@ nse_nsefo_orderentry_nnf_v9_50.server_message.dissect = function(buffer, offset,
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = nse_nsefo_orderentry_nnf_v9_50.server_message.display(buffer, packet, parent)
@@ -19247,6 +19287,8 @@ nse_nsefo_orderentry_nnf_v9_50.server_message.dissect = function(buffer, offset,
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -19294,6 +19336,12 @@ nse_nsefo_orderentry_nnf_v9_50.server_packet.dissect = function(buffer, packet, 
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_message = server_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_message < 40 then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.message_length_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -20736,6 +20784,8 @@ nse_nsefo_orderentry_nnf_v9_50.client_message.dissect = function(buffer, offset,
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = nse_nsefo_orderentry_nnf_v9_50.client_message.display(buffer, packet, parent)
@@ -20747,6 +20797,8 @@ nse_nsefo_orderentry_nnf_v9_50.client_message.dissect = function(buffer, offset,
     local decoded, failure = pcall(nse_nsefo_orderentry_nnf_v9_50.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnf_v9_50.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -20794,6 +20846,12 @@ nse_nsefo_orderentry_nnf_v9_50.client_packet.dissect = function(buffer, packet, 
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_message = client_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_message < 40 then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnf_v9_50.experts.message_length_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -20909,14 +20967,16 @@ function omi_nse_nsefo_orderentry_nnf_v9_50.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_nse_nsefo_orderentry_nnf_v9_50.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsefo_orderentry_nnf_v9_50, buffer(), omi_nse_nsefo_orderentry_nnf_v9_50.description, "("..buffer:len().." Bytes)")
   local role = nse_nsefo_orderentry_nnf_v9_50.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nse_nsefo_orderentry_nnf_v9_50, buffer(), omi_nse_nsefo_orderentry_nnf_v9_50.description, "("..buffer:len().." Bytes)")
     return nse_nsefo_orderentry_nnf_v9_50.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nsefo_orderentry_nnf_v9_50, buffer(), omi_nse_nsefo_orderentry_nnf_v9_50.description, "("..buffer:len().." Bytes)")
   return nse_nsefo_orderentry_nnf_v9_50.server_packet.dissect(buffer, packet, protocol)
 end
 

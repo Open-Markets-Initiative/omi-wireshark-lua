@@ -517,7 +517,9 @@ omi_euronext_optiq_marketdatagateway_sbe_v5_30.fields.timetables_group_index = P
 -- Euronext Optiq MarketDataGateway Sbe 5.30 Expert Info
 euronext_optiq_marketdatagateway_sbe_v5_30.experts = {}
 euronext_optiq_marketdatagateway_sbe_v5_30.experts.undecoded = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.30.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_marketdatagateway_sbe_v5_30.experts = { euronext_optiq_marketdatagateway_sbe_v5_30.experts.undecoded }
+euronext_optiq_marketdatagateway_sbe_v5_30.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.30.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+euronext_optiq_marketdatagateway_sbe_v5_30.experts.frame_too_small = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.30.frametoosmall", "Frame smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_marketdatagateway_sbe_v5_30.experts = { euronext_optiq_marketdatagateway_sbe_v5_30.experts.undecoded, euronext_optiq_marketdatagateway_sbe_v5_30.experts.trailing_bytes, euronext_optiq_marketdatagateway_sbe_v5_30.experts.frame_too_small }
 
 -----------------------------------------------------------------------
 -- Euronext Optiq MarketDataGateway Sbe 5.30 Formatting
@@ -18249,6 +18251,8 @@ euronext_optiq_marketdatagateway_sbe_v5_30.optiq_message.dissect = function(buff
     local decoded, failure = pcall(euronext_optiq_marketdatagateway_sbe_v5_30.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
       undecoded(failure, parent, euronext_optiq_marketdatagateway_sbe_v5_30.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(euronext_optiq_marketdatagateway_sbe_v5_30.experts.trailing_bytes, "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
     parent:set_len(size_of_optiq_message)
     local display = euronext_optiq_marketdatagateway_sbe_v5_30.optiq_message.display(buffer, packet, parent)
@@ -18260,6 +18264,8 @@ euronext_optiq_marketdatagateway_sbe_v5_30.optiq_message.dissect = function(buff
     local decoded, failure = pcall(euronext_optiq_marketdatagateway_sbe_v5_30.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
       undecoded(failure, parent, euronext_optiq_marketdatagateway_sbe_v5_30.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(euronext_optiq_marketdatagateway_sbe_v5_30.experts.trailing_bytes, "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
 
     return index
@@ -18423,6 +18429,7 @@ euronext_optiq_marketdatagateway_sbe_v5_30.packet.dissect = function(buffer, pac
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -18433,8 +18440,19 @@ euronext_optiq_marketdatagateway_sbe_v5_30.packet.dissect = function(buffer, pac
     -- Dependency element: Frame
     local frame = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if frame < 2 then
+      parent:add_proto_expert_info(euronext_optiq_marketdatagateway_sbe_v5_30.experts.frame_too_small, "Optiq Message of "..frame.." bytes ends inside its Frame")
+      break
+    end
+
     -- Runtime Size Of: Optiq Message
     index, optiq_message = euronext_optiq_marketdatagateway_sbe_v5_30.optiq_message.dissect(buffer, index, packet, parent, frame)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   -- Resume the original buffer after the converted Optiq Message

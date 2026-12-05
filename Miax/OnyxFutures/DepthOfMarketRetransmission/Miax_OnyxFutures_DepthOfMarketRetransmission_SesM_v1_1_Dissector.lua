@@ -140,7 +140,9 @@ omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.fields.instrument_leg
 -- Miax OnyxFutures DepthOfMarketRetransmission SesM 1.1 Expert Info
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts = {}
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.undecoded = ProtoExpert.new("miax.onyxfutures.depthofmarketretransmission.sesm.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts = { miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.undecoded }
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.trailing_bytes = ProtoExpert.new("miax.onyxfutures.depthofmarketretransmission.sesm.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.onyxfutures.depthofmarketretransmission.sesm.v1.1.sesmpacketlengthtoosmall", "Sesm Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts = { miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.undecoded, miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.trailing_bytes, miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.sesm_packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Miax OnyxFutures DepthOfMarketRetransmission SesM 1.1 Formatting
@@ -4341,6 +4343,8 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.sesm_tcp_packet.dissect =
     local decoded, failure = pcall(miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.trailing_bytes, "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
     parent:set_len(size_of_sesm_tcp_packet)
     local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.sesm_tcp_packet.display(buffer, packet, parent)
@@ -4352,6 +4356,8 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.sesm_tcp_packet.dissect =
     local decoded, failure = pcall(miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.trailing_bytes, "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
 
     return index
@@ -4399,6 +4405,12 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.packet.dissect = function
 
     -- Are minimum number of bytes are available?
     local available, size_of_sesm_tcp_packet = sesm_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_sesm_tcp_packet < 3 then
+      parent:add_proto_expert_info(miax_onyxfutures_depthofmarketretransmission_sesm_v1_1.experts.sesm_packet_length_too_small, "Sesm Tcp Packet of "..size_of_sesm_tcp_packet.." bytes ends inside its Sesm Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

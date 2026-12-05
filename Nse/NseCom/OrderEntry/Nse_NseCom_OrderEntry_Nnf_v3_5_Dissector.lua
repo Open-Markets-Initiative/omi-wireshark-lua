@@ -420,7 +420,9 @@ omi_nse_nsecom_orderentry_nnf_v3_5.fields.trailer_record_message = ProtoField.ne
 -- Nse NseCom OrderEntry Nnf 3.5 Expert Info
 nse_nsecom_orderentry_nnf_v3_5.experts = {}
 nse_nsecom_orderentry_nnf_v3_5.experts.undecoded = ProtoExpert.new("nse.nsecom.orderentry.nnf.v3.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecom_orderentry_nnf_v3_5.experts = { nse_nsecom_orderentry_nnf_v3_5.experts.undecoded }
+nse_nsecom_orderentry_nnf_v3_5.experts.trailing_bytes = ProtoExpert.new("nse.nsecom.orderentry.nnf.v3.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsecom_orderentry_nnf_v3_5.experts.message_length_too_small = ProtoExpert.new("nse.nsecom.orderentry.nnf.v3.5.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecom_orderentry_nnf_v3_5.experts = { nse_nsecom_orderentry_nnf_v3_5.experts.undecoded, nse_nsecom_orderentry_nnf_v3_5.experts.trailing_bytes, nse_nsecom_orderentry_nnf_v3_5.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Nse NseCom OrderEntry Nnf 3.5 Formatting
@@ -19283,6 +19285,8 @@ nse_nsecom_orderentry_nnf_v3_5.server_message.dissect = function(buffer, offset,
     local decoded, failure = pcall(nse_nsecom_orderentry_nnf_v3_5.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecom_orderentry_nnf_v3_5.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecom_orderentry_nnf_v3_5.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = nse_nsecom_orderentry_nnf_v3_5.server_message.display(buffer, packet, parent)
@@ -19294,6 +19298,8 @@ nse_nsecom_orderentry_nnf_v3_5.server_message.dissect = function(buffer, offset,
     local decoded, failure = pcall(nse_nsecom_orderentry_nnf_v3_5.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecom_orderentry_nnf_v3_5.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecom_orderentry_nnf_v3_5.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -19341,6 +19347,12 @@ nse_nsecom_orderentry_nnf_v3_5.server_packet.dissect = function(buffer, packet, 
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_message = server_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_message < 40 then
+      parent:add_proto_expert_info(nse_nsecom_orderentry_nnf_v3_5.experts.message_length_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -23247,6 +23259,8 @@ nse_nsecom_orderentry_nnf_v3_5.client_message.dissect = function(buffer, offset,
     local decoded, failure = pcall(nse_nsecom_orderentry_nnf_v3_5.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecom_orderentry_nnf_v3_5.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecom_orderentry_nnf_v3_5.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = nse_nsecom_orderentry_nnf_v3_5.client_message.display(buffer, packet, parent)
@@ -23258,6 +23272,8 @@ nse_nsecom_orderentry_nnf_v3_5.client_message.dissect = function(buffer, offset,
     local decoded, failure = pcall(nse_nsecom_orderentry_nnf_v3_5.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecom_orderentry_nnf_v3_5.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecom_orderentry_nnf_v3_5.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -23305,6 +23321,12 @@ nse_nsecom_orderentry_nnf_v3_5.client_packet.dissect = function(buffer, packet, 
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_message = client_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_message < 40 then
+      parent:add_proto_expert_info(nse_nsecom_orderentry_nnf_v3_5.experts.message_length_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -23420,14 +23442,16 @@ function omi_nse_nsecom_orderentry_nnf_v3_5.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_nse_nsecom_orderentry_nnf_v3_5.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsecom_orderentry_nnf_v3_5, buffer(), omi_nse_nsecom_orderentry_nnf_v3_5.description, "("..buffer:len().." Bytes)")
   local role = nse_nsecom_orderentry_nnf_v3_5.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nse_nsecom_orderentry_nnf_v3_5, buffer(), omi_nse_nsecom_orderentry_nnf_v3_5.description, "("..buffer:len().." Bytes)")
     return nse_nsecom_orderentry_nnf_v3_5.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nsecom_orderentry_nnf_v3_5, buffer(), omi_nse_nsecom_orderentry_nnf_v3_5.description, "("..buffer:len().." Bytes)")
   return nse_nsecom_orderentry_nnf_v3_5.server_packet.dissect(buffer, packet, protocol)
 end
 

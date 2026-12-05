@@ -152,7 +152,8 @@ omi_hkex_hkexderivatives_standardrefresh_omd_v1_49.fields.message_index = ProtoF
 -- Hkex HkexDerivatives StandardRefresh Omd 1.49 Expert Info
 hkex_hkexderivatives_standardrefresh_omd_v1_49.experts = {}
 hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.undecoded = ProtoExpert.new("hkex.hkexderivatives.standardrefresh.omd.v1.49.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_hkexderivatives_standardrefresh_omd_v1_49.experts = { hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.undecoded }
+hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.trailing_bytes = ProtoExpert.new("hkex.hkexderivatives.standardrefresh.omd.v1.49.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_hkex_hkexderivatives_standardrefresh_omd_v1_49.experts = { hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.undecoded, hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Hkex HkexDerivatives StandardRefresh Omd 1.49 Formatting
@@ -4323,6 +4324,8 @@ hkex_hkexderivatives_standardrefresh_omd_v1_49.message.dissect = function(buffer
     local decoded, failure = pcall(hkex_hkexderivatives_standardrefresh_omd_v1_49.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_hkexderivatives_standardrefresh_omd_v1_49.message.display(buffer, packet, parent)
@@ -4334,6 +4337,8 @@ hkex_hkexderivatives_standardrefresh_omd_v1_49.message.dissect = function(buffer
     local decoded, failure = pcall(hkex_hkexderivatives_standardrefresh_omd_v1_49.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(hkex_hkexderivatives_standardrefresh_omd_v1_49.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

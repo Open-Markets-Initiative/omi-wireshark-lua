@@ -82,7 +82,8 @@ omi_n24x_24xequities_memoirdepthfeed_sbe_v1_3.fields.message_index = ProtoField.
 -- 24X 24XEquities MemoirDepthFeed Sbe 1.3 Expert Info
 n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts = {}
 n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.undecoded = ProtoExpert.new("24x.24xequities.memoirdepthfeed.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts = { n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.undecoded }
+n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("24x.24xequities.memoirdepthfeed.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts = { n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- 24X 24XEquities MemoirDepthFeed Sbe 1.3 Formatting
@@ -1904,6 +1905,8 @@ n24x_24xequities_memoirdepthfeed_sbe_v1_3.sbe_message.dissect = function(buffer,
     local decoded, failure = pcall(n24x_24xequities_memoirdepthfeed_sbe_v1_3.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = n24x_24xequities_memoirdepthfeed_sbe_v1_3.sbe_message.display(buffer, packet, parent)
@@ -1915,6 +1918,8 @@ n24x_24xequities_memoirdepthfeed_sbe_v1_3.sbe_message.dissect = function(buffer,
     local decoded, failure = pcall(n24x_24xequities_memoirdepthfeed_sbe_v1_3.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -1967,6 +1972,8 @@ n24x_24xequities_memoirdepthfeed_sbe_v1_3.message.dissect = function(buffer, off
     local decoded, failure = pcall(n24x_24xequities_memoirdepthfeed_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = n24x_24xequities_memoirdepthfeed_sbe_v1_3.message.display(buffer, packet, parent)
@@ -1978,6 +1985,8 @@ n24x_24xequities_memoirdepthfeed_sbe_v1_3.message.dissect = function(buffer, off
     local decoded, failure = pcall(n24x_24xequities_memoirdepthfeed_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(n24x_24xequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

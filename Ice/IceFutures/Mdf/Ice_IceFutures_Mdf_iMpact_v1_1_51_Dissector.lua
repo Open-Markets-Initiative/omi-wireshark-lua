@@ -340,7 +340,8 @@ omi_ice_icefutures_mdf_impact_v1_1_51.fields.strategy_leg_definition_index = Pro
 -- Ice IceFutures Mdf iMpact 1.1.51 Expert Info
 ice_icefutures_mdf_impact_v1_1_51.experts = {}
 ice_icefutures_mdf_impact_v1_1_51.experts.undecoded = ProtoExpert.new("ice.icefutures.mdf.impact.v1.1.51.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ice_icefutures_mdf_impact_v1_1_51.experts = { ice_icefutures_mdf_impact_v1_1_51.experts.undecoded }
+ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes = ProtoExpert.new("ice.icefutures.mdf.impact.v1.1.51.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_ice_icefutures_mdf_impact_v1_1_51.experts = { ice_icefutures_mdf_impact_v1_1_51.experts.undecoded, ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Ice IceFutures Mdf iMpact 1.1.51 Formatting
@@ -11536,6 +11537,8 @@ ice_icefutures_mdf_impact_v1_1_51.message.dissect = function(buffer, offset, pac
     local decoded, failure = pcall(ice_icefutures_mdf_impact_v1_1_51.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, ice_icefutures_mdf_impact_v1_1_51.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = ice_icefutures_mdf_impact_v1_1_51.message.display(buffer, packet, parent)
@@ -11547,6 +11550,8 @@ ice_icefutures_mdf_impact_v1_1_51.message.dissect = function(buffer, offset, pac
     local decoded, failure = pcall(ice_icefutures_mdf_impact_v1_1_51.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, ice_icefutures_mdf_impact_v1_1_51.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

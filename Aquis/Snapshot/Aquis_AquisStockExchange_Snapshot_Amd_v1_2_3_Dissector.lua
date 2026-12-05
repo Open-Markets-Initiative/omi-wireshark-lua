@@ -56,7 +56,8 @@ omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message_index = ProtoFie
 -- Aquis AquisStockExchange Snapshot Amd 1.2.3 Expert Info
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts = {}
 aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded = ProtoExpert.new("aquis.aquisstockexchange.snapshot.amd.v1.2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts = { aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded }
+aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes = ProtoExpert.new("aquis.aquisstockexchange.snapshot.amd.v1.2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts = { aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Aquis AquisStockExchange Snapshot Amd 1.2.3 Formatting
@@ -898,6 +899,8 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.dissect = function(buffer, 
     local decoded, failure = pcall(aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.display(buffer, packet, parent)
@@ -909,6 +912,8 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.dissect = function(buffer, 
     local decoded, failure = pcall(aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

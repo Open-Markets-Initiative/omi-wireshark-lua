@@ -91,7 +91,9 @@ omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.scaled_price = ProtoField.new(
 -- Nyse NyseBonds DepthOfBook Abp 4.01.b Expert Info
 nyse_nysebonds_depthofbook_abp_v4_01_b.experts = {}
 nyse_nysebonds_depthofbook_abp_v4_01_b.experts.undecoded = ProtoExpert.new("nyse.nysebonds.depthofbook.abp.v4.01.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nysebonds_depthofbook_abp_v4_01_b.experts = { nyse_nysebonds_depthofbook_abp_v4_01_b.experts.undecoded }
+nyse_nysebonds_depthofbook_abp_v4_01_b.experts.trailing_bytes = ProtoExpert.new("nyse.nysebonds.depthofbook.abp.v4.01.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nyse_nysebonds_depthofbook_abp_v4_01_b.experts.message_body_length_too_small = ProtoExpert.new("nyse.nysebonds.depthofbook.abp.v4.01.b.messagebodylengthtoosmall", "Message Body Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nysebonds_depthofbook_abp_v4_01_b.experts = { nyse_nysebonds_depthofbook_abp_v4_01_b.experts.undecoded, nyse_nysebonds_depthofbook_abp_v4_01_b.experts.trailing_bytes, nyse_nysebonds_depthofbook_abp_v4_01_b.experts.message_body_length_too_small }
 
 -----------------------------------------------------------------------
 -- Nyse NyseBonds DepthOfBook Abp 4.01.b Formatting
@@ -2681,6 +2683,8 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.message.dissect = function(buffer, offset
     local decoded, failure = pcall(nyse_nysebonds_depthofbook_abp_v4_01_b.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, nyse_nysebonds_depthofbook_abp_v4_01_b.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nyse_nysebonds_depthofbook_abp_v4_01_b.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nyse_nysebonds_depthofbook_abp_v4_01_b.message.display(buffer, packet, parent)
@@ -2692,6 +2696,8 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.message.dissect = function(buffer, offset
     local decoded, failure = pcall(nyse_nysebonds_depthofbook_abp_v4_01_b.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, nyse_nysebonds_depthofbook_abp_v4_01_b.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nyse_nysebonds_depthofbook_abp_v4_01_b.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -2739,6 +2745,12 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.server_packet.dissect = function(buffer, 
 
     -- Are minimum number of bytes are available?
     local available, size_of_message = message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_message < 4 then
+      parent:add_proto_expert_info(nyse_nysebonds_depthofbook_abp_v4_01_b.experts.message_body_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -2854,14 +2866,30 @@ function omi_nyse_nysebonds_depthofbook_abp_v4_01_b.dissector(buffer, packet, pa
   -- Set protocol name
   packet.cols.protocol = omi_nyse_nysebonds_depthofbook_abp_v4_01_b.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b, buffer(), omi_nyse_nysebonds_depthofbook_abp_v4_01_b.description, "("..buffer:len().." Bytes)")
   local role = nyse_nysebonds_depthofbook_abp_v4_01_b.role(packet, buffer)
 
   if role == "initiator" then
-    return nyse_nysebonds_depthofbook_abp_v4_01_b.client_packet.dissect(buffer, packet, protocol)
+    local length = buffer:len()
+    local offset = 0
+
+    -- Dissect each message the segment carries
+    while offset < length do
+      local protocol = parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b, buffer(offset), omi_nyse_nysebonds_depthofbook_abp_v4_01_b.description, "("..(length - offset).." Bytes)")
+      local consumed = nyse_nysebonds_depthofbook_abp_v4_01_b.client_packet.dissect(buffer(offset):tvb(), packet, protocol)
+
+      if consumed == nil or consumed <= 0 then
+        return offset
+      end
+
+      protocol:set_len(consumed)
+      offset = offset + consumed
+    end
+
+    return offset
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b, buffer(), omi_nyse_nysebonds_depthofbook_abp_v4_01_b.description, "("..buffer:len().." Bytes)")
   return nyse_nysebonds_depthofbook_abp_v4_01_b.server_packet.dissect(buffer, packet, protocol)
 end
 

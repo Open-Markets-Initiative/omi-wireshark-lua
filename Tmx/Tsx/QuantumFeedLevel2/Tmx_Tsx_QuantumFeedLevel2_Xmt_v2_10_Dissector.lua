@@ -119,7 +119,8 @@ omi_tmx_tsx_quantumfeedlevel2_xmt_v2_10.fields.cop_order_index = ProtoField.new(
 tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts = {}
 tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.not_a_number = ProtoExpert.new("tmx.tsx.quantumfeedlevel2.xmt.v2.10.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.undecoded = ProtoExpert.new("tmx.tsx.quantumfeedlevel2.xmt.v2.10.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts = { tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.not_a_number, tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.undecoded }
+tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.trailing_bytes = ProtoExpert.new("tmx.tsx.quantumfeedlevel2.xmt.v2.10.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts = { tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.not_a_number, tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.undecoded, tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Tmx Tsx QuantumFeedLevel2 Xmt 2.10 Formatting
@@ -3354,6 +3355,8 @@ tmx_tsx_quantumfeedlevel2_xmt_v2_10.body_message.dissect = function(buffer, offs
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel2_xmt_v2_10.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
       undecoded(failure, parent, tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
     parent:set_len(size_of_body_message)
     local display = tmx_tsx_quantumfeedlevel2_xmt_v2_10.body_message.display(buffer, packet, parent)
@@ -3365,6 +3368,8 @@ tmx_tsx_quantumfeedlevel2_xmt_v2_10.body_message.dissect = function(buffer, offs
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel2_xmt_v2_10.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
       undecoded(failure, parent, tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
 
     return index
@@ -3461,6 +3466,8 @@ tmx_tsx_quantumfeedlevel2_xmt_v2_10.body.dissect = function(buffer, offset, pack
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel2_xmt_v2_10.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
       undecoded(failure, parent, tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
     parent:set_len(size_of_body)
     local display = tmx_tsx_quantumfeedlevel2_xmt_v2_10.body.display(buffer, packet, parent)
@@ -3472,6 +3479,8 @@ tmx_tsx_quantumfeedlevel2_xmt_v2_10.body.dissect = function(buffer, offset, pack
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel2_xmt_v2_10.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
       undecoded(failure, parent, tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel2_xmt_v2_10.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
 
     return index

@@ -185,7 +185,9 @@ omi_eurex_t7_eobi_fbe_v12_1.fields.sec_mass_stat_grp_comp_index = ProtoField.new
 -- Eurex T7 Eobi Fbe 12.1 Expert Info
 eurex_t7_eobi_fbe_v12_1.experts = {}
 eurex_t7_eobi_fbe_v12_1.experts.undecoded = ProtoExpert.new("eurex.t7.eobi.fbe.v12.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_eurex_t7_eobi_fbe_v12_1.experts = { eurex_t7_eobi_fbe_v12_1.experts.undecoded }
+eurex_t7_eobi_fbe_v12_1.experts.trailing_bytes = ProtoExpert.new("eurex.t7.eobi.fbe.v12.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+eurex_t7_eobi_fbe_v12_1.experts.body_len_too_small = ProtoExpert.new("eurex.t7.eobi.fbe.v12.1.bodylentoosmall", "Body Len smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eurex_t7_eobi_fbe_v12_1.experts = { eurex_t7_eobi_fbe_v12_1.experts.undecoded, eurex_t7_eobi_fbe_v12_1.experts.trailing_bytes, eurex_t7_eobi_fbe_v12_1.experts.body_len_too_small }
 
 -----------------------------------------------------------------------
 -- Eurex T7 Eobi Fbe 12.1 Formatting
@@ -6763,6 +6765,8 @@ eurex_t7_eobi_fbe_v12_1.message.dissect = function(buffer, offset, packet, paren
     local decoded, failure = pcall(eurex_t7_eobi_fbe_v12_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, eurex_t7_eobi_fbe_v12_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(eurex_t7_eobi_fbe_v12_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = eurex_t7_eobi_fbe_v12_1.message.display(buffer, packet, parent)
@@ -6774,6 +6778,8 @@ eurex_t7_eobi_fbe_v12_1.message.dissect = function(buffer, offset, packet, paren
     local decoded, failure = pcall(eurex_t7_eobi_fbe_v12_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, eurex_t7_eobi_fbe_v12_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(eurex_t7_eobi_fbe_v12_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -6926,6 +6932,7 @@ eurex_t7_eobi_fbe_v12_1.packet.dissect = function(buffer, packet, parent)
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -6936,8 +6943,19 @@ eurex_t7_eobi_fbe_v12_1.packet.dissect = function(buffer, packet, parent)
     -- Dependency element: Body Len
     local body_len = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if body_len < 8 then
+      parent:add_proto_expert_info(eurex_t7_eobi_fbe_v12_1.experts.body_len_too_small, "Message of "..body_len.." bytes ends inside its Message Header Comp")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = eurex_t7_eobi_fbe_v12_1.message.dissect(buffer, index, packet, parent, body_len)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

@@ -379,6 +379,13 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 gpw_wse_replayfulldepth_wats_v1_7_6_20.timestamp_format = 3
 
+-- assumed connection role
+local role_enum = {
+  { 1, "Resolve from the conversation", 0 },
+  { 2, "Initiator", 1 },
+  { 3, "Acceptor", 2 }
+}
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -394,6 +401,9 @@ show.headers = true
 show.indexes = true
 
 -- Register Gpw Wse ReplayFullDepth Wats 1.7.6.20 Show Options
+omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.acceptor_port = Pref.uint("Acceptor Port", 0, "Port the acceptor listens on; 0 resolves each frame's role from its conversation")
+omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.assume_role = Pref.enum("Assume Role", 0, "Connection role assumed for every frame, for captures that start mid conversation", role_enum, false)
+omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.swap_sides = Pref.bool("Swap Sides", false, "The first frame seen of each conversation was the acceptor's, not the initiator's; for captures that start mid conversation")
 omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.show_repeating_groups = Pref.bool("Show Repeating Groups", show.repeating_groups, "Parse and add Repeating Groups to protocol tree")
@@ -8644,7 +8654,13 @@ gpw_wse_replayfulldepth_wats_v1_7_6_20.replay_request_packet.dissect = function(
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, replay_request_message = gpw_wse_replayfulldepth_wats_v1_7_6_20.replay_request_message.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -12585,7 +12601,13 @@ gpw_wse_replayfulldepth_wats_v1_7_6_20.packet.dissect = function(buffer, packet,
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, message = gpw_wse_replayfulldepth_wats_v1_7_6_20.message.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -12600,10 +12622,101 @@ end
 function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.init()
 end
 
+-- Connection roles for Gpw Wse ReplayFullDepth Wats 1.7.6.20: Client is the initiator, Server is the acceptor
+-- Initiator endpoint of each conversation, recorded from its first frame
+local initiators = {}
+
+-- Conversations whose first frame proved to be the acceptor's: the heuristic swaps the sides
+local swapped = {}
+
+-- Endpoint key of an address and port
+local function endpoint(address, port)
+  return tostring(address)..":"..tostring(port)
+end
+
+
+-- Conversation key, the same in both directions
+local function conversation(packet)
+  local source = endpoint(packet.src, packet.src_port)
+  local destination = endpoint(packet.dst, packet.dst_port)
+
+  if source < destination then
+    return source.." "..destination
+  end
+
+  return destination.." "..source
+end
+
+
+-- Connection role of the frame's sender
+gpw_wse_replayfulldepth_wats_v1_7_6_20.role = function(packet, buffer)
+  if omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.assume_role == 1 then
+    return "initiator"
+  end
+
+  if omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.assume_role == 2 then
+    return "acceptor"
+  end
+
+  local acceptor_port = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.acceptor_port
+
+  if acceptor_port ~= 0 and packet.dst_port == acceptor_port then
+    return "initiator"
+  end
+
+  if acceptor_port ~= 0 and packet.src_port == acceptor_port then
+    return "acceptor"
+  end
+
+  local key = conversation(packet)
+  local sender = endpoint(packet.src, packet.src_port)
+
+  if initiators[key] == nil then
+    initiators[key] = sender
+
+    -- A first frame only the acceptor's messages match: the acceptor spoke first
+    if buffer ~= nil and not gpw_wse_replayfulldepth_wats_v1_7_6_20.replay_request_packet.fingerprint(buffer) and gpw_wse_replayfulldepth_wats_v1_7_6_20.packet.fingerprint(buffer) then
+      swapped[key] = true
+    end
+  end
+
+  local sender_initiated = initiators[key] == sender
+
+  if omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.prefs.swap_sides then
+    sender_initiated = not sender_initiated
+  end
+
+  if swapped[key] then
+    sender_initiated = not sender_initiated
+  end
+
+  if sender_initiated then
+    return "initiator"
+  end
+
+  return "acceptor"
+end
+
+
+-- Swap the resolved sides of the frame's conversation
+gpw_wse_replayfulldepth_wats_v1_7_6_20.swap = function(packet)
+  local key = conversation(packet)
+  swapped[key] = not swapped[key]
+end
+
+
 -- Dissector for Gpw Wse ReplayFullDepth Wats 1.7.6.20
 function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.name
+
+  local role = gpw_wse_replayfulldepth_wats_v1_7_6_20.role(packet, buffer)
+
+  if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_gpw_wse_replayfulldepth_wats_v1_7_6_20, buffer(), omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.description, "("..buffer:len().." Bytes)")
+    return gpw_wse_replayfulldepth_wats_v1_7_6_20.replay_request_packet.dissect(buffer, packet, protocol)
+  end
 
   -- Dissect protocol
   local protocol = parent:add(omi_gpw_wse_replayfulldepth_wats_v1_7_6_20, buffer(), omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.description, "("..buffer:len().." Bytes)")
@@ -12828,7 +12941,7 @@ end
 -----------------------------------------------------------------------
 
 -- Dissector Heuristic for Gpw Wse ReplayFullDepth Wats 1.7.6.20 (Tcp)
-local function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_heuristic(buffer, packet, parent)
+local function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_acceptor_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not gpw_wse_replayfulldepth_wats_v1_7_6_20.packet.requiredsize(buffer) then return false end
 
@@ -12843,7 +12956,7 @@ local function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_heuristic(buffer, 
 end
 
 -- Dissector Heuristic for Gpw Wse ReplayFullDepth Wats 1.7.6.20 (Tcp)
-local function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_heuristic(buffer, packet, parent)
+local function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_initiator_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not gpw_wse_replayfulldepth_wats_v1_7_6_20.replay_request_packet.requiredsize(buffer) then return false end
 
@@ -12855,6 +12968,34 @@ local function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_heuristic(buffer, 
   omi_gpw_wse_replayfulldepth_wats_v1_7_6_20.dissector(buffer, packet, parent)
 
   return true
+end
+
+-- Dissector Heuristic for Gpw Wse ReplayFullDepth Wats 1.7.6.20 (Tcp): apply the heuristic of the sender's connection role
+local function omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_heuristic(buffer, packet, parent)
+  local role = gpw_wse_replayfulldepth_wats_v1_7_6_20.role(packet)
+  local initiator = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_initiator_heuristic
+  local acceptor = omi_gpw_wse_replayfulldepth_wats_v1_7_6_20_tcp_acceptor_heuristic
+
+  local first, second = initiator, acceptor
+
+  if role == "acceptor" then
+    first, second = acceptor, initiator
+  end
+
+  if first(buffer, packet, parent) then
+    return true
+  end
+
+  -- The other side may have sent this conversation's first frame: swap, and swap back if it cannot claim either
+  gpw_wse_replayfulldepth_wats_v1_7_6_20.swap(packet)
+
+  if second(buffer, packet, parent) then
+    return true
+  end
+
+  gpw_wse_replayfulldepth_wats_v1_7_6_20.swap(packet)
+
+  return false
 end
 
 -- Register Heuristics for Gpw Wse ReplayFullDepth Wats 1.7.6.20

@@ -7,7 +7,7 @@
 
 | Division | [Protocol][Omi.Six.Protocol.Definitions] | [Encoding][Omi.Encoding.Definitions] | Version | Date | Size | [Deployment][Omi.Glossary.Deployment] | [Testing][Omi.Glossary.Testing] | [Documentation][Omi.Six.Specifications] |
 | --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
-| [SixSwissExchange][SixSwissExchange.Exchange] | [Snapshot][Six.SixSwissExchange.Snapshot] | [Glimpse][Omi.Encoding.Glimpse] | [1.24.0][Six.SixSwissExchange.Snapshot.Glimpse.v1.24.0.Dissector] | 1/21/2025 | 3500 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Six.SixSwissExchange.Snapshot.Glimpse.v1.24.0.Pdf] |
+| [SixSwissExchange][SixSwissExchange.Exchange] | [Snapshot][Six.SixSwissExchange.Snapshot] | [Glimpse][Omi.Encoding.Glimpse] | [1.24.0][Six.SixSwissExchange.Snapshot.Glimpse.v1.24.0.Dissector] | 1/21/2025 | 3524 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Six.SixSwissExchange.Snapshot.Glimpse.v1.24.0.Pdf] |
 | [SixSwissExchange][SixSwissExchange.Exchange] | [TotalView][Six.SixSwissExchange.TotalView] | [Itch][Omi.Encoding.Itch] | [1.24.0][Six.SixSwissExchange.TotalView.Itch.v1.24.0.Dissector] | 1/21/2025 | 3558 | [Active][Omi.Glossary.Deployment.Active] | [Untested][Omi.Glossary.Testing.Untested] | [url][Six.SixSwissExchange.TotalView.Itch.v1.24.0.Pdf] |
 
 

@@ -129,8 +129,9 @@ omi_siac_opra_input_obi_v5_0_i.fields.scaled_underlying_price = ProtoField.new("
 
 -- Siac Opra Input Obi 5.0.i Expert Info
 siac_opra_input_obi_v5_0_i.experts = {}
+siac_opra_input_obi_v5_0_i.experts.block_size_too_small = ProtoExpert.new("siac.opra.input.obi.v5.0.i.blocksizetoosmall", "Block Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
 siac_opra_input_obi_v5_0_i.experts.block_checksum_incorrect = ProtoExpert.new("siac.opra.input.obi.v5.0.i.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_siac_opra_input_obi_v5_0_i.experts = { siac_opra_input_obi_v5_0_i.experts.block_checksum_incorrect }
+omi_siac_opra_input_obi_v5_0_i.experts = { siac_opra_input_obi_v5_0_i.experts.block_size_too_small, siac_opra_input_obi_v5_0_i.experts.block_checksum_incorrect }
 
 -----------------------------------------------------------------------
 -- Siac Opra Input Obi 5.0.i Formatting
@@ -4520,6 +4521,12 @@ function omi_siac_opra_input_obi_v5_0_i.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 3, 2):uint() + 2
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 23 then
+      parent:add_proto_expert_info(siac_opra_input_obi_v5_0_i.experts.block_size_too_small, "Packet of "..size.." bytes ends inside its Block Header")
+      return length
+    end
+
     -- The frame is padded to a 2 byte boundary: round up so reassembly spans the pad
     size = size + ((2 - size % 2) % 2)
     -- A message split across segments: ask TCP for exactly the bytes still missing

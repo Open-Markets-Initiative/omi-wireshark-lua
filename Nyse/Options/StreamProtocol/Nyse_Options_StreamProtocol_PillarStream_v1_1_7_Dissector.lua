@@ -58,6 +58,11 @@ omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.open_response = Proto
 omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.server_seq_msg = ProtoField.new("Server Seq Msg", "nyse.options.streamprotocol.pillarstream.v1.1.7.serverseqmsg", ftypes.STRING, nil, nil, nil, "Used to transmit a stream message")
 omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.stream_avail = ProtoField.new("Stream Avail", "nyse.options.streamprotocol.pillarstream.v1.1.7.streamavail", ftypes.STRING, nil, nil, nil, "The message contains stream ID and sequence of next message on stream")
 
+-- Nyse Options StreamProtocol PillarStream 1.1.7 Expert Info
+nyse_options_streamprotocol_pillarstream_v1_1_7.experts = {}
+nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small = ProtoExpert.new("nyse.options.streamprotocol.pillarstream.v1.1.7.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_options_streamprotocol_pillarstream_v1_1_7.experts = { nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small }
+
 -----------------------------------------------------------------------
 -- Nyse Options StreamProtocol PillarStream 1.1.7 Formatting
 -----------------------------------------------------------------------
@@ -1687,9 +1692,43 @@ function omi_nyse_options_streamprotocol_pillarstream_v1_1_7.dissector(buffer, p
   packet.cols.protocol = omi_nyse_options_streamprotocol_pillarstream_v1_1_7.name
 
   local role = nyse_options_streamprotocol_pillarstream_v1_1_7.role(packet, buffer)
-  local dissect = nyse_options_streamprotocol_pillarstream_v1_1_7.server_pillar_message.dissect
+
   if role == "initiator" then
-    dissect = nyse_options_streamprotocol_pillarstream_v1_1_7.client_pillar_message.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < nyse_options_streamprotocol_pillarstream_v1_1_7.msg_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index + 2, 2):le_uint()
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 4 then
+        parent:add_proto_expert_info(nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small, "Client Pillar Message of "..size.." bytes ends inside its Msg Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7, buffer(index, size), omi_nyse_options_streamprotocol_pillarstream_v1_1_7.description, "("..size.." Bytes)")
+      nyse_options_streamprotocol_pillarstream_v1_1_7.client_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -1707,6 +1746,12 @@ function omi_nyse_options_streamprotocol_pillarstream_v1_1_7.dissector(buffer, p
     end
 
     local size = buffer(index + 2, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 4 then
+      parent:add_proto_expert_info(nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small, "Server Pillar Message of "..size.." bytes ends inside its Msg Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -1715,7 +1760,7 @@ function omi_nyse_options_streamprotocol_pillarstream_v1_1_7.dissector(buffer, p
     end
 
     local protocol = parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_7, buffer(index, size), omi_nyse_options_streamprotocol_pillarstream_v1_1_7.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    nyse_options_streamprotocol_pillarstream_v1_1_7.server_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

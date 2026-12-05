@@ -114,7 +114,10 @@ omi_nyse_nyseequities_bbo_xdp_v2_4_g.fields.price_2_calculate = ProtoField.new("
 -- Nyse NyseEquities Bbo Xdp 2.4.g Expert Info
 nyse_nyseequities_bbo_xdp_v2_4_g.experts = {}
 nyse_nyseequities_bbo_xdp_v2_4_g.experts.undecoded = ProtoExpert.new("nyse.nyseequities.bbo.xdp.v2.4.g.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nyseequities_bbo_xdp_v2_4_g.experts = { nyse_nyseequities_bbo_xdp_v2_4_g.experts.undecoded }
+nyse_nyseequities_bbo_xdp_v2_4_g.experts.trailing_bytes = ProtoExpert.new("nyse.nyseequities.bbo.xdp.v2.4.g.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nyse_nyseequities_bbo_xdp_v2_4_g.experts.message_size_too_small = ProtoExpert.new("nyse.nyseequities.bbo.xdp.v2.4.g.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nyse_nyseequities_bbo_xdp_v2_4_g.experts.uncounted = ProtoExpert.new("nyse.nyseequities.bbo.xdp.v2.4.g.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nyse_nyseequities_bbo_xdp_v2_4_g.experts = { nyse_nyseequities_bbo_xdp_v2_4_g.experts.undecoded, nyse_nyseequities_bbo_xdp_v2_4_g.experts.trailing_bytes, nyse_nyseequities_bbo_xdp_v2_4_g.experts.message_size_too_small, nyse_nyseequities_bbo_xdp_v2_4_g.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- Nyse NyseEquities Bbo Xdp 2.4.g Formatting
@@ -3494,6 +3497,8 @@ nyse_nyseequities_bbo_xdp_v2_4_g.message.dissect = function(buffer, offset, pack
     local decoded, failure = pcall(nyse_nyseequities_bbo_xdp_v2_4_g.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, nyse_nyseequities_bbo_xdp_v2_4_g.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nyse_nyseequities_bbo_xdp_v2_4_g.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nyse_nyseequities_bbo_xdp_v2_4_g.message.display(buffer, packet, parent)
@@ -3505,6 +3510,8 @@ nyse_nyseequities_bbo_xdp_v2_4_g.message.dissect = function(buffer, offset, pack
     local decoded, failure = pcall(nyse_nyseequities_bbo_xdp_v2_4_g.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, nyse_nyseequities_bbo_xdp_v2_4_g.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nyse_nyseequities_bbo_xdp_v2_4_g.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3666,8 +3673,9 @@ nyse_nyseequities_bbo_xdp_v2_4_g.packet.dissect = function(buffer, packet, paren
 
   -- Message: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < message_count do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -3678,8 +3686,24 @@ nyse_nyseequities_bbo_xdp_v2_4_g.packet.dissect = function(buffer, packet, paren
     -- Dependency element: Message Size
     local message_size = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_size < 4 then
+      parent:add_proto_expert_info(nyse_nyseequities_bbo_xdp_v2_4_g.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = nyse_nyseequities_bbo_xdp_v2_4_g.message.dissect(buffer, index, packet, parent, message_size, message_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= message_count and index < end_of_payload then
+    parent:add_proto_expert_info(nyse_nyseequities_bbo_xdp_v2_4_g.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

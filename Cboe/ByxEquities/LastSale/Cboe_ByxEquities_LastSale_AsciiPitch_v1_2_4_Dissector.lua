@@ -54,7 +54,8 @@ omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.trade_break_message = Pro
 cboe_byxequities_lastsale_asciipitch_v1_2_4.experts = {}
 cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number = ProtoExpert.new("cboe.byxequities.lastsale.asciipitch.v1.2.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded = ProtoExpert.new("cboe.byxequities.lastsale.asciipitch.v1.2.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts = { cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded }
+cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes = ProtoExpert.new("cboe.byxequities.lastsale.asciipitch.v1.2.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts = { cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Cboe ByxEquities LastSale AsciiPitch 1.2.4 Formatting
@@ -1306,6 +1307,8 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.dissect = function(buffer, off
     local decoded, failure = pcall(cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.display(buffer, packet, parent)
@@ -1317,6 +1320,8 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.dissect = function(buffer, off
     local decoded, failure = pcall(cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index
@@ -1436,7 +1441,7 @@ tcp_table:add_for_decode_as(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4)
 --   Organization: Chicago Board Options Exchange
 --   Version: 1.2.4
 --   Date: Wednesday, January 15, 2025
---   Specification: Cboe US Equities Last Sale Specification.pdf
+--   Specification: Cboe_US_Equities_Last_Sale_Specification.pdf
 --
 -- Script:
 --   Compiler: 2.0

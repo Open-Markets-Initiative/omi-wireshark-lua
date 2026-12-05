@@ -151,7 +151,8 @@ omi_nasdaq_uqdf_output_utp_v1_5.fields.message_sequence_number = ProtoField.new(
 -- Nasdaq Uqdf Output Utp 1.5 Expert Info
 nasdaq_uqdf_output_utp_v1_5.experts = {}
 nasdaq_uqdf_output_utp_v1_5.experts.undecoded = ProtoExpert.new("nasdaq.uqdf.output.utp.v1.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_uqdf_output_utp_v1_5.experts = { nasdaq_uqdf_output_utp_v1_5.experts.undecoded }
+nasdaq_uqdf_output_utp_v1_5.experts.trailing_bytes = ProtoExpert.new("nasdaq.uqdf.output.utp.v1.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_uqdf_output_utp_v1_5.experts = { nasdaq_uqdf_output_utp_v1_5.experts.undecoded, nasdaq_uqdf_output_utp_v1_5.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Nasdaq Uqdf Output Utp 1.5 Formatting
@@ -4471,6 +4472,8 @@ nasdaq_uqdf_output_utp_v1_5.message.dissect = function(buffer, offset, packet, p
     local decoded, failure = pcall(nasdaq_uqdf_output_utp_v1_5.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, nasdaq_uqdf_output_utp_v1_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_uqdf_output_utp_v1_5.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nasdaq_uqdf_output_utp_v1_5.message.display(buffer, packet, parent)
@@ -4482,6 +4485,8 @@ nasdaq_uqdf_output_utp_v1_5.message.dissect = function(buffer, offset, packet, p
     local decoded, failure = pcall(nasdaq_uqdf_output_utp_v1_5.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, nasdaq_uqdf_output_utp_v1_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_uqdf_output_utp_v1_5.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

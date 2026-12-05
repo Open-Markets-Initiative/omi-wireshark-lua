@@ -253,7 +253,9 @@ omi_databento_marketdata_normalized_dbn_v3.fields.symbol_mapping_index = ProtoFi
 -- Databento MarketData Normalized Dbn 3 Expert Info
 databento_marketdata_normalized_dbn_v3.experts = {}
 databento_marketdata_normalized_dbn_v3.experts.undecoded = ProtoExpert.new("databento.marketdata.normalized.dbn.v3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_databento_marketdata_normalized_dbn_v3.experts = { databento_marketdata_normalized_dbn_v3.experts.undecoded }
+databento_marketdata_normalized_dbn_v3.experts.trailing_bytes = ProtoExpert.new("databento.marketdata.normalized.dbn.v3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+databento_marketdata_normalized_dbn_v3.experts.record_length_too_small = ProtoExpert.new("databento.marketdata.normalized.dbn.v3.recordlengthtoosmall", "Record Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_databento_marketdata_normalized_dbn_v3.experts = { databento_marketdata_normalized_dbn_v3.experts.undecoded, databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, databento_marketdata_normalized_dbn_v3.experts.record_length_too_small }
 
 -----------------------------------------------------------------------
 -- Databento MarketData Normalized Dbn 3 Formatting
@@ -5721,6 +5723,8 @@ databento_marketdata_normalized_dbn_v3.control_message.dissect = function(buffer
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.control_message.fields, bounded, offset, packet, parent, size_of_control_message)
     if not decoded then
       undecoded(failure, parent, databento_marketdata_normalized_dbn_v3.experts.undecoded, "Control Message does not decode within its "..size_of_control_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, "Control Message reads "..(failure - offset).." of its "..size_of_control_message.." bytes")
     end
     parent:set_len(size_of_control_message)
     local display = databento_marketdata_normalized_dbn_v3.control_message.display(buffer, packet, parent)
@@ -5732,6 +5736,8 @@ databento_marketdata_normalized_dbn_v3.control_message.dissect = function(buffer
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.control_message.fields, bounded, offset, packet, parent, size_of_control_message)
     if not decoded then
       undecoded(failure, parent, databento_marketdata_normalized_dbn_v3.experts.undecoded, "Control Message does not decode within its "..size_of_control_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, "Control Message reads "..(failure - offset).." of its "..size_of_control_message.." bytes")
     end
 
     return index
@@ -7532,6 +7538,8 @@ databento_marketdata_normalized_dbn_v3.record.dissect = function(buffer, offset,
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.record.fields, bounded, offset, packet, parent, size_of_record)
     if not decoded then
       undecoded(failure, parent, databento_marketdata_normalized_dbn_v3.experts.undecoded, "Record does not decode within its "..size_of_record.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, "Record reads "..(failure - offset).." of its "..size_of_record.." bytes")
     end
     parent:set_len(size_of_record)
     local display = databento_marketdata_normalized_dbn_v3.record.display(buffer, packet, parent)
@@ -7543,6 +7551,8 @@ databento_marketdata_normalized_dbn_v3.record.dissect = function(buffer, offset,
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.record.fields, bounded, offset, packet, parent, size_of_record)
     if not decoded then
       undecoded(failure, parent, databento_marketdata_normalized_dbn_v3.experts.undecoded, "Record does not decode within its "..size_of_record.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, "Record reads "..(failure - offset).." of its "..size_of_record.." bytes")
     end
 
     return index
@@ -7811,6 +7821,8 @@ databento_marketdata_normalized_dbn_v3.metadata.dissect = function(buffer, offse
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.metadata.fields, bounded, offset, packet, parent, size_of_metadata)
     if not decoded then
       undecoded(failure, parent, databento_marketdata_normalized_dbn_v3.experts.undecoded, "Metadata does not decode within its "..size_of_metadata.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, "Metadata reads "..(failure - offset).." of its "..size_of_metadata.." bytes")
     end
     parent:set_len(size_of_metadata)
     local display = databento_marketdata_normalized_dbn_v3.metadata.display(buffer, packet, parent)
@@ -7822,6 +7834,8 @@ databento_marketdata_normalized_dbn_v3.metadata.dissect = function(buffer, offse
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v3.metadata.fields, bounded, offset, packet, parent, size_of_metadata)
     if not decoded then
       undecoded(failure, parent, databento_marketdata_normalized_dbn_v3.experts.undecoded, "Metadata does not decode within its "..size_of_metadata.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v3.experts.trailing_bytes, "Metadata reads "..(failure - offset).." of its "..size_of_metadata.." bytes")
     end
 
     return index
@@ -8178,6 +8192,12 @@ databento_marketdata_normalized_dbn_v3.gateway_stream.dissect = function(buffer,
     -- Are minimum number of bytes are available?
     local available, size_of_record = record_bytes_remaining(buffer, index, end_of_payload)
 
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_record < 16 then
+      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v3.experts.record_length_too_small, "Record of "..size_of_record.." bytes ends inside its Record Header")
+      return end_of_payload
+    end
+
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
       local frame = buffer(0, index + size_of_record):tvb()
@@ -8268,6 +8288,12 @@ databento_marketdata_normalized_dbn_v3.file.dissect = function(buffer, packet, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_record = record_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_record < 16 then
+      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v3.experts.record_length_too_small, "Record of "..size_of_record.." bytes ends inside its Record Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -8381,14 +8407,16 @@ function omi_databento_marketdata_normalized_dbn_v3.dissector(buffer, packet, pa
   -- Set protocol name
   packet.cols.protocol = omi_databento_marketdata_normalized_dbn_v3.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
   local role = databento_marketdata_normalized_dbn_v3.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
     return databento_marketdata_normalized_dbn_v3.client_stream.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_databento_marketdata_normalized_dbn_v3, buffer(), omi_databento_marketdata_normalized_dbn_v3.description, "("..buffer:len().." Bytes)")
   return databento_marketdata_normalized_dbn_v3.gateway_stream.dissect(buffer, packet, protocol)
 end
 

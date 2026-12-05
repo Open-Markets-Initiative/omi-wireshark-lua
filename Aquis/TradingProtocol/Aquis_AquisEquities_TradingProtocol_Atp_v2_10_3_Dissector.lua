@@ -120,7 +120,9 @@ omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_message = Proto
 -- Aquis AquisEquities TradingProtocol Atp 2.10.3 Expert Info
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts = {}
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.undecoded = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v2.10.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts = { aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.undecoded }
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.trailing_bytes = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v2.10.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.msg_length_too_small = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v2.10.3.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts = { aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.undecoded, aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.trailing_bytes, aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.msg_length_too_small }
 
 -----------------------------------------------------------------------
 -- Aquis AquisEquities TradingProtocol Atp 2.10.3 Formatting
@@ -3253,6 +3255,8 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.message.dissect = function(buffe
     local decoded, failure = pcall(aquis_aquisequities_tradingprotocol_atp_v2_10_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.message.display(buffer, packet, parent)
@@ -3264,6 +3268,8 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.message.dissect = function(buffe
     local decoded, failure = pcall(aquis_aquisequities_tradingprotocol_atp_v2_10_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3311,6 +3317,12 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.packet.dissect = function(buffer
 
     -- Are minimum number of bytes are available?
     local available, size_of_message = message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_message < 7 then
+      parent:add_proto_expert_info(aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

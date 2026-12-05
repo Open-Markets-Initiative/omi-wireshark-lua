@@ -105,6 +105,11 @@ omi_cboe_c2options_complextop_spin_v1_1_54.fields.complex_leg_index = ProtoField
 omi_cboe_c2options_complextop_spin_v1_1_54.fields.message_index = ProtoField.new("Message Index", "cboe.c2options.complextop.spin.v1.1.54.messageindex", ftypes.UINT16)
 omi_cboe_c2options_complextop_spin_v1_1_54.fields.timestamp = ProtoField.new("Timestamp", "cboe.c2options.complextop.spin.v1.1.54.timestamp", ftypes.UINT64)
 
+-- Cboe C2Options ComplexTop Spin 1.1.54 Expert Info
+cboe_c2options_complextop_spin_v1_1_54.experts = {}
+cboe_c2options_complextop_spin_v1_1_54.experts.length_too_small = ProtoExpert.new("cboe.c2options.complextop.spin.v1.1.54.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c2options_complextop_spin_v1_1_54.experts = { cboe_c2options_complextop_spin_v1_1_54.experts.length_too_small }
+
 -----------------------------------------------------------------------
 -- Cboe C2Options ComplexTop Spin 1.1.54 Formatting
 -----------------------------------------------------------------------
@@ -3118,6 +3123,12 @@ function omi_cboe_c2options_complextop_spin_v1_1_54.dissector(buffer, packet, pa
     end
 
     local size = buffer(index, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 8 then
+      parent:add_proto_expert_info(cboe_c2options_complextop_spin_v1_1_54.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

@@ -121,7 +121,9 @@ omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries_index
 -- Sse SseSecurities Mdgw Is120 0.63 Expert Info
 sse_ssesecurities_mdgw_is120_v0_63.experts = {}
 sse_ssesecurities_mdgw_is120_v0_63.experts.undecoded = ProtoExpert.new("sse.ssesecurities.mdgw.is120.v0.63.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_sse_ssesecurities_mdgw_is120_v0_63.experts = { sse_ssesecurities_mdgw_is120_v0_63.experts.undecoded }
+sse_ssesecurities_mdgw_is120_v0_63.experts.trailing_bytes = ProtoExpert.new("sse.ssesecurities.mdgw.is120.v0.63.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+sse_ssesecurities_mdgw_is120_v0_63.experts.bodylength_too_small = ProtoExpert.new("sse.ssesecurities.mdgw.is120.v0.63.bodylengthtoosmall", "BodyLength smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_sse_ssesecurities_mdgw_is120_v0_63.experts = { sse_ssesecurities_mdgw_is120_v0_63.experts.undecoded, sse_ssesecurities_mdgw_is120_v0_63.experts.trailing_bytes, sse_ssesecurities_mdgw_is120_v0_63.experts.bodylength_too_small }
 
 -----------------------------------------------------------------------
 -- Sse SseSecurities Mdgw Is120 0.63 Formatting
@@ -3178,6 +3180,8 @@ sse_ssesecurities_mdgw_is120_v0_63.binary_message.dissect = function(buffer, off
     local decoded, failure = pcall(sse_ssesecurities_mdgw_is120_v0_63.binary_message.fields, bounded, offset, packet, parent, size_of_binary_message)
     if not decoded then
       undecoded(failure, parent, sse_ssesecurities_mdgw_is120_v0_63.experts.undecoded, "Binary Message does not decode within its "..size_of_binary_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(sse_ssesecurities_mdgw_is120_v0_63.experts.trailing_bytes, "Binary Message reads "..(failure - offset).." of its "..size_of_binary_message.." bytes")
     end
     parent:set_len(size_of_binary_message)
     local display = sse_ssesecurities_mdgw_is120_v0_63.binary_message.display(buffer, packet, parent)
@@ -3189,6 +3193,8 @@ sse_ssesecurities_mdgw_is120_v0_63.binary_message.dissect = function(buffer, off
     local decoded, failure = pcall(sse_ssesecurities_mdgw_is120_v0_63.binary_message.fields, bounded, offset, packet, parent, size_of_binary_message)
     if not decoded then
       undecoded(failure, parent, sse_ssesecurities_mdgw_is120_v0_63.experts.undecoded, "Binary Message does not decode within its "..size_of_binary_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(sse_ssesecurities_mdgw_is120_v0_63.experts.trailing_bytes, "Binary Message reads "..(failure - offset).." of its "..size_of_binary_message.." bytes")
     end
 
     return index
@@ -3236,6 +3242,12 @@ sse_ssesecurities_mdgw_is120_v0_63.packet.dissect = function(buffer, packet, par
 
     -- Are minimum number of bytes are available?
     local available, size_of_binary_message = binary_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_binary_message < 24 then
+      parent:add_proto_expert_info(sse_ssesecurities_mdgw_is120_v0_63.experts.bodylength_too_small, "Binary Message of "..size_of_binary_message.." bytes ends inside its Standard Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

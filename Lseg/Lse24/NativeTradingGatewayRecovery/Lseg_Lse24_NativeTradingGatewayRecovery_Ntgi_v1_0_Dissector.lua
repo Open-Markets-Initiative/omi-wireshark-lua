@@ -168,7 +168,9 @@ omi_lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.fields.system_status_messa
 -- Lseg Lse24 NativeTradingGatewayRecovery Ntgi 1.0 Expert Info
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts = {}
 lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.undecoded = ProtoExpert.new("lseg.lse24.nativetradinggatewayrecovery.ntgi.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts = { lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.undecoded }
+lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.trailing_bytes = ProtoExpert.new("lseg.lse24.nativetradinggatewayrecovery.ntgi.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.message_length_too_small = ProtoExpert.new("lseg.lse24.nativetradinggatewayrecovery.ntgi.v1.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts = { lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.undecoded, lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.trailing_bytes, lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Lseg Lse24 NativeTradingGatewayRecovery Ntgi 1.0 Formatting
@@ -5057,6 +5059,8 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message.dissect = function(buf
     local decoded, failure = pcall(lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message.display(buffer, packet, parent)
@@ -5068,6 +5072,8 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message.dissect = function(buf
     local decoded, failure = pcall(lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -5115,6 +5121,12 @@ lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.packet.dissect = function(buff
 
     -- Are minimum number of bytes are available?
     local available, size_of_message = message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_message < 4 then
+      parent:add_proto_expert_info(lseg_lse24_nativetradinggatewayrecovery_ntgi_v1_0.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

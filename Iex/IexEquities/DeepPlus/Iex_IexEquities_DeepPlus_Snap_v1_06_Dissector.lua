@@ -40,7 +40,7 @@ omi_iex_iexequities_deepplus_snap_v1_06.fields.order_id = ProtoField.new("Order 
 omi_iex_iexequities_deepplus_snap_v1_06.fields.order_id_reference = ProtoField.new("Order Id Reference", "iex.iexequities.deepplus.snap.v1.06.orderidreference", ftypes.INT64, nil, nil, nil, "Order ID of the referenced order")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.payload_length = ProtoField.new("Payload Length", "iex.iexequities.deepplus.snap.v1.06.payloadlength", ftypes.UINT16, nil, nil, nil, "Byte length of the payload")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.price = ProtoField.new("Price", "iex.iexequities.deepplus.snap.v1.06.price", ftypes.DOUBLE, nil, nil, nil, "Booking price on the IEX Order Book")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.priority = ProtoField.new("Priority", "iex.iexequities.deepplus.snap.v1.06.priority", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Order Priority")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.priority = ProtoField.new("Priority", "iex.iexequities.deepplus.snap.v1.06.priority", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Order Priority")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.reason = ProtoField.new("Reason", "iex.iexequities.deepplus.snap.v1.06.reason", ftypes.STRING, nil, nil, nil, "Reason for the trading status change")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.reject_reason_code = ProtoField.new("Reject Reason Code", "iex.iexequities.deepplus.snap.v1.06.rejectreasoncode", ftypes.STRING, nil, nil, nil, "Reason the Snapshot Request was rejected")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.reserved = ProtoField.new("Reserved", "iex.iexequities.deepplus.snap.v1.06.reserved", ftypes.BYTES, nil, nil, nil, "Reserved byte")
@@ -70,7 +70,7 @@ omi_iex_iexequities_deepplus_snap_v1_06.fields.trade_through_exempt = ProtoField
 omi_iex_iexequities_deepplus_snap_v1_06.fields.trading_status = ProtoField.new("Trading Status", "iex.iexequities.deepplus.snap.v1.06.tradingstatus", ftypes.STRING, nil, nil, nil, "Trading status identifier")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.unused_3 = ProtoField.new("Unused 3", "iex.iexequities.deepplus.snap.v1.06.unused3", ftypes.UINT8, nil, base.DEC, 0x07, "Unused")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.unused_5 = ProtoField.new("Unused 5", "iex.iexequities.deepplus.snap.v1.06.unused5", ftypes.UINT8, nil, base.DEC, 0x1F, "Unused")
-omi_iex_iexequities_deepplus_snap_v1_06.fields.unused_7 = ProtoField.new("Unused 7", "iex.iexequities.deepplus.snap.v1.06.unused7", ftypes.UINT8, nil, base.DEC, 0x7F, "Unused")
+omi_iex_iexequities_deepplus_snap_v1_06.fields.unused_7 = ProtoField.new("Unused 7", "iex.iexequities.deepplus.snap.v1.06.unused7", ftypes.UINT8, nil, base.DEC, 0xFE, "Unused")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.version = ProtoField.new("Version", "iex.iexequities.deepplus.snap.v1.06.version", ftypes.UINT8, nil, nil, nil, "Version of transport specification")
 omi_iex_iexequities_deepplus_snap_v1_06.fields.when_issued = ProtoField.new("When Issued", "iex.iexequities.deepplus.snap.v1.06.whenissued", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Symbol is a when issued security")
 
@@ -103,7 +103,9 @@ omi_iex_iexequities_deepplus_snap_v1_06.fields.trading_status_message = ProtoFie
 -- Iex IexEquities DeepPlus Snap 1.06 Expert Info
 iex_iexequities_deepplus_snap_v1_06.experts = {}
 iex_iexequities_deepplus_snap_v1_06.experts.undecoded = ProtoExpert.new("iex.iexequities.deepplus.snap.v1.06.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_iex_iexequities_deepplus_snap_v1_06.experts = { iex_iexequities_deepplus_snap_v1_06.experts.undecoded }
+iex_iexequities_deepplus_snap_v1_06.experts.trailing_bytes = ProtoExpert.new("iex.iexequities.deepplus.snap.v1.06.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+iex_iexequities_deepplus_snap_v1_06.experts.message_length_too_small = ProtoExpert.new("iex.iexequities.deepplus.snap.v1.06.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexequities_deepplus_snap_v1_06.experts = { iex_iexequities_deepplus_snap_v1_06.experts.undecoded, iex_iexequities_deepplus_snap_v1_06.experts.trailing_bytes, iex_iexequities_deepplus_snap_v1_06.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Iex IexEquities DeepPlus Snap 1.06 Formatting
@@ -1646,7 +1648,7 @@ iex_iexequities_deepplus_snap_v1_06.modify_flags.display = function(range, value
   local flags = {}
 
   -- Is Priority flag set?
-  if bit.band(value, 0x80) ~= 0 then
+  if bit.band(value, 0x01) ~= 0 then
     flags[#flags + 1] = "Priority"
   end
 
@@ -1656,11 +1658,11 @@ end
 -- Dissect Bit Fields: Modify Flags
 iex_iexequities_deepplus_snap_v1_06.modify_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 7: 7 Bit
-  parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.unused_7, range, value)
-
   -- Priority: 1 Bit
   parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.priority, range, value)
+
+  -- Unused 7: 7 Bit
+  parent:add(omi_iex_iexequities_deepplus_snap_v1_06.fields.unused_7, range, value)
 end
 
 -- Dissect: Modify Flags
@@ -2615,6 +2617,8 @@ iex_iexequities_deepplus_snap_v1_06.message.dissect = function(buffer, offset, p
     local decoded, failure = pcall(iex_iexequities_deepplus_snap_v1_06.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, iex_iexequities_deepplus_snap_v1_06.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(iex_iexequities_deepplus_snap_v1_06.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = iex_iexequities_deepplus_snap_v1_06.message.display(buffer, packet, parent)
@@ -2626,6 +2630,8 @@ iex_iexequities_deepplus_snap_v1_06.message.dissect = function(buffer, offset, p
     local decoded, failure = pcall(iex_iexequities_deepplus_snap_v1_06.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, iex_iexequities_deepplus_snap_v1_06.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(iex_iexequities_deepplus_snap_v1_06.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -2673,6 +2679,12 @@ iex_iexequities_deepplus_snap_v1_06.packet.dissect = function(buffer, packet, pa
 
     -- Are minimum number of bytes are available?
     local available, size_of_message = message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_message < 3 then
+      parent:add_proto_expert_info(iex_iexequities_deepplus_snap_v1_06.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

@@ -93,7 +93,8 @@ omi_memx_memxoptions_memoirdepth_sbe_v1_3.fields.message_sequence_number = Proto
 -- Memx MemxOptions MemoirDepth Sbe 1.3 Expert Info
 memx_memxoptions_memoirdepth_sbe_v1_3.experts = {}
 memx_memxoptions_memoirdepth_sbe_v1_3.experts.undecoded = ProtoExpert.new("memx.memxoptions.memoirdepth.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_memx_memxoptions_memoirdepth_sbe_v1_3.experts = { memx_memxoptions_memoirdepth_sbe_v1_3.experts.undecoded }
+memx_memxoptions_memoirdepth_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("memx.memxoptions.memoirdepth.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_memx_memxoptions_memoirdepth_sbe_v1_3.experts = { memx_memxoptions_memoirdepth_sbe_v1_3.experts.undecoded, memx_memxoptions_memoirdepth_sbe_v1_3.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Memx MemxOptions MemoirDepth Sbe 1.3 Formatting
@@ -2279,6 +2280,8 @@ memx_memxoptions_memoirdepth_sbe_v1_3.message.dissect = function(buffer, offset,
     local decoded, failure = pcall(memx_memxoptions_memoirdepth_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, memx_memxoptions_memoirdepth_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(memx_memxoptions_memoirdepth_sbe_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = memx_memxoptions_memoirdepth_sbe_v1_3.message.display(buffer, packet, parent)
@@ -2290,6 +2293,8 @@ memx_memxoptions_memoirdepth_sbe_v1_3.message.dissect = function(buffer, offset,
     local decoded, failure = pcall(memx_memxoptions_memoirdepth_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, memx_memxoptions_memoirdepth_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(memx_memxoptions_memoirdepth_sbe_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

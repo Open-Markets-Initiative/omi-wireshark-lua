@@ -106,7 +106,9 @@ omi_asx_asxsecurities_trade_ouch_v4_0.fields.sequenced_data_packet_sequence_numb
 asx_asxsecurities_trade_ouch_v4_0.experts = {}
 asx_asxsecurities_trade_ouch_v4_0.experts.not_a_number = ProtoExpert.new("asx.asxsecurities.trade.ouch.v4.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 asx_asxsecurities_trade_ouch_v4_0.experts.undecoded = ProtoExpert.new("asx.asxsecurities.trade.ouch.v4.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_asx_asxsecurities_trade_ouch_v4_0.experts = { asx_asxsecurities_trade_ouch_v4_0.experts.not_a_number, asx_asxsecurities_trade_ouch_v4_0.experts.undecoded }
+asx_asxsecurities_trade_ouch_v4_0.experts.trailing_bytes = ProtoExpert.new("asx.asxsecurities.trade.ouch.v4.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+asx_asxsecurities_trade_ouch_v4_0.experts.packet_length_too_small = ProtoExpert.new("asx.asxsecurities.trade.ouch.v4.0.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asx_asxsecurities_trade_ouch_v4_0.experts = { asx_asxsecurities_trade_ouch_v4_0.experts.not_a_number, asx_asxsecurities_trade_ouch_v4_0.experts.undecoded, asx_asxsecurities_trade_ouch_v4_0.experts.trailing_bytes, asx_asxsecurities_trade_ouch_v4_0.experts.packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Asx AsxSecurities Trade Ouch 4.0 Formatting
@@ -2395,6 +2397,8 @@ asx_asxsecurities_trade_ouch_v4_0.server_soup_bin_tcp_packet.dissect = function(
     local decoded, failure = pcall(asx_asxsecurities_trade_ouch_v4_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, asx_asxsecurities_trade_ouch_v4_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(asx_asxsecurities_trade_ouch_v4_0.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_bin_tcp_packet)
     local display = asx_asxsecurities_trade_ouch_v4_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -2406,6 +2410,8 @@ asx_asxsecurities_trade_ouch_v4_0.server_soup_bin_tcp_packet.dissect = function(
     local decoded, failure = pcall(asx_asxsecurities_trade_ouch_v4_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, asx_asxsecurities_trade_ouch_v4_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(asx_asxsecurities_trade_ouch_v4_0.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -2461,6 +2467,12 @@ asx_asxsecurities_trade_ouch_v4_0.server_packet.dissect = function(buffer, packe
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_soup_bin_tcp_packet = server_soup_bin_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_soup_bin_tcp_packet < 3 then
+      parent:add_proto_expert_info(asx_asxsecurities_trade_ouch_v4_0.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -3010,6 +3022,8 @@ asx_asxsecurities_trade_ouch_v4_0.client_soup_bin_tcp_packet.dissect = function(
     local decoded, failure = pcall(asx_asxsecurities_trade_ouch_v4_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, asx_asxsecurities_trade_ouch_v4_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(asx_asxsecurities_trade_ouch_v4_0.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_bin_tcp_packet)
     local display = asx_asxsecurities_trade_ouch_v4_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -3021,6 +3035,8 @@ asx_asxsecurities_trade_ouch_v4_0.client_soup_bin_tcp_packet.dissect = function(
     local decoded, failure = pcall(asx_asxsecurities_trade_ouch_v4_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, asx_asxsecurities_trade_ouch_v4_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(asx_asxsecurities_trade_ouch_v4_0.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -3068,6 +3084,12 @@ asx_asxsecurities_trade_ouch_v4_0.client_packet.dissect = function(buffer, packe
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_soup_bin_tcp_packet = client_soup_bin_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_soup_bin_tcp_packet < 3 then
+      parent:add_proto_expert_info(asx_asxsecurities_trade_ouch_v4_0.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -3186,14 +3208,16 @@ function omi_asx_asxsecurities_trade_ouch_v4_0.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_asx_asxsecurities_trade_ouch_v4_0.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_asx_asxsecurities_trade_ouch_v4_0, buffer(), omi_asx_asxsecurities_trade_ouch_v4_0.description, "("..buffer:len().." Bytes)")
   local role = asx_asxsecurities_trade_ouch_v4_0.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_asx_asxsecurities_trade_ouch_v4_0, buffer(), omi_asx_asxsecurities_trade_ouch_v4_0.description, "("..buffer:len().." Bytes)")
     return asx_asxsecurities_trade_ouch_v4_0.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_asx_asxsecurities_trade_ouch_v4_0, buffer(), omi_asx_asxsecurities_trade_ouch_v4_0.description, "("..buffer:len().." Bytes)")
   return asx_asxsecurities_trade_ouch_v4_0.server_packet.dissect(buffer, packet, protocol)
 end
 

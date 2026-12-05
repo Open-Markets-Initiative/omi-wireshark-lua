@@ -461,7 +461,10 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.download_data_divided 
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.display_data_too_large = ProtoExpert.new("nsekenya.nairobiderivatives.marketdata.mits.v2.14.displaydatatoolarge", "Display data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.download_data_too_large = ProtoExpert.new("nsekenya.nairobiderivatives.marketdata.mits.v2.14.downloaddatatoolarge", "Download Data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
 nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded = ProtoExpert.new("nsekenya.nairobiderivatives.marketdata.mits.v2.14.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts = { nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.display_data_divided, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.download_data_divided, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.display_data_too_large, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.download_data_too_large, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded }
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.trailing_bytes = ProtoExpert.new("nsekenya.nairobiderivatives.marketdata.mits.v2.14.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.message_length_too_small = ProtoExpert.new("nsekenya.nairobiderivatives.marketdata.mits.v2.14.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.data_type_unknown = ProtoExpert.new("nsekenya.nairobiderivatives.marketdata.mits.v2.14.datatypeunknown", "Data Type names nothing Record dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts = { nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.display_data_divided, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.download_data_divided, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.display_data_too_large, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.download_data_too_large, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.trailing_bytes, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.message_length_too_small, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.data_type_unknown }
 
 -----------------------------------------------------------------------
 -- NseKenya NairobiDerivatives MarketData Mits 2.14 Formatting
@@ -13209,9 +13212,16 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.data_update_message.fields = f
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Record: Runtime Type with 18 branches
     index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.record.dissect(buffer, index, packet, parent, data_type)
+
+    -- Stop where the entry's dispatch names nothing it dissects
+    if index <= start_of_entry then
+      parent:add_proto_expert_info(nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.data_type_unknown, "Data Type "..tostring(data_type).." names nothing Record dissects")
+      break
+    end
   end
 
   return index
@@ -13841,7 +13851,13 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_records.fields = funct
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, display_record = nsekenya_nairobiderivatives_marketdata_mits_v2_14.display_record.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -14076,7 +14092,13 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.daily_trend_data.fields = func
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, history_suffix = nsekenya_nairobiderivatives_marketdata_mits_v2_14.history_suffix.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -14574,9 +14596,16 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.records.fields = function(buff
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Record: Runtime Type with 18 branches
     index = nsekenya_nairobiderivatives_marketdata_mits_v2_14.record.dissect(buffer, index, packet, parent, data_type)
+
+    -- Stop where the entry's dispatch names nothing it dissects
+    if index <= start_of_entry then
+      parent:add_proto_expert_info(nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.data_type_unknown, "Data Type "..tostring(data_type).." names nothing Record dissects")
+      break
+    end
   end
 
   return index
@@ -15365,6 +15394,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message.dissect = funct
     local decoded, failure = pcall(nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message.display(buffer, packet, parent)
@@ -15376,6 +15407,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message.dissect = funct
     local decoded, failure = pcall(nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -15423,6 +15456,12 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_packet.dissect = functi
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_message = server_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_message < 4 then
+      parent:add_proto_expert_info(nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.message_length_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Transport Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -16172,6 +16211,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message.dissect = funct
     local decoded, failure = pcall(nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message.display(buffer, packet, parent)
@@ -16183,6 +16224,8 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message.dissect = funct
     local decoded, failure = pcall(nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -16230,6 +16273,12 @@ nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_packet.dissect = functi
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_message = client_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_message < 4 then
+      parent:add_proto_expert_info(nsekenya_nairobiderivatives_marketdata_mits_v2_14.experts.message_length_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Transport Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -16348,14 +16397,16 @@ function omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.dissector(buffer,
   -- Set protocol name
   packet.cols.protocol = omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14, buffer(), omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.description, "("..buffer:len().." Bytes)")
   local role = nsekenya_nairobiderivatives_marketdata_mits_v2_14.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14, buffer(), omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.description, "("..buffer:len().." Bytes)")
     return nsekenya_nairobiderivatives_marketdata_mits_v2_14.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14, buffer(), omi_nsekenya_nairobiderivatives_marketdata_mits_v2_14.description, "("..buffer:len().." Bytes)")
   return nsekenya_nairobiderivatives_marketdata_mits_v2_14.server_packet.dissect(buffer, packet, protocol)
 end
 

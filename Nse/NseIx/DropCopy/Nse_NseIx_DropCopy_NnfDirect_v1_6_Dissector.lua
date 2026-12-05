@@ -290,9 +290,11 @@ omi_nse_nseix_dropcopy_nnfdirect_v1_6.fields.heartbeat_message = ProtoField.new(
 -- Nse NseIx DropCopy NnfDirect 1.6 Expert Info
 nse_nseix_dropcopy_nnfdirect_v1_6.experts = {}
 nse_nseix_dropcopy_nnfdirect_v1_6.experts.undecoded = ProtoExpert.new("nse.nseix.dropcopy.nnfdirect.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+nse_nseix_dropcopy_nnfdirect_v1_6.experts.trailing_bytes = ProtoExpert.new("nse.nseix.dropcopy.nnfdirect.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nseix_dropcopy_nnfdirect_v1_6.experts.packet_length_too_small = ProtoExpert.new("nse.nseix.dropcopy.nnfdirect.v1.6.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
 nse_nseix_dropcopy_nnfdirect_v1_6.experts.checksum_incorrect = ProtoExpert.new("nse.nseix.dropcopy.nnfdirect.v1.6.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 nse_nseix_dropcopy_nnfdirect_v1_6.experts.registration_checksum_incorrect = ProtoExpert.new("nse.nseix.dropcopy.nnfdirect.v1.6.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_nse_nseix_dropcopy_nnfdirect_v1_6.experts = { nse_nseix_dropcopy_nnfdirect_v1_6.experts.undecoded, nse_nseix_dropcopy_nnfdirect_v1_6.experts.checksum_incorrect, nse_nseix_dropcopy_nnfdirect_v1_6.experts.registration_checksum_incorrect }
+omi_nse_nseix_dropcopy_nnfdirect_v1_6.experts = { nse_nseix_dropcopy_nnfdirect_v1_6.experts.undecoded, nse_nseix_dropcopy_nnfdirect_v1_6.experts.trailing_bytes, nse_nseix_dropcopy_nnfdirect_v1_6.experts.packet_length_too_small, nse_nseix_dropcopy_nnfdirect_v1_6.experts.checksum_incorrect, nse_nseix_dropcopy_nnfdirect_v1_6.experts.registration_checksum_incorrect }
 
 -----------------------------------------------------------------------
 -- Nse NseIx DropCopy NnfDirect 1.6 Formatting
@@ -17397,6 +17399,8 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_direct_packet.dissect = function(buffer
     local decoded, failure = pcall(nse_nseix_dropcopy_nnfdirect_v1_6.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nseix_dropcopy_nnfdirect_v1_6.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_dropcopy_nnfdirect_v1_6.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
     parent:set_len(size_of_server_direct_packet)
     local display = nse_nseix_dropcopy_nnfdirect_v1_6.server_direct_packet.display(buffer, packet, parent)
@@ -17408,6 +17412,8 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_direct_packet.dissect = function(buffer
     local decoded, failure = pcall(nse_nseix_dropcopy_nnfdirect_v1_6.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nseix_dropcopy_nnfdirect_v1_6.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_dropcopy_nnfdirect_v1_6.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
 
     return index
@@ -17455,6 +17461,12 @@ nse_nseix_dropcopy_nnfdirect_v1_6.server_packet.dissect = function(buffer, packe
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_direct_packet = server_direct_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_direct_packet < 6 then
+      parent:add_proto_expert_info(nse_nseix_dropcopy_nnfdirect_v1_6.experts.packet_length_too_small, "Server Direct Packet of "..size_of_server_direct_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -17925,6 +17937,8 @@ nse_nseix_dropcopy_nnfdirect_v1_6.client_direct_packet.dissect = function(buffer
     local decoded, failure = pcall(nse_nseix_dropcopy_nnfdirect_v1_6.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nseix_dropcopy_nnfdirect_v1_6.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_dropcopy_nnfdirect_v1_6.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
     parent:set_len(size_of_client_direct_packet)
     local display = nse_nseix_dropcopy_nnfdirect_v1_6.client_direct_packet.display(buffer, packet, parent)
@@ -17936,6 +17950,8 @@ nse_nseix_dropcopy_nnfdirect_v1_6.client_direct_packet.dissect = function(buffer
     local decoded, failure = pcall(nse_nseix_dropcopy_nnfdirect_v1_6.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nseix_dropcopy_nnfdirect_v1_6.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nseix_dropcopy_nnfdirect_v1_6.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
 
     return index
@@ -17983,6 +17999,12 @@ nse_nseix_dropcopy_nnfdirect_v1_6.client_packet.dissect = function(buffer, packe
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_direct_packet = client_direct_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_direct_packet < 6 then
+      parent:add_proto_expert_info(nse_nseix_dropcopy_nnfdirect_v1_6.experts.packet_length_too_small, "Client Direct Packet of "..size_of_client_direct_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -18098,14 +18120,16 @@ function omi_nse_nseix_dropcopy_nnfdirect_v1_6.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_nse_nseix_dropcopy_nnfdirect_v1_6.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nseix_dropcopy_nnfdirect_v1_6, buffer(), omi_nse_nseix_dropcopy_nnfdirect_v1_6.description, "("..buffer:len().." Bytes)")
   local role = nse_nseix_dropcopy_nnfdirect_v1_6.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nse_nseix_dropcopy_nnfdirect_v1_6, buffer(), omi_nse_nseix_dropcopy_nnfdirect_v1_6.description, "("..buffer:len().." Bytes)")
     return nse_nseix_dropcopy_nnfdirect_v1_6.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nseix_dropcopy_nnfdirect_v1_6, buffer(), omi_nse_nseix_dropcopy_nnfdirect_v1_6.description, "("..buffer:len().." Bytes)")
   return nse_nseix_dropcopy_nnfdirect_v1_6.server_packet.dissect(buffer, packet, protocol)
 end
 

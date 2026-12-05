@@ -113,7 +113,8 @@ omi_finra_trace_spds_dfi_v2_1.fields.message_index = ProtoField.new("Message Ind
 finra_trace_spds_dfi_v2_1.experts = {}
 finra_trace_spds_dfi_v2_1.experts.not_a_number = ProtoExpert.new("finra.trace.spds.dfi.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 finra_trace_spds_dfi_v2_1.experts.undecoded = ProtoExpert.new("finra.trace.spds.dfi.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_finra_trace_spds_dfi_v2_1.experts = { finra_trace_spds_dfi_v2_1.experts.not_a_number, finra_trace_spds_dfi_v2_1.experts.undecoded }
+finra_trace_spds_dfi_v2_1.experts.trailing_bytes = ProtoExpert.new("finra.trace.spds.dfi.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_finra_trace_spds_dfi_v2_1.experts = { finra_trace_spds_dfi_v2_1.experts.not_a_number, finra_trace_spds_dfi_v2_1.experts.undecoded, finra_trace_spds_dfi_v2_1.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -4085,6 +4086,8 @@ finra_trace_spds_dfi_v2_1.message.dissect = function(buffer, offset, packet, par
     local decoded, failure = pcall(finra_trace_spds_dfi_v2_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, finra_trace_spds_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(finra_trace_spds_dfi_v2_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = finra_trace_spds_dfi_v2_1.message.display(buffer, packet, parent)
@@ -4096,6 +4099,8 @@ finra_trace_spds_dfi_v2_1.message.dissect = function(buffer, offset, packet, par
     local decoded, failure = pcall(finra_trace_spds_dfi_v2_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, finra_trace_spds_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(finra_trace_spds_dfi_v2_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

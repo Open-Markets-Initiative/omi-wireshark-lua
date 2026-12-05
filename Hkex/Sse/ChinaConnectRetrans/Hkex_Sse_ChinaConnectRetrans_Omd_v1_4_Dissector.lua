@@ -90,7 +90,9 @@ omi_hkex_sse_chinaconnectretrans_omd_v1_4.fields.message_index = ProtoField.new(
 -- Hkex Sse ChinaConnectRetrans Omd 1.4 Expert Info
 hkex_sse_chinaconnectretrans_omd_v1_4.experts = {}
 hkex_sse_chinaconnectretrans_omd_v1_4.experts.undecoded = ProtoExpert.new("hkex.sse.chinaconnectretrans.omd.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_sse_chinaconnectretrans_omd_v1_4.experts = { hkex_sse_chinaconnectretrans_omd_v1_4.experts.undecoded }
+hkex_sse_chinaconnectretrans_omd_v1_4.experts.trailing_bytes = ProtoExpert.new("hkex.sse.chinaconnectretrans.omd.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+hkex_sse_chinaconnectretrans_omd_v1_4.experts.pkt_size_too_small = ProtoExpert.new("hkex.sse.chinaconnectretrans.omd.v1.4.pktsizetoosmall", "Pkt Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_sse_chinaconnectretrans_omd_v1_4.experts = { hkex_sse_chinaconnectretrans_omd_v1_4.experts.undecoded, hkex_sse_chinaconnectretrans_omd_v1_4.experts.trailing_bytes, hkex_sse_chinaconnectretrans_omd_v1_4.experts.pkt_size_too_small }
 
 -----------------------------------------------------------------------
 -- Hkex Sse ChinaConnectRetrans Omd 1.4 Formatting
@@ -2170,6 +2172,8 @@ hkex_sse_chinaconnectretrans_omd_v1_4.message.dissect = function(buffer, offset,
     local decoded, failure = pcall(hkex_sse_chinaconnectretrans_omd_v1_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, hkex_sse_chinaconnectretrans_omd_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(hkex_sse_chinaconnectretrans_omd_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_sse_chinaconnectretrans_omd_v1_4.message.display(buffer, packet, parent)
@@ -2181,6 +2185,8 @@ hkex_sse_chinaconnectretrans_omd_v1_4.message.dissect = function(buffer, offset,
     local decoded, failure = pcall(hkex_sse_chinaconnectretrans_omd_v1_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, hkex_sse_chinaconnectretrans_omd_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(hkex_sse_chinaconnectretrans_omd_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -2307,6 +2313,12 @@ function omi_hkex_sse_chinaconnectretrans_omd_v1_4.dissector(buffer, packet, par
     end
 
     local size = buffer(index, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 16 then
+      parent:add_proto_expert_info(hkex_sse_chinaconnectretrans_omd_v1_4.experts.pkt_size_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

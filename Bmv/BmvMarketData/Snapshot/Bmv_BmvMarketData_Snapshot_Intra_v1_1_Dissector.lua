@@ -373,7 +373,13 @@ omi_bmv_bmvmarketdata_snapshot_intra_v1_1.fields.price_level_index = ProtoField.
 -- Bmv BmvMarketData Snapshot Intra 1.1 Expert Info
 bmv_bmvmarketdata_snapshot_intra_v1_1.experts = {}
 bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded = ProtoExpert.new("bmv.bmvmarketdata.snapshot.intra.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bmv_bmvmarketdata_snapshot_intra_v1_1.experts = { bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded }
+bmv_bmvmarketdata_snapshot_intra_v1_1.experts.trailing_bytes = ProtoExpert.new("bmv.bmvmarketdata.snapshot.intra.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+bmv_bmvmarketdata_snapshot_intra_v1_1.experts.length_too_small = ProtoExpert.new("bmv.bmvmarketdata.snapshot.intra.v1.1.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+bmv_bmvmarketdata_snapshot_intra_v1_1.experts.message_length_too_small = ProtoExpert.new("bmv.bmvmarketdata.snapshot.intra.v1.1.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+bmv_bmvmarketdata_snapshot_intra_v1_1.experts.client_length_too_small = ProtoExpert.new("bmv.bmvmarketdata.snapshot.intra.v1.1.clientlengthtoosmall", "Client Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+bmv_bmvmarketdata_snapshot_intra_v1_1.experts.client_message_type_unknown = ProtoExpert.new("bmv.bmvmarketdata.snapshot.intra.v1.1.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+bmv_bmvmarketdata_snapshot_intra_v1_1.experts.uncounted = ProtoExpert.new("bmv.bmvmarketdata.snapshot.intra.v1.1.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_bmv_bmvmarketdata_snapshot_intra_v1_1.experts = { bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.trailing_bytes, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.length_too_small, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.message_length_too_small, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.client_length_too_small, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.client_message_type_unknown, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- Bmv BmvMarketData Snapshot Intra 1.1 Formatting
@@ -7820,12 +7826,19 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.client_message.fields = function(buffer, o
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Dependency element: Client Message Type
     local client_message_type = buffer(index - 1, 1):uint()
 
     -- Client Payload: Runtime Type with 5 branches
     index = bmv_bmvmarketdata_snapshot_intra_v1_1.client_payload.dissect(buffer, index, packet, parent, client_message_type)
+
+    -- Stop where the entry's dispatch names nothing it dissects
+    if index <= start_of_entry then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.client_message_type_unknown, "Client Message Type "..tostring(client_message_type).." names nothing Client Payload dissects")
+      break
+    end
   end
 
   return index
@@ -7844,6 +7857,8 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.client_message.dissect = function(buffer, 
     local decoded, failure = pcall(bmv_bmvmarketdata_snapshot_intra_v1_1.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = bmv_bmvmarketdata_snapshot_intra_v1_1.client_message.display(buffer, packet, parent)
@@ -7855,6 +7870,8 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.client_message.dissect = function(buffer, 
     local decoded, failure = pcall(bmv_bmvmarketdata_snapshot_intra_v1_1.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -7902,6 +7919,12 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.client_packet.dissect = function(buffer, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_message = client_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_message < 2 then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.client_length_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Client Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -11958,6 +11981,8 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.message_block.dissect = function(buffer, o
     local decoded, failure = pcall(bmv_bmvmarketdata_snapshot_intra_v1_1.message_block.fields, bounded, offset, packet, parent, size_of_message_block, message_block_index)
     if not decoded then
       undecoded(failure, parent, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded, "Message Block does not decode within its "..size_of_message_block.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.trailing_bytes, "Message Block reads "..(failure - offset).." of its "..size_of_message_block.." bytes")
     end
     parent:set_len(size_of_message_block)
     local display = bmv_bmvmarketdata_snapshot_intra_v1_1.message_block.display(buffer, packet, parent)
@@ -11969,6 +11994,8 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.message_block.dissect = function(buffer, o
     local decoded, failure = pcall(bmv_bmvmarketdata_snapshot_intra_v1_1.message_block.fields, bounded, offset, packet, parent, size_of_message_block, message_block_index)
     if not decoded then
       undecoded(failure, parent, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded, "Message Block does not decode within its "..size_of_message_block.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.trailing_bytes, "Message Block reads "..(failure - offset).." of its "..size_of_message_block.." bytes")
     end
 
     return index
@@ -12055,8 +12082,9 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.tcp_unit.fields = function(buffer, offset,
 
   -- Message Block: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < total_messages do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -12070,8 +12098,24 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.tcp_unit.fields = function(buffer, offset,
     -- Runtime Size Of: Message Block
     local size_of_message_block = message_length + 2
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_message_block < 3 then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.message_length_too_small, "Message Block of "..size_of_message_block.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Message Block: Struct of 2 fields
     index, message_block = bmv_bmvmarketdata_snapshot_intra_v1_1.message_block.dissect(buffer, index, packet, parent, size_of_message_block, message_block_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= total_messages and index < end_of_payload then
+    parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.uncounted, "Bytes remain past the "..total_messages.." Message Block the count states")
   end
 
   return index
@@ -12090,6 +12134,8 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.tcp_unit.dissect = function(buffer, offset
     local decoded, failure = pcall(bmv_bmvmarketdata_snapshot_intra_v1_1.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.trailing_bytes, "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
     parent:set_len(size_of_tcp_unit)
     local display = bmv_bmvmarketdata_snapshot_intra_v1_1.tcp_unit.display(buffer, packet, parent)
@@ -12101,6 +12147,8 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.tcp_unit.dissect = function(buffer, offset
     local decoded, failure = pcall(bmv_bmvmarketdata_snapshot_intra_v1_1.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, bmv_bmvmarketdata_snapshot_intra_v1_1.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.trailing_bytes, "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
 
     return index
@@ -12148,6 +12196,12 @@ bmv_bmvmarketdata_snapshot_intra_v1_1.packet.dissect = function(buffer, packet, 
 
     -- Are minimum number of bytes are available?
     local available, size_of_tcp_unit = tcp_unit_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_tcp_unit < 17 then
+      parent:add_proto_expert_info(bmv_bmvmarketdata_snapshot_intra_v1_1.experts.length_too_small, "Tcp Unit of "..size_of_tcp_unit.." bytes ends inside its INTRA Multicast Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -12263,14 +12317,16 @@ function omi_bmv_bmvmarketdata_snapshot_intra_v1_1.dissector(buffer, packet, par
   -- Set protocol name
   packet.cols.protocol = omi_bmv_bmvmarketdata_snapshot_intra_v1_1.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_bmv_bmvmarketdata_snapshot_intra_v1_1, buffer(), omi_bmv_bmvmarketdata_snapshot_intra_v1_1.description, "("..buffer:len().." Bytes)")
   local role = bmv_bmvmarketdata_snapshot_intra_v1_1.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_bmv_bmvmarketdata_snapshot_intra_v1_1, buffer(), omi_bmv_bmvmarketdata_snapshot_intra_v1_1.description, "("..buffer:len().." Bytes)")
     return bmv_bmvmarketdata_snapshot_intra_v1_1.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_bmv_bmvmarketdata_snapshot_intra_v1_1, buffer(), omi_bmv_bmvmarketdata_snapshot_intra_v1_1.description, "("..buffer:len().." Bytes)")
   return bmv_bmvmarketdata_snapshot_intra_v1_1.packet.dissect(buffer, packet, protocol)
 end
 

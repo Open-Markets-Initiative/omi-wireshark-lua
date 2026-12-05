@@ -20,6 +20,7 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.action_code_short = ProtoField.new(
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.agm = ProtoField.new("Agm", "nse.nsecm.broadcast.nnfbcast.v6.8.agm", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0800, "Annual General Meeting")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.alpha_char = ProtoField.new("Alpha Char", "nse.nsecm.broadcast.nnfbcast.v6.8.alphachar", ftypes.STRING, nil, nil, nil, "First two characters of Symbol when the message carries one")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.aon = ProtoField.new("Aon", "nse.nsecm.broadcast.nnfbcast.v6.8.aon", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x4000, "All Or None attribute is allowed in orders of this security")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.auction = ProtoField.new("Auction", "nse.nsecm.broadcast.nnfbcast.v6.8.auction", ftypes.INT16)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.auction_number = ProtoField.new("Auction Number", "nse.nsecm.broadcast.nnfbcast.v6.8.auctionnumber", ftypes.INT16, nil, nil, nil, "Auction number.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.auction_price = ProtoField.new("Auction Price", "nse.nsecm.broadcast.nnfbcast.v6.8.auctionprice", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction trade has taken place.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.auction_qty = ProtoField.new("Auction Qty", "nse.nsecm.broadcast.nnfbcast.v6.8.auctionqty", ftypes.INT32, nil, nil, nil, "Quantity of securities that have been auctioned.")
@@ -44,6 +45,7 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.book_closure_end_date = ProtoField.
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.book_closure_start_date_utc = ProtoField.new("Book Closure Start Date", "nse.nsecm.broadcast.nnfbcast.v6.8.bookclosurestartdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Date when the record books in the company for shareholder names starts.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.book_closure_start_date = ProtoField.new("Book Closure Start Date", "nse.nsecm.broadcast.nnfbcast.v6.8.bookclosurestartdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Date when the record books in the company for shareholder names starts.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.book_type = ProtoField.new("Book Type", "nse.nsecm.broadcast.nnfbcast.v6.8.booktype", ftypes.INT16, nil, nil, nil, "Book type of the security.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.books_merged = ProtoField.new("Books Merged", "nse.nsecm.broadcast.nnfbcast.v6.8.booksmerged", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "Books of the security are merged")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.branch_number = ProtoField.new("Branch Number", "nse.nsecm.broadcast.nnfbcast.v6.8.branchnumber", ftypes.INT16, nil, nil, nil, "Branch number of the trader or broker.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.broadcast_data = ProtoField.new("Broadcast Data", "nse.nsecm.broadcast.nnfbcast.v6.8.broadcastdata", ftypes.STRING, nil, nil, nil, "Broadcast data, inflated first when it arrives compressed")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.broadcast_destination = ProtoField.new("Broadcast Destination", "nse.nsecm.broadcast.nnfbcast.v6.8.broadcastdestination", ftypes.STRING, nil, nil, nil, "Destination the broadcast is intended for")
@@ -58,7 +60,9 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.buy_price = ProtoField.new("Buy Pri
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.buy_volume = ProtoField.new("Buy Volume", "nse.nsecm.broadcast.nnfbcast.v6.8.buyvolume", ftypes.INT64, nil, nil, nil, "Quantity of the best buy order.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.buybackdata = ProtoField.new("Buybackdata", "nse.nsecm.broadcast.nnfbcast.v6.8.buybackdata", ftypes.STRING)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.ca_marketwatchbroadcast = ProtoField.new("Ca Marketwatchbroadcast", "nse.nsecm.broadcast.nnfbcast.v6.8.camarketwatchbroadcast", ftypes.STRING, nil, nil, nil, "CA_MARKETWATCHBROADCAST")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.call_auction_1 = ProtoField.new("Call Auction 1", "nse.nsecm.broadcast.nnfbcast.v6.8.callauction1", ftypes.INT16, nil, nil, nil, "Call auction1 market")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.call_auction_1_flag = ProtoField.new("Call Auction 1 Flag", "nse.nsecm.broadcast.nnfbcast.v6.8.callauction1flag", ftypes.INT16, nil, nil, nil, "Whether the security participates in Call Auction 1.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.call_auction_2 = ProtoField.new("Call Auction 2", "nse.nsecm.broadcast.nnfbcast.v6.8.callauction2", ftypes.INT16, nil, nil, nil, "Call auction2 market")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.cday_cum_vol = ProtoField.new("Cday Cum Vol", "nse.nsecm.broadcast.nnfbcast.v6.8.cdaycumvol", ftypes.DOUBLE, nil, nil, nil, "Current day cumulative volume.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.cday_high_price = ProtoField.new("Cday High Price", "nse.nsecm.broadcast.nnfbcast.v6.8.cdayhighprice", ftypes.DOUBLE, nil, nil, nil, "Current day high price.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.cday_low_price = ProtoField.new("Cday Low Price", "nse.nsecm.broadcast.nnfbcast.v6.8.cdaylowprice", ftypes.DOUBLE, nil, nil, nil, "Current day low price.")
@@ -66,10 +70,13 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.cday_wt_avg = ProtoField.new("Cday 
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.change = ProtoField.new("Change", "nse.nsecm.broadcast.nnfbcast.v6.8.change", ftypes.INT32, nil, nil, nil, "Difference between the indicative CTS VWAP value and the previous day closing value of the index.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.closing_index = ProtoField.new("Closing Index", "nse.nsecm.broadcast.nnfbcast.v6.8.closingindex", ftypes.INT32, nil, nil, nil, "Previous day closing index while the market is open.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.closing_price = ProtoField.new("Closing Price", "nse.nsecm.broadcast.nnfbcast.v6.8.closingprice", ftypes.DOUBLE, nil, nil, nil, "Closing price of the security.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.competitor_period = ProtoField.new("Competitor Period", "nse.nsecm.broadcast.nnfbcast.v6.8.competitorperiod", ftypes.INT16, nil, nil, nil, "This field contains the default competitor period for auction")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.compression_length = ProtoField.new("Compression Length", "nse.nsecm.broadcast.nnfbcast.v6.8.compressionlength", ftypes.INT16, nil, nil, nil, "Length after compression, zero when the data is uncompressed")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.counter_broker_code = ProtoField.new("Counter Broker Code", "nse.nsecm.broadcast.nnfbcast.v6.8.counterbrokercode", ftypes.STRING, nil, nil, nil, "Not in use.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.credit_rating = ProtoField.new("Credit Rating", "nse.nsecm.broadcast.nnfbcast.v6.8.creditrating", ftypes.STRING, nil, nil, nil, "Daily price range of the security.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.default_settlement_period = ProtoField.new("Default Settlement Period", "nse.nsecm.broadcast.nnfbcast.v6.8.defaultsettlementperiod", ftypes.INT16)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.delete_flag = ProtoField.new("Delete Flag", "nse.nsecm.broadcast.nnfbcast.v6.8.deleteflag", ftypes.STRING, nil, nil, nil, "Whether the security is deleted.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.disclosed_quantity_percent_allowed = ProtoField.new("Disclosed Quantity Percent Allowed", "nse.nsecm.broadcast.nnfbcast.v6.8.disclosedquantitypercentallowed", ftypes.INT16)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.dividend = ProtoField.new("Dividend", "nse.nsecm.broadcast.nnfbcast.v6.8.dividend", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.egm = ProtoField.new("Egm", "nse.nsecm.broadcast.nnfbcast.v6.8.egm", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0400, "Extraordinary General Meeting")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.eligibility = ProtoField.new("Eligibility", "nse.nsecm.broadcast.nnfbcast.v6.8.eligibility", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Security is allowed to trade in this market")
@@ -141,10 +148,12 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.low_index_value = ProtoField.new("L
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.low_price = ProtoField.new("Low Price", "nse.nsecm.broadcast.nnfbcast.v6.8.lowprice", ftypes.DOUBLE, nil, nil, nil, "Lowest trade price.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.market_capitalisation = ProtoField.new("Market Capitalisation", "nse.nsecm.broadcast.nnfbcast.v6.8.marketcapitalisation", ftypes.DOUBLE, nil, nil, nil, "Market capitalisation of securities participating in the index.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.market_capitalization = ProtoField.new("Market Capitalization", "nse.nsecm.broadcast.nnfbcast.v6.8.marketcapitalization", ftypes.DOUBLE, nil, nil, nil, "Market capitalisation of securities participating during the continuous trading session.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.market_index = ProtoField.new("Market Index", "nse.nsecm.broadcast.nnfbcast.v6.8.marketindex", ftypes.INT32, nil, nil, nil, "This field contains the current market index")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.market_index_value = ProtoField.new("Market Index Value", "nse.nsecm.broadcast.nnfbcast.v6.8.marketindexvalue", ftypes.INT32, nil, nil, nil, "Value of the market index.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.market_type = ProtoField.new("Market Type", "nse.nsecm.broadcast.nnfbcast.v6.8.markettype", ftypes.INT16, nil, nil, nil, "Type of market.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.market_wise_information = ProtoField.new("Market Wise Information", "nse.nsecm.broadcast.nnfbcast.v6.8.marketwiseinformation", ftypes.STRING)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.marketwatchbroadcast = ProtoField.new("Marketwatchbroadcast", "nse.nsecm.broadcast.nnfbcast.v6.8.marketwatchbroadcast", ftypes.STRING)
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.maximum_gtc_days = ProtoField.new("Maximum Gtc Days", "nse.nsecm.broadcast.nnfbcast.v6.8.maximumgtcdays", ftypes.INT16)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.mbo_information = ProtoField.new("Mbo Information", "nse.nsecm.broadcast.nnfbcast.v6.8.mboinformation", ftypes.STRING)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.mbo_mbp_indicator = ProtoField.new("Mbo Mbp Indicator", "nse.nsecm.broadcast.nnfbcast.v6.8.mbombpindicator", ftypes.STRING, nil, nil, nil, "Flags indicating buy, sell and whether the latest trade is less or greater than the previous one")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.mbp_indicator = ProtoField.new("Mbp Indicator", "nse.nsecm.broadcast.nnfbcast.v6.8.mbpindicator", ftypes.STRING, nil, nil, nil, "Flags indicating buy, sell and whether the latest trade is less or greater than the previous one")
@@ -167,9 +176,11 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.no_delivery_start_date = ProtoField
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.no_of_downmoves = ProtoField.new("No Of Downmoves", "nse.nsecm.broadcast.nnfbcast.v6.8.noofdownmoves", ftypes.INT32, nil, nil, nil, "Number of times the index has moved down with respect to the previous index.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.no_of_records = ProtoField.new("No Of Records", "nse.nsecm.broadcast.nnfbcast.v6.8.noofrecords", ftypes.INT16, nil, nil, nil, "Number of securities sent.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.no_of_upmoves = ProtoField.new("No Of Upmoves", "nse.nsecm.broadcast.nnfbcast.v6.8.noofupmoves", ftypes.INT32, nil, nil, nil, "Number of times the index has moved up with respect to the previous index.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.normal = ProtoField.new("Normal", "nse.nsecm.broadcast.nnfbcast.v6.8.normal", ftypes.INT16)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.number_of_orders = ProtoField.new("Number Of Orders", "nse.nsecm.broadcast.nnfbcast.v6.8.numberoforders", ftypes.INT16, nil, nil, nil, "Number of orders at the price point.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.number_of_packets = ProtoField.new("Number Of Packets", "nse.nsecm.broadcast.nnfbcast.v6.8.numberofpackets", ftypes.INT16, nil, nil, nil, "Number of packets sequentially packed in this datagram")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.number_of_records = ProtoField.new("Number Of Records", "nse.nsecm.broadcast.nnfbcast.v6.8.numberofrecords", ftypes.INT16, nil, nil, nil, "Number of records of the structure TOKEN AND ELIGIBILITY.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.oddlot = ProtoField.new("Oddlot", "nse.nsecm.broadcast.nnfbcast.v6.8.oddlot", ftypes.INT16)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.open_price = ProtoField.new("Open Price", "nse.nsecm.broadcast.nnfbcast.v6.8.openprice", ftypes.DOUBLE, nil, nil, nil, "Open price of the security.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.opening_index = ProtoField.new("Opening Index", "nse.nsecm.broadcast.nnfbcast.v6.8.openingindex", ftypes.INT32, nil, nil, nil, "Opening index value at the time of market open.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.opening_price = ProtoField.new("Opening Price", "nse.nsecm.broadcast.nnfbcast.v6.8.openingprice", ftypes.DOUBLE, nil, nil, nil, "Open price of the security.")
@@ -203,18 +214,23 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_112 = ProtoField.new("Rese
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_113 = ProtoField.new("Reserved 113", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved113", ftypes.UINT16, nil, base.DEC, 0x1FFF, "Reserved")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_114 = ProtoField.new("Reserved 114", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved114", ftypes.UINT16, nil, base.DEC, 0x3FFF, "Reserved")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_115 = ProtoField.new("Reserved 115", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved115", ftypes.UINT16, nil, base.DEC, 0x7FFF, "Reserved")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_15 = ProtoField.new("Reserved 15", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved15", ftypes.UINT8, nil, base.DEC, 0x1F, "Reserved")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_16 = ProtoField.new("Reserved 16", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved16", ftypes.BYTES, nil, nil, nil, "Reserved.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_17 = ProtoField.new("Reserved 17", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved17", ftypes.UINT8, nil, base.DEC, 0x7F, "Reserved")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_18 = ProtoField.new("Reserved 18", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved18", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_19 = ProtoField.new("Reserved 19", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved19", ftypes.BYTES, nil, nil, nil, "Reserved")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_2 = ProtoField.new("Reserved 2", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved2", ftypes.BYTES, nil, nil, nil, "Reserved.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_4 = ProtoField.new("Reserved 4", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved4", ftypes.BYTES, nil, nil, nil, "Reserved.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_6 = ProtoField.new("Reserved 6", "nse.nsecm.broadcast.nnfbcast.v6.8.reserved6", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.rights = ProtoField.new("Rights", "nse.nsecm.broadcast.nnfbcast.v6.8.rights", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x4000)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.sec_info = ProtoField.new("Sec Info", "nse.nsecm.broadcast.nnfbcast.v6.8.secinfo", ftypes.STRING, nil, nil, nil, "SEC_INFO")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.second_default_settlement_period = ProtoField.new("Second Default Settlement Period", "nse.nsecm.broadcast.nnfbcast.v6.8.seconddefaultsettlementperiod", ftypes.INT16, nil, nil, nil, "Default Settlement Period")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.second_reserved_1 = ProtoField.new("Second Reserved 1", "nse.nsecm.broadcast.nnfbcast.v6.8.secondreserved1", ftypes.BYTES, nil, nil, nil, "Reserved.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.second_reserved_4 = ProtoField.new("Second Reserved 4", "nse.nsecm.broadcast.nnfbcast.v6.8.secondreserved4", ftypes.BYTES, nil, nil, nil, "Reserved.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_eligibility_flags = ProtoField.new("Security Eligibility Flags", "nse.nsecm.broadcast.nnfbcast.v6.8.securityeligibilityflags", ftypes.STRING, nil, nil, nil, "Whether the security is eligible in this market")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_eligibility_per_market = ProtoField.new("Security Eligibility Per Market", "nse.nsecm.broadcast.nnfbcast.v6.8.securityeligibilitypermarket", ftypes.STRING)
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_eligible_indicator = ProtoField.new("Security Eligible Indicator", "nse.nsecm.broadcast.nnfbcast.v6.8.securityeligibleindicator", ftypes.STRING, nil, nil, nil, "Order attributes the security is eligible for")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_eligible_indicators = ProtoField.new("Security Eligible Indicators", "nse.nsecm.broadcast.nnfbcast.v6.8.securityeligibleindicators", ftypes.STRING)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_status_per_market = ProtoField.new("Security Status Per Market", "nse.nsecm.broadcast.nnfbcast.v6.8.securitystatuspermarket", ftypes.STRING)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.sell = ProtoField.new("Sell", "nse.nsecm.broadcast.nnfbcast.v6.8.sell", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x1000, "Sell side")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.sell_ord_cxl_count = ProtoField.new("Sell Ord Cxl Count", "nse.nsecm.broadcast.nnfbcast.v6.8.sellordcxlcount", ftypes.INT64, nil, nil, nil, "Total count of sell orders cancelled for the security during the session.")
@@ -225,6 +241,8 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.series = ProtoField.new("Series", "
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.settlement_period = ProtoField.new("Settlement Period", "nse.nsecm.broadcast.nnfbcast.v6.8.settlementperiod", ftypes.INT16, nil, nil, nil, "Period by which settlement between the parties should take place.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.settlement_type = ProtoField.new("Settlement Type", "nse.nsecm.broadcast.nnfbcast.v6.8.settlementtype", ftypes.INT16, nil, nil, nil, "Settlement type.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.sixth_reserved_4 = ProtoField.new("Sixth Reserved 4", "nse.nsecm.broadcast.nnfbcast.v6.8.sixthreserved4", ftypes.BYTES, nil, nil, nil, "Reserved.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.solicitor_period = ProtoField.new("Solicitor Period", "nse.nsecm.broadcast.nnfbcast.v6.8.solicitorperiod", ftypes.INT16, nil, nil, nil, "This field contains the default solicitor period for auction")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.spot = ProtoField.new("Spot", "nse.nsecm.broadcast.nnfbcast.v6.8.spot", ftypes.INT16)
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.st_auction_inq_info = ProtoField.new("St Auction Inq Info", "nse.nsecm.broadcast.nnfbcast.v6.8.stauctioninqinfo", ftypes.STRING, nil, nil, nil, "ST_AUCTION_INQ_INFO")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.st_mbo_mbp_terms = ProtoField.new("St Mbo Mbp Terms", "nse.nsecm.broadcast.nnfbcast.v6.8.stmbombpterms", ftypes.STRING, nil, nil, nil, "Order terms carried with a market by order record")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.start_date_utc = ProtoField.new("Start Date", "nse.nsecm.broadcast.nnfbcast.v6.8.startdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Start date of the buyback period.")
@@ -232,6 +250,8 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.start_date = ProtoField.new("Start 
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.status = ProtoField.new("Status", "nse.nsecm.broadcast.nnfbcast.v6.8.status", ftypes.INT16, nil, nil, nil, "Status of the security in this market.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.surv_ind = ProtoField.new("Surv Ind", "nse.nsecm.broadcast.nnfbcast.v6.8.survind", ftypes.INT16, nil, nil, nil, "Indicator for a security in Surveillance Measure.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.symbol = ProtoField.new("Symbol", "nse.nsecm.broadcast.nnfbcast.v6.8.symbol", ftypes.STRING, nil, nil, nil, "Symbol of the security.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.terminal_idle_time = ProtoField.new("Terminal Idle Time", "nse.nsecm.broadcast.nnfbcast.v6.8.terminalidletime", ftypes.INT16, nil, nil, nil, "This field contains the idle time of the TWS terminal")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.third_default_settlement_period = ProtoField.new("Third Default Settlement Period", "nse.nsecm.broadcast.nnfbcast.v6.8.thirddefaultsettlementperiod", ftypes.INT16, nil, nil, nil, "Default Settlement Period")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.third_reserved_4 = ProtoField.new("Third Reserved 4", "nse.nsecm.broadcast.nnfbcast.v6.8.thirdreserved4", ftypes.BYTES, nil, nil, nil, "Reserved.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.tick_size = ProtoField.new("Tick Size", "nse.nsecm.broadcast.nnfbcast.v6.8.ticksize", ftypes.INT32, nil, nil, nil, "Tick size or minimum spread size.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.ticker_index_information = ProtoField.new("Ticker Index Information", "nse.nsecm.broadcast.nnfbcast.v6.8.tickerindexinformation", ftypes.STRING)
@@ -251,7 +271,9 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.trader_id = ProtoField.new("Trader 
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.trader_ws = ProtoField.new("Trader Ws", "nse.nsecm.broadcast.nnfbcast.v6.8.traderws", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000, "Destined for the trader workstation")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.trading_status = ProtoField.new("Trading Status", "nse.nsecm.broadcast.nnfbcast.v6.8.tradingstatus", ftypes.INT16, nil, nil, nil, "Trading status of the security.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.transaction_code = ProtoField.new("Transaction Code", "nse.nsecm.broadcast.nnfbcast.v6.8.transactioncode", ftypes.INT16, nil, nil, nil, "Type of broadcast message")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.volume_freeze_percent = ProtoField.new("Volume Freeze Percent", "nse.nsecm.broadcast.nnfbcast.v6.8.volumefreezepercent", ftypes.INT16, nil, nil, nil, "This field contains the volume freeze percentage")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.volume_traded_today = ProtoField.new("Volume Traded Today", "nse.nsecm.broadcast.nnfbcast.v6.8.volumetradedtoday", ftypes.INT64, nil, nil, nil, "Total quantity of the security traded on the current day.")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.warning_percent = ProtoField.new("Warning Percent", "nse.nsecm.broadcast.nnfbcast.v6.8.warningpercent", ftypes.INT16, nil, nil, nil, "This field contains the warning percentage")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.warning_type = ProtoField.new("Warning Type", "nse.nsecm.broadcast.nnfbcast.v6.8.warningtype", ftypes.INT16, nil, nil, nil, "One if the turnover limit is about to be exceeded, two if it is exceeded and the broker is deactivated.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.yearly_high = ProtoField.new("Yearly High", "nse.nsecm.broadcast.nnfbcast.v6.8.yearlyhigh", ftypes.INT32, nil, nil, nil, "Highest index in the year.")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.yearly_low = ProtoField.new("Yearly Low", "nse.nsecm.broadcast.nnfbcast.v6.8.yearlylow", ftypes.INT32, nil, nil, nil, "Lowest index in the year.")
@@ -296,6 +318,7 @@ omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_open_price_message = Proto
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_status_change_message = ProtoField.new("Security Status Change Message", "nse.nsecm.broadcast.nnfbcast.v6.8.securitystatuschangemessage", ftypes.STRING, nil, nil, nil, "Sent whenever the status of any security changes")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_status_change_preopen_message = ProtoField.new("Security Status Change Preopen Message", "nse.nsecm.broadcast.nnfbcast.v6.8.securitystatuschangepreopenmessage", ftypes.STRING, nil, nil, nil, "Sent whenever the status of any security changes during the preopen session")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.symbol_status_change_action_message = ProtoField.new("Symbol Status Change Action Message", "nse.nsecm.broadcast.nnfbcast.v6.8.symbolstatuschangeactionmessage", ftypes.STRING, nil, nil, nil, "Carries a security level trading or market status change")
+omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.system_information_broadcast_message = ProtoField.new("System Information Broadcast Message", "nse.nsecm.broadcast.nnfbcast.v6.8.systeminformationbroadcastmessage", ftypes.STRING, nil, nil, nil, "Sent when any global operating parameter or the status of a market is changed")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.ticker_and_market_index_message = ProtoField.new("Ticker And Market Index Message", "nse.nsecm.broadcast.nnfbcast.v6.8.tickerandmarketindexmessage", ftypes.STRING, nil, nil, nil, "Carries ticker and market index information")
 omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.turnover_exceeded_message = ProtoField.new("Turnover Exceeded Message", "nse.nsecm.broadcast.nnfbcast.v6.8.turnoverexceededmessage", ftypes.STRING, nil, nil, nil, "Sent when a broker turnover is about to exceed or has already exceeded the limit, deactivating the broker")
 
@@ -665,6 +688,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.alpha_char.dissect = function(buffer, offset, 
   end
 
   parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.alpha_char, range, value, display)
+
+  return offset + length, value
+end
+
+-- Auction
+nse_nsecm_broadcast_nnfbcast_v6_8.auction = {}
+
+-- Size: Auction
+nse_nsecm_broadcast_nnfbcast_v6_8.auction.size = 2
+
+-- Display: Auction
+nse_nsecm_broadcast_nnfbcast_v6_8.auction.display = function(value)
+  return "Auction: "..value
+end
+
+-- Dissect: Auction
+nse_nsecm_broadcast_nnfbcast_v6_8.auction.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.auction.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.auction.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.auction, range, value, display)
 
   return offset + length, value
 end
@@ -1382,6 +1428,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.buy_volume.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
+-- Call Auction 1
+nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1 = {}
+
+-- Size: Call Auction 1
+nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1.size = 2
+
+-- Display: Call Auction 1
+nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1.display = function(value)
+  return "Call Auction 1: "..value
+end
+
+-- Dissect: Call Auction 1
+nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.call_auction_1, range, value, display)
+
+  return offset + length, value
+end
+
 -- Call Auction 1 Flag
 nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1_flag = {}
 
@@ -1401,6 +1470,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1_flag.dissect = function(buffer,
   local display = nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.call_auction_1_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-- Call Auction 2
+nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_2 = {}
+
+-- Size: Call Auction 2
+nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_2.size = 2
+
+-- Display: Call Auction 2
+nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_2.display = function(value)
+  return "Call Auction 2: "..value
+end
+
+-- Dissect: Call Auction 2
+nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_2.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_2.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_2.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.call_auction_2, range, value, display)
 
   return offset + length, value
 end
@@ -1590,6 +1682,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.closing_price.dissect = function(buffer, offse
   return offset + length, value
 end
 
+-- Competitor Period
+nse_nsecm_broadcast_nnfbcast_v6_8.competitor_period = {}
+
+-- Size: Competitor Period
+nse_nsecm_broadcast_nnfbcast_v6_8.competitor_period.size = 2
+
+-- Display: Competitor Period
+nse_nsecm_broadcast_nnfbcast_v6_8.competitor_period.display = function(value)
+  return "Competitor Period: "..value
+end
+
+-- Dissect: Competitor Period
+nse_nsecm_broadcast_nnfbcast_v6_8.competitor_period.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.competitor_period.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.competitor_period.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.competitor_period, range, value, display)
+
+  return offset + length, value
+end
+
 -- Compression Length
 nse_nsecm_broadcast_nnfbcast_v6_8.compression_length = {}
 
@@ -1659,6 +1774,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.credit_rating.dissect = function(buffer, offse
   return offset + length, value
 end
 
+-- Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.default_settlement_period = {}
+
+-- Size: Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.default_settlement_period.size = 2
+
+-- Display: Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.default_settlement_period.display = function(value)
+  return "Default Settlement Period: "..value
+end
+
+-- Dissect: Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.default_settlement_period.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.default_settlement_period.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.default_settlement_period.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.default_settlement_period, range, value, display)
+
+  return offset + length, value
+end
+
 -- Delete Flag
 nse_nsecm_broadcast_nnfbcast_v6_8.delete_flag = {}
 
@@ -1678,6 +1816,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.delete_flag.dissect = function(buffer, offset,
   local display = nse_nsecm_broadcast_nnfbcast_v6_8.delete_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.delete_flag, range, value, display)
+
+  return offset + length, value
+end
+
+-- Disclosed Quantity Percent Allowed
+nse_nsecm_broadcast_nnfbcast_v6_8.disclosed_quantity_percent_allowed = {}
+
+-- Size: Disclosed Quantity Percent Allowed
+nse_nsecm_broadcast_nnfbcast_v6_8.disclosed_quantity_percent_allowed.size = 2
+
+-- Display: Disclosed Quantity Percent Allowed
+nse_nsecm_broadcast_nnfbcast_v6_8.disclosed_quantity_percent_allowed.display = function(value)
+  return "Disclosed Quantity Percent Allowed: "..value
+end
+
+-- Dissect: Disclosed Quantity Percent Allowed
+nse_nsecm_broadcast_nnfbcast_v6_8.disclosed_quantity_percent_allowed.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.disclosed_quantity_percent_allowed.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.disclosed_quantity_percent_allowed.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.disclosed_quantity_percent_allowed, range, value, display)
 
   return offset + length, value
 end
@@ -2898,6 +3059,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.market_capitalization.dissect = function(buffe
   return offset + length, value
 end
 
+-- Market Index
+nse_nsecm_broadcast_nnfbcast_v6_8.market_index = {}
+
+-- Size: Market Index
+nse_nsecm_broadcast_nnfbcast_v6_8.market_index.size = 4
+
+-- Display: Market Index
+nse_nsecm_broadcast_nnfbcast_v6_8.market_index.display = function(value)
+  return "Market Index: "..value
+end
+
+-- Dissect: Market Index
+nse_nsecm_broadcast_nnfbcast_v6_8.market_index.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.market_index.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.market_index.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.market_index, range, value, display)
+
+  return offset + length, value
+end
+
 -- Market Index Value
 nse_nsecm_broadcast_nnfbcast_v6_8.market_index_value = {}
 
@@ -2949,6 +3133,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.market_type.dissect = function(buffer, offset,
   local display = nse_nsecm_broadcast_nnfbcast_v6_8.market_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.market_type, range, value, display)
+
+  return offset + length, value
+end
+
+-- Maximum Gtc Days
+nse_nsecm_broadcast_nnfbcast_v6_8.maximum_gtc_days = {}
+
+-- Size: Maximum Gtc Days
+nse_nsecm_broadcast_nnfbcast_v6_8.maximum_gtc_days.size = 2
+
+-- Display: Maximum Gtc Days
+nse_nsecm_broadcast_nnfbcast_v6_8.maximum_gtc_days.display = function(value)
+  return "Maximum Gtc Days: "..value
+end
+
+-- Dissect: Maximum Gtc Days
+nse_nsecm_broadcast_nnfbcast_v6_8.maximum_gtc_days.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.maximum_gtc_days.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.maximum_gtc_days.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.maximum_gtc_days, range, value, display)
 
   return offset + length, value
 end
@@ -3309,6 +3516,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.no_of_upmoves.dissect = function(buffer, offse
   return offset + length, value
 end
 
+-- Normal
+nse_nsecm_broadcast_nnfbcast_v6_8.normal = {}
+
+-- Size: Normal
+nse_nsecm_broadcast_nnfbcast_v6_8.normal.size = 2
+
+-- Display: Normal
+nse_nsecm_broadcast_nnfbcast_v6_8.normal.display = function(value)
+  return "Normal: "..value
+end
+
+-- Dissect: Normal
+nse_nsecm_broadcast_nnfbcast_v6_8.normal.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.normal.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.normal.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.normal, range, value, display)
+
+  return offset + length, value
+end
+
 -- Number Of Orders
 nse_nsecm_broadcast_nnfbcast_v6_8.number_of_orders = {}
 
@@ -3374,6 +3604,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.number_of_records.dissect = function(buffer, o
   local display = nse_nsecm_broadcast_nnfbcast_v6_8.number_of_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.number_of_records, range, value, display)
+
+  return offset + length, value
+end
+
+-- Oddlot
+nse_nsecm_broadcast_nnfbcast_v6_8.oddlot = {}
+
+-- Size: Oddlot
+nse_nsecm_broadcast_nnfbcast_v6_8.oddlot.size = 2
+
+-- Display: Oddlot
+nse_nsecm_broadcast_nnfbcast_v6_8.oddlot.display = function(value)
+  return "Oddlot: "..value
+end
+
+-- Dissect: Oddlot
+nse_nsecm_broadcast_nnfbcast_v6_8.oddlot.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.oddlot.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.oddlot.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.oddlot, range, value, display)
 
   return offset + length, value
 end
@@ -4102,6 +4355,52 @@ nse_nsecm_broadcast_nnfbcast_v6_8.reserved_4.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
+-- Reserved 6
+nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6 = {}
+
+-- Size: Reserved 6
+nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6.size = 6
+
+-- Display: Reserved 6
+nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6.display = function(value)
+  return "Reserved 6: "..value
+end
+
+-- Dissect: Reserved 6
+nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6.size
+  local range = buffer(offset, length)
+  local value = range:bytes():tohex(false, " ")
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_6, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-- Second Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.second_default_settlement_period = {}
+
+-- Size: Second Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.second_default_settlement_period.size = 2
+
+-- Display: Second Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.second_default_settlement_period.display = function(value)
+  return "Second Default Settlement Period: "..value
+end
+
+-- Dissect: Second Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.second_default_settlement_period.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.second_default_settlement_period.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.second_default_settlement_period.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.second_default_settlement_period, range, value, display)
+
+  return offset + length, value
+end
+
 -- Second Reserved 1
 nse_nsecm_broadcast_nnfbcast_v6_8.second_reserved_1 = {}
 
@@ -4343,6 +4642,52 @@ nse_nsecm_broadcast_nnfbcast_v6_8.sixth_reserved_4.dissect = function(buffer, of
   return offset + length, value
 end
 
+-- Solicitor Period
+nse_nsecm_broadcast_nnfbcast_v6_8.solicitor_period = {}
+
+-- Size: Solicitor Period
+nse_nsecm_broadcast_nnfbcast_v6_8.solicitor_period.size = 2
+
+-- Display: Solicitor Period
+nse_nsecm_broadcast_nnfbcast_v6_8.solicitor_period.display = function(value)
+  return "Solicitor Period: "..value
+end
+
+-- Dissect: Solicitor Period
+nse_nsecm_broadcast_nnfbcast_v6_8.solicitor_period.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.solicitor_period.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.solicitor_period.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.solicitor_period, range, value, display)
+
+  return offset + length, value
+end
+
+-- Spot
+nse_nsecm_broadcast_nnfbcast_v6_8.spot = {}
+
+-- Size: Spot
+nse_nsecm_broadcast_nnfbcast_v6_8.spot.size = 2
+
+-- Display: Spot
+nse_nsecm_broadcast_nnfbcast_v6_8.spot.display = function(value)
+  return "Spot: "..value
+end
+
+-- Dissect: Spot
+nse_nsecm_broadcast_nnfbcast_v6_8.spot.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.spot.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.spot.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.spot, range, value, display)
+
+  return offset + length, value
+end
+
 -- Start Date
 nse_nsecm_broadcast_nnfbcast_v6_8.start_date = {}
 
@@ -4448,6 +4793,52 @@ nse_nsecm_broadcast_nnfbcast_v6_8.symbol.dissect = function(buffer, offset, pack
   local display = nse_nsecm_broadcast_nnfbcast_v6_8.symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.symbol, range, value, display)
+
+  return offset + length, value
+end
+
+-- Terminal Idle Time
+nse_nsecm_broadcast_nnfbcast_v6_8.terminal_idle_time = {}
+
+-- Size: Terminal Idle Time
+nse_nsecm_broadcast_nnfbcast_v6_8.terminal_idle_time.size = 2
+
+-- Display: Terminal Idle Time
+nse_nsecm_broadcast_nnfbcast_v6_8.terminal_idle_time.display = function(value)
+  return "Terminal Idle Time: "..value
+end
+
+-- Dissect: Terminal Idle Time
+nse_nsecm_broadcast_nnfbcast_v6_8.terminal_idle_time.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.terminal_idle_time.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.terminal_idle_time.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.terminal_idle_time, range, value, display)
+
+  return offset + length, value
+end
+
+-- Third Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.third_default_settlement_period = {}
+
+-- Size: Third Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.third_default_settlement_period.size = 2
+
+-- Display: Third Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.third_default_settlement_period.display = function(value)
+  return "Third Default Settlement Period: "..value
+end
+
+-- Dissect: Third Default Settlement Period
+nse_nsecm_broadcast_nnfbcast_v6_8.third_default_settlement_period.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.third_default_settlement_period.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.third_default_settlement_period.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.third_default_settlement_period, range, value, display)
 
   return offset + length, value
 end
@@ -4834,6 +5225,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.transaction_code.labels = {
   [18708] = "Transaction Code: Buy Back Message (18708)",
   [7210] = "Transaction Code: Call Auction Order Cancel Update Message (7210)",
   [7338] = "Transaction Code: Cas Reference Price Message (7338)",
+  [7206] = "Transaction Code: System Information Broadcast Message (7206)",
 }
 
 nse_nsecm_broadcast_nnfbcast_v6_8.transaction_code.display = function(value)
@@ -4848,6 +5240,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.transaction_code.dissect = function(buffer, of
   local display = nse_nsecm_broadcast_nnfbcast_v6_8.transaction_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.transaction_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Volume Freeze Percent
+nse_nsecm_broadcast_nnfbcast_v6_8.volume_freeze_percent = {}
+
+-- Size: Volume Freeze Percent
+nse_nsecm_broadcast_nnfbcast_v6_8.volume_freeze_percent.size = 2
+
+-- Display: Volume Freeze Percent
+nse_nsecm_broadcast_nnfbcast_v6_8.volume_freeze_percent.display = function(value)
+  return "Volume Freeze Percent: "..value
+end
+
+-- Dissect: Volume Freeze Percent
+nse_nsecm_broadcast_nnfbcast_v6_8.volume_freeze_percent.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.volume_freeze_percent.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.volume_freeze_percent.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.volume_freeze_percent, range, value, display)
 
   return offset + length, value
 end
@@ -4871,6 +5286,29 @@ nse_nsecm_broadcast_nnfbcast_v6_8.volume_traded_today.dissect = function(buffer,
   local display = nse_nsecm_broadcast_nnfbcast_v6_8.volume_traded_today.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.volume_traded_today, range, value, display)
+
+  return offset + length, value
+end
+
+-- Warning Percent
+nse_nsecm_broadcast_nnfbcast_v6_8.warning_percent = {}
+
+-- Size: Warning Percent
+nse_nsecm_broadcast_nnfbcast_v6_8.warning_percent.size = 2
+
+-- Display: Warning Percent
+nse_nsecm_broadcast_nnfbcast_v6_8.warning_percent.display = function(value)
+  return "Warning Percent: "..value
+end
+
+-- Dissect: Warning Percent
+nse_nsecm_broadcast_nnfbcast_v6_8.warning_percent.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_broadcast_nnfbcast_v6_8.warning_percent.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.warning_percent.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.warning_percent, range, value, display)
 
   return offset + length, value
 end
@@ -4953,6 +5391,243 @@ end
 -----------------------------------------------------------------------
 -- Dissect Nse NseCm Broadcast NnfBcast 6.8
 -----------------------------------------------------------------------
+
+-- Security Eligible Indicator
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator = {}
+
+-- Size: Security Eligible Indicator
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.size = 1
+
+-- Display: Security Eligible Indicator
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.display = function(range, value, packet, parent)
+  local flags = {}
+
+  -- Is Books Merged flag set?
+  if bit.band(value, 0x20) ~= 0 then
+    flags[#flags + 1] = "Books Merged"
+  end
+  -- Is Minimum Fill flag set?
+  if bit.band(value, 0x40) ~= 0 then
+    flags[#flags + 1] = "Minimum Fill"
+  end
+  -- Is Aon flag set?
+  if bit.band(value, 0x80) ~= 0 then
+    flags[#flags + 1] = "Aon"
+  end
+
+  return table.concat(flags, "|")
+end
+
+-- Dissect Bit Fields: Security Eligible Indicator
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.bits = function(range, value, packet, parent)
+
+  -- Reserved 15: 5 Bit
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.reserved_15, range, value)
+
+  -- Books Merged: 1 Bit
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.books_merged, range, value)
+
+  -- Minimum Fill: 1 Bit
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.minimum_fill, range, value)
+
+  -- Aon: 1 Bit
+  parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.aon, range, value)
+end
+
+-- Dissect: Security Eligible Indicator
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.dissect = function(buffer, offset, packet, parent)
+  local size = nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.size
+  local range = buffer(offset, size)
+  local value = range:le_uint()
+  local display = nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.display(range, value, packet, parent)
+  local element = parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_eligible_indicator, range, display)
+
+  if show.structs then
+    nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.bits(range, value, packet, element)
+  end
+
+  return offset + size, value
+end
+
+-- Security Eligible Indicators
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators = {}
+
+-- Size: Security Eligible Indicators
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.size =
+  nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.reserved_1.size
+
+-- Display: Security Eligible Indicators
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Security Eligible Indicators
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Security Eligible Indicator: Struct of 4 fields
+  index, security_eligible_indicator = nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicator.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecm_broadcast_nnfbcast_v6_8.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecm_broadcast_nnfbcast_v6_8.reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Security Eligible Indicators
+nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.security_eligible_indicators, buffer(offset, 0))
+    local index = nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- System Information Broadcast Message
+nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message = {}
+
+-- Size: System Information Broadcast Message
+nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message.size =
+  nse_nsecm_broadcast_nnfbcast_v6_8.normal.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.oddlot.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.spot.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.auction.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_2.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.market_index.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.default_settlement_period.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.second_default_settlement_period.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.third_default_settlement_period.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.competitor_period.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.solicitor_period.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.warning_percent.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.volume_freeze_percent.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.reserved_2.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.terminal_idle_time.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.board_lot_quantity.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.tick_size.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.maximum_gtc_days.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.disclosed_quantity_percent_allowed.size + 
+  nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6.size
+
+-- Display: System Information Broadcast Message
+nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: System Information Broadcast Message
+nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Normal: SHORT
+  index, normal = nse_nsecm_broadcast_nnfbcast_v6_8.normal.dissect(buffer, index, packet, parent)
+
+  -- Oddlot: SHORT
+  index, oddlot = nse_nsecm_broadcast_nnfbcast_v6_8.oddlot.dissect(buffer, index, packet, parent)
+
+  -- Spot: SHORT
+  index, spot = nse_nsecm_broadcast_nnfbcast_v6_8.spot.dissect(buffer, index, packet, parent)
+
+  -- Auction: SHORT
+  index, auction = nse_nsecm_broadcast_nnfbcast_v6_8.auction.dissect(buffer, index, packet, parent)
+
+  -- Call Auction 1: SHORT
+  index, call_auction_1 = nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_1.dissect(buffer, index, packet, parent)
+
+  -- Call Auction 2: SHORT
+  index, call_auction_2 = nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_2.dissect(buffer, index, packet, parent)
+
+  -- Market Index: LONG
+  index, market_index = nse_nsecm_broadcast_nnfbcast_v6_8.market_index.dissect(buffer, index, packet, parent)
+
+  -- Default Settlement Period: SHORT
+  index, default_settlement_period = nse_nsecm_broadcast_nnfbcast_v6_8.default_settlement_period.dissect(buffer, index, packet, parent)
+
+  -- Second Default Settlement Period: SHORT
+  index, second_default_settlement_period = nse_nsecm_broadcast_nnfbcast_v6_8.second_default_settlement_period.dissect(buffer, index, packet, parent)
+
+  -- Third Default Settlement Period: SHORT
+  index, third_default_settlement_period = nse_nsecm_broadcast_nnfbcast_v6_8.third_default_settlement_period.dissect(buffer, index, packet, parent)
+
+  -- Competitor Period: SHORT
+  index, competitor_period = nse_nsecm_broadcast_nnfbcast_v6_8.competitor_period.dissect(buffer, index, packet, parent)
+
+  -- Solicitor Period: SHORT
+  index, solicitor_period = nse_nsecm_broadcast_nnfbcast_v6_8.solicitor_period.dissect(buffer, index, packet, parent)
+
+  -- Warning Percent: SHORT
+  index, warning_percent = nse_nsecm_broadcast_nnfbcast_v6_8.warning_percent.dissect(buffer, index, packet, parent)
+
+  -- Volume Freeze Percent: SHORT
+  index, volume_freeze_percent = nse_nsecm_broadcast_nnfbcast_v6_8.volume_freeze_percent.dissect(buffer, index, packet, parent)
+
+  -- Reserved 2: SHORT
+  if show.padding then
+    index, reserved_2 = nse_nsecm_broadcast_nnfbcast_v6_8.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecm_broadcast_nnfbcast_v6_8.reserved_2.size
+  end
+
+  -- Terminal Idle Time: SHORT
+  index, terminal_idle_time = nse_nsecm_broadcast_nnfbcast_v6_8.terminal_idle_time.dissect(buffer, index, packet, parent)
+
+  -- Board Lot Quantity: LONG
+  index, board_lot_quantity = nse_nsecm_broadcast_nnfbcast_v6_8.board_lot_quantity.dissect(buffer, index, packet, parent)
+
+  -- Tick Size: LONG
+  index, tick_size = nse_nsecm_broadcast_nnfbcast_v6_8.tick_size.dissect(buffer, index, packet, parent)
+
+  -- Maximum Gtc Days: SHORT
+  index, maximum_gtc_days = nse_nsecm_broadcast_nnfbcast_v6_8.maximum_gtc_days.dissect(buffer, index, packet, parent)
+
+  -- Security Eligible Indicators: Struct of 2 fields
+  index, security_eligible_indicators = nse_nsecm_broadcast_nnfbcast_v6_8.security_eligible_indicators.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Quantity Percent Allowed: SHORT
+  index, disclosed_quantity_percent_allowed = nse_nsecm_broadcast_nnfbcast_v6_8.disclosed_quantity_percent_allowed.dissect(buffer, index, packet, parent)
+
+  -- Reserved 6: CHAR
+  if show.padding then
+    index, reserved_6 = nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecm_broadcast_nnfbcast_v6_8.reserved_6.size
+  end
+
+  return index
+end
+
+-- Dissect: System Information Broadcast Message
+nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_broadcast_nnfbcast_v6_8.fields.system_information_broadcast_message, buffer(offset, 0))
+    local index = nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message.fields(buffer, offset, packet, parent)
+  end
+end
 
 -- Sec Info
 nse_nsecm_broadcast_nnfbcast_v6_8.sec_info = {}
@@ -9237,6 +9912,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.message_payload.dispatch = {
   [18708] = nse_nsecm_broadcast_nnfbcast_v6_8.buy_back_message.dissect,
   [7210] = nse_nsecm_broadcast_nnfbcast_v6_8.call_auction_order_cancel_update_message.dissect,
   [7338] = nse_nsecm_broadcast_nnfbcast_v6_8.cas_reference_price_message.dissect,
+  [7206] = nse_nsecm_broadcast_nnfbcast_v6_8.system_information_broadcast_message.dissect,
 }
 
 -- Dissect: Message Payload
@@ -9399,7 +10075,7 @@ nse_nsecm_broadcast_nnfbcast_v6_8.broadcast_data.fields = function(buffer, offse
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 30, 2):int()
 
-  -- Message Payload: Runtime Type with 38 branches
+  -- Message Payload: Runtime Type with 39 branches
   index = nse_nsecm_broadcast_nnfbcast_v6_8.message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
@@ -9792,6 +10468,11 @@ nse_nsecm_broadcast_nnfbcast_v6_8.packet.fingerprint = function(buffer)
 
   -- Cas Reference Price Message
   if transaction_code == 7338 then
+    return true
+  end
+
+  -- System Information Broadcast Message
+  if transaction_code == 7206 then
     return true
   end
 

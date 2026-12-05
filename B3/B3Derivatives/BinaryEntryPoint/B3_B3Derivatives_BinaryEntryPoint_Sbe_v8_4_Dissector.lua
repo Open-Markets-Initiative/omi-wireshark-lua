@@ -322,7 +322,9 @@ omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.fields.sides_group_index = ProtoF
 -- B3 B3Derivatives BinaryEntryPoint Sbe 8.4 Expert Info
 b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts = {}
 b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.undecoded = ProtoExpert.new("b3.b3derivatives.binaryentrypoint.sbe.v8.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts = { b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.undecoded }
+b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.trailing_bytes = ProtoExpert.new("b3.b3derivatives.binaryentrypoint.sbe.v8.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.message_length_too_small = ProtoExpert.new("b3.b3derivatives.binaryentrypoint.sbe.v8.4.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts = { b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.undecoded, b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.trailing_bytes, b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- B3 B3Derivatives BinaryEntryPoint Sbe 8.4 Formatting
@@ -13832,6 +13834,8 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.simple_open_frame.dissect = function(
     local decoded, failure = pcall(b3_b3derivatives_binaryentrypoint_sbe_v8_4.simple_open_frame.fields, bounded, offset, packet, parent, size_of_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.undecoded, "Simple Open Frame does not decode within its "..size_of_simple_open_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.trailing_bytes, "Simple Open Frame reads "..(failure - offset).." of its "..size_of_simple_open_frame.." bytes")
     end
     parent:set_len(size_of_simple_open_frame)
     local display = b3_b3derivatives_binaryentrypoint_sbe_v8_4.simple_open_frame.display(buffer, packet, parent)
@@ -13843,6 +13847,8 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.simple_open_frame.dissect = function(
     local decoded, failure = pcall(b3_b3derivatives_binaryentrypoint_sbe_v8_4.simple_open_frame.fields, bounded, offset, packet, parent, size_of_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.undecoded, "Simple Open Frame does not decode within its "..size_of_simple_open_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.trailing_bytes, "Simple Open Frame reads "..(failure - offset).." of its "..size_of_simple_open_frame.." bytes")
     end
 
     return index
@@ -13890,6 +13896,12 @@ b3_b3derivatives_binaryentrypoint_sbe_v8_4.packet.dissect = function(buffer, pac
 
     -- Are minimum number of bytes are available?
     local available, size_of_simple_open_frame = simple_open_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_simple_open_frame < 4 then
+      parent:add_proto_expert_info(b3_b3derivatives_binaryentrypoint_sbe_v8_4.experts.message_length_too_small, "Simple Open Frame of "..size_of_simple_open_frame.." bytes ends inside its Simple Open Framing Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

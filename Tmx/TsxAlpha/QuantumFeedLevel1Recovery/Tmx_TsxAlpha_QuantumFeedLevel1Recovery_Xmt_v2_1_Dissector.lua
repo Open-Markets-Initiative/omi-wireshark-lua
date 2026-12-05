@@ -129,7 +129,9 @@ omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.fields.sequence_jump_record_
 tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts = {}
 tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.not_a_number = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel1recovery.xmt.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel1recovery.xmt.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts = { tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.not_a_number, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded }
+tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel1recovery.xmt.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.message_length_too_small = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel1recovery.xmt.v2.1.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts = { tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.not_a_number, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Tmx TsxAlpha QuantumFeedLevel1Recovery Xmt 2.1 Formatting
@@ -2730,6 +2732,8 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body_message.dissect = function(
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
     parent:set_len(size_of_body_message)
     local display = tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body_message.display(buffer, packet, parent)
@@ -2741,6 +2745,8 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body_message.dissect = function(
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
 
     return index
@@ -2793,6 +2799,8 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body.dissect = function(buffer, 
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
     parent:set_len(size_of_body)
     local display = tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body.display(buffer, packet, parent)
@@ -2804,6 +2812,8 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body.dissect = function(buffer, 
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
 
     return index
@@ -3205,6 +3215,8 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.server_frame.dissect = function(
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.server_frame.display(buffer, packet, parent)
@@ -3216,6 +3228,8 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.server_frame.dissect = function(
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -3263,6 +3277,12 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.server_packet.dissect = function
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_frame = server_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_frame < 11 then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.message_length_too_small, "Server Frame of "..size_of_server_frame.." bytes ends inside its Frame Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -3596,6 +3616,8 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.client_frame.dissect = function(
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.client_frame.display(buffer, packet, parent)
@@ -3607,6 +3629,8 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.client_frame.dissect = function(
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index
@@ -3654,6 +3678,12 @@ tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.client_packet.dissect = function
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_frame = client_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_frame < 11 then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.experts.message_length_too_small, "Client Frame of "..size_of_client_frame.." bytes ends inside its Frame Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -3769,14 +3799,16 @@ function omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.dissector(buffer, p
   -- Set protocol name
   packet.cols.protocol = omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1, buffer(), omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.description, "("..buffer:len().." Bytes)")
   local role = tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1, buffer(), omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.description, "("..buffer:len().." Bytes)")
     return tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1, buffer(), omi_tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.description, "("..buffer:len().." Bytes)")
   return tmx_tsxalpha_quantumfeedlevel1recovery_xmt_v2_1.server_packet.dissect(buffer, packet, protocol)
 end
 

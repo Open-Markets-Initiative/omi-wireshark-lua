@@ -87,7 +87,8 @@ omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_pending = ProtoFiel
 -- Currenex CurrenexForex OrderService Cbp 26 Expert Info
 currenex_currenexforex_orderservice_cbp_v26.experts = {}
 currenex_currenexforex_orderservice_cbp_v26.experts.undecoded = ProtoExpert.new("currenex.currenexforex.orderservice.cbp.v26.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_currenex_currenexforex_orderservice_cbp_v26.experts = { currenex_currenexforex_orderservice_cbp_v26.experts.undecoded }
+currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes = ProtoExpert.new("currenex.currenexforex.orderservice.cbp.v26.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_currenex_currenexforex_orderservice_cbp_v26.experts = { currenex_currenexforex_orderservice_cbp_v26.experts.undecoded, currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -2485,6 +2486,8 @@ currenex_currenexforex_orderservice_cbp_v26.frame.dissect = function(buffer, off
     local decoded, failure = pcall(currenex_currenexforex_orderservice_cbp_v26.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, currenex_currenexforex_orderservice_cbp_v26.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = currenex_currenexforex_orderservice_cbp_v26.frame.display(buffer, packet, parent)
@@ -2496,6 +2499,8 @@ currenex_currenexforex_orderservice_cbp_v26.frame.dissect = function(buffer, off
     local decoded, failure = pcall(currenex_currenexforex_orderservice_cbp_v26.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, currenex_currenexforex_orderservice_cbp_v26.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

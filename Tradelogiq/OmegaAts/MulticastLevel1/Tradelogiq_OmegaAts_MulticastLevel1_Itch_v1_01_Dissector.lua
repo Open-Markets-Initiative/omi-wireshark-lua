@@ -99,6 +99,13 @@ local timestamp_format_enum = {
 -- 0=Raw, 1=Time of Day, 2=DateTime Local, 3=DateTime Utc, 4=DateTime Zone
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp_format = 3
 
+-- assumed connection role
+local role_enum = {
+  { 1, "Resolve from the conversation", 0 },
+  { 2, "Initiator", 1 },
+  { 3, "Acceptor", 2 }
+}
+
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -116,6 +123,9 @@ show.indexes = true
 show.sequences = true
 
 -- Register Tradelogiq OmegaAts MulticastLevel1 Itch 1.01 Show Options
+omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.acceptor_port = Pref.uint("Acceptor Port", 0, "Port the acceptor listens on; 0 resolves each frame's role from its conversation")
+omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.assume_role = Pref.enum("Assume Role", 0, "Connection role assumed for every frame, for captures that start mid conversation", role_enum, false)
+omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.swap_sides = Pref.bool("Swap Sides", false, "The first frame seen of each conversation was the acceptor's, not the initiator's; for captures that start mid conversation")
 omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.show_application_messages = Pref.bool("Show Application Messages", show.application_messages, "Parse and add Application Messages to protocol tree")
 omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.show_structs = Pref.bool("Show Structs", show.structs, "Parse and add Structs to protocol tree")
 omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.show_headers = Pref.bool("Show Headers", show.headers, "Parse and add Headers to protocol tree")
@@ -2133,10 +2143,124 @@ end
 function omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.init()
 end
 
+-- Connection roles for Tradelogiq OmegaAts MulticastLevel1 Itch 1.01: Client is the initiator, Server is the acceptor
+-- Initiator endpoint of each conversation, recorded from its first frame
+local initiators = {}
+
+-- Conversations whose first frame proved to be the acceptor's: the heuristic swaps the sides
+local swapped = {}
+
+-- Destination address extractors, read as bytes so name resolution cannot hide a multicast group
+local ip_destination = Field.new("ip.dst")
+local ipv6_destination = Field.new("ipv6.dst")
+
+-- Was the frame sent to a multicast group (IPv4 224 to 239, IPv6 ff)?
+local function multicast()
+  local ip = { ip_destination() }
+
+  if #ip > 0 then
+    local first = ip[#ip].range:range(0, 1):uint()
+    return first >= 224 and first <= 239
+  end
+
+  local ipv6 = { ipv6_destination() }
+
+  if #ipv6 > 0 then
+    return ipv6[#ipv6].range:range(0, 1):uint() == 0xff
+  end
+
+  return false
+end
+
+
+-- Endpoint key of an address and port
+local function endpoint(address, port)
+  return tostring(address)..":"..tostring(port)
+end
+
+
+-- Conversation key, the same in both directions
+local function conversation(packet)
+  local source = endpoint(packet.src, packet.src_port)
+  local destination = endpoint(packet.dst, packet.dst_port)
+
+  if source < destination then
+    return source.." "..destination
+  end
+
+  return destination.." "..source
+end
+
+
+-- Connection role of the frame's sender
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.role = function(packet, buffer)
+  if omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.assume_role == 1 then
+    return "initiator"
+  end
+
+  if omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.assume_role == 2 then
+    return "acceptor"
+  end
+
+  -- Only the acceptor sends to a multicast group, whatever its port
+  if multicast() then
+    return "acceptor"
+  end
+
+  local acceptor_port = omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.acceptor_port
+
+  if acceptor_port ~= 0 and packet.dst_port == acceptor_port then
+    return "initiator"
+  end
+
+  if acceptor_port ~= 0 and packet.src_port == acceptor_port then
+    return "acceptor"
+  end
+
+  local key = conversation(packet)
+  local sender = endpoint(packet.src, packet.src_port)
+
+  if initiators[key] == nil then
+    initiators[key] = sender
+  end
+
+  local sender_initiated = initiators[key] == sender
+
+  if omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.prefs.swap_sides then
+    sender_initiated = not sender_initiated
+  end
+
+  if swapped[key] then
+    sender_initiated = not sender_initiated
+  end
+
+  if sender_initiated then
+    return "initiator"
+  end
+
+  return "acceptor"
+end
+
+
+-- Swap the resolved sides of the frame's conversation
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.swap = function(packet)
+  local key = conversation(packet)
+  swapped[key] = not swapped[key]
+end
+
+
 -- Dissector for Tradelogiq OmegaAts MulticastLevel1 Itch 1.01
 function omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.name
+
+  local role = tradelogiq_omegaats_multicastlevel1_itch_v1_01.role(packet, buffer)
+
+  if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01, buffer(), omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.description, "("..buffer:len().." Bytes)")
+    return tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_packet.dissect(buffer, packet, protocol)
+  end
 
   -- Dissect protocol
   local protocol = parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01, buffer(), omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.description, "("..buffer:len().." Bytes)")
@@ -2145,13 +2269,85 @@ end
 
 
 -----------------------------------------------------------------------
+-- Protocol Fingerprints
+-----------------------------------------------------------------------
+
+-- Fingerprint of Packet: would its message dispatch accept this frame?
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.packet.fingerprint = function(buffer)
+  if buffer:len() < 20 then
+    return false
+  end
+
+  local message_count = buffer(18, 2):uint()
+
+  -- Heartbeat
+  if message_count == 0 then
+    return true
+  end
+
+  -- Message: carries the application messages, which tell this protocol from others sharing the session framing
+  if buffer:len() < 23 then
+    return false
+  end
+
+  local message_type = buffer(22, 1):string()
+
+  -- Quote Message
+  if message_type == "W" then
+    return true
+  end
+
+  -- Trade Report Message
+  if message_type == "T" then
+    return true
+  end
+
+  -- Trade Bust Message
+  if message_type == "N" then
+    return true
+  end
+
+  -- Trade Correction Message
+  if message_type == "M" then
+    return true
+  end
+
+  -- System Event Message
+  if message_type == "S" then
+    return true
+  end
+
+  -- Stock Directory Message
+  if message_type == "R" then
+    return true
+  end
+
+  -- Extended Stock Directory Message
+  if message_type == "r" then
+    return true
+  end
+
+  -- Stock Status Message
+  if message_type == "H" then
+    return true
+  end
+
+
+  return false
+end
+
+
+-----------------------------------------------------------------------
 -- Protocol Heuristics
 -----------------------------------------------------------------------
 
 -- Dissector Heuristic for Tradelogiq OmegaAts MulticastLevel1 Itch 1.01 (Udp)
-local function omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01_udp_heuristic(buffer, packet, parent)
+local function omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01_udp_acceptor_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not tradelogiq_omegaats_multicastlevel1_itch_v1_01.packet.requiredsize(buffer) then return false end
+
+  -- Verify the frame matches this udp packet message dispatch
+  if not tradelogiq_omegaats_multicastlevel1_itch_v1_01.packet.fingerprint(buffer) then return false end
 
   -- Protocol is valid, set conversation and dissect this packet
   packet.conversation = omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01
@@ -2170,6 +2366,34 @@ local function omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01_udp_initiator_
   omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.dissector(buffer, packet, parent)
 
   return true
+end
+
+-- Dissector Heuristic for Tradelogiq OmegaAts MulticastLevel1 Itch 1.01 (Udp): apply the heuristic of the sender's connection role
+local function omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01_udp_heuristic(buffer, packet, parent)
+  local role = tradelogiq_omegaats_multicastlevel1_itch_v1_01.role(packet)
+  local initiator = omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01_udp_initiator_heuristic
+  local acceptor = omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01_udp_acceptor_heuristic
+
+  local first, second = initiator, acceptor
+
+  if role == "acceptor" then
+    first, second = acceptor, initiator
+  end
+
+  if first(buffer, packet, parent) then
+    return true
+  end
+
+  -- The other side may have sent this conversation's first frame: swap, and swap back if it cannot claim either
+  tradelogiq_omegaats_multicastlevel1_itch_v1_01.swap(packet)
+
+  if second(buffer, packet, parent) then
+    return true
+  end
+
+  tradelogiq_omegaats_multicastlevel1_itch_v1_01.swap(packet)
+
+  return false
 end
 
 -- Register Heuristics for Tradelogiq OmegaAts MulticastLevel1 Itch 1.01

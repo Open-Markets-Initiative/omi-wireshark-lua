@@ -149,6 +149,11 @@ omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.fields.server_heartbeat = Pro
 omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.fields.risk_group_id_index = ProtoField.new("Risk Group Id Index", "cboe.cxaequities.binaryorderentry.boe3.v1.0.20.riskgroupidindex", ftypes.UINT16)
 omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.fields.unit_sequence_index = ProtoField.new("Unit Sequence Index", "cboe.cxaequities.binaryorderentry.boe3.v1.0.20.unitsequenceindex", ftypes.UINT16)
 
+-- Cboe CxaEquities BinaryOrderEntry Boe3 1.0.20 Expert Info
+cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts = {}
+cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small = ProtoExpert.new("cboe.cxaequities.binaryorderentry.boe3.v1.0.20.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts = { cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small }
+
 -----------------------------------------------------------------------
 -- Cboe CxaEquities BinaryOrderEntry Boe3 1.0.20 Formatting
 -----------------------------------------------------------------------
@@ -6286,9 +6291,43 @@ function omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.dissector(buffer, pa
   packet.cols.protocol = omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.name
 
   local role = cboe_cxaequities_binaryorderentry_boe3_v1_0_20.role(packet, buffer)
-  local dissect = cboe_cxaequities_binaryorderentry_boe3_v1_0_20.exchange_packet.dissect
+
   if role == "initiator" then
-    dissect = cboe_cxaequities_binaryorderentry_boe3_v1_0_20.firm_packet.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < cboe_cxaequities_binaryorderentry_boe3_v1_0_20.firm_message_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index + 2, 2):le_uint() + 2
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 12 then
+        parent:add_proto_expert_info(cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small, "Firm Packet of "..size.." bytes ends inside its Firm Message Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20, buffer(index, size), omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.description, "("..size.." Bytes)")
+      cboe_cxaequities_binaryorderentry_boe3_v1_0_20.firm_packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -6299,13 +6338,19 @@ function omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.dissector(buffer, pa
     local remaining = length - index
 
     -- The message length lives in the header: wait for the header before reading it
-    if remaining < cboe_cxaequities_binaryorderentry_boe3_v1_0_20.firm_message_header.size then
+    if remaining < cboe_cxaequities_binaryorderentry_boe3_v1_0_20.exchange_message_header.size then
       packet.desegment_offset = index
       packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
       return length
     end
 
     local size = buffer(index + 2, 2):le_uint() + 2
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 12 then
+      parent:add_proto_expert_info(cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small, "Exchange Packet of "..size.." bytes ends inside its Exchange Message Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -6314,7 +6359,7 @@ function omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.dissector(buffer, pa
     end
 
     local protocol = parent:add(omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20, buffer(index, size), omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    cboe_cxaequities_binaryorderentry_boe3_v1_0_20.exchange_packet.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

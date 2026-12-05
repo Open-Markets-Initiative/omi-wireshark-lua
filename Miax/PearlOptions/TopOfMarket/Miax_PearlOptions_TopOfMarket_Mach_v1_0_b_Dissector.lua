@@ -106,7 +106,9 @@ omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.timestamp = ProtoField.new(
 -- Miax PearlOptions TopOfMarket Mach 1.0.b Expert Info
 miax_pearloptions_topofmarket_mach_v1_0_b.experts = {}
 miax_pearloptions_topofmarket_mach_v1_0_b.experts.undecoded = ProtoExpert.new("miax.pearloptions.topofmarket.mach.v1.0.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts = { miax_pearloptions_topofmarket_mach_v1_0_b.experts.undecoded }
+miax_pearloptions_topofmarket_mach_v1_0_b.experts.trailing_bytes = ProtoExpert.new("miax.pearloptions.topofmarket.mach.v1.0.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+miax_pearloptions_topofmarket_mach_v1_0_b.experts.packet_length_too_small = ProtoExpert.new("miax.pearloptions.topofmarket.mach.v1.0.b.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts = { miax_pearloptions_topofmarket_mach_v1_0_b.experts.undecoded, miax_pearloptions_topofmarket_mach_v1_0_b.experts.trailing_bytes, miax_pearloptions_topofmarket_mach_v1_0_b.experts.packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Miax PearlOptions TopOfMarket Mach 1.0.b Formatting
@@ -2869,6 +2871,8 @@ miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.dissect = function(buffer
     local decoded, failure = pcall(miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, miax_pearloptions_topofmarket_mach_v1_0_b.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_pearloptions_topofmarket_mach_v1_0_b.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
     parent:set_len(size_of_mach_message)
     local display = miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.display(buffer, packet, parent)
@@ -2880,6 +2884,8 @@ miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.dissect = function(buffer
     local decoded, failure = pcall(miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, miax_pearloptions_topofmarket_mach_v1_0_b.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_pearloptions_topofmarket_mach_v1_0_b.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
 
     return index
@@ -2913,6 +2919,7 @@ miax_pearloptions_topofmarket_mach_v1_0_b.packet.dissect = function(buffer, pack
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 8 + 2 > end_of_payload then
@@ -2923,8 +2930,19 @@ miax_pearloptions_topofmarket_mach_v1_0_b.packet.dissect = function(buffer, pack
     -- Dependency element: Packet Length
     local packet_length = buffer(index + 8, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if packet_length < 12 then
+      parent:add_proto_expert_info(miax_pearloptions_topofmarket_mach_v1_0_b.experts.packet_length_too_small, "Mach Message of "..packet_length.." bytes ends inside its Mach Packet Header")
+      break
+    end
+
     -- Runtime Size Of: Mach Message
     index, mach_message = miax_pearloptions_topofmarket_mach_v1_0_b.mach_message.dissect(buffer, index, packet, parent, packet_length)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

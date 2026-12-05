@@ -119,7 +119,8 @@ omi_cnsx_cse_multicast_mmd_v2_8.fields.timestamp = ProtoField.new("Timestamp", "
 cnsx_cse_multicast_mmd_v2_8.experts = {}
 cnsx_cse_multicast_mmd_v2_8.experts.not_a_number = ProtoExpert.new("cnsx.cse.multicast.mmd.v2.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 cnsx_cse_multicast_mmd_v2_8.experts.undecoded = ProtoExpert.new("cnsx.cse.multicast.mmd.v2.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cnsx_cse_multicast_mmd_v2_8.experts = { cnsx_cse_multicast_mmd_v2_8.experts.not_a_number, cnsx_cse_multicast_mmd_v2_8.experts.undecoded }
+cnsx_cse_multicast_mmd_v2_8.experts.trailing_bytes = ProtoExpert.new("cnsx.cse.multicast.mmd.v2.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cnsx_cse_multicast_mmd_v2_8.experts = { cnsx_cse_multicast_mmd_v2_8.experts.not_a_number, cnsx_cse_multicast_mmd_v2_8.experts.undecoded, cnsx_cse_multicast_mmd_v2_8.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Cnsx Cse Multicast Mmd 2.8 Formatting
@@ -3433,6 +3434,8 @@ cnsx_cse_multicast_mmd_v2_8.message.dissect = function(buffer, offset, packet, p
     local decoded, failure = pcall(cnsx_cse_multicast_mmd_v2_8.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, cnsx_cse_multicast_mmd_v2_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cnsx_cse_multicast_mmd_v2_8.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = cnsx_cse_multicast_mmd_v2_8.message.display(buffer, packet, parent)
@@ -3444,6 +3447,8 @@ cnsx_cse_multicast_mmd_v2_8.message.dissect = function(buffer, offset, packet, p
     local decoded, failure = pcall(cnsx_cse_multicast_mmd_v2_8.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, cnsx_cse_multicast_mmd_v2_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cnsx_cse_multicast_mmd_v2_8.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

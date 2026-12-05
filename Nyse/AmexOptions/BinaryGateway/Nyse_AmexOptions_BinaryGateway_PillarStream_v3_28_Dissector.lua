@@ -282,6 +282,11 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_group_index = P
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_group_index = ProtoField.new("Quote Ack Group Index", "nyse.amexoptions.binarygateway.pillarstream.v3.28.quoteackgroupindex", ftypes.UINT16)
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_with_id_group_index = ProtoField.new("Quote Ack With Id Group Index", "nyse.amexoptions.binarygateway.pillarstream.v3.28.quoteackwithidgroupindex", ftypes.UINT16)
 
+-- Nyse AmexOptions BinaryGateway PillarStream 3.28 Expert Info
+nyse_amexoptions_binarygateway_pillarstream_v3_28.experts = {}
+nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small = ProtoExpert.new("nyse.amexoptions.binarygateway.pillarstream.v3.28.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.experts = { nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small }
+
 -----------------------------------------------------------------------
 -- Nyse AmexOptions BinaryGateway PillarStream 3.28 Formatting
 -----------------------------------------------------------------------
@@ -7601,7 +7606,13 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.minimum_price_variant_level_re
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, mpv_level_definition = nyse_amexoptions_binarygateway_pillarstream_v3_28.mpv_level_definition.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -8545,7 +8556,13 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_complex_series_request_mes
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, complex_series_leg_group = nyse_amexoptions_binarygateway_pillarstream_v3_28.complex_series_leg_group.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -9359,7 +9376,13 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_259_messag
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, quote_request_group = nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_request_group.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -9437,7 +9460,13 @@ nyse_amexoptions_binarygateway_pillarstream_v3_28.new_bulk_quote_type_243_messag
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, quote_request_group = nyse_amexoptions_binarygateway_pillarstream_v3_28.quote_request_group.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -10238,9 +10267,43 @@ function omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.dissector(buffer,
   packet.cols.protocol = omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.name
 
   local role = nyse_amexoptions_binarygateway_pillarstream_v3_28.role(packet, buffer)
-  local dissect = nyse_amexoptions_binarygateway_pillarstream_v3_28.server_pillar_message.dissect
+
   if role == "initiator" then
-    dissect = nyse_amexoptions_binarygateway_pillarstream_v3_28.client_pillar_message.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < nyse_amexoptions_binarygateway_pillarstream_v3_28.msg_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index + 2, 2):le_uint()
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 4 then
+        parent:add_proto_expert_info(nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small, "Client Pillar Message of "..size.." bytes ends inside its Msg Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28, buffer(index, size), omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.description, "("..size.." Bytes)")
+      nyse_amexoptions_binarygateway_pillarstream_v3_28.client_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -10258,6 +10321,12 @@ function omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.dissector(buffer,
     end
 
     local size = buffer(index + 2, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 4 then
+      parent:add_proto_expert_info(nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small, "Server Pillar Message of "..size.." bytes ends inside its Msg Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -10266,7 +10335,7 @@ function omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.dissector(buffer,
     end
 
     local protocol = parent:add(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28, buffer(index, size), omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    nyse_amexoptions_binarygateway_pillarstream_v3_28.server_pillar_message.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

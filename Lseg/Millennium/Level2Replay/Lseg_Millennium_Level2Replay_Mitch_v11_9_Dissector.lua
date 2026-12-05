@@ -130,7 +130,11 @@ omi_lseg_millennium_level2replay_mitch_v11_9.fields.timestamp = ProtoField.new("
 -- Lseg Millennium Level2Replay Mitch 11.9 Expert Info
 lseg_millennium_level2replay_mitch_v11_9.experts = {}
 lseg_millennium_level2replay_mitch_v11_9.experts.undecoded = ProtoExpert.new("lseg.millennium.level2replay.mitch.v11.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_level2replay_mitch_v11_9.experts = { lseg_millennium_level2replay_mitch_v11_9.experts.undecoded }
+lseg_millennium_level2replay_mitch_v11_9.experts.trailing_bytes = ProtoExpert.new("lseg.millennium.level2replay.mitch.v11.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+lseg_millennium_level2replay_mitch_v11_9.experts.length_too_small = ProtoExpert.new("lseg.millennium.level2replay.mitch.v11.9.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+lseg_millennium_level2replay_mitch_v11_9.experts.message_length_too_small = ProtoExpert.new("lseg.millennium.level2replay.mitch.v11.9.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+lseg_millennium_level2replay_mitch_v11_9.experts.uncounted = ProtoExpert.new("lseg.millennium.level2replay.mitch.v11.9.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_millennium_level2replay_mitch_v11_9.experts = { lseg_millennium_level2replay_mitch_v11_9.experts.undecoded, lseg_millennium_level2replay_mitch_v11_9.experts.trailing_bytes, lseg_millennium_level2replay_mitch_v11_9.experts.length_too_small, lseg_millennium_level2replay_mitch_v11_9.experts.message_length_too_small, lseg_millennium_level2replay_mitch_v11_9.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- Lseg Millennium Level2Replay Mitch 11.9 Formatting
@@ -3779,6 +3783,8 @@ lseg_millennium_level2replay_mitch_v11_9.message.dissect = function(buffer, offs
     local decoded, failure = pcall(lseg_millennium_level2replay_mitch_v11_9.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, lseg_millennium_level2replay_mitch_v11_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_millennium_level2replay_mitch_v11_9.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_millennium_level2replay_mitch_v11_9.message.display(buffer, packet, parent)
@@ -3790,6 +3796,8 @@ lseg_millennium_level2replay_mitch_v11_9.message.dissect = function(buffer, offs
     local decoded, failure = pcall(lseg_millennium_level2replay_mitch_v11_9.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, lseg_millennium_level2replay_mitch_v11_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_millennium_level2replay_mitch_v11_9.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3868,8 +3876,9 @@ lseg_millennium_level2replay_mitch_v11_9.tcp_unit.fields = function(buffer, offs
 
   -- Message: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < message_count do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -3880,8 +3889,24 @@ lseg_millennium_level2replay_mitch_v11_9.tcp_unit.fields = function(buffer, offs
     -- Dependency element: Message Length
     local message_length = buffer(index, 1):uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_length < 2 then
+      parent:add_proto_expert_info(lseg_millennium_level2replay_mitch_v11_9.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = lseg_millennium_level2replay_mitch_v11_9.message.dissect(buffer, index, packet, parent, message_length, message_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= message_count and index < end_of_payload then
+    parent:add_proto_expert_info(lseg_millennium_level2replay_mitch_v11_9.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index
@@ -3900,6 +3925,8 @@ lseg_millennium_level2replay_mitch_v11_9.tcp_unit.dissect = function(buffer, off
     local decoded, failure = pcall(lseg_millennium_level2replay_mitch_v11_9.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, lseg_millennium_level2replay_mitch_v11_9.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_millennium_level2replay_mitch_v11_9.experts.trailing_bytes, "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
     parent:set_len(size_of_tcp_unit)
     local display = lseg_millennium_level2replay_mitch_v11_9.tcp_unit.display(buffer, packet, parent)
@@ -3911,6 +3938,8 @@ lseg_millennium_level2replay_mitch_v11_9.tcp_unit.dissect = function(buffer, off
     local decoded, failure = pcall(lseg_millennium_level2replay_mitch_v11_9.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, lseg_millennium_level2replay_mitch_v11_9.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_millennium_level2replay_mitch_v11_9.experts.trailing_bytes, "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
 
     return index
@@ -3966,6 +3995,12 @@ lseg_millennium_level2replay_mitch_v11_9.packet.dissect = function(buffer, packe
 
     -- Are minimum number of bytes are available?
     local available, size_of_tcp_unit = tcp_unit_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_tcp_unit < 8 then
+      parent:add_proto_expert_info(lseg_millennium_level2replay_mitch_v11_9.experts.length_too_small, "Tcp Unit of "..size_of_tcp_unit.." bytes ends inside its Unit Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

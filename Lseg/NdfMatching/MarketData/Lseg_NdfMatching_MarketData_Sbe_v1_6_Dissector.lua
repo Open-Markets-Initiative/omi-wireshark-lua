@@ -199,7 +199,9 @@ omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_
 -- Lseg NdfMatching MarketData Sbe 1.6 Expert Info
 lseg_ndfmatching_marketdata_sbe_v1_6.experts = {}
 lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts = { lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded }
+lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts = { lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Lseg NdfMatching MarketData Sbe 1.6 Formatting
@@ -7227,6 +7229,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(lseg_ndfmatching_marketdata_sbe_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.message.display(buffer, packet, parent)
@@ -7238,6 +7242,8 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(lseg_ndfmatching_marketdata_sbe_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -7263,6 +7269,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.packet.dissect = function(buffer, packet, p
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 4 > end_of_payload then
@@ -7273,8 +7280,19 @@ lseg_ndfmatching_marketdata_sbe_v1_6.packet.dissect = function(buffer, packet, p
     -- Dependency element: Message Length
     local message_length = buffer(index, 4):uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_length < 6 then
+      parent:add_proto_expert_info(lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Sof Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = lseg_ndfmatching_marketdata_sbe_v1_6.message.dissect(buffer, index, packet, parent, message_length)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

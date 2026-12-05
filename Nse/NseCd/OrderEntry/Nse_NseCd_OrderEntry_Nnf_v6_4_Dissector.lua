@@ -17,6 +17,7 @@ local nse_nsecd_orderentry_nnf_v6_4 = {}
 -- Nse NseCd OrderEntry Nnf 6.4 Fields
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.account_number = ProtoField.new("Account Number", "nse.nsecd.orderentry.nnf.v6.4.accountnumber", ftypes.STRING, nil, nil, nil, "If the order is entered on behalf of a trader, the Trader Account Number should be specified in this field")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.account_number_1 = ProtoField.new("Account Number 1", "nse.nsecd.orderentry.nnf.v6.4.accountnumber1", ftypes.STRING, nil, nil, nil, "If the order is entered on behalf of a trader, the Trader Account Number is specified in this field")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.action_code = ProtoField.new("Action Code", "nse.nsecd.orderentry.nnf.v6.4.actioncode", ftypes.STRING, nil, nil, nil, "This field contains the action code which indicates the action taken")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.activity_time_utc = ProtoField.new("Activity Time", "nse.nsecd.orderentry.nnf.v6.4.activitytime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "This field contains the time when the activity has taken place")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.activity_time = ProtoField.new("Activity Time", "nse.nsecd.orderentry.nnf.v6.4.activitytime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "This field contains the time when the activity has taken place")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.activity_type = ProtoField.new("Activity Type", "nse.nsecd.orderentry.nnf.v6.4.activitytype", ftypes.STRING, nil, nil, nil, "This field contains one of the following values to denote the activity type. • ‘B’ for Buy • ‘S’ for Sell")
@@ -36,6 +37,7 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.auction_market = ProtoField.new("Auctio
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.batch_2_start_time_utc = ProtoField.new("Batch 2 Start Time", "nse.nsecd.orderentry.nnf.v6.4.batch2starttime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "This field should be set to numerical zero")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.batch_2_start_time = ProtoField.new("Batch 2 Start Time", "nse.nsecd.orderentry.nnf.v6.4.batch2starttime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "This field should be set to numerical zero")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.board_lot_quantity = ProtoField.new("Board Lot Quantity", "nse.nsecd.orderentry.nnf.v6.4.boardlotquantity", ftypes.INT32, nil, nil, nil, "This field contains the board lot quantity")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.book = ProtoField.new("Book", "nse.nsecd.orderentry.nnf.v6.4.book", ftypes.INT16, nil, nil, nil, "Type of book for which MBA Inquiry is being done")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.book_type = ProtoField.new("Book Type", "nse.nsecd.orderentry.nnf.v6.4.booktype", ftypes.INT16, nil, nil, nil, "This field should contain the type of order")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.book_type_1 = ProtoField.new("Book Type 1", "nse.nsecd.orderentry.nnf.v6.4.booktype1", ftypes.INT16, nil, nil, nil, "This field should contain one of the following two book types. ‘1’ – Regular lot order ‘2’ – Special terms order")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.books_merged = ProtoField.new("Books Merged", "nse.nsecd.orderentry.nnf.v6.4.booksmerged", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x2000, "BooksMerged")
@@ -48,6 +50,8 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.branch_limits_2 = ProtoField.new("Branc
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.branch_sell_value_limit = ProtoField.new("Branch Sell Value Limit", "nse.nsecd.orderentry.nnf.v6.4.branchsellvaluelimit", ftypes.DOUBLE, nil, nil, nil, "This field should contain branch sell limit to be set (in lakhs) Valid values: 0 to 99999999999.99 This should be multiplied by (100000*10000000) before sending to the trading system")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.branch_used_buy_value_limit = ProtoField.new("Branch Used Buy Value Limit", "nse.nsecd.orderentry.nnf.v6.4.branchusedbuyvaluelimit", ftypes.DOUBLE, nil, nil, nil, "BranchUsedBuyValueLimit")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.branch_used_sell_value_limit = ProtoField.new("Branch Used Sell Value Limit", "nse.nsecd.orderentry.nnf.v6.4.branchusedsellvaluelimit", ftypes.DOUBLE, nil, nil, nil, "BranchUsedSellValueLimit")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.broad_cast_message = ProtoField.new("Broad Cast Message", "nse.nsecd.orderentry.nnf.v6.4.broadcastmessage", ftypes.STRING, nil, nil, nil, "Message")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.broad_cast_message_length = ProtoField.new("Broad Cast Message Length", "nse.nsecd.orderentry.nnf.v6.4.broadcastmessagelength", ftypes.INT16, nil, nil, nil, "Message Length")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.broker_id = ProtoField.new("Broker Id", "nse.nsecd.orderentry.nnf.v6.4.brokerid", ftypes.STRING, nil, nil, nil, "This field should contain the trading member ID")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.broker_id_1 = ProtoField.new("Broker Id 1", "nse.nsecd.orderentry.nnf.v6.4.brokerid1", ftypes.STRING, nil, nil, nil, "This field should contain the trading member ID")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.broker_name = ProtoField.new("Broker Name", "nse.nsecd.orderentry.nnf.v6.4.brokername", ftypes.STRING, nil, nil, nil, "This field should contain the broker’s name")
@@ -76,6 +80,7 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.counter_party_broker_id = ProtoField.ne
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.counter_trader_order_number = ProtoField.new("Counter Trader Order Number", "nse.nsecd.orderentry.nnf.v6.4.countertraderordernumber", ftypes.DOUBLE, nil, nil, nil, "CounterTraderOrderNumber")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.cryptographic_iv = ProtoField.new("Cryptographic Iv", "nse.nsecd.orderentry.nnf.v6.4.cryptographiciv", ftypes.STRING, nil, nil, nil, "Cryptographic IV (Initialization Vector) for both the encryption (Initialization and decryption of all messages between member application Vector) and allocated Gateway Server")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.cryptographic_key = ProtoField.new("Cryptographic Key", "nse.nsecd.orderentry.nnf.v6.4.cryptographickey", ftypes.STRING, nil, nil, nil, "Cryptographic key for both the encryption and decryption of all messages between member application and allocated Gateway Server")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.cumulative_quantity = ProtoField.new("Cumulative Quantity", "nse.nsecd.orderentry.nnf.v6.4.cumulativequantity", ftypes.INT32)
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.day = ProtoField.new("Day", "nse.nsecd.orderentry.nnf.v6.4.day", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0800, "1 Day (This is the default attribute)")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.default_settlement_period_auction = ProtoField.new("Default Settlement Period Auction", "nse.nsecd.orderentry.nnf.v6.4.defaultsettlementperiodauction", ftypes.INT16, nil, nil, nil, "DefaultSettlementPeriod (Auction)")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.default_settlement_period_normal = ProtoField.new("Default Settlement Period Normal", "nse.nsecd.orderentry.nnf.v6.4.defaultsettlementperiodnormal", ftypes.INT16, nil, nil, nil, "DefaultSettlementPeriod (Normal)")
@@ -125,6 +130,7 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.good_till_date_1 = ProtoField.new("Good
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.gtc = ProtoField.new("Gtc", "nse.nsecd.orderentry.nnf.v6.4.gtc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0400, "1 Good Till Cancel")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.header_timestamp = ProtoField.new("Header Timestamp", "nse.nsecd.orderentry.nnf.v6.4.headertimestamp", ftypes.INT64, nil, nil, nil, "Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.host_switch_context = ProtoField.new("Host Switch Context", "nse.nsecd.orderentry.nnf.v6.4.hostswitchcontext", ftypes.STRING, nil, nil, nil, "This field should be set to blank")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.impact_cost = ProtoField.new("Impact Cost", "nse.nsecd.orderentry.nnf.v6.4.impactcost", ftypes.INT32, nil, nil, nil, "It is the percentage markup observed while buying / selling the desired quantity of a stock with reference to its average best bid offer price")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.initiated_by_control = ProtoField.new("Initiated By Control", "nse.nsecd.orderentry.nnf.v6.4.initiatedbycontrol", ftypes.STRING, nil, nil, nil, "InitiatedByControl")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.instrument_name = ProtoField.new("Instrument Name", "nse.nsecd.orderentry.nnf.v6.4.instrumentname", ftypes.STRING, nil, nil, nil, "This field contains the type of the instrument")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.instrument_user = ProtoField.new("Instrument User", "nse.nsecd.orderentry.nnf.v6.4.instrumentuser", ftypes.STRING, nil, nil, nil, "INSTRUMENT_USER")
@@ -194,6 +200,7 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.ord_qty_buff = ProtoField.new("Ord Qty 
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.ord_val_buff = ProtoField.new("Ord Val Buff", "nse.nsecd.orderentry.nnf.v6.4.ordvalbuff", ftypes.DOUBLE, nil, nil, nil, "This field contains the maximum order value which user can enter while order entry")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_number = ProtoField.new("Order Number", "nse.nsecd.orderentry.nnf.v6.4.ordernumber", ftypes.DOUBLE, nil, nil, nil, "This field must be sent as blank for the order entry request")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_number_1 = ProtoField.new("Order Number 1", "nse.nsecd.orderentry.nnf.v6.4.ordernumber1", ftypes.DOUBLE, nil, nil, nil, "This field should be set to blank for the order entry request")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_price = ProtoField.new("Order Price", "nse.nsecd.orderentry.nnf.v6.4.orderprice", ftypes.DOUBLE, nil, nil, nil, "If the user decides to go for the WAP, cumulative quantity or cumulative value, this field indicates the price at which the order should be placed")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_qty_limit = ProtoField.new("Order Qty Limit", "nse.nsecd.orderentry.nnf.v6.4.orderqtylimit", ftypes.DOUBLE, nil, nil, nil, "This field should contain Order Quantity limit to be Set Valid values : 1 to 9999999999")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_type = ProtoField.new("Order Type", "nse.nsecd.orderentry.nnf.v6.4.ordertype", ftypes.INT16, nil, nil, nil, "This field should be set to blank")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_type_1 = ProtoField.new("Order Type 1", "nse.nsecd.orderentry.nnf.v6.4.ordertype1", ftypes.INT16, nil, nil, nil, "This field should be set to blank")
@@ -227,8 +234,10 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_112 = ProtoField.new("Reserved
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_113 = ProtoField.new("Reserved 113", "nse.nsecd.orderentry.nnf.v6.4.reserved113", ftypes.UINT16, nil, base.DEC, 0x1FFF, "Reserved")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_13 = ProtoField.new("Reserved 13", "nse.nsecd.orderentry.nnf.v6.4.reserved13", ftypes.UINT16, nil, base.DEC, 0x0007, "Reserved")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_14 = ProtoField.new("Reserved 14", "nse.nsecd.orderentry.nnf.v6.4.reserved14", ftypes.BYTES, nil, nil, nil, "Reserved")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_145 = ProtoField.new("Reserved 145", "nse.nsecd.orderentry.nnf.v6.4.reserved145", ftypes.BYTES, nil, nil, nil, "Reserved field")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_16 = ProtoField.new("Reserved 16", "nse.nsecd.orderentry.nnf.v6.4.reserved16", ftypes.BYTES, nil, nil, nil, "Reserved field")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_2 = ProtoField.new("Reserved 2", "nse.nsecd.orderentry.nnf.v6.4.reserved2", ftypes.BYTES, nil, nil, nil, "Reserved field")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_200 = ProtoField.new("Reserved 200", "nse.nsecd.orderentry.nnf.v6.4.reserved200", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_24 = ProtoField.new("Reserved 24", "nse.nsecd.orderentry.nnf.v6.4.reserved24", ftypes.BYTES, nil, nil, nil, "Reserved field")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_25 = ProtoField.new("Reserved 25", "nse.nsecd.orderentry.nnf.v6.4.reserved25", ftypes.BYTES, nil, nil, nil, "Reserved field")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_26 = ProtoField.new("Reserved 26", "nse.nsecd.orderentry.nnf.v6.4.reserved26", ftypes.BYTES, nil, nil, nil, "Reserved field")
@@ -276,7 +285,9 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.st_order_flags = ProtoField.new("St Ord
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.st_pl_market_status = ProtoField.new("St Pl Market Status", "nse.nsecd.orderentry.nnf.v6.4.stplmarketstatus", ftypes.STRING, nil, nil, nil, "ST_PL_MARKET_STATUS")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.st_stock_eligible_indicators = ProtoField.new("St Stock Eligible Indicators", "nse.nsecd.orderentry.nnf.v6.4.ststockeligibleindicators", ftypes.STRING)
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.start_alpha_1 = ProtoField.new("Start Alpha 1", "nse.nsecd.orderentry.nnf.v6.4.startalpha1", ftypes.STRING, nil, nil, nil, "StartAlpha1")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.status = ProtoField.new("Status", "nse.nsecd.orderentry.nnf.v6.4.status", ftypes.INT16, nil, nil, nil, "1 – Start of outage 0 – End of outage")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.stpc = ProtoField.new("Stpc", "nse.nsecd.orderentry.nnf.v6.4.stpc", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x10, "0 Cancel order resulting in self trade as per default action by the exchange")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.stream_number = ProtoField.new("Stream Number", "nse.nsecd.orderentry.nnf.v6.4.streamnumber", ftypes.INT16, nil, nil, nil, "0 – All streams are impacted or impacted stream number (eg 1, 2, 3, 4…)")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.strike_price = ProtoField.new("Strike Price", "nse.nsecd.orderentry.nnf.v6.4.strikeprice", ftypes.DOUBLE, nil, nil, nil, "This field will contain a valid strike for Options Contract and for Futures Contract it will be -1")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.symbol = ProtoField.new("Symbol", "nse.nsecd.orderentry.nnf.v6.4.symbol", ftypes.STRING, nil, nil, nil, "This field contains the Symbol of the security")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.third_reserved_1 = ProtoField.new("Third Reserved 1", "nse.nsecd.orderentry.nnf.v6.4.thirdreserved1", ftypes.BYTES, nil, nil, nil, "Padding to the declared packet length")
@@ -289,6 +300,7 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.token = ProtoField.new("Token", "nse.ns
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.token_1 = ProtoField.new("Token 1", "nse.nsecd.orderentry.nnf.v6.4.token1", ftypes.INT32, nil, nil, nil, "Token number of leg 1 contract of the spread combination Confidential Currency Derivatives Trading System - Protocol for Non-Neat Front End")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.token_2 = ProtoField.new("Token 2", "nse.nsecd.orderentry.nnf.v6.4.token2", ftypes.INT32, nil, nil, nil, "Token number of leg 2 contract of the spread combination")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.token_no = ProtoField.new("Token No", "nse.nsecd.orderentry.nnf.v6.4.tokenno", ftypes.INT32, nil, nil, nil, "This is the Token Number of the contract for which this order was originally placed")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.total_value = ProtoField.new("Total Value", "nse.nsecd.orderentry.nnf.v6.4.totalvalue", ftypes.DOUBLE, nil, nil, nil, "Total value for the quantity")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.total_vol_remaining_1 = ProtoField.new("Total Vol Remaining 1", "nse.nsecd.orderentry.nnf.v6.4.totalvolremaining1", ftypes.INT32, nil, nil, nil, "TotalVolRemaining1")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.total_vol_remaining_2 = ProtoField.new("Total Vol Remaining 2", "nse.nsecd.orderentry.nnf.v6.4.totalvolremaining2", ftypes.INT32, nil, nil, nil, "TotalVolRemaining2")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.total_volume_remaining = ProtoField.new("Total Volume Remaining", "nse.nsecd.orderentry.nnf.v6.4.totalvolumeremaining", ftypes.INT32, nil, nil, nil, "TotalVolumeRemaining")
@@ -299,10 +311,13 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.trader_id_1 = ProtoField.new("Trader Id
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.trader_name = ProtoField.new("Trader Name", "nse.nsecd.orderentry.nnf.v6.4.tradername", ftypes.STRING, nil, nil, nil, "This field should be set to blank while sending to the host")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.trader_number = ProtoField.new("Trader Number", "nse.nsecd.orderentry.nnf.v6.4.tradernumber", ftypes.INT32, nil, nil, nil, "TraderNumber This field contains the trader or user ID")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.transaction_code = ProtoField.new("Transaction Code", "nse.nsecd.orderentry.nnf.v6.4.transactioncode", ftypes.INT16, nil, nil, nil, "Type of message sent or received")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.trd_mod_cxl_bit = ProtoField.new("Trd Mod Cxl Bit", "nse.nsecd.orderentry.nnf.v6.4.trdmodcxlbit", ftypes.STRING, nil, nil, nil, "This field should contain user’s Trade Modification Status to be set")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.trigger_price = ProtoField.new("Trigger Price", "nse.nsecd.orderentry.nnf.v6.4.triggerprice", ftypes.DOUBLE, nil, nil, nil, "This field is applicable only for a Stop Loss order and should be a multiple of the tick size")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.trigger_price_1 = ProtoField.new("Trigger Price 1", "nse.nsecd.orderentry.nnf.v6.4.triggerprice1", ftypes.DOUBLE, nil, nil, nil, "This is not used")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.trigger_price_2 = ProtoField.new("Trigger Price 2", "nse.nsecd.orderentry.nnf.v6.4.triggerprice2", ftypes.DOUBLE, nil, nil, nil, "This is not used")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.update_portfolio = ProtoField.new("Update Portfolio", "nse.nsecd.orderentry.nnf.v6.4.updateportfolio", ftypes.STRING, nil, nil, nil, "Not used")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_definition_in = ProtoField.new("User Definition In", "nse.nsecd.orderentry.nnf.v6.4.userdefinitionin", ftypes.STRING, nil, nil, nil, "USER_DEFINITION In")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_definition_out = ProtoField.new("User Definition Out", "nse.nsecd.orderentry.nnf.v6.4.userdefinitionout", ftypes.STRING, nil, nil, nil, "USER_DEFINITION Out")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_id = ProtoField.new("User Id", "nse.nsecd.orderentry.nnf.v6.4.userid", ftypes.INT32, nil, nil, nil, "UserID")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_limits_1 = ProtoField.new("User Limits 1", "nse.nsecd.orderentry.nnf.v6.4.userlimits1", ftypes.STRING, nil, nil, nil, "USER_LIMITS 1")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_limits_2 = ProtoField.new("User Limits 2", "nse.nsecd.orderentry.nnf.v6.4.userlimits2", ftypes.STRING, nil, nil, nil, "USER_LIMITS 2")
@@ -321,6 +336,7 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.volume_filled_today = ProtoField.new("V
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.volume_filled_today_1 = ProtoField.new("Volume Filled Today 1", "nse.nsecd.orderentry.nnf.v6.4.volumefilledtoday1", ftypes.INT32, nil, nil, nil, "This is not used")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.volume_filled_today_2 = ProtoField.new("Volume Filled Today 2", "nse.nsecd.orderentry.nnf.v6.4.volumefilledtoday2", ftypes.INT32, nil, nil, nil, "This is not used")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.volume_freeze_percent = ProtoField.new("Volume Freeze Percent", "nse.nsecd.orderentry.nnf.v6.4.volumefreezepercent", ftypes.INT16, nil, nil, nil, "VolumeFreezePercent")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.wap = ProtoField.new("Wap", "nse.nsecd.orderentry.nnf.v6.4.wap", ftypes.DOUBLE, nil, nil, nil, "Weighted average price calculated cumulative quantity or total value")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.warning_percent = ProtoField.new("Warning Percent", "nse.nsecd.orderentry.nnf.v6.4.warningpercent", ftypes.INT16, nil, nil, nil, "This field contains the warning percentage. (Refer to Turnover Limit Exceeded or Broker Reactivated in Chapter 9) Note: - If a broker exceeds his turnover by this value in percent, then a warning message is broadcast to all traders")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.ws_class_name = ProtoField.new("Ws Class Name", "nse.nsecd.orderentry.nnf.v6.4.wsclassname", ftypes.STRING, nil, nil, nil, "WsClassName")
 
@@ -333,7 +349,10 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.server_packet = ProtoField.new("Server 
 
 -- Nse NseCd OrderEntry 6.4 Application Messages
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.batch_order_cancel_message = ProtoField.new("Batch Order Cancel Message", "nse.nsecd.orderentry.nnf.v6.4.batchordercancelmessage", ftypes.STRING, nil, nil, nil, "9002 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.batch_spread_cxl_out_message = ProtoField.new("Batch Spread Cxl Out Message", "nse.nsecd.orderentry.nnf.v6.4.batchspreadcxloutmessage", ftypes.STRING, nil, nil, nil, "MS_SPD_OE_REQUEST 480 bytes, carried in the MS_SPD_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.bcast_asset_mstr_chg_message = ProtoField.new("Bcast Asset Mstr Chg Message", "nse.nsecd.orderentry.nnf.v6.4.bcastassetmstrchgmessage", ftypes.STRING, nil, nil, nil, "Bcast Asset Mstr Chg, carried in the MS_DOWNLOAD_ASSET structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.bcast_cont_msg_message = ProtoField.new("Bcast Cont Msg Message", "nse.nsecd.orderentry.nnf.v6.4.bcastcontmsgmessage", ftypes.STRING, nil, nil, nil, "5294 MS_BCAST_CONT_MESSAGE 244 B, carried in the MS_BCAST_CONT_MESSAGE structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.bcast_failover_cont_msg_message = ProtoField.new("Bcast Failover Cont Msg Message", "nse.nsecd.orderentry.nnf.v6.4.bcastfailovercontmsgmessage", ftypes.STRING, nil, nil, nil, "29024 MS_BCAST_CONT_MESSAGE 244 B/I, carried in the MS_BCAST_CONT_MESSAGE structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.board_lot_in_message = ProtoField.new("Board Lot In Message", "nse.nsecd.orderentry.nnf.v6.4.boardlotinmessage", ftypes.STRING, nil, nil, nil, "2000 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.board_lot_out_message = ProtoField.new("Board Lot Out Message", "nse.nsecd.orderentry.nnf.v6.4.boardlotoutmessage", ftypes.STRING, nil, nil, nil, "2001 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.box_sign_off_message = ProtoField.new("Box Sign Off Message", "nse.nsecd.orderentry.nnf.v6.4.boxsignoffmessage", ftypes.STRING, nil, nil, nil, "20322 MS_BOX_SIGN_OFF 42 I, carried in the MS_BOX_SIGN_OFF structure")
@@ -344,6 +363,13 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.branch_ord_val_limit_update_in_message 
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.cancel_neg_order_message = ProtoField.new("Cancel Neg Order Message", "nse.nsecd.orderentry.nnf.v6.4.cancelnegordermessage", ftypes.STRING, nil, nil, nil, "2076 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.col_user_status_change_in_message = ProtoField.new("Col User Status Change In Message", "nse.nsecd.orderentry.nnf.v6.4.coluserstatuschangeinmessage", ftypes.STRING, nil, nil, nil, "5744 COL_USER_STATUS_CHANGE_R 52 I EQ, carried in the COL_USER_STATUS_CHANGE_REQ structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.col_user_status_change_out_message = ProtoField.new("Col User Status Change Out Message", "nse.nsecd.orderentry.nnf.v6.4.coluserstatuschangeoutmessage", ftypes.STRING, nil, nil, nil, "Col User Status Change Out, carried in the COL_USER_STATUS_CHANGE_RESP structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.ctrl_msg_to_trader_message = ProtoField.new("Ctrl Msg To Trader Message", "nse.nsecd.orderentry.nnf.v6.4.ctrlmsgtotradermessage", ftypes.STRING, nil, nil, nil, "5295 MS_TRADER_INT_MSG 290 B, carried in the MS_TRADER_INT_MSG structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_qty_inq_in_message = ProtoField.new("Cust Mba Qty Inq In Message", "nse.nsecd.orderentry.nnf.v6.4.custmbaqtyinqinmessage", ftypes.STRING, nil, nil, nil, "MBA_USER_DEF_INQ_IN 64 bytes, carried in the MBA_USER_DEF_INQ_IN structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_qty_inq_out_message = ProtoField.new("Cust Mba Qty Inq Out Message", "nse.nsecd.orderentry.nnf.v6.4.custmbaqtyinqoutmessage", ftypes.STRING, nil, nil, nil, "MBA_USER_DEF_INQ_OUT 72 bytes, carried in the MBA_USER_DEF_INQ_OUT structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_value_inq_in_message = ProtoField.new("Cust Mba Value Inq In Message", "nse.nsecd.orderentry.nnf.v6.4.custmbavalueinqinmessage", ftypes.STRING, nil, nil, nil, "MBA_USER_DEF_INQ_IN 64 bytes, carried in the MBA_USER_DEF_INQ_IN structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_value_inq_out_message = ProtoField.new("Cust Mba Value Inq Out Message", "nse.nsecd.orderentry.nnf.v6.4.custmbavalueinqoutmessage", ftypes.STRING, nil, nil, nil, "MBA_USER_DEF_INQ_OUT 72 bytes, carried in the MBA_USER_DEF_INQ_OUT structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_wap_inq_in_message = ProtoField.new("Cust Mba Wap Inq In Message", "nse.nsecd.orderentry.nnf.v6.4.custmbawapinqinmessage", ftypes.STRING, nil, nil, nil, "MBA_USER_DEF_INQ_IN 64 bytes, carried in the MBA_USER_DEF_INQ_IN structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_wap_inq_out_message = ProtoField.new("Cust Mba Wap Inq Out Message", "nse.nsecd.orderentry.nnf.v6.4.custmbawapinqoutmessage", ftypes.STRING, nil, nil, nil, "MBA_USER_DEF_INQ_OUT 72 bytes, carried in the MBA_USER_DEF_INQ_OUT structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.dealer_limit_update_out_message = ProtoField.new("Dealer Limit Update Out Message", "nse.nsecd.orderentry.nnf.v6.4.dealerlimitupdateoutmessage", ftypes.STRING, nil, nil, nil, "Dealer Limit Update Out, carried in the DEALER_ORD_LMT structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.download_request_message = ProtoField.new("Download Request Message", "nse.nsecd.orderentry.nnf.v6.4.downloadrequestmessage", ftypes.STRING, nil, nil, nil, "7000 MS_MESSAGE_DOWNLOAD 48 I, carried in the MS_MESSAGE_DOWNLOAD structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.error_response_out_message = ProtoField.new("Error Response Out Message", "nse.nsecd.orderentry.nnf.v6.4.errorresponseoutmessage", ftypes.STRING, nil, nil, nil, "2302 MS_ERROR_RESPONSE 182 I, carried in the MS_ERROR_RESPONSE structure")
@@ -352,6 +378,8 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.giveup_app_confirm_tm_message = ProtoFi
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.giveup_rej_confirm_tm_message = ProtoField.new("Giveup Rej Confirm Tm Message", "nse.nsecd.orderentry.nnf.v6.4.giveuprejconfirmtmmessage", ftypes.STRING, nil, nil, nil, "4507 GIVEUP_RESPONSE 122 I, carried in the GIVEUP_RESPONSE structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.gr_request_message = ProtoField.new("Gr Request Message", "nse.nsecd.orderentry.nnf.v6.4.grrequestmessage", ftypes.STRING, nil, nil, nil, "2400 MS_GR_REQUEST 48 I, carried in the MS_GR_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.gr_response_message = ProtoField.new("Gr Response Message", "nse.nsecd.orderentry.nnf.v6.4.grresponsemessage", ftypes.STRING, nil, nil, nil, "2401 MS_GR_RESPONSE 124 I, carried in the MS_GR_RESPONSE structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.kill_switch_in_message = ProtoField.new("Kill Switch In Message", "nse.nsecd.orderentry.nnf.v6.4.killswitchinmessage", ftypes.STRING, nil, nil, nil, "MS_OE_REQUEST 316 bytes, carried in the MS_OE_REQUEST structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.neg_order_by_cpid_message = ProtoField.new("Neg Order By Cpid Message", "nse.nsecd.orderentry.nnf.v6.4.negorderbycpidmessage", ftypes.STRING, nil, nil, nil, "2009 MS_OE_REQUEST 316 B, carried in the MS_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.neg_order_to_bl_message = ProtoField.new("Neg Order To Bl Message", "nse.nsecd.orderentry.nnf.v6.4.negordertoblmessage", ftypes.STRING, nil, nil, nil, "2008 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.normal_ord_limit_update_in_message = ProtoField.new("Normal Ord Limit Update In Message", "nse.nsecd.orderentry.nnf.v6.4.normalordlimitupdateinmessage", ftypes.STRING, nil, nil, nil, "Normal Ord Limit Update In, carried in the NORMAL_ORD_LIMIT_UPDATE_REQ structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.on_stop_notification_message = ProtoField.new("On Stop Notification Message", "nse.nsecd.orderentry.nnf.v6.4.onstopnotificationmessage", ftypes.STRING, nil, nil, nil, "2212 MS_TRADE_CONFIRM 296 I, carried in the MS_TRADE_CONFIRM structure")
@@ -367,10 +395,12 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_mod_in_message = ProtoField.new("
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_mod_out_message = ProtoField.new("Order Mod Out Message", "nse.nsecd.orderentry.nnf.v6.4.ordermodoutmessage", ftypes.STRING, nil, nil, nil, "2041 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_mod_reject_message = ProtoField.new("Order Mod Reject Message", "nse.nsecd.orderentry.nnf.v6.4.ordermodrejectmessage", ftypes.STRING, nil, nil, nil, "2042 MS_OE_REQUEST 316 I, carried in the MS_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.partial_system_information_message = ProtoField.new("Partial System Information Message", "nse.nsecd.orderentry.nnf.v6.4.partialsysteminformationmessage", ftypes.STRING, nil, nil, nil, "7321 MS_SYSTEM_INFO_DATA 106 I Confidential Currency Derivatives Trading System - Protocol for Non-Neat Front End, carried in the MS_SYSTEM_INFO_DATA structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.price_confirmation_message = ProtoField.new("Price Confirmation Message", "nse.nsecd.orderentry.nnf.v6.4.priceconfirmationmessage", ftypes.STRING, nil, nil, nil, "MS_OE_REQUEST 316 bytes, carried in the MS_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.price_mod_in_message = ProtoField.new("Price Mod In Message", "nse.nsecd.orderentry.nnf.v6.4.pricemodinmessage", ftypes.STRING, nil, nil, nil, "2013 PRICE_MOD 106 I, carried in the PRICE_MOD structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reset_user_password_in_message = ProtoField.new("Reset User Password In Message", "nse.nsecd.orderentry.nnf.v6.4.resetuserpasswordinmessage", ftypes.STRING, nil, nil, nil, "5740 RESET_USER_PASSWORD_IN_F 58 I O, carried in the RESET_USER_PASSWORD_IN_FO structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.reset_user_password_out_message = ProtoField.new("Reset User Password Out Message", "nse.nsecd.orderentry.nnf.v6.4.resetuserpasswordoutmessage", ftypes.STRING, nil, nil, nil, "5741 RESET_USER_PASSWORD_IN_F 58 I O, carried in the RESET_USER_PASSWORD_IN_FO structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.secure_box_registration_re_message = ProtoField.new("Secure Box Registration Re Message", "nse.nsecd.orderentry.nnf.v6.4.secureboxregistrationremessage", ftypes.STRING, nil, nil, nil, "23008 MS_SECURE_BOX_REGISTRATI 42 I, carried in the MS_SECURE_BOX_REGISTRATION_REQUEST_IN structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.sign_off_request_out_message = ProtoField.new("Sign Off Request Out Message", "nse.nsecd.orderentry.nnf.v6.4.signoffrequestoutmessage", ftypes.STRING, nil, nil, nil, "2321 SIGNOFF_OUT 190 I, carried in the SIGNOFF_OUT structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sign_off_trader_in_message = ProtoField.new("Sign Off Trader In Message", "nse.nsecd.orderentry.nnf.v6.4.signofftraderinmessage", ftypes.STRING, nil, nil, nil, "5584 MS_SIGNON 278 I, carried in the MS_SIGNON structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sign_off_trader_out_message = ProtoField.new("Sign Off Trader Out Message", "nse.nsecd.orderentry.nnf.v6.4.signofftraderoutmessage", ftypes.STRING, nil, nil, nil, "5585 MS_SIGNON 278 I, carried in the MS_SIGNON structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sign_on_request_in_message = ProtoField.new("Sign On Request In Message", "nse.nsecd.orderentry.nnf.v6.4.signonrequestinmessage", ftypes.STRING, nil, nil, nil, "2300 MS_SIGNON 278 I, carried in the MS_SIGNON structure")
@@ -382,6 +412,7 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_cancel_out_message = ProtoFiel
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_confirmation_message = ProtoField.new("Sp Order Confirmation Message", "nse.nsecd.orderentry.nnf.v6.4.sporderconfirmationmessage", ftypes.STRING, nil, nil, nil, "2124 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_cxl_confirmation_message = ProtoField.new("Sp Order Cxl Confirmation Message", "nse.nsecd.orderentry.nnf.v6.4.spordercxlconfirmationmessage", ftypes.STRING, nil, nil, nil, "2130 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_cxl_rej_out_message = ProtoField.new("Sp Order Cxl Rej Out Message", "nse.nsecd.orderentry.nnf.v6.4.spordercxlrejoutmessage", ftypes.STRING, nil, nil, nil, "2127 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_error_message = ProtoField.new("Sp Order Error Message", "nse.nsecd.orderentry.nnf.v6.4.spordererrormessage", ftypes.STRING, nil, nil, nil, "MS_SPD_OE_REQUEST 480 bytes, carried in the MS_SPD_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_mod_con_out_message = ProtoField.new("Sp Order Mod Con Out Message", "nse.nsecd.orderentry.nnf.v6.4.spordermodconoutmessage", ftypes.STRING, nil, nil, nil, "2136 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_mod_in_message = ProtoField.new("Sp Order Mod In Message", "nse.nsecd.orderentry.nnf.v6.4.spordermodinmessage", ftypes.STRING, nil, nil, nil, "2118 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_mod_out_message = ProtoField.new("Sp Order Mod Out Message", "nse.nsecd.orderentry.nnf.v6.4.spordermodoutmessage", ftypes.STRING, nil, nil, nil, "2119 MS_SPD_OE_REQUEST 480 I, carried in the MS_SPD_OE_REQUEST structure")
@@ -420,16 +451,23 @@ omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_addr_unlock_in_message = ProtoFiel
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_addr_unlock_reject_o_message = ProtoField.new("User Addr Unlock Reject O Message", "nse.nsecd.orderentry.nnf.v6.4.useraddrunlockrejectomessage", ftypes.STRING, nil, nil, nil, "5484 USER_ADDR_UNLOCK_APPROVE 76 I, carried in the USER_ADDR_UNLOCK_APPROVE_FO structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_ord_val_limit_update_in_message = ProtoField.new("User Ord Val Limit Update In Message", "nse.nsecd.orderentry.nnf.v6.4.userordvallimitupdateinmessage", ftypes.STRING, nil, nil, nil, "User Ord Val Limit Update In, carried in the USER_ORD_VAL_LIMIT_UPDATE_REQ structure")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_order_limit_update_out_message = ProtoField.new("User Order Limit Update Out Message", "nse.nsecd.orderentry.nnf.v6.4.userorderlimitupdateoutmessage", ftypes.STRING, nil, nil, nil, "User Order Limit Update Out, carried in the MS_ORDER_VAL_LIMIT_DATA structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_trd_mod_cxl_status_chg_in_message = ProtoField.new("User Trd Mod Cxl Status Chg In Message", "nse.nsecd.orderentry.nnf.v6.4.usertrdmodcxlstatuschginmessage", ftypes.STRING, nil, nil, nil, "5738 USER_TRD_MOD/CXL_STATUS_CHG_REQ 52 I, carried in the USER_TRD_MOD/CXL_STATUS_CHG_REQ structure")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_trd_mod_cxl_status_chg_out_message = ProtoField.new("User Trd Mod Cxl Status Chg Out Message", "nse.nsecd.orderentry.nnf.v6.4.usertrdmodcxlstatuschgoutmessage", ftypes.STRING, nil, nil, nil, "5739 USER_TRD_MOD/CXL_STATUS_CHG_RESP 46 I, carried in the USER_TRD_MOD/CXL_STATUS_CHG_RESP structure")
 
 -- Nse NseCd OrderEntry 6.4 Session Messages
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.header_record_message = ProtoField.new("Header Record Message", "nse.nsecd.orderentry.nnf.v6.4.headerrecordmessage", ftypes.BYTES, nil, nil, nil, "Opens the message download for a stream")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "nse.nsecd.orderentry.nnf.v6.4.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Keeps the interactive connection alive, carrying only the message header")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.message_record_message = ProtoField.new("Message Record Message", "nse.nsecd.orderentry.nnf.v6.4.messagerecordmessage", ftypes.BYTES, nil, nil, nil, "One record of the message download, which carries no body of its own")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.secure_box_registration_response_out_message = ProtoField.new("Secure Box Registration Response Out Message", "nse.nsecd.orderentry.nnf.v6.4.secureboxregistrationresponseoutmessage", ftypes.BYTES, nil, nil, nil, "The trading system answers a secure box registration")
+omi_nse_nsecd_orderentry_nnf_v6_4.fields.sign_off_request_in_message = ProtoField.new("Sign Off Request In Message", "nse.nsecd.orderentry.nnf.v6.4.signoffrequestinmessage", ftypes.BYTES, nil, nil, nil, "A trader signs off, carrying only the message header")
 omi_nse_nsecd_orderentry_nnf_v6_4.fields.trailer_record_message = ProtoField.new("Trailer Record Message", "nse.nsecd.orderentry.nnf.v6.4.trailerrecordmessage", ftypes.BYTES, nil, nil, nil, "Signals the message download is complete for a stream")
 
 -- Nse NseCd OrderEntry Nnf 6.4 Expert Info
 nse_nsecd_orderentry_nnf_v6_4.experts = {}
 nse_nsecd_orderentry_nnf_v6_4.experts.undecoded = ProtoExpert.new("nse.nsecd.orderentry.nnf.v6.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecd_orderentry_nnf_v6_4.experts = { nse_nsecd_orderentry_nnf_v6_4.experts.undecoded }
+nse_nsecd_orderentry_nnf_v6_4.experts.trailing_bytes = ProtoExpert.new("nse.nsecd.orderentry.nnf.v6.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsecd_orderentry_nnf_v6_4.experts.message_length_too_small = ProtoExpert.new("nse.nsecd.orderentry.nnf.v6.4.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecd_orderentry_nnf_v6_4.experts = { nse_nsecd_orderentry_nnf_v6_4.experts.undecoded, nse_nsecd_orderentry_nnf_v6_4.experts.trailing_bytes, nse_nsecd_orderentry_nnf_v6_4.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Nse NseCd OrderEntry Nnf 6.4 Formatting
@@ -603,6 +641,29 @@ nse_nsecd_orderentry_nnf_v6_4.account_number_1.dissect = function(buffer, offset
   end
 
   parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.account_number_1, range, value, display)
+
+  return offset + length, value
+end
+
+-- Action Code
+nse_nsecd_orderentry_nnf_v6_4.action_code = {}
+
+-- Size: Action Code
+nse_nsecd_orderentry_nnf_v6_4.action_code.size = 3
+
+-- Display: Action Code
+nse_nsecd_orderentry_nnf_v6_4.action_code.display = function(value)
+  return "Action Code: "..value
+end
+
+-- Dissect: Action Code
+nse_nsecd_orderentry_nnf_v6_4.action_code.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.action_code.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsecd_orderentry_nnf_v6_4.action_code.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.action_code, range, value, display)
 
   return offset + length, value
 end
@@ -814,6 +875,29 @@ nse_nsecd_orderentry_nnf_v6_4.board_lot_quantity.dissect = function(buffer, offs
   return offset + length, value
 end
 
+-- Book
+nse_nsecd_orderentry_nnf_v6_4.book = {}
+
+-- Size: Book
+nse_nsecd_orderentry_nnf_v6_4.book.size = 2
+
+-- Display: Book
+nse_nsecd_orderentry_nnf_v6_4.book.display = function(value)
+  return "Book: "..value
+end
+
+-- Dissect: Book
+nse_nsecd_orderentry_nnf_v6_4.book.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.book.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecd_orderentry_nnf_v6_4.book.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.book, range, value, display)
+
+  return offset + length, value
+end
+
 -- Book Type
 nse_nsecd_orderentry_nnf_v6_4.book_type = {}
 
@@ -1017,6 +1101,52 @@ nse_nsecd_orderentry_nnf_v6_4.branch_used_sell_value_limit.dissect = function(bu
   local display = nse_nsecd_orderentry_nnf_v6_4.branch_used_sell_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.branch_used_sell_value_limit, range, value, display)
+
+  return offset + length, value
+end
+
+-- Broad Cast Message
+nse_nsecd_orderentry_nnf_v6_4.broad_cast_message = {}
+
+-- Size: Broad Cast Message
+nse_nsecd_orderentry_nnf_v6_4.broad_cast_message.size = 239
+
+-- Display: Broad Cast Message
+nse_nsecd_orderentry_nnf_v6_4.broad_cast_message.display = function(value)
+  return "Broad Cast Message: "..value
+end
+
+-- Dissect: Broad Cast Message
+nse_nsecd_orderentry_nnf_v6_4.broad_cast_message.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.broad_cast_message.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsecd_orderentry_nnf_v6_4.broad_cast_message.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.broad_cast_message, range, value, display)
+
+  return offset + length, value
+end
+
+-- Broad Cast Message Length
+nse_nsecd_orderentry_nnf_v6_4.broad_cast_message_length = {}
+
+-- Size: Broad Cast Message Length
+nse_nsecd_orderentry_nnf_v6_4.broad_cast_message_length.size = 2
+
+-- Display: Broad Cast Message Length
+nse_nsecd_orderentry_nnf_v6_4.broad_cast_message_length.display = function(value)
+  return "Broad Cast Message Length: "..value
+end
+
+-- Dissect: Broad Cast Message Length
+nse_nsecd_orderentry_nnf_v6_4.broad_cast_message_length.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.broad_cast_message_length.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecd_orderentry_nnf_v6_4.broad_cast_message_length.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.broad_cast_message_length, range, value, display)
 
   return offset + length, value
 end
@@ -1709,6 +1839,29 @@ nse_nsecd_orderentry_nnf_v6_4.cryptographic_key.dissect = function(buffer, offse
   local display = nse_nsecd_orderentry_nnf_v6_4.cryptographic_key.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.cryptographic_key, range, value, display)
+
+  return offset + length, value
+end
+
+-- Cumulative Quantity
+nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity = {}
+
+-- Size: Cumulative Quantity
+nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.size = 4
+
+-- Display: Cumulative Quantity
+nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.display = function(value)
+  return "Cumulative Quantity: "..value
+end
+
+-- Dissect: Cumulative Quantity
+nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.cumulative_quantity, range, value, display)
 
   return offset + length, value
 end
@@ -2717,6 +2870,29 @@ nse_nsecd_orderentry_nnf_v6_4.host_switch_context.dissect = function(buffer, off
   end
 
   parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.host_switch_context, range, value, display)
+
+  return offset + length, value
+end
+
+-- Impact Cost
+nse_nsecd_orderentry_nnf_v6_4.impact_cost = {}
+
+-- Size: Impact Cost
+nse_nsecd_orderentry_nnf_v6_4.impact_cost.size = 4
+
+-- Display: Impact Cost
+nse_nsecd_orderentry_nnf_v6_4.impact_cost.display = function(value)
+  return "Impact Cost: "..value
+end
+
+-- Dissect: Impact Cost
+nse_nsecd_orderentry_nnf_v6_4.impact_cost.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.impact_cost.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecd_orderentry_nnf_v6_4.impact_cost.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.impact_cost, range, value, display)
 
   return offset + length, value
 end
@@ -3937,6 +4113,35 @@ nse_nsecd_orderentry_nnf_v6_4.order_number_1.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
+-- Order Price
+nse_nsecd_orderentry_nnf_v6_4.order_price = {}
+
+-- Size: Order Price
+nse_nsecd_orderentry_nnf_v6_4.order_price.size = 4
+
+-- Display: Order Price
+nse_nsecd_orderentry_nnf_v6_4.order_price.display = function(value)
+  return "Order Price: "..value
+end
+
+-- Translate: Order Price
+nse_nsecd_orderentry_nnf_v6_4.order_price.translate = function(raw)
+  return raw/10000000
+end
+
+-- Dissect: Order Price
+nse_nsecd_orderentry_nnf_v6_4.order_price.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.order_price.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecd_orderentry_nnf_v6_4.order_price.translate(raw)
+  local display = nse_nsecd_orderentry_nnf_v6_4.order_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.order_price, range, value, display)
+
+  return offset + length, value
+end
+
 -- Order Qty Limit
 nse_nsecd_orderentry_nnf_v6_4.order_qty_limit = {}
 
@@ -4647,6 +4852,29 @@ nse_nsecd_orderentry_nnf_v6_4.reserved_14.dissect = function(buffer, offset, pac
   return offset + length, value
 end
 
+-- Reserved 145
+nse_nsecd_orderentry_nnf_v6_4.reserved_145 = {}
+
+-- Size: Reserved 145
+nse_nsecd_orderentry_nnf_v6_4.reserved_145.size = 145
+
+-- Display: Reserved 145
+nse_nsecd_orderentry_nnf_v6_4.reserved_145.display = function(value)
+  return "Reserved 145: "..value
+end
+
+-- Dissect: Reserved 145
+nse_nsecd_orderentry_nnf_v6_4.reserved_145.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.reserved_145.size
+  local range = buffer(offset, length)
+  local value = range:bytes():tohex(false, " ")
+  local display = nse_nsecd_orderentry_nnf_v6_4.reserved_145.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_145, range, range:raw(), display)
+
+  return offset + length, value
+end
+
 -- Reserved 16
 nse_nsecd_orderentry_nnf_v6_4.reserved_16 = {}
 
@@ -4689,6 +4917,29 @@ nse_nsecd_orderentry_nnf_v6_4.reserved_2.dissect = function(buffer, offset, pack
   local display = nse_nsecd_orderentry_nnf_v6_4.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_2, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-- Reserved 200
+nse_nsecd_orderentry_nnf_v6_4.reserved_200 = {}
+
+-- Size: Reserved 200
+nse_nsecd_orderentry_nnf_v6_4.reserved_200.size = 200
+
+-- Display: Reserved 200
+nse_nsecd_orderentry_nnf_v6_4.reserved_200.display = function(value)
+  return "Reserved 200: "..value
+end
+
+-- Dissect: Reserved 200
+nse_nsecd_orderentry_nnf_v6_4.reserved_200.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.reserved_200.size
+  local range = buffer(offset, length)
+  local value = range:bytes():tohex(false, " ")
+  local display = nse_nsecd_orderentry_nnf_v6_4.reserved_200.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.reserved_200, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -5628,6 +5879,52 @@ nse_nsecd_orderentry_nnf_v6_4.start_alpha_1.dissect = function(buffer, offset, p
   return offset + length, value
 end
 
+-- Status
+nse_nsecd_orderentry_nnf_v6_4.status = {}
+
+-- Size: Status
+nse_nsecd_orderentry_nnf_v6_4.status.size = 2
+
+-- Display: Status
+nse_nsecd_orderentry_nnf_v6_4.status.display = function(value)
+  return "Status: "..value
+end
+
+-- Dissect: Status
+nse_nsecd_orderentry_nnf_v6_4.status.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.status.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecd_orderentry_nnf_v6_4.status.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.status, range, value, display)
+
+  return offset + length, value
+end
+
+-- Stream Number
+nse_nsecd_orderentry_nnf_v6_4.stream_number = {}
+
+-- Size: Stream Number
+nse_nsecd_orderentry_nnf_v6_4.stream_number.size = 2
+
+-- Display: Stream Number
+nse_nsecd_orderentry_nnf_v6_4.stream_number.display = function(value)
+  return "Stream Number: "..value
+end
+
+-- Dissect: Stream Number
+nse_nsecd_orderentry_nnf_v6_4.stream_number.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.stream_number.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecd_orderentry_nnf_v6_4.stream_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.stream_number, range, value, display)
+
+  return offset + length, value
+end
+
 -- Strike Price
 nse_nsecd_orderentry_nnf_v6_4.strike_price = {}
 
@@ -5920,6 +6217,29 @@ nse_nsecd_orderentry_nnf_v6_4.token_no.dissect = function(buffer, offset, packet
   return offset + length, value
 end
 
+-- Total Value
+nse_nsecd_orderentry_nnf_v6_4.total_value = {}
+
+-- Size: Total Value
+nse_nsecd_orderentry_nnf_v6_4.total_value.size = 8
+
+-- Display: Total Value
+nse_nsecd_orderentry_nnf_v6_4.total_value.display = function(value)
+  return "Total Value: "..string.format("%.0f", value)
+end
+
+-- Dissect: Total Value
+nse_nsecd_orderentry_nnf_v6_4.total_value.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.total_value.size
+  local range = buffer(offset, length)
+  local value = range:float()
+  local display = nse_nsecd_orderentry_nnf_v6_4.total_value.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.total_value, range, value, display)
+
+  return offset + length, value
+end
+
 -- Total Vol Remaining 1
 nse_nsecd_orderentry_nnf_v6_4.total_vol_remaining_1 = {}
 
@@ -6131,6 +6451,7 @@ nse_nsecd_orderentry_nnf_v6_4.transaction_code.labels = {
   [2000] = "Transaction Code: Board Lot In Message (2000)",
   [2001] = "Transaction Code: Board Lot Out Message (2001)",
   [2008] = "Transaction Code: Neg Order To Bl Message (2008)",
+  [2009] = "Transaction Code: Neg Order By Cpid Message (2009)",
   [2040] = "Transaction Code: Order Mod In Message (2040)",
   [2041] = "Transaction Code: Order Mod Out Message (2041)",
   [2042] = "Transaction Code: Order Mod Reject Message (2042)",
@@ -6144,6 +6465,8 @@ nse_nsecd_orderentry_nnf_v6_4.transaction_code.labels = {
   [2170] = "Transaction Code: Freeze To Control Message (2170)",
   [2231] = "Transaction Code: Order Error Message (2231)",
   [9002] = "Transaction Code: Batch Order Cancel Message (9002)",
+  [2012] = "Transaction Code: Price Confirmation Message (2012)",
+  [2062] = "Transaction Code: Kill Switch In Message (2062)",
   [2013] = "Transaction Code: Price Mod In Message (2013)",
   [2100] = "Transaction Code: Sp Board Lot In Message (2100)",
   [2101] = "Transaction Code: Sp Board Lot Out Message (2101)",
@@ -6164,8 +6487,10 @@ nse_nsecd_orderentry_nnf_v6_4.transaction_code.labels = {
   [2132] = "Transaction Code: Thrl Order Cxl Confirmati Message (2132)",
   [2133] = "Transaction Code: Sp Order Mod Rej Out Message (2133)",
   [2136] = "Transaction Code: Sp Order Mod Con Out Message (2136)",
+  [2154] = "Transaction Code: Sp Order Error Message (2154)",
   [2155] = "Transaction Code: Twol Order Error Message (2155)",
   [2156] = "Transaction Code: Thrl Order Error Message (2156)",
+  [9004] = "Transaction Code: Batch Spread Cxl Out Message (9004)",
   [2212] = "Transaction Code: On Stop Notification Message (2212)",
   [2222] = "Transaction Code: Trade Confirmation Message (2222)",
   [2282] = "Transaction Code: Trade Cancel Confirm Message (2282)",
@@ -6180,6 +6505,8 @@ nse_nsecd_orderentry_nnf_v6_4.transaction_code.labels = {
   [2301] = "Transaction Code: Sign On Request Out Message (2301)",
   [5584] = "Transaction Code: Sign Off Trader In Message (5584)",
   [5585] = "Transaction Code: Sign Off Trader Out Message (5585)",
+  [2320] = "Transaction Code: Sign Off Request In Message (2320)",
+  [2321] = "Transaction Code: Sign Off Request Out Message (2321)",
   [2302] = "Transaction Code: Error Response Out Message (2302)",
   [2400] = "Transaction Code: Gr Request Message (2400)",
   [2401] = "Transaction Code: Gr Response Message (2401)",
@@ -6201,6 +6528,16 @@ nse_nsecd_orderentry_nnf_v6_4.transaction_code.labels = {
   [5744] = "Transaction Code: Col User Status Change In Message (5744)",
   [5745] = "Transaction Code: Col User Status Change Out Message (5745)",
   [5772] = "Transaction Code: Spd Ord Limit Update Out Message (5772)",
+  [5294] = "Transaction Code: Bcast Cont Msg Message (5294)",
+  [5295] = "Transaction Code: Ctrl Msg To Trader Message (5295)",
+  [5738] = "Transaction Code: User Trd Mod Cxl Status Chg In Message (5738)",
+  [5739] = "Transaction Code: User Trd Mod Cxl Status Chg Out Message (5739)",
+  [1684] = "Transaction Code: Cust Mba Qty Inq In Message (1684)",
+  [1686] = "Transaction Code: Cust Mba Value Inq In Message (1686)",
+  [1688] = "Transaction Code: Cust Mba Wap Inq In Message (1688)",
+  [1685] = "Transaction Code: Cust Mba Qty Inq Out Message (1685)",
+  [1687] = "Transaction Code: Cust Mba Value Inq Out Message (1687)",
+  [1689] = "Transaction Code: Cust Mba Wap Inq Out Message (1689)",
   [7000] = "Transaction Code: Download Request Message (7000)",
   [7011] = "Transaction Code: Header Record Message (7011)",
   [7021] = "Transaction Code: Message Record Message (7021)",
@@ -6213,7 +6550,9 @@ nse_nsecd_orderentry_nnf_v6_4.transaction_code.labels = {
   [23001] = "Transaction Code: Box Sign On Request Out Message (23001)",
   [20322] = "Transaction Code: Box Sign Off Message (20322)",
   [23008] = "Transaction Code: Secure Box Registration Re Message (23008)",
-  [23009] = "Transaction Code: Secure Box Registration Re Message (23009)",
+  [23009] = "Transaction Code: Secure Box Registration Response Out Message (23009)",
+  [29024] = "Transaction Code: Bcast Failover Cont Msg Message (29024)",
+  [23506] = "Transaction Code: Heartbeat Message (23506)",
 }
 
 nse_nsecd_orderentry_nnf_v6_4.transaction_code.display = function(value)
@@ -6228,6 +6567,29 @@ nse_nsecd_orderentry_nnf_v6_4.transaction_code.dissect = function(buffer, offset
   local display = nse_nsecd_orderentry_nnf_v6_4.transaction_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.transaction_code, range, value, display)
+
+  return offset + length, value
+end
+
+-- Trd Mod Cxl Bit
+nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit = {}
+
+-- Size: Trd Mod Cxl Bit
+nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.size = 1
+
+-- Display: Trd Mod Cxl Bit
+nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.display = function(value)
+  return "Trd Mod Cxl Bit: "..value
+end
+
+-- Dissect: Trd Mod Cxl Bit
+nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.trd_mod_cxl_bit, range, value, display)
 
   return offset + length, value
 end
@@ -6710,6 +7072,35 @@ nse_nsecd_orderentry_nnf_v6_4.volume_freeze_percent.dissect = function(buffer, o
   return offset + length, value
 end
 
+-- Wap
+nse_nsecd_orderentry_nnf_v6_4.wap = {}
+
+-- Size: Wap
+nse_nsecd_orderentry_nnf_v6_4.wap.size = 4
+
+-- Display: Wap
+nse_nsecd_orderentry_nnf_v6_4.wap.display = function(value)
+  return "Wap: "..value
+end
+
+-- Translate: Wap
+nse_nsecd_orderentry_nnf_v6_4.wap.translate = function(raw)
+  return raw/10000000
+end
+
+-- Dissect: Wap
+nse_nsecd_orderentry_nnf_v6_4.wap.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecd_orderentry_nnf_v6_4.wap.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecd_orderentry_nnf_v6_4.wap.translate(raw)
+  local display = nse_nsecd_orderentry_nnf_v6_4.wap.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.wap, range, value, display)
+
+  return offset + length, value
+end
+
 -- Warning Percent
 nse_nsecd_orderentry_nnf_v6_4.warning_percent = {}
 
@@ -6760,6 +7151,75 @@ end
 -----------------------------------------------------------------------
 -- Dissect Nse NseCd OrderEntry Nnf 6.4
 -----------------------------------------------------------------------
+
+-- Bcast Failover Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message = {}
+
+-- Size: Bcast Failover Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.stream_number.size + 
+  nse_nsecd_orderentry_nnf_v6_4.status.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_200.size
+
+-- Display: Bcast Failover Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Bcast Failover Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stream Number: SHORT
+  index, stream_number = nse_nsecd_orderentry_nnf_v6_4.stream_number.dissect(buffer, index, packet, parent)
+
+  -- Status: SHORT
+  index, status = nse_nsecd_orderentry_nnf_v6_4.status.dissect(buffer, index, packet, parent)
+
+  -- Reserved 200: CHAR
+  if show.padding then
+    index, reserved_200 = nse_nsecd_orderentry_nnf_v6_4.reserved_200.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_200.size
+  end
+
+  return index
+end
+
+-- Dissect: Bcast Failover Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.bcast_failover_cont_msg_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Secure Box Registration Response Out Message
+nse_nsecd_orderentry_nnf_v6_4.secure_box_registration_response_out_message = {}
+
+-- Display: Secure Box Registration Response Out Message
+nse_nsecd_orderentry_nnf_v6_4.secure_box_registration_response_out_message.display = function(packet, parent, length)
+  return "Secure Box Registration Response Out Message"
+end
+
+
+-- Dissect: Secure Box Registration Response Out Message
+nse_nsecd_orderentry_nnf_v6_4.secure_box_registration_response_out_message.dissect = function(buffer, offset, packet, parent)
+  local display = nse_nsecd_orderentry_nnf_v6_4.secure_box_registration_response_out_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
 
 -- Secure Box Registration Re Message
 nse_nsecd_orderentry_nnf_v6_4.secure_box_registration_re_message = {}
@@ -7146,6 +7606,390 @@ nse_nsecd_orderentry_nnf_v6_4.header_record_message.dissect = function(buffer, o
   packet.cols.info = display
 
   return offset
+end
+
+-- User Definition Out
+nse_nsecd_orderentry_nnf_v6_4.user_definition_out = {}
+
+-- Size: User Definition Out
+nse_nsecd_orderentry_nnf_v6_4.user_definition_out.size =
+  nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.size + 
+  nse_nsecd_orderentry_nnf_v6_4.total_value.size + 
+  nse_nsecd_orderentry_nnf_v6_4.wap.size + 
+  nse_nsecd_orderentry_nnf_v6_4.impact_cost.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_price.size
+
+-- Display: User Definition Out
+nse_nsecd_orderentry_nnf_v6_4.user_definition_out.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: User Definition Out
+nse_nsecd_orderentry_nnf_v6_4.user_definition_out.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Cumulative Quantity: LONG
+  index, cumulative_quantity = nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.dissect(buffer, index, packet, parent)
+
+  -- Total Value: DOUBLE
+  index, total_value = nse_nsecd_orderentry_nnf_v6_4.total_value.dissect(buffer, index, packet, parent)
+
+  -- Wap: LONG
+  index, wap = nse_nsecd_orderentry_nnf_v6_4.wap.dissect(buffer, index, packet, parent)
+
+  -- Impact Cost: LONG
+  index, impact_cost = nse_nsecd_orderentry_nnf_v6_4.impact_cost.dissect(buffer, index, packet, parent)
+
+  -- Order Price: LONG
+  index, order_price = nse_nsecd_orderentry_nnf_v6_4.order_price.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: User Definition Out
+nse_nsecd_orderentry_nnf_v6_4.user_definition_out.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_definition_out, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.user_definition_out.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.user_definition_out.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.user_definition_out.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Cust Mba Wap Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message = {}
+
+-- Size: Cust Mba Wap Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.token.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell.size + 
+  nse_nsecd_orderentry_nnf_v6_4.user_definition_out.size
+
+-- Display: Cust Mba Wap Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Cust Mba Wap Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Token: LONG
+  index, token = nse_nsecd_orderentry_nnf_v6_4.token.dissect(buffer, index, packet, parent)
+
+  -- Book: SHORT
+  index, book = nse_nsecd_orderentry_nnf_v6_4.book.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell: SHORT
+  index, buy_sell = nse_nsecd_orderentry_nnf_v6_4.buy_sell.dissect(buffer, index, packet, parent)
+
+  -- User Definition Out: Struct of 5 fields
+  index, user_definition_out = nse_nsecd_orderentry_nnf_v6_4.user_definition_out.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Cust Mba Wap Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_wap_inq_out_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Cust Mba Value Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message = {}
+
+-- Size: Cust Mba Value Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.token.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell.size + 
+  nse_nsecd_orderentry_nnf_v6_4.user_definition_out.size
+
+-- Display: Cust Mba Value Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Cust Mba Value Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Token: LONG
+  index, token = nse_nsecd_orderentry_nnf_v6_4.token.dissect(buffer, index, packet, parent)
+
+  -- Book: SHORT
+  index, book = nse_nsecd_orderentry_nnf_v6_4.book.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell: SHORT
+  index, buy_sell = nse_nsecd_orderentry_nnf_v6_4.buy_sell.dissect(buffer, index, packet, parent)
+
+  -- User Definition Out: Struct of 5 fields
+  index, user_definition_out = nse_nsecd_orderentry_nnf_v6_4.user_definition_out.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Cust Mba Value Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_value_inq_out_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Cust Mba Qty Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message = {}
+
+-- Size: Cust Mba Qty Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.token.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell.size + 
+  nse_nsecd_orderentry_nnf_v6_4.user_definition_out.size
+
+-- Display: Cust Mba Qty Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Cust Mba Qty Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Token: LONG
+  index, token = nse_nsecd_orderentry_nnf_v6_4.token.dissect(buffer, index, packet, parent)
+
+  -- Book: SHORT
+  index, book = nse_nsecd_orderentry_nnf_v6_4.book.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell: SHORT
+  index, buy_sell = nse_nsecd_orderentry_nnf_v6_4.buy_sell.dissect(buffer, index, packet, parent)
+
+  -- User Definition Out: Struct of 5 fields
+  index, user_definition_out = nse_nsecd_orderentry_nnf_v6_4.user_definition_out.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Cust Mba Qty Inq Out Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_qty_inq_out_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- User Trd Mod Cxl Status Chg Out Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message = {}
+
+-- Size: User Trd Mod Cxl Status Chg Out Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.user_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+
+-- Display: User Trd Mod Cxl Status Chg Out Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: User Trd Mod Cxl Status Chg Out Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- User Id: LONG
+  index, user_id = nse_nsecd_orderentry_nnf_v6_4.user_id.dissect(buffer, index, packet, parent)
+
+  -- Trd Mod Cxl Bit: CHAR
+  index, trd_mod_cxl_bit = nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecd_orderentry_nnf_v6_4.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: User Trd Mod Cxl Status Chg Out Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_trd_mod_cxl_status_chg_out_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Ctrl Msg To Trader Message
+nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message = {}
+
+-- Size: Ctrl Msg To Trader Message
+nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.trader_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.action_code.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.broad_cast_message_length.size + 
+  nse_nsecd_orderentry_nnf_v6_4.broad_cast_message.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.size
+
+-- Display: Ctrl Msg To Trader Message
+nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Ctrl Msg To Trader Message
+nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Trader Id: LONG
+  index, trader_id = nse_nsecd_orderentry_nnf_v6_4.trader_id.dissect(buffer, index, packet, parent)
+
+  -- Action Code: CHAR
+  index, action_code = nse_nsecd_orderentry_nnf_v6_4.action_code.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecd_orderentry_nnf_v6_4.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+  end
+
+  -- Broad Cast Message Length: SHORT
+  index, broad_cast_message_length = nse_nsecd_orderentry_nnf_v6_4.broad_cast_message_length.dissect(buffer, index, packet, parent)
+
+  -- Broad Cast Message: CHAR
+  index, broad_cast_message = nse_nsecd_orderentry_nnf_v6_4.broad_cast_message.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 1: CHAR
+  if show.padding then
+    index, second_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Ctrl Msg To Trader Message
+nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.ctrl_msg_to_trader_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Bcast Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message = {}
+
+-- Size: Bcast Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.stream_number.size + 
+  nse_nsecd_orderentry_nnf_v6_4.status.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_200.size
+
+-- Display: Bcast Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Bcast Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stream Number: SHORT
+  index, stream_number = nse_nsecd_orderentry_nnf_v6_4.stream_number.dissect(buffer, index, packet, parent)
+
+  -- Status: SHORT
+  index, status = nse_nsecd_orderentry_nnf_v6_4.status.dissect(buffer, index, packet, parent)
+
+  -- Reserved 200: CHAR
+  if show.padding then
+    index, reserved_200 = nse_nsecd_orderentry_nnf_v6_4.reserved_200.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_200.size
+  end
+
+  return index
+end
+
+-- Dissect: Bcast Cont Msg Message
+nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.bcast_cont_msg_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message.fields(buffer, offset, packet, parent)
+  end
 end
 
 -- Spd Ord Limit Update Out Message
@@ -8157,6 +9001,62 @@ nse_nsecd_orderentry_nnf_v6_4.error_response_out_message.dissect = function(buff
   else
     -- Skip element, add fields directly
     return nse_nsecd_orderentry_nnf_v6_4.error_response_out_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Sign Off Request Out Message
+nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message = {}
+
+-- Size: Sign Off Request Out Message
+nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.user_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_145.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+
+-- Display: Sign Off Request Out Message
+nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Sign Off Request Out Message
+nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- User Id: LONG
+  index, user_id = nse_nsecd_orderentry_nnf_v6_4.user_id.dissect(buffer, index, packet, parent)
+
+  -- Reserved 145: CHAR
+  if show.padding then
+    index, reserved_145 = nse_nsecd_orderentry_nnf_v6_4.reserved_145.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_145.size
+  end
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecd_orderentry_nnf_v6_4.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Sign Off Request Out Message
+nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.sign_off_request_out_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -10790,6 +11690,306 @@ nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_2.dissect = function(buffer, o
   end
 end
 
+-- Batch Spread Cxl Out Message
+nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message = {}
+
+-- Size: Batch Spread Cxl Out Message
+nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.participant_type_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.competitor_period_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.solicitor_period_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.mod_cxl_by_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_9.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reason_code_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.start_alpha_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.end_alpha_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.token_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.contract_desc.size + 
+  nse_nsecd_orderentry_nnf_v6_4.op_broker_id_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fillerx_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_options_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fillery_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_type_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_number_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.account_number_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book_type_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_vol_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_vol_remaining_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.total_vol_remaining_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume_filled_today_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.price_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trigger_price_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.good_till_date_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.entry_date_time_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.min_fill_aon_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_modified_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.st_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.branch_id_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trader_id_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.broker_id_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.size + 
+  nse_nsecd_orderentry_nnf_v6_4.open_close_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlor_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pro_client_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlement_period_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_17.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_18.size + 
+  nse_nsecd_orderentry_nnf_v6_4.nnf_field.size + 
+  nse_nsecd_orderentry_nnf_v6_4.mkt_replay.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pan.size + 
+  nse_nsecd_orderentry_nnf_v6_4.algo_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_52.size + 
+  nse_nsecd_orderentry_nnf_v6_4.price_diff.size + 
+  nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_3.size
+
+-- Display: Batch Spread Cxl Out Message
+nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Batch Spread Cxl Out Message
+nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Participant Type 1: CHAR
+  index, participant_type_1 = nse_nsecd_orderentry_nnf_v6_4.participant_type_1.dissect(buffer, index, packet, parent)
+
+  -- Filler 1: CHAR
+  if show.padding then
+    index, filler_1 = nse_nsecd_orderentry_nnf_v6_4.filler_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_1.size
+  end
+
+  -- Competitor Period 1: SHORT
+  index, competitor_period_1 = nse_nsecd_orderentry_nnf_v6_4.competitor_period_1.dissect(buffer, index, packet, parent)
+
+  -- Solicitor Period 1: SHORT
+  index, solicitor_period_1 = nse_nsecd_orderentry_nnf_v6_4.solicitor_period_1.dissect(buffer, index, packet, parent)
+
+  -- Mod Cxl By 1: CHAR
+  index, mod_cxl_by_1 = nse_nsecd_orderentry_nnf_v6_4.mod_cxl_by_1.dissect(buffer, index, packet, parent)
+
+  -- Filler 9: CHAR
+  if show.padding then
+    index, filler_9 = nse_nsecd_orderentry_nnf_v6_4.filler_9.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_9.size
+  end
+
+  -- Reason Code 1: SHORT
+  index, reason_code_1 = nse_nsecd_orderentry_nnf_v6_4.reason_code_1.dissect(buffer, index, packet, parent)
+
+  -- Start Alpha 1: CHAR
+  index, start_alpha_1 = nse_nsecd_orderentry_nnf_v6_4.start_alpha_1.dissect(buffer, index, packet, parent)
+
+  -- End Alpha 1: CHAR
+  index, end_alpha_1 = nse_nsecd_orderentry_nnf_v6_4.end_alpha_1.dissect(buffer, index, packet, parent)
+
+  -- Token 1: LONG
+  index, token_1 = nse_nsecd_orderentry_nnf_v6_4.token_1.dissect(buffer, index, packet, parent)
+
+  -- Contract Desc: Struct of 6 fields
+  index, contract_desc = nse_nsecd_orderentry_nnf_v6_4.contract_desc.dissect(buffer, index, packet, parent)
+
+  -- Op Broker Id 1: CHAR
+  index, op_broker_id_1 = nse_nsecd_orderentry_nnf_v6_4.op_broker_id_1.dissect(buffer, index, packet, parent)
+
+  -- Fillerx 1: CHAR
+  if show.padding then
+    index, fillerx_1 = nse_nsecd_orderentry_nnf_v6_4.fillerx_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fillerx_1.size
+  end
+
+  -- Filler Options 1: CHAR
+  if show.padding then
+    index, filler_options_1 = nse_nsecd_orderentry_nnf_v6_4.filler_options_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_options_1.size
+  end
+
+  -- Fillery 1: CHAR
+  if show.padding then
+    index, fillery_1 = nse_nsecd_orderentry_nnf_v6_4.fillery_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fillery_1.size
+  end
+
+  -- Order Type 1: SHORT
+  index, order_type_1 = nse_nsecd_orderentry_nnf_v6_4.order_type_1.dissect(buffer, index, packet, parent)
+
+  -- Order Number 1: DOUBLE
+  index, order_number_1 = nse_nsecd_orderentry_nnf_v6_4.order_number_1.dissect(buffer, index, packet, parent)
+
+  -- Account Number 1: CHAR
+  index, account_number_1 = nse_nsecd_orderentry_nnf_v6_4.account_number_1.dissect(buffer, index, packet, parent)
+
+  -- Book Type 1: SHORT
+  index, book_type_1 = nse_nsecd_orderentry_nnf_v6_4.book_type_1.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell 1: SHORT
+  index, buy_sell_1 = nse_nsecd_orderentry_nnf_v6_4.buy_sell_1.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Vol 1: LONG
+  index, disclosed_vol_1 = nse_nsecd_orderentry_nnf_v6_4.disclosed_vol_1.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Vol Remaining 1: LONG
+  index, disclosed_vol_remaining_1 = nse_nsecd_orderentry_nnf_v6_4.disclosed_vol_remaining_1.dissect(buffer, index, packet, parent)
+
+  -- Total Vol Remaining 1: LONG
+  index, total_vol_remaining_1 = nse_nsecd_orderentry_nnf_v6_4.total_vol_remaining_1.dissect(buffer, index, packet, parent)
+
+  -- Volume 1: LONG
+  index, volume_1 = nse_nsecd_orderentry_nnf_v6_4.volume_1.dissect(buffer, index, packet, parent)
+
+  -- Volume Filled Today 1: LONG
+  index, volume_filled_today_1 = nse_nsecd_orderentry_nnf_v6_4.volume_filled_today_1.dissect(buffer, index, packet, parent)
+
+  -- Price 1: LONG
+  index, price_1 = nse_nsecd_orderentry_nnf_v6_4.price_1.dissect(buffer, index, packet, parent)
+
+  -- Trigger Price 1: LONG
+  index, trigger_price_1 = nse_nsecd_orderentry_nnf_v6_4.trigger_price_1.dissect(buffer, index, packet, parent)
+
+  -- Good Till Date 1: LONG
+  index, good_till_date_1 = nse_nsecd_orderentry_nnf_v6_4.good_till_date_1.dissect(buffer, index, packet, parent)
+
+  -- Entry Date Time 1: LONG
+  index, entry_date_time_1 = nse_nsecd_orderentry_nnf_v6_4.entry_date_time_1.dissect(buffer, index, packet, parent)
+
+  -- Min Fill Aon 1: LONG
+  index, min_fill_aon_1 = nse_nsecd_orderentry_nnf_v6_4.min_fill_aon_1.dissect(buffer, index, packet, parent)
+
+  -- Last Modified 1: LONG
+  index, last_modified_1 = nse_nsecd_orderentry_nnf_v6_4.last_modified_1.dissect(buffer, index, packet, parent)
+
+  -- St Order Flags: Struct of 14 fields
+  index, st_order_flags = nse_nsecd_orderentry_nnf_v6_4.st_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Branch Id 1: SHORT
+  index, branch_id_1 = nse_nsecd_orderentry_nnf_v6_4.branch_id_1.dissect(buffer, index, packet, parent)
+
+  -- Trader Id 1: LONG
+  index, trader_id_1 = nse_nsecd_orderentry_nnf_v6_4.trader_id_1.dissect(buffer, index, packet, parent)
+
+  -- Broker Id 1: CHAR
+  index, broker_id_1 = nse_nsecd_orderentry_nnf_v6_4.broker_id_1.dissect(buffer, index, packet, parent)
+
+  -- C Ord Filler: CHAR
+  index, c_ord_filler = nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.dissect(buffer, index, packet, parent)
+
+  -- Open Close 1: CHAR
+  index, open_close_1 = nse_nsecd_orderentry_nnf_v6_4.open_close_1.dissect(buffer, index, packet, parent)
+
+  -- Settlor 1: CHAR
+  index, settlor_1 = nse_nsecd_orderentry_nnf_v6_4.settlor_1.dissect(buffer, index, packet, parent)
+
+  -- Pro Client 1: SHORT
+  index, pro_client_1 = nse_nsecd_orderentry_nnf_v6_4.pro_client_1.dissect(buffer, index, packet, parent)
+
+  -- Settlement Period 1: SHORT
+  index, settlement_period_1 = nse_nsecd_orderentry_nnf_v6_4.settlement_period_1.dissect(buffer, index, packet, parent)
+
+  -- Additional Order Flags: Struct of 6 fields
+  index, additional_order_flags = nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecd_orderentry_nnf_v6_4.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+  end
+
+  -- Reserved 2: SHORT
+  if show.padding then
+    index, reserved_2 = nse_nsecd_orderentry_nnf_v6_4.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_2.size
+  end
+
+  -- Filler 17: CHAR
+  if show.padding then
+    index, filler_17 = nse_nsecd_orderentry_nnf_v6_4.filler_17.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_17.size
+  end
+
+  -- Filler 18: CHAR
+  if show.padding then
+    index, filler_18 = nse_nsecd_orderentry_nnf_v6_4.filler_18.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_18.size
+  end
+
+  -- Nnf Field: DOUBLE
+  index, nnf_field = nse_nsecd_orderentry_nnf_v6_4.nnf_field.dissect(buffer, index, packet, parent)
+
+  -- Mkt Replay: LONG LONG
+  index, mkt_replay = nse_nsecd_orderentry_nnf_v6_4.mkt_replay.dissect(buffer, index, packet, parent)
+
+  -- Pan: CHAR
+  index, pan = nse_nsecd_orderentry_nnf_v6_4.pan.dissect(buffer, index, packet, parent)
+
+  -- Algo Id: LONG
+  index, algo_id = nse_nsecd_orderentry_nnf_v6_4.algo_id.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 2: SHORT
+  if show.padding then
+    index, second_reserved_2 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size
+  end
+
+  -- Last Activity Reference: LONG LONG
+  index, last_activity_reference = nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.dissect(buffer, index, packet, parent)
+
+  -- Reserved 52: CHAR
+  if show.padding then
+    index, reserved_52 = nse_nsecd_orderentry_nnf_v6_4.reserved_52.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_52.size
+  end
+
+  -- Price Diff: LONG
+  index, price_diff = nse_nsecd_orderentry_nnf_v6_4.price_diff.dissect(buffer, index, packet, parent)
+
+  -- Ms Spd Leg Info Leg 2: Struct of 19 fields
+  index, ms_spd_leg_info_leg_2 = nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_2.dissect(buffer, index, packet, parent)
+
+  -- Ms Spd Leg Info Leg 3: Struct of 19 fields
+  index, ms_spd_leg_info_leg_3 = nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_3.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Batch Spread Cxl Out Message
+nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.batch_spread_cxl_out_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Thrl Order Error Message
 nse_nsecd_orderentry_nnf_v6_4.thrl_order_error_message = {}
 
@@ -11387,6 +12587,306 @@ nse_nsecd_orderentry_nnf_v6_4.twol_order_error_message.dissect = function(buffer
   else
     -- Skip element, add fields directly
     return nse_nsecd_orderentry_nnf_v6_4.twol_order_error_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Sp Order Error Message
+nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message = {}
+
+-- Size: Sp Order Error Message
+nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.participant_type_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.competitor_period_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.solicitor_period_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.mod_cxl_by_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_9.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reason_code_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.start_alpha_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.end_alpha_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.token_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.contract_desc.size + 
+  nse_nsecd_orderentry_nnf_v6_4.op_broker_id_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fillerx_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_options_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fillery_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_type_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_number_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.account_number_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book_type_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_vol_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_vol_remaining_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.total_vol_remaining_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume_filled_today_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.price_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trigger_price_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.good_till_date_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.entry_date_time_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.min_fill_aon_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_modified_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.st_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.branch_id_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trader_id_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.broker_id_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.size + 
+  nse_nsecd_orderentry_nnf_v6_4.open_close_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlor_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pro_client_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlement_period_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_17.size + 
+  nse_nsecd_orderentry_nnf_v6_4.filler_18.size + 
+  nse_nsecd_orderentry_nnf_v6_4.nnf_field.size + 
+  nse_nsecd_orderentry_nnf_v6_4.mkt_replay.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pan.size + 
+  nse_nsecd_orderentry_nnf_v6_4.algo_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_52.size + 
+  nse_nsecd_orderentry_nnf_v6_4.price_diff.size + 
+  nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_3.size
+
+-- Display: Sp Order Error Message
+nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Sp Order Error Message
+nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Participant Type 1: CHAR
+  index, participant_type_1 = nse_nsecd_orderentry_nnf_v6_4.participant_type_1.dissect(buffer, index, packet, parent)
+
+  -- Filler 1: CHAR
+  if show.padding then
+    index, filler_1 = nse_nsecd_orderentry_nnf_v6_4.filler_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_1.size
+  end
+
+  -- Competitor Period 1: SHORT
+  index, competitor_period_1 = nse_nsecd_orderentry_nnf_v6_4.competitor_period_1.dissect(buffer, index, packet, parent)
+
+  -- Solicitor Period 1: SHORT
+  index, solicitor_period_1 = nse_nsecd_orderentry_nnf_v6_4.solicitor_period_1.dissect(buffer, index, packet, parent)
+
+  -- Mod Cxl By 1: CHAR
+  index, mod_cxl_by_1 = nse_nsecd_orderentry_nnf_v6_4.mod_cxl_by_1.dissect(buffer, index, packet, parent)
+
+  -- Filler 9: CHAR
+  if show.padding then
+    index, filler_9 = nse_nsecd_orderentry_nnf_v6_4.filler_9.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_9.size
+  end
+
+  -- Reason Code 1: SHORT
+  index, reason_code_1 = nse_nsecd_orderentry_nnf_v6_4.reason_code_1.dissect(buffer, index, packet, parent)
+
+  -- Start Alpha 1: CHAR
+  index, start_alpha_1 = nse_nsecd_orderentry_nnf_v6_4.start_alpha_1.dissect(buffer, index, packet, parent)
+
+  -- End Alpha 1: CHAR
+  index, end_alpha_1 = nse_nsecd_orderentry_nnf_v6_4.end_alpha_1.dissect(buffer, index, packet, parent)
+
+  -- Token 1: LONG
+  index, token_1 = nse_nsecd_orderentry_nnf_v6_4.token_1.dissect(buffer, index, packet, parent)
+
+  -- Contract Desc: Struct of 6 fields
+  index, contract_desc = nse_nsecd_orderentry_nnf_v6_4.contract_desc.dissect(buffer, index, packet, parent)
+
+  -- Op Broker Id 1: CHAR
+  index, op_broker_id_1 = nse_nsecd_orderentry_nnf_v6_4.op_broker_id_1.dissect(buffer, index, packet, parent)
+
+  -- Fillerx 1: CHAR
+  if show.padding then
+    index, fillerx_1 = nse_nsecd_orderentry_nnf_v6_4.fillerx_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fillerx_1.size
+  end
+
+  -- Filler Options 1: CHAR
+  if show.padding then
+    index, filler_options_1 = nse_nsecd_orderentry_nnf_v6_4.filler_options_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_options_1.size
+  end
+
+  -- Fillery 1: CHAR
+  if show.padding then
+    index, fillery_1 = nse_nsecd_orderentry_nnf_v6_4.fillery_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fillery_1.size
+  end
+
+  -- Order Type 1: SHORT
+  index, order_type_1 = nse_nsecd_orderentry_nnf_v6_4.order_type_1.dissect(buffer, index, packet, parent)
+
+  -- Order Number 1: DOUBLE
+  index, order_number_1 = nse_nsecd_orderentry_nnf_v6_4.order_number_1.dissect(buffer, index, packet, parent)
+
+  -- Account Number 1: CHAR
+  index, account_number_1 = nse_nsecd_orderentry_nnf_v6_4.account_number_1.dissect(buffer, index, packet, parent)
+
+  -- Book Type 1: SHORT
+  index, book_type_1 = nse_nsecd_orderentry_nnf_v6_4.book_type_1.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell 1: SHORT
+  index, buy_sell_1 = nse_nsecd_orderentry_nnf_v6_4.buy_sell_1.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Vol 1: LONG
+  index, disclosed_vol_1 = nse_nsecd_orderentry_nnf_v6_4.disclosed_vol_1.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Vol Remaining 1: LONG
+  index, disclosed_vol_remaining_1 = nse_nsecd_orderentry_nnf_v6_4.disclosed_vol_remaining_1.dissect(buffer, index, packet, parent)
+
+  -- Total Vol Remaining 1: LONG
+  index, total_vol_remaining_1 = nse_nsecd_orderentry_nnf_v6_4.total_vol_remaining_1.dissect(buffer, index, packet, parent)
+
+  -- Volume 1: LONG
+  index, volume_1 = nse_nsecd_orderentry_nnf_v6_4.volume_1.dissect(buffer, index, packet, parent)
+
+  -- Volume Filled Today 1: LONG
+  index, volume_filled_today_1 = nse_nsecd_orderentry_nnf_v6_4.volume_filled_today_1.dissect(buffer, index, packet, parent)
+
+  -- Price 1: LONG
+  index, price_1 = nse_nsecd_orderentry_nnf_v6_4.price_1.dissect(buffer, index, packet, parent)
+
+  -- Trigger Price 1: LONG
+  index, trigger_price_1 = nse_nsecd_orderentry_nnf_v6_4.trigger_price_1.dissect(buffer, index, packet, parent)
+
+  -- Good Till Date 1: LONG
+  index, good_till_date_1 = nse_nsecd_orderentry_nnf_v6_4.good_till_date_1.dissect(buffer, index, packet, parent)
+
+  -- Entry Date Time 1: LONG
+  index, entry_date_time_1 = nse_nsecd_orderentry_nnf_v6_4.entry_date_time_1.dissect(buffer, index, packet, parent)
+
+  -- Min Fill Aon 1: LONG
+  index, min_fill_aon_1 = nse_nsecd_orderentry_nnf_v6_4.min_fill_aon_1.dissect(buffer, index, packet, parent)
+
+  -- Last Modified 1: LONG
+  index, last_modified_1 = nse_nsecd_orderentry_nnf_v6_4.last_modified_1.dissect(buffer, index, packet, parent)
+
+  -- St Order Flags: Struct of 14 fields
+  index, st_order_flags = nse_nsecd_orderentry_nnf_v6_4.st_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Branch Id 1: SHORT
+  index, branch_id_1 = nse_nsecd_orderentry_nnf_v6_4.branch_id_1.dissect(buffer, index, packet, parent)
+
+  -- Trader Id 1: LONG
+  index, trader_id_1 = nse_nsecd_orderentry_nnf_v6_4.trader_id_1.dissect(buffer, index, packet, parent)
+
+  -- Broker Id 1: CHAR
+  index, broker_id_1 = nse_nsecd_orderentry_nnf_v6_4.broker_id_1.dissect(buffer, index, packet, parent)
+
+  -- C Ord Filler: CHAR
+  index, c_ord_filler = nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.dissect(buffer, index, packet, parent)
+
+  -- Open Close 1: CHAR
+  index, open_close_1 = nse_nsecd_orderentry_nnf_v6_4.open_close_1.dissect(buffer, index, packet, parent)
+
+  -- Settlor 1: CHAR
+  index, settlor_1 = nse_nsecd_orderentry_nnf_v6_4.settlor_1.dissect(buffer, index, packet, parent)
+
+  -- Pro Client 1: SHORT
+  index, pro_client_1 = nse_nsecd_orderentry_nnf_v6_4.pro_client_1.dissect(buffer, index, packet, parent)
+
+  -- Settlement Period 1: SHORT
+  index, settlement_period_1 = nse_nsecd_orderentry_nnf_v6_4.settlement_period_1.dissect(buffer, index, packet, parent)
+
+  -- Additional Order Flags: Struct of 6 fields
+  index, additional_order_flags = nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecd_orderentry_nnf_v6_4.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+  end
+
+  -- Reserved 2: SHORT
+  if show.padding then
+    index, reserved_2 = nse_nsecd_orderentry_nnf_v6_4.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_2.size
+  end
+
+  -- Filler 17: CHAR
+  if show.padding then
+    index, filler_17 = nse_nsecd_orderentry_nnf_v6_4.filler_17.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_17.size
+  end
+
+  -- Filler 18: CHAR
+  if show.padding then
+    index, filler_18 = nse_nsecd_orderentry_nnf_v6_4.filler_18.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.filler_18.size
+  end
+
+  -- Nnf Field: DOUBLE
+  index, nnf_field = nse_nsecd_orderentry_nnf_v6_4.nnf_field.dissect(buffer, index, packet, parent)
+
+  -- Mkt Replay: LONG LONG
+  index, mkt_replay = nse_nsecd_orderentry_nnf_v6_4.mkt_replay.dissect(buffer, index, packet, parent)
+
+  -- Pan: CHAR
+  index, pan = nse_nsecd_orderentry_nnf_v6_4.pan.dissect(buffer, index, packet, parent)
+
+  -- Algo Id: LONG
+  index, algo_id = nse_nsecd_orderentry_nnf_v6_4.algo_id.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 2: SHORT
+  if show.padding then
+    index, second_reserved_2 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size
+  end
+
+  -- Last Activity Reference: LONG LONG
+  index, last_activity_reference = nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.dissect(buffer, index, packet, parent)
+
+  -- Reserved 52: CHAR
+  if show.padding then
+    index, reserved_52 = nse_nsecd_orderentry_nnf_v6_4.reserved_52.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_52.size
+  end
+
+  -- Price Diff: LONG
+  index, price_diff = nse_nsecd_orderentry_nnf_v6_4.price_diff.dissect(buffer, index, packet, parent)
+
+  -- Ms Spd Leg Info Leg 2: Struct of 19 fields
+  index, ms_spd_leg_info_leg_2 = nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_2.dissect(buffer, index, packet, parent)
+
+  -- Ms Spd Leg Info Leg 3: Struct of 19 fields
+  index, ms_spd_leg_info_leg_3 = nse_nsecd_orderentry_nnf_v6_4.ms_spd_leg_info_leg_3.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Sp Order Error Message
+nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.sp_order_error_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -15590,6 +17090,278 @@ nse_nsecd_orderentry_nnf_v6_4.sp_board_lot_out_message.dissect = function(buffer
   end
 end
 
+-- Price Confirmation Message
+nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message = {}
+
+-- Size: Price Confirmation Message
+nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.participant_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.competitor_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.solicitor_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.modified_cancelled_by.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reason_code.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_4.size + 
+  nse_nsecd_orderentry_nnf_v6_4.token_no.size + 
+  nse_nsecd_orderentry_nnf_v6_4.contract_desc.size + 
+  nse_nsecd_orderentry_nnf_v6_4.counter_party_broker_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.closeout_flag.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_number.size + 
+  nse_nsecd_orderentry_nnf_v6_4.account_number.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell_indicator.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_volume_remaining.size + 
+  nse_nsecd_orderentry_nnf_v6_4.total_volume_remaining.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume_filled_today.size + 
+  nse_nsecd_orderentry_nnf_v6_4.price.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trigger_price.size + 
+  nse_nsecd_orderentry_nnf_v6_4.good_till_date.size + 
+  nse_nsecd_orderentry_nnf_v6_4.entry_date_time.size + 
+  nse_nsecd_orderentry_nnf_v6_4.minimum_fill_aon_volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_modified.size + 
+  nse_nsecd_orderentry_nnf_v6_4.st_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.branch_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trader_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.broker_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.size + 
+  nse_nsecd_orderentry_nnf_v6_4.open_close.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlor.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pro_client_indicator.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlement_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reference.size + 
+  nse_nsecd_orderentry_nnf_v6_4.nnf_field.size + 
+  nse_nsecd_orderentry_nnf_v6_4.mkt_replay.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pan.size + 
+  nse_nsecd_orderentry_nnf_v6_4.algo_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_52.size
+
+-- Display: Price Confirmation Message
+nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Price Confirmation Message
+nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Participant Type: CHAR
+  index, participant_type = nse_nsecd_orderentry_nnf_v6_4.participant_type.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecd_orderentry_nnf_v6_4.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+  end
+
+  -- Competitor Period: SHORT
+  index, competitor_period = nse_nsecd_orderentry_nnf_v6_4.competitor_period.dissect(buffer, index, packet, parent)
+
+  -- Solicitor Period: SHORT
+  index, solicitor_period = nse_nsecd_orderentry_nnf_v6_4.solicitor_period.dissect(buffer, index, packet, parent)
+
+  -- Modified Cancelled By: CHAR
+  index, modified_cancelled_by = nse_nsecd_orderentry_nnf_v6_4.modified_cancelled_by.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 1: CHAR
+  if show.padding then
+    index, second_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.size
+  end
+
+  -- Reason Code: SHORT
+  index, reason_code = nse_nsecd_orderentry_nnf_v6_4.reason_code.dissect(buffer, index, packet, parent)
+
+  -- Reserved 4: CHAR
+  if show.padding then
+    index, reserved_4 = nse_nsecd_orderentry_nnf_v6_4.reserved_4.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_4.size
+  end
+
+  -- Token No: LONG
+  index, token_no = nse_nsecd_orderentry_nnf_v6_4.token_no.dissect(buffer, index, packet, parent)
+
+  -- Contract Desc: Struct of 6 fields
+  index, contract_desc = nse_nsecd_orderentry_nnf_v6_4.contract_desc.dissect(buffer, index, packet, parent)
+
+  -- Counter Party Broker Id: CHAR
+  index, counter_party_broker_id = nse_nsecd_orderentry_nnf_v6_4.counter_party_broker_id.dissect(buffer, index, packet, parent)
+
+  -- Third Reserved 1: CHAR
+  if show.padding then
+    index, third_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.size
+  end
+
+  -- Reserved 2: SHORT
+  if show.padding then
+    index, reserved_2 = nse_nsecd_orderentry_nnf_v6_4.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_2.size
+  end
+
+  -- Closeout Flag: CHAR
+  index, closeout_flag = nse_nsecd_orderentry_nnf_v6_4.closeout_flag.dissect(buffer, index, packet, parent)
+
+  -- Fourth Reserved 1: CHAR
+  if show.padding then
+    index, fourth_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.size
+  end
+
+  -- Order Type: SHORT
+  index, order_type = nse_nsecd_orderentry_nnf_v6_4.order_type.dissect(buffer, index, packet, parent)
+
+  -- Order Number: DOUBLE
+  index, order_number = nse_nsecd_orderentry_nnf_v6_4.order_number.dissect(buffer, index, packet, parent)
+
+  -- Account Number: CHAR
+  index, account_number = nse_nsecd_orderentry_nnf_v6_4.account_number.dissect(buffer, index, packet, parent)
+
+  -- Book Type: SHORT
+  index, book_type = nse_nsecd_orderentry_nnf_v6_4.book_type.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell Indicator: SHORT
+  index, buy_sell_indicator = nse_nsecd_orderentry_nnf_v6_4.buy_sell_indicator.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Volume: LONG
+  index, disclosed_volume = nse_nsecd_orderentry_nnf_v6_4.disclosed_volume.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Volume Remaining: LONG
+  index, disclosed_volume_remaining = nse_nsecd_orderentry_nnf_v6_4.disclosed_volume_remaining.dissect(buffer, index, packet, parent)
+
+  -- Total Volume Remaining: LONG
+  index, total_volume_remaining = nse_nsecd_orderentry_nnf_v6_4.total_volume_remaining.dissect(buffer, index, packet, parent)
+
+  -- Volume: LONG
+  index, volume = nse_nsecd_orderentry_nnf_v6_4.volume.dissect(buffer, index, packet, parent)
+
+  -- Volume Filled Today: LONG
+  index, volume_filled_today = nse_nsecd_orderentry_nnf_v6_4.volume_filled_today.dissect(buffer, index, packet, parent)
+
+  -- Price: LONG
+  index, price = nse_nsecd_orderentry_nnf_v6_4.price.dissect(buffer, index, packet, parent)
+
+  -- Trigger Price: LONG
+  index, trigger_price = nse_nsecd_orderentry_nnf_v6_4.trigger_price.dissect(buffer, index, packet, parent)
+
+  -- Good Till Date: LONG
+  index, good_till_date = nse_nsecd_orderentry_nnf_v6_4.good_till_date.dissect(buffer, index, packet, parent)
+
+  -- Entry Date Time: LONG
+  index, entry_date_time = nse_nsecd_orderentry_nnf_v6_4.entry_date_time.dissect(buffer, index, packet, parent)
+
+  -- Minimum Fill Aon Volume: LONG
+  index, minimum_fill_aon_volume = nse_nsecd_orderentry_nnf_v6_4.minimum_fill_aon_volume.dissect(buffer, index, packet, parent)
+
+  -- Last Modified: LONG
+  index, last_modified = nse_nsecd_orderentry_nnf_v6_4.last_modified.dissect(buffer, index, packet, parent)
+
+  -- St Order Flags: Struct of 14 fields
+  index, st_order_flags = nse_nsecd_orderentry_nnf_v6_4.st_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Branch Id: SHORT
+  index, branch_id = nse_nsecd_orderentry_nnf_v6_4.branch_id.dissect(buffer, index, packet, parent)
+
+  -- Trader Id: LONG
+  index, trader_id = nse_nsecd_orderentry_nnf_v6_4.trader_id.dissect(buffer, index, packet, parent)
+
+  -- Broker Id: CHAR
+  index, broker_id = nse_nsecd_orderentry_nnf_v6_4.broker_id.dissect(buffer, index, packet, parent)
+
+  -- C Ord Filler: CHAR
+  index, c_ord_filler = nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.dissect(buffer, index, packet, parent)
+
+  -- Open Close: CHAR
+  index, open_close = nse_nsecd_orderentry_nnf_v6_4.open_close.dissect(buffer, index, packet, parent)
+
+  -- Settlor: CHAR
+  index, settlor = nse_nsecd_orderentry_nnf_v6_4.settlor.dissect(buffer, index, packet, parent)
+
+  -- Pro Client Indicator: SHORT
+  index, pro_client_indicator = nse_nsecd_orderentry_nnf_v6_4.pro_client_indicator.dissect(buffer, index, packet, parent)
+
+  -- Settlement Period: SHORT
+  index, settlement_period = nse_nsecd_orderentry_nnf_v6_4.settlement_period.dissect(buffer, index, packet, parent)
+
+  -- Additional Order Flags: Struct of 6 fields
+  index, additional_order_flags = nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Fifth Reserved 1: CHAR
+  if show.padding then
+    index, fifth_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.size
+  end
+
+  -- Reference: CHAR
+  index, reference = nse_nsecd_orderentry_nnf_v6_4.reference.dissect(buffer, index, packet, parent)
+
+  -- Nnf Field: DOUBLE
+  index, nnf_field = nse_nsecd_orderentry_nnf_v6_4.nnf_field.dissect(buffer, index, packet, parent)
+
+  -- Mkt Replay: LONG LONG
+  index, mkt_replay = nse_nsecd_orderentry_nnf_v6_4.mkt_replay.dissect(buffer, index, packet, parent)
+
+  -- Pan: CHAR
+  index, pan = nse_nsecd_orderentry_nnf_v6_4.pan.dissect(buffer, index, packet, parent)
+
+  -- Algo Id: LONG
+  index, algo_id = nse_nsecd_orderentry_nnf_v6_4.algo_id.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 2: SHORT
+  if show.padding then
+    index, second_reserved_2 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size
+  end
+
+  -- Last Activity Reference: LONG LONG
+  index, last_activity_reference = nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.dissect(buffer, index, packet, parent)
+
+  -- Reserved 52: CHAR
+  if show.padding then
+    index, reserved_52 = nse_nsecd_orderentry_nnf_v6_4.reserved_52.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_52.size
+  end
+
+  return index
+end
+
+-- Dissect: Price Confirmation Message
+nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.price_confirmation_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Batch Order Cancel Message
 nse_nsecd_orderentry_nnf_v6_4.batch_order_cancel_message = {}
 
@@ -18582,6 +20354,278 @@ nse_nsecd_orderentry_nnf_v6_4.order_mod_out_message.dissect = function(buffer, o
   end
 end
 
+-- Neg Order By Cpid Message
+nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message = {}
+
+-- Size: Neg Order By Cpid Message
+nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.participant_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.competitor_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.solicitor_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.modified_cancelled_by.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reason_code.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_4.size + 
+  nse_nsecd_orderentry_nnf_v6_4.token_no.size + 
+  nse_nsecd_orderentry_nnf_v6_4.contract_desc.size + 
+  nse_nsecd_orderentry_nnf_v6_4.counter_party_broker_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.closeout_flag.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_number.size + 
+  nse_nsecd_orderentry_nnf_v6_4.account_number.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell_indicator.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_volume_remaining.size + 
+  nse_nsecd_orderentry_nnf_v6_4.total_volume_remaining.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume_filled_today.size + 
+  nse_nsecd_orderentry_nnf_v6_4.price.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trigger_price.size + 
+  nse_nsecd_orderentry_nnf_v6_4.good_till_date.size + 
+  nse_nsecd_orderentry_nnf_v6_4.entry_date_time.size + 
+  nse_nsecd_orderentry_nnf_v6_4.minimum_fill_aon_volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_modified.size + 
+  nse_nsecd_orderentry_nnf_v6_4.st_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.branch_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trader_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.broker_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.size + 
+  nse_nsecd_orderentry_nnf_v6_4.open_close.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlor.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pro_client_indicator.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlement_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reference.size + 
+  nse_nsecd_orderentry_nnf_v6_4.nnf_field.size + 
+  nse_nsecd_orderentry_nnf_v6_4.mkt_replay.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pan.size + 
+  nse_nsecd_orderentry_nnf_v6_4.algo_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_52.size
+
+-- Display: Neg Order By Cpid Message
+nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Neg Order By Cpid Message
+nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Participant Type: CHAR
+  index, participant_type = nse_nsecd_orderentry_nnf_v6_4.participant_type.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecd_orderentry_nnf_v6_4.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+  end
+
+  -- Competitor Period: SHORT
+  index, competitor_period = nse_nsecd_orderentry_nnf_v6_4.competitor_period.dissect(buffer, index, packet, parent)
+
+  -- Solicitor Period: SHORT
+  index, solicitor_period = nse_nsecd_orderentry_nnf_v6_4.solicitor_period.dissect(buffer, index, packet, parent)
+
+  -- Modified Cancelled By: CHAR
+  index, modified_cancelled_by = nse_nsecd_orderentry_nnf_v6_4.modified_cancelled_by.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 1: CHAR
+  if show.padding then
+    index, second_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.size
+  end
+
+  -- Reason Code: SHORT
+  index, reason_code = nse_nsecd_orderentry_nnf_v6_4.reason_code.dissect(buffer, index, packet, parent)
+
+  -- Reserved 4: CHAR
+  if show.padding then
+    index, reserved_4 = nse_nsecd_orderentry_nnf_v6_4.reserved_4.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_4.size
+  end
+
+  -- Token No: LONG
+  index, token_no = nse_nsecd_orderentry_nnf_v6_4.token_no.dissect(buffer, index, packet, parent)
+
+  -- Contract Desc: Struct of 6 fields
+  index, contract_desc = nse_nsecd_orderentry_nnf_v6_4.contract_desc.dissect(buffer, index, packet, parent)
+
+  -- Counter Party Broker Id: CHAR
+  index, counter_party_broker_id = nse_nsecd_orderentry_nnf_v6_4.counter_party_broker_id.dissect(buffer, index, packet, parent)
+
+  -- Third Reserved 1: CHAR
+  if show.padding then
+    index, third_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.size
+  end
+
+  -- Reserved 2: SHORT
+  if show.padding then
+    index, reserved_2 = nse_nsecd_orderentry_nnf_v6_4.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_2.size
+  end
+
+  -- Closeout Flag: CHAR
+  index, closeout_flag = nse_nsecd_orderentry_nnf_v6_4.closeout_flag.dissect(buffer, index, packet, parent)
+
+  -- Fourth Reserved 1: CHAR
+  if show.padding then
+    index, fourth_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.size
+  end
+
+  -- Order Type: SHORT
+  index, order_type = nse_nsecd_orderentry_nnf_v6_4.order_type.dissect(buffer, index, packet, parent)
+
+  -- Order Number: DOUBLE
+  index, order_number = nse_nsecd_orderentry_nnf_v6_4.order_number.dissect(buffer, index, packet, parent)
+
+  -- Account Number: CHAR
+  index, account_number = nse_nsecd_orderentry_nnf_v6_4.account_number.dissect(buffer, index, packet, parent)
+
+  -- Book Type: SHORT
+  index, book_type = nse_nsecd_orderentry_nnf_v6_4.book_type.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell Indicator: SHORT
+  index, buy_sell_indicator = nse_nsecd_orderentry_nnf_v6_4.buy_sell_indicator.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Volume: LONG
+  index, disclosed_volume = nse_nsecd_orderentry_nnf_v6_4.disclosed_volume.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Volume Remaining: LONG
+  index, disclosed_volume_remaining = nse_nsecd_orderentry_nnf_v6_4.disclosed_volume_remaining.dissect(buffer, index, packet, parent)
+
+  -- Total Volume Remaining: LONG
+  index, total_volume_remaining = nse_nsecd_orderentry_nnf_v6_4.total_volume_remaining.dissect(buffer, index, packet, parent)
+
+  -- Volume: LONG
+  index, volume = nse_nsecd_orderentry_nnf_v6_4.volume.dissect(buffer, index, packet, parent)
+
+  -- Volume Filled Today: LONG
+  index, volume_filled_today = nse_nsecd_orderentry_nnf_v6_4.volume_filled_today.dissect(buffer, index, packet, parent)
+
+  -- Price: LONG
+  index, price = nse_nsecd_orderentry_nnf_v6_4.price.dissect(buffer, index, packet, parent)
+
+  -- Trigger Price: LONG
+  index, trigger_price = nse_nsecd_orderentry_nnf_v6_4.trigger_price.dissect(buffer, index, packet, parent)
+
+  -- Good Till Date: LONG
+  index, good_till_date = nse_nsecd_orderentry_nnf_v6_4.good_till_date.dissect(buffer, index, packet, parent)
+
+  -- Entry Date Time: LONG
+  index, entry_date_time = nse_nsecd_orderentry_nnf_v6_4.entry_date_time.dissect(buffer, index, packet, parent)
+
+  -- Minimum Fill Aon Volume: LONG
+  index, minimum_fill_aon_volume = nse_nsecd_orderentry_nnf_v6_4.minimum_fill_aon_volume.dissect(buffer, index, packet, parent)
+
+  -- Last Modified: LONG
+  index, last_modified = nse_nsecd_orderentry_nnf_v6_4.last_modified.dissect(buffer, index, packet, parent)
+
+  -- St Order Flags: Struct of 14 fields
+  index, st_order_flags = nse_nsecd_orderentry_nnf_v6_4.st_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Branch Id: SHORT
+  index, branch_id = nse_nsecd_orderentry_nnf_v6_4.branch_id.dissect(buffer, index, packet, parent)
+
+  -- Trader Id: LONG
+  index, trader_id = nse_nsecd_orderentry_nnf_v6_4.trader_id.dissect(buffer, index, packet, parent)
+
+  -- Broker Id: CHAR
+  index, broker_id = nse_nsecd_orderentry_nnf_v6_4.broker_id.dissect(buffer, index, packet, parent)
+
+  -- C Ord Filler: CHAR
+  index, c_ord_filler = nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.dissect(buffer, index, packet, parent)
+
+  -- Open Close: CHAR
+  index, open_close = nse_nsecd_orderentry_nnf_v6_4.open_close.dissect(buffer, index, packet, parent)
+
+  -- Settlor: CHAR
+  index, settlor = nse_nsecd_orderentry_nnf_v6_4.settlor.dissect(buffer, index, packet, parent)
+
+  -- Pro Client Indicator: SHORT
+  index, pro_client_indicator = nse_nsecd_orderentry_nnf_v6_4.pro_client_indicator.dissect(buffer, index, packet, parent)
+
+  -- Settlement Period: SHORT
+  index, settlement_period = nse_nsecd_orderentry_nnf_v6_4.settlement_period.dissect(buffer, index, packet, parent)
+
+  -- Additional Order Flags: Struct of 6 fields
+  index, additional_order_flags = nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Fifth Reserved 1: CHAR
+  if show.padding then
+    index, fifth_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.size
+  end
+
+  -- Reference: CHAR
+  index, reference = nse_nsecd_orderentry_nnf_v6_4.reference.dissect(buffer, index, packet, parent)
+
+  -- Nnf Field: DOUBLE
+  index, nnf_field = nse_nsecd_orderentry_nnf_v6_4.nnf_field.dissect(buffer, index, packet, parent)
+
+  -- Mkt Replay: LONG LONG
+  index, mkt_replay = nse_nsecd_orderentry_nnf_v6_4.mkt_replay.dissect(buffer, index, packet, parent)
+
+  -- Pan: CHAR
+  index, pan = nse_nsecd_orderentry_nnf_v6_4.pan.dissect(buffer, index, packet, parent)
+
+  -- Algo Id: LONG
+  index, algo_id = nse_nsecd_orderentry_nnf_v6_4.algo_id.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 2: SHORT
+  if show.padding then
+    index, second_reserved_2 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size
+  end
+
+  -- Last Activity Reference: LONG LONG
+  index, last_activity_reference = nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.dissect(buffer, index, packet, parent)
+
+  -- Reserved 52: CHAR
+  if show.padding then
+    index, reserved_52 = nse_nsecd_orderentry_nnf_v6_4.reserved_52.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_52.size
+  end
+
+  return index
+end
+
+-- Dissect: Neg Order By Cpid Message
+nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.neg_order_by_cpid_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Neg Order To Bl Message
 nse_nsecd_orderentry_nnf_v6_4.neg_order_to_bl_message = {}
 
@@ -19815,6 +21859,7 @@ nse_nsecd_orderentry_nnf_v6_4.server_message_payload.dispatch = {
   [1993] = nse_nsecd_orderentry_nnf_v6_4.spread_trade_report_message.dissect,
   [2001] = nse_nsecd_orderentry_nnf_v6_4.board_lot_out_message.dissect,
   [2008] = nse_nsecd_orderentry_nnf_v6_4.neg_order_to_bl_message.dissect,
+  [2009] = nse_nsecd_orderentry_nnf_v6_4.neg_order_by_cpid_message.dissect,
   [2041] = nse_nsecd_orderentry_nnf_v6_4.order_mod_out_message.dissect,
   [2042] = nse_nsecd_orderentry_nnf_v6_4.order_mod_reject_message.dissect,
   [2071] = nse_nsecd_orderentry_nnf_v6_4.order_cancel_out_message.dissect,
@@ -19826,6 +21871,7 @@ nse_nsecd_orderentry_nnf_v6_4.server_message_payload.dispatch = {
   [2170] = nse_nsecd_orderentry_nnf_v6_4.freeze_to_control_message.dissect,
   [2231] = nse_nsecd_orderentry_nnf_v6_4.order_error_message.dissect,
   [9002] = nse_nsecd_orderentry_nnf_v6_4.batch_order_cancel_message.dissect,
+  [2012] = nse_nsecd_orderentry_nnf_v6_4.price_confirmation_message.dissect,
   [2101] = nse_nsecd_orderentry_nnf_v6_4.sp_board_lot_out_message.dissect,
   [2103] = nse_nsecd_orderentry_nnf_v6_4.twol_board_lot_out_message.dissect,
   [2105] = nse_nsecd_orderentry_nnf_v6_4.thrl_board_lot_out_message.dissect,
@@ -19840,8 +21886,10 @@ nse_nsecd_orderentry_nnf_v6_4.server_message_payload.dispatch = {
   [2132] = nse_nsecd_orderentry_nnf_v6_4.thrl_order_cxl_confirmati_message.dissect,
   [2133] = nse_nsecd_orderentry_nnf_v6_4.sp_order_mod_rej_out_message.dissect,
   [2136] = nse_nsecd_orderentry_nnf_v6_4.sp_order_mod_con_out_message.dissect,
+  [2154] = nse_nsecd_orderentry_nnf_v6_4.sp_order_error_message.dissect,
   [2155] = nse_nsecd_orderentry_nnf_v6_4.twol_order_error_message.dissect,
   [2156] = nse_nsecd_orderentry_nnf_v6_4.thrl_order_error_message.dissect,
+  [9004] = nse_nsecd_orderentry_nnf_v6_4.batch_spread_cxl_out_message.dissect,
   [2212] = nse_nsecd_orderentry_nnf_v6_4.on_stop_notification_message.dissect,
   [2222] = nse_nsecd_orderentry_nnf_v6_4.trade_confirmation_message.dissect,
   [2282] = nse_nsecd_orderentry_nnf_v6_4.trade_cancel_confirm_message.dissect,
@@ -19852,6 +21900,7 @@ nse_nsecd_orderentry_nnf_v6_4.server_message_payload.dispatch = {
   [2287] = nse_nsecd_orderentry_nnf_v6_4.trade_modify_confirm_message.dissect,
   [2301] = nse_nsecd_orderentry_nnf_v6_4.sign_on_request_out_message.dissect,
   [5585] = nse_nsecd_orderentry_nnf_v6_4.sign_off_trader_out_message.dissect,
+  [2321] = nse_nsecd_orderentry_nnf_v6_4.sign_off_request_out_message.dissect,
   [2302] = nse_nsecd_orderentry_nnf_v6_4.error_response_out_message.dissect,
   [2401] = nse_nsecd_orderentry_nnf_v6_4.gr_response_message.dissect,
   [4506] = nse_nsecd_orderentry_nnf_v6_4.giveup_app_confirm_tm_message.dissect,
@@ -19865,6 +21914,12 @@ nse_nsecd_orderentry_nnf_v6_4.server_message_payload.dispatch = {
   [5741] = nse_nsecd_orderentry_nnf_v6_4.reset_user_password_out_message.dissect,
   [5745] = nse_nsecd_orderentry_nnf_v6_4.col_user_status_change_out_message.dissect,
   [5772] = nse_nsecd_orderentry_nnf_v6_4.spd_ord_limit_update_out_message.dissect,
+  [5294] = nse_nsecd_orderentry_nnf_v6_4.bcast_cont_msg_message.dissect,
+  [5295] = nse_nsecd_orderentry_nnf_v6_4.ctrl_msg_to_trader_message.dissect,
+  [5739] = nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_out_message.dissect,
+  [1685] = nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_out_message.dissect,
+  [1687] = nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_out_message.dissect,
+  [1689] = nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_out_message.dissect,
   [7011] = nse_nsecd_orderentry_nnf_v6_4.header_record_message.dissect,
   [7021] = nse_nsecd_orderentry_nnf_v6_4.message_record_message.dissect,
   [7031] = nse_nsecd_orderentry_nnf_v6_4.trailer_record_message.dissect,
@@ -19874,7 +21929,8 @@ nse_nsecd_orderentry_nnf_v6_4.server_message_payload.dispatch = {
   [23001] = nse_nsecd_orderentry_nnf_v6_4.box_sign_on_request_out_message.dissect,
   [20322] = nse_nsecd_orderentry_nnf_v6_4.box_sign_off_message.dissect,
   [23008] = nse_nsecd_orderentry_nnf_v6_4.secure_box_registration_re_message.dissect,
-  [23009] = nse_nsecd_orderentry_nnf_v6_4.secure_box_registration_re_message.dissect,
+  [23009] = nse_nsecd_orderentry_nnf_v6_4.secure_box_registration_response_out_message.dissect,
+  [29024] = nse_nsecd_orderentry_nnf_v6_4.bcast_failover_cont_msg_message.dissect,
 }
 
 -- Dissect: Server Message Payload
@@ -19977,7 +22033,7 @@ nse_nsecd_orderentry_nnf_v6_4.server_message.fields = function(buffer, offset, p
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 40, 2):int()
 
-  -- Server Message Payload: Runtime Type with 66 branches
+  -- Server Message Payload: Runtime Type with 79 branches
   index = nse_nsecd_orderentry_nnf_v6_4.server_message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
@@ -19996,6 +22052,8 @@ nse_nsecd_orderentry_nnf_v6_4.server_message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(nse_nsecd_orderentry_nnf_v6_4.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecd_orderentry_nnf_v6_4.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecd_orderentry_nnf_v6_4.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = nse_nsecd_orderentry_nnf_v6_4.server_message.display(buffer, packet, parent)
@@ -20007,6 +22065,8 @@ nse_nsecd_orderentry_nnf_v6_4.server_message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(nse_nsecd_orderentry_nnf_v6_4.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecd_orderentry_nnf_v6_4.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecd_orderentry_nnf_v6_4.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -20055,6 +22115,12 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.dissect = function(buffer, packet, p
     -- Are minimum number of bytes are available?
     local available, size_of_server_message = server_message_bytes_remaining(buffer, index, end_of_payload)
 
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_message < 40 then
+      parent:add_proto_expert_info(nse_nsecd_orderentry_nnf_v6_4.experts.message_length_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
+
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
       local frame = buffer(0, index + size_of_server_message):tvb()
@@ -20070,6 +22136,23 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.dissect = function(buffer, packet, p
   end
 
   return index
+end
+
+-- Heartbeat Message
+nse_nsecd_orderentry_nnf_v6_4.heartbeat_message = {}
+
+-- Display: Heartbeat Message
+nse_nsecd_orderentry_nnf_v6_4.heartbeat_message.display = function(packet, parent, length)
+  return "Heartbeat Message"
+end
+
+
+-- Dissect: Heartbeat Message
+nse_nsecd_orderentry_nnf_v6_4.heartbeat_message.dissect = function(buffer, offset, packet, parent)
+  local display = nse_nsecd_orderentry_nnf_v6_4.heartbeat_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
 end
 
 -- Box Sign On Request In Message
@@ -20241,6 +22324,262 @@ nse_nsecd_orderentry_nnf_v6_4.download_request_message.dissect = function(buffer
   else
     -- Skip element, add fields directly
     return nse_nsecd_orderentry_nnf_v6_4.download_request_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- User Definition In
+nse_nsecd_orderentry_nnf_v6_4.user_definition_in = {}
+
+-- Size: User Definition In
+nse_nsecd_orderentry_nnf_v6_4.user_definition_in.size =
+  nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.size + 
+  nse_nsecd_orderentry_nnf_v6_4.total_value.size + 
+  nse_nsecd_orderentry_nnf_v6_4.wap.size
+
+-- Display: User Definition In
+nse_nsecd_orderentry_nnf_v6_4.user_definition_in.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: User Definition In
+nse_nsecd_orderentry_nnf_v6_4.user_definition_in.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Cumulative Quantity: LONG
+  index, cumulative_quantity = nse_nsecd_orderentry_nnf_v6_4.cumulative_quantity.dissect(buffer, index, packet, parent)
+
+  -- Total Value: DOUBLE
+  index, total_value = nse_nsecd_orderentry_nnf_v6_4.total_value.dissect(buffer, index, packet, parent)
+
+  -- Wap: LONG
+  index, wap = nse_nsecd_orderentry_nnf_v6_4.wap.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: User Definition In
+nse_nsecd_orderentry_nnf_v6_4.user_definition_in.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_definition_in, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.user_definition_in.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.user_definition_in.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.user_definition_in.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Cust Mba Wap Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message = {}
+
+-- Size: Cust Mba Wap Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.token.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell.size + 
+  nse_nsecd_orderentry_nnf_v6_4.user_definition_in.size
+
+-- Display: Cust Mba Wap Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Cust Mba Wap Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Token: LONG
+  index, token = nse_nsecd_orderentry_nnf_v6_4.token.dissect(buffer, index, packet, parent)
+
+  -- Book: SHORT
+  index, book = nse_nsecd_orderentry_nnf_v6_4.book.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell: SHORT
+  index, buy_sell = nse_nsecd_orderentry_nnf_v6_4.buy_sell.dissect(buffer, index, packet, parent)
+
+  -- User Definition In: Struct of 3 fields
+  index, user_definition_in = nse_nsecd_orderentry_nnf_v6_4.user_definition_in.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Cust Mba Wap Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_wap_inq_in_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Cust Mba Value Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message = {}
+
+-- Size: Cust Mba Value Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.token.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell.size + 
+  nse_nsecd_orderentry_nnf_v6_4.user_definition_in.size
+
+-- Display: Cust Mba Value Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Cust Mba Value Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Token: LONG
+  index, token = nse_nsecd_orderentry_nnf_v6_4.token.dissect(buffer, index, packet, parent)
+
+  -- Book: SHORT
+  index, book = nse_nsecd_orderentry_nnf_v6_4.book.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell: SHORT
+  index, buy_sell = nse_nsecd_orderentry_nnf_v6_4.buy_sell.dissect(buffer, index, packet, parent)
+
+  -- User Definition In: Struct of 3 fields
+  index, user_definition_in = nse_nsecd_orderentry_nnf_v6_4.user_definition_in.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Cust Mba Value Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_value_inq_in_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Cust Mba Qty Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message = {}
+
+-- Size: Cust Mba Qty Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.token.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell.size + 
+  nse_nsecd_orderentry_nnf_v6_4.user_definition_in.size
+
+-- Display: Cust Mba Qty Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Cust Mba Qty Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Token: LONG
+  index, token = nse_nsecd_orderentry_nnf_v6_4.token.dissect(buffer, index, packet, parent)
+
+  -- Book: SHORT
+  index, book = nse_nsecd_orderentry_nnf_v6_4.book.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell: SHORT
+  index, buy_sell = nse_nsecd_orderentry_nnf_v6_4.buy_sell.dissect(buffer, index, packet, parent)
+
+  -- User Definition In: Struct of 3 fields
+  index, user_definition_in = nse_nsecd_orderentry_nnf_v6_4.user_definition_in.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Cust Mba Qty Inq In Message
+nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.cust_mba_qty_inq_in_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- User Trd Mod Cxl Status Chg In Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message = {}
+
+-- Size: User Trd Mod Cxl Status Chg In Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.user_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_7.size
+
+-- Display: User Trd Mod Cxl Status Chg In Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: User Trd Mod Cxl Status Chg In Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- User Id: LONG
+  index, user_id = nse_nsecd_orderentry_nnf_v6_4.user_id.dissect(buffer, index, packet, parent)
+
+  -- Trd Mod Cxl Bit: CHAR
+  index, trd_mod_cxl_bit = nse_nsecd_orderentry_nnf_v6_4.trd_mod_cxl_bit.dissect(buffer, index, packet, parent)
+
+  -- Reserved 7: CHAR
+  if show.padding then
+    index, reserved_7 = nse_nsecd_orderentry_nnf_v6_4.reserved_7.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_7.size
+  end
+
+  return index
+end
+
+-- Dissect: User Trd Mod Cxl Status Chg In Message
+nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.user_trd_mod_cxl_status_chg_in_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message.fields(buffer, offset, packet, parent)
   end
 end
 
@@ -20822,6 +23161,23 @@ nse_nsecd_orderentry_nnf_v6_4.gr_request_message.dissect = function(buffer, offs
     -- Skip element, add fields directly
     return nse_nsecd_orderentry_nnf_v6_4.gr_request_message.fields(buffer, offset, packet, parent)
   end
+end
+
+-- Sign Off Request In Message
+nse_nsecd_orderentry_nnf_v6_4.sign_off_request_in_message = {}
+
+-- Display: Sign Off Request In Message
+nse_nsecd_orderentry_nnf_v6_4.sign_off_request_in_message.display = function(packet, parent, length)
+  return "Sign Off Request In Message"
+end
+
+
+-- Dissect: Sign Off Request In Message
+nse_nsecd_orderentry_nnf_v6_4.sign_off_request_in_message.dissect = function(buffer, offset, packet, parent)
+  local display = nse_nsecd_orderentry_nnf_v6_4.sign_off_request_in_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
 end
 
 -- Sign Off Trader In Message
@@ -23028,6 +25384,278 @@ nse_nsecd_orderentry_nnf_v6_4.price_mod_in_message.dissect = function(buffer, of
   end
 end
 
+-- Kill Switch In Message
+nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message = {}
+
+-- Size: Kill Switch In Message
+nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message.size =
+  nse_nsecd_orderentry_nnf_v6_4.participant_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.competitor_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.solicitor_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.modified_cancelled_by.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reason_code.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_4.size + 
+  nse_nsecd_orderentry_nnf_v6_4.token_no.size + 
+  nse_nsecd_orderentry_nnf_v6_4.contract_desc.size + 
+  nse_nsecd_orderentry_nnf_v6_4.counter_party_broker_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.closeout_flag.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.order_number.size + 
+  nse_nsecd_orderentry_nnf_v6_4.account_number.size + 
+  nse_nsecd_orderentry_nnf_v6_4.book_type.size + 
+  nse_nsecd_orderentry_nnf_v6_4.buy_sell_indicator.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.disclosed_volume_remaining.size + 
+  nse_nsecd_orderentry_nnf_v6_4.total_volume_remaining.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.volume_filled_today.size + 
+  nse_nsecd_orderentry_nnf_v6_4.price.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trigger_price.size + 
+  nse_nsecd_orderentry_nnf_v6_4.good_till_date.size + 
+  nse_nsecd_orderentry_nnf_v6_4.entry_date_time.size + 
+  nse_nsecd_orderentry_nnf_v6_4.minimum_fill_aon_volume.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_modified.size + 
+  nse_nsecd_orderentry_nnf_v6_4.st_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.branch_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.trader_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.broker_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.size + 
+  nse_nsecd_orderentry_nnf_v6_4.open_close.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlor.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pro_client_indicator.size + 
+  nse_nsecd_orderentry_nnf_v6_4.settlement_period.size + 
+  nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.size + 
+  nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reference.size + 
+  nse_nsecd_orderentry_nnf_v6_4.nnf_field.size + 
+  nse_nsecd_orderentry_nnf_v6_4.mkt_replay.size + 
+  nse_nsecd_orderentry_nnf_v6_4.pan.size + 
+  nse_nsecd_orderentry_nnf_v6_4.algo_id.size + 
+  nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size + 
+  nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.size + 
+  nse_nsecd_orderentry_nnf_v6_4.reserved_52.size
+
+-- Display: Kill Switch In Message
+nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Kill Switch In Message
+nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Participant Type: CHAR
+  index, participant_type = nse_nsecd_orderentry_nnf_v6_4.participant_type.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecd_orderentry_nnf_v6_4.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_1.size
+  end
+
+  -- Competitor Period: SHORT
+  index, competitor_period = nse_nsecd_orderentry_nnf_v6_4.competitor_period.dissect(buffer, index, packet, parent)
+
+  -- Solicitor Period: SHORT
+  index, solicitor_period = nse_nsecd_orderentry_nnf_v6_4.solicitor_period.dissect(buffer, index, packet, parent)
+
+  -- Modified Cancelled By: CHAR
+  index, modified_cancelled_by = nse_nsecd_orderentry_nnf_v6_4.modified_cancelled_by.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 1: CHAR
+  if show.padding then
+    index, second_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_1.size
+  end
+
+  -- Reason Code: SHORT
+  index, reason_code = nse_nsecd_orderentry_nnf_v6_4.reason_code.dissect(buffer, index, packet, parent)
+
+  -- Reserved 4: CHAR
+  if show.padding then
+    index, reserved_4 = nse_nsecd_orderentry_nnf_v6_4.reserved_4.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_4.size
+  end
+
+  -- Token No: LONG
+  index, token_no = nse_nsecd_orderentry_nnf_v6_4.token_no.dissect(buffer, index, packet, parent)
+
+  -- Contract Desc: Struct of 6 fields
+  index, contract_desc = nse_nsecd_orderentry_nnf_v6_4.contract_desc.dissect(buffer, index, packet, parent)
+
+  -- Counter Party Broker Id: CHAR
+  index, counter_party_broker_id = nse_nsecd_orderentry_nnf_v6_4.counter_party_broker_id.dissect(buffer, index, packet, parent)
+
+  -- Third Reserved 1: CHAR
+  if show.padding then
+    index, third_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.third_reserved_1.size
+  end
+
+  -- Reserved 2: SHORT
+  if show.padding then
+    index, reserved_2 = nse_nsecd_orderentry_nnf_v6_4.reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_2.size
+  end
+
+  -- Closeout Flag: CHAR
+  index, closeout_flag = nse_nsecd_orderentry_nnf_v6_4.closeout_flag.dissect(buffer, index, packet, parent)
+
+  -- Fourth Reserved 1: CHAR
+  if show.padding then
+    index, fourth_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fourth_reserved_1.size
+  end
+
+  -- Order Type: SHORT
+  index, order_type = nse_nsecd_orderentry_nnf_v6_4.order_type.dissect(buffer, index, packet, parent)
+
+  -- Order Number: DOUBLE
+  index, order_number = nse_nsecd_orderentry_nnf_v6_4.order_number.dissect(buffer, index, packet, parent)
+
+  -- Account Number: CHAR
+  index, account_number = nse_nsecd_orderentry_nnf_v6_4.account_number.dissect(buffer, index, packet, parent)
+
+  -- Book Type: SHORT
+  index, book_type = nse_nsecd_orderentry_nnf_v6_4.book_type.dissect(buffer, index, packet, parent)
+
+  -- Buy Sell Indicator: SHORT
+  index, buy_sell_indicator = nse_nsecd_orderentry_nnf_v6_4.buy_sell_indicator.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Volume: LONG
+  index, disclosed_volume = nse_nsecd_orderentry_nnf_v6_4.disclosed_volume.dissect(buffer, index, packet, parent)
+
+  -- Disclosed Volume Remaining: LONG
+  index, disclosed_volume_remaining = nse_nsecd_orderentry_nnf_v6_4.disclosed_volume_remaining.dissect(buffer, index, packet, parent)
+
+  -- Total Volume Remaining: LONG
+  index, total_volume_remaining = nse_nsecd_orderentry_nnf_v6_4.total_volume_remaining.dissect(buffer, index, packet, parent)
+
+  -- Volume: LONG
+  index, volume = nse_nsecd_orderentry_nnf_v6_4.volume.dissect(buffer, index, packet, parent)
+
+  -- Volume Filled Today: LONG
+  index, volume_filled_today = nse_nsecd_orderentry_nnf_v6_4.volume_filled_today.dissect(buffer, index, packet, parent)
+
+  -- Price: LONG
+  index, price = nse_nsecd_orderentry_nnf_v6_4.price.dissect(buffer, index, packet, parent)
+
+  -- Trigger Price: LONG
+  index, trigger_price = nse_nsecd_orderentry_nnf_v6_4.trigger_price.dissect(buffer, index, packet, parent)
+
+  -- Good Till Date: LONG
+  index, good_till_date = nse_nsecd_orderentry_nnf_v6_4.good_till_date.dissect(buffer, index, packet, parent)
+
+  -- Entry Date Time: LONG
+  index, entry_date_time = nse_nsecd_orderentry_nnf_v6_4.entry_date_time.dissect(buffer, index, packet, parent)
+
+  -- Minimum Fill Aon Volume: LONG
+  index, minimum_fill_aon_volume = nse_nsecd_orderentry_nnf_v6_4.minimum_fill_aon_volume.dissect(buffer, index, packet, parent)
+
+  -- Last Modified: LONG
+  index, last_modified = nse_nsecd_orderentry_nnf_v6_4.last_modified.dissect(buffer, index, packet, parent)
+
+  -- St Order Flags: Struct of 14 fields
+  index, st_order_flags = nse_nsecd_orderentry_nnf_v6_4.st_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Branch Id: SHORT
+  index, branch_id = nse_nsecd_orderentry_nnf_v6_4.branch_id.dissect(buffer, index, packet, parent)
+
+  -- Trader Id: LONG
+  index, trader_id = nse_nsecd_orderentry_nnf_v6_4.trader_id.dissect(buffer, index, packet, parent)
+
+  -- Broker Id: CHAR
+  index, broker_id = nse_nsecd_orderentry_nnf_v6_4.broker_id.dissect(buffer, index, packet, parent)
+
+  -- C Ord Filler: CHAR
+  index, c_ord_filler = nse_nsecd_orderentry_nnf_v6_4.c_ord_filler.dissect(buffer, index, packet, parent)
+
+  -- Open Close: CHAR
+  index, open_close = nse_nsecd_orderentry_nnf_v6_4.open_close.dissect(buffer, index, packet, parent)
+
+  -- Settlor: CHAR
+  index, settlor = nse_nsecd_orderentry_nnf_v6_4.settlor.dissect(buffer, index, packet, parent)
+
+  -- Pro Client Indicator: SHORT
+  index, pro_client_indicator = nse_nsecd_orderentry_nnf_v6_4.pro_client_indicator.dissect(buffer, index, packet, parent)
+
+  -- Settlement Period: SHORT
+  index, settlement_period = nse_nsecd_orderentry_nnf_v6_4.settlement_period.dissect(buffer, index, packet, parent)
+
+  -- Additional Order Flags: Struct of 6 fields
+  index, additional_order_flags = nse_nsecd_orderentry_nnf_v6_4.additional_order_flags.dissect(buffer, index, packet, parent)
+
+  -- Fifth Reserved 1: CHAR
+  if show.padding then
+    index, fifth_reserved_1 = nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.fifth_reserved_1.size
+  end
+
+  -- Reference: CHAR
+  index, reference = nse_nsecd_orderentry_nnf_v6_4.reference.dissect(buffer, index, packet, parent)
+
+  -- Nnf Field: DOUBLE
+  index, nnf_field = nse_nsecd_orderentry_nnf_v6_4.nnf_field.dissect(buffer, index, packet, parent)
+
+  -- Mkt Replay: LONG LONG
+  index, mkt_replay = nse_nsecd_orderentry_nnf_v6_4.mkt_replay.dissect(buffer, index, packet, parent)
+
+  -- Pan: CHAR
+  index, pan = nse_nsecd_orderentry_nnf_v6_4.pan.dissect(buffer, index, packet, parent)
+
+  -- Algo Id: LONG
+  index, algo_id = nse_nsecd_orderentry_nnf_v6_4.algo_id.dissect(buffer, index, packet, parent)
+
+  -- Second Reserved 2: SHORT
+  if show.padding then
+    index, second_reserved_2 = nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.second_reserved_2.size
+  end
+
+  -- Last Activity Reference: LONG LONG
+  index, last_activity_reference = nse_nsecd_orderentry_nnf_v6_4.last_activity_reference.dissect(buffer, index, packet, parent)
+
+  -- Reserved 52: CHAR
+  if show.padding then
+    index, reserved_52 = nse_nsecd_orderentry_nnf_v6_4.reserved_52.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecd_orderentry_nnf_v6_4.reserved_52.size
+  end
+
+  return index
+end
+
+-- Dissect: Kill Switch In Message
+nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4.fields.kill_switch_in_message, buffer(offset, 0))
+    local index = nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Order Cancel In Message
 nse_nsecd_orderentry_nnf_v6_4.order_cancel_in_message = {}
 
@@ -23893,6 +26521,7 @@ nse_nsecd_orderentry_nnf_v6_4.client_message_payload.dispatch = {
   [2000] = nse_nsecd_orderentry_nnf_v6_4.board_lot_in_message.dissect,
   [2040] = nse_nsecd_orderentry_nnf_v6_4.order_mod_in_message.dissect,
   [2070] = nse_nsecd_orderentry_nnf_v6_4.order_cancel_in_message.dissect,
+  [2062] = nse_nsecd_orderentry_nnf_v6_4.kill_switch_in_message.dissect,
   [2013] = nse_nsecd_orderentry_nnf_v6_4.price_mod_in_message.dissect,
   [2100] = nse_nsecd_orderentry_nnf_v6_4.sp_board_lot_in_message.dissect,
   [2102] = nse_nsecd_orderentry_nnf_v6_4.twol_board_lot_in_message.dissect,
@@ -23903,6 +26532,7 @@ nse_nsecd_orderentry_nnf_v6_4.client_message_payload.dispatch = {
   [5445] = nse_nsecd_orderentry_nnf_v6_4.trade_mod_in_message.dissect,
   [2300] = nse_nsecd_orderentry_nnf_v6_4.sign_on_request_in_message.dissect,
   [5584] = nse_nsecd_orderentry_nnf_v6_4.sign_off_trader_in_message.dissect,
+  [2320] = nse_nsecd_orderentry_nnf_v6_4.sign_off_request_in_message.dissect,
   [2400] = nse_nsecd_orderentry_nnf_v6_4.gr_request_message.dissect,
   [5427] = nse_nsecd_orderentry_nnf_v6_4.user_addr_unlock_in_message.dissect,
   [5716] = nse_nsecd_orderentry_nnf_v6_4.branch_ord_val_limit_update_in_message.dissect,
@@ -23911,9 +26541,14 @@ nse_nsecd_orderentry_nnf_v6_4.client_message_payload.dispatch = {
   [5771] = nse_nsecd_orderentry_nnf_v6_4.spread_ord_limit_update_in_message.dissect,
   [5740] = nse_nsecd_orderentry_nnf_v6_4.reset_user_password_in_message.dissect,
   [5744] = nse_nsecd_orderentry_nnf_v6_4.col_user_status_change_in_message.dissect,
+  [5738] = nse_nsecd_orderentry_nnf_v6_4.user_trd_mod_cxl_status_chg_in_message.dissect,
+  [1684] = nse_nsecd_orderentry_nnf_v6_4.cust_mba_qty_inq_in_message.dissect,
+  [1686] = nse_nsecd_orderentry_nnf_v6_4.cust_mba_value_inq_in_message.dissect,
+  [1688] = nse_nsecd_orderentry_nnf_v6_4.cust_mba_wap_inq_in_message.dissect,
   [7000] = nse_nsecd_orderentry_nnf_v6_4.download_request_message.dissect,
   [7300] = nse_nsecd_orderentry_nnf_v6_4.update_localdb_in_message.dissect,
   [23000] = nse_nsecd_orderentry_nnf_v6_4.box_sign_on_request_in_message.dissect,
+  [23506] = nse_nsecd_orderentry_nnf_v6_4.heartbeat_message.dissect,
 }
 
 -- Dissect: Client Message Payload
@@ -23944,7 +26579,7 @@ nse_nsecd_orderentry_nnf_v6_4.client_message.fields = function(buffer, offset, p
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 40, 2):int()
 
-  -- Client Message Payload: Runtime Type with 25 branches
+  -- Client Message Payload: Runtime Type with 32 branches
   index = nse_nsecd_orderentry_nnf_v6_4.client_message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
@@ -23963,6 +26598,8 @@ nse_nsecd_orderentry_nnf_v6_4.client_message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(nse_nsecd_orderentry_nnf_v6_4.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecd_orderentry_nnf_v6_4.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecd_orderentry_nnf_v6_4.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = nse_nsecd_orderentry_nnf_v6_4.client_message.display(buffer, packet, parent)
@@ -23974,6 +26611,8 @@ nse_nsecd_orderentry_nnf_v6_4.client_message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(nse_nsecd_orderentry_nnf_v6_4.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecd_orderentry_nnf_v6_4.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecd_orderentry_nnf_v6_4.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -24021,6 +26660,12 @@ nse_nsecd_orderentry_nnf_v6_4.client_packet.dissect = function(buffer, packet, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_message = client_message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_message < 40 then
+      parent:add_proto_expert_info(nse_nsecd_orderentry_nnf_v6_4.experts.message_length_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -24136,14 +26781,16 @@ function omi_nse_nsecd_orderentry_nnf_v6_4.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_nse_nsecd_orderentry_nnf_v6_4.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4, buffer(), omi_nse_nsecd_orderentry_nnf_v6_4.description, "("..buffer:len().." Bytes)")
   local role = nse_nsecd_orderentry_nnf_v6_4.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4, buffer(), omi_nse_nsecd_orderentry_nnf_v6_4.description, "("..buffer:len().." Bytes)")
     return nse_nsecd_orderentry_nnf_v6_4.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nsecd_orderentry_nnf_v6_4, buffer(), omi_nse_nsecd_orderentry_nnf_v6_4.description, "("..buffer:len().." Bytes)")
   return nse_nsecd_orderentry_nnf_v6_4.server_packet.dissect(buffer, packet, protocol)
 end
 
@@ -24177,6 +26824,11 @@ nse_nsecd_orderentry_nnf_v6_4.client_packet.fingerprint = function(buffer)
 
   -- Order Cancel In Message
   if transaction_code == 2070 then
+    return true
+  end
+
+  -- Kill Switch In Message
+  if transaction_code == 2062 then
     return true
   end
 
@@ -24230,6 +26882,11 @@ nse_nsecd_orderentry_nnf_v6_4.client_packet.fingerprint = function(buffer)
     return true
   end
 
+  -- Sign Off Request In Message
+  if transaction_code == 2320 then
+    return true
+  end
+
   -- Gr Request Message
   if transaction_code == 2400 then
     return true
@@ -24270,6 +26927,26 @@ nse_nsecd_orderentry_nnf_v6_4.client_packet.fingerprint = function(buffer)
     return true
   end
 
+  -- User Trd Mod Cxl Status Chg In Message
+  if transaction_code == 5738 then
+    return true
+  end
+
+  -- Cust Mba Qty Inq In Message
+  if transaction_code == 1684 then
+    return true
+  end
+
+  -- Cust Mba Value Inq In Message
+  if transaction_code == 1686 then
+    return true
+  end
+
+  -- Cust Mba Wap Inq In Message
+  if transaction_code == 1688 then
+    return true
+  end
+
   -- Download Request Message
   if transaction_code == 7000 then
     return true
@@ -24282,6 +26959,11 @@ nse_nsecd_orderentry_nnf_v6_4.client_packet.fingerprint = function(buffer)
 
   -- Box Sign On Request In Message
   if transaction_code == 23000 then
+    return true
+  end
+
+  -- Heartbeat Message
+  if transaction_code == 23506 then
     return true
   end
 
@@ -24328,6 +27010,11 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.fingerprint = function(buffer)
 
   -- Neg Order To Bl Message
   if transaction_code == 2008 then
+    return true
+  end
+
+  -- Neg Order By Cpid Message
+  if transaction_code == 2009 then
     return true
   end
 
@@ -24383,6 +27070,11 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.fingerprint = function(buffer)
 
   -- Batch Order Cancel Message
   if transaction_code == 9002 then
+    return true
+  end
+
+  -- Price Confirmation Message
+  if transaction_code == 2012 then
     return true
   end
 
@@ -24456,6 +27148,11 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.fingerprint = function(buffer)
     return true
   end
 
+  -- Sp Order Error Message
+  if transaction_code == 2154 then
+    return true
+  end
+
   -- Twol Order Error Message
   if transaction_code == 2155 then
     return true
@@ -24463,6 +27160,11 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.fingerprint = function(buffer)
 
   -- Thrl Order Error Message
   if transaction_code == 2156 then
+    return true
+  end
+
+  -- Batch Spread Cxl Out Message
+  if transaction_code == 9004 then
     return true
   end
 
@@ -24513,6 +27215,11 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.fingerprint = function(buffer)
 
   -- Sign Off Trader Out Message
   if transaction_code == 5585 then
+    return true
+  end
+
+  -- Sign Off Request Out Message
+  if transaction_code == 2321 then
     return true
   end
 
@@ -24581,6 +27288,36 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.fingerprint = function(buffer)
     return true
   end
 
+  -- Bcast Cont Msg Message
+  if transaction_code == 5294 then
+    return true
+  end
+
+  -- Ctrl Msg To Trader Message
+  if transaction_code == 5295 then
+    return true
+  end
+
+  -- User Trd Mod Cxl Status Chg Out Message
+  if transaction_code == 5739 then
+    return true
+  end
+
+  -- Cust Mba Qty Inq Out Message
+  if transaction_code == 1685 then
+    return true
+  end
+
+  -- Cust Mba Value Inq Out Message
+  if transaction_code == 1687 then
+    return true
+  end
+
+  -- Cust Mba Wap Inq Out Message
+  if transaction_code == 1689 then
+    return true
+  end
+
   -- Header Record Message
   if transaction_code == 7011 then
     return true
@@ -24626,8 +27363,13 @@ nse_nsecd_orderentry_nnf_v6_4.server_packet.fingerprint = function(buffer)
     return true
   end
 
-  -- Secure Box Registration Re Message
+  -- Secure Box Registration Response Out Message
   if transaction_code == 23009 then
+    return true
+  end
+
+  -- Bcast Failover Cont Msg Message
+  if transaction_code == 29024 then
     return true
   end
 

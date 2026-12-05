@@ -125,7 +125,9 @@ omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages
 -- Iex IexOptions MarketData Sbe 1.03 Expert Info
 iex_iexoptions_marketdata_sbe_v1_03.experts = {}
 iex_iexoptions_marketdata_sbe_v1_03.experts.undecoded = ProtoExpert.new("iex.iexoptions.marketdata.sbe.v1.03.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_iex_iexoptions_marketdata_sbe_v1_03.experts = { iex_iexoptions_marketdata_sbe_v1_03.experts.undecoded }
+iex_iexoptions_marketdata_sbe_v1_03.experts.trailing_bytes = ProtoExpert.new("iex.iexoptions.marketdata.sbe.v1.03.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+iex_iexoptions_marketdata_sbe_v1_03.experts.packet_length_too_small = ProtoExpert.new("iex.iexoptions.marketdata.sbe.v1.03.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexoptions_marketdata_sbe_v1_03.experts = { iex_iexoptions_marketdata_sbe_v1_03.experts.undecoded, iex_iexoptions_marketdata_sbe_v1_03.experts.trailing_bytes, iex_iexoptions_marketdata_sbe_v1_03.experts.packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Iex IexOptions MarketData Sbe 1.03 Formatting
@@ -3748,6 +3750,8 @@ iex_iexoptions_marketdata_sbe_v1_03.sbe_message.dissect = function(buffer, offse
     local decoded, failure = pcall(iex_iexoptions_marketdata_sbe_v1_03.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, iex_iexoptions_marketdata_sbe_v1_03.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(iex_iexoptions_marketdata_sbe_v1_03.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = iex_iexoptions_marketdata_sbe_v1_03.sbe_message.display(buffer, packet, parent)
@@ -3759,6 +3763,8 @@ iex_iexoptions_marketdata_sbe_v1_03.sbe_message.dissect = function(buffer, offse
     local decoded, failure = pcall(iex_iexoptions_marketdata_sbe_v1_03.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, iex_iexoptions_marketdata_sbe_v1_03.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(iex_iexoptions_marketdata_sbe_v1_03.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -3784,6 +3790,7 @@ iex_iexoptions_marketdata_sbe_v1_03.packet.dissect = function(buffer, packet, pa
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -3797,8 +3804,19 @@ iex_iexoptions_marketdata_sbe_v1_03.packet.dissect = function(buffer, packet, pa
     -- Runtime Size Of: Sbe Message
     local size_of_sbe_message = packet_length - 2
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_sbe_message < 2 then
+      parent:add_proto_expert_info(iex_iexoptions_marketdata_sbe_v1_03.experts.packet_length_too_small, "Sbe Message of "..size_of_sbe_message.." bytes ends inside its Packet Length")
+      break
+    end
+
     -- Sbe Message: Struct of 3 fields
     index, sbe_message = iex_iexoptions_marketdata_sbe_v1_03.sbe_message.dissect(buffer, index, packet, parent, size_of_sbe_message)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

@@ -137,7 +137,10 @@ omi_miax_miaxoptions_orderfeed_mach_v2_4.fields.timestamp = ProtoField.new("Time
 -- Miax MiaxOptions OrderFeed Mach 2.4 Expert Info
 miax_miaxoptions_orderfeed_mach_v2_4.experts = {}
 miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded = ProtoExpert.new("miax.miaxoptions.orderfeed.mach.v2.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_miaxoptions_orderfeed_mach_v2_4.experts = { miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded }
+miax_miaxoptions_orderfeed_mach_v2_4.experts.trailing_bytes = ProtoExpert.new("miax.miaxoptions.orderfeed.mach.v2.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+miax_miaxoptions_orderfeed_mach_v2_4.experts.packet_length_too_small = ProtoExpert.new("miax.miaxoptions.orderfeed.mach.v2.4.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+miax_miaxoptions_orderfeed_mach_v2_4.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.miaxoptions.orderfeed.mach.v2.4.sesmpacketlengthtoosmall", "Sesm Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_orderfeed_mach_v2_4.experts = { miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded, miax_miaxoptions_orderfeed_mach_v2_4.experts.trailing_bytes, miax_miaxoptions_orderfeed_mach_v2_4.experts.packet_length_too_small, miax_miaxoptions_orderfeed_mach_v2_4.experts.sesm_packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Miax MiaxOptions OrderFeed Mach 2.4 Formatting
@@ -3500,6 +3503,8 @@ miax_miaxoptions_orderfeed_mach_v2_4.application_message.dissect = function(buff
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_4.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_miaxoptions_orderfeed_mach_v2_4.experts.trailing_bytes, "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
     parent:set_len(size_of_application_message)
     local display = miax_miaxoptions_orderfeed_mach_v2_4.application_message.display(buffer, packet, parent)
@@ -3511,6 +3516,8 @@ miax_miaxoptions_orderfeed_mach_v2_4.application_message.dissect = function(buff
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_4.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_miaxoptions_orderfeed_mach_v2_4.experts.trailing_bytes, "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
 
     return index
@@ -3857,6 +3864,8 @@ miax_miaxoptions_orderfeed_mach_v2_4.sesm_tcp_packet.dissect = function(buffer, 
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_4.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_miaxoptions_orderfeed_mach_v2_4.experts.trailing_bytes, "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
     parent:set_len(size_of_sesm_tcp_packet)
     local display = miax_miaxoptions_orderfeed_mach_v2_4.sesm_tcp_packet.display(buffer, packet, parent)
@@ -3868,6 +3877,8 @@ miax_miaxoptions_orderfeed_mach_v2_4.sesm_tcp_packet.dissect = function(buffer, 
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_4.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_miaxoptions_orderfeed_mach_v2_4.experts.trailing_bytes, "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
 
     return index
@@ -3923,6 +3934,12 @@ miax_miaxoptions_orderfeed_mach_v2_4.tcp_packet.dissect = function(buffer, packe
 
     -- Are minimum number of bytes are available?
     local available, size_of_sesm_tcp_packet = sesm_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_sesm_tcp_packet < 3 then
+      parent:add_proto_expert_info(miax_miaxoptions_orderfeed_mach_v2_4.experts.sesm_packet_length_too_small, "Sesm Tcp Packet of "..size_of_sesm_tcp_packet.." bytes ends inside its Sesm Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -4102,6 +4119,8 @@ miax_miaxoptions_orderfeed_mach_v2_4.mach_message.dissect = function(buffer, off
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_4.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_miaxoptions_orderfeed_mach_v2_4.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
     parent:set_len(size_of_mach_message)
     local display = miax_miaxoptions_orderfeed_mach_v2_4.mach_message.display(buffer, packet, parent)
@@ -4113,6 +4132,8 @@ miax_miaxoptions_orderfeed_mach_v2_4.mach_message.dissect = function(buffer, off
     local decoded, failure = pcall(miax_miaxoptions_orderfeed_mach_v2_4.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, miax_miaxoptions_orderfeed_mach_v2_4.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_miaxoptions_orderfeed_mach_v2_4.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
 
     return index
@@ -4146,6 +4167,7 @@ miax_miaxoptions_orderfeed_mach_v2_4.udp_packet.dissect = function(buffer, packe
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 8 + 2 > end_of_payload then
@@ -4156,8 +4178,19 @@ miax_miaxoptions_orderfeed_mach_v2_4.udp_packet.dissect = function(buffer, packe
     -- Dependency element: Packet Length
     local packet_length = buffer(index + 8, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if packet_length < 12 then
+      parent:add_proto_expert_info(miax_miaxoptions_orderfeed_mach_v2_4.experts.packet_length_too_small, "Mach Message of "..packet_length.." bytes ends inside its Mach Packet Header")
+      break
+    end
+
     -- Runtime Size Of: Mach Message
     index, mach_message = miax_miaxoptions_orderfeed_mach_v2_4.mach_message.dissect(buffer, index, packet, parent, packet_length)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

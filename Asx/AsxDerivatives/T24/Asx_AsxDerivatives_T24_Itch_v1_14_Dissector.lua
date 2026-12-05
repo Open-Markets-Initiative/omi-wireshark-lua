@@ -282,7 +282,7 @@ asx_asxderivatives_t24_itch_v1_14.conversation.data = function(packet)
   local key = asx_asxderivatives_t24_itch_v1_14.conversation.key(packet)
   local data = asx_asxderivatives_t24_itch_v1_14.conversation.flows[key]
   if data == nil then
-    data = { second = { last = nil, frames = {} }, future_symbol_directory_message = {}, spread_symbol_directory_message = {}, option_symbol_directory_message = {} }
+    data = { second = { last = nil, frames = {} }, future_symbol_directory_message = {} }
     asx_asxderivatives_t24_itch_v1_14.conversation.flows[key] = data
   end
   return data
@@ -5405,8 +5405,8 @@ asx_asxderivatives_t24_itch_v1_14.option_symbol_directory_message.fields = funct
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_14.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric (record lookup)
-  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_14.contract_number.lookup(buffer, index, packet, parent)
+  -- Contract Number: Numeric
+  index, contract_number = asx_asxderivatives_t24_itch_v1_14.contract_number.dissect(buffer, index, packet, parent)
 
   -- Exchange: Alpha
   index, exchange = asx_asxderivatives_t24_itch_v1_14.exchange.dissect(buffer, index, packet, parent)
@@ -5482,9 +5482,9 @@ asx_asxderivatives_t24_itch_v1_14.option_symbol_directory_message.fields = funct
 
   -- Cache Option Symbol Directory Message record by contract_number
   if show.records and not packet.visited then
-    asx_asxderivatives_t24_itch_v1_14.conversation.current.option_symbol_directory_message[contract_number] = {
+    asx_asxderivatives_t24_itch_v1_14.conversation.current.future_symbol_directory_message[contract_number] = {
       record_frame = packet.number,
-      record_previous = asx_asxderivatives_t24_itch_v1_14.conversation.current.option_symbol_directory_message[contract_number],
+      record_previous = asx_asxderivatives_t24_itch_v1_14.conversation.current.future_symbol_directory_message[contract_number],
       contract_number = contract_number,
       price_decimal_position = price_decimal_position,
     }
@@ -5544,8 +5544,8 @@ asx_asxderivatives_t24_itch_v1_14.spread_symbol_directory_message.fields = funct
   -- Trade Date: Numeric
   index, trade_date = asx_asxderivatives_t24_itch_v1_14.trade_date.dissect(buffer, index, packet, parent)
 
-  -- Contract Number: Numeric (record lookup)
-  index, contract_number, contract_number_record = asx_asxderivatives_t24_itch_v1_14.contract_number.lookup(buffer, index, packet, parent)
+  -- Contract Number: Numeric
+  index, contract_number = asx_asxderivatives_t24_itch_v1_14.contract_number.dissect(buffer, index, packet, parent)
 
   -- Exchange: Alpha
   index, exchange = asx_asxderivatives_t24_itch_v1_14.exchange.dissect(buffer, index, packet, parent)
@@ -5576,9 +5576,9 @@ asx_asxderivatives_t24_itch_v1_14.spread_symbol_directory_message.fields = funct
 
   -- Cache Spread Symbol Directory Message record by contract_number
   if show.records and not packet.visited then
-    asx_asxderivatives_t24_itch_v1_14.conversation.current.spread_symbol_directory_message[contract_number] = {
+    asx_asxderivatives_t24_itch_v1_14.conversation.current.future_symbol_directory_message[contract_number] = {
       record_frame = packet.number,
-      record_previous = asx_asxderivatives_t24_itch_v1_14.conversation.current.spread_symbol_directory_message[contract_number],
+      record_previous = asx_asxderivatives_t24_itch_v1_14.conversation.current.future_symbol_directory_message[contract_number],
       contract_number = contract_number,
       price_decimal_position = price_decimal_position,
     }

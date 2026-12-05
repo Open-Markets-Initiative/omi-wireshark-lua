@@ -477,7 +477,9 @@ omi_euronext_optiq_orderentrygateway_sbe_v4_2.fields.wholesale_legs_group_index 
 -- Euronext Optiq OrderEntryGateway Sbe 4.2 Expert Info
 euronext_optiq_orderentrygateway_sbe_v4_2.experts = {}
 euronext_optiq_orderentrygateway_sbe_v4_2.experts.undecoded = ProtoExpert.new("euronext.optiq.orderentrygateway.sbe.v4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_orderentrygateway_sbe_v4_2.experts = { euronext_optiq_orderentrygateway_sbe_v4_2.experts.undecoded }
+euronext_optiq_orderentrygateway_sbe_v4_2.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.orderentrygateway.sbe.v4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+euronext_optiq_orderentrygateway_sbe_v4_2.experts.frame_too_small = ProtoExpert.new("euronext.optiq.orderentrygateway.sbe.v4.2.frametoosmall", "Frame smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_orderentrygateway_sbe_v4_2.experts = { euronext_optiq_orderentrygateway_sbe_v4_2.experts.undecoded, euronext_optiq_orderentrygateway_sbe_v4_2.experts.trailing_bytes, euronext_optiq_orderentrygateway_sbe_v4_2.experts.frame_too_small }
 
 -----------------------------------------------------------------------
 -- Euronext Optiq OrderEntryGateway Sbe 4.2 Formatting
@@ -17391,6 +17393,8 @@ euronext_optiq_orderentrygateway_sbe_v4_2.message.dissect = function(buffer, off
     local decoded, failure = pcall(euronext_optiq_orderentrygateway_sbe_v4_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, euronext_optiq_orderentrygateway_sbe_v4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(euronext_optiq_orderentrygateway_sbe_v4_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = euronext_optiq_orderentrygateway_sbe_v4_2.message.display(buffer, packet, parent)
@@ -17402,6 +17406,8 @@ euronext_optiq_orderentrygateway_sbe_v4_2.message.dissect = function(buffer, off
     local decoded, failure = pcall(euronext_optiq_orderentrygateway_sbe_v4_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, euronext_optiq_orderentrygateway_sbe_v4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(euronext_optiq_orderentrygateway_sbe_v4_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -17449,6 +17455,12 @@ euronext_optiq_orderentrygateway_sbe_v4_2.packet.dissect = function(buffer, pack
 
     -- Are minimum number of bytes are available?
     local available, size_of_message = message_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_message < 2 then
+      parent:add_proto_expert_info(euronext_optiq_orderentrygateway_sbe_v4_2.experts.frame_too_small, "Message of "..size_of_message.." bytes ends inside its Frame Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

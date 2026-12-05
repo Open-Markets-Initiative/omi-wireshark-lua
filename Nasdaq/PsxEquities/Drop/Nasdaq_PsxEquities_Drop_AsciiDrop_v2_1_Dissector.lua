@@ -74,7 +74,8 @@ omi_nasdaq_psxequities_drop_asciidrop_v2_1.fields.previous_execution_broken_mess
 nasdaq_psxequities_drop_asciidrop_v2_1.experts = {}
 nasdaq_psxequities_drop_asciidrop_v2_1.experts.not_a_number = ProtoExpert.new("nasdaq.psxequities.drop.asciidrop.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 nasdaq_psxequities_drop_asciidrop_v2_1.experts.undecoded = ProtoExpert.new("nasdaq.psxequities.drop.asciidrop.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_psxequities_drop_asciidrop_v2_1.experts = { nasdaq_psxequities_drop_asciidrop_v2_1.experts.not_a_number, nasdaq_psxequities_drop_asciidrop_v2_1.experts.undecoded }
+nasdaq_psxequities_drop_asciidrop_v2_1.experts.trailing_bytes = ProtoExpert.new("nasdaq.psxequities.drop.asciidrop.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_psxequities_drop_asciidrop_v2_1.experts = { nasdaq_psxequities_drop_asciidrop_v2_1.experts.not_a_number, nasdaq_psxequities_drop_asciidrop_v2_1.experts.undecoded, nasdaq_psxequities_drop_asciidrop_v2_1.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Nasdaq PsxEquities Drop AsciiDrop 2.1 Formatting
@@ -2191,6 +2192,8 @@ nasdaq_psxequities_drop_asciidrop_v2_1.server_frame.dissect = function(buffer, o
     local decoded, failure = pcall(nasdaq_psxequities_drop_asciidrop_v2_1.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_psxequities_drop_asciidrop_v2_1.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_psxequities_drop_asciidrop_v2_1.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = nasdaq_psxequities_drop_asciidrop_v2_1.server_frame.display(buffer, packet, parent)
@@ -2202,6 +2205,8 @@ nasdaq_psxequities_drop_asciidrop_v2_1.server_frame.dissect = function(buffer, o
     local decoded, failure = pcall(nasdaq_psxequities_drop_asciidrop_v2_1.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_psxequities_drop_asciidrop_v2_1.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_psxequities_drop_asciidrop_v2_1.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -2470,6 +2475,8 @@ nasdaq_psxequities_drop_asciidrop_v2_1.client_frame.dissect = function(buffer, o
     local decoded, failure = pcall(nasdaq_psxequities_drop_asciidrop_v2_1.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_psxequities_drop_asciidrop_v2_1.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_psxequities_drop_asciidrop_v2_1.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = nasdaq_psxequities_drop_asciidrop_v2_1.client_frame.display(buffer, packet, parent)
@@ -2481,6 +2488,8 @@ nasdaq_psxequities_drop_asciidrop_v2_1.client_frame.dissect = function(buffer, o
     local decoded, failure = pcall(nasdaq_psxequities_drop_asciidrop_v2_1.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_psxequities_drop_asciidrop_v2_1.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_psxequities_drop_asciidrop_v2_1.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index
@@ -2645,14 +2654,16 @@ function omi_nasdaq_psxequities_drop_asciidrop_v2_1.dissector(buffer, packet, pa
   -- Set protocol name
   packet.cols.protocol = omi_nasdaq_psxequities_drop_asciidrop_v2_1.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_1, buffer(), omi_nasdaq_psxequities_drop_asciidrop_v2_1.description, "("..buffer:len().." Bytes)")
   local role = nasdaq_psxequities_drop_asciidrop_v2_1.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_1, buffer(), omi_nasdaq_psxequities_drop_asciidrop_v2_1.description, "("..buffer:len().." Bytes)")
     return nasdaq_psxequities_drop_asciidrop_v2_1.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nasdaq_psxequities_drop_asciidrop_v2_1, buffer(), omi_nasdaq_psxequities_drop_asciidrop_v2_1.description, "("..buffer:len().." Bytes)")
   return nasdaq_psxequities_drop_asciidrop_v2_1.server_packet.dissect(buffer, packet, protocol)
 end
 

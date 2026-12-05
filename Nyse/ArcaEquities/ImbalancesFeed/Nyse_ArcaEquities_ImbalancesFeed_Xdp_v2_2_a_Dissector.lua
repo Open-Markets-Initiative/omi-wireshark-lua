@@ -128,7 +128,10 @@ omi_nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.fields.upper_collar_calculate = 
 -- Nyse ArcaEquities ImbalancesFeed Xdp 2.2.a Expert Info
 nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts = {}
 nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.undecoded = ProtoExpert.new("nyse.arcaequities.imbalancesfeed.xdp.v2.2.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts = { nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.undecoded }
+nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.trailing_bytes = ProtoExpert.new("nyse.arcaequities.imbalancesfeed.xdp.v2.2.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.message_size_too_small = ProtoExpert.new("nyse.arcaequities.imbalancesfeed.xdp.v2.2.a.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.uncounted = ProtoExpert.new("nyse.arcaequities.imbalancesfeed.xdp.v2.2.a.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts = { nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.undecoded, nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.trailing_bytes, nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.message_size_too_small, nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- Nyse ArcaEquities ImbalancesFeed Xdp 2.2.a Formatting
@@ -3709,6 +3712,8 @@ nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.message.dissect = function(buffer, o
     local decoded, failure = pcall(nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.message.display(buffer, packet, parent)
@@ -3720,6 +3725,8 @@ nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.message.dissect = function(buffer, o
     local decoded, failure = pcall(nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3879,8 +3886,9 @@ nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.packet.dissect = function(buffer, pa
 
   -- Message: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < message_count do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -3891,8 +3899,24 @@ nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.packet.dissect = function(buffer, pa
     -- Dependency element: Message Size
     local message_size = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_size < 4 then
+      parent:add_proto_expert_info(nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.message.dissect(buffer, index, packet, parent, message_size, message_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= message_count and index < end_of_payload then
+    parent:add_proto_expert_info(nyse_arcaequities_imbalancesfeed_xdp_v2_2_a.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

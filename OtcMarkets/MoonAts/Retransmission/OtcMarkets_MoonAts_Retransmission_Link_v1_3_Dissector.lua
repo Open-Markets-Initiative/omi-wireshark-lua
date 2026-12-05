@@ -115,7 +115,9 @@ omi_otcmarkets_moonats_retransmission_link_v1_3.fields.trading_session_message =
 -- OtcMarkets MoonAts Retransmission Link 1.3 Expert Info
 otcmarkets_moonats_retransmission_link_v1_3.experts = {}
 otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_otcmarkets_moonats_retransmission_link_v1_3.experts = { otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded }
+otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_otcmarkets_moonats_retransmission_link_v1_3.experts = { otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes, otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small }
 
 -----------------------------------------------------------------------
 -- OtcMarkets MoonAts Retransmission Link 1.3 Formatting
@@ -2994,6 +2996,8 @@ otcmarkets_moonats_retransmission_link_v1_3.message.dissect = function(buffer, o
     local decoded, failure = pcall(otcmarkets_moonats_retransmission_link_v1_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = otcmarkets_moonats_retransmission_link_v1_3.message.display(buffer, packet, parent)
@@ -3005,6 +3009,8 @@ otcmarkets_moonats_retransmission_link_v1_3.message.dissect = function(buffer, o
     local decoded, failure = pcall(otcmarkets_moonats_retransmission_link_v1_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3030,6 +3036,7 @@ otcmarkets_moonats_retransmission_link_v1_3.packet.dissect = function(buffer, pa
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -3040,8 +3047,19 @@ otcmarkets_moonats_retransmission_link_v1_3.packet.dissect = function(buffer, pa
     -- Dependency element: Message Size
     local message_size = buffer(index, 2):uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_size < 3 then
+      parent:add_proto_expert_info(otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = otcmarkets_moonats_retransmission_link_v1_3.message.dissect(buffer, index, packet, parent, message_size)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

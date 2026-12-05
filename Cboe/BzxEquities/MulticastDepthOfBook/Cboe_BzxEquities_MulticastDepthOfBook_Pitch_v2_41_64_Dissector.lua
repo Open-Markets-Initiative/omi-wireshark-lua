@@ -16,7 +16,7 @@ local cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64 = {}
 
 -- Cboe BzxEquities MulticastDepthOfBook Pitch 2.41.64 Fields
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.add_flags = ProtoField.new("Add Flags", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.addflags", ftypes.STRING)
-omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.auction_only_price = ProtoField.new("Auction Only Price", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.auctiononlyprice", ftypes.UINT64, nil, nil, nil, "Price at which the auction book would match using only Eligible Auction Orders")
+omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.auction_only_price = ProtoField.new("Auction Only Price", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.auctiononlyprice", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction book would match using only Eligible Auction Orders")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.auction_type = ProtoField.new("Auction Type", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.auctiontype", ftypes.STRING)
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.buy_shares = ProtoField.new("Buy Shares", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.buyshares", ftypes.UINT32, nil, nil, nil, "Number of shares on buy side at the Reference Price")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.canceled_quantity_long = ProtoField.new("Canceled Quantity Long", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.canceledquantitylong", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts canceled")
@@ -25,7 +25,7 @@ omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.customer_indicat
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.display = ProtoField.new("Display", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.display", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Order is displayed in the Cboe SIP quote")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.executed_quantity = ProtoField.new("Executed Quantity", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.executedquantity", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts executed")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.execution_id = ProtoField.new("Execution Id", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.executionid", ftypes.UINT64, nil, nil, nil, "Cboe generated day-unique execution identifier of this execution. Execution Id is also referenced in the Trade Break message")
-omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.indicativeprice", ftypes.UINT64, nil, nil, nil, "Price at which the auction book and the continuous book would match")
+omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.indicativeprice", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction book and the continuous book would match")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.length = ProtoField.new("Length", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.length", ftypes.UINT16, nil, nil, nil, "Length of entire block of messages. Includes this header and Message Count messages to follow")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.message_count = ProtoField.new("Message Count", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.messagecount", ftypes.UINT8, nil, nil, nil, "Number of messages to follow this header")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.message_length = ProtoField.new("Message Length", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.messagelength", ftypes.UINT8, nil, nil, nil, "Current Pitch message length")
@@ -38,7 +38,7 @@ omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.price_short = Pr
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.priority = ProtoField.new("Priority", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.priority", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x02, "Maintain Priority")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.quantity_long = ProtoField.new("Quantity Long", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.quantitylong", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts being added to the book (may be less than the number entered)")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.quantity_short = ProtoField.new("Quantity Short", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.quantityshort", ftypes.UINT16, nil, nil, nil, "Number of shares/contracts being added to the book (may be less than the number entered)")
-omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.reference_price = ProtoField.new("Reference Price", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.referenceprice", ftypes.UINT64, nil, nil, nil, "BBO Collared auction price")
+omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.reference_price = ProtoField.new("Reference Price", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.referenceprice", ftypes.DOUBLE, nil, nil, nil, "BBO Collared auction price")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.reg_sho_action = ProtoField.new("Reg Sho Action", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.regshoaction", ftypes.STRING, nil, nil, nil, "Reg SHO Action Values")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.remaining_quantity = ProtoField.new("Remaining Quantity", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.remainingquantity", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts remaining after the execution")
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.reserved_1 = ProtoField.new("Reserved 1", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.64.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved")
@@ -221,11 +221,17 @@ cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.auction_only_price.display 
   return "Auction Only Price: "..value
 end
 
+-- Translate: Auction Only Price
+cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.auction_only_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Auction Only Price
 cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.auction_only_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.auction_only_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local raw = range:le_uint64()
+  local value = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.auction_only_price.translate(raw)
   local display = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.auction_only_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.auction_only_price, range, value, display)
@@ -434,11 +440,17 @@ cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.indicative_price.display = 
   return "Indicative Price: "..value
 end
 
+-- Translate: Indicative Price
+cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.indicative_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Indicative Price
 cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.indicative_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local raw = range:le_uint64()
+  local value = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.indicative_price.translate(raw)
   local display = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.indicative_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.indicative_price, range, value, display)
@@ -773,11 +785,17 @@ cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.reference_price.display = f
   return "Reference Price: "..value
 end
 
+-- Translate: Reference Price
+cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.reference_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Reference Price
 cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.reference_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local raw = range:le_uint64()
+  local value = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.reference_price.translate(raw)
   local display = cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_64.fields.reference_price, range, value, display)

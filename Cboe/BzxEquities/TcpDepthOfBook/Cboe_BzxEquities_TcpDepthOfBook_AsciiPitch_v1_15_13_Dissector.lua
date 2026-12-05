@@ -91,7 +91,8 @@ omi_cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trading_status_me
 cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts = {}
 cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number = ProtoExpert.new("cboe.bzxequities.tcpdepthofbook.asciipitch.v1.15.13.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded = ProtoExpert.new("cboe.bzxequities.tcpdepthofbook.asciipitch.v1.15.13.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts = { cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded }
+cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes = ProtoExpert.new("cboe.bzxequities.tcpdepthofbook.asciipitch.v1.15.13.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts = { cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Cboe BzxEquities TcpDepthOfBook AsciiPitch 1.15.13 Formatting
@@ -2947,6 +2948,8 @@ cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.dissect = function(buf
     local decoded, failure = pcall(cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.display(buffer, packet, parent)
@@ -2958,6 +2961,8 @@ cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.dissect = function(buf
     local decoded, failure = pcall(cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_bzxequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

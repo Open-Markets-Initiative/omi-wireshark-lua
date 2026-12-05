@@ -164,8 +164,9 @@ omi_siac_cqs_input_cta_v2_9_b.fields.partial_reject_odd_lot_offer_short_quote_ap
 
 -- Siac Cqs Input Cta 2.9.b Expert Info
 siac_cqs_input_cta_v2_9_b.experts = {}
+siac_cqs_input_cta_v2_9_b.experts.block_size_too_small = ProtoExpert.new("siac.cqs.input.cta.v2.9.b.blocksizetoosmall", "Block Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
 siac_cqs_input_cta_v2_9_b.experts.block_checksum_incorrect = ProtoExpert.new("siac.cqs.input.cta.v2.9.b.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_siac_cqs_input_cta_v2_9_b.experts = { siac_cqs_input_cta_v2_9_b.experts.block_checksum_incorrect }
+omi_siac_cqs_input_cta_v2_9_b.experts = { siac_cqs_input_cta_v2_9_b.experts.block_size_too_small, siac_cqs_input_cta_v2_9_b.experts.block_checksum_incorrect }
 
 -----------------------------------------------------------------------
 -- Siac Cqs Input Cta 2.9.b Formatting
@@ -5221,6 +5222,12 @@ function omi_siac_cqs_input_cta_v2_9_b.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 3, 2):uint() + 2
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 12 then
+      parent:add_proto_expert_info(siac_cqs_input_cta_v2_9_b.experts.block_size_too_small, "Packet of "..size.." bytes ends inside its Block Header")
+      return length
+    end
+
     -- The frame is padded to a 2 byte boundary: round up so reassembly spans the pad
     size = size + ((2 - size % 2) % 2)
     -- A message split across segments: ask TCP for exactly the bytes still missing

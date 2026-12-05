@@ -124,7 +124,9 @@ omi_moex_spectra_orderslogreplay_simba_v2_2_0.fields.best_prices_message_no_md_e
 -- Moex Spectra OrdersLogReplay Simba 2.2.0 Expert Info
 moex_spectra_orderslogreplay_simba_v2_2_0.experts = {}
 moex_spectra_orderslogreplay_simba_v2_2_0.experts.undecoded = ProtoExpert.new("moex.spectra.orderslogreplay.simba.v2.2.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_moex_spectra_orderslogreplay_simba_v2_2_0.experts = { moex_spectra_orderslogreplay_simba_v2_2_0.experts.undecoded }
+moex_spectra_orderslogreplay_simba_v2_2_0.experts.trailing_bytes = ProtoExpert.new("moex.spectra.orderslogreplay.simba.v2.2.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+moex_spectra_orderslogreplay_simba_v2_2_0.experts.msg_size_too_small = ProtoExpert.new("moex.spectra.orderslogreplay.simba.v2.2.0.msgsizetoosmall", "Msg Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_moex_spectra_orderslogreplay_simba_v2_2_0.experts = { moex_spectra_orderslogreplay_simba_v2_2_0.experts.undecoded, moex_spectra_orderslogreplay_simba_v2_2_0.experts.trailing_bytes, moex_spectra_orderslogreplay_simba_v2_2_0.experts.msg_size_too_small }
 
 -----------------------------------------------------------------------
 -- Moex Spectra OrdersLogReplay Simba 2.2.0 Formatting
@@ -1891,7 +1893,13 @@ moex_spectra_orderslogreplay_simba_v2_2_0.server_replay.fields = function(buffer
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, server_replay_message = moex_spectra_orderslogreplay_simba_v2_2_0.server_replay_message.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -2228,6 +2236,8 @@ moex_spectra_orderslogreplay_simba_v2_2_0.server_frame.dissect = function(buffer
     local decoded, failure = pcall(moex_spectra_orderslogreplay_simba_v2_2_0.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, moex_spectra_orderslogreplay_simba_v2_2_0.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(moex_spectra_orderslogreplay_simba_v2_2_0.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = moex_spectra_orderslogreplay_simba_v2_2_0.server_frame.display(buffer, packet, parent)
@@ -2239,6 +2249,8 @@ moex_spectra_orderslogreplay_simba_v2_2_0.server_frame.dissect = function(buffer
     local decoded, failure = pcall(moex_spectra_orderslogreplay_simba_v2_2_0.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, moex_spectra_orderslogreplay_simba_v2_2_0.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(moex_spectra_orderslogreplay_simba_v2_2_0.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -2286,6 +2298,12 @@ moex_spectra_orderslogreplay_simba_v2_2_0.server_packet.dissect = function(buffe
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_frame = server_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_frame < 14 then
+      parent:add_proto_expert_info(moex_spectra_orderslogreplay_simba_v2_2_0.experts.msg_size_too_small, "Server Frame of "..size_of_server_frame.." bytes ends inside its Market Data Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -2458,6 +2476,8 @@ moex_spectra_orderslogreplay_simba_v2_2_0.client_frame.dissect = function(buffer
     local decoded, failure = pcall(moex_spectra_orderslogreplay_simba_v2_2_0.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, moex_spectra_orderslogreplay_simba_v2_2_0.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(moex_spectra_orderslogreplay_simba_v2_2_0.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = moex_spectra_orderslogreplay_simba_v2_2_0.client_frame.display(buffer, packet, parent)
@@ -2469,6 +2489,8 @@ moex_spectra_orderslogreplay_simba_v2_2_0.client_frame.dissect = function(buffer
     local decoded, failure = pcall(moex_spectra_orderslogreplay_simba_v2_2_0.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, moex_spectra_orderslogreplay_simba_v2_2_0.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(moex_spectra_orderslogreplay_simba_v2_2_0.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index
@@ -2516,6 +2538,12 @@ moex_spectra_orderslogreplay_simba_v2_2_0.client_packet.dissect = function(buffe
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_frame = client_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_frame < 14 then
+      parent:add_proto_expert_info(moex_spectra_orderslogreplay_simba_v2_2_0.experts.msg_size_too_small, "Client Frame of "..size_of_client_frame.." bytes ends inside its Market Data Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -2631,14 +2659,16 @@ function omi_moex_spectra_orderslogreplay_simba_v2_2_0.dissector(buffer, packet,
   -- Set protocol name
   packet.cols.protocol = omi_moex_spectra_orderslogreplay_simba_v2_2_0.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_moex_spectra_orderslogreplay_simba_v2_2_0, buffer(), omi_moex_spectra_orderslogreplay_simba_v2_2_0.description, "("..buffer:len().." Bytes)")
   local role = moex_spectra_orderslogreplay_simba_v2_2_0.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_moex_spectra_orderslogreplay_simba_v2_2_0, buffer(), omi_moex_spectra_orderslogreplay_simba_v2_2_0.description, "("..buffer:len().." Bytes)")
     return moex_spectra_orderslogreplay_simba_v2_2_0.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_moex_spectra_orderslogreplay_simba_v2_2_0, buffer(), omi_moex_spectra_orderslogreplay_simba_v2_2_0.description, "("..buffer:len().." Bytes)")
   return moex_spectra_orderslogreplay_simba_v2_2_0.server_packet.dissect(buffer, packet, protocol)
 end
 

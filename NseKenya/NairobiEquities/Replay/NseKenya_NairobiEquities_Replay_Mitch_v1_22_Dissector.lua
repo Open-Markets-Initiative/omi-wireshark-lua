@@ -188,7 +188,11 @@ omi_nsekenya_nairobiequities_replay_mitch_v1_22.fields.timestamp = ProtoField.ne
 -- NseKenya NairobiEquities Replay Mitch 1.22 Expert Info
 nsekenya_nairobiequities_replay_mitch_v1_22.experts = {}
 nsekenya_nairobiequities_replay_mitch_v1_22.experts.undecoded = ProtoExpert.new("nsekenya.nairobiequities.replay.mitch.v1.22.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nsekenya_nairobiequities_replay_mitch_v1_22.experts = { nsekenya_nairobiequities_replay_mitch_v1_22.experts.undecoded }
+nsekenya_nairobiequities_replay_mitch_v1_22.experts.trailing_bytes = ProtoExpert.new("nsekenya.nairobiequities.replay.mitch.v1.22.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nsekenya_nairobiequities_replay_mitch_v1_22.experts.length_too_small = ProtoExpert.new("nsekenya.nairobiequities.replay.mitch.v1.22.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nsekenya_nairobiequities_replay_mitch_v1_22.experts.message_length_too_small = ProtoExpert.new("nsekenya.nairobiequities.replay.mitch.v1.22.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nsekenya_nairobiequities_replay_mitch_v1_22.experts.uncounted = ProtoExpert.new("nsekenya.nairobiequities.replay.mitch.v1.22.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nsekenya_nairobiequities_replay_mitch_v1_22.experts = { nsekenya_nairobiequities_replay_mitch_v1_22.experts.undecoded, nsekenya_nairobiequities_replay_mitch_v1_22.experts.trailing_bytes, nsekenya_nairobiequities_replay_mitch_v1_22.experts.length_too_small, nsekenya_nairobiequities_replay_mitch_v1_22.experts.message_length_too_small, nsekenya_nairobiequities_replay_mitch_v1_22.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- NseKenya NairobiEquities Replay Mitch 1.22 Formatting
@@ -5913,6 +5917,8 @@ nsekenya_nairobiequities_replay_mitch_v1_22.message.dissect = function(buffer, o
     local decoded, failure = pcall(nsekenya_nairobiequities_replay_mitch_v1_22.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, nsekenya_nairobiequities_replay_mitch_v1_22.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nsekenya_nairobiequities_replay_mitch_v1_22.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nsekenya_nairobiequities_replay_mitch_v1_22.message.display(buffer, packet, parent)
@@ -5924,6 +5930,8 @@ nsekenya_nairobiequities_replay_mitch_v1_22.message.dissect = function(buffer, o
     local decoded, failure = pcall(nsekenya_nairobiequities_replay_mitch_v1_22.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, nsekenya_nairobiequities_replay_mitch_v1_22.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nsekenya_nairobiequities_replay_mitch_v1_22.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -6002,8 +6010,9 @@ nsekenya_nairobiequities_replay_mitch_v1_22.tcp_unit.fields = function(buffer, o
 
   -- Message: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < message_count do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -6014,8 +6023,24 @@ nsekenya_nairobiequities_replay_mitch_v1_22.tcp_unit.fields = function(buffer, o
     -- Dependency element: Message Length
     local message_length = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_length < 3 then
+      parent:add_proto_expert_info(nsekenya_nairobiequities_replay_mitch_v1_22.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = nsekenya_nairobiequities_replay_mitch_v1_22.message.dissect(buffer, index, packet, parent, message_length, message_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= message_count and index < end_of_payload then
+    parent:add_proto_expert_info(nsekenya_nairobiequities_replay_mitch_v1_22.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index
@@ -6034,6 +6059,8 @@ nsekenya_nairobiequities_replay_mitch_v1_22.tcp_unit.dissect = function(buffer, 
     local decoded, failure = pcall(nsekenya_nairobiequities_replay_mitch_v1_22.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, nsekenya_nairobiequities_replay_mitch_v1_22.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nsekenya_nairobiequities_replay_mitch_v1_22.experts.trailing_bytes, "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
     parent:set_len(size_of_tcp_unit)
     local display = nsekenya_nairobiequities_replay_mitch_v1_22.tcp_unit.display(buffer, packet, parent)
@@ -6045,6 +6072,8 @@ nsekenya_nairobiequities_replay_mitch_v1_22.tcp_unit.dissect = function(buffer, 
     local decoded, failure = pcall(nsekenya_nairobiequities_replay_mitch_v1_22.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
       undecoded(failure, parent, nsekenya_nairobiequities_replay_mitch_v1_22.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nsekenya_nairobiequities_replay_mitch_v1_22.experts.trailing_bytes, "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
 
     return index
@@ -6100,6 +6129,12 @@ nsekenya_nairobiequities_replay_mitch_v1_22.packet.dissect = function(buffer, pa
 
     -- Are minimum number of bytes are available?
     local available, size_of_tcp_unit = tcp_unit_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_tcp_unit < 8 then
+      parent:add_proto_expert_info(nsekenya_nairobiequities_replay_mitch_v1_22.experts.length_too_small, "Tcp Unit of "..size_of_tcp_unit.." bytes ends inside its Unit Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

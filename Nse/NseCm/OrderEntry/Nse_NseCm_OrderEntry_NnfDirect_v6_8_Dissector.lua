@@ -55,6 +55,7 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.broker_eligibility_reserved_lower
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.broker_eligibility_reserved_upper = ProtoField.new("Broker Eligibility Reserved Upper", "nse.nsecm.orderentry.nnfdirect.v6.8.brokereligibilityreservedupper", ftypes.UINT16, nil, base.DEC, 0x00FE, "Reserved")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.broker_id = ProtoField.new("Broker Id", "nse.nsecm.orderentry.nnfdirect.v6.8.brokerid", ftypes.STRING, nil, nil, nil, "This field should contain the trading member ID")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.broker_name = ProtoField.new("Broker Name", "nse.nsecm.orderentry.nnfdirect.v6.8.brokername", ftypes.STRING, nil, nil, nil, "This field should be set to blank This field contains the broker’s name (trading member name)")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.broker_name_char_25 = ProtoField.new("Broker Name Char 25", "nse.nsecm.orderentry.nnfdirect.v6.8.brokernamechar25", ftypes.STRING, nil, nil, nil, "Name of the broker, set to blanks")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.broker_status = ProtoField.new("Broker Status", "nse.nsecm.orderentry.nnfdirect.v6.8.brokerstatus", ftypes.STRING, nil, nil, nil, "This field should be set to blank")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.buy_account_number = ProtoField.new("Buy Account Number", "nse.nsecm.orderentry.nnfdirect.v6.8.buyaccountnumber", ftypes.STRING, nil, nil, nil, "This field should contain the Account Number of the trade on Buy side")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.buy_broker_id = ProtoField.new("Buy Broker Id", "nse.nsecm.orderentry.nnfdirect.v6.8.buybrokerid", ftypes.STRING)
@@ -71,8 +72,10 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.checksum = ProtoField.new("Checks
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.client_full_message = ProtoField.new("Client Full Message", "nse.nsecm.orderentry.nnfdirect.v6.8.clientfullmessage", ftypes.STRING, nil, nil, nil, "A message the firm sends with a Message Header of its own, as every interactive message has")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.client_registration_packet = ProtoField.new("Client Registration Packet", "nse.nsecm.orderentry.nnfdirect.v6.8.clientregistrationpacket", ftypes.STRING, nil, nil, nil, "Secure Box Registration Request, the firm's first packet on the connection, never encrypted")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.client_session_packet = ProtoField.new("Client Session Packet", "nse.nsecm.orderentry.nnfdirect.v6.8.clientsessionpacket", ftypes.STRING, nil, nil, nil, "Every packet the firm sends after its registration")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.closing_price = ProtoField.new("Closing Price", "nse.nsecm.orderentry.nnfdirect.v6.8.closingprice", ftypes.DOUBLE, nil, nil, nil, "Closing price of a security")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.colo_user_bit = ProtoField.new("Colo User Bit", "nse.nsecm.orderentry.nnfdirect.v6.8.colouserbit", ftypes.STRING, nil, nil, nil, "This field should contain user’s COL status to be set")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.competitor_period = ProtoField.new("Competitor Period", "nse.nsecm.orderentry.nnfdirect.v6.8.competitorperiod", ftypes.INT16, nil, nil, nil, "This field contains the default competitor period for auction")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.corporate_action_indicator = ProtoField.new("Corporate Action Indicator", "nse.nsecm.orderentry.nnfdirect.v6.8.corporateactionindicator", ftypes.STRING, nil, nil, nil, "Corporate Action")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.credit_rating = ProtoField.new("Credit Rating", "nse.nsecm.orderentry.nnfdirect.v6.8.creditrating", ftypes.STRING, nil, nil, nil, "This field contains daily price range of the security")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.cryptographic_additional_key = ProtoField.new("Cryptographic Additional Key", "nse.nsecm.orderentry.nnfdirect.v6.8.cryptographicadditionalkey", ftypes.STRING, nil, nil, nil, "Additional key the new encryption authenticates with")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.cryptographic_iv = ProtoField.new("Cryptographic Iv", "nse.nsecm.orderentry.nnfdirect.v6.8.cryptographiciv", ftypes.STRING, nil, nil, nil, "Initialisation vector for encryption and decryption with the gateway")
@@ -105,6 +108,8 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.expiry_date = ProtoField.new("Exp
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.expulsion_date_utc = ProtoField.new("Expulsion Date", "nse.nsecm.orderentry.nnfdirect.v6.8.expulsiondate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "This field contains the date of expulsion")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.expulsion_date = ProtoField.new("Expulsion Date", "nse.nsecm.orderentry.nnfdirect.v6.8.expulsiondate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "This field contains the date of expulsion")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.face_value = ProtoField.new("Face Value", "nse.nsecm.orderentry.nnfdirect.v6.8.facevalue", ftypes.INT32, nil, nil, nil, "This field contains face value of the security")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.fifty_two_week_high = ProtoField.new("Fifty Two Week High", "nse.nsecm.orderentry.nnfdirect.v6.8.fiftytwoweekhigh", ftypes.DOUBLE, nil, nil, nil, "Highest trade price in the immediately previous 52 weeks")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.fifty_two_week_low = ProtoField.new("Fifty Two Week Low", "nse.nsecm.orderentry.nnfdirect.v6.8.fiftytwoweeklow", ftypes.DOUBLE, nil, nil, nil, "Lowest trade price in the immediately previous 52 weeks")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.fill_number = ProtoField.new("Fill Number", "nse.nsecm.orderentry.nnfdirect.v6.8.fillnumber", ftypes.INT32, nil, nil, nil, "This field should contain the trade number of the trade to be modified")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.fill_price = ProtoField.new("Fill Price", "nse.nsecm.orderentry.nnfdirect.v6.8.fillprice", ftypes.DOUBLE, nil, nil, nil, "This field should contain the price at which the trade took place")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.fill_qty = ProtoField.new("Fill Qty", "nse.nsecm.orderentry.nnfdirect.v6.8.fillqty", ftypes.INT32, nil, nil, nil, "This field contains the traded volume")
@@ -116,6 +121,8 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.good_till_date = ProtoField.new("
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.gtc = ProtoField.new("Gtc", "nse.nsecm.orderentry.nnfdirect.v6.8.gtc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0800, "Good till cancelled order")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.gtd = ProtoField.new("Gtd", "nse.nsecm.orderentry.nnfdirect.v6.8.gtd", ftypes.INT32, nil, nil, nil, "This field contains the number of days for a GTD Order")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.header_timestamp = ProtoField.new("Header Timestamp", "nse.nsecm.orderentry.nnfdirect.v6.8.headertimestamp", ftypes.INT64, nil, nil, nil, "Host end field, carrying nanoseconds since midnight 01-Jan-1980 on the transaction codes listed in the appendix")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.high_price = ProtoField.new("High Price", "nse.nsecm.orderentry.nnfdirect.v6.8.highprice", ftypes.DOUBLE, nil, nil, nil, "Highest trade price")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.ind_name = ProtoField.new("Ind Name", "nse.nsecm.orderentry.nnfdirect.v6.8.indname", ftypes.STRING, nil, nil, nil, "Name of the index being broadcast")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.initiator_type = ProtoField.new("Initiator Type", "nse.nsecm.orderentry.nnfdirect.v6.8.initiatortype", ftypes.INT16, nil, nil, nil, "Whether the auction was initiated by control or by a trader")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.inner_alpha_char = ProtoField.new("Inner Alpha Char", "nse.nsecm.orderentry.nnfdirect.v6.8.inneralphachar", ftypes.STRING, nil, nil, nil, "First two characters of Symbol when the record carries one")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.inner_error_code = ProtoField.new("Inner Error Code", "nse.nsecm.orderentry.nnfdirect.v6.8.innererrorcode", ftypes.INT16, nil, nil, nil, "Type of error")
@@ -160,15 +167,29 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.local_update_date_time_utc = Prot
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.local_update_date_time = ProtoField.new("Local Update Date Time", "nse.nsecm.orderentry.nnfdirect.v6.8.localupdatedatetime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "This field contains the local database update date and time")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.log_time_utc = ProtoField.new("Log Time", "nse.nsecm.orderentry.nnfdirect.v6.8.logtime.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "Time the message was logged, seconds from midnight January 1 1980")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.log_time = ProtoField.new("Log Time", "nse.nsecm.orderentry.nnfdirect.v6.8.logtime", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "Time the message was logged, seconds from midnight January 1 1980")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.low_price = ProtoField.new("Low Price", "nse.nsecm.orderentry.nnfdirect.v6.8.lowprice", ftypes.DOUBLE, nil, nil, nil, "Lowest trade price")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_index = ProtoField.new("Market Index", "nse.nsecm.orderentry.nnfdirect.v6.8.marketindex", ftypes.INT32, nil, nil, nil, "This field contains the current market index")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_index_body = ProtoField.new("Market Index Body", "nse.nsecm.orderentry.nnfdirect.v6.8.marketindexbody", ftypes.STRING)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_statistics_data = ProtoField.new("Market Statistics Data", "nse.nsecm.orderentry.nnfdirect.v6.8.marketstatisticsdata", ftypes.STRING)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_type = ProtoField.new("Market Type", "nse.nsecm.orderentry.nnfdirect.v6.8.markettype", ftypes.INT16, nil, nil, nil, "This field should contain the value to denote the type of market, • ‘1’ for Normal Market")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.matched_ind = ProtoField.new("Matched Ind", "nse.nsecm.orderentry.nnfdirect.v6.8.matchedind", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0080, "Order has been matched")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.maximum_gtc_days = ProtoField.new("Maximum Gtc Days", "nse.nsecm.orderentry.nnfdirect.v6.8.maximumgtcdays", ftypes.INT16)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.message_length = ProtoField.new("Message Length", "nse.nsecm.orderentry.nnfdirect.v6.8.messagelength", ftypes.INT16, nil, nil, nil, "Length of the entire message")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.message_type = ProtoField.new("Message Type", "nse.nsecm.orderentry.nnfdirect.v6.8.messagetype", ftypes.STRING, nil, nil, nil, "Selects the header, report data or trailer record")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mf = ProtoField.new("Mf", "nse.nsecm.orderentry.nnfdirect.v6.8.mf", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0100, "Minimum fill order")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.min_fill_aon = ProtoField.new("Min Fill Aon", "nse.nsecm.orderentry.nnfdirect.v6.8.minfillaon", ftypes.INT32)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.minimum_fill = ProtoField.new("Minimum Fill", "nse.nsecm.orderentry.nnfdirect.v6.8.minimumfill", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x20, "Security is eligible for minimum fill orders")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt = ProtoField.new("Mkt", "nse.nsecm.orderentry.nnfdirect.v6.8.mkt", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x4000, "Market order")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index = ProtoField.new("Mkt Index", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindex", ftypes.STRING, nil, nil, nil, "MKT_INDEX")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_closing = ProtoField.new("Mkt Index Closing", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexclosing", ftypes.INT32, nil, nil, nil, "Today's closing index")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_high = ProtoField.new("Mkt Index High", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexhigh", ftypes.INT32, nil, nil, nil, "Today's high index")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_low = ProtoField.new("Mkt Index Low", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexlow", ftypes.INT32, nil, nil, nil, "Today's low index")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_opening = ProtoField.new("Mkt Index Opening", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexopening", ftypes.INT32, nil, nil, nil, "Today's opening index")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_percent = ProtoField.new("Mkt Index Percent", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexpercent", ftypes.INT32, nil, nil, nil, "Percent change today")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_prev_close = ProtoField.new("Mkt Index Prev Close", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexprevclose", ftypes.INT32, nil, nil, nil, "Previous day's closing index")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_start = ProtoField.new("Mkt Index Start", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexstart", ftypes.INT32, nil, nil, nil, "Index start value")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_yr_hi = ProtoField.new("Mkt Index Yr Hi", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexyrhi", ftypes.INT32, nil, nil, nil, "52-week high index")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_yr_lo = ProtoField.new("Mkt Index Yr Lo", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexyrlo", ftypes.INT32, nil, nil, nil, "52-week low index")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_maker_min_qty = ProtoField.new("Mkt Maker Min Qty", "nse.nsecm.orderentry.nnfdirect.v6.8.mktmakerminqty", ftypes.INT32, nil, nil, nil, "This field contains the Minimum quantity for the security, Used by Market maker user for market maker order")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_maker_spread = ProtoField.new("Mkt Maker Spread", "nse.nsecm.orderentry.nnfdirect.v6.8.mktmakerspread", ftypes.INT32, nil, nil, nil, "This field contains spread value of the security, used by Market maker user to place two-way quotes")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mod_cxl_by = ProtoField.new("Mod Cxl By", "nse.nsecm.orderentry.nnfdirect.v6.8.modcxlby", ftypes.STRING, nil, nil, nil, "This field denotes which person has modified or cancelled a particular order")
@@ -176,6 +197,7 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.modified = ProtoField.new("Modifi
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.modified_cancelled_by = ProtoField.new("Modified Cancelled By", "nse.nsecm.orderentry.nnfdirect.v6.8.modifiedcancelledby", ftypes.STRING, nil, nil, nil, "Whether the order was modified or cancelled by the trader, the branch manager or the corporate manager")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.msg = ProtoField.new("Msg", "nse.nsecm.orderentry.nnfdirect.v6.8.msg", ftypes.STRING)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.msg_length = ProtoField.new("Msg Length", "nse.nsecm.orderentry.nnfdirect.v6.8.msglength", ftypes.INT16)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.msg_type = ProtoField.new("Msg Type", "nse.nsecm.orderentry.nnfdirect.v6.8.msgtype", ftypes.STRING, nil, nil, nil, "Selects the header, index report or trailer record")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.name = ProtoField.new("Name", "nse.nsecm.orderentry.nnfdirect.v6.8.name", ftypes.STRING, nil, nil, nil, "This field contains the security name")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.new_encryption_tail = ProtoField.new("New Encryption Tail", "nse.nsecm.orderentry.nnfdirect.v6.8.newencryptiontail", ftypes.STRING, nil, nil, nil, "Initialisation vectors used by the new authenticated encryption")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.new_password = ProtoField.new("New Password", "nse.nsecm.orderentry.nnfdirect.v6.8.newpassword", ftypes.STRING, nil, nil, nil, "This field should contain the new password entered by the user")
@@ -185,10 +207,12 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.no_delivery_end_date_utc = ProtoF
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.no_delivery_end_date = ProtoField.new("No Delivery End Date", "nse.nsecm.orderentry.nnfdirect.v6.8.nodeliveryenddate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "This field contains the date from when physical delivery of share certificates starts after book closure")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.no_delivery_start_date_utc = ProtoField.new("No Delivery Start Date", "nse.nsecm.orderentry.nnfdirect.v6.8.nodeliverystartdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC, nil, "This field contains the date from when physical delivery of share certificates is stopped for book closure")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.no_delivery_start_date = ProtoField.new("No Delivery Start Date", "nse.nsecm.orderentry.nnfdirect.v6.8.nodeliverystartdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL, nil, "This field contains the date from when physical delivery of share certificates is stopped for book closure")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.no_of_index_recs = ProtoField.new("No Of Index Recs", "nse.nsecm.orderentry.nnfdirect.v6.8.noofindexrecs", ftypes.INT16, nil, nil, nil, "Number of index records in the packet")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.normal = ProtoField.new("Normal", "nse.nsecm.orderentry.nnfdirect.v6.8.normal", ftypes.INT16)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.normal_market = ProtoField.new("Normal Market", "nse.nsecm.orderentry.nnfdirect.v6.8.normalmarket", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x8000, "Broker is eligible to trade in the normal market")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.normal_market_status = ProtoField.new("Normal Market Status", "nse.nsecm.orderentry.nnfdirect.v6.8.normalmarketstatus", ftypes.INT16, nil, nil, nil, "This field should contain the latest Normal Market status available at TWS")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.number_of_records = ProtoField.new("Number Of Records", "nse.nsecm.orderentry.nnfdirect.v6.8.numberofrecords", ftypes.INT16, nil, nil, nil, "This field contains the number of markets for which Market Statistics is being sent")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.number_of_records_long_4 = ProtoField.new("Number Of Records Long 4", "nse.nsecm.orderentry.nnfdirect.v6.8.numberofrecordslong4", ftypes.INT32, nil, nil, nil, "Number of data packets sent in the bhav copy")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.odd_lot_market_status = ProtoField.new("Odd Lot Market Status", "nse.nsecm.orderentry.nnfdirect.v6.8.oddlotmarketstatus", ftypes.INT16, nil, nil, nil, "This field should contain the latest Odd Lot Market status available at TWS")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.oddlot = ProtoField.new("Oddlot", "nse.nsecm.orderentry.nnfdirect.v6.8.oddlot", ftypes.INT16)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.oddlot_market = ProtoField.new("Oddlot Market", "nse.nsecm.orderentry.nnfdirect.v6.8.oddlotmarket", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x4000, "Broker is eligible to trade in the odd lot market")
@@ -196,12 +220,14 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.oe_remarks = ProtoField.new("Oe R
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.on_stop = ProtoField.new("On Stop", "nse.nsecm.orderentry.nnfdirect.v6.8.onstop", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x2000, "Stop loss order")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.op_broker_id = ProtoField.new("Op Broker Id", "nse.nsecm.orderentry.nnfdirect.v6.8.opbrokerid", ftypes.STRING, nil, nil, nil, "This field will always be blank")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.op_order_number = ProtoField.new("Op Order Number", "nse.nsecm.orderentry.nnfdirect.v6.8.opordernumber", ftypes.DOUBLE, nil, nil, nil, "This field will always be blank")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.open_price = ProtoField.new("Open Price", "nse.nsecm.orderentry.nnfdirect.v6.8.openprice", ftypes.DOUBLE, nil, nil, nil, "Open price of a security")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.order_flags_reserved_one = ProtoField.new("Order Flags Reserved One", "nse.nsecm.orderentry.nnfdirect.v6.8.orderflagsreservedone", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0001, "Reserved")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.order_flags_reserved_three = ProtoField.new("Order Flags Reserved Three", "nse.nsecm.orderentry.nnfdirect.v6.8.orderflagsreservedthree", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0004, "Reserved")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.order_number = ProtoField.new("Order Number", "nse.nsecm.orderentry.nnfdirect.v6.8.ordernumber", ftypes.DOUBLE, nil, nil, nil, "This field contains an Order Number assigned to the order")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.order_qty_limit = ProtoField.new("Order Qty Limit", "nse.nsecm.orderentry.nnfdirect.v6.8.orderqtylimit", ftypes.DOUBLE)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.order_val_limit = ProtoField.new("Order Val Limit", "nse.nsecm.orderentry.nnfdirect.v6.8.ordervallimit", ftypes.DOUBLE, nil, nil, nil, "This field should contain Order Limit to be Set in lakhs Valid values: 0 to 9999999.99 This is to be multiplied by (100000*100) before sending to the trading system host 178")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.original_vol = ProtoField.new("Original Vol", "nse.nsecm.orderentry.nnfdirect.v6.8.originalvol", ftypes.INT32, nil, nil, nil, "This field contains the Original traded volume")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.outage_status = ProtoField.new("Outage Status", "nse.nsecm.orderentry.nnfdirect.v6.8.outagestatus", ftypes.INT16, nil, nil, nil, "Whether the outage is starting or ending")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.packet_length = ProtoField.new("Packet Length", "nse.nsecm.orderentry.nnfdirect.v6.8.packetlength", ftypes.UINT16, nil, nil, nil, "Length of the entire packet including this field, capped at 1024 bytes")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.packet_sequence_number = ProtoField.new("Packet Sequence Number", "nse.nsecm.orderentry.nnfdirect.v6.8.packetsequencenumber", ftypes.UINT32, nil, nil, nil, "Echoed back on responses to order related requests, zero on a non encrypting connection")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.page_indicator = ProtoField.new("Page Indicator", "nse.nsecm.orderentry.nnfdirect.v6.8.pageindicator", ftypes.STRING, nil, nil, nil, "This field is to help the user browse through various pages of information")
@@ -212,6 +238,7 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.password = ProtoField.new("Passwo
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.permitted_to_trade = ProtoField.new("Permitted To Trade", "nse.nsecm.orderentry.nnfdirect.v6.8.permittedtotrade", ftypes.INT16, nil, nil, nil, "This field contains one of the following values: ‘0’ – Listed ‘1’ – Permitted to trade ‘2’ - BSE listed (BSE exclusive security will be available, however trading on the same will be allowed only in case of outage at BSE) • ‘0’ - Listed • ‘1’ - Permitted to trade • ‘2’ – BSE listed (BSE exclusive security will be available, however trading on the same will be allowed only in case of outage at BSE) This field can have any one of the following value: • ‘0’ - Listed 232")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.port = ProtoField.new("Port", "nse.nsecm.orderentry.nnfdirect.v6.8.port", ftypes.INT32, nil, nil, nil, "Port Number given by exchange Port Number given by exchange")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.preopen = ProtoField.new("Preopen", "nse.nsecm.orderentry.nnfdirect.v6.8.preopen", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0008, "Order belongs to the pre open session")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.previous_close_price = ProtoField.new("Previous Close Price", "nse.nsecm.orderentry.nnfdirect.v6.8.previouscloseprice", ftypes.DOUBLE, nil, nil, nil, "Previous day's closing price of the security")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.price = ProtoField.new("Price", "nse.nsecm.orderentry.nnfdirect.v6.8.price", ftypes.DOUBLE, nil, nil, nil, "This field should contain the price at which the order is placed")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.pro_client = ProtoField.new("Pro Client", "nse.nsecm.orderentry.nnfdirect.v6.8.proclient", ftypes.INT16, nil, nil, nil, "This field should contain one of the following values based on the order entering is on behalf of the broker or a trader")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.purpose = ProtoField.new("Purpose", "nse.nsecm.orderentry.nnfdirect.v6.8.purpose", ftypes.STRING)
@@ -226,6 +253,11 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reference = ProtoField.new("Refer
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.registration_checksum = ProtoField.new("Registration Checksum", "nse.nsecm.orderentry.nnfdirect.v6.8.registrationchecksum", ftypes.BYTES, nil, nil, nil, "Md5 digest of the registration's message data, which is never encrypted")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.remaining_vol = ProtoField.new("Remaining Vol", "nse.nsecm.orderentry.nnfdirect.v6.8.remainingvol", ftypes.INT32, nil, nil, nil, "This field contains the volume remaining after trade(s)")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.remark = ProtoField.new("Remark", "nse.nsecm.orderentry.nnfdirect.v6.8.remark", ftypes.STRING, nil, nil, nil, "This field contains remarks")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_date_utc = ProtoField.new("Report Date", "nse.nsecm.orderentry.nnfdirect.v6.8.reportdate.utc", ftypes.ABSOLUTE_TIME, nil, base.UTC)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_date = ProtoField.new("Report Date", "nse.nsecm.orderentry.nnfdirect.v6.8.reportdate", ftypes.ABSOLUTE_TIME, nil, base.LOCAL)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_header_body = ProtoField.new("Report Header Body", "nse.nsecm.orderentry.nnfdirect.v6.8.reportheaderbody", ftypes.STRING)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_statistics_body = ProtoField.new("Report Statistics Body", "nse.nsecm.orderentry.nnfdirect.v6.8.reportstatisticsbody", ftypes.STRING)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_trailer_body = ProtoField.new("Report Trailer Body", "nse.nsecm.orderentry.nnfdirect.v6.8.reporttrailerbody", ftypes.STRING)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.request_for_open_orders = ProtoField.new("Request For Open Orders", "nse.nsecm.orderentry.nnfdirect.v6.8.requestforopenorders", ftypes.STRING, nil, nil, nil, "This field should be set to ‘G’ if GTC and GTD orders are to be downloaded")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.requested_by = ProtoField.new("Requested By", "nse.nsecm.orderentry.nnfdirect.v6.8.requestedby", ftypes.INT16, nil, nil, nil, "This field indicates which side (Buy/Sell) of the trade is to be modified/cancelled")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_1 = ProtoField.new("Reserved 1", "nse.nsecm.orderentry.nnfdirect.v6.8.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use 172 173")
@@ -233,6 +265,7 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_10 = ProtoField.new("Res
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_14 = ProtoField.new("Reserved 14", "nse.nsecm.orderentry.nnfdirect.v6.8.reserved14", ftypes.BYTES, nil, nil, nil, "Reserved for future use 172 173")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_16 = ProtoField.new("Reserved 16", "nse.nsecm.orderentry.nnfdirect.v6.8.reserved16", ftypes.BYTES, nil, nil, nil, "Reserved for future use 172 173")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_2 = ProtoField.new("Reserved 2", "nse.nsecm.orderentry.nnfdirect.v6.8.reserved2", ftypes.BYTES, nil, nil, nil, "This field is reserved for future use")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_200 = ProtoField.new("Reserved 200", "nse.nsecm.orderentry.nnfdirect.v6.8.reserved200", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_24 = ProtoField.new("Reserved 24", "nse.nsecm.orderentry.nnfdirect.v6.8.reserved24", ftypes.BYTES, nil, nil, nil, "Reserved for future use 172 173")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_25 = ProtoField.new("Reserved 25", "nse.nsecm.orderentry.nnfdirect.v6.8.reserved25", ftypes.BYTES, nil, nil, nil, "Reserved for future use 172 173")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_26 = ProtoField.new("Reserved 26", "nse.nsecm.orderentry.nnfdirect.v6.8.reserved26", ftypes.BYTES, nil, nil, nil, "Reserved for future use 172 173")
@@ -280,8 +313,9 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.spot_market = ProtoField.new("Spo
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.spot_market_status = ProtoField.new("Spot Market Status", "nse.nsecm.orderentry.nnfdirect.v6.8.spotmarketstatus", ftypes.INT16, nil, nil, nil, "This field should contain the latest Spot Market status available at TWS")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.st_order_flags = ProtoField.new("St Order Flags", "nse.nsecm.orderentry.nnfdirect.v6.8.storderflags", ftypes.STRING, nil, nil, nil, "Flags packed into 2 bytes")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.static_cryptographic_iv = ProtoField.new("Static Cryptographic Iv", "nse.nsecm.orderentry.nnfdirect.v6.8.staticcryptographiciv", ftypes.STRING, nil, nil, nil, "Static half of the initialisation vector used by the new encryption")
-omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.status = ProtoField.new("Status", "nse.nsecm.orderentry.nnfdirect.v6.8.status", ftypes.INT16, nil, nil, nil, "Status of the security in one market")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.status = ProtoField.new("Status", "nse.nsecm.orderentry.nnfdirect.v6.8.status", ftypes.INT16, nil, nil, nil, "Whether the outage is starting or ending")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.stpc = ProtoField.new("Stpc", "nse.nsecm.orderentry.nnfdirect.v6.8.stpc", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0002, "Self trade prevention check")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.stream_number = ProtoField.new("Stream Number", "nse.nsecm.orderentry.nnfdirect.v6.8.streamnumber", ftypes.INT16, nil, nil, nil, "Impacted stream number, or 0 when all streams are impacted")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.surv_ind = ProtoField.new("Surv Ind", "nse.nsecm.orderentry.nnfdirect.v6.8.survind", ftypes.INT16, nil, nil, nil, "Indicator for security in Surveillance Measure Indicator for security in Surveillance Measure")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.suspended = ProtoField.new("Suspended", "nse.nsecm.orderentry.nnfdirect.v6.8.suspended", ftypes.STRING, nil, nil, nil, "This field specifies whether the security is suspended or not")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.symbol = ProtoField.new("Symbol", "nse.nsecm.orderentry.nnfdirect.v6.8.symbol", ftypes.STRING, nil, nil, nil, "Symbol of the security")
@@ -299,12 +333,15 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.timestamp_2_char = ProtoField.new
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.token = ProtoField.new("Token", "nse.nsecm.orderentry.nnfdirect.v6.8.token", ftypes.INT32, nil, nil, nil, "This field contains the token number of the security being updated")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.token_and_eligibility = ProtoField.new("Token And Eligibility", "nse.nsecm.orderentry.nnfdirect.v6.8.tokenandeligibility", ftypes.STRING)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.total_buy = ProtoField.new("Total Buy", "nse.nsecm.orderentry.nnfdirect.v6.8.totalbuy", ftypes.INT32, nil, nil, nil, "Total buy quantity in the auction")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.total_quantity_traded = ProtoField.new("Total Quantity Traded", "nse.nsecm.orderentry.nnfdirect.v6.8.totalquantitytraded", ftypes.INT64, nil, nil, nil, "Total quantity of the security traded today")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.total_sell = ProtoField.new("Total Sell", "nse.nsecm.orderentry.nnfdirect.v6.8.totalsell", ftypes.INT32, nil, nil, nil, "Total sell quantity in the auction")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.total_value_traded = ProtoField.new("Total Value Traded", "nse.nsecm.orderentry.nnfdirect.v6.8.totalvaluetraded", ftypes.DOUBLE, nil, nil, nil, "Total value of the securities traded")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.total_vol_remaining = ProtoField.new("Total Vol Remaining", "nse.nsecm.orderentry.nnfdirect.v6.8.totalvolremaining", ftypes.INT32, nil, nil, nil, "This field specifies the total quantity remaining from the original quantity after trade(s)")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.traded = ProtoField.new("Traded", "nse.nsecm.orderentry.nnfdirect.v6.8.traded", ftypes.UINT16, {[0]="No", [1]="Yes"}, base.DEC, 0x0040, "Order has traded at least partly")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.trader_id = ProtoField.new("Trader Id", "nse.nsecm.orderentry.nnfdirect.v6.8.traderid", ftypes.INT32, nil, nil, nil, "This field should contain the user ID")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.trader_name = ProtoField.new("Trader Name", "nse.nsecm.orderentry.nnfdirect.v6.8.tradername", ftypes.STRING, nil, nil, nil, "This field when received from the host contains the user’s name")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.trader_num = ProtoField.new("Trader Num", "nse.nsecm.orderentry.nnfdirect.v6.8.tradernum", ftypes.INT32, nil, nil, nil, "This field contains the trader’s or user ID")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.trader_number = ProtoField.new("Trader Number", "nse.nsecm.orderentry.nnfdirect.v6.8.tradernumber", ftypes.INT16, nil, nil, nil, "Trader or user ID, set to zero")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.transaction_code = ProtoField.new("Transaction Code", "nse.nsecm.orderentry.nnfdirect.v6.8.transactioncode", ftypes.INT16, nil, nil, nil, "The transaction code is ORDER_MOD_IN_TR (20040), TRIMMED_ORDER_MOD_ACK_IN (20402), ORDER_CANCEL_IN_TR (20070) or TRIMMED_ORDER_CANCEL_ACK_IN (20404)")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.transaction_id = ProtoField.new("Transaction Id", "nse.nsecm.orderentry.nnfdirect.v6.8.transactionid", ftypes.INT32, nil, nil, nil, "Transaction Id of the order")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.transcode = ProtoField.new("Transcode", "nse.nsecm.orderentry.nnfdirect.v6.8.transcode", ftypes.INT16, nil, nil, nil, "The transaction code is BOARD_LOT_IN_TR (20000) or TRIMMED_BOARD_LOT_ACK_IN (20400)")
@@ -342,10 +379,13 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.branch_order_value_limit_update_i
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.branch_order_value_limit_update_out_message = ProtoField.new("Branch Order Value Limit Update Out Message", "nse.nsecm.orderentry.nnfdirect.v6.8.branchordervaluelimitupdateoutmessage", ftypes.STRING, nil, nil, nil, "Sent as BRANCH_ORDER_LIMIT_UPDATE_OUT")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.cancel_on_logout_status_request_message = ProtoField.new("Cancel On Logout Status Request Message", "nse.nsecm.orderentry.nnfdirect.v6.8.cancelonlogoutstatusrequestmessage", ftypes.STRING, nil, nil, nil, "Sent as COL_USER_STATUS_CHANGE _IN")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.cancel_on_logout_status_response_message = ProtoField.new("Cancel On Logout Status Response Message", "nse.nsecm.orderentry.nnfdirect.v6.8.cancelonlogoutstatusresponsemessage", ftypes.STRING, nil, nil, nil, "Sent as COL_USER_STATUS_CHANGE _OUT")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.contingency_broadcast_message = ProtoField.new("Contingency Broadcast Message", "nse.nsecm.orderentry.nnfdirect.v6.8.contingencybroadcastmessage", ftypes.STRING, nil, nil, nil, "Signals the start or end of an outage on one or all matching engine streams")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.control_message_to_trader_message = ProtoField.new("Control Message To Trader Message", "nse.nsecm.orderentry.nnfdirect.v6.8.controlmessagetotradermessage", ftypes.STRING, nil, nil, nil, "Sent as CTRL_MSG_TO_TRADER")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.error_response_message = ProtoField.new("Error Response Message", "nse.nsecm.orderentry.nnfdirect.v6.8.errorresponsemessage", ftypes.STRING, nil, nil, nil, "Sent as ERROR_RESPONSE_OUT")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.gateway_router_request_message = ProtoField.new("Gateway Router Request Message", "nse.nsecm.orderentry.nnfdirect.v6.8.gatewayrouterrequestmessage", ftypes.STRING, nil, nil, nil, "Sent as GR_REQUEST")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.gateway_router_response_message = ProtoField.new("Gateway Router Response Message", "nse.nsecm.orderentry.nnfdirect.v6.8.gatewayrouterresponsemessage", ftypes.STRING, nil, nil, nil, "Sent as GR_RESPONSE")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_index_report_message = ProtoField.new("Market Index Report Message", "nse.nsecm.orderentry.nnfdirect.v6.8.marketindexreportmessage", ftypes.STRING, nil, nil, nil, "Index bhav copy header, index records or trailer")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_statistics_report_message = ProtoField.new("Market Statistics Report Message", "nse.nsecm.orderentry.nnfdirect.v6.8.marketstatisticsreportmessage", ftypes.STRING, nil, nil, nil, "Security bhav copy header, market statistics records or trailer")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.message_download_request_message = ProtoField.new("Message Download Request Message", "nse.nsecm.orderentry.nnfdirect.v6.8.messagedownloadrequestmessage", ftypes.STRING, nil, nil, nil, "Sent as DOWNLOAD_REQUEST")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.order_entry_in_message = ProtoField.new("Order Entry In Message", "nse.nsecm.orderentry.nnfdirect.v6.8.orderentryinmessage", ftypes.STRING, nil, nil, nil, "Sent as BOARD_LOT_IN, ORDER_MOD_IN, KILL_SWITCH_IN, ORDER_CANCEL_IN")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.order_entry_out_message = ProtoField.new("Order Entry Out Message", "nse.nsecm.orderentry.nnfdirect.v6.8.orderentryoutmessage", ftypes.STRING, nil, nil, nil, "Sent as PRICE_CONFIRMATION, ORDER_MOD_REJECT, QUICK_CANCEL_OUT, ORDER_CANCEL_REJECT, and others")
@@ -383,14 +423,18 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.user_unlock_requested_response_me
 
 -- Nse NseCm OrderEntry 6.8 Session Messages
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.header_record_message = ProtoField.new("Header Record Message", "nse.nsecm.orderentry.nnfdirect.v6.8.headerrecordmessage", ftypes.BYTES, nil, nil, nil, "Opens the message download for a stream")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "nse.nsecm.orderentry.nnfdirect.v6.8.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Keeps the interactive connection alive, carrying only the message header")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.message_record_message = ProtoField.new("Message Record Message", "nse.nsecm.orderentry.nnfdirect.v6.8.messagerecordmessage", ftypes.BYTES, nil, nil, nil, "One record of the message download, which carries no body of its own")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.secure_box_registration_response_message = ProtoField.new("Secure Box Registration Response Message", "nse.nsecm.orderentry.nnfdirect.v6.8.secureboxregistrationresponsemessage", ftypes.BYTES, nil, nil, nil, "The trading system answers a secure box registration")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.sign_off_confirmation_message = ProtoField.new("Sign Off Confirmation Message", "nse.nsecm.orderentry.nnfdirect.v6.8.signoffconfirmationmessage", ftypes.BYTES, nil, nil, nil, "The trading system confirms the trader is signed off")
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.sign_off_request_message = ProtoField.new("Sign Off Request Message", "nse.nsecm.orderentry.nnfdirect.v6.8.signoffrequestmessage", ftypes.BYTES, nil, nil, nil, "A trader asks the trading system to sign off")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.system_information_request_message = ProtoField.new("System Information Request Message", "nse.nsecm.orderentry.nnfdirect.v6.8.systeminformationrequestmessage", ftypes.BYTES, nil, nil, nil, "A trader asks the trading system for its system information")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.trailer_record_message = ProtoField.new("Trailer Record Message", "nse.nsecm.orderentry.nnfdirect.v6.8.trailerrecordmessage", ftypes.BYTES, nil, nil, nil, "Signals the message download is complete for a stream")
 
 -- Nse NseCm OrderEntry NnfDirect 6.8 Generated Fields
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.inquirydata_index = ProtoField.new("Inquirydata Index", "nse.nsecm.orderentry.nnfdirect.v6.8.inquirydataindex", ftypes.UINT16)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_statistics_data_index = ProtoField.new("Market Statistics Data Index", "nse.nsecm.orderentry.nnfdirect.v6.8.marketstatisticsdataindex", ftypes.UINT16)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_index = ProtoField.new("Mkt Index Index", "nse.nsecm.orderentry.nnfdirect.v6.8.mktindexindex", ftypes.UINT16)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.secuirity_eligibility_per_market_index = ProtoField.new("Secuirity Eligibility Per Market Index", "nse.nsecm.orderentry.nnfdirect.v6.8.secuirityeligibilitypermarketindex", ftypes.UINT16)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.security_status_per_market_index = ProtoField.new("Security Status Per Market Index", "nse.nsecm.orderentry.nnfdirect.v6.8.securitystatuspermarketindex", ftypes.UINT16)
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.token_and_eligibility_index = ProtoField.new("Token And Eligibility Index", "nse.nsecm.orderentry.nnfdirect.v6.8.tokenandeligibilityindex", ftypes.UINT16)
@@ -400,9 +444,11 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.server_message_data_encrypted = P
 -- Nse NseCm OrderEntry NnfDirect 6.8 Expert Info
 nse_nsecm_orderentry_nnfdirect_v6_8.experts = {}
 nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
 nse_nsecm_orderentry_nnfdirect_v6_8.experts.checksum_incorrect = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 nse_nsecm_orderentry_nnfdirect_v6_8.experts.registration_checksum_incorrect = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts = { nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, nse_nsecm_orderentry_nnfdirect_v6_8.experts.checksum_incorrect, nse_nsecm_orderentry_nnfdirect_v6_8.experts.registration_checksum_incorrect }
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts = { nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small, nse_nsecm_orderentry_nnfdirect_v6_8.experts.checksum_incorrect, nse_nsecm_orderentry_nnfdirect_v6_8.experts.registration_checksum_incorrect }
 
 -----------------------------------------------------------------------
 -- Nse NseCm OrderEntry NnfDirect 6.8 Formatting
@@ -1411,6 +1457,39 @@ nse_nsecm_orderentry_nnfdirect_v6_8.broker_name.dissect = function(buffer, offse
   return offset + length, value
 end
 
+-- Broker Name Char 25
+nse_nsecm_orderentry_nnfdirect_v6_8.broker_name_char_25 = {}
+
+-- Size: Broker Name Char 25
+nse_nsecm_orderentry_nnfdirect_v6_8.broker_name_char_25.size = 25
+
+-- Display: Broker Name Char 25
+nse_nsecm_orderentry_nnfdirect_v6_8.broker_name_char_25.display = function(value)
+  -- Check if field has value
+  if value == nil or value == '' then
+    return "Broker Name Char 25: No Value"
+  end
+
+  return "Broker Name Char 25: "..value
+end
+
+-- Dissect: Broker Name Char 25
+nse_nsecm_orderentry_nnfdirect_v6_8.broker_name_char_25.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.broker_name_char_25.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.broker_name_char_25.display(value, buffer, offset, packet, parent)
+
+  -- Holds no value when its first byte is a space
+  if range:range(0, 1):uint() == 32 then
+    display = "Broker Name Char 25: No Value"
+  end
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.broker_name_char_25, range, value, display)
+
+  return offset + length, value
+end
+
 -- Broker Status
 nse_nsecm_orderentry_nnfdirect_v6_8.broker_status = {}
 
@@ -1699,6 +1778,35 @@ nse_nsecm_orderentry_nnfdirect_v6_8.checksum.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
+-- Closing Price
+nse_nsecm_orderentry_nnfdirect_v6_8.closing_price = {}
+
+-- Size: Closing Price
+nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.size = 4
+
+-- Display: Closing Price
+nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.display = function(value)
+  return "Closing Price: "..value
+end
+
+-- Translate: Closing Price
+nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Closing Price
+nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.translate(raw)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.closing_price, range, value, display)
+
+  return offset + length, value
+end
+
 -- Colo User Bit
 nse_nsecm_orderentry_nnfdirect_v6_8.colo_user_bit = {}
 
@@ -1741,6 +1849,29 @@ nse_nsecm_orderentry_nnfdirect_v6_8.competitor_period.dissect = function(buffer,
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.competitor_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.competitor_period, range, value, display)
+
+  return offset + length, value
+end
+
+-- Corporate Action Indicator
+nse_nsecm_orderentry_nnfdirect_v6_8.corporate_action_indicator = {}
+
+-- Size: Corporate Action Indicator
+nse_nsecm_orderentry_nnfdirect_v6_8.corporate_action_indicator.size = 4
+
+-- Display: Corporate Action Indicator
+nse_nsecm_orderentry_nnfdirect_v6_8.corporate_action_indicator.display = function(value)
+  return "Corporate Action Indicator: "..value
+end
+
+-- Dissect: Corporate Action Indicator
+nse_nsecm_orderentry_nnfdirect_v6_8.corporate_action_indicator.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.corporate_action_indicator.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.corporate_action_indicator.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.corporate_action_indicator, range, value, display)
 
   return offset + length, value
 end
@@ -2219,6 +2350,64 @@ nse_nsecm_orderentry_nnfdirect_v6_8.face_value.dissect = function(buffer, offset
   return offset + length, value
 end
 
+-- Fifty Two Week High
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high = {}
+
+-- Size: Fifty Two Week High
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.size = 4
+
+-- Display: Fifty Two Week High
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.display = function(value)
+  return "Fifty Two Week High: "..value
+end
+
+-- Translate: Fifty Two Week High
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Fifty Two Week High
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.translate(raw)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.fifty_two_week_high, range, value, display)
+
+  return offset + length, value
+end
+
+-- Fifty Two Week Low
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low = {}
+
+-- Size: Fifty Two Week Low
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.size = 4
+
+-- Display: Fifty Two Week Low
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.display = function(value)
+  return "Fifty Two Week Low: "..value
+end
+
+-- Translate: Fifty Two Week Low
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Fifty Two Week Low
+nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.translate(raw)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.fifty_two_week_low, range, value, display)
+
+  return offset + length, value
+end
+
 -- Fill Number
 nse_nsecm_orderentry_nnfdirect_v6_8.fill_number = {}
 
@@ -2434,6 +2623,58 @@ nse_nsecm_orderentry_nnfdirect_v6_8.header_timestamp.dissect = function(buffer, 
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.header_timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.header_timestamp, range, value, display)
+
+  return offset + length, value
+end
+
+-- High Price
+nse_nsecm_orderentry_nnfdirect_v6_8.high_price = {}
+
+-- Size: High Price
+nse_nsecm_orderentry_nnfdirect_v6_8.high_price.size = 4
+
+-- Display: High Price
+nse_nsecm_orderentry_nnfdirect_v6_8.high_price.display = function(value)
+  return "High Price: "..value
+end
+
+-- Translate: High Price
+nse_nsecm_orderentry_nnfdirect_v6_8.high_price.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: High Price
+nse_nsecm_orderentry_nnfdirect_v6_8.high_price.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.high_price.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecm_orderentry_nnfdirect_v6_8.high_price.translate(raw)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.high_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.high_price, range, value, display)
+
+  return offset + length, value
+end
+
+-- Ind Name
+nse_nsecm_orderentry_nnfdirect_v6_8.ind_name = {}
+
+-- Size: Ind Name
+nse_nsecm_orderentry_nnfdirect_v6_8.ind_name.size = 24
+
+-- Display: Ind Name
+nse_nsecm_orderentry_nnfdirect_v6_8.ind_name.display = function(value)
+  return "Ind Name: "..value
+end
+
+-- Dissect: Ind Name
+nse_nsecm_orderentry_nnfdirect_v6_8.ind_name.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.ind_name.size
+  local range = buffer(offset, length)
+  local value = trim_right_spaces(range:string())
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.ind_name.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.ind_name, range, value, display)
 
   return offset + length, value
 end
@@ -3189,6 +3430,35 @@ nse_nsecm_orderentry_nnfdirect_v6_8.log_time.dissect = function(buffer, offset, 
   return offset + length, value
 end
 
+-- Low Price
+nse_nsecm_orderentry_nnfdirect_v6_8.low_price = {}
+
+-- Size: Low Price
+nse_nsecm_orderentry_nnfdirect_v6_8.low_price.size = 4
+
+-- Display: Low Price
+nse_nsecm_orderentry_nnfdirect_v6_8.low_price.display = function(value)
+  return "Low Price: "..value
+end
+
+-- Translate: Low Price
+nse_nsecm_orderentry_nnfdirect_v6_8.low_price.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Low Price
+nse_nsecm_orderentry_nnfdirect_v6_8.low_price.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.low_price.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecm_orderentry_nnfdirect_v6_8.low_price.translate(raw)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.low_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.low_price, range, value, display)
+
+  return offset + length, value
+end
+
 -- Market Index
 nse_nsecm_orderentry_nnfdirect_v6_8.market_index = {}
 
@@ -3290,6 +3560,36 @@ nse_nsecm_orderentry_nnfdirect_v6_8.message_length.dissect = function(buffer, of
   return offset + length, value
 end
 
+-- Message Type
+nse_nsecm_orderentry_nnfdirect_v6_8.message_type = {}
+
+-- Size: Message Type
+nse_nsecm_orderentry_nnfdirect_v6_8.message_type.size = 1
+
+-- Display: Message Type
+nse_nsecm_orderentry_nnfdirect_v6_8.message_type.labels = {
+  ["H"] = "Message Type: Header (H)",
+  ["R"] = "Message Type: Report Data (R)",
+  ["D"] = "Message Type: Data (D)",
+  ["T"] = "Message Type: Trailer (T)",
+}
+
+nse_nsecm_orderentry_nnfdirect_v6_8.message_type.display = function(value)
+  return nse_nsecm_orderentry_nnfdirect_v6_8.message_type.labels[value] or "Message Type: Unknown("..value..")"
+end
+
+-- Dissect: Message Type
+nse_nsecm_orderentry_nnfdirect_v6_8.message_type.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.message_type.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.message_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.message_type, range, value, display)
+
+  return offset + length, value
+end
+
 -- Min Fill Aon
 nse_nsecm_orderentry_nnfdirect_v6_8.min_fill_aon = {}
 
@@ -3309,6 +3609,213 @@ nse_nsecm_orderentry_nnfdirect_v6_8.min_fill_aon.dissect = function(buffer, offs
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.min_fill_aon.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.min_fill_aon, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index Closing
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_closing = {}
+
+-- Size: Mkt Index Closing
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_closing.size = 4
+
+-- Display: Mkt Index Closing
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_closing.display = function(value)
+  return "Mkt Index Closing: "..value
+end
+
+-- Dissect: Mkt Index Closing
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_closing.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_closing.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_closing.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_closing, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index High
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_high = {}
+
+-- Size: Mkt Index High
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_high.size = 4
+
+-- Display: Mkt Index High
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_high.display = function(value)
+  return "Mkt Index High: "..value
+end
+
+-- Dissect: Mkt Index High
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_high.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_high.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_high.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_high, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index Low
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_low = {}
+
+-- Size: Mkt Index Low
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_low.size = 4
+
+-- Display: Mkt Index Low
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_low.display = function(value)
+  return "Mkt Index Low: "..value
+end
+
+-- Dissect: Mkt Index Low
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_low.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_low.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_low.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_low, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index Opening
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_opening = {}
+
+-- Size: Mkt Index Opening
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_opening.size = 4
+
+-- Display: Mkt Index Opening
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_opening.display = function(value)
+  return "Mkt Index Opening: "..value
+end
+
+-- Dissect: Mkt Index Opening
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_opening.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_opening.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_opening.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_opening, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index Percent
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_percent = {}
+
+-- Size: Mkt Index Percent
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_percent.size = 4
+
+-- Display: Mkt Index Percent
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_percent.display = function(value)
+  return "Mkt Index Percent: "..value
+end
+
+-- Dissect: Mkt Index Percent
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_percent.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_percent.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_percent.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_percent, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index Prev Close
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_prev_close = {}
+
+-- Size: Mkt Index Prev Close
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_prev_close.size = 4
+
+-- Display: Mkt Index Prev Close
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_prev_close.display = function(value)
+  return "Mkt Index Prev Close: "..value
+end
+
+-- Dissect: Mkt Index Prev Close
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_prev_close.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_prev_close.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_prev_close.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_prev_close, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index Start
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_start = {}
+
+-- Size: Mkt Index Start
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_start.size = 4
+
+-- Display: Mkt Index Start
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_start.display = function(value)
+  return "Mkt Index Start: "..value
+end
+
+-- Dissect: Mkt Index Start
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_start.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_start.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_start.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_start, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index Yr Hi
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_hi = {}
+
+-- Size: Mkt Index Yr Hi
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_hi.size = 4
+
+-- Display: Mkt Index Yr Hi
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_hi.display = function(value)
+  return "Mkt Index Yr Hi: "..value
+end
+
+-- Dissect: Mkt Index Yr Hi
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_hi.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_hi.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_hi.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_yr_hi, range, value, display)
+
+  return offset + length, value
+end
+
+-- Mkt Index Yr Lo
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_lo = {}
+
+-- Size: Mkt Index Yr Lo
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_lo.size = 4
+
+-- Display: Mkt Index Yr Lo
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_lo.display = function(value)
+  return "Mkt Index Yr Lo: "..value
+end
+
+-- Dissect: Mkt Index Yr Lo
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_lo.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_lo.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_lo.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_yr_lo, range, value, display)
 
   return offset + length, value
 end
@@ -3447,6 +3954,35 @@ nse_nsecm_orderentry_nnfdirect_v6_8.msg_length.dissect = function(buffer, offset
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.msg_length, range, value, display)
+
+  return offset + length, value
+end
+
+-- Msg Type
+nse_nsecm_orderentry_nnfdirect_v6_8.msg_type = {}
+
+-- Size: Msg Type
+nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.size = 1
+
+-- Display: Msg Type
+nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.labels = {
+  ["H"] = "Msg Type: Header (H)",
+  ["R"] = "Msg Type: Report (R)",
+  ["T"] = "Msg Type: Trailer (T)",
+}
+
+nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.display = function(value)
+  return nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.labels[value] or "Msg Type: Unknown("..value..")"
+end
+
+-- Dissect: Msg Type
+nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.size
+  local range = buffer(offset, length)
+  local value = range:string()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.msg_type, range, value, display)
 
   return offset + length, value
 end
@@ -3617,6 +4153,29 @@ nse_nsecm_orderentry_nnfdirect_v6_8.no_delivery_start_date.dissect = function(bu
   return offset + length, value
 end
 
+-- No Of Index Recs
+nse_nsecm_orderentry_nnfdirect_v6_8.no_of_index_recs = {}
+
+-- Size: No Of Index Recs
+nse_nsecm_orderentry_nnfdirect_v6_8.no_of_index_recs.size = 2
+
+-- Display: No Of Index Recs
+nse_nsecm_orderentry_nnfdirect_v6_8.no_of_index_recs.display = function(value)
+  return "No Of Index Recs: "..value
+end
+
+-- Dissect: No Of Index Recs
+nse_nsecm_orderentry_nnfdirect_v6_8.no_of_index_recs.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.no_of_index_recs.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.no_of_index_recs.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.no_of_index_recs, range, value, display)
+
+  return offset + length, value
+end
+
 -- Normal
 nse_nsecm_orderentry_nnfdirect_v6_8.normal = {}
 
@@ -3682,6 +4241,29 @@ nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records.dissect = function(buffer,
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.number_of_records, range, value, display)
+
+  return offset + length, value
+end
+
+-- Number Of Records Long 4
+nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records_long_4 = {}
+
+-- Size: Number Of Records Long 4
+nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records_long_4.size = 4
+
+-- Display: Number Of Records Long 4
+nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records_long_4.display = function(value)
+  return "Number Of Records Long 4: "..value
+end
+
+-- Dissect: Number Of Records Long 4
+nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records_long_4.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records_long_4.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records_long_4.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.number_of_records_long_4, range, value, display)
 
   return offset + length, value
 end
@@ -3811,6 +4393,35 @@ nse_nsecm_orderentry_nnfdirect_v6_8.op_order_number.dissect = function(buffer, o
   return offset + length, value
 end
 
+-- Open Price
+nse_nsecm_orderentry_nnfdirect_v6_8.open_price = {}
+
+-- Size: Open Price
+nse_nsecm_orderentry_nnfdirect_v6_8.open_price.size = 4
+
+-- Display: Open Price
+nse_nsecm_orderentry_nnfdirect_v6_8.open_price.display = function(value)
+  return "Open Price: "..value
+end
+
+-- Translate: Open Price
+nse_nsecm_orderentry_nnfdirect_v6_8.open_price.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Open Price
+nse_nsecm_orderentry_nnfdirect_v6_8.open_price.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.open_price.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecm_orderentry_nnfdirect_v6_8.open_price.translate(raw)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.open_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.open_price, range, value, display)
+
+  return offset + length, value
+end
+
 -- Order Number
 nse_nsecm_orderentry_nnfdirect_v6_8.order_number = {}
 
@@ -3899,6 +4510,34 @@ nse_nsecm_orderentry_nnfdirect_v6_8.original_vol.dissect = function(buffer, offs
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.original_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.original_vol, range, value, display)
+
+  return offset + length, value
+end
+
+-- Outage Status
+nse_nsecm_orderentry_nnfdirect_v6_8.outage_status = {}
+
+-- Size: Outage Status
+nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.size = 2
+
+-- Display: Outage Status
+nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.labels = {
+  [0] = "Outage Status: End Of Outage (0)",
+  [1] = "Outage Status: Start Of Outage (1)",
+}
+
+nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.display = function(value)
+  return nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.labels[value] or "Outage Status: Unknown("..value..")"
+end
+
+-- Dissect: Outage Status
+nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.outage_status, range, value, display)
 
   return offset + length, value
 end
@@ -4083,6 +4722,35 @@ nse_nsecm_orderentry_nnfdirect_v6_8.port.dissect = function(buffer, offset, pack
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.port.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.port, range, value, display)
+
+  return offset + length, value
+end
+
+-- Previous Close Price
+nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price = {}
+
+-- Size: Previous Close Price
+nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.size = 4
+
+-- Display: Previous Close Price
+nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.display = function(value)
+  return "Previous Close Price: "..value
+end
+
+-- Translate: Previous Close Price
+nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.translate = function(raw)
+  return raw/100
+end
+
+-- Dissect: Previous Close Price
+nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.size
+  local range = buffer(offset, length)
+  local raw = range:int()
+  local value = nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.translate(raw)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.previous_close_price, range, value, display)
 
   return offset + length, value
 end
@@ -4335,6 +5003,38 @@ nse_nsecm_orderentry_nnfdirect_v6_8.remark.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
+-- Report Date
+nse_nsecm_orderentry_nnfdirect_v6_8.report_date = {}
+
+-- Size: Report Date
+nse_nsecm_orderentry_nnfdirect_v6_8.report_date.size = 4
+
+-- Dissect: Report Date
+nse_nsecm_orderentry_nnfdirect_v6_8.report_date.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.report_date.size
+  local range = buffer(offset, length)
+  local value = range:int()
+
+  -- The preference picks the field declared in its time base
+  local field = omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_date
+  if nse_nsecm_orderentry_nnfdirect_v6_8.timestamp_format == 3 then field = omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_date_utc end
+
+  -- The Dos epoch is the first of January 1980, moved here onto the unix one
+  local seconds = value + 315532800
+
+  -- Kept in Asia/Kolkata: the count as it is sent is the zone's own date and clock
+  if nse_nsecm_orderentry_nnfdirect_v6_8.timestamp_format == 4 then
+    local item = parent:add(field, range, NSTime.new(seconds, 0))
+    item:set_text("Report Date: "..os.date("!%Y-%m-%d %H:%M:%S", seconds).." Asia/Kolkata")
+    return offset + length, value
+  end
+
+  -- An instant is the source's clock less the offset the reader states for its zone
+  parent:add(field, range, NSTime.new(seconds - nse_nsecm_orderentry_nnfdirect_v6_8.zone_offset, 0))
+
+  return offset + length, value
+end
+
 -- Request For Open Orders
 nse_nsecm_orderentry_nnfdirect_v6_8.request_for_open_orders = {}
 
@@ -4492,6 +5192,29 @@ nse_nsecm_orderentry_nnfdirect_v6_8.reserved_2.dissect = function(buffer, offset
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_2, range, range:raw(), display)
+
+  return offset + length, value
+end
+
+-- Reserved 200
+nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200 = {}
+
+-- Size: Reserved 200
+nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200.size = 200
+
+-- Display: Reserved 200
+nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200.display = function(value)
+  return "Reserved 200: "..value
+end
+
+-- Dissect: Reserved 200
+nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200.size
+  local range = buffer(offset, length)
+  local value = range:bytes():tohex(false, " ")
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.reserved_200, range, range:raw(), display)
 
   return offset + length, value
 end
@@ -5286,6 +6009,29 @@ nse_nsecm_orderentry_nnfdirect_v6_8.status.dissect = function(buffer, offset, pa
   return offset + length, value
 end
 
+-- Stream Number
+nse_nsecm_orderentry_nnfdirect_v6_8.stream_number = {}
+
+-- Size: Stream Number
+nse_nsecm_orderentry_nnfdirect_v6_8.stream_number.size = 2
+
+-- Display: Stream Number
+nse_nsecm_orderentry_nnfdirect_v6_8.stream_number.display = function(value)
+  return "Stream Number: "..value
+end
+
+-- Dissect: Stream Number
+nse_nsecm_orderentry_nnfdirect_v6_8.stream_number.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.stream_number.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.stream_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.stream_number, range, value, display)
+
+  return offset + length, value
+end
+
 -- Surv Ind
 nse_nsecm_orderentry_nnfdirect_v6_8.surv_ind = {}
 
@@ -5669,6 +6415,29 @@ nse_nsecm_orderentry_nnfdirect_v6_8.total_buy.dissect = function(buffer, offset,
   return offset + length, value
 end
 
+-- Total Quantity Traded
+nse_nsecm_orderentry_nnfdirect_v6_8.total_quantity_traded = {}
+
+-- Size: Total Quantity Traded
+nse_nsecm_orderentry_nnfdirect_v6_8.total_quantity_traded.size = 8
+
+-- Display: Total Quantity Traded
+nse_nsecm_orderentry_nnfdirect_v6_8.total_quantity_traded.display = function(value)
+  return "Total Quantity Traded: "..value
+end
+
+-- Dissect: Total Quantity Traded
+nse_nsecm_orderentry_nnfdirect_v6_8.total_quantity_traded.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.total_quantity_traded.size
+  local range = buffer(offset, length)
+  local value = range:int64()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.total_quantity_traded.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.total_quantity_traded, range, value, display)
+
+  return offset + length, value
+end
+
 -- Total Sell
 nse_nsecm_orderentry_nnfdirect_v6_8.total_sell = {}
 
@@ -5688,6 +6457,29 @@ nse_nsecm_orderentry_nnfdirect_v6_8.total_sell.dissect = function(buffer, offset
   local display = nse_nsecm_orderentry_nnfdirect_v6_8.total_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.total_sell, range, value, display)
+
+  return offset + length, value
+end
+
+-- Total Value Traded
+nse_nsecm_orderentry_nnfdirect_v6_8.total_value_traded = {}
+
+-- Size: Total Value Traded
+nse_nsecm_orderentry_nnfdirect_v6_8.total_value_traded.size = 8
+
+-- Display: Total Value Traded
+nse_nsecm_orderentry_nnfdirect_v6_8.total_value_traded.display = function(value)
+  return "Total Value Traded: "..string.format("%.0f", value)
+end
+
+-- Dissect: Total Value Traded
+nse_nsecm_orderentry_nnfdirect_v6_8.total_value_traded.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.total_value_traded.size
+  local range = buffer(offset, length)
+  local value = range:float()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.total_value_traded.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.total_value_traded, range, value, display)
 
   return offset + length, value
 end
@@ -5794,6 +6586,29 @@ nse_nsecm_orderentry_nnfdirect_v6_8.trader_num.dissect = function(buffer, offset
   return offset + length, value
 end
 
+-- Trader Number
+nse_nsecm_orderentry_nnfdirect_v6_8.trader_number = {}
+
+-- Size: Trader Number
+nse_nsecm_orderentry_nnfdirect_v6_8.trader_number.size = 2
+
+-- Display: Trader Number
+nse_nsecm_orderentry_nnfdirect_v6_8.trader_number.display = function(value)
+  return "Trader Number: "..value
+end
+
+-- Dissect: Trader Number
+nse_nsecm_orderentry_nnfdirect_v6_8.trader_number.dissect = function(buffer, offset, packet, parent)
+  local length = nse_nsecm_orderentry_nnfdirect_v6_8.trader_number.size
+  local range = buffer(offset, length)
+  local value = range:int()
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.trader_number.display(value, buffer, offset, packet, parent)
+
+  parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.trader_number, range, value, display)
+
+  return offset + length, value
+end
+
 -- Transaction Code
 nse_nsecm_orderentry_nnfdirect_v6_8.transaction_code = {}
 
@@ -5890,6 +6705,11 @@ nse_nsecm_orderentry_nnfdirect_v6_8.transaction_code.labels = {
   [1600] = "Transaction Code: System Information Request Message (1600)",
   [23009] = "Transaction Code: Secure Box Registration Response Message (23009)",
   [7304] = "Transaction Code: Update Local Database Data Message (7304)",
+  [2320] = "Transaction Code: Sign Off Request Message (2320)",
+  [5294] = "Transaction Code: Contingency Broadcast Message (5294)",
+  [18201] = "Transaction Code: Market Statistics Report Message (18201)",
+  [1836] = "Transaction Code: Market Index Report Message (1836)",
+  [23506] = "Transaction Code: Heartbeat Message (23506)",
 }
 
 nse_nsecm_orderentry_nnfdirect_v6_8.transaction_code.display = function(value)
@@ -7276,6 +8096,593 @@ nse_nsecm_orderentry_nnfdirect_v6_8.trimmed_message.dissect = function(buffer, o
   end
 end
 
+-- Report Trailer Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body = {}
+
+-- Size: Report Trailer Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.size =
+  nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records_long_4.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.size
+
+-- Display: Report Trailer Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Report Trailer Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Number Of Records Long 4: LONG
+  index, number_of_records_long_4 = nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records_long_4.dissect(buffer, index, packet, parent)
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.size
+  end
+
+  return index
+end
+
+-- Dissect: Report Trailer Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_trailer_body, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Mkt Index
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index = {}
+
+-- Size: Mkt Index
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.size =
+  nse_nsecm_orderentry_nnfdirect_v6_8.ind_name.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_prev_close.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_opening.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_high.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_low.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_closing.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_percent.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_hi.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_lo.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_start.size
+
+-- Display: Mkt Index
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Mkt Index
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.fields = function(buffer, offset, packet, parent, mkt_index_index)
+  local index = offset
+
+  -- Implicit Mkt Index Index
+  if mkt_index_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index_index, mkt_index_index)
+    iteration:set_generated()
+  end
+
+  -- Ind Name: CHAR
+  index, ind_name = nse_nsecm_orderentry_nnfdirect_v6_8.ind_name.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index Prev Close: LONG
+  index, mkt_index_prev_close = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_prev_close.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index Opening: LONG
+  index, mkt_index_opening = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_opening.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index High: LONG
+  index, mkt_index_high = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_high.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index Low: LONG
+  index, mkt_index_low = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_low.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index Closing: LONG
+  index, mkt_index_closing = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_closing.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index Percent: LONG
+  index, mkt_index_percent = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_percent.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index Yr Hi: LONG
+  index, mkt_index_yr_hi = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_hi.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index Yr Lo: LONG
+  index, mkt_index_yr_lo = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_yr_lo.dissect(buffer, index, packet, parent)
+
+  -- Mkt Index Start: LONG
+  index, mkt_index_start = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index_start.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Mkt Index
+nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.dissect = function(buffer, offset, packet, parent, mkt_index_index)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.mkt_index, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.fields(buffer, offset, packet, parent, mkt_index_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.fields(buffer, offset, packet, parent, mkt_index_index)
+  end
+end
+
+-- Market Index Body
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body = {}
+
+-- Size: Market Index Body
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body.size =
+  nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.no_of_index_recs.size + 
+  7 * nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.size
+
+-- Display: Market Index Body
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Index Body
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.size
+  end
+
+  -- No Of Index Recs: SHORT
+  index, no_of_index_recs = nse_nsecm_orderentry_nnfdirect_v6_8.no_of_index_recs.dissect(buffer, index, packet, parent)
+
+  -- Array Of: Mkt Index
+  for mkt_index_index = 1, 7 do
+    index, mkt_index = nse_nsecm_orderentry_nnfdirect_v6_8.mkt_index.dissect(buffer, index, packet, parent, mkt_index_index)
+  end
+
+  return index
+end
+
+-- Dissect: Market Index Body
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_index_body, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Report Header Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body = {}
+
+-- Size: Report Header Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.size =
+  nse_nsecm_orderentry_nnfdirect_v6_8.report_date.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.user_type.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.broker_id.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.broker_name_char_25.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.trader_number.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.trader_name.size
+
+-- Display: Report Header Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Report Header Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Report Date: LONG
+  index, report_date = nse_nsecm_orderentry_nnfdirect_v6_8.report_date.dissect(buffer, index, packet, parent)
+
+  -- User Type: SHORT
+  index, user_type = nse_nsecm_orderentry_nnfdirect_v6_8.user_type.dissect(buffer, index, packet, parent)
+
+  -- Broker Id: CHAR
+  index, broker_id = nse_nsecm_orderentry_nnfdirect_v6_8.broker_id.dissect(buffer, index, packet, parent)
+
+  -- Broker Name Char 25: CHAR
+  index, broker_name_char_25 = nse_nsecm_orderentry_nnfdirect_v6_8.broker_name_char_25.dissect(buffer, index, packet, parent)
+
+  -- Trader Number: SHORT
+  index, trader_number = nse_nsecm_orderentry_nnfdirect_v6_8.trader_number.dissect(buffer, index, packet, parent)
+
+  -- Trader Name: CHAR
+  index, trader_name = nse_nsecm_orderentry_nnfdirect_v6_8.trader_name.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Report Header Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_header_body, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Index Report Body
+nse_nsecm_orderentry_nnfdirect_v6_8.index_report_body = {}
+
+-- Dispatch: Index Report Body
+nse_nsecm_orderentry_nnfdirect_v6_8.index_report_body.dispatch = {
+  ["H"] = nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.dissect,
+  ["R"] = nse_nsecm_orderentry_nnfdirect_v6_8.market_index_body.dissect,
+  ["T"] = nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.dissect,
+}
+
+-- Dissect: Index Report Body
+nse_nsecm_orderentry_nnfdirect_v6_8.index_report_body.dissect = function(buffer, offset, packet, parent, msg_type)
+  local dissect = nse_nsecm_orderentry_nnfdirect_v6_8.index_report_body.dispatch[msg_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Market Index Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message = {}
+
+-- Calculate size of: Market Index Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.size
+
+  -- Calculate runtime size of Index Report Body field
+  local index_report_body_offset = offset + index
+  local index_report_body_type = buffer(index_report_body_offset - 1, 1):string()
+  index = index + nse_nsecm_orderentry_nnfdirect_v6_8.index_report_body.size(buffer, index_report_body_offset, index_report_body_type)
+
+  return index
+end
+
+-- Display: Market Index Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Index Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Msg Type: CHAR
+  index, msg_type = nse_nsecm_orderentry_nnfdirect_v6_8.msg_type.dissect(buffer, index, packet, parent)
+
+  -- Index Report Body: Runtime Type with 3 branches
+  index = nse_nsecm_orderentry_nnfdirect_v6_8.index_report_body.dissect(buffer, index, packet, parent, msg_type)
+
+  return index
+end
+
+-- Dissect: Market Index Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_index_report_message, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Market Statistics Data
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data = {}
+
+-- Size: Market Statistics Data
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.size =
+  nse_nsecm_orderentry_nnfdirect_v6_8.sec_info.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.market_type.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.open_price.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.high_price.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.low_price.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.total_quantity_traded.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.total_value_traded.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.corporate_action_indicator.size
+
+-- Display: Market Statistics Data
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Statistics Data
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.fields = function(buffer, offset, packet, parent, market_statistics_data_index)
+  local index = offset
+
+  -- Implicit Market Statistics Data Index
+  if market_statistics_data_index ~= nil and show.indexes then
+    local iteration = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_statistics_data_index, market_statistics_data_index)
+    iteration:set_generated()
+  end
+
+  -- Sec Info: Struct of 2 fields
+  index, sec_info = nse_nsecm_orderentry_nnfdirect_v6_8.sec_info.dissect(buffer, index, packet, parent)
+
+  -- Market Type: SHORT
+  index, market_type = nse_nsecm_orderentry_nnfdirect_v6_8.market_type.dissect(buffer, index, packet, parent)
+
+  -- Open Price: LONG
+  index, open_price = nse_nsecm_orderentry_nnfdirect_v6_8.open_price.dissect(buffer, index, packet, parent)
+
+  -- High Price: LONG
+  index, high_price = nse_nsecm_orderentry_nnfdirect_v6_8.high_price.dissect(buffer, index, packet, parent)
+
+  -- Low Price: LONG
+  index, low_price = nse_nsecm_orderentry_nnfdirect_v6_8.low_price.dissect(buffer, index, packet, parent)
+
+  -- Closing Price: LONG
+  index, closing_price = nse_nsecm_orderentry_nnfdirect_v6_8.closing_price.dissect(buffer, index, packet, parent)
+
+  -- Total Quantity Traded: LONG LONG
+  index, total_quantity_traded = nse_nsecm_orderentry_nnfdirect_v6_8.total_quantity_traded.dissect(buffer, index, packet, parent)
+
+  -- Total Value Traded: DOUBLE
+  index, total_value_traded = nse_nsecm_orderentry_nnfdirect_v6_8.total_value_traded.dissect(buffer, index, packet, parent)
+
+  -- Previous Close Price: LONG
+  index, previous_close_price = nse_nsecm_orderentry_nnfdirect_v6_8.previous_close_price.dissect(buffer, index, packet, parent)
+
+  -- Fifty Two Week High: LONG
+  index, fifty_two_week_high = nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_high.dissect(buffer, index, packet, parent)
+
+  -- Fifty Two Week Low: LONG
+  index, fifty_two_week_low = nse_nsecm_orderentry_nnfdirect_v6_8.fifty_two_week_low.dissect(buffer, index, packet, parent)
+
+  -- Corporate Action Indicator: CHAR
+  index, corporate_action_indicator = nse_nsecm_orderentry_nnfdirect_v6_8.corporate_action_indicator.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Market Statistics Data
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.dissect = function(buffer, offset, packet, parent, market_statistics_data_index)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_statistics_data, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.fields(buffer, offset, packet, parent, market_statistics_data_index)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.fields(buffer, offset, packet, parent, market_statistics_data_index)
+  end
+end
+
+-- Report Statistics Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body = {}
+
+-- Size: Report Statistics Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.size =
+  nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records.size + 
+  7 * nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.size
+
+-- Display: Report Statistics Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Report Statistics Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Reserved 1: CHAR
+  if show.padding then
+    index, reserved_1 = nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecm_orderentry_nnfdirect_v6_8.reserved_1.size
+  end
+
+  -- Number Of Records: SHORT
+  index, number_of_records = nse_nsecm_orderentry_nnfdirect_v6_8.number_of_records.dissect(buffer, index, packet, parent)
+
+  -- Array Of: Market Statistics Data
+  for market_statistics_data_index = 1, 7 do
+    index, market_statistics_data = nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_data.dissect(buffer, index, packet, parent, market_statistics_data_index)
+  end
+
+  return index
+end
+
+-- Dissect: Report Statistics Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.dissect = function(buffer, offset, packet, parent)
+  if show.structs then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.report_statistics_body, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Report Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_body = {}
+
+-- Dispatch: Report Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_body.dispatch = {
+  ["H"] = nse_nsecm_orderentry_nnfdirect_v6_8.report_header_body.dissect,
+  ["R"] = nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.dissect,
+  ["D"] = nse_nsecm_orderentry_nnfdirect_v6_8.report_statistics_body.dissect,
+  ["T"] = nse_nsecm_orderentry_nnfdirect_v6_8.report_trailer_body.dissect,
+}
+
+-- Dissect: Report Body
+nse_nsecm_orderentry_nnfdirect_v6_8.report_body.dissect = function(buffer, offset, packet, parent, message_type)
+  local dissect = nse_nsecm_orderentry_nnfdirect_v6_8.report_body.dispatch[message_type]
+  if dissect then
+    return dissect(buffer, offset, packet, parent)
+  end
+
+  return offset
+end
+
+-- Market Statistics Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message = {}
+
+-- Calculate size of: Market Statistics Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message.size = function(buffer, offset)
+  local index = 0
+
+  index = index + nse_nsecm_orderentry_nnfdirect_v6_8.message_type.size
+
+  -- Calculate runtime size of Report Body field
+  local report_body_offset = offset + index
+  local report_body_type = buffer(report_body_offset - 1, 1):string()
+  index = index + nse_nsecm_orderentry_nnfdirect_v6_8.report_body.size(buffer, report_body_offset, report_body_type)
+
+  return index
+end
+
+-- Display: Market Statistics Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Market Statistics Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Message Type: CHAR
+  index, message_type = nse_nsecm_orderentry_nnfdirect_v6_8.message_type.dissect(buffer, index, packet, parent)
+
+  -- Report Body: Runtime Type with 3 branches
+  index = nse_nsecm_orderentry_nnfdirect_v6_8.report_body.dissect(buffer, index, packet, parent, message_type)
+
+  return index
+end
+
+-- Dissect: Market Statistics Report Message
+nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.market_statistics_report_message, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Contingency Broadcast Message
+nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message = {}
+
+-- Size: Contingency Broadcast Message
+nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message.size =
+  nse_nsecm_orderentry_nnfdirect_v6_8.stream_number.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.size + 
+  nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200.size
+
+-- Display: Contingency Broadcast Message
+nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Contingency Broadcast Message
+nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Stream Number: SHORT
+  index, stream_number = nse_nsecm_orderentry_nnfdirect_v6_8.stream_number.dissect(buffer, index, packet, parent)
+
+  -- Outage Status: SHORT
+  index, outage_status = nse_nsecm_orderentry_nnfdirect_v6_8.outage_status.dissect(buffer, index, packet, parent)
+
+  -- Reserved 200: CHAR
+  if show.padding then
+    index, reserved_200 = nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200.dissect(buffer, index, packet, parent)
+  else
+    index = index + nse_nsecm_orderentry_nnfdirect_v6_8.reserved_200.size
+  end
+
+  return index
+end
+
+-- Dissect: Contingency Broadcast Message
+nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.contingency_broadcast_message, buffer(offset, 0))
+    local index = nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message.fields(buffer, offset, packet, parent)
+  end
+end
+
 -- Local Database Data
 nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data = {}
 
@@ -7295,7 +8702,13 @@ nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.fields = function(buffer
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, data_payload = nse_nsecm_orderentry_nnfdirect_v6_8.data_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -7314,6 +8727,8 @@ nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.dissect = function(buffe
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
     parent:set_len(size_of_local_database_data)
     local display = nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.display(buffer, packet, parent)
@@ -7325,6 +8740,8 @@ nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.dissect = function(buffe
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
 
     return index
@@ -10795,6 +12212,9 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_message_payload.dispatch = {
   [7031] = nse_nsecm_orderentry_nnfdirect_v6_8.trailer_record_message.dissect,
   [23009] = nse_nsecm_orderentry_nnfdirect_v6_8.secure_box_registration_response_message.dissect,
   [7304] = nse_nsecm_orderentry_nnfdirect_v6_8.update_local_database_data_message.dissect,
+  [5294] = nse_nsecm_orderentry_nnfdirect_v6_8.contingency_broadcast_message.dissect,
+  [18201] = nse_nsecm_orderentry_nnfdirect_v6_8.market_statistics_report_message.dissect,
+  [1836] = nse_nsecm_orderentry_nnfdirect_v6_8.market_index_report_message.dissect,
 }
 
 -- Dissect: Server Message Payload
@@ -10882,18 +12302,14 @@ end
 -- Server Full Message
 nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message = {}
 
--- Calculate size of: Server Full Message
+-- Read runtime size of: Server Full Message
 nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.size = function(buffer, offset)
-  local index = 0
+  local index = offset
 
-  index = index + nse_nsecm_orderentry_nnfdirect_v6_8.message_header.size
+  -- Dependency element: Message Length
+  local message_length = buffer(offset + 38, 2):int()
 
-  -- Calculate runtime size of Server Message Payload field
-  local server_message_payload_offset = offset + index
-  local server_message_payload_type = buffer(server_message_payload_offset - 40, 2):int()
-  index = index + nse_nsecm_orderentry_nnfdirect_v6_8.server_message_payload.size(buffer, server_message_payload_offset, server_message_payload_type)
-
-  return index
+  return message_length
 end
 
 -- Display: Server Full Message
@@ -10902,7 +12318,7 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.display = function(packe
 end
 
 -- Dissect Fields: Server Full Message
-nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.fields = function(buffer, offset, packet, parent)
+nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.fields = function(buffer, offset, packet, parent, size_of_server_full_message)
   local index = offset
 
   -- Message Header: Struct of 9 fields
@@ -10911,27 +12327,31 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.fields = function(buffer
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 40, 2):int()
 
-  -- Server Message Payload: Runtime Type with 30 branches
+  -- Server Message Payload: Runtime Type with 33 branches
   index = nse_nsecm_orderentry_nnfdirect_v6_8.server_message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
 end
 
 -- Dissect: Server Full Message
-nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.dissect = function(buffer, offset, packet, parent)
+nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.dissect = function(buffer, offset, packet, parent, size_of_server_full_message)
+  local size_of_server_full_message = nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.size(buffer, offset)
+  local index = offset + size_of_server_full_message
+
+  -- Optionally add group/struct element to protocol tree
   if show.structs then
-    -- Optionally add element to protocol tree
     parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.server_full_message, buffer(offset, 0))
-    local index = nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    parent:set_len(length)
-    local display = nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.display(packet, parent, length)
+    local current = nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.fields(buffer, offset, packet, parent, size_of_server_full_message)
+    parent:set_len(size_of_server_full_message)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.display(buffer, packet, parent)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.fields(buffer, offset, packet, parent)
+    nse_nsecm_orderentry_nnfdirect_v6_8.server_full_message.fields(buffer, offset, packet, parent, size_of_server_full_message)
+
+    return index
   end
 end
 
@@ -11079,7 +12499,7 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_registration_packet.fields = function
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 40, 2):int()
 
-  -- Server Message Payload: Runtime Type with 30 branches
+  -- Server Message Payload: Runtime Type with 33 branches
   index = nse_nsecm_orderentry_nnfdirect_v6_8.server_message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
@@ -11201,6 +12621,8 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.dissect = function(buff
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
     parent:set_len(size_of_server_direct_packet)
     local display = nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.display(buffer, packet, parent)
@@ -11212,6 +12634,8 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.dissect = function(buff
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
 
     return index
@@ -11260,6 +12684,12 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_packet.dissect = function(buffer, pac
     -- Are minimum number of bytes are available?
     local available, size_of_server_direct_packet = server_direct_packet_bytes_remaining(buffer, index, end_of_payload)
 
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_direct_packet < 6 then
+      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small, "Server Direct Packet of "..size_of_server_direct_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
+
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
       local frame = buffer(0, index + size_of_server_direct_packet):tvb()
@@ -11275,6 +12705,40 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_packet.dissect = function(buffer, pac
   end
 
   return index
+end
+
+-- Heartbeat Message
+nse_nsecm_orderentry_nnfdirect_v6_8.heartbeat_message = {}
+
+-- Display: Heartbeat Message
+nse_nsecm_orderentry_nnfdirect_v6_8.heartbeat_message.display = function(packet, parent, length)
+  return "Heartbeat Message"
+end
+
+
+-- Dissect: Heartbeat Message
+nse_nsecm_orderentry_nnfdirect_v6_8.heartbeat_message.dissect = function(buffer, offset, packet, parent)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.heartbeat_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
+-- Sign Off Request Message
+nse_nsecm_orderentry_nnfdirect_v6_8.sign_off_request_message = {}
+
+-- Display: Sign Off Request Message
+nse_nsecm_orderentry_nnfdirect_v6_8.sign_off_request_message.display = function(packet, parent, length)
+  return "Sign Off Request Message"
+end
+
+
+-- Dissect: Sign Off Request Message
+nse_nsecm_orderentry_nnfdirect_v6_8.sign_off_request_message.dissect = function(buffer, offset, packet, parent)
+  local display = nse_nsecm_orderentry_nnfdirect_v6_8.sign_off_request_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
 end
 
 -- System Information Request Message
@@ -12570,6 +14034,8 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_message_payload.dispatch = {
   [5424] = nse_nsecm_orderentry_nnfdirect_v6_8.user_unlock_request_message.dissect,
   [5719] = nse_nsecm_orderentry_nnfdirect_v6_8.user_order_value_limit_update_in_message.dissect,
   [1600] = nse_nsecm_orderentry_nnfdirect_v6_8.system_information_request_message.dissect,
+  [2320] = nse_nsecm_orderentry_nnfdirect_v6_8.sign_off_request_message.dissect,
+  [23506] = nse_nsecm_orderentry_nnfdirect_v6_8.heartbeat_message.dissect,
 }
 
 -- Dissect: Client Message Payload
@@ -12585,18 +14051,14 @@ end
 -- Client Full Message
 nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message = {}
 
--- Calculate size of: Client Full Message
+-- Read runtime size of: Client Full Message
 nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.size = function(buffer, offset)
-  local index = 0
+  local index = offset
 
-  index = index + nse_nsecm_orderentry_nnfdirect_v6_8.message_header.size
+  -- Dependency element: Message Length
+  local message_length = buffer(offset + 38, 2):int()
 
-  -- Calculate runtime size of Client Message Payload field
-  local client_message_payload_offset = offset + index
-  local client_message_payload_type = buffer(client_message_payload_offset - 40, 2):int()
-  index = index + nse_nsecm_orderentry_nnfdirect_v6_8.client_message_payload.size(buffer, client_message_payload_offset, client_message_payload_type)
-
-  return index
+  return message_length
 end
 
 -- Display: Client Full Message
@@ -12605,7 +14067,7 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.display = function(packe
 end
 
 -- Dissect Fields: Client Full Message
-nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.fields = function(buffer, offset, packet, parent)
+nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.fields = function(buffer, offset, packet, parent, size_of_client_full_message)
   local index = offset
 
   -- Message Header: Struct of 9 fields
@@ -12614,27 +14076,31 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.fields = function(buffer
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 40, 2):int()
 
-  -- Client Message Payload: Runtime Type with 18 branches
+  -- Client Message Payload: Runtime Type with 20 branches
   index = nse_nsecm_orderentry_nnfdirect_v6_8.client_message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
 end
 
 -- Dissect: Client Full Message
-nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.dissect = function(buffer, offset, packet, parent)
+nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.dissect = function(buffer, offset, packet, parent, size_of_client_full_message)
+  local size_of_client_full_message = nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.size(buffer, offset)
+  local index = offset + size_of_client_full_message
+
+  -- Optionally add group/struct element to protocol tree
   if show.structs then
-    -- Optionally add element to protocol tree
     parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.client_full_message, buffer(offset, 0))
-    local index = nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    parent:set_len(length)
-    local display = nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.display(packet, parent, length)
+    local current = nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.fields(buffer, offset, packet, parent, size_of_client_full_message)
+    parent:set_len(size_of_client_full_message)
+    local display = nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.display(buffer, packet, parent)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.fields(buffer, offset, packet, parent)
+    nse_nsecm_orderentry_nnfdirect_v6_8.client_full_message.fields(buffer, offset, packet, parent, size_of_client_full_message)
+
+    return index
   end
 end
 
@@ -12777,7 +14243,7 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_registration_packet.fields = function
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 40, 2):int()
 
-  -- Client Message Payload: Runtime Type with 18 branches
+  -- Client Message Payload: Runtime Type with 20 branches
   index = nse_nsecm_orderentry_nnfdirect_v6_8.client_message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
@@ -12855,6 +14321,8 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.dissect = function(buff
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
     parent:set_len(size_of_client_direct_packet)
     local display = nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.display(buffer, packet, parent)
@@ -12866,6 +14334,8 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.dissect = function(buff
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
 
     return index
@@ -12913,6 +14383,12 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_packet.dissect = function(buffer, pac
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_direct_packet = client_direct_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_direct_packet < 6 then
+      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small, "Client Direct Packet of "..size_of_client_direct_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -13029,14 +14505,16 @@ function omi_nse_nsecm_orderentry_nnfdirect_v6_8.dissector(buffer, packet, paren
   -- Set protocol name
   packet.cols.protocol = omi_nse_nsecm_orderentry_nnfdirect_v6_8.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8, buffer(), omi_nse_nsecm_orderentry_nnfdirect_v6_8.description, "("..buffer:len().." Bytes)")
   local role = nse_nsecm_orderentry_nnfdirect_v6_8.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8, buffer(), omi_nse_nsecm_orderentry_nnfdirect_v6_8.description, "("..buffer:len().." Bytes)")
     return nse_nsecm_orderentry_nnfdirect_v6_8.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8, buffer(), omi_nse_nsecm_orderentry_nnfdirect_v6_8.description, "("..buffer:len().." Bytes)")
   return nse_nsecm_orderentry_nnfdirect_v6_8.server_packet.dissect(buffer, packet, protocol)
 end
 
@@ -13176,6 +14654,16 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_packet.fingerprint = function(buffer)
       return true
     end
 
+    -- Sign Off Request Message
+    if transaction_code == 2320 then
+      return true
+    end
+
+    -- Heartbeat Message
+    if transaction_code == 23506 then
+      return true
+    end
+
     return false
   end
 
@@ -13215,6 +14703,139 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_packet.fingerprint = function(buffer)
   if transaction_code == 20404 then
     return true
   end
+
+  -- Client Full Message: carries the application messages, which tell this protocol from others sharing the session framing
+  if buffer:len() < 24 then
+    return false
+  end
+
+  local transaction_code = buffer(22, 2):int()
+
+  -- Branch Order Value Limit Update In Message
+  if transaction_code == 5716 then
+    return true
+  end
+
+  -- Cancel On Logout Status Request Message
+  if transaction_code == 5790 then
+    return true
+  end
+
+  -- Message Download Request Message
+  if transaction_code == 7000 then
+    return true
+  end
+
+  -- Secure Box Registration Request Message
+  if transaction_code == 23008 then
+    return true
+  end
+
+  -- Auction Inquiry Request Message
+  if transaction_code == 18016 then
+    return true
+  end
+
+  -- Box Sign Off Message
+  if transaction_code == 20322 then
+    return true
+  end
+
+  -- Box Sign On Request Message
+  if transaction_code == 23000 then
+    return true
+  end
+
+  -- Gateway Router Request Message
+  if transaction_code == 2400 then
+    return true
+  end
+
+  -- Order Entry In Message
+  if transaction_code == 2000 then
+    return true
+  end
+
+  -- Order Entry In Message
+  if transaction_code == 2040 then
+    return true
+  end
+
+  -- Order Entry In Message
+  if transaction_code == 2062 then
+    return true
+  end
+
+  -- Order Entry In Message
+  if transaction_code == 2070 then
+    return true
+  end
+
+  -- Order Limit Update In Message
+  if transaction_code == 5721 then
+    return true
+  end
+
+  -- Password Reset In Message
+  if transaction_code == 5738 then
+    return true
+  end
+
+  -- Sign On Request In Message
+  if transaction_code == 2300 then
+    return true
+  end
+
+  -- Sign On Request In Message
+  if transaction_code == 5723 then
+    return true
+  end
+
+  -- Trade Inquiry In Message
+  if transaction_code == 5440 then
+    return true
+  end
+
+  -- Trade Inquiry In Message
+  if transaction_code == 5445 then
+    return true
+  end
+
+  -- Update Local Database Request Message
+  if transaction_code == 7300 then
+    return true
+  end
+
+  -- Trade Modification Cancellation Status Request Message
+  if transaction_code == 5792 then
+    return true
+  end
+
+  -- User Unlock Request Message
+  if transaction_code == 5424 then
+    return true
+  end
+
+  -- User Order Value Limit Update In Message
+  if transaction_code == 5719 then
+    return true
+  end
+
+  -- System Information Request Message
+  if transaction_code == 1600 then
+    return true
+  end
+
+  -- Sign Off Request Message
+  if transaction_code == 2320 then
+    return true
+  end
+
+  -- Heartbeat Message
+  if transaction_code == 23506 then
+    return true
+  end
+
 
 
   return false
@@ -13476,6 +15097,21 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_packet.fingerprint = function(buffer)
       return true
     end
 
+    -- Contingency Broadcast Message
+    if transaction_code == 5294 then
+      return true
+    end
+
+    -- Market Statistics Report Message
+    if transaction_code == 18201 then
+      return true
+    end
+
+    -- Market Index Report Message
+    if transaction_code == 1836 then
+      return true
+    end
+
     return false
   end
 
@@ -13540,6 +15176,269 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_packet.fingerprint = function(buffer)
   if transaction_code == 20405 then
     return true
   end
+
+  -- Server Full Message: carries the application messages, which tell this protocol from others sharing the session framing
+  if buffer:len() < 24 then
+    return false
+  end
+
+  local transaction_code = buffer(22, 2):int()
+
+  -- Auction Inquiry Response Message
+  if transaction_code == 18017 then
+    return true
+  end
+
+  -- Branch Order Value Limit Update Out Message
+  if transaction_code == 5717 then
+    return true
+  end
+
+  -- Cancel On Logout Status Response Message
+  if transaction_code == 5791 then
+    return true
+  end
+
+  -- Error Response Message
+  if transaction_code == 2302 then
+    return true
+  end
+
+  -- Box Sign On Response Message
+  if transaction_code == 23001 then
+    return true
+  end
+
+  -- Gateway Router Response Message
+  if transaction_code == 2401 then
+    return true
+  end
+
+  -- Control Message To Trader Message
+  if transaction_code == 5295 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2212 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2222 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2282 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2286 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2287 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2012 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2042 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2061 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2072 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2073 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2074 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2075 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2170 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 2231 then
+    return true
+  end
+
+  -- Order Entry Out Message
+  if transaction_code == 9002 then
+    return true
+  end
+
+  -- Order Entry Short Message
+  if transaction_code == 2001 then
+    return true
+  end
+
+  -- Order Entry Short Message
+  if transaction_code == 2071 then
+    return true
+  end
+
+  -- Order Limit Update Out Message
+  if transaction_code == 5722 then
+    return true
+  end
+
+  -- Password Reset Out Message
+  if transaction_code == 5739 then
+    return true
+  end
+
+  -- Security Status Change Message
+  if transaction_code == 18130 then
+    return true
+  end
+
+  -- Security Status Change Message
+  if transaction_code == 18707 then
+    return true
+  end
+
+  -- Security Master Change Message
+  if transaction_code == 18720 then
+    return true
+  end
+
+  -- Sign On Request Out Message
+  if transaction_code == 5724 then
+    return true
+  end
+
+  -- Sign On Response Message
+  if transaction_code == 2301 then
+    return true
+  end
+
+  -- System Information Message
+  if transaction_code == 1601 then
+    return true
+  end
+
+  -- System Information Message
+  if transaction_code == 7321 then
+    return true
+  end
+
+  -- Trade Inquiry Out Message
+  if transaction_code == 2223 then
+    return true
+  end
+
+  -- Trade Inquiry Out Message
+  if transaction_code == 5441 then
+    return true
+  end
+
+  -- Update Local Database Header Message
+  if transaction_code == 7307 then
+    return true
+  end
+
+  -- Update Local Database Trailer Message
+  if transaction_code == 7308 then
+    return true
+  end
+
+  -- User Unlock Approval Rejection Message
+  if transaction_code == 5575 then
+    return true
+  end
+
+  -- User Unlock Approval Rejection Message
+  if transaction_code == 5579 then
+    return true
+  end
+
+  -- User Unlock Requested Response Message
+  if transaction_code == 5425 then
+    return true
+  end
+
+  -- User Order Value Limit Update Out Message
+  if transaction_code == 5720 then
+    return true
+  end
+
+  -- Trade Modification Cancellation Status Response Message
+  if transaction_code == 5793 then
+    return true
+  end
+
+  -- Sign Off Confirmation Message
+  if transaction_code == 2321 then
+    return true
+  end
+
+  -- Header Record Message
+  if transaction_code == 7011 then
+    return true
+  end
+
+  -- Message Record Message
+  if transaction_code == 7021 then
+    return true
+  end
+
+  -- Trailer Record Message
+  if transaction_code == 7031 then
+    return true
+  end
+
+  -- Secure Box Registration Response Message
+  if transaction_code == 23009 then
+    return true
+  end
+
+  -- Update Local Database Data Message
+  if transaction_code == 7304 then
+    return true
+  end
+
+  -- Contingency Broadcast Message
+  if transaction_code == 5294 then
+    return true
+  end
+
+  -- Market Statistics Report Message
+  if transaction_code == 18201 then
+    return true
+  end
+
+  -- Market Index Report Message
+  if transaction_code == 1836 then
+    return true
+  end
+
 
 
   return false

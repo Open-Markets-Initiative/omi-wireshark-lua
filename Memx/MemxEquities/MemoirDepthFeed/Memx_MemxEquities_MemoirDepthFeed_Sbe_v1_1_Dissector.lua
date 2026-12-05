@@ -83,7 +83,8 @@ omi_memx_memxequities_memoirdepthfeed_sbe_v1_1.fields.message_sequence_number = 
 -- Memx MemxEquities MemoirDepthFeed Sbe 1.1 Expert Info
 memx_memxequities_memoirdepthfeed_sbe_v1_1.experts = {}
 memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.undecoded = ProtoExpert.new("memx.memxequities.memoirdepthfeed.sbe.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_memx_memxequities_memoirdepthfeed_sbe_v1_1.experts = { memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.undecoded }
+memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.trailing_bytes = ProtoExpert.new("memx.memxequities.memoirdepthfeed.sbe.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_memx_memxequities_memoirdepthfeed_sbe_v1_1.experts = { memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.undecoded, memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Memx MemxEquities MemoirDepthFeed Sbe 1.1 Formatting
@@ -1984,6 +1985,8 @@ memx_memxequities_memoirdepthfeed_sbe_v1_1.message.dissect = function(buffer, of
     local decoded, failure = pcall(memx_memxequities_memoirdepthfeed_sbe_v1_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = memx_memxequities_memoirdepthfeed_sbe_v1_1.message.display(buffer, packet, parent)
@@ -1995,6 +1998,8 @@ memx_memxequities_memoirdepthfeed_sbe_v1_1.message.dissect = function(buffer, of
     local decoded, failure = pcall(memx_memxequities_memoirdepthfeed_sbe_v1_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(memx_memxequities_memoirdepthfeed_sbe_v1_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

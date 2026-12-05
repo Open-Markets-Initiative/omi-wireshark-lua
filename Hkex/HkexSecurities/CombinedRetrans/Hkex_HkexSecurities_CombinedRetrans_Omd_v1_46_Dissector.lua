@@ -260,7 +260,9 @@ omi_hkex_hkexsecurities_combinedretrans_omd_v1_46.fields.underlying_security_ind
 -- Hkex HkexSecurities CombinedRetrans Omd 1.46 Expert Info
 hkex_hkexsecurities_combinedretrans_omd_v1_46.experts = {}
 hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.undecoded = ProtoExpert.new("hkex.hkexsecurities.combinedretrans.omd.v1.46.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_hkexsecurities_combinedretrans_omd_v1_46.experts = { hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.undecoded }
+hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.trailing_bytes = ProtoExpert.new("hkex.hkexsecurities.combinedretrans.omd.v1.46.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.pkt_size_too_small = ProtoExpert.new("hkex.hkexsecurities.combinedretrans.omd.v1.46.pktsizetoosmall", "Pkt Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_hkexsecurities_combinedretrans_omd_v1_46.experts = { hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.undecoded, hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.trailing_bytes, hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.pkt_size_too_small }
 
 -----------------------------------------------------------------------
 -- Hkex HkexSecurities CombinedRetrans Omd 1.46 Formatting
@@ -8179,6 +8181,8 @@ hkex_hkexsecurities_combinedretrans_omd_v1_46.message.dissect = function(buffer,
     local decoded, failure = pcall(hkex_hkexsecurities_combinedretrans_omd_v1_46.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_hkexsecurities_combinedretrans_omd_v1_46.message.display(buffer, packet, parent)
@@ -8190,6 +8194,8 @@ hkex_hkexsecurities_combinedretrans_omd_v1_46.message.dissect = function(buffer,
     local decoded, failure = pcall(hkex_hkexsecurities_combinedretrans_omd_v1_46.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -8316,6 +8322,12 @@ function omi_hkex_hkexsecurities_combinedretrans_omd_v1_46.dissector(buffer, pac
     end
 
     local size = buffer(index, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 16 then
+      parent:add_proto_expert_info(hkex_hkexsecurities_combinedretrans_omd_v1_46.experts.pkt_size_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

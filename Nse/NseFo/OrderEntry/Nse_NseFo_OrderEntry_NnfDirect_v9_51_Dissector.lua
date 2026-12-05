@@ -697,9 +697,11 @@ omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.server_message_data_encrypted = 
 -- Nse NseFo OrderEntry NnfDirect 9.51 Expert Info
 nse_nsefo_orderentry_nnfdirect_v9_51.experts = {}
 nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded = ProtoExpert.new("nse.nsefo.orderentry.nnfdirect.v9.51.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes = ProtoExpert.new("nse.nsefo.orderentry.nnfdirect.v9.51.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsefo_orderentry_nnfdirect_v9_51.experts.packet_length_too_small = ProtoExpert.new("nse.nsefo.orderentry.nnfdirect.v9.51.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
 nse_nsefo_orderentry_nnfdirect_v9_51.experts.checksum_incorrect = ProtoExpert.new("nse.nsefo.orderentry.nnfdirect.v9.51.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 nse_nsefo_orderentry_nnfdirect_v9_51.experts.registration_checksum_incorrect = ProtoExpert.new("nse.nsefo.orderentry.nnfdirect.v9.51.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_nse_nsefo_orderentry_nnfdirect_v9_51.experts = { nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, nse_nsefo_orderentry_nnfdirect_v9_51.experts.checksum_incorrect, nse_nsefo_orderentry_nnfdirect_v9_51.experts.registration_checksum_incorrect }
+omi_nse_nsefo_orderentry_nnfdirect_v9_51.experts = { nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, nse_nsefo_orderentry_nnfdirect_v9_51.experts.packet_length_too_small, nse_nsefo_orderentry_nnfdirect_v9_51.experts.checksum_incorrect, nse_nsefo_orderentry_nnfdirect_v9_51.experts.registration_checksum_incorrect }
 
 -----------------------------------------------------------------------
 -- Nse NseFo OrderEntry NnfDirect 9.51 Formatting
@@ -11873,6 +11875,9 @@ nse_nsefo_orderentry_nnfdirect_v9_51.transaction_code.labels = {
   [2170] = "Transaction Code: Order Response Message (2170)",
   [2231] = "Transaction Code: Order Response Message (2231)",
   [9002] = "Transaction Code: Order Response Message (9002)",
+  [2008] = "Transaction Code: Order Response Message (2008)",
+  [2009] = "Transaction Code: Order Response Message (2009)",
+  [2076] = "Transaction Code: Order Response Message (2076)",
   [2062] = "Transaction Code: Kill Switch Request Message (2062)",
   [2013] = "Transaction Code: Price Modification Message (2013)",
   [20406] = "Transaction Code: Price Modification Message (20406)",
@@ -13674,6 +13679,63 @@ nse_nsefo_orderentry_nnfdirect_v9_51.trimmed_message.dissect = function(buffer, 
   end
 end
 
+-- Box Sign Off Message
+nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message = {}
+
+-- Size: Box Sign Off Message
+nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.size =
+  nse_nsefo_orderentry_nnfdirect_v9_51.box_id.size
+
+-- Display: Box Sign Off Message
+nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.display = function(packet, parent, length)
+  return ""
+end
+
+-- Dissect Fields: Box Sign Off Message
+nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.fields = function(buffer, offset, packet, parent)
+  local index = offset
+
+  -- Box Id: SHORT
+  index, box_id = nse_nsefo_orderentry_nnfdirect_v9_51.box_id.dissect(buffer, index, packet, parent)
+
+  return index
+end
+
+-- Dissect: Box Sign Off Message
+nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.dissect = function(buffer, offset, packet, parent)
+  if show.application_messages then
+    -- Optionally add element to protocol tree
+    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.box_sign_off_message, buffer(offset, 0))
+    local index = nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.fields(buffer, offset, packet, parent)
+    local length = index - offset
+    parent:set_len(length)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.display(packet, parent, length)
+    parent:append_text(display)
+
+    return index, parent
+  else
+    -- Skip element, add fields directly
+    return nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.fields(buffer, offset, packet, parent)
+  end
+end
+
+-- Heartbeat Message
+nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message = {}
+
+-- Display: Heartbeat Message
+nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message.display = function(packet, parent, length)
+  return "Heartbeat Message"
+end
+
+
+-- Dissect: Heartbeat Message
+nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message.dissect = function(buffer, offset, packet, parent)
+  local display = nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message.display(packet, parent, 0)
+  packet.cols.info = display
+
+  return offset
+end
+
 -- Contract Desc
 nse_nsefo_orderentry_nnfdirect_v9_51.contract_desc = {}
 
@@ -13893,7 +13955,13 @@ nse_nsefo_orderentry_nnfdirect_v9_51.returned_request.fields = function(buffer, 
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, returned_request_payload = nse_nsefo_orderentry_nnfdirect_v9_51.returned_request_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -13912,6 +13980,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.returned_request.dissect = function(buffer,
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.returned_request.fields, bounded, offset, packet, parent, size_of_returned_request)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Returned Request does not decode within its "..size_of_returned_request.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Returned Request reads "..(failure - offset).." of its "..size_of_returned_request.." bytes")
     end
     parent:set_len(size_of_returned_request)
     local display = nse_nsefo_orderentry_nnfdirect_v9_51.returned_request.display(buffer, packet, parent)
@@ -13923,6 +13993,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.returned_request.dissect = function(buffer,
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.returned_request.fields, bounded, offset, packet, parent, size_of_returned_request)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Returned Request does not decode within its "..size_of_returned_request.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Returned Request reads "..(failure - offset).." of its "..size_of_returned_request.." bytes")
     end
 
     return index
@@ -17783,7 +17855,13 @@ nse_nsefo_orderentry_nnfdirect_v9_51.download_record_bytes.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, download_payload = nse_nsefo_orderentry_nnfdirect_v9_51.download_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -17836,7 +17914,13 @@ nse_nsefo_orderentry_nnfdirect_v9_51.download_logon_record.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, download_logon_payload = nse_nsefo_orderentry_nnfdirect_v9_51.download_logon_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -18348,6 +18432,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.message_download_data.dissect = function(bu
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.message_download_data.fields, bounded, offset, packet, parent, size_of_message_download_data)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Message Download Data does not decode within its "..size_of_message_download_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Message Download Data reads "..(failure - offset).." of its "..size_of_message_download_data.." bytes")
     end
     parent:set_len(size_of_message_download_data)
     local display = nse_nsefo_orderentry_nnfdirect_v9_51.message_download_data.display(buffer, packet, parent)
@@ -18359,6 +18445,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.message_download_data.dissect = function(bu
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.message_download_data.fields, bounded, offset, packet, parent, size_of_message_download_data)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Message Download Data does not decode within its "..size_of_message_download_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Message Download Data reads "..(failure - offset).." of its "..size_of_message_download_data.." bytes")
     end
 
     return index
@@ -18536,7 +18624,13 @@ nse_nsefo_orderentry_nnfdirect_v9_51.local_database_record_bytes.fields = functi
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, data_payload = nse_nsefo_orderentry_nnfdirect_v9_51.data_payload.dissect(buffer, index, packet, parent, end_of_payload - index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -19581,6 +19675,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.local_database_data.dissect = function(buff
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
     parent:set_len(size_of_local_database_data)
     local display = nse_nsefo_orderentry_nnfdirect_v9_51.local_database_data.display(buffer, packet, parent)
@@ -19592,6 +19688,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.local_database_data.dissect = function(buff
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
 
     return index
@@ -20726,6 +20824,9 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_message_payload.dispatch = {
   [2170] = nse_nsefo_orderentry_nnfdirect_v9_51.order_response_message.dissect,
   [2231] = nse_nsefo_orderentry_nnfdirect_v9_51.order_response_message.dissect,
   [9002] = nse_nsefo_orderentry_nnfdirect_v9_51.order_response_message.dissect,
+  [2008] = nse_nsefo_orderentry_nnfdirect_v9_51.order_response_message.dissect,
+  [2009] = nse_nsefo_orderentry_nnfdirect_v9_51.order_response_message.dissect,
+  [2076] = nse_nsefo_orderentry_nnfdirect_v9_51.order_response_message.dissect,
   [2124] = nse_nsefo_orderentry_nnfdirect_v9_51.spread_order_response_message.dissect,
   [2125] = nse_nsefo_orderentry_nnfdirect_v9_51.spread_order_response_message.dissect,
   [2126] = nse_nsefo_orderentry_nnfdirect_v9_51.spread_order_response_message.dissect,
@@ -20775,6 +20876,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_message_payload.dispatch = {
   [2322] = nse_nsefo_orderentry_nnfdirect_v9_51.invalid_message_length_response_message.dissect,
   [5441] = nse_nsefo_orderentry_nnfdirect_v9_51.trade_inquiry_message.dissect,
   [2223] = nse_nsefo_orderentry_nnfdirect_v9_51.trade_inquiry_message.dissect,
+  [23506] = nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message.dissect,
+  [20322] = nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.dissect,
 }
 
 -- Dissect: Server Message Payload
@@ -20862,18 +20965,14 @@ end
 -- Server Full Message
 nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message = {}
 
--- Calculate size of: Server Full Message
+-- Read runtime size of: Server Full Message
 nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.size = function(buffer, offset)
-  local index = 0
+  local index = offset
 
-  index = index + nse_nsefo_orderentry_nnfdirect_v9_51.message_header.size
+  -- Dependency element: Message Length
+  local message_length = buffer(offset + 38, 2):int()
 
-  -- Calculate runtime size of Server Message Payload field
-  local server_message_payload_offset = offset + index
-  local server_message_payload_type = buffer(server_message_payload_offset - 40, 2):int()
-  index = index + nse_nsefo_orderentry_nnfdirect_v9_51.server_message_payload.size(buffer, server_message_payload_offset, server_message_payload_type)
-
-  return index
+  return message_length
 end
 
 -- Display: Server Full Message
@@ -20882,7 +20981,7 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.display = function(pack
 end
 
 -- Dissect Fields: Server Full Message
-nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.fields = function(buffer, offset, packet, parent)
+nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.fields = function(buffer, offset, packet, parent, size_of_server_full_message)
   local index = offset
 
   -- Message Header: Struct of 9 fields
@@ -20891,27 +20990,31 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.fields = function(buffe
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 40, 2):int()
 
-  -- Server Message Payload: Runtime Type with 42 branches
+  -- Server Message Payload: Runtime Type with 44 branches
   index = nse_nsefo_orderentry_nnfdirect_v9_51.server_message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
 end
 
 -- Dissect: Server Full Message
-nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.dissect = function(buffer, offset, packet, parent)
+nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.dissect = function(buffer, offset, packet, parent, size_of_server_full_message)
+  local size_of_server_full_message = nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.size(buffer, offset)
+  local index = offset + size_of_server_full_message
+
+  -- Optionally add group/struct element to protocol tree
   if show.structs then
-    -- Optionally add element to protocol tree
     parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.server_full_message, buffer(offset, 0))
-    local index = nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    parent:set_len(length)
-    local display = nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.display(packet, parent, length)
+    local current = nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.fields(buffer, offset, packet, parent, size_of_server_full_message)
+    parent:set_len(size_of_server_full_message)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.display(buffer, packet, parent)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.fields(buffer, offset, packet, parent)
+    nse_nsefo_orderentry_nnfdirect_v9_51.server_full_message.fields(buffer, offset, packet, parent, size_of_server_full_message)
+
+    return index
   end
 end
 
@@ -21061,7 +21164,7 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_registration_packet.fields = functio
   -- Dependency element: Transaction Code
   local transaction_code = buffer(index - 40, 2):int()
 
-  -- Server Message Payload: Runtime Type with 42 branches
+  -- Server Message Payload: Runtime Type with 44 branches
   index = nse_nsefo_orderentry_nnfdirect_v9_51.server_message_payload.dissect(buffer, index, packet, parent, transaction_code)
 
   return index
@@ -21183,6 +21286,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_direct_packet.dissect = function(buf
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
     parent:set_len(size_of_server_direct_packet)
     local display = nse_nsefo_orderentry_nnfdirect_v9_51.server_direct_packet.display(buffer, packet, parent)
@@ -21194,6 +21299,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_direct_packet.dissect = function(buf
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
 
     return index
@@ -21241,6 +21348,12 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_packet.dissect = function(buffer, pa
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_direct_packet = server_direct_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_direct_packet < 6 then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.packet_length_too_small, "Server Direct Packet of "..size_of_server_direct_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -21759,63 +21872,6 @@ nse_nsefo_orderentry_nnfdirect_v9_51.branch_order_value_limit_update_message.dis
     -- Skip element, add fields directly
     return nse_nsefo_orderentry_nnfdirect_v9_51.branch_order_value_limit_update_message.fields(buffer, offset, packet, parent)
   end
-end
-
--- Box Sign Off Message
-nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message = {}
-
--- Size: Box Sign Off Message
-nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.size =
-  nse_nsefo_orderentry_nnfdirect_v9_51.box_id.size
-
--- Display: Box Sign Off Message
-nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.display = function(packet, parent, length)
-  return ""
-end
-
--- Dissect Fields: Box Sign Off Message
-nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.fields = function(buffer, offset, packet, parent)
-  local index = offset
-
-  -- Box Id: SHORT
-  index, box_id = nse_nsefo_orderentry_nnfdirect_v9_51.box_id.dissect(buffer, index, packet, parent)
-
-  return index
-end
-
--- Dissect: Box Sign Off Message
-nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.dissect = function(buffer, offset, packet, parent)
-  if show.application_messages then
-    -- Optionally add element to protocol tree
-    parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.box_sign_off_message, buffer(offset, 0))
-    local index = nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    parent:set_len(length)
-    local display = nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.display(packet, parent, length)
-    parent:append_text(display)
-
-    return index, parent
-  else
-    -- Skip element, add fields directly
-    return nse_nsefo_orderentry_nnfdirect_v9_51.box_sign_off_message.fields(buffer, offset, packet, parent)
-  end
-end
-
--- Heartbeat Message
-nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message = {}
-
--- Display: Heartbeat Message
-nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message.display = function(packet, parent, length)
-  return "Heartbeat Message"
-end
-
-
--- Dissect: Heartbeat Message
-nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message.dissect = function(buffer, offset, packet, parent)
-  local display = nse_nsefo_orderentry_nnfdirect_v9_51.heartbeat_message.display(packet, parent, 0)
-  packet.cols.info = display
-
-  return offset
 end
 
 -- Box Sign On Request In Message
@@ -22649,18 +22705,14 @@ end
 -- Client Full Message
 nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message = {}
 
--- Calculate size of: Client Full Message
+-- Read runtime size of: Client Full Message
 nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.size = function(buffer, offset)
-  local index = 0
+  local index = offset
 
-  index = index + nse_nsefo_orderentry_nnfdirect_v9_51.message_header.size
+  -- Dependency element: Message Length
+  local message_length = buffer(offset + 38, 2):int()
 
-  -- Calculate runtime size of Client Message Payload field
-  local client_message_payload_offset = offset + index
-  local client_message_payload_type = buffer(client_message_payload_offset - 40, 2):int()
-  index = index + nse_nsefo_orderentry_nnfdirect_v9_51.client_message_payload.size(buffer, client_message_payload_offset, client_message_payload_type)
-
-  return index
+  return message_length
 end
 
 -- Display: Client Full Message
@@ -22669,7 +22721,7 @@ nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.display = function(pack
 end
 
 -- Dissect Fields: Client Full Message
-nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.fields = function(buffer, offset, packet, parent)
+nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.fields = function(buffer, offset, packet, parent, size_of_client_full_message)
   local index = offset
 
   -- Message Header: Struct of 9 fields
@@ -22685,20 +22737,24 @@ nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.fields = function(buffe
 end
 
 -- Dissect: Client Full Message
-nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.dissect = function(buffer, offset, packet, parent)
+nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.dissect = function(buffer, offset, packet, parent, size_of_client_full_message)
+  local size_of_client_full_message = nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.size(buffer, offset)
+  local index = offset + size_of_client_full_message
+
+  -- Optionally add group/struct element to protocol tree
   if show.structs then
-    -- Optionally add element to protocol tree
     parent = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_51.fields.client_full_message, buffer(offset, 0))
-    local index = nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.fields(buffer, offset, packet, parent)
-    local length = index - offset
-    parent:set_len(length)
-    local display = nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.display(packet, parent, length)
+    local current = nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.fields(buffer, offset, packet, parent, size_of_client_full_message)
+    parent:set_len(size_of_client_full_message)
+    local display = nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.display(buffer, packet, parent)
     parent:append_text(display)
 
     return index, parent
   else
     -- Skip element, add fields directly
-    return nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.fields(buffer, offset, packet, parent)
+    nse_nsefo_orderentry_nnfdirect_v9_51.client_full_message.fields(buffer, offset, packet, parent, size_of_client_full_message)
+
+    return index
   end
 end
 
@@ -22920,6 +22976,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.client_direct_packet.dissect = function(buf
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
     parent:set_len(size_of_client_direct_packet)
     local display = nse_nsefo_orderentry_nnfdirect_v9_51.client_direct_packet.display(buffer, packet, parent)
@@ -22931,6 +22989,8 @@ nse_nsefo_orderentry_nnfdirect_v9_51.client_direct_packet.dissect = function(buf
     local decoded, failure = pcall(nse_nsefo_orderentry_nnfdirect_v9_51.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsefo_orderentry_nnfdirect_v9_51.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
 
     return index
@@ -22978,6 +23038,12 @@ nse_nsefo_orderentry_nnfdirect_v9_51.client_packet.dissect = function(buffer, pa
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_direct_packet = client_direct_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_direct_packet < 6 then
+      parent:add_proto_expert_info(nse_nsefo_orderentry_nnfdirect_v9_51.experts.packet_length_too_small, "Client Direct Packet of "..size_of_client_direct_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -23094,14 +23160,16 @@ function omi_nse_nsefo_orderentry_nnfdirect_v9_51.dissector(buffer, packet, pare
   -- Set protocol name
   packet.cols.protocol = omi_nse_nsefo_orderentry_nnfdirect_v9_51.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_51, buffer(), omi_nse_nsefo_orderentry_nnfdirect_v9_51.description, "("..buffer:len().." Bytes)")
   local role = nse_nsefo_orderentry_nnfdirect_v9_51.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_51, buffer(), omi_nse_nsefo_orderentry_nnfdirect_v9_51.description, "("..buffer:len().." Bytes)")
     return nse_nsefo_orderentry_nnfdirect_v9_51.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nsefo_orderentry_nnfdirect_v9_51, buffer(), omi_nse_nsefo_orderentry_nnfdirect_v9_51.description, "("..buffer:len().." Bytes)")
   return nse_nsefo_orderentry_nnfdirect_v9_51.server_packet.dissect(buffer, packet, protocol)
 end
 
@@ -23361,6 +23429,204 @@ nse_nsefo_orderentry_nnfdirect_v9_51.client_packet.fingerprint = function(buffer
     return true
   end
 
+  -- Client Full Message: carries the application messages, which tell this protocol from others sharing the session framing
+  if buffer:len() < 24 then
+    return false
+  end
+
+  local transaction_code = buffer(22, 2):int()
+
+  -- Sign On Request In Message
+  if transaction_code == 2300 then
+    return true
+  end
+
+  -- Sign On Request In Message
+  if transaction_code == 5584 then
+    return true
+  end
+
+  -- System Information In Message
+  if transaction_code == 1600 then
+    return true
+  end
+
+  -- Gateway Router Request Message
+  if transaction_code == 2400 then
+    return true
+  end
+
+  -- Sign Off Request In Message
+  if transaction_code == 2320 then
+    return true
+  end
+
+  -- Update Local Database In Message
+  if transaction_code == 7300 then
+    return true
+  end
+
+  -- Download Request Message
+  if transaction_code == 7000 then
+    return true
+  end
+
+  -- Order Entry Request Message
+  if transaction_code == 2000 then
+    return true
+  end
+
+  -- Order Modification Request Message
+  if transaction_code == 2040 then
+    return true
+  end
+
+  -- Order Cancellation Request Message
+  if transaction_code == 2070 then
+    return true
+  end
+
+  -- Kill Switch Request Message
+  if transaction_code == 2062 then
+    return true
+  end
+
+  -- Price Modification Message
+  if transaction_code == 2013 then
+    return true
+  end
+
+  -- Price Modification Message
+  if transaction_code == 20406 then
+    return true
+  end
+
+  -- Trade Inquiry Message
+  if transaction_code == 5445 then
+    return true
+  end
+
+  -- Trade Inquiry Message
+  if transaction_code == 5440 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 2100 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 2102 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 2104 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 2106 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 2118 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 20408 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 20410 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 20412 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 20414 then
+    return true
+  end
+
+  -- Spread Order Entry Message
+  if transaction_code == 20416 then
+    return true
+  end
+
+  -- Secure Box Registration Request In Message
+  if transaction_code == 23008 then
+    return true
+  end
+
+  -- Box Sign On Request In Message
+  if transaction_code == 23000 then
+    return true
+  end
+
+  -- Heartbeat Message
+  if transaction_code == 23506 then
+    return true
+  end
+
+  -- Box Sign Off Message
+  if transaction_code == 20322 then
+    return true
+  end
+
+  -- Branch Order Value Limit Update Message
+  if transaction_code == 5716 then
+    return true
+  end
+
+  -- User Order Value Limit Update Message
+  if transaction_code == 5730 then
+    return true
+  end
+
+  -- Normal Order Limit Update Message
+  if transaction_code == 5732 then
+    return true
+  end
+
+  -- Normal Order Limit Update Message
+  if transaction_code == 5771 then
+    return true
+  end
+
+  -- Reset User Password Message
+  if transaction_code == 5740 then
+    return true
+  end
+
+  -- Collateral User Status Change Request Message
+  if transaction_code == 5744 then
+    return true
+  end
+
+  -- User Trade Modify Cancel Status Change Request Message
+  if transaction_code == 5738 then
+    return true
+  end
+
+  -- User Address Unlock Request Message
+  if transaction_code == 5427 then
+    return true
+  end
+
+  -- Exchange Portfolio Request Message
+  if transaction_code == 1775 then
+    return true
+  end
+
+
 
   return false
 end
@@ -23478,6 +23744,21 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_packet.fingerprint = function(buffer
 
     -- Order Response Message
     if transaction_code == 9002 then
+      return true
+    end
+
+    -- Order Response Message
+    if transaction_code == 2008 then
+      return true
+    end
+
+    -- Order Response Message
+    if transaction_code == 2009 then
+      return true
+    end
+
+    -- Order Response Message
+    if transaction_code == 2076 then
       return true
     end
 
@@ -23726,6 +24007,16 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_packet.fingerprint = function(buffer
       return true
     end
 
+    -- Heartbeat Message
+    if transaction_code == 23506 then
+      return true
+    end
+
+    -- Box Sign Off Message
+    if transaction_code == 20322 then
+      return true
+    end
+
     return false
   end
 
@@ -23800,6 +24091,384 @@ nse_nsefo_orderentry_nnfdirect_v9_51.server_packet.fingerprint = function(buffer
   if transaction_code == 20417 then
     return true
   end
+
+  -- Server Full Message: carries the application messages, which tell this protocol from others sharing the session framing
+  if buffer:len() < 24 then
+    return false
+  end
+
+  local transaction_code = buffer(22, 2):int()
+
+  -- Sign On Request Out Message
+  if transaction_code == 2301 then
+    return true
+  end
+
+  -- Sign On Request Out Message
+  if transaction_code == 5585 then
+    return true
+  end
+
+  -- Sign Off Request Out Message
+  if transaction_code == 2321 then
+    return true
+  end
+
+  -- System Information Out Message
+  if transaction_code == 1601 then
+    return true
+  end
+
+  -- System Information Out Message
+  if transaction_code == 7321 then
+    return true
+  end
+
+  -- Gateway Router Response Message
+  if transaction_code == 2401 then
+    return true
+  end
+
+  -- Update Local Database Header Message
+  if transaction_code == 7307 then
+    return true
+  end
+
+  -- Update Local Database Trailer Message
+  if transaction_code == 7308 then
+    return true
+  end
+
+  -- Update Local Database Data Message
+  if transaction_code == 7304 then
+    return true
+  end
+
+  -- Header Record Message
+  if transaction_code == 7011 then
+    return true
+  end
+
+  -- Message Record Message
+  if transaction_code == 7021 then
+    return true
+  end
+
+  -- Trailer Record Message
+  if transaction_code == 7031 then
+    return true
+  end
+
+  -- Order Confirmation Message
+  if transaction_code == 2073 then
+    return true
+  end
+
+  -- Order Modification Confirmation Message
+  if transaction_code == 2074 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2012 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2042 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2072 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2170 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2231 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 9002 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2008 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2009 then
+    return true
+  end
+
+  -- Order Response Message
+  if transaction_code == 2076 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2124 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2125 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2126 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2127 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2130 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2131 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2132 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2133 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2136 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2154 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2155 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 2156 then
+    return true
+  end
+
+  -- Spread Order Response Message
+  if transaction_code == 9004 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2222 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2212 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2282 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2286 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2287 then
+    return true
+  end
+
+  -- Trade Confirmation Message
+  if transaction_code == 2288 then
+    return true
+  end
+
+  -- User Order Limit Update Message
+  if transaction_code == 5731 then
+    return true
+  end
+
+  -- Dealer Limit Update Message
+  if transaction_code == 5733 then
+    return true
+  end
+
+  -- Spread Order Limit Update Message
+  if transaction_code == 5772 then
+    return true
+  end
+
+  -- Control Message To Trader Message
+  if transaction_code == 5295 then
+    return true
+  end
+
+  -- Market Statistics Report Message
+  if transaction_code == 1833 then
+    return true
+  end
+
+  -- Enhanced Market Statistics Report Message
+  if transaction_code == 11833 then
+    return true
+  end
+
+  -- Market Index Report Message
+  if transaction_code == 1836 then
+    return true
+  end
+
+  -- Industry Index Report Message
+  if transaction_code == 1837 then
+    return true
+  end
+
+  -- Sector Index Report Message
+  if transaction_code == 1838 then
+    return true
+  end
+
+  -- Spread Bhavcopy Message
+  if transaction_code == 1862 then
+    return true
+  end
+
+  -- Global Indices Message
+  if transaction_code == 7732 then
+    return true
+  end
+
+  -- Global Contracts Message
+  if transaction_code == 7733 then
+    return true
+  end
+
+  -- Secure Box Registration Response Out Message
+  if transaction_code == 23009 then
+    return true
+  end
+
+  -- Box Sign On Request Out Message
+  if transaction_code == 23001 then
+    return true
+  end
+
+  -- Contingency Broadcast Message
+  if transaction_code == 5294 then
+    return true
+  end
+
+  -- Collateral User Status Change Response Message
+  if transaction_code == 5745 then
+    return true
+  end
+
+  -- User Trade Modify Cancel Status Change Response Message
+  if transaction_code == 5739 then
+    return true
+  end
+
+  -- User Address Unlock Confirm Message
+  if transaction_code == 5428 then
+    return true
+  end
+
+  -- User Address Unlock Approve Message
+  if transaction_code == 5483 then
+    return true
+  end
+
+  -- User Address Unlock Approve Message
+  if transaction_code == 5484 then
+    return true
+  end
+
+  -- Giveup Confirmation Message
+  if transaction_code == 4506 then
+    return true
+  end
+
+  -- Giveup Confirmation Message
+  if transaction_code == 4507 then
+    return true
+  end
+
+  -- Order Cancellation Confirmation Message
+  if transaction_code == 2075 then
+    return true
+  end
+
+  -- Exchange Portfolio Response Message
+  if transaction_code == 1776 then
+    return true
+  end
+
+  -- Error Response Message
+  if transaction_code == 2302 then
+    return true
+  end
+
+  -- Branch Order Value Limit Update Response Message
+  if transaction_code == 5717 then
+    return true
+  end
+
+  -- Reset User Password Response Message
+  if transaction_code == 5741 then
+    return true
+  end
+
+  -- Invalid Message Length Response Message
+  if transaction_code == 2322 then
+    return true
+  end
+
+  -- Trade Inquiry Message
+  if transaction_code == 5441 then
+    return true
+  end
+
+  -- Trade Inquiry Message
+  if transaction_code == 2223 then
+    return true
+  end
+
+  -- Heartbeat Message
+  if transaction_code == 23506 then
+    return true
+  end
+
+  -- Box Sign Off Message
+  if transaction_code == 20322 then
+    return true
+  end
+
 
 
   return false

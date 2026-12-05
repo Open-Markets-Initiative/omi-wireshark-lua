@@ -143,7 +143,10 @@ omi_miax_emeraldoptions_topofmarket_mach_v1_1_b.fields.timestamp = ProtoField.ne
 -- Miax EmeraldOptions TopOfMarket Mach 1.1.b Expert Info
 miax_emeraldoptions_topofmarket_mach_v1_1_b.experts = {}
 miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded = ProtoExpert.new("miax.emeraldoptions.topofmarket.mach.v1.1.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_emeraldoptions_topofmarket_mach_v1_1_b.experts = { miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded }
+miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.trailing_bytes = ProtoExpert.new("miax.emeraldoptions.topofmarket.mach.v1.1.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.packet_length_too_small = ProtoExpert.new("miax.emeraldoptions.topofmarket.mach.v1.1.b.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.emeraldoptions.topofmarket.mach.v1.1.b.sesmpacketlengthtoosmall", "Sesm Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_emeraldoptions_topofmarket_mach_v1_1_b.experts = { miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.trailing_bytes, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.packet_length_too_small, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.sesm_packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Miax EmeraldOptions TopOfMarket Mach 1.1.b Formatting
@@ -3743,6 +3746,8 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.application_message.dissect = functi
     local decoded, failure = pcall(miax_emeraldoptions_topofmarket_mach_v1_1_b.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.trailing_bytes, "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
     parent:set_len(size_of_application_message)
     local display = miax_emeraldoptions_topofmarket_mach_v1_1_b.application_message.display(buffer, packet, parent)
@@ -3754,6 +3759,8 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.application_message.dissect = functi
     local decoded, failure = pcall(miax_emeraldoptions_topofmarket_mach_v1_1_b.application_message.fields, bounded, offset, packet, parent, size_of_application_message)
     if not decoded then
       undecoded(failure, parent, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded, "Application Message does not decode within its "..size_of_application_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.trailing_bytes, "Application Message reads "..(failure - offset).." of its "..size_of_application_message.." bytes")
     end
 
     return index
@@ -4100,6 +4107,8 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.sesm_tcp_packet.dissect = function(b
     local decoded, failure = pcall(miax_emeraldoptions_topofmarket_mach_v1_1_b.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.trailing_bytes, "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
     parent:set_len(size_of_sesm_tcp_packet)
     local display = miax_emeraldoptions_topofmarket_mach_v1_1_b.sesm_tcp_packet.display(buffer, packet, parent)
@@ -4111,6 +4120,8 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.sesm_tcp_packet.dissect = function(b
     local decoded, failure = pcall(miax_emeraldoptions_topofmarket_mach_v1_1_b.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
       undecoded(failure, parent, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.trailing_bytes, "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
 
     return index
@@ -4166,6 +4177,12 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.tcp_packet.dissect = function(buffer
 
     -- Are minimum number of bytes are available?
     local available, size_of_sesm_tcp_packet = sesm_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_sesm_tcp_packet < 3 then
+      parent:add_proto_expert_info(miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.sesm_packet_length_too_small, "Sesm Tcp Packet of "..size_of_sesm_tcp_packet.." bytes ends inside its Sesm Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -4345,6 +4362,8 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.mach_message.dissect = function(buff
     local decoded, failure = pcall(miax_emeraldoptions_topofmarket_mach_v1_1_b.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
     parent:set_len(size_of_mach_message)
     local display = miax_emeraldoptions_topofmarket_mach_v1_1_b.mach_message.display(buffer, packet, parent)
@@ -4356,6 +4375,8 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.mach_message.dissect = function(buff
     local decoded, failure = pcall(miax_emeraldoptions_topofmarket_mach_v1_1_b.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
       undecoded(failure, parent, miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
 
     return index
@@ -4389,6 +4410,7 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.udp_packet.dissect = function(buffer
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 8 + 2 > end_of_payload then
@@ -4399,8 +4421,19 @@ miax_emeraldoptions_topofmarket_mach_v1_1_b.udp_packet.dissect = function(buffer
     -- Dependency element: Packet Length
     local packet_length = buffer(index + 8, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if packet_length < 12 then
+      parent:add_proto_expert_info(miax_emeraldoptions_topofmarket_mach_v1_1_b.experts.packet_length_too_small, "Mach Message of "..packet_length.." bytes ends inside its Mach Packet Header")
+      break
+    end
+
     -- Runtime Size Of: Mach Message
     index, mach_message = miax_emeraldoptions_topofmarket_mach_v1_1_b.mach_message.dissect(buffer, index, packet, parent, packet_length)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

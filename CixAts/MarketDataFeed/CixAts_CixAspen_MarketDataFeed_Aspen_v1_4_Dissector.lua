@@ -73,7 +73,10 @@ omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_index = ProtoField.
 cixats_cixaspen_marketdatafeed_aspen_v1_4.experts = {}
 cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.not_a_number = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.undecoded = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts = { cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.not_a_number, cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.undecoded }
+cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.trailing_bytes = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.length_too_small = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.uncounted = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts = { cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.not_a_number, cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.undecoded, cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.trailing_bytes, cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.length_too_small, cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- CixAts CixAspen MarketDataFeed Aspen 1.4 Formatting
@@ -1737,6 +1740,8 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message.dissect = function(buffer, off
     local decoded, failure = pcall(cixats_cixaspen_marketdatafeed_aspen_v1_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.message.display(buffer, packet, parent)
@@ -1748,6 +1753,8 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message.dissect = function(buffer, off
     local decoded, failure = pcall(cixats_cixaspen_marketdatafeed_aspen_v1_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -1826,8 +1833,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.packet.dissect = function(buffer, pack
 
   -- Message: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < count do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -1841,8 +1849,24 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.packet.dissect = function(buffer, pack
     -- Runtime Size Of: Message
     local size_of_message = length + 2
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_message < 3 then
+      parent:add_proto_expert_info(cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Message: Struct of 2 fields
     index, message = cixats_cixaspen_marketdatafeed_aspen_v1_4.message.dissect(buffer, index, packet, parent, size_of_message, message_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= count and index < end_of_payload then
+    parent:add_proto_expert_info(cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.uncounted, "Bytes remain past the "..count.." Message the count states")
   end
 
   return index

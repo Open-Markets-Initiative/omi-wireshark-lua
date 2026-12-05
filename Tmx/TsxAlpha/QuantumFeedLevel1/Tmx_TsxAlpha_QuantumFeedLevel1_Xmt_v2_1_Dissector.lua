@@ -92,7 +92,8 @@ omi_tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.fields.body_index = ProtoField.new("
 tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts = {}
 tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.not_a_number = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel1.xmt.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.undecoded = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel1.xmt.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts = { tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.not_a_number, tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.undecoded }
+tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.trailing_bytes = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel1.xmt.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts = { tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.not_a_number, tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.undecoded, tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Tmx TsxAlpha QuantumFeedLevel1 Xmt 2.1 Formatting
@@ -1993,6 +1994,8 @@ tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body_message.dissect = function(buffer, 
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
     parent:set_len(size_of_body_message)
     local display = tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body_message.display(buffer, packet, parent)
@@ -2004,6 +2007,8 @@ tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body_message.dissect = function(buffer, 
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
 
     return index
@@ -2100,6 +2105,8 @@ tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body.dissect = function(buffer, offset, 
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
     parent:set_len(size_of_body)
     local display = tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body.display(buffer, packet, parent)
@@ -2111,6 +2118,8 @@ tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body.dissect = function(buffer, offset, 
     local decoded, failure = pcall(tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
       undecoded(failure, parent, tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(tmx_tsxalpha_quantumfeedlevel1_xmt_v2_1.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
 
     return index

@@ -194,7 +194,9 @@ omi_eex_eexderivatives_eobi_fbe_v14_1.fields.sec_mass_stat_grp_comp_index = Prot
 -- Eex EexDerivatives Eobi Fbe 14.1 Expert Info
 eex_eexderivatives_eobi_fbe_v14_1.experts = {}
 eex_eexderivatives_eobi_fbe_v14_1.experts.undecoded = ProtoExpert.new("eex.eexderivatives.eobi.fbe.v14.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_eex_eexderivatives_eobi_fbe_v14_1.experts = { eex_eexderivatives_eobi_fbe_v14_1.experts.undecoded }
+eex_eexderivatives_eobi_fbe_v14_1.experts.trailing_bytes = ProtoExpert.new("eex.eexderivatives.eobi.fbe.v14.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+eex_eexderivatives_eobi_fbe_v14_1.experts.body_len_too_small = ProtoExpert.new("eex.eexderivatives.eobi.fbe.v14.1.bodylentoosmall", "Body Len smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eex_eexderivatives_eobi_fbe_v14_1.experts = { eex_eexderivatives_eobi_fbe_v14_1.experts.undecoded, eex_eexderivatives_eobi_fbe_v14_1.experts.trailing_bytes, eex_eexderivatives_eobi_fbe_v14_1.experts.body_len_too_small }
 
 -----------------------------------------------------------------------
 -- Eex EexDerivatives Eobi Fbe 14.1 Formatting
@@ -7093,6 +7095,8 @@ eex_eexderivatives_eobi_fbe_v14_1.message.dissect = function(buffer, offset, pac
     local decoded, failure = pcall(eex_eexderivatives_eobi_fbe_v14_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, eex_eexderivatives_eobi_fbe_v14_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(eex_eexderivatives_eobi_fbe_v14_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = eex_eexderivatives_eobi_fbe_v14_1.message.display(buffer, packet, parent)
@@ -7104,6 +7108,8 @@ eex_eexderivatives_eobi_fbe_v14_1.message.dissect = function(buffer, offset, pac
     local decoded, failure = pcall(eex_eexderivatives_eobi_fbe_v14_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, eex_eexderivatives_eobi_fbe_v14_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(eex_eexderivatives_eobi_fbe_v14_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -7256,6 +7262,7 @@ eex_eexderivatives_eobi_fbe_v14_1.packet.dissect = function(buffer, packet, pare
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -7266,8 +7273,19 @@ eex_eexderivatives_eobi_fbe_v14_1.packet.dissect = function(buffer, packet, pare
     -- Dependency element: Body Len
     local body_len = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if body_len < 8 then
+      parent:add_proto_expert_info(eex_eexderivatives_eobi_fbe_v14_1.experts.body_len_too_small, "Message of "..body_len.." bytes ends inside its Message Header Comp")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = eex_eexderivatives_eobi_fbe_v14_1.message.dissect(buffer, index, packet, parent, body_len)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

@@ -103,7 +103,8 @@ omi_cnsx_cse2_multicast_mmd_v1_6.fields.timestamp = ProtoField.new("Timestamp", 
 -- Cnsx Cse2 Multicast Mmd 1.6 Expert Info
 cnsx_cse2_multicast_mmd_v1_6.experts = {}
 cnsx_cse2_multicast_mmd_v1_6.experts.undecoded = ProtoExpert.new("cnsx.cse2.multicast.mmd.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cnsx_cse2_multicast_mmd_v1_6.experts = { cnsx_cse2_multicast_mmd_v1_6.experts.undecoded }
+cnsx_cse2_multicast_mmd_v1_6.experts.trailing_bytes = ProtoExpert.new("cnsx.cse2.multicast.mmd.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cnsx_cse2_multicast_mmd_v1_6.experts = { cnsx_cse2_multicast_mmd_v1_6.experts.undecoded, cnsx_cse2_multicast_mmd_v1_6.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Cnsx Cse2 Multicast Mmd 1.6 Formatting
@@ -2788,6 +2789,8 @@ cnsx_cse2_multicast_mmd_v1_6.message.dissect = function(buffer, offset, packet, 
     local decoded, failure = pcall(cnsx_cse2_multicast_mmd_v1_6.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, cnsx_cse2_multicast_mmd_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cnsx_cse2_multicast_mmd_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = cnsx_cse2_multicast_mmd_v1_6.message.display(buffer, packet, parent)
@@ -2799,6 +2802,8 @@ cnsx_cse2_multicast_mmd_v1_6.message.dissect = function(buffer, offset, packet, 
     local decoded, failure = pcall(cnsx_cse2_multicast_mmd_v1_6.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, cnsx_cse2_multicast_mmd_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cnsx_cse2_multicast_mmd_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

@@ -392,7 +392,9 @@ omi_cme_globex_ilink3_sbe_v8_3.fields.trd_reg_publications_group_index = ProtoFi
 -- Cme Globex iLink3 Sbe 8.3 Expert Info
 cme_globex_ilink3_sbe_v8_3.experts = {}
 cme_globex_ilink3_sbe_v8_3.experts.undecoded = ProtoExpert.new("cme.globex.ilink3.sbe.v8.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cme_globex_ilink3_sbe_v8_3.experts = { cme_globex_ilink3_sbe_v8_3.experts.undecoded }
+cme_globex_ilink3_sbe_v8_3.experts.trailing_bytes = ProtoExpert.new("cme.globex.ilink3.sbe.v8.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+cme_globex_ilink3_sbe_v8_3.experts.message_length_too_small = ProtoExpert.new("cme.globex.ilink3.sbe.v8.3.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_ilink3_sbe_v8_3.experts = { cme_globex_ilink3_sbe_v8_3.experts.undecoded, cme_globex_ilink3_sbe_v8_3.experts.trailing_bytes, cme_globex_ilink3_sbe_v8_3.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Cme Globex iLink3 Sbe 8.3 Formatting
@@ -14181,6 +14183,8 @@ cme_globex_ilink3_sbe_v8_3.server_simple_open_frame.dissect = function(buffer, o
     local decoded, failure = pcall(cme_globex_ilink3_sbe_v8_3.server_simple_open_frame.fields, bounded, offset, packet, parent, size_of_server_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, cme_globex_ilink3_sbe_v8_3.experts.undecoded, "Server Simple Open Frame does not decode within its "..size_of_server_simple_open_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cme_globex_ilink3_sbe_v8_3.experts.trailing_bytes, "Server Simple Open Frame reads "..(failure - offset).." of its "..size_of_server_simple_open_frame.." bytes")
     end
     parent:set_len(size_of_server_simple_open_frame)
     local display = cme_globex_ilink3_sbe_v8_3.server_simple_open_frame.display(buffer, packet, parent)
@@ -14192,6 +14196,8 @@ cme_globex_ilink3_sbe_v8_3.server_simple_open_frame.dissect = function(buffer, o
     local decoded, failure = pcall(cme_globex_ilink3_sbe_v8_3.server_simple_open_frame.fields, bounded, offset, packet, parent, size_of_server_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, cme_globex_ilink3_sbe_v8_3.experts.undecoded, "Server Simple Open Frame does not decode within its "..size_of_server_simple_open_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cme_globex_ilink3_sbe_v8_3.experts.trailing_bytes, "Server Simple Open Frame reads "..(failure - offset).." of its "..size_of_server_simple_open_frame.." bytes")
     end
 
     return index
@@ -14239,6 +14245,12 @@ cme_globex_ilink3_sbe_v8_3.server_packet.dissect = function(buffer, packet, pare
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_simple_open_frame = server_simple_open_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_simple_open_frame < 4 then
+      parent:add_proto_expert_info(cme_globex_ilink3_sbe_v8_3.experts.message_length_too_small, "Server Simple Open Frame of "..size_of_server_simple_open_frame.." bytes ends inside its Simple Open Framing Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -16848,6 +16860,8 @@ cme_globex_ilink3_sbe_v8_3.client_simple_open_frame.dissect = function(buffer, o
     local decoded, failure = pcall(cme_globex_ilink3_sbe_v8_3.client_simple_open_frame.fields, bounded, offset, packet, parent, size_of_client_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, cme_globex_ilink3_sbe_v8_3.experts.undecoded, "Client Simple Open Frame does not decode within its "..size_of_client_simple_open_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cme_globex_ilink3_sbe_v8_3.experts.trailing_bytes, "Client Simple Open Frame reads "..(failure - offset).." of its "..size_of_client_simple_open_frame.." bytes")
     end
     parent:set_len(size_of_client_simple_open_frame)
     local display = cme_globex_ilink3_sbe_v8_3.client_simple_open_frame.display(buffer, packet, parent)
@@ -16859,6 +16873,8 @@ cme_globex_ilink3_sbe_v8_3.client_simple_open_frame.dissect = function(buffer, o
     local decoded, failure = pcall(cme_globex_ilink3_sbe_v8_3.client_simple_open_frame.fields, bounded, offset, packet, parent, size_of_client_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, cme_globex_ilink3_sbe_v8_3.experts.undecoded, "Client Simple Open Frame does not decode within its "..size_of_client_simple_open_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cme_globex_ilink3_sbe_v8_3.experts.trailing_bytes, "Client Simple Open Frame reads "..(failure - offset).." of its "..size_of_client_simple_open_frame.." bytes")
     end
 
     return index
@@ -16906,6 +16922,12 @@ cme_globex_ilink3_sbe_v8_3.client_packet.dissect = function(buffer, packet, pare
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_simple_open_frame = client_simple_open_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_simple_open_frame < 4 then
+      parent:add_proto_expert_info(cme_globex_ilink3_sbe_v8_3.experts.message_length_too_small, "Client Simple Open Frame of "..size_of_client_simple_open_frame.." bytes ends inside its Simple Open Framing Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -17021,14 +17043,16 @@ function omi_cme_globex_ilink3_sbe_v8_3.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_cme_globex_ilink3_sbe_v8_3.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_cme_globex_ilink3_sbe_v8_3, buffer(), omi_cme_globex_ilink3_sbe_v8_3.description, "("..buffer:len().." Bytes)")
   local role = cme_globex_ilink3_sbe_v8_3.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_cme_globex_ilink3_sbe_v8_3, buffer(), omi_cme_globex_ilink3_sbe_v8_3.description, "("..buffer:len().." Bytes)")
     return cme_globex_ilink3_sbe_v8_3.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_cme_globex_ilink3_sbe_v8_3, buffer(), omi_cme_globex_ilink3_sbe_v8_3.description, "("..buffer:len().." Bytes)")
   return cme_globex_ilink3_sbe_v8_3.server_packet.dissect(buffer, packet, protocol)
 end
 

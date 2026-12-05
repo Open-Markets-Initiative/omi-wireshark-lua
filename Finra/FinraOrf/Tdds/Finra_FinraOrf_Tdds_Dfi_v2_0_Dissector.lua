@@ -3825,7 +3825,13 @@ finra_finraorf_tdds_dfi_v2_0.packet.dissect = function(buffer, packet, parent)
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, message = finra_finraorf_tdds_dfi_v2_0.message.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

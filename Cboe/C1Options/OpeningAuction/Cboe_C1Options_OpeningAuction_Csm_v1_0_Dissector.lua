@@ -116,7 +116,8 @@ omi_cboe_c1options_openingauction_csm_v1_0.fields.security_definition_leg_index 
 -- Cboe C1Options OpeningAuction Csm 1.0 Expert Info
 cboe_c1options_openingauction_csm_v1_0.experts = {}
 cboe_c1options_openingauction_csm_v1_0.experts.undecoded = ProtoExpert.new("cboe.c1options.openingauction.csm.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_c1options_openingauction_csm_v1_0.experts = { cboe_c1options_openingauction_csm_v1_0.experts.undecoded }
+cboe_c1options_openingauction_csm_v1_0.experts.trailing_bytes = ProtoExpert.new("cboe.c1options.openingauction.csm.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_c1options_openingauction_csm_v1_0.experts = { cboe_c1options_openingauction_csm_v1_0.experts.undecoded, cboe_c1options_openingauction_csm_v1_0.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Cboe C1Options OpeningAuction Csm 1.0 Formatting
@@ -2989,6 +2990,8 @@ cboe_c1options_openingauction_csm_v1_0.message.dissect = function(buffer, offset
     local decoded, failure = pcall(cboe_c1options_openingauction_csm_v1_0.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, cboe_c1options_openingauction_csm_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_c1options_openingauction_csm_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = cboe_c1options_openingauction_csm_v1_0.message.display(buffer, packet, parent)
@@ -3000,6 +3003,8 @@ cboe_c1options_openingauction_csm_v1_0.message.dissect = function(buffer, offset
     local decoded, failure = pcall(cboe_c1options_openingauction_csm_v1_0.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, cboe_c1options_openingauction_csm_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_c1options_openingauction_csm_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

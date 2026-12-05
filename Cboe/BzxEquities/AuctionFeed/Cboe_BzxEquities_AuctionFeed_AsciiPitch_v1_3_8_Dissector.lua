@@ -63,7 +63,8 @@ omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.fields.extended_auction_updat
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts = {}
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.not_a_number = ProtoExpert.new("cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.undecoded = ProtoExpert.new("cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts = { cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.not_a_number, cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.undecoded }
+cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.trailing_bytes = ProtoExpert.new("cboe.bzxequities.auctionfeed.asciipitch.v1.3.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts = { cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.not_a_number, cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.undecoded, cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Cboe BzxEquities AuctionFeed AsciiPitch 1.3.8 Formatting
@@ -1738,6 +1739,8 @@ cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.frame.dissect = function(buffer, 
     local decoded, failure = pcall(cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.frame.display(buffer, packet, parent)
@@ -1749,6 +1752,8 @@ cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.frame.dissect = function(buffer, 
     local decoded, failure = pcall(cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_bzxequities_auctionfeed_asciipitch_v1_3_8.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

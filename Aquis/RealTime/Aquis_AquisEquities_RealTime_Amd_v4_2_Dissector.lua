@@ -114,7 +114,8 @@ omi_aquis_aquisequities_realtime_amd_v4_2.fields.message_index = ProtoField.new(
 -- Aquis AquisEquities RealTime Amd 4.2 Expert Info
 aquis_aquisequities_realtime_amd_v4_2.experts = {}
 aquis_aquisequities_realtime_amd_v4_2.experts.undecoded = ProtoExpert.new("aquis.aquisequities.realtime.amd.v4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisequities_realtime_amd_v4_2.experts = { aquis_aquisequities_realtime_amd_v4_2.experts.undecoded }
+aquis_aquisequities_realtime_amd_v4_2.experts.trailing_bytes = ProtoExpert.new("aquis.aquisequities.realtime.amd.v4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aquis_aquisequities_realtime_amd_v4_2.experts = { aquis_aquisequities_realtime_amd_v4_2.experts.undecoded, aquis_aquisequities_realtime_amd_v4_2.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Aquis AquisEquities RealTime Amd 4.2 Formatting
@@ -2351,6 +2352,8 @@ aquis_aquisequities_realtime_amd_v4_2.message.dissect = function(buffer, offset,
     local decoded, failure = pcall(aquis_aquisequities_realtime_amd_v4_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, aquis_aquisequities_realtime_amd_v4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(aquis_aquisequities_realtime_amd_v4_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = aquis_aquisequities_realtime_amd_v4_2.message.display(buffer, packet, parent)
@@ -2362,6 +2365,8 @@ aquis_aquisequities_realtime_amd_v4_2.message.dissect = function(buffer, offset,
     local decoded, failure = pcall(aquis_aquisequities_realtime_amd_v4_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, aquis_aquisequities_realtime_amd_v4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(aquis_aquisequities_realtime_amd_v4_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

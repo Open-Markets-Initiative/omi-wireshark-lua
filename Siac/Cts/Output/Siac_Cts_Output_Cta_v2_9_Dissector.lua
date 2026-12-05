@@ -169,8 +169,9 @@ omi_siac_cts_output_cta_v2_9.fields.participants_index = ProtoField.new("Partici
 -- Siac Cts Output Cta 2.9 Expert Info
 siac_cts_output_cta_v2_9.experts = {}
 siac_cts_output_cta_v2_9.experts.undecoded = ProtoExpert.new("siac.cts.output.cta.v2.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+siac_cts_output_cta_v2_9.experts.trailing_bytes = ProtoExpert.new("siac.cts.output.cta.v2.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 siac_cts_output_cta_v2_9.experts.block_checksum_incorrect = ProtoExpert.new("siac.cts.output.cta.v2.9.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_siac_cts_output_cta_v2_9.experts = { siac_cts_output_cta_v2_9.experts.undecoded, siac_cts_output_cta_v2_9.experts.block_checksum_incorrect }
+omi_siac_cts_output_cta_v2_9.experts = { siac_cts_output_cta_v2_9.experts.undecoded, siac_cts_output_cta_v2_9.experts.trailing_bytes, siac_cts_output_cta_v2_9.experts.block_checksum_incorrect }
 
 -----------------------------------------------------------------------
 -- Siac Cts Output Cta 2.9 Formatting
@@ -6480,6 +6481,8 @@ siac_cts_output_cta_v2_9.message.dissect = function(buffer, offset, packet, pare
     local decoded, failure = pcall(siac_cts_output_cta_v2_9.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, siac_cts_output_cta_v2_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(siac_cts_output_cta_v2_9.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = siac_cts_output_cta_v2_9.message.display(buffer, packet, parent)
@@ -6491,6 +6494,8 @@ siac_cts_output_cta_v2_9.message.dissect = function(buffer, offset, packet, pare
     local decoded, failure = pcall(siac_cts_output_cta_v2_9.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, siac_cts_output_cta_v2_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(siac_cts_output_cta_v2_9.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

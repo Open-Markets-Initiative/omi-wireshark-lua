@@ -123,7 +123,8 @@ omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.timestamp = ProtoField.
 nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts = {}
 nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.totalview.asciiitch.v3.1.f.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded = ProtoExpert.new("nasdaq.nsmequities.totalview.asciiitch.v3.1.f.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts = { nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded }
+nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes = ProtoExpert.new("nasdaq.nsmequities.totalview.asciiitch.v3.1.f.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts = { nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities TotalView AsciiItch 3.1.f Formatting
@@ -3932,6 +3933,8 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.display(buffer, packet, parent)
@@ -3943,6 +3946,8 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -4219,6 +4224,8 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.display(buffer, packet, parent)
@@ -4230,6 +4237,8 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index
@@ -4393,14 +4402,16 @@ function omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.dissector(buffer, pac
   packet.cols.protocol = omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.name
 
   if packet.port_type == 2 then
-    -- Dissect protocol
-    local protocol = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f, buffer(), omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.description, "("..buffer:len().." Bytes)")
     local role = nasdaq_nsmequities_totalview_asciiitch_v3_1_f.role(packet, buffer)
 
     if role == "initiator" then
+      -- Dissect protocol
+      local protocol = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f, buffer(), omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.description, "("..buffer:len().." Bytes)")
       return nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_packet.dissect(buffer, packet, protocol)
     end
 
+    -- Dissect protocol
+    local protocol = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f, buffer(), omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.description, "("..buffer:len().." Bytes)")
     return nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_packet.dissect(buffer, packet, protocol)
   end
 

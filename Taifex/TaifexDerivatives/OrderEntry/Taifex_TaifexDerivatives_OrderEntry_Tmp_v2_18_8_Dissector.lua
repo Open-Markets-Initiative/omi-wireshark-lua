@@ -219,6 +219,11 @@ omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.leg_entry_txt_index =
 omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.leg_report_num_index = ProtoField.new("Leg Report Num Index", "taifex.taifexderivatives.orderentry.tmp.v2.18.8.legreportnumindex", ftypes.UINT16)
 omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.leg_report_txt_index = ProtoField.new("Leg Report Txt Index", "taifex.taifexderivatives.orderentry.tmp.v2.18.8.legreporttxtindex", ftypes.UINT16)
 
+-- Taifex TaifexDerivatives OrderEntry Tmp 2.18.8 Expert Info
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.experts = {}
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.experts.msg_length_too_small = ProtoExpert.new("taifex.taifexderivatives.orderentry.tmp.v2.18.8.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.experts = { taifex_taifexderivatives_orderentry_tmp_v2_18_8.experts.msg_length_too_small }
+
 -----------------------------------------------------------------------
 -- Taifex TaifexDerivatives OrderEntry Tmp 2.18.8 Formatting
 -----------------------------------------------------------------------
@@ -8654,6 +8659,12 @@ function omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.dissector(buffer, p
     end
 
     local size = buffer(index, 2):uint() + 3
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 17 then
+      parent:add_proto_expert_info(taifex_taifexderivatives_orderentry_tmp_v2_18_8.experts.msg_length_too_small, "Tmp Message of "..size.." bytes ends inside its Hdr")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

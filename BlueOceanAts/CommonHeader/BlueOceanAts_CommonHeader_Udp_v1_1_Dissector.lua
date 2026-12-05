@@ -45,7 +45,8 @@ omi_blueoceanats_commonheader_udp_v1_1.fields.message_index = ProtoField.new("Me
 -- BlueOceanAts CommonHeader Udp 1.1 Expert Info
 blueoceanats_commonheader_udp_v1_1.experts = {}
 blueoceanats_commonheader_udp_v1_1.experts.undecoded = ProtoExpert.new("blueoceanats.commonheader.udp.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_blueoceanats_commonheader_udp_v1_1.experts = { blueoceanats_commonheader_udp_v1_1.experts.undecoded }
+blueoceanats_commonheader_udp_v1_1.experts.trailing_bytes = ProtoExpert.new("blueoceanats.commonheader.udp.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_blueoceanats_commonheader_udp_v1_1.experts = { blueoceanats_commonheader_udp_v1_1.experts.undecoded, blueoceanats_commonheader_udp_v1_1.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -445,6 +446,8 @@ blueoceanats_commonheader_udp_v1_1.sbe_message.dissect = function(buffer, offset
     local decoded, failure = pcall(blueoceanats_commonheader_udp_v1_1.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, blueoceanats_commonheader_udp_v1_1.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(blueoceanats_commonheader_udp_v1_1.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = blueoceanats_commonheader_udp_v1_1.sbe_message.display(buffer, packet, parent)
@@ -456,6 +459,8 @@ blueoceanats_commonheader_udp_v1_1.sbe_message.dissect = function(buffer, offset
     local decoded, failure = pcall(blueoceanats_commonheader_udp_v1_1.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, blueoceanats_commonheader_udp_v1_1.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(blueoceanats_commonheader_udp_v1_1.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -508,6 +513,8 @@ blueoceanats_commonheader_udp_v1_1.message.dissect = function(buffer, offset, pa
     local decoded, failure = pcall(blueoceanats_commonheader_udp_v1_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, blueoceanats_commonheader_udp_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(blueoceanats_commonheader_udp_v1_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = blueoceanats_commonheader_udp_v1_1.message.display(buffer, packet, parent)
@@ -519,6 +526,8 @@ blueoceanats_commonheader_udp_v1_1.message.dissect = function(buffer, offset, pa
     local decoded, failure = pcall(blueoceanats_commonheader_udp_v1_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, blueoceanats_commonheader_udp_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(blueoceanats_commonheader_udp_v1_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

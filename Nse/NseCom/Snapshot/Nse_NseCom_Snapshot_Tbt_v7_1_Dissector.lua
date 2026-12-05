@@ -55,6 +55,14 @@ omi_nse_nsecom_snapshot_tbt_v7_1.fields.order_book_snapshot_recovery_response_me
 -- Nse NseCom Snapshot Tbt 7.1 Generated Fields
 omi_nse_nsecom_snapshot_tbt_v7_1.fields.message_index = ProtoField.new("Message Index", "nse.nsecom.snapshot.tbt.v7.1.messageindex", ftypes.UINT16)
 
+-- Nse NseCom Snapshot Tbt 7.1 Expert Info
+nse_nsecom_snapshot_tbt_v7_1.experts = {}
+nse_nsecom_snapshot_tbt_v7_1.experts.size_too_small = ProtoExpert.new("nse.nsecom.snapshot.tbt.v7.1.sizetoosmall", "Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nse_nsecom_snapshot_tbt_v7_1.experts.message_length_too_small = ProtoExpert.new("nse.nsecom.snapshot.tbt.v7.1.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nse_nsecom_snapshot_tbt_v7_1.experts.client_message_type_unknown = ProtoExpert.new("nse.nsecom.snapshot.tbt.v7.1.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsecom_snapshot_tbt_v7_1.experts.response_message_type_unknown = ProtoExpert.new("nse.nsecom.snapshot.tbt.v7.1.responsemessagetypeunknown", "Response Message Type names nothing Response Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecom_snapshot_tbt_v7_1.experts = { nse_nsecom_snapshot_tbt_v7_1.experts.size_too_small, nse_nsecom_snapshot_tbt_v7_1.experts.message_length_too_small, nse_nsecom_snapshot_tbt_v7_1.experts.client_message_type_unknown, nse_nsecom_snapshot_tbt_v7_1.experts.response_message_type_unknown }
+
 -----------------------------------------------------------------------
 -- Nse NseCom Snapshot Tbt 7.1 Formatting
 -----------------------------------------------------------------------
@@ -601,12 +609,12 @@ nse_nsecom_snapshot_tbt_v7_1.trans_code = {}
 nse_nsecom_snapshot_tbt_v7_1.trans_code.size = 2
 
 -- Display: Trans Code
-nse_nsecom_snapshot_tbt_v7_1.trans_code.labels = {
-  [10501] = "Trans Code: Order Book Snapshot (10501)",
-}
-
 nse_nsecom_snapshot_tbt_v7_1.trans_code.display = function(value)
-  return nse_nsecom_snapshot_tbt_v7_1.trans_code.labels[value] or "Trans Code: Unknown("..value..")"
+  if value == 10501 then
+    return "Trans Code: Order Book Snapshot (10501)"
+  end
+
+  return "Trans Code: Unknown("..value..")"
 end
 
 -- Dissect: Trans Code
@@ -713,9 +721,16 @@ nse_nsecom_snapshot_tbt_v7_1.response_message.fields = function(buffer, offset, 
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Response Payload: Runtime Type with 1 branches
     index = nse_nsecom_snapshot_tbt_v7_1.response_payload.dissect(buffer, index, packet, parent, response_message_type)
+
+    -- Stop where the entry's dispatch names nothing it dissects
+    if index <= start_of_entry then
+      parent:add_proto_expert_info(nse_nsecom_snapshot_tbt_v7_1.experts.response_message_type_unknown, "Response Message Type "..tostring(response_message_type).." names nothing Response Payload dissects")
+      break
+    end
   end
 
   return index
@@ -903,9 +918,16 @@ nse_nsecom_snapshot_tbt_v7_1.client_message.fields = function(buffer, offset, pa
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Client Payload: Runtime Type with 1 branches
     index = nse_nsecom_snapshot_tbt_v7_1.client_payload.dissect(buffer, index, packet, parent, client_message_type)
+
+    -- Stop where the entry's dispatch names nothing it dissects
+    if index <= start_of_entry then
+      parent:add_proto_expert_info(nse_nsecom_snapshot_tbt_v7_1.experts.client_message_type_unknown, "Client Message Type "..tostring(client_message_type).." names nothing Client Payload dissects")
+      break
+    end
   end
 
   return index
@@ -1289,7 +1311,7 @@ nse_nsecom_snapshot_tbt_v7_1.role = function(packet, buffer)
     initiators[key] = sender
 
     -- A first frame only the acceptor's messages match: the acceptor spoke first
-    if buffer ~= nil and not nse_nsecom_snapshot_tbt_v7_1.client_packet.fingerprint(buffer) and nse_nsecom_snapshot_tbt_v7_1.packet.fingerprint(buffer) then
+    if buffer ~= nil and not nse_nsecom_snapshot_tbt_v7_1.client_packet.fingerprint(buffer) and (nse_nsecom_snapshot_tbt_v7_1.packet.fingerprint(buffer) or nse_nsecom_snapshot_tbt_v7_1.response_packet.fingerprint(buffer)) then
       swapped[key] = true
     end
   end
@@ -1325,37 +1347,102 @@ function omi_nse_nsecom_snapshot_tbt_v7_1.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_nse_nsecom_snapshot_tbt_v7_1.name
 
   local role = nse_nsecom_snapshot_tbt_v7_1.role(packet, buffer)
-  local dissect = nse_nsecom_snapshot_tbt_v7_1.packet.dissect
+
   if role == "initiator" then
-    dissect = nse_nsecom_snapshot_tbt_v7_1.client_packet.dissect
+    local length = buffer:len()
+    local offset = 0
+
+    -- Dissect each message the segment carries
+    while offset < length do
+      local protocol = parent:add(omi_nse_nsecom_snapshot_tbt_v7_1, buffer(offset), omi_nse_nsecom_snapshot_tbt_v7_1.description, "("..(length - offset).." Bytes)")
+      local consumed = nse_nsecom_snapshot_tbt_v7_1.client_packet.dissect(buffer(offset):tvb(), packet, protocol)
+
+      if consumed == nil or consumed <= 0 then
+        return offset
+      end
+
+      protocol:set_len(consumed)
+      offset = offset + consumed
+    end
+
+    return offset
   end
 
   local length = buffer:len()
   local index = 0
 
-  -- Dissect each message the segment carries
+  -- Dissect each message the segment carries with the tree it matches
   while index < length do
-    local remaining = length - index
+    local entry = buffer(index):tvb()
 
-    -- The message length lives in the header: wait for the header before reading it
-    if remaining < nse_nsecom_snapshot_tbt_v7_1.snapshot_header.size then
-      packet.desegment_offset = index
-      packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
-      return length
+    if nse_nsecom_snapshot_tbt_v7_1.packet.recognized(entry) then
+      -- Packet: framed by its own length
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < nse_nsecom_snapshot_tbt_v7_1.snapshot_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index + 2, 4):le_int()
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 16 then
+        parent:add_proto_expert_info(nse_nsecom_snapshot_tbt_v7_1.experts.size_too_small, "Packet of "..size.." bytes ends inside its Snapshot Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_nse_nsecom_snapshot_tbt_v7_1, buffer(index, size), omi_nse_nsecom_snapshot_tbt_v7_1.description, "("..size.." Bytes)")
+      nse_nsecom_snapshot_tbt_v7_1.packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    elseif nse_nsecom_snapshot_tbt_v7_1.response_packet.recognized(entry) then
+      -- Response Packet: framed by its own length
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < nse_nsecom_snapshot_tbt_v7_1.stream_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index, 2):le_int()
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 8 then
+        parent:add_proto_expert_info(nse_nsecom_snapshot_tbt_v7_1.experts.message_length_too_small, "Response Packet of "..size.." bytes ends inside its Stream Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_nse_nsecom_snapshot_tbt_v7_1, buffer(index, size), omi_nse_nsecom_snapshot_tbt_v7_1.description, "("..size.." Bytes)")
+      nse_nsecom_snapshot_tbt_v7_1.response_packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    else
+      -- No tree matches yet: wait while the tail is too short to tell, else stop
+      if length - index < math.max(nse_nsecom_snapshot_tbt_v7_1.snapshot_header.size, nse_nsecom_snapshot_tbt_v7_1.stream_header.size + nse_nsecom_snapshot_tbt_v7_1.response_message_type.size) then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      return index
     end
-
-    local size = buffer(index + 2, 4):le_int()
-    -- A message split across segments: ask TCP for exactly the bytes still missing
-    if remaining < size then
-      packet.desegment_offset = index
-      packet.desegment_len = size - remaining
-      return length
-    end
-
-    local protocol = parent:add(omi_nse_nsecom_snapshot_tbt_v7_1, buffer(index, size), omi_nse_nsecom_snapshot_tbt_v7_1.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
-    protocol:set_len(size)
-    index = index + size
   end
 
   return index
@@ -1424,13 +1511,54 @@ end
 -- Protocol Heuristics
 -----------------------------------------------------------------------
 
--- Dissector Heuristic for Nse NseCom Snapshot Tbt 7.1 (Tcp)
-local function omi_nse_nsecom_snapshot_tbt_v7_1_tcp_acceptor_heuristic(buffer, packet, parent)
+-- Verify Trans Code Field
+nse_nsecom_snapshot_tbt_v7_1.trans_code.packet_verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 0 + 2 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(0, 2):le_int()
+
+  if value == 10501 then
+    return true
+  end
+
+  return false
+end
+
+-- Recognize Nse NseCom Snapshot Tbt 7.1: does the frame pass every check of its heuristic?
+nse_nsecom_snapshot_tbt_v7_1.packet.recognized = function(buffer)
   -- Verify packet length
   if not nse_nsecom_snapshot_tbt_v7_1.packet.requiredsize(buffer) then return false end
 
+  -- Verify Trans Code
+  if not nse_nsecom_snapshot_tbt_v7_1.trans_code.packet_verify(buffer) then return false end
+
   -- Verify the frame matches this tcp packet message dispatch
   if not nse_nsecom_snapshot_tbt_v7_1.packet.fingerprint(buffer) then return false end
+
+  return true
+end
+
+
+-- Recognize Nse NseCom Snapshot Tbt 7.1: does the frame pass every check of its heuristic?
+nse_nsecom_snapshot_tbt_v7_1.response_packet.recognized = function(buffer)
+  -- Verify packet length
+  if not nse_nsecom_snapshot_tbt_v7_1.response_packet.requiredsize(buffer) then return false end
+
+  -- Verify the frame matches this tcp response packet message dispatch
+  if not nse_nsecom_snapshot_tbt_v7_1.response_packet.fingerprint(buffer) then return false end
+
+  return true
+end
+
+
+-- Dissector Heuristic for Nse NseCom Snapshot Tbt 7.1 (Tcp): claim a frame any of Packet, Response Packet recognises
+local function omi_nse_nsecom_snapshot_tbt_v7_1_tcp_acceptor_heuristic(buffer, packet, parent)
+  -- Verify the frame is one the side sends
+  if not (nse_nsecom_snapshot_tbt_v7_1.packet.recognized(buffer) or nse_nsecom_snapshot_tbt_v7_1.response_packet.recognized(buffer)) then return false end
 
   -- Protocol is valid, set conversation and dissect this packet
   packet.conversation = omi_nse_nsecom_snapshot_tbt_v7_1
@@ -1446,21 +1574,6 @@ local function omi_nse_nsecom_snapshot_tbt_v7_1_tcp_initiator_heuristic(buffer, 
 
   -- Verify the frame matches this tcp client packet message dispatch
   if not nse_nsecom_snapshot_tbt_v7_1.client_packet.fingerprint(buffer) then return false end
-
-  -- Protocol is valid, set conversation and dissect this packet
-  packet.conversation = omi_nse_nsecom_snapshot_tbt_v7_1
-  omi_nse_nsecom_snapshot_tbt_v7_1.dissector(buffer, packet, parent)
-
-  return true
-end
-
--- Dissector Heuristic for Nse NseCom Snapshot Tbt 7.1 (Tcp)
-local function omi_nse_nsecom_snapshot_tbt_v7_1_tcp_acceptor_heuristic(buffer, packet, parent)
-  -- Verify packet length
-  if not nse_nsecom_snapshot_tbt_v7_1.response_packet.requiredsize(buffer) then return false end
-
-  -- Verify the frame matches this tcp response packet message dispatch
-  if not nse_nsecom_snapshot_tbt_v7_1.response_packet.fingerprint(buffer) then return false end
 
   -- Protocol is valid, set conversation and dissect this packet
   packet.conversation = omi_nse_nsecom_snapshot_tbt_v7_1

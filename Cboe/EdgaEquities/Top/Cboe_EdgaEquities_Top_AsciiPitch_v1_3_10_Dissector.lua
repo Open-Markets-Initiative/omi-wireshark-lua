@@ -91,7 +91,8 @@ omi_cboe_edgaequities_top_asciipitch_v1_3_10.fields.trading_status_message = Pro
 cboe_edgaequities_top_asciipitch_v1_3_10.experts = {}
 cboe_edgaequities_top_asciipitch_v1_3_10.experts.not_a_number = ProtoExpert.new("cboe.edgaequities.top.asciipitch.v1.3.10.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 cboe_edgaequities_top_asciipitch_v1_3_10.experts.undecoded = ProtoExpert.new("cboe.edgaequities.top.asciipitch.v1.3.10.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_edgaequities_top_asciipitch_v1_3_10.experts = { cboe_edgaequities_top_asciipitch_v1_3_10.experts.not_a_number, cboe_edgaequities_top_asciipitch_v1_3_10.experts.undecoded }
+cboe_edgaequities_top_asciipitch_v1_3_10.experts.trailing_bytes = ProtoExpert.new("cboe.edgaequities.top.asciipitch.v1.3.10.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_edgaequities_top_asciipitch_v1_3_10.experts = { cboe_edgaequities_top_asciipitch_v1_3_10.experts.not_a_number, cboe_edgaequities_top_asciipitch_v1_3_10.experts.undecoded, cboe_edgaequities_top_asciipitch_v1_3_10.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Cboe EdgaEquities Top AsciiPitch 1.3.10 Formatting
@@ -3086,6 +3087,8 @@ cboe_edgaequities_top_asciipitch_v1_3_10.frame.dissect = function(buffer, offset
     local decoded, failure = pcall(cboe_edgaequities_top_asciipitch_v1_3_10.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, cboe_edgaequities_top_asciipitch_v1_3_10.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_edgaequities_top_asciipitch_v1_3_10.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_edgaequities_top_asciipitch_v1_3_10.frame.display(buffer, packet, parent)
@@ -3097,6 +3100,8 @@ cboe_edgaequities_top_asciipitch_v1_3_10.frame.dissect = function(buffer, offset
     local decoded, failure = pcall(cboe_edgaequities_top_asciipitch_v1_3_10.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
       undecoded(failure, parent, cboe_edgaequities_top_asciipitch_v1_3_10.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cboe_edgaequities_top_asciipitch_v1_3_10.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

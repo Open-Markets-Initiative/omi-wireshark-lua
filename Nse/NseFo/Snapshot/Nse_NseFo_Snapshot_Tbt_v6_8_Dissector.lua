@@ -41,6 +41,11 @@ omi_nse_nsefo_snapshot_tbt_v6_8.fields.new_spread_order_message = ProtoField.new
 -- Nse NseFo Snapshot Tbt 6.8 Generated Fields
 omi_nse_nsefo_snapshot_tbt_v6_8.fields.message_index = ProtoField.new("Message Index", "nse.nsefo.snapshot.tbt.v6.8.messageindex", ftypes.UINT16)
 
+-- Nse NseFo Snapshot Tbt 6.8 Expert Info
+nse_nsefo_snapshot_tbt_v6_8.experts = {}
+nse_nsefo_snapshot_tbt_v6_8.experts.size_too_small = ProtoExpert.new("nse.nsefo.snapshot.tbt.v6.8.sizetoosmall", "Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsefo_snapshot_tbt_v6_8.experts = { nse_nsefo_snapshot_tbt_v6_8.experts.size_too_small }
+
 -----------------------------------------------------------------------
 -- Nse NseFo Snapshot Tbt 6.8 Formatting
 -----------------------------------------------------------------------
@@ -403,12 +408,12 @@ nse_nsefo_snapshot_tbt_v6_8.trans_code = {}
 nse_nsefo_snapshot_tbt_v6_8.trans_code.size = 2
 
 -- Display: Trans Code
-nse_nsefo_snapshot_tbt_v6_8.trans_code.labels = {
-  [10501] = "Trans Code: Order Book Snapshot (10501)",
-}
-
 nse_nsefo_snapshot_tbt_v6_8.trans_code.display = function(value)
-  return nse_nsefo_snapshot_tbt_v6_8.trans_code.labels[value] or "Trans Code: Unknown("..value..")"
+  if value == 10501 then
+    return "Trans Code: Order Book Snapshot (10501)"
+  end
+
+  return "Trans Code: Unknown("..value..")"
 end
 
 -- Dissect: Trans Code
@@ -737,6 +742,12 @@ function omi_nse_nsefo_snapshot_tbt_v6_8.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 2, 4):le_int()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 16 then
+      parent:add_proto_expert_info(nse_nsefo_snapshot_tbt_v6_8.experts.size_too_small, "Packet of "..size.." bytes ends inside its Snapshot Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -784,10 +795,30 @@ end
 -- Protocol Heuristics
 -----------------------------------------------------------------------
 
+-- Verify Trans Code Field
+nse_nsefo_snapshot_tbt_v6_8.trans_code.verify = function(buffer)
+  -- Too short to carry the field: not this protocol
+  if buffer:len() < 0 + 2 then
+    return false
+  end
+
+  -- Attempt to read field
+  local value = buffer(0, 2):le_int()
+
+  if value == 10501 then
+    return true
+  end
+
+  return false
+end
+
 -- Dissector Heuristic for Nse NseFo Snapshot Tbt 6.8 (Tcp)
 local function omi_nse_nsefo_snapshot_tbt_v6_8_tcp_acceptor_heuristic(buffer, packet, parent)
   -- Verify packet length
   if not nse_nsefo_snapshot_tbt_v6_8.packet.requiredsize(buffer) then return false end
+
+  -- Verify Trans Code
+  if not nse_nsefo_snapshot_tbt_v6_8.trans_code.verify(buffer) then return false end
 
   -- Verify the frame matches this tcp packet message dispatch
   if not nse_nsefo_snapshot_tbt_v6_8.packet.fingerprint(buffer) then return false end

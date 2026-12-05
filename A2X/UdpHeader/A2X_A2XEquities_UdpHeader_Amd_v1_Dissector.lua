@@ -32,7 +32,8 @@ omi_a2x_a2xequities_udpheader_amd_v1.fields.message_index = ProtoField.new("Mess
 -- A2X A2XEquities UdpHeader Amd 1 Expert Info
 a2x_a2xequities_udpheader_amd_v1.experts = {}
 a2x_a2xequities_udpheader_amd_v1.experts.undecoded = ProtoExpert.new("a2x.a2xequities.udpheader.amd.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_a2x_a2xequities_udpheader_amd_v1.experts = { a2x_a2xequities_udpheader_amd_v1.experts.undecoded }
+a2x_a2xequities_udpheader_amd_v1.experts.trailing_bytes = ProtoExpert.new("a2x.a2xequities.udpheader.amd.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_a2x_a2xequities_udpheader_amd_v1.experts = { a2x_a2xequities_udpheader_amd_v1.experts.undecoded, a2x_a2xequities_udpheader_amd_v1.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -291,6 +292,8 @@ a2x_a2xequities_udpheader_amd_v1.message.dissect = function(buffer, offset, pack
     local decoded, failure = pcall(a2x_a2xequities_udpheader_amd_v1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, a2x_a2xequities_udpheader_amd_v1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(a2x_a2xequities_udpheader_amd_v1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = a2x_a2xequities_udpheader_amd_v1.message.display(buffer, packet, parent)
@@ -302,6 +305,8 @@ a2x_a2xequities_udpheader_amd_v1.message.dissect = function(buffer, offset, pack
     local decoded, failure = pcall(a2x_a2xequities_udpheader_amd_v1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, a2x_a2xequities_udpheader_amd_v1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(a2x_a2xequities_udpheader_amd_v1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

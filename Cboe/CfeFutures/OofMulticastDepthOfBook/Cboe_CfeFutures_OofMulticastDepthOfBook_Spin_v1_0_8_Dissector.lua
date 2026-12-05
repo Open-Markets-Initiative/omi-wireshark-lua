@@ -113,6 +113,11 @@ omi_cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.fields.message_index = P
 omi_cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.fields.option_leg_index = ProtoField.new("Option Leg Index", "cboe.cfefutures.oofmulticastdepthofbook.spin.v1.0.8.optionlegindex", ftypes.UINT16)
 omi_cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.fields.timestamp = ProtoField.new("Timestamp", "cboe.cfefutures.oofmulticastdepthofbook.spin.v1.0.8.timestamp", ftypes.UINT64)
 
+-- Cboe CfeFutures OofMulticastDepthOfBook Spin 1.0.8 Expert Info
+cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.experts = {}
+cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.experts.length_too_small = ProtoExpert.new("cboe.cfefutures.oofmulticastdepthofbook.spin.v1.0.8.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.experts = { cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.experts.length_too_small }
+
 -----------------------------------------------------------------------
 -- Cboe CfeFutures OofMulticastDepthOfBook Spin 1.0.8 Formatting
 -----------------------------------------------------------------------
@@ -3196,6 +3201,12 @@ function omi_cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.dissector(buffe
     end
 
     local size = buffer(index, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 8 then
+      parent:add_proto_expert_info(cboe_cfefutures_oofmulticastdepthofbook_spin_v1_0_8.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

@@ -232,7 +232,9 @@ omi_bme_bmeequities_recovery_bmegate_v1_6.fields.statistics_repeating_group_inde
 -- Bme BmeEquities Recovery BmeGate 1.6 Expert Info
 bme_bmeequities_recovery_bmegate_v1_6.experts = {}
 bme_bmeequities_recovery_bmegate_v1_6.experts.undecoded = ProtoExpert.new("bme.bmeequities.recovery.bmegate.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bme_bmeequities_recovery_bmegate_v1_6.experts = { bme_bmeequities_recovery_bmegate_v1_6.experts.undecoded }
+bme_bmeequities_recovery_bmegate_v1_6.experts.trailing_bytes = ProtoExpert.new("bme.bmeequities.recovery.bmegate.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+bme_bmeequities_recovery_bmegate_v1_6.experts.message_size_too_small = ProtoExpert.new("bme.bmeequities.recovery.bmegate.v1.6.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bme_bmeequities_recovery_bmegate_v1_6.experts = { bme_bmeequities_recovery_bmegate_v1_6.experts.undecoded, bme_bmeequities_recovery_bmegate_v1_6.experts.trailing_bytes, bme_bmeequities_recovery_bmegate_v1_6.experts.message_size_too_small }
 
 -----------------------------------------------------------------------
 -- Bme BmeEquities Recovery BmeGate 1.6 Formatting
@@ -8309,6 +8311,8 @@ bme_bmeequities_recovery_bmegate_v1_6.message.dissect = function(buffer, offset,
     local decoded, failure = pcall(bme_bmeequities_recovery_bmegate_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, bme_bmeequities_recovery_bmegate_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(bme_bmeequities_recovery_bmegate_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = bme_bmeequities_recovery_bmegate_v1_6.message.display(buffer, packet, parent)
@@ -8320,6 +8324,8 @@ bme_bmeequities_recovery_bmegate_v1_6.message.dissect = function(buffer, offset,
     local decoded, failure = pcall(bme_bmeequities_recovery_bmegate_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, bme_bmeequities_recovery_bmegate_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(bme_bmeequities_recovery_bmegate_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -8345,6 +8351,7 @@ bme_bmeequities_recovery_bmegate_v1_6.packet.dissect = function(buffer, packet, 
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -8355,8 +8362,19 @@ bme_bmeequities_recovery_bmegate_v1_6.packet.dissect = function(buffer, packet, 
     -- Dependency element: Message Size
     local message_size = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_size < 3 then
+      parent:add_proto_expert_info(bme_bmeequities_recovery_bmegate_v1_6.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = bme_bmeequities_recovery_bmegate_v1_6.message.dissect(buffer, index, packet, parent, message_size)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

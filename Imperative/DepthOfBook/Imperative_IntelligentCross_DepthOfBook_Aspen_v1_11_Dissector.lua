@@ -66,7 +66,10 @@ omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.message_index = P
 imperative_intelligentcross_depthofbook_aspen_v1_11.experts = {}
 imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts = { imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded }
+imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts = { imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- Imperative IntelligentCross DepthOfBook Aspen 1.11 Formatting
@@ -1458,6 +1461,8 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.message.dissect = function(b
     local decoded, failure = pcall(imperative_intelligentcross_depthofbook_aspen_v1_11.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = imperative_intelligentcross_depthofbook_aspen_v1_11.message.display(buffer, packet, parent)
@@ -1469,6 +1474,8 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.message.dissect = function(b
     local decoded, failure = pcall(imperative_intelligentcross_depthofbook_aspen_v1_11.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -1547,8 +1554,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.packet.dissect = function(bu
 
   -- Message: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < count do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -1562,8 +1570,24 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.packet.dissect = function(bu
     -- Runtime Size Of: Message
     local size_of_message = length + 2
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_message < 3 then
+      parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Message: Struct of 2 fields
     index, message = imperative_intelligentcross_depthofbook_aspen_v1_11.message.dissect(buffer, index, packet, parent, size_of_message, message_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= count and index < end_of_payload then
+    parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted, "Bytes remain past the "..count.." Message the count states")
   end
 
   return index

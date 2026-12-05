@@ -232,6 +232,11 @@ omi_memx_memxoptions_memo_sbe_v1_9.fields.reported_allocations_group_index = Pro
 omi_memx_memxoptions_memo_sbe_v1_9.fields.requested_allocations_group_index = ProtoField.new("Requested Allocations Group Index", "memx.memxoptions.memo.sbe.v1.9.requestedallocationsgroupindex", ftypes.UINT16)
 omi_memx_memxoptions_memo_sbe_v1_9.fields.two_sided_quotes_group_index = ProtoField.new("Two Sided Quotes Group Index", "memx.memxoptions.memo.sbe.v1.9.twosidedquotesgroupindex", ftypes.UINT16)
 
+-- Memx MemxOptions Memo Sbe 1.9 Expert Info
+memx_memxoptions_memo_sbe_v1_9.experts = {}
+memx_memxoptions_memo_sbe_v1_9.experts.message_length_too_small = ProtoExpert.new("memx.memxoptions.memo.sbe.v1.9.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_memx_memxoptions_memo_sbe_v1_9.experts = { memx_memxoptions_memo_sbe_v1_9.experts.message_length_too_small }
+
 -----------------------------------------------------------------------
 -- Memx MemxOptions Memo Sbe 1.9 Formatting
 -----------------------------------------------------------------------
@@ -9332,9 +9337,43 @@ function omi_memx_memxoptions_memo_sbe_v1_9.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_memx_memxoptions_memo_sbe_v1_9.name
 
   local role = memx_memxoptions_memo_sbe_v1_9.role(packet, buffer)
-  local dissect = memx_memxoptions_memo_sbe_v1_9.server_packet.dissect
+
   if role == "initiator" then
-    dissect = memx_memxoptions_memo_sbe_v1_9.client_packet.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < memx_memxoptions_memo_sbe_v1_9.common_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index + 1, 2):uint() + 3
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 3 then
+        parent:add_proto_expert_info(memx_memxoptions_memo_sbe_v1_9.experts.message_length_too_small, "Client Packet of "..size.." bytes ends inside its Common Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_memx_memxoptions_memo_sbe_v1_9, buffer(index, size), omi_memx_memxoptions_memo_sbe_v1_9.description, "("..size.." Bytes)")
+      memx_memxoptions_memo_sbe_v1_9.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -9352,6 +9391,12 @@ function omi_memx_memxoptions_memo_sbe_v1_9.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 1, 2):uint() + 3
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 3 then
+      parent:add_proto_expert_info(memx_memxoptions_memo_sbe_v1_9.experts.message_length_too_small, "Server Packet of "..size.." bytes ends inside its Common Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -9360,7 +9405,7 @@ function omi_memx_memxoptions_memo_sbe_v1_9.dissector(buffer, packet, parent)
     end
 
     local protocol = parent:add(omi_memx_memxoptions_memo_sbe_v1_9, buffer(index, size), omi_memx_memxoptions_memo_sbe_v1_9.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    memx_memxoptions_memo_sbe_v1_9.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

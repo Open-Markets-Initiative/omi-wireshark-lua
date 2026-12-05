@@ -9068,7 +9068,13 @@ box_boxoptions_solamulticast_hsvf_v1_5.packet.dissect = function(buffer, packet,
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, sola_frame = box_boxoptions_solamulticast_hsvf_v1_5.sola_frame.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

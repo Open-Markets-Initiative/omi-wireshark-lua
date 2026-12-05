@@ -108,7 +108,8 @@ omi_ltse_ltseequities_memoirtopofbook_sbe_v2_0.fields.message_sequence_number = 
 -- Ltse LtseEquities MemoirTopOfBook Sbe 2.0 Expert Info
 ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts = {}
 ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.undecoded = ProtoExpert.new("ltse.ltseequities.memoirtopofbook.sbe.v2.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts = { ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.undecoded }
+ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.trailing_bytes = ProtoExpert.new("ltse.ltseequities.memoirtopofbook.sbe.v2.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts = { ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.undecoded, ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.trailing_bytes }
 
 -----------------------------------------------------------------------
 -- Ltse LtseEquities MemoirTopOfBook Sbe 2.0 Formatting
@@ -2910,6 +2911,8 @@ ltse_ltseequities_memoirtopofbook_sbe_v2_0.sbe_message.dissect = function(buffer
     local decoded, failure = pcall(ltse_ltseequities_memoirtopofbook_sbe_v2_0.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = ltse_ltseequities_memoirtopofbook_sbe_v2_0.sbe_message.display(buffer, packet, parent)
@@ -2921,6 +2924,8 @@ ltse_ltseequities_memoirtopofbook_sbe_v2_0.sbe_message.dissect = function(buffer
     local decoded, failure = pcall(ltse_ltseequities_memoirtopofbook_sbe_v2_0.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -2979,6 +2984,8 @@ ltse_ltseequities_memoirtopofbook_sbe_v2_0.message.dissect = function(buffer, of
     local decoded, failure = pcall(ltse_ltseequities_memoirtopofbook_sbe_v2_0.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = ltse_ltseequities_memoirtopofbook_sbe_v2_0.message.display(buffer, packet, parent)
@@ -2990,6 +2997,8 @@ ltse_ltseequities_memoirtopofbook_sbe_v2_0.message.dissect = function(buffer, of
     local decoded, failure = pcall(ltse_ltseequities_memoirtopofbook_sbe_v2_0.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ltse_ltseequities_memoirtopofbook_sbe_v2_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

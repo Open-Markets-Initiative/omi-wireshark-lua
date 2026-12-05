@@ -155,6 +155,11 @@ omi_blueoceanats_blueequities_memo_sbe_v1_14.fields.pending_mass_cancel_message 
 -- BlueOceanAts BlueEquities Memo Sbe 1.14 Generated Fields
 omi_blueoceanats_blueequities_memo_sbe_v1_14.fields.parties_group_index = ProtoField.new("Parties Group Index", "blueoceanats.blueequities.memo.sbe.v1.14.partiesgroupindex", ftypes.UINT16)
 
+-- BlueOceanAts BlueEquities Memo Sbe 1.14 Expert Info
+blueoceanats_blueequities_memo_sbe_v1_14.experts = {}
+blueoceanats_blueequities_memo_sbe_v1_14.experts.message_length_too_small = ProtoExpert.new("blueoceanats.blueequities.memo.sbe.v1.14.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_blueoceanats_blueequities_memo_sbe_v1_14.experts = { blueoceanats_blueequities_memo_sbe_v1_14.experts.message_length_too_small }
+
 -----------------------------------------------------------------------
 -- BlueOceanAts BlueEquities Memo Sbe 1.14 Formatting
 -----------------------------------------------------------------------
@@ -6543,9 +6548,43 @@ function omi_blueoceanats_blueequities_memo_sbe_v1_14.dissector(buffer, packet, 
   packet.cols.protocol = omi_blueoceanats_blueequities_memo_sbe_v1_14.name
 
   local role = blueoceanats_blueequities_memo_sbe_v1_14.role(packet, buffer)
-  local dissect = blueoceanats_blueequities_memo_sbe_v1_14.server_packet.dissect
+
   if role == "initiator" then
-    dissect = blueoceanats_blueequities_memo_sbe_v1_14.client_packet.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < blueoceanats_blueequities_memo_sbe_v1_14.common_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index + 1, 2):uint() + 3
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 3 then
+        parent:add_proto_expert_info(blueoceanats_blueequities_memo_sbe_v1_14.experts.message_length_too_small, "Client Packet of "..size.." bytes ends inside its Common Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_14, buffer(index, size), omi_blueoceanats_blueequities_memo_sbe_v1_14.description, "("..size.." Bytes)")
+      blueoceanats_blueequities_memo_sbe_v1_14.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -6563,6 +6602,12 @@ function omi_blueoceanats_blueequities_memo_sbe_v1_14.dissector(buffer, packet, 
     end
 
     local size = buffer(index + 1, 2):uint() + 3
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 3 then
+      parent:add_proto_expert_info(blueoceanats_blueequities_memo_sbe_v1_14.experts.message_length_too_small, "Server Packet of "..size.." bytes ends inside its Common Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -6571,7 +6616,7 @@ function omi_blueoceanats_blueequities_memo_sbe_v1_14.dissector(buffer, packet, 
     end
 
     local protocol = parent:add(omi_blueoceanats_blueequities_memo_sbe_v1_14, buffer(index, size), omi_blueoceanats_blueequities_memo_sbe_v1_14.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    blueoceanats_blueequities_memo_sbe_v1_14.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

@@ -439,7 +439,9 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_request_create_strate
 -- Ice IceFutures Bgw Sbe 7.0 Expert Info
 ice_icefutures_bgw_sbe_v7_0.experts = {}
 ice_icefutures_bgw_sbe_v7_0.experts.undecoded = ProtoExpert.new("ice.icefutures.bgw.sbe.v7.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ice_icefutures_bgw_sbe_v7_0.experts = { ice_icefutures_bgw_sbe_v7_0.experts.undecoded }
+ice_icefutures_bgw_sbe_v7_0.experts.trailing_bytes = ProtoExpert.new("ice.icefutures.bgw.sbe.v7.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+ice_icefutures_bgw_sbe_v7_0.experts.message_length_too_small = ProtoExpert.new("ice.icefutures.bgw.sbe.v7.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ice_icefutures_bgw_sbe_v7_0.experts = { ice_icefutures_bgw_sbe_v7_0.experts.undecoded, ice_icefutures_bgw_sbe_v7_0.experts.trailing_bytes, ice_icefutures_bgw_sbe_v7_0.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Ice IceFutures Bgw Sbe 7.0 Formatting
@@ -16628,6 +16630,8 @@ ice_icefutures_bgw_sbe_v7_0.simple_open_frame.dissect = function(buffer, offset,
     local decoded, failure = pcall(ice_icefutures_bgw_sbe_v7_0.simple_open_frame.fields, bounded, offset, packet, parent, size_of_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, ice_icefutures_bgw_sbe_v7_0.experts.undecoded, "Simple Open Frame does not decode within its "..size_of_simple_open_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ice_icefutures_bgw_sbe_v7_0.experts.trailing_bytes, "Simple Open Frame reads "..(failure - offset).." of its "..size_of_simple_open_frame.." bytes")
     end
     parent:set_len(size_of_simple_open_frame)
     local display = ice_icefutures_bgw_sbe_v7_0.simple_open_frame.display(buffer, packet, parent)
@@ -16639,6 +16643,8 @@ ice_icefutures_bgw_sbe_v7_0.simple_open_frame.dissect = function(buffer, offset,
     local decoded, failure = pcall(ice_icefutures_bgw_sbe_v7_0.simple_open_frame.fields, bounded, offset, packet, parent, size_of_simple_open_frame)
     if not decoded then
       undecoded(failure, parent, ice_icefutures_bgw_sbe_v7_0.experts.undecoded, "Simple Open Frame does not decode within its "..size_of_simple_open_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ice_icefutures_bgw_sbe_v7_0.experts.trailing_bytes, "Simple Open Frame reads "..(failure - offset).." of its "..size_of_simple_open_frame.." bytes")
     end
 
     return index
@@ -16686,6 +16692,12 @@ ice_icefutures_bgw_sbe_v7_0.packet.dissect = function(buffer, packet, parent)
 
     -- Are minimum number of bytes are available?
     local available, size_of_simple_open_frame = simple_open_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_simple_open_frame < 4 then
+      parent:add_proto_expert_info(ice_icefutures_bgw_sbe_v7_0.experts.message_length_too_small, "Simple Open Frame of "..size_of_simple_open_frame.." bytes ends inside its Simple Open Framing Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

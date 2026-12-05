@@ -96,7 +96,9 @@ omi_jnx_jnxequities_pts_glimpse_v1_3.fields.timestamp = ProtoField.new("Timestam
 jnx_jnxequities_pts_glimpse_v1_3.experts = {}
 jnx_jnxequities_pts_glimpse_v1_3.experts.not_a_number = ProtoExpert.new("jnx.jnxequities.pts.glimpse.v1.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 jnx_jnxequities_pts_glimpse_v1_3.experts.undecoded = ProtoExpert.new("jnx.jnxequities.pts.glimpse.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_jnx_jnxequities_pts_glimpse_v1_3.experts = { jnx_jnxequities_pts_glimpse_v1_3.experts.not_a_number, jnx_jnxequities_pts_glimpse_v1_3.experts.undecoded }
+jnx_jnxequities_pts_glimpse_v1_3.experts.trailing_bytes = ProtoExpert.new("jnx.jnxequities.pts.glimpse.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+jnx_jnxequities_pts_glimpse_v1_3.experts.packet_length_too_small = ProtoExpert.new("jnx.jnxequities.pts.glimpse.v1.3.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jnx_jnxequities_pts_glimpse_v1_3.experts = { jnx_jnxequities_pts_glimpse_v1_3.experts.not_a_number, jnx_jnxequities_pts_glimpse_v1_3.experts.undecoded, jnx_jnxequities_pts_glimpse_v1_3.experts.trailing_bytes, jnx_jnxequities_pts_glimpse_v1_3.experts.packet_length_too_small }
 
 -----------------------------------------------------------------------
 -- Jnx JnxEquities Pts Glimpse 1.3 Formatting
@@ -2377,6 +2379,8 @@ jnx_jnxequities_pts_glimpse_v1_3.server_soup_bin_tcp_packet.dissect = function(b
     local decoded, failure = pcall(jnx_jnxequities_pts_glimpse_v1_3.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, jnx_jnxequities_pts_glimpse_v1_3.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(jnx_jnxequities_pts_glimpse_v1_3.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_bin_tcp_packet)
     local display = jnx_jnxequities_pts_glimpse_v1_3.server_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -2388,6 +2392,8 @@ jnx_jnxequities_pts_glimpse_v1_3.server_soup_bin_tcp_packet.dissect = function(b
     local decoded, failure = pcall(jnx_jnxequities_pts_glimpse_v1_3.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, jnx_jnxequities_pts_glimpse_v1_3.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(jnx_jnxequities_pts_glimpse_v1_3.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -2445,6 +2451,12 @@ jnx_jnxequities_pts_glimpse_v1_3.server_packet.dissect = function(buffer, packet
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_soup_bin_tcp_packet = server_soup_bin_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_soup_bin_tcp_packet < 3 then
+      parent:add_proto_expert_info(jnx_jnxequities_pts_glimpse_v1_3.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -2711,6 +2723,8 @@ jnx_jnxequities_pts_glimpse_v1_3.client_soup_bin_tcp_packet.dissect = function(b
     local decoded, failure = pcall(jnx_jnxequities_pts_glimpse_v1_3.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, jnx_jnxequities_pts_glimpse_v1_3.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(jnx_jnxequities_pts_glimpse_v1_3.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_bin_tcp_packet)
     local display = jnx_jnxequities_pts_glimpse_v1_3.client_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -2722,6 +2736,8 @@ jnx_jnxequities_pts_glimpse_v1_3.client_soup_bin_tcp_packet.dissect = function(b
     local decoded, failure = pcall(jnx_jnxequities_pts_glimpse_v1_3.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, jnx_jnxequities_pts_glimpse_v1_3.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(jnx_jnxequities_pts_glimpse_v1_3.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -2769,6 +2785,12 @@ jnx_jnxequities_pts_glimpse_v1_3.client_packet.dissect = function(buffer, packet
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_soup_bin_tcp_packet = client_soup_bin_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_soup_bin_tcp_packet < 3 then
+      parent:add_proto_expert_info(jnx_jnxequities_pts_glimpse_v1_3.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -2888,14 +2910,16 @@ function omi_jnx_jnxequities_pts_glimpse_v1_3.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_jnx_jnxequities_pts_glimpse_v1_3.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_jnx_jnxequities_pts_glimpse_v1_3, buffer(), omi_jnx_jnxequities_pts_glimpse_v1_3.description, "("..buffer:len().." Bytes)")
   local role = jnx_jnxequities_pts_glimpse_v1_3.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_jnx_jnxequities_pts_glimpse_v1_3, buffer(), omi_jnx_jnxequities_pts_glimpse_v1_3.description, "("..buffer:len().." Bytes)")
     return jnx_jnxequities_pts_glimpse_v1_3.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_jnx_jnxequities_pts_glimpse_v1_3, buffer(), omi_jnx_jnxequities_pts_glimpse_v1_3.description, "("..buffer:len().." Bytes)")
   return jnx_jnxequities_pts_glimpse_v1_3.server_packet.dissect(buffer, packet, protocol)
 end
 

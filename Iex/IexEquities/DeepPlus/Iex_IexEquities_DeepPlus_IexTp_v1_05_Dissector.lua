@@ -34,7 +34,7 @@ omi_iex_iexequities_deepplus_iextp_v1_05.fields.order_id = ProtoField.new("Order
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.order_id_reference = ProtoField.new("Order Id Reference", "iex.iexequities.deepplus.iextp.v1.05.orderidreference", ftypes.INT64, nil, nil, nil, "Order ID of the referenced order")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.payload_length = ProtoField.new("Payload Length", "iex.iexequities.deepplus.iextp.v1.05.payloadlength", ftypes.UINT16, nil, nil, nil, "Byte length of the payload")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.price = ProtoField.new("Price", "iex.iexequities.deepplus.iextp.v1.05.price", ftypes.DOUBLE, nil, nil, nil, "Booking price on the IEX Order Book")
-omi_iex_iexequities_deepplus_iextp_v1_05.fields.priority = ProtoField.new("Priority", "iex.iexequities.deepplus.iextp.v1.05.priority", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x80, "Order Priority")
+omi_iex_iexequities_deepplus_iextp_v1_05.fields.priority = ProtoField.new("Priority", "iex.iexequities.deepplus.iextp.v1.05.priority", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x01, "Order Priority")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.reason = ProtoField.new("Reason", "iex.iexequities.deepplus.iextp.v1.05.reason", ftypes.STRING, nil, nil, nil, "Reason for the trading status change")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.reserved = ProtoField.new("Reserved", "iex.iexequities.deepplus.iextp.v1.05.reserved", ftypes.BYTES, nil, nil, nil, "Reserved byte")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.reserved_1 = ProtoField.new("Reserved 1", "iex.iexequities.deepplus.iextp.v1.05.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved for future use")
@@ -61,7 +61,7 @@ omi_iex_iexequities_deepplus_iextp_v1_05.fields.trade_through_exempt = ProtoFiel
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.trading_status = ProtoField.new("Trading Status", "iex.iexequities.deepplus.iextp.v1.05.tradingstatus", ftypes.STRING, nil, nil, nil, "Trading status identifier")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.unused_3 = ProtoField.new("Unused 3", "iex.iexequities.deepplus.iextp.v1.05.unused3", ftypes.UINT8, nil, base.DEC, 0x07, "Unused")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.unused_5 = ProtoField.new("Unused 5", "iex.iexequities.deepplus.iextp.v1.05.unused5", ftypes.UINT8, nil, base.DEC, 0x1F, "Unused")
-omi_iex_iexequities_deepplus_iextp_v1_05.fields.unused_7 = ProtoField.new("Unused 7", "iex.iexequities.deepplus.iextp.v1.05.unused7", ftypes.UINT8, nil, base.DEC, 0x7F, "Unused")
+omi_iex_iexequities_deepplus_iextp_v1_05.fields.unused_7 = ProtoField.new("Unused 7", "iex.iexequities.deepplus.iextp.v1.05.unused7", ftypes.UINT8, nil, base.DEC, 0xFE, "Unused")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.version = ProtoField.new("Version", "iex.iexequities.deepplus.iextp.v1.05.version", ftypes.UINT8, nil, nil, nil, "Version of transport specification")
 omi_iex_iexequities_deepplus_iextp_v1_05.fields.when_issued = ProtoField.new("When Issued", "iex.iexequities.deepplus.iextp.v1.05.whenissued", ftypes.UINT8, {[0]="No", [1]="Yes"}, base.DEC, 0x40, "Symbol is a when issued security")
 
@@ -1404,7 +1404,7 @@ iex_iexequities_deepplus_iextp_v1_05.modify_flags.display = function(range, valu
   local flags = {}
 
   -- Is Priority flag set?
-  if bit.band(value, 0x80) ~= 0 then
+  if bit.band(value, 0x01) ~= 0 then
     flags[#flags + 1] = "Priority"
   end
 
@@ -1414,11 +1414,11 @@ end
 -- Dissect Bit Fields: Modify Flags
 iex_iexequities_deepplus_iextp_v1_05.modify_flags.bits = function(range, value, packet, parent)
 
-  -- Unused 7: 7 Bit
-  parent:add(omi_iex_iexequities_deepplus_iextp_v1_05.fields.unused_7, range, value)
-
   -- Priority: 1 Bit
   parent:add(omi_iex_iexequities_deepplus_iextp_v1_05.fields.priority, range, value)
+
+  -- Unused 7: 7 Bit
+  parent:add(omi_iex_iexequities_deepplus_iextp_v1_05.fields.unused_7, range, value)
 end
 
 -- Dissect: Modify Flags

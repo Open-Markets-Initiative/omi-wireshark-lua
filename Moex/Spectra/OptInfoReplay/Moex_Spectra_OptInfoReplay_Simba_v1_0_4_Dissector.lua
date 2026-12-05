@@ -3707,7 +3707,13 @@ moex_spectra_optinforeplay_simba_v1_0_4.udp_packet.dissect = function(buffer, pa
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
     index, message = moex_spectra_optinforeplay_simba_v1_0_4.message.dissect(buffer, index, packet, parent)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

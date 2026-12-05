@@ -17,7 +17,7 @@ local cboe_edgaequities_multicastdepthofbook_spin_v2_41_66 = {}
 -- Cboe EdgaEquities MulticastDepthOfBook Spin 2.41.66 Fields
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.add_flags = ProtoField.new("Add Flags", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.addflags", ftypes.STRING, nil, nil, nil, "Add Flags bit field used in Add Order messages. Bit 0 is reserved and set to 1. Bit 3 (AON) is Options only.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.aon = ProtoField.new("Aon", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.aon", ftypes.UINT8, {[0]="Order Is A Firm Quote", [1]="Order Is Aon All Or None"}, base.DEC, 0x08, "Options only. 0 = Order is a firm quote, 1 = Order is AON (All or None).")
-omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.auction_only_price = ProtoField.new("Auction Only Price", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.auctiononlyprice", ftypes.UINT64, nil, nil, nil, "Price at which the auction book would match using only Eligible Auction Orders.")
+omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.auction_only_price = ProtoField.new("Auction Only Price", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.auctiononlyprice", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction book would match using only Eligible Auction Orders.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.auction_type = ProtoField.new("Auction Type", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.auctiontype", ftypes.STRING, nil, nil, nil, "O = Opening Auction, C = Closing Auction, H = Halt Auction, I = IPO Auction, M = Cboe Market Close.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.buy_shares = ProtoField.new("Buy Shares", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.buyshares", ftypes.UINT32, nil, nil, nil, "Number of shares on buy side at the Reference Price. Shares matched for Cboe Market Close.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.canceled_quantity_long = ProtoField.new("Canceled Quantity Long", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.canceledquantitylong", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts canceled.")
@@ -27,7 +27,7 @@ omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.display = ProtoF
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.executed_quantity = ProtoField.new("Executed Quantity", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.executedquantity", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts executed.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.execution_id = ProtoField.new("Execution Id", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.executionid", ftypes.UINT64, nil, nil, nil, "Cboe generated day-unique execution identifier of this execution. Execution Id is also referenced in the Trade Break message.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.filler = ProtoField.new("Filler", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.filler", ftypes.STRING, nil, nil, nil, "(space filled)")
-omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.indicativeprice", ftypes.UINT64, nil, nil, nil, "Price at which the auction book and the continuous book would match.")
+omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.indicative_price = ProtoField.new("Indicative Price", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.indicativeprice", ftypes.DOUBLE, nil, nil, nil, "Price at which the auction book and the continuous book would match.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.instrument_count = ProtoField.new("Instrument Count", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.instrumentcount", ftypes.UINT32, nil, nil, nil, "Number of Symbol Mapping and Complex Instrument Definition messages (if applicable) which will be contained in this spin.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.instrument_definition_response_status = ProtoField.new("Instrument Definition Response Status", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.instrumentdefinitionresponsestatus", ftypes.STRING, nil, nil, nil, "Accepted or reason for reject. All non-A status codes should be interpreted as a reject. A = Accepted, O = Out of range, S = Spin already in process.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.length = ProtoField.new("Length", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.length", ftypes.UINT16, nil, nil, nil, "Length of entire block of messages. Includes this header and Message Count messages to follow")
@@ -45,7 +45,7 @@ omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.price_long = Pro
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.price_short = ProtoField.new("Price Short", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.priceshort", ftypes.DOUBLE, nil, nil, nil, "The limit order price.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.quantity_long = ProtoField.new("Quantity Long", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.quantitylong", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts being added to the book (may be less than the number entered).")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.quantity_short = ProtoField.new("Quantity Short", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.quantityshort", ftypes.UINT16, nil, nil, nil, "Number of shares/contracts being added to the book (may be less than the number entered).")
-omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.reference_price = ProtoField.new("Reference Price", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.referenceprice", ftypes.UINT64, nil, nil, nil, "BBO Collared auction price. Shares matched for Cboe Market Close.")
+omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.reference_price = ProtoField.new("Reference Price", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.referenceprice", ftypes.DOUBLE, nil, nil, nil, "BBO Collared auction price. Shares matched for Cboe Market Close.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.reg_sho_action = ProtoField.new("Reg Sho Action", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.regshoaction", ftypes.STRING, nil, nil, nil, "0 = No price test in effect, 1 = Reg SHO price test restriction in effect.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.remaining_quantity = ProtoField.new("Remaining Quantity", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.remainingquantity", ftypes.UINT32, nil, nil, nil, "Number of shares/contracts remaining after the execution.")
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.reserved_1 = ProtoField.new("Reserved 1", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.reserved1", ftypes.BYTES, nil, nil, nil, "Reserved.")
@@ -110,6 +110,11 @@ omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.unit_clear_messa
 -- Cboe EdgaEquities MulticastDepthOfBook Spin 2.41.66 Generated Fields
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.message_index = ProtoField.new("Message Index", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.messageindex", ftypes.UINT16)
 omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.timestamp = ProtoField.new("Timestamp", "cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.timestamp", ftypes.UINT64)
+
+-- Cboe EdgaEquities MulticastDepthOfBook Spin 2.41.66 Expert Info
+cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.experts = {}
+cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.experts.length_too_small = ProtoExpert.new("cboe.edgaequities.multicastdepthofbook.spin.v2.41.66.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.experts = { cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.experts.length_too_small }
 
 -----------------------------------------------------------------------
 -- Cboe EdgaEquities MulticastDepthOfBook Spin 2.41.66 Formatting
@@ -235,11 +240,17 @@ cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.auction_only_price.display 
   return "Auction Only Price: "..value
 end
 
+-- Translate: Auction Only Price
+cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.auction_only_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Auction Only Price
 cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.auction_only_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.auction_only_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local raw = range:le_uint64()
+  local value = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.auction_only_price.translate(raw)
   local display = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.auction_only_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.auction_only_price, range, value, display)
@@ -468,11 +479,17 @@ cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.indicative_price.display = 
   return "Indicative Price: "..value
 end
 
+-- Translate: Indicative Price
+cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.indicative_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Indicative Price
 cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.indicative_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local raw = range:le_uint64()
+  local value = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.indicative_price.translate(raw)
   local display = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.indicative_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.indicative_price, range, value, display)
@@ -962,11 +979,17 @@ cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.reference_price.display = f
   return "Reference Price: "..value
 end
 
+-- Translate: Reference Price
+cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.reference_price.translate = function(raw)
+  return raw:tonumber()/10000
+end
+
 -- Dissect: Reference Price
 cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.reference_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local raw = range:le_uint64()
+  local value = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.reference_price.translate(raw)
   local display = cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.fields.reference_price, range, value, display)
@@ -3546,6 +3569,12 @@ function omi_cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.dissector(buff
     end
 
     local size = buffer(index, 2):le_uint()
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 8 then
+      parent:add_proto_expert_info(cboe_edgaequities_multicastdepthofbook_spin_v2_41_66.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

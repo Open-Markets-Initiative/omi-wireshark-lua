@@ -159,7 +159,10 @@ omi_lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.fields.message_sequence_number = 
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts = {}
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.not_a_number = ProtoExpert.new("lseg.tradeecho.mifid2posttrade.gtp.v27.2.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.undecoded = ProtoExpert.new("lseg.tradeecho.mifid2posttrade.gtp.v27.2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts = { lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.not_a_number, lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.undecoded }
+lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.trailing_bytes = ProtoExpert.new("lseg.tradeecho.mifid2posttrade.gtp.v27.2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.message_length_too_small = ProtoExpert.new("lseg.tradeecho.mifid2posttrade.gtp.v27.2.2.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.uncounted = ProtoExpert.new("lseg.tradeecho.mifid2posttrade.gtp.v27.2.2.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts = { lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.not_a_number, lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.undecoded, lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.trailing_bytes, lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.message_length_too_small, lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.uncounted }
 
 -----------------------------------------------------------------------
 -- Lseg TradeEcho Mifid2PostTrade Gtp 27.2.2 Formatting
@@ -5523,6 +5526,8 @@ lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.message.dissect = function(buffer, of
     local decoded, failure = pcall(lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.message.display(buffer, packet, parent)
@@ -5534,6 +5539,8 @@ lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.message.dissect = function(buffer, of
     local decoded, failure = pcall(lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
       undecoded(failure, parent, lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -5615,8 +5622,9 @@ lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.packet.dissect = function(buffer, pac
 
   -- Message: Struct of 2 fields
   local message_index = 0
-  while index < end_of_payload do
+  while index < end_of_payload and message_index < message_count do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -5627,8 +5635,24 @@ lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.packet.dissect = function(buffer, pac
     -- Dependency element: Message Length
     local message_length = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_length < 3 then
+      parent:add_proto_expert_info(lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.message.dissect(buffer, index, packet, parent, message_length, message_index)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
+  end
+
+  -- Bytes the count leaves are no entry it states
+  if message_index >= message_count and index < end_of_payload then
+    parent:add_proto_expert_info(lseg_tradeecho_mifid2posttrade_gtp_v27_2_2.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

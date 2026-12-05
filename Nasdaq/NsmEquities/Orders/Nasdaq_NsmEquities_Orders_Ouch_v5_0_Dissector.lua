@@ -185,7 +185,10 @@ omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.sequenced_data_packet_sequence_nu
 nasdaq_nsmequities_orders_ouch_v5_0.experts = {}
 nasdaq_nsmequities_orders_ouch_v5_0.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nsmequities_orders_ouch_v5_0.experts = { nasdaq_nsmequities_orders_ouch_v5_0.experts.not_a_number, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded }
+nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nasdaq_nsmequities_orders_ouch_v5_0.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.optionalfieldlengthtoosmall", "Optional Field Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_orders_ouch_v5_0.experts = { nasdaq_nsmequities_orders_ouch_v5_0.experts.not_a_number, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, nasdaq_nsmequities_orders_ouch_v5_0.experts.packet_length_too_small, nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small }
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities Orders Ouch 5.0 Formatting
@@ -3259,6 +3262,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_appendage.dissec
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_appendage.fields, bounded, offset, packet, parent, size_of_enable_order_entry_response_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Enable Order Entry Response Appendage does not decode within its "..size_of_enable_order_entry_response_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Enable Order Entry Response Appendage reads "..(failure - offset).." of its "..size_of_enable_order_entry_response_appendage.." bytes")
     end
     parent:set_len(size_of_enable_order_entry_response_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_appendage.display(buffer, packet, parent)
@@ -3270,6 +3275,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_appendage.dissec
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_appendage.fields, bounded, offset, packet, parent, size_of_enable_order_entry_response_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Enable Order Entry Response Appendage does not decode within its "..size_of_enable_order_entry_response_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Enable Order Entry Response Appendage reads "..(failure - offset).." of its "..size_of_enable_order_entry_response_appendage.." bytes")
     end
 
     return index
@@ -3314,6 +3321,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_message.fields =
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -3327,8 +3335,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_message.fields =
     -- Runtime Size Of: Enable Order Entry Response Appendage
     local size_of_enable_order_entry_response_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_enable_order_entry_response_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Enable Order Entry Response Appendage of "..size_of_enable_order_entry_response_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Enable Order Entry Response Appendage: Struct of 3 fields
     index, enable_order_entry_response_appendage = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_appendage.dissect(buffer, index, packet, parent, size_of_enable_order_entry_response_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -3407,6 +3426,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_appendage.disse
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_appendage.fields, bounded, offset, packet, parent, size_of_disable_order_entry_response_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Disable Order Entry Response Appendage does not decode within its "..size_of_disable_order_entry_response_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Disable Order Entry Response Appendage reads "..(failure - offset).." of its "..size_of_disable_order_entry_response_appendage.." bytes")
     end
     parent:set_len(size_of_disable_order_entry_response_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_appendage.display(buffer, packet, parent)
@@ -3418,6 +3439,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_appendage.disse
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_appendage.fields, bounded, offset, packet, parent, size_of_disable_order_entry_response_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Disable Order Entry Response Appendage does not decode within its "..size_of_disable_order_entry_response_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Disable Order Entry Response Appendage reads "..(failure - offset).." of its "..size_of_disable_order_entry_response_appendage.." bytes")
     end
 
     return index
@@ -3462,6 +3485,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_message.fields 
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -3475,8 +3499,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_message.fields 
     -- Runtime Size Of: Disable Order Entry Response Appendage
     local size_of_disable_order_entry_response_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_disable_order_entry_response_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Disable Order Entry Response Appendage of "..size_of_disable_order_entry_response_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Disable Order Entry Response Appendage: Struct of 3 fields
     index, disable_order_entry_response_appendage = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_appendage.dissect(buffer, index, packet, parent, size_of_disable_order_entry_response_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -3557,6 +3592,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_appendage.dissect = fun
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_appendage.fields, bounded, offset, packet, parent, size_of_mass_cancel_response_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Mass Cancel Response Appendage does not decode within its "..size_of_mass_cancel_response_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Mass Cancel Response Appendage reads "..(failure - offset).." of its "..size_of_mass_cancel_response_appendage.." bytes")
     end
     parent:set_len(size_of_mass_cancel_response_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_appendage.display(buffer, packet, parent)
@@ -3568,6 +3605,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_appendage.dissect = fun
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_appendage.fields, bounded, offset, packet, parent, size_of_mass_cancel_response_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Mass Cancel Response Appendage does not decode within its "..size_of_mass_cancel_response_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Mass Cancel Response Appendage reads "..(failure - offset).." of its "..size_of_mass_cancel_response_appendage.." bytes")
     end
 
     return index
@@ -3615,6 +3654,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_message.fields = functi
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -3628,8 +3668,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_message.fields = functi
     -- Runtime Size Of: Mass Cancel Response Appendage
     local size_of_mass_cancel_response_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_mass_cancel_response_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Mass Cancel Response Appendage of "..size_of_mass_cancel_response_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Mass Cancel Response Appendage: Struct of 3 fields
     index, mass_cancel_response_appendage = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_appendage.dissect(buffer, index, packet, parent, size_of_mass_cancel_response_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -3708,6 +3759,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_appendage.dissect = f
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_appendage.fields, bounded, offset, packet, parent, size_of_account_query_response_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Account Query Response Appendage does not decode within its "..size_of_account_query_response_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Account Query Response Appendage reads "..(failure - offset).." of its "..size_of_account_query_response_appendage.." bytes")
     end
     parent:set_len(size_of_account_query_response_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_appendage.display(buffer, packet, parent)
@@ -3719,6 +3772,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_appendage.dissect = f
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_appendage.fields, bounded, offset, packet, parent, size_of_account_query_response_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Account Query Response Appendage does not decode within its "..size_of_account_query_response_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Account Query Response Appendage reads "..(failure - offset).." of its "..size_of_account_query_response_appendage.." bytes")
     end
 
     return index
@@ -3766,6 +3821,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_message.fields = func
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -3779,8 +3835,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_message.fields = func
     -- Runtime Size Of: Account Query Response Appendage
     local size_of_account_query_response_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_account_query_response_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Account Query Response Appendage of "..size_of_account_query_response_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Account Query Response Appendage: Struct of 3 fields
     index, account_query_response_appendage = nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_appendage.dissect(buffer, index, packet, parent, size_of_account_query_response_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -3862,6 +3929,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_restated_appendage.fields, bounded, offset, packet, parent, size_of_order_restated_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Restated Appendage does not decode within its "..size_of_order_restated_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Restated Appendage reads "..(failure - offset).." of its "..size_of_order_restated_appendage.." bytes")
     end
     parent:set_len(size_of_order_restated_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.order_restated_appendage.display(buffer, packet, parent)
@@ -3873,6 +3942,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_restated_appendage.fields, bounded, offset, packet, parent, size_of_order_restated_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Restated Appendage does not decode within its "..size_of_order_restated_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Restated Appendage reads "..(failure - offset).." of its "..size_of_order_restated_appendage.." bytes")
     end
 
     return index
@@ -3917,6 +3988,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_message.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -3930,8 +4002,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_message.fields = function(buf
     -- Runtime Size Of: Order Restated Appendage
     local size_of_order_restated_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_order_restated_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Order Restated Appendage of "..size_of_order_restated_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Order Restated Appendage: Struct of 3 fields
     index, order_restated_appendage = nasdaq_nsmequities_orders_ouch_v5_0.order_restated_appendage.dissect(buffer, index, packet, parent, size_of_order_restated_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -4012,6 +4095,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_modified_appendage.fields, bounded, offset, packet, parent, size_of_order_modified_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Modified Appendage does not decode within its "..size_of_order_modified_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Modified Appendage reads "..(failure - offset).." of its "..size_of_order_modified_appendage.." bytes")
     end
     parent:set_len(size_of_order_modified_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.order_modified_appendage.display(buffer, packet, parent)
@@ -4023,6 +4108,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_modified_appendage.fields, bounded, offset, packet, parent, size_of_order_modified_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Modified Appendage does not decode within its "..size_of_order_modified_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Modified Appendage reads "..(failure - offset).." of its "..size_of_order_modified_appendage.." bytes")
     end
 
     return index
@@ -4076,6 +4163,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_message.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -4089,8 +4177,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_message.fields = function(buf
     -- Runtime Size Of: Order Modified Appendage
     local size_of_order_modified_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_order_modified_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Order Modified Appendage of "..size_of_order_modified_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Order Modified Appendage: Struct of 3 fields
     index, order_modified_appendage = nasdaq_nsmequities_orders_ouch_v5_0.order_modified_appendage.dissect(buffer, index, packet, parent, size_of_order_modified_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -4169,6 +4268,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_appendage.dissect = fu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_appendage.fields, bounded, offset, packet, parent, size_of_order_priority_update_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Priority Update Appendage does not decode within its "..size_of_order_priority_update_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Priority Update Appendage reads "..(failure - offset).." of its "..size_of_order_priority_update_appendage.." bytes")
     end
     parent:set_len(size_of_order_priority_update_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_appendage.display(buffer, packet, parent)
@@ -4180,6 +4281,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_appendage.dissect = fu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_appendage.fields, bounded, offset, packet, parent, size_of_order_priority_update_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Priority Update Appendage does not decode within its "..size_of_order_priority_update_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Priority Update Appendage reads "..(failure - offset).." of its "..size_of_order_priority_update_appendage.." bytes")
     end
 
     return index
@@ -4236,6 +4339,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_message.fields = funct
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -4249,8 +4353,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_message.fields = funct
     -- Runtime Size Of: Order Priority Update Appendage
     local size_of_order_priority_update_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_order_priority_update_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Order Priority Update Appendage of "..size_of_order_priority_update_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Order Priority Update Appendage: Struct of 3 fields
     index, order_priority_update_appendage = nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_appendage.dissect(buffer, index, packet, parent, size_of_order_priority_update_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -4329,6 +4444,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_appendage.dissect = function(b
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_appendage.fields, bounded, offset, packet, parent, size_of_cancel_reject_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Cancel Reject Appendage does not decode within its "..size_of_cancel_reject_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Cancel Reject Appendage reads "..(failure - offset).." of its "..size_of_cancel_reject_appendage.." bytes")
     end
     parent:set_len(size_of_cancel_reject_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_appendage.display(buffer, packet, parent)
@@ -4340,6 +4457,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_appendage.dissect = function(b
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_appendage.fields, bounded, offset, packet, parent, size_of_cancel_reject_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Cancel Reject Appendage does not decode within its "..size_of_cancel_reject_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Cancel Reject Appendage reads "..(failure - offset).." of its "..size_of_cancel_reject_appendage.." bytes")
     end
 
     return index
@@ -4387,6 +4506,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_message.fields = function(buff
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -4400,8 +4520,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_message.fields = function(buff
     -- Runtime Size Of: Cancel Reject Appendage
     local size_of_cancel_reject_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_cancel_reject_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Cancel Reject Appendage of "..size_of_cancel_reject_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Cancel Reject Appendage: Struct of 3 fields
     index, cancel_reject_appendage = nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_appendage.dissect(buffer, index, packet, parent, size_of_cancel_reject_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -4480,6 +4611,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_appendage.fields, bounded, offset, packet, parent, size_of_cancel_pending_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Cancel Pending Appendage does not decode within its "..size_of_cancel_pending_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Cancel Pending Appendage reads "..(failure - offset).." of its "..size_of_cancel_pending_appendage.." bytes")
     end
     parent:set_len(size_of_cancel_pending_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_appendage.display(buffer, packet, parent)
@@ -4491,6 +4624,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_appendage.fields, bounded, offset, packet, parent, size_of_cancel_pending_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Cancel Pending Appendage does not decode within its "..size_of_cancel_pending_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Cancel Pending Appendage reads "..(failure - offset).." of its "..size_of_cancel_pending_appendage.." bytes")
     end
 
     return index
@@ -4538,6 +4673,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_message.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -4551,8 +4687,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_message.fields = function(buf
     -- Runtime Size Of: Cancel Pending Appendage
     local size_of_cancel_pending_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_cancel_pending_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Cancel Pending Appendage of "..size_of_cancel_pending_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Cancel Pending Appendage: Struct of 3 fields
     index, cancel_pending_appendage = nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_appendage.dissect(buffer, index, packet, parent, size_of_cancel_pending_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -4631,6 +4778,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_appendage.fields, bounded, offset, packet, parent, size_of_rejected_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Rejected Order Appendage does not decode within its "..size_of_rejected_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Rejected Order Appendage reads "..(failure - offset).." of its "..size_of_rejected_order_appendage.." bytes")
     end
     parent:set_len(size_of_rejected_order_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_appendage.display(buffer, packet, parent)
@@ -4642,6 +4791,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_appendage.fields, bounded, offset, packet, parent, size_of_rejected_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Rejected Order Appendage does not decode within its "..size_of_rejected_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Rejected Order Appendage reads "..(failure - offset).." of its "..size_of_rejected_order_appendage.." bytes")
     end
 
     return index
@@ -4695,6 +4846,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_message.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -4708,8 +4860,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_message.fields = function(buf
     -- Runtime Size Of: Rejected Order Appendage
     local size_of_rejected_order_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_rejected_order_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Rejected Order Appendage of "..size_of_rejected_order_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Rejected Order Appendage: Struct of 3 fields
     index, rejected_order_appendage = nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_appendage.dissect(buffer, index, packet, parent, size_of_rejected_order_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -4788,6 +4951,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_appendage.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_appendage.fields, bounded, offset, packet, parent, size_of_broken_trade_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Broken Trade Appendage does not decode within its "..size_of_broken_trade_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Broken Trade Appendage reads "..(failure - offset).." of its "..size_of_broken_trade_appendage.." bytes")
     end
     parent:set_len(size_of_broken_trade_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_appendage.display(buffer, packet, parent)
@@ -4799,6 +4964,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_appendage.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_appendage.fields, bounded, offset, packet, parent, size_of_broken_trade_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Broken Trade Appendage does not decode within its "..size_of_broken_trade_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Broken Trade Appendage reads "..(failure - offset).." of its "..size_of_broken_trade_appendage.." bytes")
     end
 
     return index
@@ -4855,6 +5022,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_message.fields = function(buffe
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -4868,8 +5036,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_message.fields = function(buffe
     -- Runtime Size Of: Broken Trade Appendage
     local size_of_broken_trade_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_broken_trade_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Broken Trade Appendage of "..size_of_broken_trade_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Broken Trade Appendage: Struct of 3 fields
     index, broken_trade_appendage = nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_appendage.dissect(buffer, index, packet, parent, size_of_broken_trade_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -4948,6 +5127,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_executed_appendage.fields, bounded, offset, packet, parent, size_of_order_executed_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Executed Appendage does not decode within its "..size_of_order_executed_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Executed Appendage reads "..(failure - offset).." of its "..size_of_order_executed_appendage.." bytes")
     end
     parent:set_len(size_of_order_executed_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.order_executed_appendage.display(buffer, packet, parent)
@@ -4959,6 +5140,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_executed_appendage.fields, bounded, offset, packet, parent, size_of_order_executed_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Executed Appendage does not decode within its "..size_of_order_executed_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Executed Appendage reads "..(failure - offset).." of its "..size_of_order_executed_appendage.." bytes")
     end
 
     return index
@@ -5012,6 +5195,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_message.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -5025,8 +5209,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_message.fields = function(buf
     -- Runtime Size Of: Order Executed Appendage
     local size_of_order_executed_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_order_executed_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Order Executed Appendage of "..size_of_order_executed_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Order Executed Appendage: Struct of 3 fields
     index, order_executed_appendage = nasdaq_nsmequities_orders_ouch_v5_0.order_executed_appendage.dissect(buffer, index, packet, parent, size_of_order_executed_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -5105,6 +5300,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_appendage.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_appendage.fields, bounded, offset, packet, parent, size_of_aiq_canceled_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Aiq Canceled Appendage does not decode within its "..size_of_aiq_canceled_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Aiq Canceled Appendage reads "..(failure - offset).." of its "..size_of_aiq_canceled_appendage.." bytes")
     end
     parent:set_len(size_of_aiq_canceled_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_appendage.display(buffer, packet, parent)
@@ -5116,6 +5313,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_appendage.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_appendage.fields, bounded, offset, packet, parent, size_of_aiq_canceled_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Aiq Canceled Appendage does not decode within its "..size_of_aiq_canceled_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Aiq Canceled Appendage reads "..(failure - offset).." of its "..size_of_aiq_canceled_appendage.." bytes")
     end
 
     return index
@@ -5181,6 +5380,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_message.fields = function(buffe
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -5194,8 +5394,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_message.fields = function(buffe
     -- Runtime Size Of: Aiq Canceled Appendage
     local size_of_aiq_canceled_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_aiq_canceled_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Aiq Canceled Appendage of "..size_of_aiq_canceled_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Aiq Canceled Appendage: Struct of 3 fields
     index, aiq_canceled_appendage = nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_appendage.dissect(buffer, index, packet, parent, size_of_aiq_canceled_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -5274,6 +5485,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_appendage.dissect = functio
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_appendage.fields, bounded, offset, packet, parent, size_of_canceled_message_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Canceled Message Appendage does not decode within its "..size_of_canceled_message_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Canceled Message Appendage reads "..(failure - offset).." of its "..size_of_canceled_message_appendage.." bytes")
     end
     parent:set_len(size_of_canceled_message_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_appendage.display(buffer, packet, parent)
@@ -5285,6 +5498,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_appendage.dissect = functio
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_appendage.fields, bounded, offset, packet, parent, size_of_canceled_message_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Canceled Message Appendage does not decode within its "..size_of_canceled_message_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Canceled Message Appendage reads "..(failure - offset).." of its "..size_of_canceled_message_appendage.." bytes")
     end
 
     return index
@@ -5338,6 +5553,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message.fields = function(buffer, o
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -5351,8 +5567,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message.fields = function(buffer, o
     -- Runtime Size Of: Canceled Message Appendage
     local size_of_canceled_message_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_canceled_message_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Canceled Message Appendage of "..size_of_canceled_message_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Canceled Message Appendage: Struct of 3 fields
     index, canceled_message_appendage = nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_appendage.dissect(buffer, index, packet, parent, size_of_canceled_message_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -5442,6 +5669,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_appendage.dissect = functio
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_appendage.fields, bounded, offset, packet, parent, size_of_replaced_message_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Replaced Message Appendage does not decode within its "..size_of_replaced_message_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Replaced Message Appendage reads "..(failure - offset).." of its "..size_of_replaced_message_appendage.." bytes")
     end
     parent:set_len(size_of_replaced_message_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_appendage.display(buffer, packet, parent)
@@ -5453,6 +5682,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_appendage.dissect = functio
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_appendage.fields, bounded, offset, packet, parent, size_of_replaced_message_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Replaced Message Appendage does not decode within its "..size_of_replaced_message_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Replaced Message Appendage reads "..(failure - offset).." of its "..size_of_replaced_message_appendage.." bytes")
     end
 
     return index
@@ -5533,6 +5764,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message.fields = function(buffer, o
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -5546,8 +5778,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message.fields = function(buffer, o
     -- Runtime Size Of: Replaced Message Appendage
     local size_of_replaced_message_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_replaced_message_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Replaced Message Appendage of "..size_of_replaced_message_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Replaced Message Appendage: Struct of 3 fields
     index, replaced_message_appendage = nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_appendage.dissect(buffer, index, packet, parent, size_of_replaced_message_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -5646,6 +5889,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_appendage.fields, bounded, offset, packet, parent, size_of_order_accepted_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Accepted Appendage does not decode within its "..size_of_order_accepted_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Accepted Appendage reads "..(failure - offset).." of its "..size_of_order_accepted_appendage.." bytes")
     end
     parent:set_len(size_of_order_accepted_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_appendage.display(buffer, packet, parent)
@@ -5657,6 +5902,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_appendage.dissect = function(
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_appendage.fields, bounded, offset, packet, parent, size_of_order_accepted_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Order Accepted Appendage does not decode within its "..size_of_order_accepted_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Order Accepted Appendage reads "..(failure - offset).." of its "..size_of_order_accepted_appendage.." bytes")
     end
 
     return index
@@ -5734,6 +5981,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_message.fields = function(buf
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -5747,8 +5995,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_message.fields = function(buf
     -- Runtime Size Of: Order Accepted Appendage
     local size_of_order_accepted_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_order_accepted_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Order Accepted Appendage of "..size_of_order_accepted_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Order Accepted Appendage: Struct of 3 fields
     index, order_accepted_appendage = nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_appendage.dissect(buffer, index, packet, parent, size_of_order_accepted_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -6188,6 +6447,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_soup_bin_tcp_packet.dissect = functio
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.server_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -6199,6 +6460,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_soup_bin_tcp_packet.dissect = functio
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -6254,6 +6517,12 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_packet.dissect = function(buffer, pac
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_soup_bin_tcp_packet = server_soup_bin_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_soup_bin_tcp_packet < 3 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -6361,6 +6630,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_appendage.dissect
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_appendage.fields, bounded, offset, packet, parent, size_of_enable_order_entry_request_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Enable Order Entry Request Appendage does not decode within its "..size_of_enable_order_entry_request_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Enable Order Entry Request Appendage reads "..(failure - offset).." of its "..size_of_enable_order_entry_request_appendage.." bytes")
     end
     parent:set_len(size_of_enable_order_entry_request_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_appendage.display(buffer, packet, parent)
@@ -6372,6 +6643,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_appendage.dissect
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_appendage.fields, bounded, offset, packet, parent, size_of_enable_order_entry_request_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Enable Order Entry Request Appendage does not decode within its "..size_of_enable_order_entry_request_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Enable Order Entry Request Appendage reads "..(failure - offset).." of its "..size_of_enable_order_entry_request_appendage.." bytes")
     end
 
     return index
@@ -6413,6 +6686,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_message.fields = 
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -6426,8 +6700,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_message.fields = 
     -- Runtime Size Of: Enable Order Entry Request Appendage
     local size_of_enable_order_entry_request_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_enable_order_entry_request_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Enable Order Entry Request Appendage of "..size_of_enable_order_entry_request_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Enable Order Entry Request Appendage: Struct of 3 fields
     index, enable_order_entry_request_appendage = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_appendage.dissect(buffer, index, packet, parent, size_of_enable_order_entry_request_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -6506,6 +6791,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_appendage.dissec
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_appendage.fields, bounded, offset, packet, parent, size_of_disable_order_entry_request_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Disable Order Entry Request Appendage does not decode within its "..size_of_disable_order_entry_request_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Disable Order Entry Request Appendage reads "..(failure - offset).." of its "..size_of_disable_order_entry_request_appendage.." bytes")
     end
     parent:set_len(size_of_disable_order_entry_request_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_appendage.display(buffer, packet, parent)
@@ -6517,6 +6804,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_appendage.dissec
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_appendage.fields, bounded, offset, packet, parent, size_of_disable_order_entry_request_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Disable Order Entry Request Appendage does not decode within its "..size_of_disable_order_entry_request_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Disable Order Entry Request Appendage reads "..(failure - offset).." of its "..size_of_disable_order_entry_request_appendage.." bytes")
     end
 
     return index
@@ -6558,6 +6847,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_message.fields =
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -6571,8 +6861,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_message.fields =
     -- Runtime Size Of: Disable Order Entry Request Appendage
     local size_of_disable_order_entry_request_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_disable_order_entry_request_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Disable Order Entry Request Appendage of "..size_of_disable_order_entry_request_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Disable Order Entry Request Appendage: Struct of 3 fields
     index, disable_order_entry_request_appendage = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_appendage.dissect(buffer, index, packet, parent, size_of_disable_order_entry_request_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -6653,6 +6954,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_appendage.dissect = func
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_appendage.fields, bounded, offset, packet, parent, size_of_mass_cancel_request_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Mass Cancel Request Appendage does not decode within its "..size_of_mass_cancel_request_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Mass Cancel Request Appendage reads "..(failure - offset).." of its "..size_of_mass_cancel_request_appendage.." bytes")
     end
     parent:set_len(size_of_mass_cancel_request_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_appendage.display(buffer, packet, parent)
@@ -6664,6 +6967,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_appendage.dissect = func
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_appendage.fields, bounded, offset, packet, parent, size_of_mass_cancel_request_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Mass Cancel Request Appendage does not decode within its "..size_of_mass_cancel_request_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Mass Cancel Request Appendage reads "..(failure - offset).." of its "..size_of_mass_cancel_request_appendage.." bytes")
     end
 
     return index
@@ -6708,6 +7013,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_message.fields = functio
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -6721,8 +7027,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_message.fields = functio
     -- Runtime Size Of: Mass Cancel Request Appendage
     local size_of_mass_cancel_request_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_mass_cancel_request_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Mass Cancel Request Appendage of "..size_of_mass_cancel_request_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Mass Cancel Request Appendage: Struct of 3 fields
     index, mass_cancel_request_appendage = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_appendage.dissect(buffer, index, packet, parent, size_of_mass_cancel_request_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -6801,6 +7118,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_appendage.dissect = function(b
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.account_query_appendage.fields, bounded, offset, packet, parent, size_of_account_query_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Account Query Appendage does not decode within its "..size_of_account_query_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Account Query Appendage reads "..(failure - offset).." of its "..size_of_account_query_appendage.." bytes")
     end
     parent:set_len(size_of_account_query_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.account_query_appendage.display(buffer, packet, parent)
@@ -6812,6 +7131,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_appendage.dissect = function(b
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.account_query_appendage.fields, bounded, offset, packet, parent, size_of_account_query_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Account Query Appendage does not decode within its "..size_of_account_query_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Account Query Appendage reads "..(failure - offset).." of its "..size_of_account_query_appendage.." bytes")
     end
 
     return index
@@ -6853,6 +7174,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_message.fields = function(buff
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -6866,8 +7188,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_message.fields = function(buff
     -- Runtime Size Of: Account Query Appendage
     local size_of_account_query_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_account_query_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Account Query Appendage of "..size_of_account_query_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Account Query Appendage: Struct of 3 fields
     index, account_query_appendage = nasdaq_nsmequities_orders_ouch_v5_0.account_query_appendage.dissect(buffer, index, packet, parent, size_of_account_query_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -6948,6 +7281,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_appendage.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.modify_order_appendage.fields, bounded, offset, packet, parent, size_of_modify_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Modify Order Appendage does not decode within its "..size_of_modify_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Modify Order Appendage reads "..(failure - offset).." of its "..size_of_modify_order_appendage.." bytes")
     end
     parent:set_len(size_of_modify_order_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.modify_order_appendage.display(buffer, packet, parent)
@@ -6959,6 +7294,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_appendage.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.modify_order_appendage.fields, bounded, offset, packet, parent, size_of_modify_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Modify Order Appendage does not decode within its "..size_of_modify_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Modify Order Appendage reads "..(failure - offset).." of its "..size_of_modify_order_appendage.." bytes")
     end
 
     return index
@@ -7009,6 +7346,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_message.fields = function(buffe
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -7022,8 +7360,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_message.fields = function(buffe
     -- Runtime Size Of: Modify Order Appendage
     local size_of_modify_order_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_modify_order_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Modify Order Appendage of "..size_of_modify_order_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Modify Order Appendage: Struct of 3 fields
     index, modify_order_appendage = nasdaq_nsmequities_orders_ouch_v5_0.modify_order_appendage.dissect(buffer, index, packet, parent, size_of_modify_order_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -7102,6 +7451,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_appendage.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_appendage.fields, bounded, offset, packet, parent, size_of_cancel_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Cancel Order Appendage does not decode within its "..size_of_cancel_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Cancel Order Appendage reads "..(failure - offset).." of its "..size_of_cancel_order_appendage.." bytes")
     end
     parent:set_len(size_of_cancel_order_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_appendage.display(buffer, packet, parent)
@@ -7113,6 +7464,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_appendage.dissect = function(bu
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_appendage.fields, bounded, offset, packet, parent, size_of_cancel_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Cancel Order Appendage does not decode within its "..size_of_cancel_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Cancel Order Appendage reads "..(failure - offset).." of its "..size_of_cancel_order_appendage.." bytes")
     end
 
     return index
@@ -7160,6 +7513,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_message.fields = function(buffe
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -7173,8 +7527,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_message.fields = function(buffe
     -- Runtime Size Of: Cancel Order Appendage
     local size_of_cancel_order_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_cancel_order_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Cancel Order Appendage of "..size_of_cancel_order_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Cancel Order Appendage: Struct of 3 fields
     index, cancel_order_appendage = nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_appendage.dissect(buffer, index, packet, parent, size_of_cancel_order_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -7270,6 +7635,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_appendage.dissect = function(b
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.replace_order_appendage.fields, bounded, offset, packet, parent, size_of_replace_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Replace Order Appendage does not decode within its "..size_of_replace_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Replace Order Appendage reads "..(failure - offset).." of its "..size_of_replace_order_appendage.." bytes")
     end
     parent:set_len(size_of_replace_order_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.replace_order_appendage.display(buffer, packet, parent)
@@ -7281,6 +7648,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_appendage.dissect = function(b
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.replace_order_appendage.fields, bounded, offset, packet, parent, size_of_replace_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Replace Order Appendage does not decode within its "..size_of_replace_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Replace Order Appendage reads "..(failure - offset).." of its "..size_of_replace_order_appendage.." bytes")
     end
 
     return index
@@ -7340,6 +7709,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_message.fields = function(buff
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -7353,8 +7723,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_message.fields = function(buff
     -- Runtime Size Of: Replace Order Appendage
     local size_of_replace_order_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_replace_order_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Replace Order Appendage of "..size_of_replace_order_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Replace Order Appendage: Struct of 3 fields
     index, replace_order_appendage = nasdaq_nsmequities_orders_ouch_v5_0.replace_order_appendage.dissect(buffer, index, packet, parent, size_of_replace_order_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -7452,6 +7833,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_appendage.dissect = function(buf
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.enter_order_appendage.fields, bounded, offset, packet, parent, size_of_enter_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Enter Order Appendage does not decode within its "..size_of_enter_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Enter Order Appendage reads "..(failure - offset).." of its "..size_of_enter_order_appendage.." bytes")
     end
     parent:set_len(size_of_enter_order_appendage)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.enter_order_appendage.display(buffer, packet, parent)
@@ -7463,6 +7846,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_appendage.dissect = function(buf
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.enter_order_appendage.fields, bounded, offset, packet, parent, size_of_enter_order_appendage)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Enter Order Appendage does not decode within its "..size_of_enter_order_appendage.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Enter Order Appendage reads "..(failure - offset).." of its "..size_of_enter_order_appendage.." bytes")
     end
 
     return index
@@ -7531,6 +7916,7 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_message.fields = function(buffer
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 1 > end_of_payload then
@@ -7544,8 +7930,19 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_message.fields = function(buffer
     -- Runtime Size Of: Enter Order Appendage
     local size_of_enter_order_appendage = optional_field_length + 1
 
+    -- Stop where the size cannot hold what it is read from
+    if size_of_enter_order_appendage < 1 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.optional_field_length_too_small, "Enter Order Appendage of "..size_of_enter_order_appendage.." bytes ends inside its Optional Field Length")
+      break
+    end
+
     -- Enter Order Appendage: Struct of 3 fields
     index, enter_order_appendage = nasdaq_nsmequities_orders_ouch_v5_0.enter_order_appendage.dissect(buffer, index, packet, parent, size_of_enter_order_appendage)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -7802,6 +8199,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.client_soup_bin_tcp_packet.dissect = functio
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_nsmequities_orders_ouch_v5_0.client_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -7813,6 +8212,8 @@ nasdaq_nsmequities_orders_ouch_v5_0.client_soup_bin_tcp_packet.dissect = functio
     local decoded, failure = pcall(nasdaq_nsmequities_orders_ouch_v5_0.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
       undecoded(failure, parent, nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -7860,6 +8261,12 @@ nasdaq_nsmequities_orders_ouch_v5_0.client_packet.dissect = function(buffer, pac
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_soup_bin_tcp_packet = client_soup_bin_tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_soup_bin_tcp_packet < 3 then
+      parent:add_proto_expert_info(nasdaq_nsmequities_orders_ouch_v5_0.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -7978,14 +8385,16 @@ function omi_nasdaq_nsmequities_orders_ouch_v5_0.dissector(buffer, packet, paren
   -- Set protocol name
   packet.cols.protocol = omi_nasdaq_nsmequities_orders_ouch_v5_0.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0, buffer(), omi_nasdaq_nsmequities_orders_ouch_v5_0.description, "("..buffer:len().." Bytes)")
   local role = nasdaq_nsmequities_orders_ouch_v5_0.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0, buffer(), omi_nasdaq_nsmequities_orders_ouch_v5_0.description, "("..buffer:len().." Bytes)")
     return nasdaq_nsmequities_orders_ouch_v5_0.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0, buffer(), omi_nasdaq_nsmequities_orders_ouch_v5_0.description, "("..buffer:len().." Bytes)")
   return nasdaq_nsmequities_orders_ouch_v5_0.server_packet.dissect(buffer, packet, protocol)
 end
 

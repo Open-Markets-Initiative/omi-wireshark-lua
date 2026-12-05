@@ -269,7 +269,9 @@ omi_b3_b3derivatives_binaryumdf_sbe_v1_9.fields.underlyings_group_index = ProtoF
 -- B3 B3Derivatives BinaryUmdf Sbe 1.9 Expert Info
 b3_b3derivatives_binaryumdf_sbe_v1_9.experts = {}
 b3_b3derivatives_binaryumdf_sbe_v1_9.experts.undecoded = ProtoExpert.new("b3.b3derivatives.binaryumdf.sbe.v1.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_b3_b3derivatives_binaryumdf_sbe_v1_9.experts = { b3_b3derivatives_binaryumdf_sbe_v1_9.experts.undecoded }
+b3_b3derivatives_binaryumdf_sbe_v1_9.experts.trailing_bytes = ProtoExpert.new("b3.b3derivatives.binaryumdf.sbe.v1.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+b3_b3derivatives_binaryumdf_sbe_v1_9.experts.message_length_too_small = ProtoExpert.new("b3.b3derivatives.binaryumdf.sbe.v1.9.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_b3_b3derivatives_binaryumdf_sbe_v1_9.experts = { b3_b3derivatives_binaryumdf_sbe_v1_9.experts.undecoded, b3_b3derivatives_binaryumdf_sbe_v1_9.experts.trailing_bytes, b3_b3derivatives_binaryumdf_sbe_v1_9.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- B3 B3Derivatives BinaryUmdf Sbe 1.9 Formatting
@@ -9020,6 +9022,8 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(b3_b3derivatives_binaryumdf_sbe_v1_9.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, b3_b3derivatives_binaryumdf_sbe_v1_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(b3_b3derivatives_binaryumdf_sbe_v1_9.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_9.message.display(buffer, packet, parent)
@@ -9031,6 +9035,8 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(b3_b3derivatives_binaryumdf_sbe_v1_9.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, b3_b3derivatives_binaryumdf_sbe_v1_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(b3_b3derivatives_binaryumdf_sbe_v1_9.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -9119,6 +9125,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.packet.dissect = function(buffer, packet, p
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -9129,8 +9136,19 @@ b3_b3derivatives_binaryumdf_sbe_v1_9.packet.dissect = function(buffer, packet, p
     -- Dependency element: Message Length
     local message_length = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_length < 4 then
+      parent:add_proto_expert_info(b3_b3derivatives_binaryumdf_sbe_v1_9.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Framing Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = b3_b3derivatives_binaryumdf_sbe_v1_9.message.dissect(buffer, index, packet, parent, message_length)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

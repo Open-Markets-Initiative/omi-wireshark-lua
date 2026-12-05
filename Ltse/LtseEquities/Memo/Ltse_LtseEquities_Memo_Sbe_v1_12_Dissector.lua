@@ -146,6 +146,11 @@ omi_ltse_ltseequities_memo_sbe_v1_12.fields.order_cancel_replace_request_message
 omi_ltse_ltseequities_memo_sbe_v1_12.fields.order_cancel_request_message = ProtoField.new("Order Cancel Request Message", "ltse.ltseequities.memo.sbe.v1.12.ordercancelrequestmessage", ftypes.STRING, nil, nil, nil, "OrderCancelRequestMessage")
 omi_ltse_ltseequities_memo_sbe_v1_12.fields.pending_mass_cancel_message = ProtoField.new("Pending Mass Cancel Message", "ltse.ltseequities.memo.sbe.v1.12.pendingmasscancelmessage", ftypes.STRING, nil, nil, nil, "PendingMassCancelMessage")
 
+-- Ltse LtseEquities Memo Sbe 1.12 Expert Info
+ltse_ltseequities_memo_sbe_v1_12.experts = {}
+ltse_ltseequities_memo_sbe_v1_12.experts.message_length_too_small = ProtoExpert.new("ltse.ltseequities.memo.sbe.v1.12.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ltse_ltseequities_memo_sbe_v1_12.experts = { ltse_ltseequities_memo_sbe_v1_12.experts.message_length_too_small }
+
 -----------------------------------------------------------------------
 -- Ltse LtseEquities Memo Sbe 1.12 Formatting
 -----------------------------------------------------------------------
@@ -5972,9 +5977,43 @@ function omi_ltse_ltseequities_memo_sbe_v1_12.dissector(buffer, packet, parent)
   packet.cols.protocol = omi_ltse_ltseequities_memo_sbe_v1_12.name
 
   local role = ltse_ltseequities_memo_sbe_v1_12.role(packet, buffer)
-  local dissect = ltse_ltseequities_memo_sbe_v1_12.server_packet.dissect
+
   if role == "initiator" then
-    dissect = ltse_ltseequities_memo_sbe_v1_12.client_packet.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < ltse_ltseequities_memo_sbe_v1_12.common_header.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index + 1, 2):uint() + 3
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 3 then
+        parent:add_proto_expert_info(ltse_ltseequities_memo_sbe_v1_12.experts.message_length_too_small, "Client Packet of "..size.." bytes ends inside its Common Header")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_ltse_ltseequities_memo_sbe_v1_12, buffer(index, size), omi_ltse_ltseequities_memo_sbe_v1_12.description, "("..size.." Bytes)")
+      ltse_ltseequities_memo_sbe_v1_12.client_packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -5992,6 +6031,12 @@ function omi_ltse_ltseequities_memo_sbe_v1_12.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 1, 2):uint() + 3
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 3 then
+      parent:add_proto_expert_info(ltse_ltseequities_memo_sbe_v1_12.experts.message_length_too_small, "Server Packet of "..size.." bytes ends inside its Common Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -6000,7 +6045,7 @@ function omi_ltse_ltseequities_memo_sbe_v1_12.dissector(buffer, packet, parent)
     end
 
     local protocol = parent:add(omi_ltse_ltseequities_memo_sbe_v1_12, buffer(index, size), omi_ltse_ltseequities_memo_sbe_v1_12.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    ltse_ltseequities_memo_sbe_v1_12.server_packet.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

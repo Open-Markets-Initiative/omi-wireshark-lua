@@ -219,7 +219,9 @@ omi_box_boxoptions_binarymulticast_boxbinary_v1_0.fields.message_time = ProtoFie
 -- Box BoxOptions BinaryMulticast BoxBinary 1.0 Expert Info
 box_boxoptions_binarymulticast_boxbinary_v1_0.experts = {}
 box_boxoptions_binarymulticast_boxbinary_v1_0.experts.undecoded = ProtoExpert.new("box.boxoptions.binarymulticast.boxbinary.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_box_boxoptions_binarymulticast_boxbinary_v1_0.experts = { box_boxoptions_binarymulticast_boxbinary_v1_0.experts.undecoded }
+box_boxoptions_binarymulticast_boxbinary_v1_0.experts.trailing_bytes = ProtoExpert.new("box.boxoptions.binarymulticast.boxbinary.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+box_boxoptions_binarymulticast_boxbinary_v1_0.experts.message_length_too_small = ProtoExpert.new("box.boxoptions.binarymulticast.boxbinary.v1.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_binarymulticast_boxbinary_v1_0.experts = { box_boxoptions_binarymulticast_boxbinary_v1_0.experts.undecoded, box_boxoptions_binarymulticast_boxbinary_v1_0.experts.trailing_bytes, box_boxoptions_binarymulticast_boxbinary_v1_0.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Box BoxOptions BinaryMulticast BoxBinary 1.0 Formatting
@@ -6141,6 +6143,8 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.message.dissect = function(buffer,
     local decoded, failure = pcall(box_boxoptions_binarymulticast_boxbinary_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, box_boxoptions_binarymulticast_boxbinary_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(box_boxoptions_binarymulticast_boxbinary_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = box_boxoptions_binarymulticast_boxbinary_v1_0.message.display(buffer, packet, parent)
@@ -6152,6 +6156,8 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.message.dissect = function(buffer,
     local decoded, failure = pcall(box_boxoptions_binarymulticast_boxbinary_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, box_boxoptions_binarymulticast_boxbinary_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(box_boxoptions_binarymulticast_boxbinary_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -6404,6 +6410,7 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.packet.dissect = function(buffer, 
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -6414,8 +6421,19 @@ box_boxoptions_binarymulticast_boxbinary_v1_0.packet.dissect = function(buffer, 
     -- Dependency element: Message Length
     local message_length = buffer(index, 2):le_uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_length < 8 then
+      parent:add_proto_expert_info(box_boxoptions_binarymulticast_boxbinary_v1_0.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = box_boxoptions_binarymulticast_boxbinary_v1_0.message.dissect(buffer, index, packet, parent, message_length)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

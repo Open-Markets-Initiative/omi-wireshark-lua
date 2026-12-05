@@ -62,7 +62,9 @@ omi_ltse_commonheader_tcp_v1_2.fields.unsequenced_message = ProtoField.new("Unse
 -- Ltse CommonHeader Tcp 1.2 Expert Info
 ltse_commonheader_tcp_v1_2.experts = {}
 ltse_commonheader_tcp_v1_2.experts.undecoded = ProtoExpert.new("ltse.commonheader.tcp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ltse_commonheader_tcp_v1_2.experts = { ltse_commonheader_tcp_v1_2.experts.undecoded }
+ltse_commonheader_tcp_v1_2.experts.trailing_bytes = ProtoExpert.new("ltse.commonheader.tcp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+ltse_commonheader_tcp_v1_2.experts.message_length_too_small = ProtoExpert.new("ltse.commonheader.tcp.v1.2.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ltse_commonheader_tcp_v1_2.experts = { ltse_commonheader_tcp_v1_2.experts.undecoded, ltse_commonheader_tcp_v1_2.experts.trailing_bytes, ltse_commonheader_tcp_v1_2.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -708,6 +710,8 @@ ltse_commonheader_tcp_v1_2.sbe_message.dissect = function(buffer, offset, packet
     local decoded, failure = pcall(ltse_commonheader_tcp_v1_2.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, ltse_commonheader_tcp_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ltse_commonheader_tcp_v1_2.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = ltse_commonheader_tcp_v1_2.sbe_message.display(buffer, packet, parent)
@@ -719,6 +723,8 @@ ltse_commonheader_tcp_v1_2.sbe_message.dissect = function(buffer, offset, packet
     local decoded, failure = pcall(ltse_commonheader_tcp_v1_2.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
       undecoded(failure, parent, ltse_commonheader_tcp_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(ltse_commonheader_tcp_v1_2.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -1504,6 +1510,12 @@ function omi_ltse_commonheader_tcp_v1_2.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 1, 2):uint() + 3
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 3 then
+      parent:add_proto_expert_info(ltse_commonheader_tcp_v1_2.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Common Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

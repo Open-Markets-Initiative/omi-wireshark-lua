@@ -69,7 +69,9 @@ omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_state_message = ProtoFiel
 cixats_cixaspen_snapshot_tcpout_v1_1.experts = {}
 cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts = { cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded }
+cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts = { cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small }
 
 -----------------------------------------------------------------------
 -- CixAts CixAspen Snapshot TcpOut 1.1 Formatting
@@ -1760,6 +1762,8 @@ cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.dissect = function(buffer, offse
     local decoded, failure = pcall(cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.fields, bounded, offset, packet, parent, size_of_tcp_packet)
     if not decoded then
       undecoded(failure, parent, cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, "Tcp Packet does not decode within its "..size_of_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, "Tcp Packet reads "..(failure - offset).." of its "..size_of_tcp_packet.." bytes")
     end
     parent:set_len(size_of_tcp_packet)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.display(buffer, packet, parent)
@@ -1771,6 +1775,8 @@ cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.dissect = function(buffer, offse
     local decoded, failure = pcall(cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.fields, bounded, offset, packet, parent, size_of_tcp_packet)
     if not decoded then
       undecoded(failure, parent, cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, "Tcp Packet does not decode within its "..size_of_tcp_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, "Tcp Packet reads "..(failure - offset).." of its "..size_of_tcp_packet.." bytes")
     end
 
     return index
@@ -1818,6 +1824,12 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet.dissect = function(buffer, packet, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_tcp_packet = tcp_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_tcp_packet < 3 then
+      parent:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small, "Tcp Packet of "..size_of_tcp_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

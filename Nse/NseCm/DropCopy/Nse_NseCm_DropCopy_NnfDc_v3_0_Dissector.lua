@@ -139,7 +139,10 @@ omi_nse_nsecm_dropcopy_nnfdc_v3_0.fields.heartbeat_message = ProtoField.new("Hea
 -- Nse NseCm DropCopy NnfDc 3.0 Expert Info
 nse_nsecm_dropcopy_nnfdc_v3_0.experts = {}
 nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded = ProtoExpert.new("nse.nsecm.dropcopy.nnfdc.v3.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecm_dropcopy_nnfdc_v3_0.experts = { nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded }
+nse_nsecm_dropcopy_nnfdc_v3_0.experts.trailing_bytes = ProtoExpert.new("nse.nsecm.dropcopy.nnfdc.v3.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsecm_dropcopy_nnfdc_v3_0.experts.packet_length_too_small = ProtoExpert.new("nse.nsecm.dropcopy.nnfdc.v3.0.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nse_nsecm_dropcopy_nnfdc_v3_0.experts.message_length_too_small = ProtoExpert.new("nse.nsecm.dropcopy.nnfdc.v3.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecm_dropcopy_nnfdc_v3_0.experts = { nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded, nse_nsecm_dropcopy_nnfdc_v3_0.experts.trailing_bytes, nse_nsecm_dropcopy_nnfdc_v3_0.experts.packet_length_too_small, nse_nsecm_dropcopy_nnfdc_v3_0.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Nse NseCm DropCopy NnfDc 3.0 Formatting
@@ -4415,6 +4418,8 @@ nse_nsecm_dropcopy_nnfdc_v3_0.server_message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(nse_nsecm_dropcopy_nnfdc_v3_0.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = nse_nsecm_dropcopy_nnfdc_v3_0.server_message.display(buffer, packet, parent)
@@ -4426,6 +4431,8 @@ nse_nsecm_dropcopy_nnfdc_v3_0.server_message.dissect = function(buffer, offset, 
     local decoded, failure = pcall(nse_nsecm_dropcopy_nnfdc_v3_0.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -4456,6 +4463,7 @@ nse_nsecm_dropcopy_nnfdc_v3_0.message_buffer.fields = function(buffer, offset, p
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 12 + 2 > end_of_payload then
@@ -4466,8 +4474,19 @@ nse_nsecm_dropcopy_nnfdc_v3_0.message_buffer.fields = function(buffer, offset, p
     -- Dependency element: Message Length
     local message_length = buffer(index + 12, 2):int()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_length < 14 then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.message_length_too_small, "Server Message of "..message_length.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Server Message
     index, server_message = nse_nsecm_dropcopy_nnfdc_v3_0.server_message.dissect(buffer, index, packet, parent, message_length)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index
@@ -4639,6 +4658,8 @@ nse_nsecm_dropcopy_nnfdc_v3_0.server_drop_copy_packet.dissect = function(buffer,
     local decoded, failure = pcall(nse_nsecm_dropcopy_nnfdc_v3_0.server_drop_copy_packet.fields, bounded, offset, packet, parent, size_of_server_drop_copy_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded, "Server Drop Copy Packet does not decode within its "..size_of_server_drop_copy_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.trailing_bytes, "Server Drop Copy Packet reads "..(failure - offset).." of its "..size_of_server_drop_copy_packet.." bytes")
     end
     parent:set_len(size_of_server_drop_copy_packet)
     local display = nse_nsecm_dropcopy_nnfdc_v3_0.server_drop_copy_packet.display(buffer, packet, parent)
@@ -4650,6 +4671,8 @@ nse_nsecm_dropcopy_nnfdc_v3_0.server_drop_copy_packet.dissect = function(buffer,
     local decoded, failure = pcall(nse_nsecm_dropcopy_nnfdc_v3_0.server_drop_copy_packet.fields, bounded, offset, packet, parent, size_of_server_drop_copy_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded, "Server Drop Copy Packet does not decode within its "..size_of_server_drop_copy_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.trailing_bytes, "Server Drop Copy Packet reads "..(failure - offset).." of its "..size_of_server_drop_copy_packet.." bytes")
     end
 
     return index
@@ -4697,6 +4720,12 @@ nse_nsecm_dropcopy_nnfdc_v3_0.server_packet.dissect = function(buffer, packet, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_drop_copy_packet = server_drop_copy_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_drop_copy_packet < 22 then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.packet_length_too_small, "Server Drop Copy Packet of "..size_of_server_drop_copy_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -5021,6 +5050,8 @@ nse_nsecm_dropcopy_nnfdc_v3_0.client_drop_copy_packet.dissect = function(buffer,
     local decoded, failure = pcall(nse_nsecm_dropcopy_nnfdc_v3_0.client_drop_copy_packet.fields, bounded, offset, packet, parent, size_of_client_drop_copy_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded, "Client Drop Copy Packet does not decode within its "..size_of_client_drop_copy_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.trailing_bytes, "Client Drop Copy Packet reads "..(failure - offset).." of its "..size_of_client_drop_copy_packet.." bytes")
     end
     parent:set_len(size_of_client_drop_copy_packet)
     local display = nse_nsecm_dropcopy_nnfdc_v3_0.client_drop_copy_packet.display(buffer, packet, parent)
@@ -5032,6 +5063,8 @@ nse_nsecm_dropcopy_nnfdc_v3_0.client_drop_copy_packet.dissect = function(buffer,
     local decoded, failure = pcall(nse_nsecm_dropcopy_nnfdc_v3_0.client_drop_copy_packet.fields, bounded, offset, packet, parent, size_of_client_drop_copy_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_dropcopy_nnfdc_v3_0.experts.undecoded, "Client Drop Copy Packet does not decode within its "..size_of_client_drop_copy_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.trailing_bytes, "Client Drop Copy Packet reads "..(failure - offset).." of its "..size_of_client_drop_copy_packet.." bytes")
     end
 
     return index
@@ -5079,6 +5112,12 @@ nse_nsecm_dropcopy_nnfdc_v3_0.client_packet.dissect = function(buffer, packet, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_drop_copy_packet = client_drop_copy_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_drop_copy_packet < 22 then
+      parent:add_proto_expert_info(nse_nsecm_dropcopy_nnfdc_v3_0.experts.packet_length_too_small, "Client Drop Copy Packet of "..size_of_client_drop_copy_packet.." bytes ends inside its Packet Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -5194,14 +5233,16 @@ function omi_nse_nsecm_dropcopy_nnfdc_v3_0.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_nse_nsecm_dropcopy_nnfdc_v3_0.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsecm_dropcopy_nnfdc_v3_0, buffer(), omi_nse_nsecm_dropcopy_nnfdc_v3_0.description, "("..buffer:len().." Bytes)")
   local role = nse_nsecm_dropcopy_nnfdc_v3_0.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_nse_nsecm_dropcopy_nnfdc_v3_0, buffer(), omi_nse_nsecm_dropcopy_nnfdc_v3_0.description, "("..buffer:len().." Bytes)")
     return nse_nsecm_dropcopy_nnfdc_v3_0.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nsecm_dropcopy_nnfdc_v3_0, buffer(), omi_nse_nsecm_dropcopy_nnfdc_v3_0.description, "("..buffer:len().." Bytes)")
   return nse_nsecm_dropcopy_nnfdc_v3_0.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -102,7 +102,9 @@ omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_security_grou
 -- Cme Globex SessionMgmt Sbe 0.2 Expert Info
 cme_globex_sessionmgmt_sbe_v0_2.experts = {}
 cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded = ProtoExpert.new("cme.globex.sessionmgmt.sbe.v0.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cme_globex_sessionmgmt_sbe_v0_2.experts = { cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded }
+cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes = ProtoExpert.new("cme.globex.sessionmgmt.sbe.v0.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+cme_globex_sessionmgmt_sbe_v0_2.experts.message_size_too_small = ProtoExpert.new("cme.globex.sessionmgmt.sbe.v0.2.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_sessionmgmt_sbe_v0_2.experts = { cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded, cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes, cme_globex_sessionmgmt_sbe_v0_2.experts.message_size_too_small }
 
 -----------------------------------------------------------------------
 -- Cme Globex SessionMgmt Sbe 0.2 Formatting
@@ -1809,6 +1811,8 @@ cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame.dissect = function(buffer, offs
     local decoded, failure = pcall(cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame.fields, bounded, offset, packet, parent, size_of_server_tcp_frame)
     if not decoded then
       undecoded(failure, parent, cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded, "Server Tcp Frame does not decode within its "..size_of_server_tcp_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes, "Server Tcp Frame reads "..(failure - offset).." of its "..size_of_server_tcp_frame.." bytes")
     end
     parent:set_len(size_of_server_tcp_frame)
     local display = cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame.display(buffer, packet, parent)
@@ -1820,6 +1824,8 @@ cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame.dissect = function(buffer, offs
     local decoded, failure = pcall(cme_globex_sessionmgmt_sbe_v0_2.server_tcp_frame.fields, bounded, offset, packet, parent, size_of_server_tcp_frame)
     if not decoded then
       undecoded(failure, parent, cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded, "Server Tcp Frame does not decode within its "..size_of_server_tcp_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes, "Server Tcp Frame reads "..(failure - offset).." of its "..size_of_server_tcp_frame.." bytes")
     end
 
     return index
@@ -1867,6 +1873,12 @@ cme_globex_sessionmgmt_sbe_v0_2.server_packet.dissect = function(buffer, packet,
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_tcp_frame = server_tcp_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_server_tcp_frame < 24 then
+      parent:add_proto_expert_info(cme_globex_sessionmgmt_sbe_v0_2.experts.message_size_too_small, "Server Tcp Frame of "..size_of_server_tcp_frame.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -2921,6 +2933,8 @@ cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame.dissect = function(buffer, offs
     local decoded, failure = pcall(cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame.fields, bounded, offset, packet, parent, size_of_client_tcp_frame)
     if not decoded then
       undecoded(failure, parent, cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded, "Client Tcp Frame does not decode within its "..size_of_client_tcp_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes, "Client Tcp Frame reads "..(failure - offset).." of its "..size_of_client_tcp_frame.." bytes")
     end
     parent:set_len(size_of_client_tcp_frame)
     local display = cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame.display(buffer, packet, parent)
@@ -2932,6 +2946,8 @@ cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame.dissect = function(buffer, offs
     local decoded, failure = pcall(cme_globex_sessionmgmt_sbe_v0_2.client_tcp_frame.fields, bounded, offset, packet, parent, size_of_client_tcp_frame)
     if not decoded then
       undecoded(failure, parent, cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded, "Client Tcp Frame does not decode within its "..size_of_client_tcp_frame.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes, "Client Tcp Frame reads "..(failure - offset).." of its "..size_of_client_tcp_frame.." bytes")
     end
 
     return index
@@ -2979,6 +2995,12 @@ cme_globex_sessionmgmt_sbe_v0_2.client_packet.dissect = function(buffer, packet,
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_tcp_frame = client_tcp_frame_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_client_tcp_frame < 24 then
+      parent:add_proto_expert_info(cme_globex_sessionmgmt_sbe_v0_2.experts.message_size_too_small, "Client Tcp Frame of "..size_of_client_tcp_frame.." bytes ends inside its Message Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -3094,14 +3116,16 @@ function omi_cme_globex_sessionmgmt_sbe_v0_2.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_cme_globex_sessionmgmt_sbe_v0_2.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2, buffer(), omi_cme_globex_sessionmgmt_sbe_v0_2.description, "("..buffer:len().." Bytes)")
   local role = cme_globex_sessionmgmt_sbe_v0_2.role(packet, buffer)
 
   if role == "initiator" then
+    -- Dissect protocol
+    local protocol = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2, buffer(), omi_cme_globex_sessionmgmt_sbe_v0_2.description, "("..buffer:len().." Bytes)")
     return cme_globex_sessionmgmt_sbe_v0_2.client_packet.dissect(buffer, packet, protocol)
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2, buffer(), omi_cme_globex_sessionmgmt_sbe_v0_2.description, "("..buffer:len().." Bytes)")
   return cme_globex_sessionmgmt_sbe_v0_2.server_packet.dissect(buffer, packet, protocol)
 end
 

@@ -115,7 +115,9 @@ omi_otcmarkets_overnight_retransmission_link_v1_0.fields.trading_session_message
 -- OtcMarkets Overnight Retransmission Link 1.0 Expert Info
 otcmarkets_overnight_retransmission_link_v1_0.experts = {}
 otcmarkets_overnight_retransmission_link_v1_0.experts.undecoded = ProtoExpert.new("otcmarkets.overnight.retransmission.link.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_otcmarkets_overnight_retransmission_link_v1_0.experts = { otcmarkets_overnight_retransmission_link_v1_0.experts.undecoded }
+otcmarkets_overnight_retransmission_link_v1_0.experts.trailing_bytes = ProtoExpert.new("otcmarkets.overnight.retransmission.link.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+otcmarkets_overnight_retransmission_link_v1_0.experts.message_size_too_small = ProtoExpert.new("otcmarkets.overnight.retransmission.link.v1.0.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_otcmarkets_overnight_retransmission_link_v1_0.experts = { otcmarkets_overnight_retransmission_link_v1_0.experts.undecoded, otcmarkets_overnight_retransmission_link_v1_0.experts.trailing_bytes, otcmarkets_overnight_retransmission_link_v1_0.experts.message_size_too_small }
 
 -----------------------------------------------------------------------
 -- OtcMarkets Overnight Retransmission Link 1.0 Formatting
@@ -3002,6 +3004,8 @@ otcmarkets_overnight_retransmission_link_v1_0.message.dissect = function(buffer,
     local decoded, failure = pcall(otcmarkets_overnight_retransmission_link_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, otcmarkets_overnight_retransmission_link_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(otcmarkets_overnight_retransmission_link_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = otcmarkets_overnight_retransmission_link_v1_0.message.display(buffer, packet, parent)
@@ -3013,6 +3017,8 @@ otcmarkets_overnight_retransmission_link_v1_0.message.dissect = function(buffer,
     local decoded, failure = pcall(otcmarkets_overnight_retransmission_link_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
       undecoded(failure, parent, otcmarkets_overnight_retransmission_link_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(otcmarkets_overnight_retransmission_link_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3038,6 +3044,7 @@ otcmarkets_overnight_retransmission_link_v1_0.packet.dissect = function(buffer, 
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
@@ -3048,8 +3055,19 @@ otcmarkets_overnight_retransmission_link_v1_0.packet.dissect = function(buffer, 
     -- Dependency element: Message Size
     local message_size = buffer(index, 2):uint()
 
+    -- Stop where the size cannot hold what it is read from
+    if message_size < 3 then
+      parent:add_proto_expert_info(otcmarkets_overnight_retransmission_link_v1_0.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      break
+    end
+
     -- Runtime Size Of: Message
     index, message = otcmarkets_overnight_retransmission_link_v1_0.message.dissect(buffer, index, packet, parent, message_size)
+
+    -- Stop where the entry read nothing, which would never reach the end
+    if index <= start_of_entry then
+      break
+    end
   end
 
   return index

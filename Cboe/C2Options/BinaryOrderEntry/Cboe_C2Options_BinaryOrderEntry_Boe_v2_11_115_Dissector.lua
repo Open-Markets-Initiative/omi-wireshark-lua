@@ -3583,6 +3583,11 @@ omi_cboe_c2options_binaryorderentry_boe_v2_11_115.fields.quote_update_acknowledg
 omi_cboe_c2options_binaryorderentry_boe_v2_11_115.fields.quote_update_short_quote_index = ProtoField.new("Quote Update Short Quote Index", "cboe.c2options.binaryorderentry.boe.v2.11.115.quoteupdateshortquoteindex", ftypes.UINT16)
 omi_cboe_c2options_binaryorderentry_boe_v2_11_115.fields.units_index = ProtoField.new("Units Index", "cboe.c2options.binaryorderentry.boe.v2.11.115.unitsindex", ftypes.UINT16)
 
+-- Cboe C2Options BinaryOrderEntry Boe 2.11.115 Expert Info
+cboe_c2options_binaryorderentry_boe_v2_11_115.experts = {}
+cboe_c2options_binaryorderentry_boe_v2_11_115.experts.message_length_too_small = ProtoExpert.new("cboe.c2options.binaryorderentry.boe.v2.11.115.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c2options_binaryorderentry_boe_v2_11_115.experts = { cboe_c2options_binaryorderentry_boe_v2_11_115.experts.message_length_too_small }
+
 -----------------------------------------------------------------------
 -- Cboe C2Options BinaryOrderEntry Boe 2.11.115 Formatting
 -----------------------------------------------------------------------
@@ -58918,6 +58923,12 @@ function omi_cboe_c2options_binaryorderentry_boe_v2_11_115.dissector(buffer, pac
     end
 
     local size = buffer(index + 2, 2):le_uint() + 2
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 10 then
+      parent:add_proto_expert_info(cboe_c2options_binaryorderentry_boe_v2_11_115.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index

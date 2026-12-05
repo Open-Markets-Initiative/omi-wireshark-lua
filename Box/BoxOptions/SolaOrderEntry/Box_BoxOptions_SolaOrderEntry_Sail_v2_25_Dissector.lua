@@ -260,7 +260,8 @@ omi_box_boxoptions_solaorderentry_sail_v2_25.fields.user_connection_occurrence_i
 -- Box BoxOptions SolaOrderEntry Sail 2.25 Expert Info
 box_boxoptions_solaorderentry_sail_v2_25.experts = {}
 box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number = ProtoExpert.new("box.boxoptions.solaorderentry.sail.v2.25.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_box_boxoptions_solaorderentry_sail_v2_25.experts = { box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number }
+box_boxoptions_solaorderentry_sail_v2_25.experts.message_length_too_small = ProtoExpert.new("box.boxoptions.solaorderentry.sail.v2.25.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_solaorderentry_sail_v2_25.experts = { box_boxoptions_solaorderentry_sail_v2_25.experts.not_a_number, box_boxoptions_solaorderentry_sail_v2_25.experts.message_length_too_small }
 
 -----------------------------------------------------------------------
 -- Box BoxOptions SolaOrderEntry Sail 2.25 Formatting
@@ -10392,9 +10393,43 @@ function omi_box_boxoptions_solaorderentry_sail_v2_25.dissector(buffer, packet, 
   packet.cols.protocol = omi_box_boxoptions_solaorderentry_sail_v2_25.name
 
   local role = box_boxoptions_solaorderentry_sail_v2_25.role(packet, buffer)
-  local dissect = box_boxoptions_solaorderentry_sail_v2_25.exchange_packet.dissect
+
   if role == "initiator" then
-    dissect = box_boxoptions_solaorderentry_sail_v2_25.firm_packet.dissect
+    local length = buffer:len()
+    local index = 0
+
+    -- Dissect each message the segment carries
+    while index < length do
+      local remaining = length - index
+
+      -- The message length lives in the header: wait for the header before reading it
+      if remaining < box_boxoptions_solaorderentry_sail_v2_25.firm_packet.size then
+        packet.desegment_offset = index
+        packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
+        return length
+      end
+
+      local size = buffer(index, 4):le_uint() + 5
+      -- Stop where the size cannot hold what it is read from: no message after it can be found
+      if size < 4 then
+        parent:add_proto_expert_info(box_boxoptions_solaorderentry_sail_v2_25.experts.message_length_too_small, "Firm Packet of "..size.." bytes ends inside its Message Length")
+        return length
+      end
+
+      -- A message split across segments: ask TCP for exactly the bytes still missing
+      if remaining < size then
+        packet.desegment_offset = index
+        packet.desegment_len = size - remaining
+        return length
+      end
+
+      local protocol = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25, buffer(index, size), omi_box_boxoptions_solaorderentry_sail_v2_25.description, "("..size.." Bytes)")
+      box_boxoptions_solaorderentry_sail_v2_25.firm_packet.dissect(buffer(index, size):tvb(), packet, protocol)
+      protocol:set_len(size)
+      index = index + size
+    end
+
+    return index
   end
 
   local length = buffer:len()
@@ -10405,13 +10440,19 @@ function omi_box_boxoptions_solaorderentry_sail_v2_25.dissector(buffer, packet, 
     local remaining = length - index
 
     -- The message length lives in the header: wait for the header before reading it
-    if remaining < box_boxoptions_solaorderentry_sail_v2_25.firm_packet.size then
+    if remaining < box_boxoptions_solaorderentry_sail_v2_25.exchange_packet.size then
       packet.desegment_offset = index
       packet.desegment_len = DESEGMENT_ONE_MORE_SEGMENT
       return length
     end
 
     local size = buffer(index, 4):le_uint() + 5
+    -- Stop where the size cannot hold what it is read from: no message after it can be found
+    if size < 4 then
+      parent:add_proto_expert_info(box_boxoptions_solaorderentry_sail_v2_25.experts.message_length_too_small, "Exchange Packet of "..size.." bytes ends inside its Message Length")
+      return length
+    end
+
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then
       packet.desegment_offset = index
@@ -10420,7 +10461,7 @@ function omi_box_boxoptions_solaorderentry_sail_v2_25.dissector(buffer, packet, 
     end
 
     local protocol = parent:add(omi_box_boxoptions_solaorderentry_sail_v2_25, buffer(index, size), omi_box_boxoptions_solaorderentry_sail_v2_25.description, "("..size.." Bytes)")
-    dissect(buffer(index, size):tvb(), packet, protocol)
+    box_boxoptions_solaorderentry_sail_v2_25.exchange_packet.dissect(buffer(index, size):tvb(), packet, protocol)
     protocol:set_len(size)
     index = index + size
   end

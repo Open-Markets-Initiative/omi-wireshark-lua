@@ -61,7 +61,11 @@ omi_nse_nsecm_recovery_tbt_v6_9.fields.trade_message = ProtoField.new("Trade Mes
 -- Nse NseCm Recovery Tbt 6.9 Expert Info
 nse_nsecm_recovery_tbt_v6_9.experts = {}
 nse_nsecm_recovery_tbt_v6_9.experts.undecoded = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecm_recovery_tbt_v6_9.experts = { nse_nsecm_recovery_tbt_v6_9.experts.undecoded }
+nse_nsecm_recovery_tbt_v6_9.experts.trailing_bytes = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsecm_recovery_tbt_v6_9.experts.message_length_too_small = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
+nse_nsecm_recovery_tbt_v6_9.experts.message_type_unknown = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+nse_nsecm_recovery_tbt_v6_9.experts.client_message_type_unknown = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecm_recovery_tbt_v6_9.experts = { nse_nsecm_recovery_tbt_v6_9.experts.undecoded, nse_nsecm_recovery_tbt_v6_9.experts.trailing_bytes, nse_nsecm_recovery_tbt_v6_9.experts.message_length_too_small, nse_nsecm_recovery_tbt_v6_9.experts.message_type_unknown, nse_nsecm_recovery_tbt_v6_9.experts.client_message_type_unknown }
 
 -----------------------------------------------------------------------
 -- Nse NseCm Recovery Tbt 6.9 Formatting
@@ -744,9 +748,16 @@ nse_nsecm_recovery_tbt_v6_9.client_message.fields = function(buffer, offset, pac
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Client Payload: Runtime Type with 1 branches
     index = nse_nsecm_recovery_tbt_v6_9.client_payload.dissect(buffer, index, packet, parent, client_message_type)
+
+    -- Stop where the entry's dispatch names nothing it dissects
+    if index <= start_of_entry then
+      parent:add_proto_expert_info(nse_nsecm_recovery_tbt_v6_9.experts.client_message_type_unknown, "Client Message Type "..tostring(client_message_type).." names nothing Client Payload dissects")
+      break
+    end
   end
 
   return index
@@ -1465,9 +1476,16 @@ nse_nsecm_recovery_tbt_v6_9.message.fields = function(buffer, offset, packet, pa
   local message_index = 0
   while index < end_of_payload do
     message_index = message_index + 1
+    local start_of_entry = index
 
     -- Payload: Runtime Type with 11 branches
     index = nse_nsecm_recovery_tbt_v6_9.payload.dissect(buffer, index, packet, parent, message_type)
+
+    -- Stop where the entry's dispatch names nothing it dissects
+    if index <= start_of_entry then
+      parent:add_proto_expert_info(nse_nsecm_recovery_tbt_v6_9.experts.message_type_unknown, "Message Type "..tostring(message_type).." names nothing Payload dissects")
+      break
+    end
   end
 
   return index
@@ -1573,6 +1591,8 @@ nse_nsecm_recovery_tbt_v6_9.stream_packet.dissect = function(buffer, offset, pac
     local decoded, failure = pcall(nse_nsecm_recovery_tbt_v6_9.stream_packet.fields, bounded, offset, packet, parent, size_of_stream_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_recovery_tbt_v6_9.experts.undecoded, "Stream Packet does not decode within its "..size_of_stream_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_recovery_tbt_v6_9.experts.trailing_bytes, "Stream Packet reads "..(failure - offset).." of its "..size_of_stream_packet.." bytes")
     end
     parent:set_len(size_of_stream_packet)
     local display = nse_nsecm_recovery_tbt_v6_9.stream_packet.display(buffer, packet, parent)
@@ -1584,6 +1604,8 @@ nse_nsecm_recovery_tbt_v6_9.stream_packet.dissect = function(buffer, offset, pac
     local decoded, failure = pcall(nse_nsecm_recovery_tbt_v6_9.stream_packet.fields, bounded, offset, packet, parent, size_of_stream_packet)
     if not decoded then
       undecoded(failure, parent, nse_nsecm_recovery_tbt_v6_9.experts.undecoded, "Stream Packet does not decode within its "..size_of_stream_packet.." bytes")
+    elseif failure < bounded:len() then
+      parent:add_proto_expert_info(nse_nsecm_recovery_tbt_v6_9.experts.trailing_bytes, "Stream Packet reads "..(failure - offset).." of its "..size_of_stream_packet.." bytes")
     end
 
     return index
@@ -1631,6 +1653,12 @@ nse_nsecm_recovery_tbt_v6_9.packet.dissect = function(buffer, packet, parent)
 
     -- Are minimum number of bytes are available?
     local available, size_of_stream_packet = stream_packet_bytes_remaining(buffer, index, end_of_payload)
+
+    -- Stop where the size cannot hold what it is read from: no frame after it can be found
+    if available > 0 and size_of_stream_packet < 8 then
+      parent:add_proto_expert_info(nse_nsecm_recovery_tbt_v6_9.experts.message_length_too_small, "Stream Packet of "..size_of_stream_packet.." bytes ends inside its Stream Header")
+      return end_of_payload
+    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -1746,14 +1774,30 @@ function omi_nse_nsecm_recovery_tbt_v6_9.dissector(buffer, packet, parent)
   -- Set protocol name
   packet.cols.protocol = omi_nse_nsecm_recovery_tbt_v6_9.name
 
-  -- Dissect protocol
-  local protocol = parent:add(omi_nse_nsecm_recovery_tbt_v6_9, buffer(), omi_nse_nsecm_recovery_tbt_v6_9.description, "("..buffer:len().." Bytes)")
   local role = nse_nsecm_recovery_tbt_v6_9.role(packet, buffer)
 
   if role == "initiator" then
-    return nse_nsecm_recovery_tbt_v6_9.client_packet.dissect(buffer, packet, protocol)
+    local length = buffer:len()
+    local offset = 0
+
+    -- Dissect each message the segment carries
+    while offset < length do
+      local protocol = parent:add(omi_nse_nsecm_recovery_tbt_v6_9, buffer(offset), omi_nse_nsecm_recovery_tbt_v6_9.description, "("..(length - offset).." Bytes)")
+      local consumed = nse_nsecm_recovery_tbt_v6_9.client_packet.dissect(buffer(offset):tvb(), packet, protocol)
+
+      if consumed == nil or consumed <= 0 then
+        return offset
+      end
+
+      protocol:set_len(consumed)
+      offset = offset + consumed
+    end
+
+    return offset
   end
 
+  -- Dissect protocol
+  local protocol = parent:add(omi_nse_nsecm_recovery_tbt_v6_9, buffer(), omi_nse_nsecm_recovery_tbt_v6_9.description, "("..buffer:len().." Bytes)")
   return nse_nsecm_recovery_tbt_v6_9.packet.dissect(buffer, packet, protocol)
 end
 
