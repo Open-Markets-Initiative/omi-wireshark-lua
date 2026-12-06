@@ -55,12 +55,13 @@ omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.symbol_index_mapping_r
 omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.client_message_index = ProtoField.new("Client Message Index", "nyse.nyseequities.depthfeedrequest.pillar.v1.1.clientmessageindex", ftypes.UINT16)
 omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.server_message_index = ProtoField.new("Server Message Index", "nyse.nyseequities.depthfeedrequest.pillar.v1.1.servermessageindex", ftypes.UINT16)
 
--- Nyse NyseEquities DepthFeedRequest Pillar 1.1 Expert Info
-nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts = {}
-nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded = ProtoExpert.new("nyse.nyseequities.depthfeedrequest.pillar.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes = ProtoExpert.new("nyse.nyseequities.depthfeedrequest.pillar.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.pkt_size_too_small = ProtoExpert.new("nyse.nyseequities.depthfeedrequest.pillar.v1.1.pktsizetoosmall", "Pkt Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts = { nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.pkt_size_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded = ProtoExpert.new("omi.nyse.nyseequities.depthfeedrequest.pillar.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.nyse.nyseequities.depthfeedrequest.pillar.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.pkt_size_too_small = ProtoExpert.new("omi.nyse.nyseequities.depthfeedrequest.pillar.v1.1.pktsizetoosmall", "Pkt Size too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse NyseEquities DepthFeedRequest Pillar 1.1 Formatting
@@ -792,9 +793,9 @@ nyse_nyseequities_depthfeedrequest_pillar_v1_1.server_message.dissect = function
     parent = parent:add(omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_nyseequities_depthfeedrequest_pillar_v1_1.server_message.fields, bounded, offset, packet, parent, size_of_server_message, server_message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+      undecoded(failure, parent, omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = nyse_nyseequities_depthfeedrequest_pillar_v1_1.server_message.display(buffer, packet, parent)
@@ -805,9 +806,9 @@ nyse_nyseequities_depthfeedrequest_pillar_v1_1.server_message.dissect = function
     -- Skip element, add fields directly
     local decoded, failure = pcall(nyse_nyseequities_depthfeedrequest_pillar_v1_1.server_message.fields, bounded, offset, packet, parent, size_of_server_message, server_message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+      undecoded(failure, parent, omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -1229,9 +1230,9 @@ nyse_nyseequities_depthfeedrequest_pillar_v1_1.client_message.dissect = function
     parent = parent:add(omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_nyseequities_depthfeedrequest_pillar_v1_1.client_message.fields, bounded, offset, packet, parent, size_of_client_message, client_message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+      undecoded(failure, parent, omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = nyse_nyseequities_depthfeedrequest_pillar_v1_1.client_message.display(buffer, packet, parent)
@@ -1242,9 +1243,9 @@ nyse_nyseequities_depthfeedrequest_pillar_v1_1.client_message.dissect = function
     -- Skip element, add fields directly
     local decoded, failure = pcall(nyse_nyseequities_depthfeedrequest_pillar_v1_1.client_message.fields, bounded, offset, packet, parent, size_of_client_message, client_message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+      undecoded(failure, parent, omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -1399,7 +1400,7 @@ function omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.dissector(buffer, pa
       local size = buffer(index, 2):le_uint()
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 16 then
-        parent:add_proto_expert_info(nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.pkt_size_too_small, "Client Packet of "..size.." bytes ends inside its Packet Header")
+        parent:add_proto_expert_info(omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.pkt_size_too_small, "Client Packet of "..size.." bytes ends inside its Packet Header")
         return length
       end
 
@@ -1436,7 +1437,7 @@ function omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.dissector(buffer, pa
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 16 then
-      parent:add_proto_expert_info(nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.pkt_size_too_small, "Server Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_nyse_nyseequities_depthfeedrequest_pillar_v1_1.experts.pkt_size_too_small, "Server Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

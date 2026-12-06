@@ -72,10 +72,11 @@ omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.heartbeat = ProtoField
 -- Nasdaq NasdaqCanada Chixmmd AsciiItch 1.1.3.5 Generated Fields
 omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_index = ProtoField.new("Message Index", "nasdaq.nasdaqcanada.chixmmd.asciiitch.v1.1.3.5.messageindex", ftypes.UINT16)
 
--- Nasdaq NasdaqCanada Chixmmd AsciiItch 1.1.3.5 Expert Info
-nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts = {}
-nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number = ProtoExpert.new("nasdaq.nasdaqcanada.chixmmd.asciiitch.v1.1.3.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts = { nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1.1.3.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NasdaqCanada Chixmmd AsciiItch 1.1.3.5 Formatting
@@ -270,7 +271,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.board_lot_size.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.board_lot_size, range, value, "Board Lot Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Board Lot Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Board Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -308,7 +309,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.broker.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.broker, range, value, "Broker: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Broker is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -374,7 +375,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.canceled_shares.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.canceled_shares, range, value, "Canceled Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Canceled Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Canceled Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -412,7 +413,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_broker.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_broker, range, value, "Contra Broker: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Contra Broker is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Contra Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -450,7 +451,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.contra_order_reference.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.contra_order_reference, range, value, "Contra Order Reference: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Contra Order Reference is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Contra Order Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -583,7 +584,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.executed_shares.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -702,7 +703,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_canceled_shares.dissect = fu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_canceled_shares, range, value, "Long Canceled Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Canceled Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Canceled Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -740,7 +741,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_executed_shares.dissect = fu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_executed_shares, range, value, "Long Executed Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Executed Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -784,7 +785,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_price.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_price, range, value, "Long Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000000
@@ -823,7 +824,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.long_shares.dissect = function(bu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.long_shares, range, value, "Long Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Long Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -921,7 +922,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.order_reference.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.order_reference, range, value, "Order Reference: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Order Reference is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Order Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -965,7 +966,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.price.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1101,7 +1102,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.shares.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.shares, range, value, "Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1200,7 +1201,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.timestamp.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1268,7 +1269,7 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_reference.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_reference, range, value, "Trade Reference: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Trade Reference is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number, "Trade Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

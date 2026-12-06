@@ -163,12 +163,13 @@ omi_finra_trace_atds_dfi_v2_1.fields.trading_halt_message = ProtoField.new("Trad
 -- Finra Trace Atds Dfi 2.1 Generated Fields
 omi_finra_trace_atds_dfi_v2_1.fields.message_index = ProtoField.new("Message Index", "finra.trace.atds.dfi.v2.1.messageindex", ftypes.UINT16)
 
--- Finra Trace Atds Dfi 2.1 Expert Info
-finra_trace_atds_dfi_v2_1.experts = {}
-finra_trace_atds_dfi_v2_1.experts.not_a_number = ProtoExpert.new("finra.trace.atds.dfi.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-finra_trace_atds_dfi_v2_1.experts.undecoded = ProtoExpert.new("finra.trace.atds.dfi.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-finra_trace_atds_dfi_v2_1.experts.trailing_bytes = ProtoExpert.new("finra.trace.atds.dfi.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_finra_trace_atds_dfi_v2_1.experts = { finra_trace_atds_dfi_v2_1.experts.not_a_number, finra_trace_atds_dfi_v2_1.experts.undecoded, finra_trace_atds_dfi_v2_1.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_finra_trace_atds_dfi_v2_1.experts.not_a_number = ProtoExpert.new("omi.finra.trace.atds.dfi.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_finra_trace_atds_dfi_v2_1.experts.undecoded = ProtoExpert.new("omi.finra.trace.atds.dfi.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_finra_trace_atds_dfi_v2_1.experts.trailing_bytes = ProtoExpert.new("omi.finra.trace.atds.dfi.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -390,7 +391,7 @@ finra_trace_atds_dfi_v2_1.advances_all_securities.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_all_securities, range, value, "Advances All Securities: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Advances All Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Advances All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -428,7 +429,7 @@ finra_trace_atds_dfi_v2_1.advances_fannie_mae.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_fannie_mae, range, value, "Advances Fannie Mae: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Advances Fannie Mae is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Advances Fannie Mae is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -466,7 +467,7 @@ finra_trace_atds_dfi_v2_1.advances_fhlb.dissect = function(buffer, offset, packe
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_fhlb, range, value, "Advances Fhlb: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Advances Fhlb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Advances Fhlb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -504,7 +505,7 @@ finra_trace_atds_dfi_v2_1.advances_freddie_mac.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.advances_freddie_mac, range, value, "Advances Freddie Mac: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Advances Freddie Mac is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Advances Freddie Mac is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -639,7 +640,7 @@ finra_trace_atds_dfi_v2_1.change_indicator.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Change Indicator is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Change Indicator is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -822,7 +823,7 @@ finra_trace_atds_dfi_v2_1.daily_close_price.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.daily_close_price, range, value, "Daily Close Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily Close Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily Close Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -867,7 +868,7 @@ finra_trace_atds_dfi_v2_1.daily_close_yield.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.daily_close_yield, range, value, "Daily Close Yield: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily Close Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily Close Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -912,7 +913,7 @@ finra_trace_atds_dfi_v2_1.daily_high_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.daily_high_price, range, value, "Daily High Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -957,7 +958,7 @@ finra_trace_atds_dfi_v2_1.daily_high_yield.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.daily_high_yield, range, value, "Daily High Yield: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily High Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1002,7 +1003,7 @@ finra_trace_atds_dfi_v2_1.daily_low_price.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.daily_low_price, range, value, "Daily Low Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1047,7 +1048,7 @@ finra_trace_atds_dfi_v2_1.daily_low_yield.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.daily_low_yield, range, value, "Daily Low Yield: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily Low Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Daily Low Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1085,7 +1086,7 @@ finra_trace_atds_dfi_v2_1.day.dissect = function(buffer, offset, packet, parent)
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1123,7 +1124,7 @@ finra_trace_atds_dfi_v2_1.declines_all_securities.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_all_securities, range, value, "Declines All Securities: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Declines All Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Declines All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1161,7 +1162,7 @@ finra_trace_atds_dfi_v2_1.declines_fannie_mae.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_fannie_mae, range, value, "Declines Fannie Mae: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Declines Fannie Mae is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Declines Fannie Mae is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1199,7 +1200,7 @@ finra_trace_atds_dfi_v2_1.declines_fhlb.dissect = function(buffer, offset, packe
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_fhlb, range, value, "Declines Fhlb: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Declines Fhlb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Declines Fhlb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1237,7 +1238,7 @@ finra_trace_atds_dfi_v2_1.declines_freddie_mac.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.declines_freddie_mac, range, value, "Declines Freddie Mac: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Declines Freddie Mac is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Declines Freddie Mac is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1275,7 +1276,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_all_securities.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_all_securities, range, value, "Fifty Two Week High All Securities: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week High All Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week High All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1313,7 +1314,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_fannie_mae.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_fannie_mae, range, value, "Fifty Two Week High Fannie Mae: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week High Fannie Mae is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week High Fannie Mae is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1351,7 +1352,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_fhlb.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_fhlb, range, value, "Fifty Two Week High Fhlb: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week High Fhlb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week High Fhlb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1389,7 +1390,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_high_freddie_mac.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_high_freddie_mac, range, value, "Fifty Two Week High Freddie Mac: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week High Freddie Mac is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week High Freddie Mac is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1427,7 +1428,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_all_securities.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_all_securities, range, value, "Fifty Two Week Low All Securities: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low All Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1465,7 +1466,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_fannie_mae.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_fannie_mae, range, value, "Fifty Two Week Low Fannie Mae: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low Fannie Mae is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low Fannie Mae is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1503,7 +1504,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_fhlb.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_fhlb, range, value, "Fifty Two Week Low Fhlb: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low Fhlb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low Fhlb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1541,7 +1542,7 @@ finra_trace_atds_dfi_v2_1.fifty_two_week_low_freddie_mac.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.fifty_two_week_low_freddie_mac, range, value, "Fifty Two Week Low Freddie Mac: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low Freddie Mac is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Fifty Two Week Low Freddie Mac is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1641,7 +1642,7 @@ finra_trace_atds_dfi_v2_1.high_price.dissect = function(buffer, offset, packet, 
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.high_price, range, value, "High Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1686,7 +1687,7 @@ finra_trace_atds_dfi_v2_1.high_yield.dissect = function(buffer, offset, packet, 
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.high_yield, range, value, "High Yield: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "High Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "High Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1754,7 +1755,7 @@ finra_trace_atds_dfi_v2_1.hour.dissect = function(buffer, offset, packet, parent
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.hour, range, value, "Hour: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Hour is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Hour is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1822,7 +1823,7 @@ finra_trace_atds_dfi_v2_1.last_sale_price.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.last_sale_price, range, value, "Last Sale Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Last Sale Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Last Sale Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1867,7 +1868,7 @@ finra_trace_atds_dfi_v2_1.last_sale_yield.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.last_sale_yield, range, value, "Last Sale Yield: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Last Sale Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Last Sale Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1965,7 +1966,7 @@ finra_trace_atds_dfi_v2_1.low_price.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.low_price, range, value, "Low Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2010,7 +2011,7 @@ finra_trace_atds_dfi_v2_1.low_yield.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.low_yield, range, value, "Low Yield: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Low Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Low Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2134,7 +2135,7 @@ finra_trace_atds_dfi_v2_1.minute.dissect = function(buffer, offset, packet, pare
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Minute is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Minute is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2172,7 +2173,7 @@ finra_trace_atds_dfi_v2_1.month.dissect = function(buffer, offset, packet, paren
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.month, range, value, "Month: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Month is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Month is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2210,7 +2211,7 @@ finra_trace_atds_dfi_v2_1.original_trade_identifier.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Original Trade Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Original Trade Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2255,7 +2256,7 @@ finra_trace_atds_dfi_v2_1.price.dissect = function(buffer, offset, packet, paren
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2506,7 +2507,7 @@ finra_trace_atds_dfi_v2_1.second.dissect = function(buffer, offset, packet, pare
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Second is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Second is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2717,7 +2718,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_buy.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_affiliate_buy, range, value, "Total Number Of Transactions Affiliate Buy: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Affiliate Buy is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Affiliate Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2755,7 +2756,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_affiliate_sell.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_affiliate_sell, range, value, "Total Number Of Transactions Affiliate Sell: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Affiliate Sell is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Affiliate Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2793,7 +2794,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_all_securities.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_all_securities, range, value, "Total Number Of Transactions All Securities: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions All Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2831,7 +2832,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_buy.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_customer_buy, range, value, "Total Number Of Transactions Customer Buy: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Customer Buy is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Customer Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2869,7 +2870,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_customer_sell.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_customer_sell, range, value, "Total Number Of Transactions Customer Sell: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Customer Sell is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Customer Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2907,7 +2908,7 @@ finra_trace_atds_dfi_v2_1.total_number_of_transactions_inter_dealer.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_number_of_transactions_inter_dealer, range, value, "Total Number Of Transactions Inter Dealer: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Inter Dealer is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Number Of Transactions Inter Dealer is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2945,7 +2946,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_buy.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_affiliate_buy, range, value, "Total Securities Traded Affiliate Buy: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Affiliate Buy is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Affiliate Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2983,7 +2984,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_affiliate_sell.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_affiliate_sell, range, value, "Total Securities Traded Affiliate Sell: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Affiliate Sell is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Affiliate Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3021,7 +3022,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_all_securities.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_all_securities, range, value, "Total Securities Traded All Securities: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded All Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3059,7 +3060,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_customer_buy.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_customer_buy, range, value, "Total Securities Traded Customer Buy: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Customer Buy is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Customer Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3097,7 +3098,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_customer_sell.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_customer_sell, range, value, "Total Securities Traded Customer Sell: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Customer Sell is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Customer Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3135,7 +3136,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_fannie_mae.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_fannie_mae, range, value, "Total Securities Traded Fannie Mae: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Fannie Mae is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Fannie Mae is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3173,7 +3174,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_fhlb.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_fhlb, range, value, "Total Securities Traded Fhlb: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Fhlb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Fhlb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3211,7 +3212,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_freddie_mac.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_freddie_mac, range, value, "Total Securities Traded Freddie Mac: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Freddie Mac is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Freddie Mac is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3249,7 +3250,7 @@ finra_trace_atds_dfi_v2_1.total_securities_traded_inter_dealer.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_securities_traded_inter_dealer, range, value, "Total Securities Traded Inter Dealer: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Inter Dealer is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Securities Traded Inter Dealer is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3287,7 +3288,7 @@ finra_trace_atds_dfi_v2_1.total_volume_affiliate_buy.dissect = function(buffer, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_buy, range, value, "Total Volume Affiliate Buy: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Buy is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3325,7 +3326,7 @@ finra_trace_atds_dfi_v2_1.total_volume_affiliate_sell.dissect = function(buffer,
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_affiliate_sell, range, value, "Total Volume Affiliate Sell: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Sell is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Affiliate Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3363,7 +3364,7 @@ finra_trace_atds_dfi_v2_1.total_volume_all_securities.dissect = function(buffer,
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_all_securities, range, value, "Total Volume All Securities: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume All Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3401,7 +3402,7 @@ finra_trace_atds_dfi_v2_1.total_volume_customer_buy.dissect = function(buffer, o
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_buy, range, value, "Total Volume Customer Buy: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Customer Buy is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Customer Buy is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3439,7 +3440,7 @@ finra_trace_atds_dfi_v2_1.total_volume_customer_sell.dissect = function(buffer, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_customer_sell, range, value, "Total Volume Customer Sell: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Customer Sell is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Customer Sell is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3477,7 +3478,7 @@ finra_trace_atds_dfi_v2_1.total_volume_fannie_mae.dissect = function(buffer, off
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fannie_mae, range, value, "Total Volume Fannie Mae: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Fannie Mae is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Fannie Mae is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3515,7 +3516,7 @@ finra_trace_atds_dfi_v2_1.total_volume_fhlb.dissect = function(buffer, offset, p
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_fhlb, range, value, "Total Volume Fhlb: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Fhlb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Fhlb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3553,7 +3554,7 @@ finra_trace_atds_dfi_v2_1.total_volume_freddie_mac.dissect = function(buffer, of
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_freddie_mac, range, value, "Total Volume Freddie Mac: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Freddie Mac is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Freddie Mac is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3591,7 +3592,7 @@ finra_trace_atds_dfi_v2_1.total_volume_inter_dealer.dissect = function(buffer, o
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.total_volume_inter_dealer, range, value, "Total Volume Inter Dealer: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Inter Dealer is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Total Volume Inter Dealer is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3629,7 +3630,7 @@ finra_trace_atds_dfi_v2_1.trade_identifier.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Trade Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Trade Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3696,7 +3697,7 @@ finra_trace_atds_dfi_v2_1.unchanged_all_securities.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_all_securities, range, value, "Unchanged All Securities: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Unchanged All Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Unchanged All Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3734,7 +3735,7 @@ finra_trace_atds_dfi_v2_1.unchanged_fannie_mae.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_fannie_mae, range, value, "Unchanged Fannie Mae: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Unchanged Fannie Mae is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Unchanged Fannie Mae is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3772,7 +3773,7 @@ finra_trace_atds_dfi_v2_1.unchanged_fhlb.dissect = function(buffer, offset, pack
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_fhlb, range, value, "Unchanged Fhlb: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Unchanged Fhlb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Unchanged Fhlb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3810,7 +3811,7 @@ finra_trace_atds_dfi_v2_1.unchanged_freddie_mac.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.unchanged_freddie_mac, range, value, "Unchanged Freddie Mac: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Unchanged Freddie Mac is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Unchanged Freddie Mac is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3878,7 +3879,7 @@ finra_trace_atds_dfi_v2_1.year.dissect = function(buffer, offset, packet, parent
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.year, range, value, "Year: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Year is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3923,7 +3924,7 @@ finra_trace_atds_dfi_v2_1.yield.dissect = function(buffer, offset, packet, paren
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.yield, range, value, "Yield: Not Applicable")
-    item:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.not_a_number, "Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.not_a_number, "Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6184,9 +6185,9 @@ finra_trace_atds_dfi_v2_1.message.dissect = function(buffer, offset, packet, par
     parent = parent:add(omi_finra_trace_atds_dfi_v2_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(finra_trace_atds_dfi_v2_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, finra_trace_atds_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_finra_trace_atds_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = finra_trace_atds_dfi_v2_1.message.display(buffer, packet, parent)
@@ -6197,9 +6198,9 @@ finra_trace_atds_dfi_v2_1.message.dissect = function(buffer, offset, packet, par
     -- Skip element, add fields directly
     local decoded, failure = pcall(finra_trace_atds_dfi_v2_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, finra_trace_atds_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_finra_trace_atds_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(finra_trace_atds_dfi_v2_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_finra_trace_atds_dfi_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

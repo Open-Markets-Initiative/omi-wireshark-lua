@@ -242,11 +242,12 @@ omi_hkex_hkexsecurities_combined_omd_v1_44.fields.news_market_index = ProtoField
 omi_hkex_hkexsecurities_combined_omd_v1_44.fields.news_security_index = ProtoField.new("News Security Index", "hkex.hkexsecurities.combined.omd.v1.44.newssecurityindex", ftypes.UINT16)
 omi_hkex_hkexsecurities_combined_omd_v1_44.fields.underlying_security_index = ProtoField.new("Underlying Security Index", "hkex.hkexsecurities.combined.omd.v1.44.underlyingsecurityindex", ftypes.UINT16)
 
--- Hkex HkexSecurities Combined Omd 1.44 Expert Info
-hkex_hkexsecurities_combined_omd_v1_44.experts = {}
-hkex_hkexsecurities_combined_omd_v1_44.experts.undecoded = ProtoExpert.new("hkex.hkexsecurities.combined.omd.v1.44.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-hkex_hkexsecurities_combined_omd_v1_44.experts.trailing_bytes = ProtoExpert.new("hkex.hkexsecurities.combined.omd.v1.44.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_hkex_hkexsecurities_combined_omd_v1_44.experts = { hkex_hkexsecurities_combined_omd_v1_44.experts.undecoded, hkex_hkexsecurities_combined_omd_v1_44.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_hkex_hkexsecurities_combined_omd_v1_44.experts.undecoded = ProtoExpert.new("omi.hkex.hkexsecurities.combined.omd.v1.44.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_hkexsecurities_combined_omd_v1_44.experts.trailing_bytes = ProtoExpert.new("omi.hkex.hkexsecurities.combined.omd.v1.44.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Hkex HkexSecurities Combined Omd 1.44 Formatting
@@ -7582,9 +7583,9 @@ hkex_hkexsecurities_combined_omd_v1_44.message.dissect = function(buffer, offset
     parent = parent:add(omi_hkex_hkexsecurities_combined_omd_v1_44.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_hkexsecurities_combined_omd_v1_44.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, hkex_hkexsecurities_combined_omd_v1_44.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_hkexsecurities_combined_omd_v1_44.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_hkexsecurities_combined_omd_v1_44.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_hkexsecurities_combined_omd_v1_44.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_hkexsecurities_combined_omd_v1_44.message.display(buffer, packet, parent)
@@ -7595,9 +7596,9 @@ hkex_hkexsecurities_combined_omd_v1_44.message.dissect = function(buffer, offset
     -- Skip element, add fields directly
     local decoded, failure = pcall(hkex_hkexsecurities_combined_omd_v1_44.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, hkex_hkexsecurities_combined_omd_v1_44.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_hkexsecurities_combined_omd_v1_44.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_hkexsecurities_combined_omd_v1_44.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_hkexsecurities_combined_omd_v1_44.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

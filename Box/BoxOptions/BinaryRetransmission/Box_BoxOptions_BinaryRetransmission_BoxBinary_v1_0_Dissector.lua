@@ -217,13 +217,14 @@ omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_long_
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_depth_short_level_index = ProtoField.new("Market Depth Short Level Index", "box.boxoptions.binaryretransmission.boxbinary.v1.0.marketdepthshortlevelindex", ftypes.UINT16)
 omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_time = ProtoField.new("Message Time", "box.boxoptions.binaryretransmission.boxbinary.v1.0.messagetime", ftypes.UINT64)
 
--- Box BoxOptions BinaryRetransmission BoxBinary 1.0 Expert Info
-box_boxoptions_binaryretransmission_boxbinary_v1_0.experts = {}
-box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded = ProtoExpert.new("box.boxoptions.binaryretransmission.boxbinary.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes = ProtoExpert.new("box.boxoptions.binaryretransmission.boxbinary.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.block_size_too_small = ProtoExpert.new("box.boxoptions.binaryretransmission.boxbinary.v1.0.blocksizetoosmall", "Block Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.message_length_too_small = ProtoExpert.new("box.boxoptions.binaryretransmission.boxbinary.v1.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts = { box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.block_size_too_small, box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded = ProtoExpert.new("omi.box.boxoptions.binaryretransmission.boxbinary.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.box.boxoptions.binaryretransmission.boxbinary.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.block_size_too_small = ProtoExpert.new("omi.box.boxoptions.binaryretransmission.boxbinary.v1.0.blocksizetoosmall", "Block Size too small to reach the end of its Binary Block Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.message_length_too_small = ProtoExpert.new("omi.box.boxoptions.binaryretransmission.boxbinary.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Box BoxOptions BinaryRetransmission BoxBinary 1.0 Formatting
@@ -6144,9 +6145,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message.dissect = function(bu
     parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(box_boxoptions_binaryretransmission_boxbinary_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message.display(buffer, packet, parent)
@@ -6157,9 +6158,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(box_boxoptions_binaryretransmission_boxbinary_v1_0.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -6408,7 +6409,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block.fields = function(buffe
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Message Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Message Length runs past the end of the payload")
       break
     end
 
@@ -6417,7 +6418,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block.fields = function(buffe
 
     -- Stop where the size cannot hold what it is read from
     if message_length < 8 then
-      parent:add_proto_expert_info(box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
       break
     end
 
@@ -6445,9 +6446,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block.dissect = function(buff
     parent = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block, buffer(offset, 0))
     local decoded, failure = pcall(box_boxoptions_binaryretransmission_boxbinary_v1_0.block.fields, bounded, offset, packet, parent, size_of_block)
     if not decoded then
-      undecoded(failure, parent, box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
+      undecoded(failure, parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
+      parent:add_tvb_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
     end
     parent:set_len(size_of_block)
     local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.block.display(buffer, packet, parent)
@@ -6458,9 +6459,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(box_boxoptions_binaryretransmission_boxbinary_v1_0.block.fields, bounded, offset, packet, parent, size_of_block)
     if not decoded then
-      undecoded(failure, parent, box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
+      undecoded(failure, parent, omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
+      parent:add_tvb_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
     end
 
     return index
@@ -6519,7 +6520,7 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.packet.dissect = function(buf
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_block < 28 then
-      parent:add_proto_expert_info(box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.block_size_too_small, "Block of "..size_of_block.." bytes ends inside its Binary Block Header")
+      parent:add_proto_expert_info(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.block_size_too_small, "Block of "..size_of_block.." bytes ends inside its Binary Block Header")
       return end_of_payload
     end
 

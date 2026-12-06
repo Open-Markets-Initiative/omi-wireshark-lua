@@ -141,11 +141,12 @@ omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.settlement_value_md_entry_in
 omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.summary_md_entry_index = ProtoField.new("Summary Md Entry Index", "cboe.c1options.marketdatafeed.csm.v1.4.2.summarymdentryindex", ftypes.UINT16)
 omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.ticker_md_entry_index = ProtoField.new("Ticker Md Entry Index", "cboe.c1options.marketdatafeed.csm.v1.4.2.tickermdentryindex", ftypes.UINT16)
 
--- Cboe C1Options MarketDataFeed Csm 1.4.2 Expert Info
-cboe_c1options_marketdatafeed_csm_v1_4_2.experts = {}
-cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded = ProtoExpert.new("cboe.c1options.marketdatafeed.csm.v1.4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes = ProtoExpert.new("cboe.c1options.marketdatafeed.csm.v1.4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts = { cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded, cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded = ProtoExpert.new("omi.cboe.c1options.marketdatafeed.csm.v1.4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes = ProtoExpert.new("omi.cboe.c1options.marketdatafeed.csm.v1.4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe C1Options MarketDataFeed Csm 1.4.2 Formatting
@@ -4112,9 +4113,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.message.dissect = function(buffer, offs
     parent = parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(cboe_c1options_marketdatafeed_csm_v1_4_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = cboe_c1options_marketdatafeed_csm_v1_4_2.message.display(buffer, packet, parent)
@@ -4125,9 +4126,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.message.dissect = function(buffer, offs
     -- Skip element, add fields directly
     local decoded, failure = pcall(cboe_c1options_marketdatafeed_csm_v1_4_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

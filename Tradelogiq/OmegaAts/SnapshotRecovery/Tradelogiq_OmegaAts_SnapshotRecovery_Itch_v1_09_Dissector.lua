@@ -80,13 +80,14 @@ omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.unsequenced_data_pack
 -- Tradelogiq OmegaAts SnapshotRecovery Itch 1.09 Generated Fields
 omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "tradelogiq.omegaats.snapshotrecovery.itch.v1.09.sequenceddatapacketsequencenumber", ftypes.UINT64)
 
--- Tradelogiq OmegaAts SnapshotRecovery Itch 1.09 Expert Info
-tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts = {}
-tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number = ProtoExpert.new("tradelogiq.omegaats.snapshotrecovery.itch.v1.09.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded = ProtoExpert.new("tradelogiq.omegaats.snapshotrecovery.itch.v1.09.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes = ProtoExpert.new("tradelogiq.omegaats.snapshotrecovery.itch.v1.09.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small = ProtoExpert.new("tradelogiq.omegaats.snapshotrecovery.itch.v1.09.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts = { tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number, tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number = ProtoExpert.new("omi.tradelogiq.omegaats.snapshotrecovery.itch.v1.09.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded = ProtoExpert.new("omi.tradelogiq.omegaats.snapshotrecovery.itch.v1.09.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes = ProtoExpert.new("omi.tradelogiq.omegaats.snapshotrecovery.itch.v1.09.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small = ProtoExpert.new("omi.tradelogiq.omegaats.snapshotrecovery.itch.v1.09.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Tradelogiq OmegaAts SnapshotRecovery Itch 1.09 Formatting
@@ -286,7 +287,7 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.accepted_sequence_number.dissect
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -863,7 +864,7 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.requested_sequence_number.dissec
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1951,9 +1952,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet.dissect =
     parent = parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.server_soup_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_tcp_packet)
     local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet.display(buffer, packet, parent)
@@ -1964,9 +1965,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet.dissect =
     -- Skip element, add fields directly
     local decoded, failure = pcall(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
     end
 
     return index
@@ -2025,7 +2026,7 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet.dissect = function
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_soup_tcp_packet < 3 then
-      parent:add_proto_expert_info(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small, "Server Soup Tcp Packet of "..size_of_server_soup_tcp_packet.." bytes ends inside its Server Packet Header")
+      parent:add_proto_expert_info(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small, "Server Soup Tcp Packet of "..size_of_server_soup_tcp_packet.." bytes ends inside its Server Packet Header")
       return end_of_payload
     end
 
@@ -2286,9 +2287,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet.dissect =
     parent = parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.client_soup_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_tcp_packet)
     local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet.display(buffer, packet, parent)
@@ -2299,9 +2300,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet.dissect =
     -- Skip element, add fields directly
     local decoded, failure = pcall(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
     end
 
     return index
@@ -2352,7 +2353,7 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet.dissect = function
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_soup_tcp_packet < 3 then
-      parent:add_proto_expert_info(tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small, "Client Soup Tcp Packet of "..size_of_client_soup_tcp_packet.." bytes ends inside its Client Packet Header")
+      parent:add_proto_expert_info(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small, "Client Soup Tcp Packet of "..size_of_client_soup_tcp_packet.." bytes ends inside its Client Packet Header")
       return end_of_payload
     end
 

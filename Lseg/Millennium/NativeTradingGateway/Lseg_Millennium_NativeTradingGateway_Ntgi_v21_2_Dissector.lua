@@ -192,12 +192,13 @@ omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_execution_report_
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.rfq_quote_message = ProtoField.new("Rfq Quote Message", "lseg.millennium.nativetradinggateway.ntgi.v21.2.rfqquotemessage", ftypes.STRING, nil, nil, nil, "Carries an RFQ Quote. Sent by the Market Maker to accept an RFQ, and by the server to deliver the quote to the Requester.")
 omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.system_status_message = ProtoField.new("System Status Message", "lseg.millennium.nativetradinggateway.ntgi.v21.2.systemstatusmessage", ftypes.STRING, nil, nil, nil, "Indicates service non availability of a partition, disseminated on the recovery and realtime channels.")
 
--- Lseg Millennium NativeTradingGateway Ntgi 21.2 Expert Info
-lseg_millennium_nativetradinggateway_ntgi_v21_2.experts = {}
-lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.undecoded = ProtoExpert.new("lseg.millennium.nativetradinggateway.ntgi.v21.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.trailing_bytes = ProtoExpert.new("lseg.millennium.nativetradinggateway.ntgi.v21.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.message_length_too_small = ProtoExpert.new("lseg.millennium.nativetradinggateway.ntgi.v21.2.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts = { lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.undecoded, lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.trailing_bytes, lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.undecoded = ProtoExpert.new("omi.lseg.millennium.nativetradinggateway.ntgi.v21.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.trailing_bytes = ProtoExpert.new("omi.lseg.millennium.nativetradinggateway.ntgi.v21.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.message_length_too_small = ProtoExpert.new("omi.lseg.millennium.nativetradinggateway.ntgi.v21.2.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Lseg Millennium NativeTradingGateway Ntgi 21.2 Formatting
@@ -6283,9 +6284,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.message.dissect = function(buffe
     parent = parent:add(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_millennium_nativetradinggateway_ntgi_v21_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_millennium_nativetradinggateway_ntgi_v21_2.message.display(buffer, packet, parent)
@@ -6296,9 +6297,9 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.message.dissect = function(buffe
     -- Skip element, add fields directly
     local decoded, failure = pcall(lseg_millennium_nativetradinggateway_ntgi_v21_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -6349,7 +6350,7 @@ lseg_millennium_nativetradinggateway_ntgi_v21_2.packet.dissect = function(buffer
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 4 then
-      parent:add_proto_expert_info(lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_lseg_millennium_nativetradinggateway_ntgi_v21_2.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

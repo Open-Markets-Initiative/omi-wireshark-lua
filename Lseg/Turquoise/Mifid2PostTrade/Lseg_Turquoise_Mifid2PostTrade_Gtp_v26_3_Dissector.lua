@@ -110,14 +110,15 @@ omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.system_event_message = Proto
 omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.message_index = ProtoField.new("Message Index", "lseg.turquoise.mifid2posttrade.gtp.v26.3.messageindex", ftypes.UINT16)
 omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "lseg.turquoise.mifid2posttrade.gtp.v26.3.messagesequencenumber", ftypes.UINT64)
 
--- Lseg Turquoise Mifid2PostTrade Gtp 26.3 Expert Info
-lseg_turquoise_mifid2posttrade_gtp_v26_3.experts = {}
-lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number = ProtoExpert.new("lseg.turquoise.mifid2posttrade.gtp.v26.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded = ProtoExpert.new("lseg.turquoise.mifid2posttrade.gtp.v26.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.trailing_bytes = ProtoExpert.new("lseg.turquoise.mifid2posttrade.gtp.v26.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.message_length_too_small = ProtoExpert.new("lseg.turquoise.mifid2posttrade.gtp.v26.3.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.uncounted = ProtoExpert.new("lseg.turquoise.mifid2posttrade.gtp.v26.3.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts = { lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number, lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded, lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.trailing_bytes, lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.message_length_too_small, lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number = ProtoExpert.new("omi.lseg.turquoise.mifid2posttrade.gtp.v26.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded = ProtoExpert.new("omi.lseg.turquoise.mifid2posttrade.gtp.v26.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.trailing_bytes = ProtoExpert.new("omi.lseg.turquoise.mifid2posttrade.gtp.v26.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.message_length_too_small = ProtoExpert.new("omi.lseg.turquoise.mifid2posttrade.gtp.v26.3.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.uncounted = ProtoExpert.new("omi.lseg.turquoise.mifid2posttrade.gtp.v26.3.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Lseg Turquoise Mifid2PostTrade Gtp 26.3 Formatting
@@ -1103,7 +1104,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.mi_fid_price.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.mi_fid_price, range, value, "Mi Fid Price: Not Applicable")
-    item:add_proto_expert_info(lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number, "Mi Fid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number, "Mi Fid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1148,7 +1149,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.mi_fid_quantity.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.mi_fid_quantity, range, value, "Mi Fid Quantity: Not Applicable")
-    item:add_proto_expert_info(lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number, "Mi Fid Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number, "Mi Fid Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1326,7 +1327,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.notional_amount.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
-    item:add_proto_expert_info(lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3678,9 +3679,9 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.message.dissect = function(buffer, offs
     parent = parent:add(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_turquoise_mifid2posttrade_gtp_v26_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_turquoise_mifid2posttrade_gtp_v26_3.message.display(buffer, packet, parent)
@@ -3691,9 +3692,9 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.message.dissect = function(buffer, offs
     -- Skip element, add fields directly
     local decoded, failure = pcall(lseg_turquoise_mifid2posttrade_gtp_v26_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3781,7 +3782,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.packet.dissect = function(buffer, packe
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded, "Message Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.undecoded, "Message Length runs past the end of the payload")
       break
     end
 
@@ -3790,7 +3791,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.packet.dissect = function(buffer, packe
 
     -- Stop where the size cannot hold what it is read from
     if message_length < 3 then
-      parent:add_proto_expert_info(lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
       break
     end
 
@@ -3805,7 +3806,7 @@ lseg_turquoise_mifid2posttrade_gtp_v26_3.packet.dissect = function(buffer, packe
 
   -- Bytes the count leaves are no entry it states
   if message_index >= message_count and index < end_of_payload then
-    parent:add_proto_expert_info(lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
+    parent:add_proto_expert_info(omi_lseg_turquoise_mifid2posttrade_gtp_v26_3.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

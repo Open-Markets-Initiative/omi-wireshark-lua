@@ -97,11 +97,12 @@ omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.tick_table_data_messag
 -- AsiaNext AsiaNextDerivatives Snapshot Amd 1.3 Generated Fields
 omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.message_index = ProtoField.new("Message Index", "asianext.asianextderivatives.snapshot.amd.v1.3.messageindex", ftypes.UINT16)
 
--- AsiaNext AsiaNextDerivatives Snapshot Amd 1.3 Expert Info
-asianext_asianextderivatives_snapshot_amd_v1_3.experts = {}
-asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded = ProtoExpert.new("asianext.asianextderivatives.snapshot.amd.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes = ProtoExpert.new("asianext.asianextderivatives.snapshot.amd.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts = { asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded, asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded = ProtoExpert.new("omi.asianext.asianextderivatives.snapshot.amd.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.asianext.asianextderivatives.snapshot.amd.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- AsiaNext AsiaNextDerivatives Snapshot Amd 1.3 Formatting
@@ -2315,9 +2316,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.message.dissect = function(buffer
     parent = parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(asianext_asianextderivatives_snapshot_amd_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = asianext_asianextderivatives_snapshot_amd_v1_3.message.display(buffer, packet, parent)
@@ -2328,9 +2329,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.message.dissect = function(buffer
     -- Skip element, add fields directly
     local decoded, failure = pcall(asianext_asianextderivatives_snapshot_amd_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

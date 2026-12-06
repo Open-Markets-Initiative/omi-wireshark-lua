@@ -149,10 +149,11 @@ omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.fields.server_heartbeat = Pro
 omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.fields.risk_group_id_index = ProtoField.new("Risk Group Id Index", "cboe.cxaequities.binaryorderentry.boe3.v1.0.20.riskgroupidindex", ftypes.UINT16)
 omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.fields.unit_sequence_index = ProtoField.new("Unit Sequence Index", "cboe.cxaequities.binaryorderentry.boe3.v1.0.20.unitsequenceindex", ftypes.UINT16)
 
--- Cboe CxaEquities BinaryOrderEntry Boe3 1.0.20 Expert Info
-cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts = {}
-cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small = ProtoExpert.new("cboe.cxaequities.binaryorderentry.boe3.v1.0.20.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts = { cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small = ProtoExpert.new("omi.cboe.cxaequities.binaryorderentry.boe3.v1.0.20.messagelengthtoosmall", "Message Length too small to reach the end of its Firm Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe CxaEquities BinaryOrderEntry Boe3 1.0.20 Formatting
@@ -6310,7 +6311,7 @@ function omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.dissector(buffer, pa
       local size = buffer(index + 2, 2):le_uint() + 2
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 12 then
-        parent:add_proto_expert_info(cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small, "Firm Packet of "..size.." bytes ends inside its Firm Message Header")
+        parent:add_proto_expert_info(omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small, "Firm Packet of "..size.." bytes ends inside its Firm Message Header")
         return length
       end
 
@@ -6347,7 +6348,7 @@ function omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.dissector(buffer, pa
     local size = buffer(index + 2, 2):le_uint() + 2
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 12 then
-      parent:add_proto_expert_info(cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small, "Exchange Packet of "..size.." bytes ends inside its Exchange Message Header")
+      parent:add_proto_expert_info(omi_cboe_cxaequities_binaryorderentry_boe3_v1_0_20.experts.message_length_too_small, "Exchange Packet of "..size.." bytes ends inside its Exchange Message Header")
       return length
     end
 

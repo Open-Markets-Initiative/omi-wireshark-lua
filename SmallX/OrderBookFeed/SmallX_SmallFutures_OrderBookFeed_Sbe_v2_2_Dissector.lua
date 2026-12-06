@@ -169,11 +169,12 @@ omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_orders_group_inde
 omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_bust_group_index = ProtoField.new("Trade Bust Group Index", "smallx.smallfutures.orderbookfeed.sbe.v2.2.tradebustgroupindex", ftypes.UINT16)
 omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_group_index = ProtoField.new("Trade Correct Group Index", "smallx.smallfutures.orderbookfeed.sbe.v2.2.tradecorrectgroupindex", ftypes.UINT16)
 
--- SmallX SmallFutures OrderBookFeed Sbe 2.2 Expert Info
-smallx_smallfutures_orderbookfeed_sbe_v2_2.experts = {}
-smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded = ProtoExpert.new("smallx.smallfutures.orderbookfeed.sbe.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes = ProtoExpert.new("smallx.smallfutures.orderbookfeed.sbe.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts = { smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded = ProtoExpert.new("omi.smallx.smallfutures.orderbookfeed.sbe.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes = ProtoExpert.new("omi.smallx.smallfutures.orderbookfeed.sbe.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- SmallX SmallFutures OrderBookFeed Sbe 2.2 Formatting
@@ -5452,9 +5453,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.dissect = function(buffer, 
     parent = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.sbe_frame, buffer(offset, 0))
     local decoded, failure = pcall(smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.fields, bounded, offset, packet, parent, size_of_sbe_frame, sbe_frame_index)
     if not decoded then
-      undecoded(failure, parent, smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, "Sbe Frame does not decode within its "..size_of_sbe_frame.." bytes")
+      undecoded(failure, parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, "Sbe Frame does not decode within its "..size_of_sbe_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes, "Sbe Frame reads "..(failure - offset).." of its "..size_of_sbe_frame.." bytes")
+      parent:add_tvb_expert_info(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Frame reads "..(failure - offset).." of its "..size_of_sbe_frame.." bytes")
     end
     parent:set_len(size_of_sbe_frame)
     local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.display(buffer, packet, parent)
@@ -5465,9 +5466,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(smallx_smallfutures_orderbookfeed_sbe_v2_2.sbe_frame.fields, bounded, offset, packet, parent, size_of_sbe_frame, sbe_frame_index)
     if not decoded then
-      undecoded(failure, parent, smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, "Sbe Frame does not decode within its "..size_of_sbe_frame.." bytes")
+      undecoded(failure, parent, omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded, "Sbe Frame does not decode within its "..size_of_sbe_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes, "Sbe Frame reads "..(failure - offset).." of its "..size_of_sbe_frame.." bytes")
+      parent:add_tvb_expert_info(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Frame reads "..(failure - offset).." of its "..size_of_sbe_frame.." bytes")
     end
 
     return index

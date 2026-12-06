@@ -95,13 +95,14 @@ omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.fields.trade_report_message = ProtoF
 -- Tradelogiq LynxAts TcpLevel1 Itch 1.01 Generated Fields
 omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "tradelogiq.lynxats.tcplevel1.itch.v1.01.sequenceddatapacketsequencenumber", ftypes.UINT64)
 
--- Tradelogiq LynxAts TcpLevel1 Itch 1.01 Expert Info
-tradelogiq_lynxats_tcplevel1_itch_v1_01.experts = {}
-tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.not_a_number = ProtoExpert.new("tradelogiq.lynxats.tcplevel1.itch.v1.01.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded = ProtoExpert.new("tradelogiq.lynxats.tcplevel1.itch.v1.01.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes = ProtoExpert.new("tradelogiq.lynxats.tcplevel1.itch.v1.01.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.packet_length_too_small = ProtoExpert.new("tradelogiq.lynxats.tcplevel1.itch.v1.01.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts = { tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.not_a_number, tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.not_a_number = ProtoExpert.new("omi.tradelogiq.lynxats.tcplevel1.itch.v1.01.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded = ProtoExpert.new("omi.tradelogiq.lynxats.tcplevel1.itch.v1.01.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes = ProtoExpert.new("omi.tradelogiq.lynxats.tcplevel1.itch.v1.01.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.packet_length_too_small = ProtoExpert.new("omi.tradelogiq.lynxats.tcplevel1.itch.v1.01.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Tradelogiq LynxAts TcpLevel1 Itch 1.01 Formatting
@@ -301,7 +302,7 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.accepted_sequence_number.dissect = funct
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1055,7 +1056,7 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.requested_sequence_number.dissect = func
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2458,9 +2459,9 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.server_soup_tcp_packet.dissect = functio
     parent = parent:add(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.fields.server_soup_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(tradelogiq_lynxats_tcplevel1_itch_v1_01.server_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_tcp_packet)
     local display = tradelogiq_lynxats_tcplevel1_itch_v1_01.server_soup_tcp_packet.display(buffer, packet, parent)
@@ -2471,9 +2472,9 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.server_soup_tcp_packet.dissect = functio
     -- Skip element, add fields directly
     local decoded, failure = pcall(tradelogiq_lynxats_tcplevel1_itch_v1_01.server_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, "Server Soup Tcp Packet does not decode within its "..size_of_server_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_tcp_packet.." bytes")
     end
 
     return index
@@ -2532,7 +2533,7 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.server_packet.dissect = function(buffer,
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_soup_tcp_packet < 3 then
-      parent:add_proto_expert_info(tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.packet_length_too_small, "Server Soup Tcp Packet of "..size_of_server_soup_tcp_packet.." bytes ends inside its Server Packet Header")
+      parent:add_proto_expert_info(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.packet_length_too_small, "Server Soup Tcp Packet of "..size_of_server_soup_tcp_packet.." bytes ends inside its Server Packet Header")
       return end_of_payload
     end
 
@@ -2793,9 +2794,9 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.client_soup_tcp_packet.dissect = functio
     parent = parent:add(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.fields.client_soup_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(tradelogiq_lynxats_tcplevel1_itch_v1_01.client_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_tcp_packet)
     local display = tradelogiq_lynxats_tcplevel1_itch_v1_01.client_soup_tcp_packet.display(buffer, packet, parent)
@@ -2806,9 +2807,9 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.client_soup_tcp_packet.dissect = functio
     -- Skip element, add fields directly
     local decoded, failure = pcall(tradelogiq_lynxats_tcplevel1_itch_v1_01.client_soup_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.undecoded, "Client Soup Tcp Packet does not decode within its "..size_of_client_soup_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_tcp_packet.." bytes")
     end
 
     return index
@@ -2859,7 +2860,7 @@ tradelogiq_lynxats_tcplevel1_itch_v1_01.client_packet.dissect = function(buffer,
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_soup_tcp_packet < 3 then
-      parent:add_proto_expert_info(tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.packet_length_too_small, "Client Soup Tcp Packet of "..size_of_client_soup_tcp_packet.." bytes ends inside its Client Packet Header")
+      parent:add_proto_expert_info(omi_tradelogiq_lynxats_tcplevel1_itch_v1_01.experts.packet_length_too_small, "Client Soup Tcp Packet of "..size_of_client_soup_tcp_packet.." bytes ends inside its Client Packet Header")
       return end_of_payload
     end
 

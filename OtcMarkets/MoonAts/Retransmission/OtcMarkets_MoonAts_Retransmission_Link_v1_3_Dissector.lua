@@ -112,12 +112,13 @@ omi_otcmarkets_moonats_retransmission_link_v1_3.fields.top_of_book_message = Pro
 omi_otcmarkets_moonats_retransmission_link_v1_3.fields.trade_message = ProtoField.new("Trade Message", "otcmarkets.moonats.retransmission.link.v1.3.trademessage", ftypes.STRING, nil, nil, nil, "Appears in the TCP spin response payload during DOB replay. Published when non-displayed quantity of a previously published reserve order executes or when an order executes that is less than Min Quote Size and does not currently have an active Order Add message.")
 omi_otcmarkets_moonats_retransmission_link_v1_3.fields.trading_session_message = ProtoField.new("Trading Session Message", "otcmarkets.moonats.retransmission.link.v1.3.tradingsessionmessage", ftypes.STRING, nil, nil, nil, "Appears in the TCP spin response payload (and on all UDP channels). Sent at the start of each MOON trading session: Order Acceptance at 7:30 PM, Market Open at 8:00 PM, Market Close at 4 AM.")
 
--- OtcMarkets MoonAts Retransmission Link 1.3 Expert Info
-otcmarkets_moonats_retransmission_link_v1_3.experts = {}
-otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_otcmarkets_moonats_retransmission_link_v1_3.experts = { otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes, otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded = ProtoExpert.new("omi.otcmarkets.moonats.retransmission.link.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.otcmarkets.moonats.retransmission.link.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small = ProtoExpert.new("omi.otcmarkets.moonats.retransmission.link.v1.3.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- OtcMarkets MoonAts Retransmission Link 1.3 Formatting
@@ -2995,9 +2996,9 @@ otcmarkets_moonats_retransmission_link_v1_3.message.dissect = function(buffer, o
     parent = parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(otcmarkets_moonats_retransmission_link_v1_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = otcmarkets_moonats_retransmission_link_v1_3.message.display(buffer, packet, parent)
@@ -3008,9 +3009,9 @@ otcmarkets_moonats_retransmission_link_v1_3.message.dissect = function(buffer, o
     -- Skip element, add fields directly
     local decoded, failure = pcall(otcmarkets_moonats_retransmission_link_v1_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3040,7 +3041,7 @@ otcmarkets_moonats_retransmission_link_v1_3.packet.dissect = function(buffer, pa
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, "Message Size runs past the end of the payload")
+      parent:add_proto_expert_info(omi_otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded, "Message Size runs past the end of the payload")
       break
     end
 
@@ -3049,7 +3050,7 @@ otcmarkets_moonats_retransmission_link_v1_3.packet.dissect = function(buffer, pa
 
     -- Stop where the size cannot hold what it is read from
     if message_size < 3 then
-      parent:add_proto_expert_info(otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
       break
     end
 

@@ -99,10 +99,11 @@ omi_cboe_c2options_multicasttop_spin_v1_2_54.fields.two_side_update_expanded_sho
 omi_cboe_c2options_multicasttop_spin_v1_2_54.fields.message_index = ProtoField.new("Message Index", "cboe.c2options.multicasttop.spin.v1.2.54.messageindex", ftypes.UINT16)
 omi_cboe_c2options_multicasttop_spin_v1_2_54.fields.timestamp = ProtoField.new("Timestamp", "cboe.c2options.multicasttop.spin.v1.2.54.timestamp", ftypes.UINT64)
 
--- Cboe C2Options MulticastTop Spin 1.2.54 Expert Info
-cboe_c2options_multicasttop_spin_v1_2_54.experts = {}
-cboe_c2options_multicasttop_spin_v1_2_54.experts.length_too_small = ProtoExpert.new("cboe.c2options.multicasttop.spin.v1.2.54.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_c2options_multicasttop_spin_v1_2_54.experts = { cboe_c2options_multicasttop_spin_v1_2_54.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_c2options_multicasttop_spin_v1_2_54.experts.length_too_small = ProtoExpert.new("omi.cboe.c2options.multicasttop.spin.v1.2.54.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe C2Options MulticastTop Spin 1.2.54 Formatting
@@ -2857,7 +2858,7 @@ function omi_cboe_c2options_multicasttop_spin_v1_2_54.dissector(buffer, packet, 
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_c2options_multicasttop_spin_v1_2_54.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_c2options_multicasttop_spin_v1_2_54.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

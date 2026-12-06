@@ -131,7 +131,7 @@ omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.reg_sho_short_sale_price_
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.retail_interest_message = ProtoField.new("Retail Interest Message", "nasdaq.nsmequities.totalview.itch.v5.0.2017.retailinterestmessage", ftypes.STRING, nil, nil, nil, "Identifies a retail interest indication of the Bid, Ask or both the Bid and Ask for NASDAQ-listed securities.")
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.stock_directory_message = ProtoField.new("Stock Directory Message", "nasdaq.nsmequities.totalview.itch.v5.0.2017.stockdirectorymessage", ftypes.STRING, nil, nil, nil, "Market data redistributors should process this message to populate the Financial Status Indicator (required display field) and the Market Category (recommended display field) for NASDAQ-listed issues.")
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.stock_trading_action_message = ProtoField.new("Stock Trading Action Message", "nasdaq.nsmequities.totalview.itch.v5.0.2017.stocktradingactionmessage", ftypes.STRING, nil, nil, nil, "NASDAQ uses this administrative message to indicate the current trading status of a security to the trading community.")
-omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.system_event_message = ProtoField.new("System Event Message", "nasdaq.nsmequities.totalview.itch.v5.0.2017.systemeventmessage", ftypes.STRING, nil, nil, nil, "Reflects the number of seconds past midnight that the Timestamp message was generated.")
+omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.system_event_message = ProtoField.new("System Event Message", "nasdaq.nsmequities.totalview.itch.v5.0.2017.systemeventmessage", ftypes.STRING, nil, nil, nil, "The system event message type is used to signal a market or data feed handler event.")
 
 -- Nasdaq NsmEquities TotalView 5.0.2017 Session Messages
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.client_heartbeat = ProtoField.new("Client Heartbeat", "nasdaq.nsmequities.totalview.itch.v5.0.2017.clientheartbeat", ftypes.BYTES, nil, nil, nil, "SoupBinTCP client sends a heartbeat to indicate the connection is alive; carries no payload")
@@ -151,14 +151,15 @@ omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.message_index = ProtoFiel
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.nsmequities.totalview.itch.v5.0.2017.messagesequencenumber", ftypes.UINT64)
 omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "nasdaq.nsmequities.totalview.itch.v5.0.2017.sequenceddatapacketsequencenumber", ftypes.UINT64)
 
--- Nasdaq NsmEquities TotalView Itch 5.0.2017 Expert Info
-nasdaq_nsmequities_totalview_itch_v5_0_2017.experts = {}
-nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.totalview.itch.v5.0.2017.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded = ProtoExpert.new("nasdaq.nsmequities.totalview.itch.v5.0.2017.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes = ProtoExpert.new("nasdaq.nsmequities.totalview.itch.v5.0.2017.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nsmequities.totalview.itch.v5.0.2017.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.message_length_too_small = ProtoExpert.new("nasdaq.nsmequities.totalview.itch.v5.0.2017.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts = { nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.not_a_number, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.packet_length_too_small, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.itch.v5.0.2017.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.itch.v5.0.2017.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.itch.v5.0.2017.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.itch.v5.0.2017.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.message_length_too_small = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.itch.v5.0.2017.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities TotalView Itch 5.0.2017 Formatting
@@ -369,7 +370,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.accepted_sequence_number.dissect = f
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2371,7 +2372,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.requested_sequence_number.dissect = 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4506,9 +4507,9 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.file_message.dissect = function(buff
     parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.file_message, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_itch_v5_0_2017.file_message.fields, bounded, offset, packet, parent, size_of_file_message)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "File Message does not decode within its "..size_of_file_message.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "File Message does not decode within its "..size_of_file_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, "File Message reads "..(failure - offset).." of its "..size_of_file_message.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "File Message reads "..(failure - offset).." of its "..size_of_file_message.." bytes")
     end
     parent:set_len(size_of_file_message)
     local display = nasdaq_nsmequities_totalview_itch_v5_0_2017.file_message.display(buffer, packet, parent)
@@ -4519,9 +4520,9 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.file_message.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_itch_v5_0_2017.file_message.fields, bounded, offset, packet, parent, size_of_file_message)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "File Message does not decode within its "..size_of_file_message.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "File Message does not decode within its "..size_of_file_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, "File Message reads "..(failure - offset).." of its "..size_of_file_message.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "File Message reads "..(failure - offset).." of its "..size_of_file_message.." bytes")
     end
 
     return index
@@ -4578,7 +4579,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.file.dissect = function(buffer, pack
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_file_message < 3 then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.message_length_too_small, "File Message of "..size_of_file_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.message_length_too_small, "File Message of "..size_of_file_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 
@@ -5242,9 +5243,9 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.server_soup_bin_tcp_packet.dissect =
     parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_itch_v5_0_2017.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_nsmequities_totalview_itch_v5_0_2017.server_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -5255,9 +5256,9 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.server_soup_bin_tcp_packet.dissect =
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_itch_v5_0_2017.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -5316,7 +5317,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.server_packet.dissect = function(buf
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
+      parent:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
       return end_of_payload
     end
 
@@ -5584,9 +5585,9 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.client_soup_bin_tcp_packet.dissect =
     parent = parent:add(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_itch_v5_0_2017.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_nsmequities_totalview_itch_v5_0_2017.client_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -5597,9 +5598,9 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.client_soup_bin_tcp_packet.dissect =
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_itch_v5_0_2017.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -5650,7 +5651,7 @@ nasdaq_nsmequities_totalview_itch_v5_0_2017.client_packet.dissect = function(buf
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
+      parent:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_itch_v5_0_2017.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
       return end_of_payload
     end
 

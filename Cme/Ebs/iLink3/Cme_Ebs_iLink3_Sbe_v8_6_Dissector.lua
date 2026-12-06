@@ -373,12 +373,13 @@ omi_cme_ebs_ilink3_sbe_v8_6.fields.trade_addendum_legs_group_index = ProtoField.
 omi_cme_ebs_ilink3_sbe_v8_6.fields.trade_legs_group_index = ProtoField.new("Trade Legs Group Index", "cme.ebs.ilink3.sbe.v8.6.tradelegsgroupindex", ftypes.UINT16)
 omi_cme_ebs_ilink3_sbe_v8_6.fields.trd_reg_publications_group_index = ProtoField.new("Trd Reg Publications Group Index", "cme.ebs.ilink3.sbe.v8.6.trdregpublicationsgroupindex", ftypes.UINT16)
 
--- Cme Ebs iLink3 Sbe 8.6 Expert Info
-cme_ebs_ilink3_sbe_v8_6.experts = {}
-cme_ebs_ilink3_sbe_v8_6.experts.undecoded = ProtoExpert.new("cme.ebs.ilink3.sbe.v8.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes = ProtoExpert.new("cme.ebs.ilink3.sbe.v8.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-cme_ebs_ilink3_sbe_v8_6.experts.message_length_too_small = ProtoExpert.new("cme.ebs.ilink3.sbe.v8.6.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cme_ebs_ilink3_sbe_v8_6.experts = { cme_ebs_ilink3_sbe_v8_6.experts.undecoded, cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, cme_ebs_ilink3_sbe_v8_6.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cme_ebs_ilink3_sbe_v8_6.experts.undecoded = ProtoExpert.new("omi.cme.ebs.ilink3.sbe.v8.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes = ProtoExpert.new("omi.cme.ebs.ilink3.sbe.v8.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cme_ebs_ilink3_sbe_v8_6.experts.message_length_too_small = ProtoExpert.new("omi.cme.ebs.ilink3.sbe.v8.6.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cme Ebs iLink3 Sbe 8.6 Formatting
@@ -14069,9 +14070,9 @@ cme_ebs_ilink3_sbe_v8_6.server_simple_open_frame.dissect = function(buffer, offs
     parent = parent:add(omi_cme_ebs_ilink3_sbe_v8_6.fields.server_simple_open_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_ebs_ilink3_sbe_v8_6.server_simple_open_frame.fields, bounded, offset, packet, parent, size_of_server_simple_open_frame)
     if not decoded then
-      undecoded(failure, parent, cme_ebs_ilink3_sbe_v8_6.experts.undecoded, "Server Simple Open Frame does not decode within its "..size_of_server_simple_open_frame.." bytes")
+      undecoded(failure, parent, omi_cme_ebs_ilink3_sbe_v8_6.experts.undecoded, "Server Simple Open Frame does not decode within its "..size_of_server_simple_open_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, "Server Simple Open Frame reads "..(failure - offset).." of its "..size_of_server_simple_open_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Simple Open Frame reads "..(failure - offset).." of its "..size_of_server_simple_open_frame.." bytes")
     end
     parent:set_len(size_of_server_simple_open_frame)
     local display = cme_ebs_ilink3_sbe_v8_6.server_simple_open_frame.display(buffer, packet, parent)
@@ -14082,9 +14083,9 @@ cme_ebs_ilink3_sbe_v8_6.server_simple_open_frame.dissect = function(buffer, offs
     -- Skip element, add fields directly
     local decoded, failure = pcall(cme_ebs_ilink3_sbe_v8_6.server_simple_open_frame.fields, bounded, offset, packet, parent, size_of_server_simple_open_frame)
     if not decoded then
-      undecoded(failure, parent, cme_ebs_ilink3_sbe_v8_6.experts.undecoded, "Server Simple Open Frame does not decode within its "..size_of_server_simple_open_frame.." bytes")
+      undecoded(failure, parent, omi_cme_ebs_ilink3_sbe_v8_6.experts.undecoded, "Server Simple Open Frame does not decode within its "..size_of_server_simple_open_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, "Server Simple Open Frame reads "..(failure - offset).." of its "..size_of_server_simple_open_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Simple Open Frame reads "..(failure - offset).." of its "..size_of_server_simple_open_frame.." bytes")
     end
 
     return index
@@ -14135,7 +14136,7 @@ cme_ebs_ilink3_sbe_v8_6.server_packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_simple_open_frame < 4 then
-      parent:add_proto_expert_info(cme_ebs_ilink3_sbe_v8_6.experts.message_length_too_small, "Server Simple Open Frame of "..size_of_server_simple_open_frame.." bytes ends inside its Simple Open Framing Header")
+      parent:add_proto_expert_info(omi_cme_ebs_ilink3_sbe_v8_6.experts.message_length_too_small, "Server Simple Open Frame of "..size_of_server_simple_open_frame.." bytes ends inside its Simple Open Framing Header")
       return end_of_payload
     end
 
@@ -16432,9 +16433,9 @@ cme_ebs_ilink3_sbe_v8_6.client_simple_open_frame.dissect = function(buffer, offs
     parent = parent:add(omi_cme_ebs_ilink3_sbe_v8_6.fields.client_simple_open_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_ebs_ilink3_sbe_v8_6.client_simple_open_frame.fields, bounded, offset, packet, parent, size_of_client_simple_open_frame)
     if not decoded then
-      undecoded(failure, parent, cme_ebs_ilink3_sbe_v8_6.experts.undecoded, "Client Simple Open Frame does not decode within its "..size_of_client_simple_open_frame.." bytes")
+      undecoded(failure, parent, omi_cme_ebs_ilink3_sbe_v8_6.experts.undecoded, "Client Simple Open Frame does not decode within its "..size_of_client_simple_open_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, "Client Simple Open Frame reads "..(failure - offset).." of its "..size_of_client_simple_open_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Simple Open Frame reads "..(failure - offset).." of its "..size_of_client_simple_open_frame.." bytes")
     end
     parent:set_len(size_of_client_simple_open_frame)
     local display = cme_ebs_ilink3_sbe_v8_6.client_simple_open_frame.display(buffer, packet, parent)
@@ -16445,9 +16446,9 @@ cme_ebs_ilink3_sbe_v8_6.client_simple_open_frame.dissect = function(buffer, offs
     -- Skip element, add fields directly
     local decoded, failure = pcall(cme_ebs_ilink3_sbe_v8_6.client_simple_open_frame.fields, bounded, offset, packet, parent, size_of_client_simple_open_frame)
     if not decoded then
-      undecoded(failure, parent, cme_ebs_ilink3_sbe_v8_6.experts.undecoded, "Client Simple Open Frame does not decode within its "..size_of_client_simple_open_frame.." bytes")
+      undecoded(failure, parent, omi_cme_ebs_ilink3_sbe_v8_6.experts.undecoded, "Client Simple Open Frame does not decode within its "..size_of_client_simple_open_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, "Client Simple Open Frame reads "..(failure - offset).." of its "..size_of_client_simple_open_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cme_ebs_ilink3_sbe_v8_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Simple Open Frame reads "..(failure - offset).." of its "..size_of_client_simple_open_frame.." bytes")
     end
 
     return index
@@ -16498,7 +16499,7 @@ cme_ebs_ilink3_sbe_v8_6.client_packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_simple_open_frame < 4 then
-      parent:add_proto_expert_info(cme_ebs_ilink3_sbe_v8_6.experts.message_length_too_small, "Client Simple Open Frame of "..size_of_client_simple_open_frame.." bytes ends inside its Simple Open Framing Header")
+      parent:add_proto_expert_info(omi_cme_ebs_ilink3_sbe_v8_6.experts.message_length_too_small, "Client Simple Open Frame of "..size_of_client_simple_open_frame.." bytes ends inside its Simple Open Framing Header")
       return end_of_payload
     end
 

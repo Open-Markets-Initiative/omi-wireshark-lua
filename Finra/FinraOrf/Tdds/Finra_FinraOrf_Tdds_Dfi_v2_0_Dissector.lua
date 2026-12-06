@@ -108,10 +108,11 @@ omi_finra_finraorf_tdds_dfi_v2_0.fields.trade_report_long_form_message = ProtoFi
 omi_finra_finraorf_tdds_dfi_v2_0.fields.trade_report_short_form_message = ProtoField.new("Trade Report Short Form Message", "finra.finraorf.tdds.dfi.v2.0.tradereportshortformmessage", ftypes.STRING, nil, nil, nil, "Economized trade report")
 omi_finra_finraorf_tdds_dfi_v2_0.fields.trading_action_message = ProtoField.new("Trading Action Message", "finra.finraorf.tdds.dfi.v2.0.tradingactionmessage", ftypes.STRING, nil, nil, nil, "FINRA will disseminate this message to inform customers of trading actions, such as halts or trading resumptions which affect individual OTCBB or Other OTC securities")
 
--- Finra FinraOrf Tdds Dfi 2.0 Expert Info
-finra_finraorf_tdds_dfi_v2_0.experts = {}
-finra_finraorf_tdds_dfi_v2_0.experts.not_a_number = ProtoExpert.new("finra.finraorf.tdds.dfi.v2.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_finra_finraorf_tdds_dfi_v2_0.experts = { finra_finraorf_tdds_dfi_v2_0.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number = ProtoExpert.new("omi.finra.finraorf.tdds.dfi.v2.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -331,7 +332,7 @@ finra_finraorf_tdds_dfi_v2_0.closing_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.closing_price, range, value, "Closing Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -483,7 +484,7 @@ finra_finraorf_tdds_dfi_v2_0.daily_high_price.dissect = function(buffer, offset,
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.daily_high_price, range, value, "Daily High Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Daily High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Daily High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -544,7 +545,7 @@ finra_finraorf_tdds_dfi_v2_0.daily_low_price.dissect = function(buffer, offset, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.daily_low_price, range, value, "Daily Low Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Daily Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Daily Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -605,7 +606,7 @@ finra_finraorf_tdds_dfi_v2_0.day.dissect = function(buffer, offset, packet, pare
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.day, range, value, "Day: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -643,7 +644,7 @@ finra_finraorf_tdds_dfi_v2_0.high_price.dissect = function(buffer, offset, packe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.high_price, range, value, "High Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -704,7 +705,7 @@ finra_finraorf_tdds_dfi_v2_0.hour.dissect = function(buffer, offset, packet, par
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.hour, range, value, "Hour: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Hour is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Hour is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -742,7 +743,7 @@ finra_finraorf_tdds_dfi_v2_0.last_sale_price.dissect = function(buffer, offset, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.last_sale_price, range, value, "Last Sale Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Last Sale Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Last Sale Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -836,7 +837,7 @@ finra_finraorf_tdds_dfi_v2_0.low_price.dissect = function(buffer, offset, packet
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.low_price, range, value, "Low Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1023,7 +1024,7 @@ finra_finraorf_tdds_dfi_v2_0.message_sequence_number.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1061,7 +1062,7 @@ finra_finraorf_tdds_dfi_v2_0.millisecond.dissect = function(buffer, offset, pack
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.millisecond, range, value, "Millisecond: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Millisecond is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Millisecond is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1099,7 +1100,7 @@ finra_finraorf_tdds_dfi_v2_0.minute.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.minute, range, value, "Minute: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Minute is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Minute is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1137,7 +1138,7 @@ finra_finraorf_tdds_dfi_v2_0.month.dissect = function(buffer, offset, packet, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.month, range, value, "Month: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Month is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Month is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1175,7 +1176,7 @@ finra_finraorf_tdds_dfi_v2_0.net_change_amount.dissect = function(buffer, offset
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.net_change_amount, range, value, "Net Change Amount: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Net Change Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Net Change Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1269,7 +1270,7 @@ finra_finraorf_tdds_dfi_v2_0.original_message_sequence_number.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.original_message_sequence_number, range, value, "Original Message Sequence Number: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Original Message Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Original Message Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1370,7 +1371,7 @@ finra_finraorf_tdds_dfi_v2_0.report_volume.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.report_volume, range, value, "Report Volume: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Report Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Report Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1408,7 +1409,7 @@ finra_finraorf_tdds_dfi_v2_0.report_volume_short.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.report_volume_short, range, value, "Report Volume Short: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Report Volume Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Report Volume Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1617,7 +1618,7 @@ finra_finraorf_tdds_dfi_v2_0.second.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.second, range, value, "Second: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Second is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Second is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1701,7 +1702,7 @@ finra_finraorf_tdds_dfi_v2_0.sellers_sale_days.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.sellers_sale_days, range, value, "Sellers Sale Days: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Sellers Sale Days is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Sellers Sale Days is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1807,7 +1808,7 @@ finra_finraorf_tdds_dfi_v2_0.total_security_volume.dissect = function(buffer, of
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.total_security_volume, range, value, "Total Security Volume: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Total Security Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Total Security Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1921,7 +1922,7 @@ finra_finraorf_tdds_dfi_v2_0.trade_price_short.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.trade_price_short, range, value, "Trade Price Short: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Trade Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Trade Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2004,7 +2005,7 @@ finra_finraorf_tdds_dfi_v2_0.year.dissect = function(buffer, offset, packet, par
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraorf_tdds_dfi_v2_0.fields.year, range, value, "Year: Not Applicable")
-    item:add_proto_expert_info(finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Year is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraorf_tdds_dfi_v2_0.experts.not_a_number, "Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

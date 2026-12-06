@@ -198,12 +198,13 @@ omi_miax_miaxoptions_expressinterface_mei_v2_9_a.fields.leg_index = ProtoField.n
 omi_miax_miaxoptions_expressinterface_mei_v2_9_a.fields.single_side_quote_index = ProtoField.new("Single Side Quote Index", "miax.miaxoptions.expressinterface.mei.v2.9.a.singlesidequoteindex", ftypes.UINT16)
 omi_miax_miaxoptions_expressinterface_mei_v2_9_a.fields.single_side_quote_response_index = ProtoField.new("Single Side Quote Response Index", "miax.miaxoptions.expressinterface.mei.v2.9.a.singlesidequoteresponseindex", ftypes.UINT16)
 
--- Miax MiaxOptions ExpressInterface Mei 2.9.a Expert Info
-miax_miaxoptions_expressinterface_mei_v2_9_a.experts = {}
-miax_miaxoptions_expressinterface_mei_v2_9_a.experts.undecoded = ProtoExpert.new("miax.miaxoptions.expressinterface.mei.v2.9.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-miax_miaxoptions_expressinterface_mei_v2_9_a.experts.trailing_bytes = ProtoExpert.new("miax.miaxoptions.expressinterface.mei.v2.9.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-miax_miaxoptions_expressinterface_mei_v2_9_a.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.miaxoptions.expressinterface.mei.v2.9.a.sesmpacketlengthtoosmall", "Sesm Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts = { miax_miaxoptions_expressinterface_mei_v2_9_a.experts.undecoded, miax_miaxoptions_expressinterface_mei_v2_9_a.experts.trailing_bytes, miax_miaxoptions_expressinterface_mei_v2_9_a.experts.sesm_packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts.undecoded = ProtoExpert.new("omi.miax.miaxoptions.expressinterface.mei.v2.9.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts.trailing_bytes = ProtoExpert.new("omi.miax.miaxoptions.expressinterface.mei.v2.9.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.miaxoptions.expressinterface.mei.v2.9.a.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax MiaxOptions ExpressInterface Mei 2.9.a Formatting
@@ -7125,9 +7126,9 @@ miax_miaxoptions_expressinterface_mei_v2_9_a.sesm_tcp_packet.dissect = function(
     parent = parent:add(omi_miax_miaxoptions_expressinterface_mei_v2_9_a.fields.sesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_expressinterface_mei_v2_9_a.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, miax_miaxoptions_expressinterface_mei_v2_9_a.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_miaxoptions_expressinterface_mei_v2_9_a.experts.trailing_bytes, "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
     parent:set_len(size_of_sesm_tcp_packet)
     local display = miax_miaxoptions_expressinterface_mei_v2_9_a.sesm_tcp_packet.display(buffer, packet, parent)
@@ -7138,9 +7139,9 @@ miax_miaxoptions_expressinterface_mei_v2_9_a.sesm_tcp_packet.dissect = function(
     -- Skip element, add fields directly
     local decoded, failure = pcall(miax_miaxoptions_expressinterface_mei_v2_9_a.sesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_sesm_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, miax_miaxoptions_expressinterface_mei_v2_9_a.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts.undecoded, "Sesm Tcp Packet does not decode within its "..size_of_sesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_miaxoptions_expressinterface_mei_v2_9_a.experts.trailing_bytes, "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sesm Tcp Packet reads "..(failure - offset).." of its "..size_of_sesm_tcp_packet.." bytes")
     end
 
     return index
@@ -7191,7 +7192,7 @@ miax_miaxoptions_expressinterface_mei_v2_9_a.packet.dissect = function(buffer, p
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_sesm_tcp_packet < 3 then
-      parent:add_proto_expert_info(miax_miaxoptions_expressinterface_mei_v2_9_a.experts.sesm_packet_length_too_small, "Sesm Tcp Packet of "..size_of_sesm_tcp_packet.." bytes ends inside its Sesm Packet Header")
+      parent:add_proto_expert_info(omi_miax_miaxoptions_expressinterface_mei_v2_9_a.experts.sesm_packet_length_too_small, "Sesm Tcp Packet of "..size_of_sesm_tcp_packet.." bytes ends inside its Sesm Packet Header")
       return end_of_payload
     end
 

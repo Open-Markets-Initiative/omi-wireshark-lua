@@ -68,11 +68,12 @@ omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.order_updated_messag
 omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_information_message = ProtoField.new("Symbol Information Message", "imperative.intelligentcross.snapshot.aspen.v1.08.symbolinformationmessage", ftypes.STRING, nil, nil, nil, "Symbol Information")
 omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.symbol_state_message = ProtoField.new("Symbol State Message", "imperative.intelligentcross.snapshot.aspen.v1.08.symbolstatemessage", ftypes.STRING, nil, nil, nil, "Symbol State")
 
--- Imperative IntelligentCross Snapshot Aspen 1.08 Expert Info
-imperative_intelligentcross_snapshot_aspen_v1_08.experts = {}
-imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number = ProtoExpert.new("imperative.intelligentcross.snapshot.aspen.v1.08.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small = ProtoExpert.new("imperative.intelligentcross.snapshot.aspen.v1.08.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts = { imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number, imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number = ProtoExpert.new("omi.imperative.intelligentcross.snapshot.aspen.v1.08.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small = ProtoExpert.new("omi.imperative.intelligentcross.snapshot.aspen.v1.08.lengthtoosmall", "Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Imperative IntelligentCross Snapshot Aspen 1.08 Formatting
@@ -392,7 +393,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.login_sequence.dissect = functi
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.login_sequence, range, value, "Login Sequence: Not Applicable")
-    item:add_proto_expert_info(imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number, "Login Sequence is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number, "Login Sequence is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -430,7 +431,7 @@ imperative_intelligentcross_snapshot_aspen_v1_08.market_day_identifier.dissect =
   if value == nil then
     value = 0
     local item = parent:add(omi_imperative_intelligentcross_snapshot_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
-    item:add_proto_expert_info(imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1936,7 +1937,7 @@ function omi_imperative_intelligentcross_snapshot_aspen_v1_08.dissector(buffer, 
       local size = buffer(index, 2):le_uint()
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 3 then
-        parent:add_proto_expert_info(imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small, "Client Packet of "..size.." bytes ends inside its Client Packet Header")
+        parent:add_proto_expert_info(omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small, "Client Packet of "..size.." bytes ends inside its Client Packet Header")
         return length
       end
 
@@ -1973,7 +1974,7 @@ function omi_imperative_intelligentcross_snapshot_aspen_v1_08.dissector(buffer, 
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 3 then
-      parent:add_proto_expert_info(imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small, "Server Packet of "..size.." bytes ends inside its Server Packet Header")
+      parent:add_proto_expert_info(omi_imperative_intelligentcross_snapshot_aspen_v1_08.experts.length_too_small, "Server Packet of "..size.." bytes ends inside its Server Packet Header")
       return length
     end
 

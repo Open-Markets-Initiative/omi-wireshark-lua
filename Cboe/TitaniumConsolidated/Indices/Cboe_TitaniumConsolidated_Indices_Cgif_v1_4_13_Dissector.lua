@@ -74,11 +74,12 @@ omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.md_entries_index = Pro
 omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.message_index = ProtoField.new("Message Index", "cboe.titaniumconsolidated.indices.cgif.v1.4.13.messageindex", ftypes.UINT16)
 omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "cboe.titaniumconsolidated.indices.cgif.v1.4.13.messagesequencenumber", ftypes.UINT64)
 
--- Cboe TitaniumConsolidated Indices Cgif 1.4.13 Expert Info
-cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts = {}
-cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded = ProtoExpert.new("cboe.titaniumconsolidated.indices.cgif.v1.4.13.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes = ProtoExpert.new("cboe.titaniumconsolidated.indices.cgif.v1.4.13.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts = { cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded, cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded = ProtoExpert.new("omi.cboe.titaniumconsolidated.indices.cgif.v1.4.13.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes = ProtoExpert.new("omi.cboe.titaniumconsolidated.indices.cgif.v1.4.13.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe TitaniumConsolidated Indices Cgif 1.4.13 Formatting
@@ -1722,9 +1723,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.message.dissect = function(buffer
     parent = parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(cboe_titaniumconsolidated_indices_cgif_v1_4_13.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.message.display(buffer, packet, parent)
@@ -1735,9 +1736,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.message.dissect = function(buffer
     -- Skip element, add fields directly
     local decoded, failure = pcall(cboe_titaniumconsolidated_indices_cgif_v1_4_13.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

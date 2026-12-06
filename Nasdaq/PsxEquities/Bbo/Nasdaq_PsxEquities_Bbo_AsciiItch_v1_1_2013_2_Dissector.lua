@@ -57,11 +57,12 @@ omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.fields.system_event_message = P
 omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.fields.message_index = ProtoField.new("Message Index", "nasdaq.psxequities.bbo.asciiitch.v1.1.2013.2.messageindex", ftypes.UINT16)
 omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.psxequities.bbo.asciiitch.v1.1.2013.2.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq PsxEquities Bbo AsciiItch 1.1.2013.2 Expert Info
-nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts = {}
-nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.psxequities.bbo.asciiitch.v1.1.2013.2.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number = ProtoExpert.new("nasdaq.psxequities.bbo.asciiitch.v1.1.2013.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts = { nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.message_after_end_of_session, nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.psxequities.bbo.asciiitch.v1.1.2013.2.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number = ProtoExpert.new("omi.nasdaq.psxequities.bbo.asciiitch.v1.1.2013.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq PsxEquities Bbo AsciiItch 1.1.2013.2 Formatting
@@ -504,7 +505,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.psx_best_bid_price.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.fields.psx_best_bid_price, range, value, "Psx Best Bid Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Psx Best Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Psx Best Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -543,7 +544,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.psx_best_bid_size.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.fields.psx_best_bid_size, range, value, "Psx Best Bid Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Psx Best Bid Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Psx Best Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -587,7 +588,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.psx_best_offer_price.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.fields.psx_best_offer_price, range, value, "Psx Best Offer Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Psx Best Offer Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Psx Best Offer Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -626,7 +627,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.psx_best_offer_size.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.fields.psx_best_offer_size, range, value, "Psx Best Offer Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Psx Best Offer Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Psx Best Offer Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -957,7 +958,7 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.timestamp.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1486,9 +1487,9 @@ nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.messages.dissect = function(buffer,
     -- End Of Session: the session ends here, nothing in the packet may follow it
     if message_length == 0 then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v1_1_2013_2.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

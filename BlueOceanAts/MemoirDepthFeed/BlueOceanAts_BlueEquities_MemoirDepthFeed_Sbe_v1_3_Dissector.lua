@@ -80,11 +80,12 @@ omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.session_shutdown =
 omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_index = ProtoField.new("Message Index", "blueoceanats.blueequities.memoirdepthfeed.sbe.v1.3.messageindex", ftypes.UINT16)
 omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "blueoceanats.blueequities.memoirdepthfeed.sbe.v1.3.messagesequencenumber", ftypes.UINT64)
 
--- BlueOceanAts BlueEquities MemoirDepthFeed Sbe 1.3 Expert Info
-blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts = {}
-blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded = ProtoExpert.new("blueoceanats.blueequities.memoirdepthfeed.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("blueoceanats.blueequities.memoirdepthfeed.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts = { blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded = ProtoExpert.new("omi.blueoceanats.blueequities.memoirdepthfeed.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.blueoceanats.blueequities.memoirdepthfeed.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- BlueOceanAts BlueEquities MemoirDepthFeed Sbe 1.3 Formatting
@@ -1910,9 +1911,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.dissect = functio
     parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.display(buffer, packet, parent)
@@ -1923,9 +1924,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.dissect = functio
     -- Skip element, add fields directly
     local decoded, failure = pcall(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -1983,9 +1984,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.dissect = function(bu
     parent = parent:add(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.display(buffer, packet, parent)
@@ -1996,9 +1997,9 @@ blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_blueoceanats_blueequities_memoirdepthfeed_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

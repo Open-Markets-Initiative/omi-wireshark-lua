@@ -261,10 +261,11 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.otc_bond_types_per_investor_m
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.synthetic_etf_constituents_message = ProtoField.new("Synthetic Etf Constituents Message", "koscom.mdcsrealtime.koscom.exture.v1.20.syntheticetfconstituentsmessage", ftypes.STRING, nil, nil, nil, "Synthetic ETF basic index composition constituents.")
 omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.wisefn_index_message = ProtoField.new("Wisefn Index Message", "koscom.mdcsrealtime.koscom.exture.v1.20.wisefnindexmessage", ftypes.STRING, nil, nil, nil, "WISEfn equity index real-time message. Identical field layout to the Mkf Index Message.")
 
--- Koscom MdcsRealtime Koscom Exture 1.20 Expert Info
-koscom_mdcsrealtime_koscom_exture_v1_20.experts = {}
-koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number = ProtoExpert.new("koscom.mdcsrealtime.koscom.exture.v1.20.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts = { koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number = ProtoExpert.new("omi.koscom.mdcsrealtime.koscom.exture.v1.20.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Koscom MdcsRealtime Koscom Exture 1.20 Formatting
@@ -435,7 +436,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.appraised_value.dissect = function(buffe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.appraised_value, range, value, "Appraised Value: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Appraised Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Appraised Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -473,7 +474,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_best_order.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.ask_best_order, range, value, "Ask Best Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Best Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Best Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -511,7 +512,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_quote_number.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.ask_quote_number, range, value, "Ask Quote Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Quote Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Quote Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -549,7 +550,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_value_institution.dissect = 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.ask_trading_value_institution, range, value, "Ask Trading Value Institution: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Trading Value Institution is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Trading Value Institution is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -587,7 +588,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_value_investor.dissect = fun
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.ask_trading_value_investor, range, value, "Ask Trading Value Investor: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Trading Value Investor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Trading Value Investor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -625,7 +626,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_volume_institution.dissect =
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.ask_trading_volume_institution, range, value, "Ask Trading Volume Institution: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Trading Volume Institution is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Trading Volume Institution is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -663,7 +664,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_trading_volume_investor.dissect = fu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.ask_trading_volume_investor, range, value, "Ask Trading Volume Investor: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Trading Volume Investor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Trading Volume Investor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -707,7 +708,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_yield_institution.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.ask_yield_institution, range, value, "Ask Yield Institution: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Yield Institution is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Yield Institution is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -752,7 +753,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.ask_yield_investor.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.ask_yield_investor, range, value, "Ask Yield Investor: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Yield Investor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Ask Yield Investor is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -791,7 +792,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.available_lending_quantity.dissect = fun
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.available_lending_quantity, range, value, "Available Lending Quantity: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Available Lending Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Available Lending Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -835,7 +836,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_convexity.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.average_convexity, range, value, "Average Convexity: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Convexity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -880,7 +881,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_duration.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.average_duration, range, value, "Average Duration: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Duration is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -942,7 +943,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_duration_nullable.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.average_duration_nullable, range, value, "Average Duration Nullable: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Duration Nullable is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Duration Nullable is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -987,7 +988,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_forward_ytm.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.average_forward_ytm, range, value, "Average Forward Ytm: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Forward Ytm is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Forward Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -1049,7 +1050,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_forward_ytm_nullable.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.average_forward_ytm_nullable, range, value, "Average Forward Ytm Nullable: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Forward Ytm Nullable is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Forward Ytm Nullable is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -1094,7 +1095,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.average_ytm.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.average_ytm, range, value, "Average Ytm: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Ytm is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Average Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -1139,7 +1140,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.based_fx.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.based_fx, range, value, "Based Fx: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Based Fx is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Based Fx is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1183,7 +1184,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.basis_price_after_action.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.basis_price_after_action, range, value, "Basis Price After Action: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Basis Price After Action is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Basis Price After Action is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1226,7 +1227,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.basis_price_before_action.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.basis_price_before_action, range, value, "Basis Price Before Action: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Basis Price Before Action is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Basis Price Before Action is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1264,7 +1265,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.best_ask_order.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.best_ask_order, range, value, "Best Ask Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Best Ask Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Best Ask Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1302,7 +1303,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.best_bid_order.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.best_bid_order, range, value, "Best Bid Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Best Bid Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Best Bid Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1340,7 +1341,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_best_order.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bid_best_order, range, value, "Bid Best Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Best Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Best Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1378,7 +1379,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_quote_number.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bid_quote_number, range, value, "Bid Quote Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Quote Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Quote Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1416,7 +1417,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_value_institution.dissect = 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bid_trading_value_institution, range, value, "Bid Trading Value Institution: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Trading Value Institution is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Trading Value Institution is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1454,7 +1455,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_value_investor.dissect = fun
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bid_trading_value_investor, range, value, "Bid Trading Value Investor: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Trading Value Investor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Trading Value Investor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1492,7 +1493,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_volume_institution.dissect =
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bid_trading_volume_institution, range, value, "Bid Trading Volume Institution: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Trading Volume Institution is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Trading Volume Institution is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1530,7 +1531,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_trading_volume_investor.dissect = fu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bid_trading_volume_investor, range, value, "Bid Trading Volume Investor: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Trading Volume Investor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Trading Volume Investor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1574,7 +1575,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_yield_institution.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bid_yield_institution, range, value, "Bid Yield Institution: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Yield Institution is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Yield Institution is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1619,7 +1620,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bid_yield_investor.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bid_yield_investor, range, value, "Bid Yield Investor: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Yield Investor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Bid Yield Investor is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -1794,7 +1795,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.call_re_investment_index.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.call_re_investment_index, range, value, "Call Re Investment Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Call Re Investment Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Call Re Investment Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1926,7 +1927,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.clean_price_index.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.clean_price_index, range, value, "Clean Price Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Clean Price Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Clean Price Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1965,7 +1966,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.closing_price.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.closing_price, range, value, "Closing Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2065,7 +2066,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.comparison.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.comparison, range, value, "Comparison: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Comparison is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Comparison is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2160,7 +2161,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_constituents_number.dissect 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_constituents_number, range, value, "Composition Constituents Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Composition Constituents Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Composition Constituents Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2277,7 +2278,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_number.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_issue_number, range, value, "Composition Issue Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Composition Issue Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Composition Issue Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2321,7 +2322,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_ratio.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_ratio, range, value, "Composition Ratio: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Composition Ratio is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Composition Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2406,7 +2407,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.cu_unit_sharenumber_of_contractkrw_cashu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.cu_unit_sharenumber_of_contractkrw_cashusd_cashconverted_amountkrw, range, value, "CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW): Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW) is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "CU unit share/Number of contract/KRW Cash/USD Cash/Converted amount(KRW) is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2467,7 +2468,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.data_seq_number.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.data_seq_number, range, value, "Data Seq Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Data Seq Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Data Seq Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2625,7 +2626,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.day_before_previous_days_non_taxable_bas
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.day_before_previous_days_non_taxable_base_price_for_overseas_stocks, range, value, "Day Before Previous Days Non Taxable Base Price For Overseas Stocks: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Day Before Previous Days Non Taxable Base Price For Overseas Stocks is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Day Before Previous Days Non Taxable Base Price For Overseas Stocks is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2670,7 +2671,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.disparate_ratio, range, value, "Disparate Ratio: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Disparate Ratio is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Disparate Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2738,7 +2739,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.during_market_hours_final_iv.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.during_market_hours_final_iv, range, value, "During Market Hours Final Iv: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "During Market Hours Final Iv is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "During Market Hours Final Iv is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2783,7 +2784,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.during_marketfinal_market_nav.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.during_marketfinal_market_nav, range, value, "During Marketfinal Market Nav: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "During Marketfinal Market Nav is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "During Marketfinal Market Nav is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2828,7 +2829,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.during_marketfinal_nav.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.during_marketfinal_nav, range, value, "During Marketfinal Nav: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "During Marketfinal Nav is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "During Marketfinal Nav is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2894,7 +2895,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_cu_quantity.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.etf_cu_quantity, range, value, "Etf Cu Quantity: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Cu Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Cu Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2932,7 +2933,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_flow_net_asset_total_amount.dissect 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.etf_flow_net_asset_total_amount, range, value, "Etf Flow Net Asset Total Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Flow Net Asset Total Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Flow Net Asset Total Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2976,7 +2977,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_final_net_asset_value.dissec
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.etf_foreign_final_net_asset_value, range, value, "Etf Foreign Final Net Asset Value: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Foreign Final Net Asset Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Foreign Final Net Asset Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -3015,7 +3016,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_flow_net_asset_total_amount.
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.etf_foreign_flow_net_asset_total_amount, range, value, "Etf Foreign Flow Net Asset Total Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Foreign Flow Net Asset Total Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Foreign Flow Net Asset Total Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3076,7 +3077,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_foreign_net_asset_value_amount.disse
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.etf_foreign_net_asset_value_amount, range, value, "Etf Foreign Net Asset Value Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Foreign Net Asset Value Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Foreign Net Asset Value Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3120,7 +3121,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.etf_net_asset_value_amount.dissect = fun
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.etf_net_asset_value_amount, range, value, "Etf Net Asset Value Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Net Asset Value Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Etf Net Asset Value Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -3556,7 +3557,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.futures_basis_price.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.futures_basis_price, range, value, "Futures Basis Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Futures Basis Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Futures Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -3618,7 +3619,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.futures_basis_price_nullable.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.futures_basis_price_nullable, range, value, "Futures Basis Price Nullable: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Futures Basis Price Nullable is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Futures Basis Price Nullable is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -3680,7 +3681,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.high_price.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.high_price, range, value, "High Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3751,7 +3752,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.index.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.index, range, value, "Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -3869,7 +3870,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.intrinsic_volatility.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.intrinsic_volatility, range, value, "Intrinsic Volatility: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Intrinsic Volatility is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Intrinsic Volatility is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -4015,7 +4016,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.low_price.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.low_price, range, value, "Low Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4058,7 +4059,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.lower_limit_price_after_action.dissect =
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.lower_limit_price_after_action, range, value, "Lower Limit Price After Action: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Lower Limit Price After Action is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Lower Limit Price After Action is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4101,7 +4102,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.lower_limit_price_before_action.dissect 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.lower_limit_price_before_action, range, value, "Lower Limit Price Before Action: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Lower Limit Price Before Action is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Lower Limit Price Before Action is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4145,7 +4146,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.market_base_rate.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.market_base_rate, range, value, "Market Base Rate: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Market Base Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Market Base Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -4213,7 +4214,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.market_price_index.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.market_price_index, range, value, "Market Price Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Market Price Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Market Price Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -4275,7 +4276,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.net_assets_amount.dissect = function(buf
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.net_assets_amount, range, value, "Net Assets Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Net Assets Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Net Assets Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4313,7 +4314,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.number_of_free_floating_etf_shares.disse
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.number_of_free_floating_etf_shares, range, value, "Number Of Free Floating Etf Shares: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Number Of Free Floating Etf Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Number Of Free Floating Etf Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4443,7 +4444,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.original_price_compare_remaining_quantit
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.original_price_compare_remaining_quantity_of_order, range, value, "Original Price Compare Remaining Quantity Of Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Original Price Compare Remaining Quantity Of Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Original Price Compare Remaining Quantity Of Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4527,7 +4528,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.original_sequence_number.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.original_sequence_number, range, value, "Original Sequence Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Original Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Original Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4565,7 +4566,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.originally_registered_number.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.originally_registered_number, range, value, "Originally Registered Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Originally Registered Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Originally Registered Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4626,7 +4627,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.par_value_amount_cash_amount_converted_a
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.par_value_amount_cash_amount_converted_amount_krw, range, value, "Par Value Amount Cash Amount Converted Amount Krw: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Par Value Amount Cash Amount Converted Amount Krw is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Par Value Amount Cash Amount Converted Amount Krw is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4670,7 +4671,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.prerequisite_cost.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.prerequisite_cost, range, value, "Prerequisite Cost: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Prerequisite Cost is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Prerequisite Cost is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -4715,7 +4716,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.pretax_unit_price.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.pretax_unit_price, range, value, "Pretax Unit Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Pretax Unit Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Pretax Unit Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -4760,7 +4761,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.pretax_yield.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.pretax_yield, range, value, "Pretax Yield: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Pretax Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Pretax Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -4805,7 +4806,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_cash_dividend_amount.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.previous_days_cash_dividend_amount, range, value, "Previous Days Cash Dividend Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Cash Dividend Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Cash Dividend Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -4850,7 +4851,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_iv.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.previous_days_iv, range, value, "Previous Days Iv: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Iv is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Iv is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -4895,7 +4896,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_non_taxable_base_price_bef
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.previous_days_non_taxable_base_price_before_dividend_for_overseas_stocks, range, value, "Previous Days Non Taxable Base Price Before Dividend For Overseas Stocks: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Non Taxable Base Price Before Dividend For Overseas Stocks is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Non Taxable Base Price Before Dividend For Overseas Stocks is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -4940,7 +4941,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_non_taxable_base_price_for
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.previous_days_non_taxable_base_price_for_overseas_stocks, range, value, "Previous Days Non Taxable Base Price For Overseas Stocks: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Non Taxable Base Price For Overseas Stocks is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Non Taxable Base Price For Overseas Stocks is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -4985,7 +4986,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_tax_base_nav.dissect = fun
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.previous_days_tax_base_nav, range, value, "Previous Days Tax Base Nav: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Tax Base Nav is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Tax Base Nav is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -5030,7 +5031,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_days_tax_base_nav_before_divide
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.previous_days_tax_base_nav_before_dividend, range, value, "Previous Days Tax Base Nav Before Dividend: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Tax Base Nav Before Dividend is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Days Tax Base Nav Before Dividend is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -5069,7 +5070,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_isin_of_replacement.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.previous_isin_of_replacement, range, value, "Previous Isin Of Replacement: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Isin Of Replacement is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Isin Of Replacement is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5113,7 +5114,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.previous_nav.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.previous_nav, range, value, "Previous Nav: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Nav is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Previous Nav is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -5152,7 +5153,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.price.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5190,7 +5191,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.price_compare_remaining_quantity_of_orde
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.price_compare_remaining_quantity_of_order, range, value, "Price Compare Remaining Quantity Of Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Price Compare Remaining Quantity Of Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Price Compare Remaining Quantity Of Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5234,7 +5235,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.price_quotes_trading.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.price_quotes_trading, range, value, "Price Quotes Trading: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Price Quotes Trading is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Price Quotes Trading is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -5358,7 +5359,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.profit_rate_quotes_trading.dissect = fun
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.profit_rate_quotes_trading, range, value, "Profit Rate Quotes Trading: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Profit Rate Quotes Trading is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Profit Rate Quotes Trading is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -5397,7 +5398,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.quantity.dissect = function(buffer, offs
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.quantity, range, value, "Quantity: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5560,7 +5561,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.registered_number.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.registered_number, range, value, "Registered Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Registered Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Registered Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5625,7 +5626,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_ask_best_order.dis
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.remaining_quantity_of_ask_best_order, range, value, "Remaining Quantity Of Ask Best Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Remaining Quantity Of Ask Best Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Remaining Quantity Of Ask Best Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5663,7 +5664,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_best_ask_order.dis
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.remaining_quantity_of_best_ask_order, range, value, "Remaining Quantity Of Best Ask Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Remaining Quantity Of Best Ask Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Remaining Quantity Of Best Ask Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5701,7 +5702,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_best_bid_order.dis
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.remaining_quantity_of_best_bid_order, range, value, "Remaining Quantity Of Best Bid Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Remaining Quantity Of Best Bid Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Remaining Quantity Of Best Bid Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5739,7 +5740,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.remaining_quantity_of_bid_best_order.dis
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.remaining_quantity_of_bid_best_order, range, value, "Remaining Quantity Of Bid Best Order: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Remaining Quantity Of Bid Best Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Remaining Quantity Of Bid Best Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5800,7 +5801,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.risk_appraisal_amount.dissect = function
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.risk_appraisal_amount, range, value, "Risk Appraisal Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Risk Appraisal Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Risk Appraisal Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5844,7 +5845,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.risk_appraisal_amount_rate.dissect = fun
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.risk_appraisal_amount_rate, range, value, "Risk Appraisal Amount Rate: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Risk Appraisal Amount Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Risk Appraisal Amount Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -5883,7 +5884,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.securities_company_number.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.securities_company_number, range, value, "Securities Company Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Securities Company Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Securities Company Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5921,7 +5922,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.security_appraisal_amount.dissect = func
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.security_appraisal_amount, range, value, "Security Appraisal Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Security Appraisal Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Security Appraisal Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5965,7 +5966,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.security_rate.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.security_rate, range, value, "Security Rate: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Security Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Security Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -6010,7 +6011,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_delta, range, value, "Sensitivity Delta: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Delta is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Delta is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -6078,7 +6079,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_gamma, range, value, "Sensitivity Gamma: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Gamma is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Gamma is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -6146,7 +6147,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_rho, range, value, "Sensitivity Rho: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Rho is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Rho is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -6214,7 +6215,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_theta, range, value, "Sensitivity Theta: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Theta is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Theta is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -6282,7 +6283,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_vega, range, value, "Sensitivity Vega: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Vega is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sensitivity Vega is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -6344,7 +6345,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.seq_number.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.seq_number, range, value, "Seq Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Seq Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Seq Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6382,7 +6383,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sequence_number.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6609,7 +6610,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.tax_base_nav_as_of_the_day_before_the_pr
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.tax_base_nav_as_of_the_day_before_the_previous_day, range, value, "Tax Base Nav As Of The Day Before The Previous Day: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Tax Base Nav As Of The Day Before The Previous Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Tax Base Nav As Of The Day Before The Previous Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -6654,7 +6655,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.theoretical_warrant_price.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.theoretical_warrant_price, range, value, "Theoretical Warrant Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Theoretical Warrant Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Theoretical Warrant Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -6720,7 +6721,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_danger_exposure_amount.dissect = f
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_danger_exposure_amount, range, value, "Total Danger Exposure Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Danger Exposure Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Danger Exposure Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6764,7 +6765,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_profit_index.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_profit_index, range, value, "Total Profit Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Profit Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Profit Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -6803,7 +6804,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_remaining_quantity_of_ask.dissect 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_remaining_quantity_of_ask, range, value, "Total Remaining Quantity Of Ask: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Remaining Quantity Of Ask is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Remaining Quantity Of Ask is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6841,7 +6842,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_remaining_quantity_of_bid.dissect 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_remaining_quantity_of_bid, range, value, "Total Remaining Quantity Of Bid: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Remaining Quantity Of Bid is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Remaining Quantity Of Bid is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6879,7 +6880,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_trading_accumulated_value.dissect 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_trading_accumulated_value, range, value, "Total Trading Accumulated Value: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Trading Accumulated Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Trading Accumulated Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6917,7 +6918,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.total_trading_accumulated_volume.dissect
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.total_trading_accumulated_volume, range, value, "Total Trading Accumulated Volume: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Trading Accumulated Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Total Trading Accumulated Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7023,7 +7024,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.tracking_error.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.tracking_error, range, value, "Tracking Error: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Tracking Error is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Tracking Error is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -7112,7 +7113,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_number.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_number, range, value, "Trading Number: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7150,7 +7151,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_price.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_price, range, value, "Trading Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7188,7 +7189,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_price_compare_remaining_quantity
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_price_compare_remaining_quantity_of_ask, range, value, "Trading Price Compare Remaining Quantity Of Ask: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Price Compare Remaining Quantity Of Ask is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Price Compare Remaining Quantity Of Ask is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7226,7 +7227,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_price_compare_remaining_quantity
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_price_compare_remaining_quantity_of_bid, range, value, "Trading Price Compare Remaining Quantity Of Bid: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Price Compare Remaining Quantity Of Bid is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Price Compare Remaining Quantity Of Bid is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7314,7 +7315,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_value.dissect = function(buffer,
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_value, range, value, "Trading Value: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7352,7 +7353,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_volume_long.dissect = function(b
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_volume_long, range, value, "Trading Volume Long: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Volume Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Volume Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7390,7 +7391,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_volume_short.dissect = function(
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_volume_short, range, value, "Trading Volume Short: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Volume Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Trading Volume Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7461,7 +7462,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.upper_limit_price_after_action.dissect =
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.upper_limit_price_after_action, range, value, "Upper Limit Price After Action: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Upper Limit Price After Action is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Upper Limit Price After Action is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7504,7 +7505,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.upper_limit_price_before_action.dissect 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.upper_limit_price_before_action, range, value, "Upper Limit Price Before Action: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Upper Limit Price Before Action is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Upper Limit Price Before Action is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7542,7 +7543,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.volume.dissect = function(buffer, offset
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.volume, range, value, "Volume: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7580,7 +7581,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.weighted_average_stock_price.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.weighted_average_stock_price, range, value, "Weighted Average Stock Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Weighted Average Stock Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Weighted Average Stock Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7624,7 +7625,7 @@ koscom_mdcsrealtime_koscom_exture_v1_20.zero_re_investment_index.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.zero_re_investment_index, range, value, "Zero Re Investment Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Zero Re Investment Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number, "Zero Re Investment Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000

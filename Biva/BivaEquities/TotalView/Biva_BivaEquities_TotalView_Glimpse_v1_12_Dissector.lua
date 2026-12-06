@@ -109,13 +109,14 @@ omi_biva_bivaequities_totalview_glimpse_v1_12.fields.unsequenced_data_packet = P
 omi_biva_bivaequities_totalview_glimpse_v1_12.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "biva.bivaequities.totalview.glimpse.v1.12.sequenceddatapacketsequencenumber", ftypes.UINT64)
 omi_biva_bivaequities_totalview_glimpse_v1_12.fields.timestamp = ProtoField.new("Timestamp", "biva.bivaequities.totalview.glimpse.v1.12.timestamp", ftypes.UINT64)
 
--- Biva BivaEquities TotalView Glimpse 1.12 Expert Info
-biva_bivaequities_totalview_glimpse_v1_12.experts = {}
-biva_bivaequities_totalview_glimpse_v1_12.experts.not_a_number = ProtoExpert.new("biva.bivaequities.totalview.glimpse.v1.12.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded = ProtoExpert.new("biva.bivaequities.totalview.glimpse.v1.12.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes = ProtoExpert.new("biva.bivaequities.totalview.glimpse.v1.12.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-biva_bivaequities_totalview_glimpse_v1_12.experts.packet_length_too_small = ProtoExpert.new("biva.bivaequities.totalview.glimpse.v1.12.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_biva_bivaequities_totalview_glimpse_v1_12.experts = { biva_bivaequities_totalview_glimpse_v1_12.experts.not_a_number, biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, biva_bivaequities_totalview_glimpse_v1_12.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_biva_bivaequities_totalview_glimpse_v1_12.experts.not_a_number = ProtoExpert.new("omi.biva.bivaequities.totalview.glimpse.v1.12.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded = ProtoExpert.new("omi.biva.bivaequities.totalview.glimpse.v1.12.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes = ProtoExpert.new("omi.biva.bivaequities.totalview.glimpse.v1.12.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_biva_bivaequities_totalview_glimpse_v1_12.experts.packet_length_too_small = ProtoExpert.new("omi.biva.bivaequities.totalview.glimpse.v1.12.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Biva BivaEquities TotalView Glimpse 1.12 Formatting
@@ -310,7 +311,7 @@ biva_bivaequities_totalview_glimpse_v1_12.accepted_sequence_number.dissect = fun
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_biva_bivaequities_totalview_glimpse_v1_12.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(biva_bivaequities_totalview_glimpse_v1_12.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_biva_bivaequities_totalview_glimpse_v1_12.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1333,7 +1334,7 @@ biva_bivaequities_totalview_glimpse_v1_12.requested_sequence_number.dissect = fu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_biva_bivaequities_totalview_glimpse_v1_12.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(biva_bivaequities_totalview_glimpse_v1_12.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_biva_bivaequities_totalview_glimpse_v1_12.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2862,9 +2863,9 @@ biva_bivaequities_totalview_glimpse_v1_12.server_soup_bin_tcp_packet.dissect = f
     parent = parent:add(omi_biva_bivaequities_totalview_glimpse_v1_12.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(biva_bivaequities_totalview_glimpse_v1_12.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_bin_tcp_packet)
     local display = biva_bivaequities_totalview_glimpse_v1_12.server_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -2875,9 +2876,9 @@ biva_bivaequities_totalview_glimpse_v1_12.server_soup_bin_tcp_packet.dissect = f
     -- Skip element, add fields directly
     local decoded, failure = pcall(biva_bivaequities_totalview_glimpse_v1_12.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -2938,7 +2939,7 @@ biva_bivaequities_totalview_glimpse_v1_12.server_packet.dissect = function(buffe
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(biva_bivaequities_totalview_glimpse_v1_12.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
+      parent:add_proto_expert_info(omi_biva_bivaequities_totalview_glimpse_v1_12.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
       return end_of_payload
     end
 
@@ -3206,9 +3207,9 @@ biva_bivaequities_totalview_glimpse_v1_12.client_soup_bin_tcp_packet.dissect = f
     parent = parent:add(omi_biva_bivaequities_totalview_glimpse_v1_12.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(biva_bivaequities_totalview_glimpse_v1_12.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_bin_tcp_packet)
     local display = biva_bivaequities_totalview_glimpse_v1_12.client_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -3219,9 +3220,9 @@ biva_bivaequities_totalview_glimpse_v1_12.client_soup_bin_tcp_packet.dissect = f
     -- Skip element, add fields directly
     local decoded, failure = pcall(biva_bivaequities_totalview_glimpse_v1_12.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_biva_bivaequities_totalview_glimpse_v1_12.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_biva_bivaequities_totalview_glimpse_v1_12.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -3272,7 +3273,7 @@ biva_bivaequities_totalview_glimpse_v1_12.client_packet.dissect = function(buffe
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(biva_bivaequities_totalview_glimpse_v1_12.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
+      parent:add_proto_expert_info(omi_biva_bivaequities_totalview_glimpse_v1_12.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
       return end_of_payload
     end
 

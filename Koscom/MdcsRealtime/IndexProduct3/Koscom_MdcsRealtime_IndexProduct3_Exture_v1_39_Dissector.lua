@@ -95,10 +95,11 @@ omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.krx_estimated_index_me
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.krx_index_message = ProtoField.new("Krx Index Message", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.krxindexmessage", ftypes.STRING, nil, nil, nil, "Krx Index real-time message. Reports current index value, change against previous day, accumulated trading volume, and accumulated trading value for one index. The Index ID field identifies which index group (KRX Index Group 1/2/3, Sector A/B, Gold Spot, or Equity Derivatives) this record belongs to.")
 omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.polling_data_message = ProtoField.new("Polling Data Message", "koscom.mdcsrealtime.indexproduct3.exture.v1.39.pollingdatamessage", ftypes.STRING, nil, nil, nil, "Polling data transmitted at one-minute intervals on every market data feed. Carries Current Time as a heartbeat.")
 
--- Koscom MdcsRealtime IndexProduct3 Exture 1.39 Expert Info
-koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts = {}
-koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number = ProtoExpert.new("koscom.mdcsrealtime.indexproduct3.exture.v1.39.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts = { koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number = ProtoExpert.new("omi.koscom.mdcsrealtime.indexproduct3.exture.v1.39.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Koscom MdcsRealtime IndexProduct3 Exture 1.39 Formatting
@@ -260,7 +261,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.accumulated_cash.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.accumulated_cash, range, value, "Accumulated Cash: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Accumulated Cash is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Accumulated Cash is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -298,7 +299,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.accumulated_trading_value.dissect
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.accumulated_trading_value, range, value, "Accumulated Trading Value: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Accumulated Trading Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Accumulated Trading Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -336,7 +337,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.accumulated_trading_volume.dissec
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.accumulated_trading_volume, range, value, "Accumulated Trading Volume: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Accumulated Trading Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Accumulated Trading Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -381,7 +382,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_convexity.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_convexity, range, value, "Average Convexity: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Convexity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -426,7 +427,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_coupon_price.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_coupon_price, range, value, "Average Coupon Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Coupon Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Coupon Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -471,7 +472,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_current_yield.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_current_yield, range, value, "Average Current Yield: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Current Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Current Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -516,7 +517,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_duration.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_duration, range, value, "Average Duration: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Duration is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -561,7 +562,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_forward_ytm.dissect = fun
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_forward_ytm, range, value, "Average Forward Ytm: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Forward Ytm is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Forward Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -606,7 +607,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_remaining_maturity_price.
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_remaining_maturity_price, range, value, "Average Remaining Maturity Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Remaining Maturity Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Remaining Maturity Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -651,7 +652,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_spread.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_spread, range, value, "Average Spread: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Spread is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Spread is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -729,7 +730,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_yld.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_yld, range, value, "Average Yld: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Yld is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Yld is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -774,7 +775,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.average_ytm.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.average_ytm, range, value, "Average Ytm: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Ytm is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Average Ytm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -873,7 +874,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.basis_price.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.basis_price, range, value, "Basis Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Basis Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1049,7 +1050,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.call_re_investment_index_weight.d
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.call_re_investment_index_weight, range, value, "Call Re Investment Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Call Re Investment Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Call Re Investment Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1094,7 +1095,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.call_reinvestment_index_krx.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.call_reinvestment_index_krx, range, value, "Call Re-Investment Index Krx: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Call Re-Investment Index Krx is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Call Re-Investment Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1139,7 +1140,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.call_reinvestment_index_ktb.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.call_reinvestment_index_ktb, range, value, "Call Re-Investment Index Ktb: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Call Re-Investment Index Ktb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Call Re-Investment Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1184,7 +1185,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.cash_inflow.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.cash_inflow, range, value, "Cash Inflow: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Cash Inflow is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Cash Inflow is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1229,7 +1230,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.clean_price.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.clean_price, range, value, "Clean Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Clean Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Clean Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1274,7 +1275,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.clean_price_index_krx.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.clean_price_index_krx, range, value, "Clean Price Index Krx: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Clean Price Index Krx is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Clean Price Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1319,7 +1320,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.clean_price_index_ktb.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.clean_price_index_ktb, range, value, "Clean Price Index Ktb: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Clean Price Index Ktb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Clean Price Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1364,7 +1365,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.clean_price_index_weight.dissect 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.clean_price_index_weight, range, value, "Clean Price Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Clean Price Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Clean Price Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1409,7 +1410,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.convexity.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.convexity, range, value, "Convexity: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Convexity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Convexity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1522,7 +1523,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.duration.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.duration, range, value, "Duration: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Duration is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Duration is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1617,7 +1618,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.futures_basis_price.dissect = fun
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.futures_basis_price, range, value, "Futures Basis Price: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Futures Basis Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Futures Basis Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1685,7 +1686,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.index.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.index, range, value, "Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1730,7 +1731,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.index_change_against_the_previous
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.index_change_against_the_previous_day, range, value, "Index Change Against The Previous Day: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Index Change Against The Previous Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Index Change Against The Previous Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1852,7 +1853,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.index_market_capitalization.disse
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.index_market_capitalization, range, value, "Index Market Capitalization: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Index Market Capitalization is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Index Market Capitalization is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1890,7 +1891,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.index_number_of_securities.dissec
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.index_number_of_securities, range, value, "Index Number Of Securities: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Index Number Of Securities is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Index Number Of Securities is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1951,7 +1952,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.issued_amount.dissect = function(
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.issued_amount, range, value, "Issued Amount: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Issued Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Issued Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1996,7 +1997,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.issued_amount_weight.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.issued_amount_weight, range, value, "Issued Amount Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Issued Amount Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Issued Amount Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2041,7 +2042,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.market_capitalization_weight.diss
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.market_capitalization_weight, range, value, "Market Capitalization Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Market Capitalization Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Market Capitalization Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2086,7 +2087,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.market_price_index_krx.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.market_price_index_krx, range, value, "Market Price Index Krx: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Market Price Index Krx is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Market Price Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2131,7 +2132,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.market_price_index_ktb.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.market_price_index_ktb, range, value, "Market Price Index Ktb: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Market Price Index Ktb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Market Price Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2176,7 +2177,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.market_price_index_weight.dissect
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.market_price_index_weight, range, value, "Market Price Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Market Price Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Market Price Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2277,7 +2278,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.reinvest_call_cash.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.reinvest_call_cash, range, value, "Reinvest Call Cash: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Reinvest Call Cash is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Reinvest Call Cash is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2322,7 +2323,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.total_earnings_index.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.total_earnings_index, range, value, "Total Earnings Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Total Earnings Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Total Earnings Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2367,7 +2368,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.total_earnings_index_weight.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.total_earnings_index_weight, range, value, "Total Earnings Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Total Earnings Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Total Earnings Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2412,7 +2413,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.total_profit_index.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.total_profit_index, range, value, "Total Profit Index: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Total Profit Index is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Total Profit Index is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2518,7 +2519,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.weight_of_call_re_investment_inde
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.weight_of_call_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Call Re Investment Index Value For Integrity Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Weight Of Call Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Weight Of Call Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2563,7 +2564,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.weight_of_clean_index_value_for_i
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.weight_of_clean_index_value_for_integrity_index_weight, range, value, "Weight Of Clean Index Value For Integrity Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Weight Of Clean Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Weight Of Clean Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2608,7 +2609,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.weight_of_sum_index_value_for_int
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.weight_of_sum_index_value_for_integrity_index_weight, range, value, "Weight Of Sum Index Value For Integrity Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Weight Of Sum Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Weight Of Sum Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2653,7 +2654,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.weight_of_zero_re_investment_inde
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.weight_of_zero_re_investment_index_value_for_integrity_index_weight, range, value, "Weight Of Zero Re Investment Index Value For Integrity Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Weight Of Zero Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Weight Of Zero Re Investment Index Value For Integrity Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2698,7 +2699,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.zero_re_investment_index_weight.d
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.zero_re_investment_index_weight, range, value, "Zero Re Investment Index Weight: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Zero Re Investment Index Weight is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Zero Re Investment Index Weight is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2743,7 +2744,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.zero_reinvestment_index_krx.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.zero_reinvestment_index_krx, range, value, "Zero Re-Investment Index Krx: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Zero Re-Investment Index Krx is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Zero Re-Investment Index Krx is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2788,7 +2789,7 @@ koscom_mdcsrealtime_indexproduct3_exture_v1_39.zero_reinvestment_index_ktb.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.fields.zero_reinvestment_index_ktb, range, value, "Zero Re-Investment Index Ktb: Not Applicable")
-    item:add_proto_expert_info(koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Zero Re-Investment Index Ktb is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_koscom_mdcsrealtime_indexproduct3_exture_v1_39.experts.not_a_number, "Zero Re-Investment Index Ktb is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

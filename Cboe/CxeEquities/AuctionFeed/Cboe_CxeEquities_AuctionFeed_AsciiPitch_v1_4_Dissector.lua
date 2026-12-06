@@ -53,12 +53,13 @@ omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.sequenced_message_header
 omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.auction_summary_message = ProtoField.new("Auction Summary Message", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.auctionsummarymessage", ftypes.STRING, nil, nil, nil, "Disseminates the results of an auction in a Cboe auction-eligible security.")
 omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.auction_update_message = ProtoField.new("Auction Update Message", "cboe.cxeequities.auctionfeed.asciipitch.v1.4.auctionupdatemessage", ftypes.STRING, nil, nil, nil, "Disseminates indicative price and size information during auctions for Cboe auction-eligible securities.")
 
--- Cboe CxeEquities AuctionFeed AsciiPitch 1.4 Expert Info
-cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts = {}
-cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number = ProtoExpert.new("cboe.cxeequities.auctionfeed.asciipitch.v1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded = ProtoExpert.new("cboe.cxeequities.auctionfeed.asciipitch.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes = ProtoExpert.new("cboe.cxeequities.auctionfeed.asciipitch.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts = { cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded, cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number = ProtoExpert.new("omi.cboe.cxeequities.auctionfeed.asciipitch.v1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded = ProtoExpert.new("omi.cboe.cxeequities.auctionfeed.asciipitch.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.cboe.cxeequities.auctionfeed.asciipitch.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe CxeEquities AuctionFeed AsciiPitch 1.4 Formatting
@@ -303,7 +304,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_price.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_price, range, value, "Indicative Price: Not Applicable")
-    item:add_proto_expert_info(cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Indicative Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Indicative Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -342,7 +343,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.indicative_shares.dissect = functio
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.indicative_shares, range, value, "Indicative Shares: Not Applicable")
-    item:add_proto_expert_info(cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Indicative Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Indicative Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -467,7 +468,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.price.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -512,7 +513,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.reference_price.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.reference_price, range, value, "Reference Price: Not Applicable")
-    item:add_proto_expert_info(cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Reference Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -694,7 +695,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.shares.dissect = function(buffer, o
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.shares, range, value, "Shares: Not Applicable")
-    item:add_proto_expert_info(cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -836,7 +837,7 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.timestamp.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1413,9 +1414,9 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.frame.dissect = function(buffer, of
     parent = parent:add(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_cxeequities_auctionfeed_asciipitch_v1_4.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_cxeequities_auctionfeed_asciipitch_v1_4.frame.display(buffer, packet, parent)
@@ -1426,9 +1427,9 @@ cboe_cxeequities_auctionfeed_asciipitch_v1_4.frame.dissect = function(buffer, of
     -- Skip element, add fields directly
     local decoded, failure = pcall(cboe_cxeequities_auctionfeed_asciipitch_v1_4.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_cxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

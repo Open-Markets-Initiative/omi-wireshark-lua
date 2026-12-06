@@ -90,11 +90,12 @@ omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.fields.session_shutdown = ProtoField
 omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.fields.message_index = ProtoField.new("Message Index", "memx.memxoptions.memoirdepth.sbe.v1.6.a.messageindex", ftypes.UINT16)
 omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "memx.memxoptions.memoirdepth.sbe.v1.6.a.messagesequencenumber", ftypes.UINT64)
 
--- Memx MemxOptions MemoirDepth Sbe 1.6.a Expert Info
-memx_memxoptions_memoirdepth_sbe_v1_6_a.experts = {}
-memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.undecoded = ProtoExpert.new("memx.memxoptions.memoirdepth.sbe.v1.6.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.trailing_bytes = ProtoExpert.new("memx.memxoptions.memoirdepth.sbe.v1.6.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.experts = { memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.undecoded, memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.undecoded = ProtoExpert.new("omi.memx.memxoptions.memoirdepth.sbe.v1.6.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.trailing_bytes = ProtoExpert.new("omi.memx.memxoptions.memoirdepth.sbe.v1.6.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Memx MemxOptions MemoirDepth Sbe 1.6.a Formatting
@@ -2287,9 +2288,9 @@ memx_memxoptions_memoirdepth_sbe_v1_6_a.message.dissect = function(buffer, offse
     parent = parent:add(omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(memx_memxoptions_memoirdepth_sbe_v1_6_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = memx_memxoptions_memoirdepth_sbe_v1_6_a.message.display(buffer, packet, parent)
@@ -2300,9 +2301,9 @@ memx_memxoptions_memoirdepth_sbe_v1_6_a.message.dissect = function(buffer, offse
     -- Skip element, add fields directly
     local decoded, failure = pcall(memx_memxoptions_memoirdepth_sbe_v1_6_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_memx_memxoptions_memoirdepth_sbe_v1_6_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

@@ -116,11 +116,12 @@ omi_nse_nseix_orderentry_nnftrimmed_v1_12.fields.order_modify_cancel_trimmed_mes
 omi_nse_nseix_orderentry_nnftrimmed_v1_12.fields.order_response_trimmed_message = ProtoField.new("Order Response Trimmed Message", "nse.nseix.orderentry.nnftrimmed.v1.12.orderresponsetrimmedmessage", ftypes.STRING, nil, nil, nil, "Trimmed price confirmation, order, modification and cancellation confirmations, modification and cancellation rejections and order error. Transaction Code names the response")
 omi_nse_nseix_orderentry_nnftrimmed_v1_12.fields.trade_confirmation_trimmed_message = ProtoField.new("Trade Confirmation Trimmed Message", "nse.nseix.orderentry.nnftrimmed.v1.12.tradeconfirmationtrimmedmessage", ftypes.STRING, nil, nil, nil, "Trimmed trade confirmation")
 
--- Nse NseIx OrderEntry NnfTrimmed 1.12 Expert Info
-nse_nseix_orderentry_nnftrimmed_v1_12.experts = {}
-nse_nseix_orderentry_nnftrimmed_v1_12.experts.undecoded = ProtoExpert.new("nse.nseix.orderentry.nnftrimmed.v1.12.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nseix_orderentry_nnftrimmed_v1_12.experts.trailing_bytes = ProtoExpert.new("nse.nseix.orderentry.nnftrimmed.v1.12.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nseix_orderentry_nnftrimmed_v1_12.experts = { nse_nseix_orderentry_nnftrimmed_v1_12.experts.undecoded, nse_nseix_orderentry_nnftrimmed_v1_12.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nse_nseix_orderentry_nnftrimmed_v1_12.experts.undecoded = ProtoExpert.new("omi.nse.nseix.orderentry.nnftrimmed.v1.12.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nseix_orderentry_nnftrimmed_v1_12.experts.trailing_bytes = ProtoExpert.new("omi.nse.nseix.orderentry.nnftrimmed.v1.12.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nse NseIx OrderEntry NnfTrimmed 1.12 Formatting
@@ -3098,9 +3099,9 @@ nse_nseix_orderentry_nnftrimmed_v1_12.message.dissect = function(buffer, offset,
     parent = parent:add(omi_nse_nseix_orderentry_nnftrimmed_v1_12.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nse_nseix_orderentry_nnftrimmed_v1_12.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, nse_nseix_orderentry_nnftrimmed_v1_12.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nse_nseix_orderentry_nnftrimmed_v1_12.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nseix_orderentry_nnftrimmed_v1_12.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nseix_orderentry_nnftrimmed_v1_12.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nse_nseix_orderentry_nnftrimmed_v1_12.message.display(buffer, packet, parent)
@@ -3111,9 +3112,9 @@ nse_nseix_orderentry_nnftrimmed_v1_12.message.dissect = function(buffer, offset,
     -- Skip element, add fields directly
     local decoded, failure = pcall(nse_nseix_orderentry_nnftrimmed_v1_12.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, nse_nseix_orderentry_nnftrimmed_v1_12.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nse_nseix_orderentry_nnftrimmed_v1_12.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nseix_orderentry_nnftrimmed_v1_12.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nseix_orderentry_nnftrimmed_v1_12.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

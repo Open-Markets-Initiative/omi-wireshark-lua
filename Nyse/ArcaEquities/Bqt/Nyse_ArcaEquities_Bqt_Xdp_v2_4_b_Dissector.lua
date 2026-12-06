@@ -168,13 +168,14 @@ omi_nyse_arcaequities_bqt_xdp_v2_4_b.fields.price_calculate = ProtoField.new("Pr
 omi_nyse_arcaequities_bqt_xdp_v2_4_b.fields.primary_listing_market_official_close_price_calculate = ProtoField.new("Primary Listing Market Official Close Price Calculate", "nyse.arcaequities.bqt.xdp.v2.4.b.primarylistingmarketofficialclosepricecalculate", ftypes.DOUBLE)
 omi_nyse_arcaequities_bqt_xdp_v2_4_b.fields.primary_listing_market_official_open_price_calculate = ProtoField.new("Primary Listing Market Official Open Price Calculate", "nyse.arcaequities.bqt.xdp.v2.4.b.primarylistingmarketofficialopenpricecalculate", ftypes.DOUBLE)
 
--- Nyse ArcaEquities Bqt Xdp 2.4.b Expert Info
-nyse_arcaequities_bqt_xdp_v2_4_b.experts = {}
-nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded = ProtoExpert.new("nyse.arcaequities.bqt.xdp.v2.4.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nyse_arcaequities_bqt_xdp_v2_4_b.experts.trailing_bytes = ProtoExpert.new("nyse.arcaequities.bqt.xdp.v2.4.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nyse_arcaequities_bqt_xdp_v2_4_b.experts.message_size_too_small = ProtoExpert.new("nyse.arcaequities.bqt.xdp.v2.4.b.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nyse_arcaequities_bqt_xdp_v2_4_b.experts.uncounted = ProtoExpert.new("nyse.arcaequities.bqt.xdp.v2.4.b.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts = { nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded, nyse_arcaequities_bqt_xdp_v2_4_b.experts.trailing_bytes, nyse_arcaequities_bqt_xdp_v2_4_b.experts.message_size_too_small, nyse_arcaequities_bqt_xdp_v2_4_b.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded = ProtoExpert.new("omi.nyse.arcaequities.bqt.xdp.v2.4.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.trailing_bytes = ProtoExpert.new("omi.nyse.arcaequities.bqt.xdp.v2.4.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.message_size_too_small = ProtoExpert.new("omi.nyse.arcaequities.bqt.xdp.v2.4.b.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.uncounted = ProtoExpert.new("omi.nyse.arcaequities.bqt.xdp.v2.4.b.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse ArcaEquities Bqt Xdp 2.4.b Formatting
@@ -5952,9 +5953,9 @@ nyse_arcaequities_bqt_xdp_v2_4_b.message.dissect = function(buffer, offset, pack
     parent = parent:add(omi_nyse_arcaequities_bqt_xdp_v2_4_b.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_arcaequities_bqt_xdp_v2_4_b.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_arcaequities_bqt_xdp_v2_4_b.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nyse_arcaequities_bqt_xdp_v2_4_b.message.display(buffer, packet, parent)
@@ -5965,9 +5966,9 @@ nyse_arcaequities_bqt_xdp_v2_4_b.message.dissect = function(buffer, offset, pack
     -- Skip element, add fields directly
     local decoded, failure = pcall(nyse_arcaequities_bqt_xdp_v2_4_b.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_arcaequities_bqt_xdp_v2_4_b.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -6149,7 +6150,7 @@ nyse_arcaequities_bqt_xdp_v2_4_b.packet.dissect = function(buffer, packet, paren
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded, "Message Size runs past the end of the payload")
+      parent:add_proto_expert_info(omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.undecoded, "Message Size runs past the end of the payload")
       break
     end
 
@@ -6158,7 +6159,7 @@ nyse_arcaequities_bqt_xdp_v2_4_b.packet.dissect = function(buffer, packet, paren
 
     -- Stop where the size cannot hold what it is read from
     if message_size < 4 then
-      parent:add_proto_expert_info(nyse_arcaequities_bqt_xdp_v2_4_b.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
       break
     end
 
@@ -6173,7 +6174,7 @@ nyse_arcaequities_bqt_xdp_v2_4_b.packet.dissect = function(buffer, packet, paren
 
   -- Bytes the count leaves are no entry it states
   if message_index >= message_count and index < end_of_payload then
-    parent:add_proto_expert_info(nyse_arcaequities_bqt_xdp_v2_4_b.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
+    parent:add_proto_expert_info(omi_nyse_arcaequities_bqt_xdp_v2_4_b.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

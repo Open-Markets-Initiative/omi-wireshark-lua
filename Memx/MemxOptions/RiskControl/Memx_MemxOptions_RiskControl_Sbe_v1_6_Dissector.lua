@@ -153,11 +153,6 @@ omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_rejected_message = Proto
 omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.stream_request_message = ProtoField.new("Stream Request Message", "memx.memxoptions.riskcontrol.sbe.v1.6.streamrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Request message")
 omi_memx_memxoptions_riskcontrol_sbe_v1_6.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "memx.memxoptions.riskcontrol.sbe.v1.6.unsequencedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp unsequenced message")
 
--- Memx MemxOptions RiskControl Sbe 1.6 Expert Info
-memx_memxoptions_riskcontrol_sbe_v1_6.experts = {}
-memx_memxoptions_riskcontrol_sbe_v1_6.experts.message_length_too_small = ProtoExpert.new("memx.memxoptions.riskcontrol.sbe.v1.6.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_memx_memxoptions_riskcontrol_sbe_v1_6.experts = { memx_memxoptions_riskcontrol_sbe_v1_6.experts.message_length_too_small }
-
 -----------------------------------------------------------------------
 -- Memx MemxOptions RiskControl Sbe 1.6 Formatting
 -----------------------------------------------------------------------
@@ -5870,11 +5865,6 @@ function omi_memx_memxoptions_riskcontrol_sbe_v1_6.dissector(buffer, packet, par
       end
 
       local size = buffer(index + 1, 2):uint() + 3
-      -- Stop where the size cannot hold what it is read from: no message after it can be found
-      if size < 3 then
-        parent:add_proto_expert_info(memx_memxoptions_riskcontrol_sbe_v1_6.experts.message_length_too_small, "Client Packet of "..size.." bytes ends inside its Common Header")
-        return length
-      end
 
       -- A message split across segments: ask TCP for exactly the bytes still missing
       if remaining < size then
@@ -5907,11 +5897,6 @@ function omi_memx_memxoptions_riskcontrol_sbe_v1_6.dissector(buffer, packet, par
     end
 
     local size = buffer(index + 1, 2):uint() + 3
-    -- Stop where the size cannot hold what it is read from: no message after it can be found
-    if size < 3 then
-      parent:add_proto_expert_info(memx_memxoptions_riskcontrol_sbe_v1_6.experts.message_length_too_small, "Server Packet of "..size.." bytes ends inside its Common Header")
-      return length
-    end
 
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then

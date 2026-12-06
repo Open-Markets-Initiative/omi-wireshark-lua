@@ -724,10 +724,11 @@ omi_tmx_mx_solamulticast_hsvf_v1_11.fields.scaled_tick_price = ProtoField.new("S
 omi_tmx_mx_solamulticast_hsvf_v1_11.fields.scaled_tick_value = ProtoField.new("Scaled Tick Value", "tmx.mx.solamulticast.hsvf.v1.11.scaledtickvalue", ftypes.DOUBLE)
 omi_tmx_mx_solamulticast_hsvf_v1_11.fields.scaled_trade_price = ProtoField.new("Scaled Trade Price", "tmx.mx.solamulticast.hsvf.v1.11.scaledtradeprice", ftypes.DOUBLE)
 
--- Tmx Mx SolaMulticast Hsvf 1.11 Expert Info
-tmx_mx_solamulticast_hsvf_v1_11.experts = {}
-tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number = ProtoExpert.new("tmx.mx.solamulticast.hsvf.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tmx_mx_solamulticast_hsvf_v1_11.experts = { tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number = ProtoExpert.new("omi.tmx.mx.solamulticast.hsvf.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Tmx Mx SolaMulticast Hsvf 1.11 Formatting
@@ -902,7 +903,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_futures_depth_numeric.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.ask_price_futures_depth_numeric, range, value, "Ask Price Futures Depth Numeric: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Ask Price Futures Depth Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Ask Price Futures Depth Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -963,7 +964,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_quote_numeric.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Ask Price Quote Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Ask Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1052,7 +1053,7 @@ tmx_mx_solamulticast_hsvf_v1_11.ask_price_summary.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.ask_price_summary, range, value, "Ask Price Summary: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Ask Price Summary is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Ask Price Summary is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1171,7 +1172,7 @@ tmx_mx_solamulticast_hsvf_v1_11.associated_product_delivery_year.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.associated_product_delivery_year, range, value, "Associated Product Delivery Year: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Associated Product Delivery Year is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Associated Product Delivery Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1209,7 +1210,7 @@ tmx_mx_solamulticast_hsvf_v1_11.associated_product_expiry_day.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.associated_product_expiry_day, range, value, "Associated Product Expiry Day: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Associated Product Expiry Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Associated Product Expiry Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1313,7 +1314,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_quote_numeric.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Bid Price Quote Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Bid Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1402,7 +1403,7 @@ tmx_mx_solamulticast_hsvf_v1_11.bid_price_summary.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.bid_price_summary, range, value, "Bid Price Summary: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Bid Price Summary is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Bid Price Summary is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1571,7 +1572,7 @@ tmx_mx_solamulticast_hsvf_v1_11.continue_marker.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.continue_marker, range, value, "Continue Marker: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Continue Marker is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Continue Marker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1647,7 +1648,7 @@ tmx_mx_solamulticast_hsvf_v1_11.contract_size.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.contract_size, range, value, "Contract Size: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Contract Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Contract Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1747,7 +1748,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_day.dissect = function(buffer, offset, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.delivery_day, range, value, "Delivery Day: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Delivery Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Delivery Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1874,7 +1875,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_year_futures.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.delivery_year_futures, range, value, "Delivery Year Futures: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Delivery Year Futures is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Delivery Year Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1912,7 +1913,7 @@ tmx_mx_solamulticast_hsvf_v1_11.delivery_year_underlying.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.delivery_year_underlying, range, value, "Delivery Year Underlying: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Delivery Year Underlying is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Delivery Year Underlying is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2004,7 +2005,7 @@ tmx_mx_solamulticast_hsvf_v1_11.expiry_day.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.expiry_day, range, value, "Expiry Day: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Expiry Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Expiry Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2130,7 +2131,7 @@ tmx_mx_solamulticast_hsvf_v1_11.expiry_year.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.expiry_year, range, value, "Expiry Year: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Expiry Year is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Expiry Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2168,7 +2169,7 @@ tmx_mx_solamulticast_hsvf_v1_11.external_price_at_source.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.external_price_at_source, range, value, "External Price At Source: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "External Price At Source is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "External Price At Source is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2395,7 +2396,7 @@ tmx_mx_solamulticast_hsvf_v1_11.fixed_rate.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.fixed_rate, range, value, "Fixed Rate: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Fixed Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Fixed Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2550,7 +2551,7 @@ tmx_mx_solamulticast_hsvf_v1_11.high_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.high_price, range, value, "High Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2659,7 +2660,7 @@ tmx_mx_solamulticast_hsvf_v1_11.historical_coupon_b.dissect = function(buffer, o
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.historical_coupon_b, range, value, "Historical Coupon B: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Historical Coupon B is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Historical Coupon B is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2896,7 +2897,7 @@ tmx_mx_solamulticast_hsvf_v1_11.last_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.last_price, range, value, "Last Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Last Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Last Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3005,7 +3006,7 @@ tmx_mx_solamulticast_hsvf_v1_11.leg_ratio.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.leg_ratio, range, value, "Leg Ratio: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Leg Ratio is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Leg Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3158,7 +3159,7 @@ tmx_mx_solamulticast_hsvf_v1_11.low_price.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.low_price, range, value, "Low Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3492,7 +3493,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_futures.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.maximum_threshold_price_futures, range, value, "Maximum Threshold Price Futures: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Maximum Threshold Price Futures is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Maximum Threshold Price Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3530,7 +3531,7 @@ tmx_mx_solamulticast_hsvf_v1_11.maximum_threshold_price_options.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.maximum_threshold_price_options, range, value, "Maximum Threshold Price Options: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Maximum Threshold Price Options is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Maximum Threshold Price Options is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3653,7 +3654,7 @@ tmx_mx_solamulticast_hsvf_v1_11.min_price.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.min_price, range, value, "Min Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Min Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Min Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3820,7 +3821,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_futures.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.minimum_threshold_price_futures, range, value, "Minimum Threshold Price Futures: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Minimum Threshold Price Futures is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Minimum Threshold Price Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3858,7 +3859,7 @@ tmx_mx_solamulticast_hsvf_v1_11.minimum_threshold_price_options.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.minimum_threshold_price_options, range, value, "Minimum Threshold Price Options: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Minimum Threshold Price Options is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Minimum Threshold Price Options is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3896,7 +3897,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_change.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.net_change, range, value, "Net Change: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4005,7 +4006,7 @@ tmx_mx_solamulticast_hsvf_v1_11.net_present_value_a.dissect = function(buffer, o
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.net_present_value_a, range, value, "Net Present Value A: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Net Present Value A is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Net Present Value A is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4140,7 +4141,7 @@ tmx_mx_solamulticast_hsvf_v1_11.notional_principal_amount.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.notional_principal_amount, range, value, "Notional Principal Amount: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Notional Principal Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Notional Principal Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4307,7 +4308,7 @@ tmx_mx_solamulticast_hsvf_v1_11.number_of_entries.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.number_of_entries, range, value, "Number Of Entries: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Number Of Entries is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Number Of Entries is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4345,7 +4346,7 @@ tmx_mx_solamulticast_hsvf_v1_11.number_of_legs.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4383,7 +4384,7 @@ tmx_mx_solamulticast_hsvf_v1_11.number_of_level.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.number_of_level, range, value, "Number Of Level: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Number Of Level is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Number Of Level is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4464,7 +4465,7 @@ tmx_mx_solamulticast_hsvf_v1_11.open_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.open_price, range, value, "Open Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Open Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Open Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4573,7 +4574,7 @@ tmx_mx_solamulticast_hsvf_v1_11.opening_price.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.opening_price, range, value, "Opening Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Opening Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Opening Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4776,7 +4777,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_reset_rate.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.previous_reset_rate, range, value, "Previous Reset Rate: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Previous Reset Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Previous Reset Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4857,7 +4858,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.previous_settlement, range, value, "Previous Settlement: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Previous Settlement is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Previous Settlement is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4938,7 +4939,7 @@ tmx_mx_solamulticast_hsvf_v1_11.previous_settlement_price.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.previous_settlement_price, range, value, "Previous Settlement Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Previous Settlement Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Previous Settlement Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5019,7 +5020,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price.dissect = function(buffer, offset, packet,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5057,7 +5058,7 @@ tmx_mx_solamulticast_hsvf_v1_11.price_alignment_interest_c.dissect = function(bu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.price_alignment_interest_c, range, value, "Price Alignment Interest C: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Price Alignment Interest C is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Price Alignment Interest C is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5274,7 +5275,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_futures_depth_numeric.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_ask_price_futures_depth_numeric, range, value, "Raw Ask Price Futures Depth Numeric: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Futures Depth Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Futures Depth Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5312,7 +5313,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_quote_numeric.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_ask_price_quote_numeric, range, value, "Raw Ask Price Quote Numeric: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Quote Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5350,7 +5351,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_quote_numeric_ask_price_quote_futu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_ask_price_quote_numeric_ask_price_quote_futures_quote_message_numeric_pair, range, value, "Raw Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Quote Numeric Ask Price Quote Futures Quote Message Numeric Pair is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5388,7 +5389,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_quote_numeric_ask_price_quote_stra
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_ask_price_quote_numeric_ask_price_quote_strategy_quote_message_numeric_pair, range, value, "Raw Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Quote Numeric Ask Price Quote Strategy Quote Message Numeric Pair is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5426,7 +5427,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_ask_price_summary.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_ask_price_summary, range, value, "Raw Ask Price Summary: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Summary is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Ask Price Summary is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5464,7 +5465,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_bid_price_quote_numeric, range, value, "Raw Bid Price Quote Numeric: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Quote Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5502,7 +5503,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric_bid_price_quote_futu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_bid_price_quote_numeric_bid_price_quote_futures_market_depth_trading_instrument_numeric_pair, range, value, "Raw Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Quote Numeric Bid Price Quote Futures Market Depth Trading Instrument Numeric Pair is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5540,7 +5541,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric_bid_price_quote_futu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_bid_price_quote_numeric_bid_price_quote_futures_quote_message_numeric_pair, range, value, "Raw Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Quote Numeric Bid Price Quote Futures Quote Message Numeric Pair is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5578,7 +5579,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_quote_numeric_bid_price_quote_stra
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_bid_price_quote_numeric_bid_price_quote_strategy_quote_message_numeric_pair, range, value, "Raw Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Quote Numeric Bid Price Quote Strategy Quote Message Numeric Pair is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5616,7 +5617,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_bid_price_summary.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_bid_price_summary, range, value, "Raw Bid Price Summary: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Summary is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Bid Price Summary is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5654,7 +5655,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_external_price_at_source.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_external_price_at_source, range, value, "Raw External Price At Source: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw External Price At Source is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw External Price At Source is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5692,7 +5693,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_fixed_rate.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_fixed_rate, range, value, "Raw Fixed Rate: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Fixed Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Fixed Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5730,7 +5731,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_high_price.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_high_price, range, value, "Raw High Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5768,7 +5769,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_historical_coupon_b.dissect = function(buffe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_historical_coupon_b, range, value, "Raw Historical Coupon B: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Historical Coupon B is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Historical Coupon B is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5806,7 +5807,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_last_price.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_last_price, range, value, "Raw Last Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Last Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Last Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5844,7 +5845,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_last_price_future_options_summary_message.di
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_last_price_future_options_summary_message, range, value, "Raw Last Price Future Options Summary Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Last Price Future Options Summary Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Last Price Future Options Summary Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5882,7 +5883,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_low_price.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_low_price, range, value, "Raw Low Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5920,7 +5921,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_maximum_threshold_price_futures.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_maximum_threshold_price_futures, range, value, "Raw Maximum Threshold Price Futures: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Maximum Threshold Price Futures is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Maximum Threshold Price Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5958,7 +5959,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_maximum_threshold_price_options.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_maximum_threshold_price_options, range, value, "Raw Maximum Threshold Price Options: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Maximum Threshold Price Options is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Maximum Threshold Price Options is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5996,7 +5997,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_min_price.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_min_price, range, value, "Raw Min Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Min Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Min Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6034,7 +6035,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_minimum_threshold_price_futures.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_minimum_threshold_price_futures, range, value, "Raw Minimum Threshold Price Futures: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Minimum Threshold Price Futures is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Minimum Threshold Price Futures is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6072,7 +6073,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_minimum_threshold_price_options.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_minimum_threshold_price_options, range, value, "Raw Minimum Threshold Price Options: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Minimum Threshold Price Options is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Minimum Threshold Price Options is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6110,7 +6111,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_net_change, range, value, "Raw Net Change: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6148,7 +6149,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_future_options_summary_message.di
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_net_change_future_options_summary_message, range, value, "Raw Net Change Future Options Summary Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Future Options Summary Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Future Options Summary Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6186,7 +6187,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_future_options_trade_message.diss
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_net_change_future_options_trade_message, range, value, "Raw Net Change Future Options Trade Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Future Options Trade Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Future Options Trade Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6224,7 +6225,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_futures_summary_message.dissect =
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_net_change_futures_summary_message, range, value, "Raw Net Change Futures Summary Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Futures Summary Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Futures Summary Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6262,7 +6263,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_futures_trade_message.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_net_change_futures_trade_message, range, value, "Raw Net Change Futures Trade Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Futures Trade Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Futures Trade Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6300,7 +6301,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_strategy_summary_message.dissect 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_net_change_strategy_summary_message, range, value, "Raw Net Change Strategy Summary Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Strategy Summary Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Strategy Summary Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6338,7 +6339,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_change_swap_future_summary_message.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_net_change_swap_future_summary_message, range, value, "Raw Net Change Swap Future Summary Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Swap Future Summary Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Change Swap Future Summary Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6376,7 +6377,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_net_present_value_a.dissect = function(buffe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_net_present_value_a, range, value, "Raw Net Present Value A: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Present Value A is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Net Present Value A is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6414,7 +6415,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_notional_principal_amount.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_notional_principal_amount, range, value, "Raw Notional Principal Amount: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Notional Principal Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Notional Principal Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6452,7 +6453,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_open_price.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_open_price, range, value, "Raw Open Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Open Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Open Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6490,7 +6491,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_opening_price.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_opening_price, range, value, "Raw Opening Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Opening Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Opening Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6528,7 +6529,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_previous_reset_rate.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_previous_reset_rate, range, value, "Raw Previous Reset Rate: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Previous Reset Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Previous Reset Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6566,7 +6567,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_previous_settlement.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_previous_settlement, range, value, "Raw Previous Settlement: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Previous Settlement is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Previous Settlement is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6604,7 +6605,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_previous_settlement_price.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_previous_settlement_price, range, value, "Raw Previous Settlement Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Previous Settlement Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Previous Settlement Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6642,7 +6643,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_price.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_price, range, value, "Raw Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6680,7 +6681,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_price_alignment_interest_c.dissect = functio
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_price_alignment_interest_c, range, value, "Raw Price Alignment Interest C: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Price Alignment Interest C is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Price Alignment Interest C is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6718,7 +6719,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_settlement_price.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_settlement_price, range, value, "Raw Settlement Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Settlement Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Settlement Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6756,7 +6757,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_settlement_price_future_options_summary_mess
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_settlement_price_future_options_summary_message, range, value, "Raw Settlement Price Future Options Summary Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Settlement Price Future Options Summary Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Settlement Price Future Options Summary Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6794,7 +6795,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_strike_price_instrument.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_strike_price_instrument, range, value, "Raw Strike Price Instrument: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Strike Price Instrument is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Strike Price Instrument is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6832,7 +6833,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_strike_price_schedule_notice.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_strike_price_schedule_notice, range, value, "Raw Strike Price Schedule Notice: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Strike Price Schedule Notice is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Strike Price Schedule Notice is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6870,7 +6871,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_tick_increment_numeric.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_tick_increment_numeric, range, value, "Raw Tick Increment Numeric: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Tick Increment Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Tick Increment Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6908,7 +6909,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_tick_price.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_tick_price, range, value, "Raw Tick Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Tick Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Tick Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6946,7 +6947,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_tick_value.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_tick_value, range, value, "Raw Tick Value: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Tick Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Tick Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6984,7 +6985,7 @@ tmx_mx_solamulticast_hsvf_v1_11.raw_trade_price.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.raw_trade_price, range, value, "Raw Trade Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Raw Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7325,7 +7326,7 @@ tmx_mx_solamulticast_hsvf_v1_11.sequence_number.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7423,7 +7424,7 @@ tmx_mx_solamulticast_hsvf_v1_11.settlement_price.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.settlement_price, range, value, "Settlement Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Settlement Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Settlement Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7708,7 +7709,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_instrument.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.strike_price_instrument, range, value, "Strike Price Instrument: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Strike Price Instrument is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Strike Price Instrument is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7746,7 +7747,7 @@ tmx_mx_solamulticast_hsvf_v1_11.strike_price_schedule_notice.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.strike_price_schedule_notice, range, value, "Strike Price Schedule Notice: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Strike Price Schedule Notice is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Strike Price Schedule Notice is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7807,7 +7808,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tenor.dissect = function(buffer, offset, packet,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.tenor, range, value, "Tenor: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Tenor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Tenor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7916,7 +7917,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_increment_numeric.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.tick_increment_numeric, range, value, "Tick Increment Numeric: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Tick Increment Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Tick Increment Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7977,7 +7978,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.tick_price, range, value, "Tick Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Tick Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Tick Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -8104,7 +8105,7 @@ tmx_mx_solamulticast_hsvf_v1_11.tick_value.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.tick_value, range, value, "Tick Value: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Tick Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Tick Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -8304,7 +8305,7 @@ tmx_mx_solamulticast_hsvf_v1_11.trade_price.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solamulticast_hsvf_v1_11.fields.trade_price, range, value, "Trade Price: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solamulticast_hsvf_v1_11.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

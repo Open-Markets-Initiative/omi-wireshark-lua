@@ -65,13 +65,14 @@ omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_partial_cancel_message = P
 omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_information_message = ProtoField.new("Symbol Information Message", "cixats.cixaspen.snapshot.tcpout.v1.1.symbolinformationmessage", ftypes.STRING, nil, nil, nil, "Reference data for each symbol that may be traded")
 omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_state_message = ProtoField.new("Symbol State Message", "cixats.cixaspen.snapshot.tcpout.v1.1.symbolstatemessage", ftypes.STRING, nil, nil, nil, "Individual symbol trading state (halts)")
 
--- CixAts CixAspen Snapshot TcpOut 1.1 Expert Info
-cixats_cixaspen_snapshot_tcpout_v1_1.experts = {}
-cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts = { cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number = ProtoExpert.new("omi.cixats.cixaspen.snapshot.tcpout.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded = ProtoExpert.new("omi.cixats.cixaspen.snapshot.tcpout.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.cixats.cixaspen.snapshot.tcpout.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small = ProtoExpert.new("omi.cixats.cixaspen.snapshot.tcpout.v1.1.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- CixAts CixAspen Snapshot TcpOut 1.1 Formatting
@@ -429,7 +430,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.market_day_identifier.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
-    item:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -501,7 +502,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.next_sequence.dissect = function(buffer, of
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.next_sequence, range, value, "Next Sequence: Not Applicable")
-    item:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Next Sequence is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Next Sequence is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -733,7 +734,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.requested_sequence.dissect = function(buffe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.requested_sequence, range, value, "Requested Sequence: Not Applicable")
-    item:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Requested Sequence is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number, "Requested Sequence is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1761,9 +1762,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.dissect = function(buffer, offse
     parent = parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.fields, bounded, offset, packet, parent, size_of_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, "Tcp Packet does not decode within its "..size_of_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, "Tcp Packet does not decode within its "..size_of_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, "Tcp Packet reads "..(failure - offset).." of its "..size_of_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Packet reads "..(failure - offset).." of its "..size_of_tcp_packet.." bytes")
     end
     parent:set_len(size_of_tcp_packet)
     local display = cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.display(buffer, packet, parent)
@@ -1774,9 +1775,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.dissect = function(buffer, offse
     -- Skip element, add fields directly
     local decoded, failure = pcall(cixats_cixaspen_snapshot_tcpout_v1_1.tcp_packet.fields, bounded, offset, packet, parent, size_of_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, "Tcp Packet does not decode within its "..size_of_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded, "Tcp Packet does not decode within its "..size_of_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, "Tcp Packet reads "..(failure - offset).." of its "..size_of_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Packet reads "..(failure - offset).." of its "..size_of_tcp_packet.." bytes")
     end
 
     return index
@@ -1827,7 +1828,7 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet.dissect = function(buffer, packet, p
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_tcp_packet < 3 then
-      parent:add_proto_expert_info(cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small, "Tcp Packet of "..size_of_tcp_packet.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small, "Tcp Packet of "..size_of_tcp_packet.." bytes ends inside its Packet Header")
       return end_of_payload
     end
 

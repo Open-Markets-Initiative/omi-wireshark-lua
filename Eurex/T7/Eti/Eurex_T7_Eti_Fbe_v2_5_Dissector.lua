@@ -413,12 +413,13 @@ omi_eurex_t7_eti_fbe_v2_5.fields.quote_event_grp_comp_index = ProtoField.new("Qu
 omi_eurex_t7_eti_fbe_v2_5.fields.quote_leg_exec_grp_comp_index = ProtoField.new("Quote Leg Exec Grp Comp Index", "eurex.t7.eti.fbe.v2.5.quotelegexecgrpcompindex", ftypes.UINT16)
 omi_eurex_t7_eti_fbe_v2_5.fields.sessions_grp_comp_index = ProtoField.new("Sessions Grp Comp Index", "eurex.t7.eti.fbe.v2.5.sessionsgrpcompindex", ftypes.UINT16)
 
--- Eurex T7 Eti Fbe 2.5 Expert Info
-eurex_t7_eti_fbe_v2_5.experts = {}
-eurex_t7_eti_fbe_v2_5.experts.undecoded = ProtoExpert.new("eurex.t7.eti.fbe.v2.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-eurex_t7_eti_fbe_v2_5.experts.trailing_bytes = ProtoExpert.new("eurex.t7.eti.fbe.v2.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-eurex_t7_eti_fbe_v2_5.experts.body_len_too_small = ProtoExpert.new("eurex.t7.eti.fbe.v2.5.bodylentoosmall", "Body Len smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_eurex_t7_eti_fbe_v2_5.experts = { eurex_t7_eti_fbe_v2_5.experts.undecoded, eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, eurex_t7_eti_fbe_v2_5.experts.body_len_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_eurex_t7_eti_fbe_v2_5.experts.undecoded = ProtoExpert.new("omi.eurex.t7.eti.fbe.v2.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eurex_t7_eti_fbe_v2_5.experts.trailing_bytes = ProtoExpert.new("omi.eurex.t7.eti.fbe.v2.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_eurex_t7_eti_fbe_v2_5.experts.body_len_too_small = ProtoExpert.new("omi.eurex.t7.eti.fbe.v2.5.bodylentoosmall", "Body Len too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Eurex T7 Eti Fbe 2.5 Formatting
@@ -14981,9 +14982,9 @@ eurex_t7_eti_fbe_v2_5.server_message.dissect = function(buffer, offset, packet, 
     parent = parent:add(omi_eurex_t7_eti_fbe_v2_5.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(eurex_t7_eti_fbe_v2_5.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
-      undecoded(failure, parent, eurex_t7_eti_fbe_v2_5.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+      undecoded(failure, parent, omi_eurex_t7_eti_fbe_v2_5.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
+      parent:add_tvb_expert_info(omi_eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = eurex_t7_eti_fbe_v2_5.server_message.display(buffer, packet, parent)
@@ -14994,9 +14995,9 @@ eurex_t7_eti_fbe_v2_5.server_message.dissect = function(buffer, offset, packet, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(eurex_t7_eti_fbe_v2_5.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
-      undecoded(failure, parent, eurex_t7_eti_fbe_v2_5.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+      undecoded(failure, parent, omi_eurex_t7_eti_fbe_v2_5.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
+      parent:add_tvb_expert_info(omi_eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -15047,7 +15048,7 @@ eurex_t7_eti_fbe_v2_5.server_packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_message < 6 then
-      parent:add_proto_expert_info(eurex_t7_eti_fbe_v2_5.experts.body_len_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_eurex_t7_eti_fbe_v2_5.experts.body_len_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 
@@ -17930,9 +17931,9 @@ eurex_t7_eti_fbe_v2_5.client_message.dissect = function(buffer, offset, packet, 
     parent = parent:add(omi_eurex_t7_eti_fbe_v2_5.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(eurex_t7_eti_fbe_v2_5.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
-      undecoded(failure, parent, eurex_t7_eti_fbe_v2_5.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+      undecoded(failure, parent, omi_eurex_t7_eti_fbe_v2_5.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
+      parent:add_tvb_expert_info(omi_eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = eurex_t7_eti_fbe_v2_5.client_message.display(buffer, packet, parent)
@@ -17943,9 +17944,9 @@ eurex_t7_eti_fbe_v2_5.client_message.dissect = function(buffer, offset, packet, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(eurex_t7_eti_fbe_v2_5.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
-      undecoded(failure, parent, eurex_t7_eti_fbe_v2_5.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+      undecoded(failure, parent, omi_eurex_t7_eti_fbe_v2_5.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
+      parent:add_tvb_expert_info(omi_eurex_t7_eti_fbe_v2_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -17996,7 +17997,7 @@ eurex_t7_eti_fbe_v2_5.client_packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_message < 6 then
-      parent:add_proto_expert_info(eurex_t7_eti_fbe_v2_5.experts.body_len_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_eurex_t7_eti_fbe_v2_5.experts.body_len_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

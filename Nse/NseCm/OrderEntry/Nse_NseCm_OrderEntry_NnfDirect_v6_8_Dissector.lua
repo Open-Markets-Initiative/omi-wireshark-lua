@@ -441,14 +441,15 @@ omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.token_and_eligibility_index = Pro
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.client_message_data_encrypted = ProtoField.new("Encrypted Client Message Data", "nse.nsecm.orderentry.nnfdirect.v6.8.clientmessagedataencrypted", ftypes.BYTES, nil, nil, nil, "Client Message Data, not decrypted: the reader's Decrypt preference is off")
 omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.server_message_data_encrypted = ProtoField.new("Encrypted Server Message Data", "nse.nsecm.orderentry.nnfdirect.v6.8.servermessagedataencrypted", ftypes.BYTES, nil, nil, nil, "Server Message Data, not decrypted: the reader's Decrypt preference is off")
 
--- Nse NseCm OrderEntry NnfDirect 6.8 Expert Info
-nse_nsecm_orderentry_nnfdirect_v6_8.experts = {}
-nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsecm_orderentry_nnfdirect_v6_8.experts.checksum_incorrect = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-nse_nsecm_orderentry_nnfdirect_v6_8.experts.registration_checksum_incorrect = ProtoExpert.new("nse.nsecm.orderentry.nnfdirect.v6.8.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts = { nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small, nse_nsecm_orderentry_nnfdirect_v6_8.experts.checksum_incorrect, nse_nsecm_orderentry_nnfdirect_v6_8.experts.registration_checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded = ProtoExpert.new("omi.nse.nsecm.orderentry.nnfdirect.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes = ProtoExpert.new("omi.nse.nsecm.orderentry.nnfdirect.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small = ProtoExpert.new("omi.nse.nsecm.orderentry.nnfdirect.v6.8.packetlengthtoosmall", "Packet Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.checksum_incorrect = ProtoExpert.new("omi.nse.nsecm.orderentry.nnfdirect.v6.8.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.registration_checksum_incorrect = ProtoExpert.new("omi.nse.nsecm.orderentry.nnfdirect.v6.8.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nse NseCm OrderEntry NnfDirect 6.8 Formatting
@@ -1769,7 +1770,7 @@ nse_nsecm_orderentry_nnfdirect_v6_8.checksum.dissect = function(buffer, offset, 
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")
@@ -4948,7 +4949,7 @@ nse_nsecm_orderentry_nnfdirect_v6_8.registration_checksum.dissect = function(buf
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.registration_checksum_incorrect, "Registration Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.registration_checksum_incorrect, "Registration Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")
@@ -8726,9 +8727,9 @@ nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.dissect = function(buffe
     parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.local_database_data, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
-      undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+      undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
     parent:set_len(size_of_local_database_data)
     local display = nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.display(buffer, packet, parent)
@@ -8739,9 +8740,9 @@ nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.dissect = function(buffe
     -- Skip element, add fields directly
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.local_database_data.fields, bounded, offset, packet, parent, size_of_local_database_data)
     if not decoded then
-      undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
+      undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Local Database Data does not decode within its "..size_of_local_database_data.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Local Database Data reads "..(failure - offset).." of its "..size_of_local_database_data.." bytes")
     end
 
     return index
@@ -12620,9 +12621,9 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.dissect = function(buff
     parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.server_direct_packet, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
     parent:set_len(size_of_server_direct_packet)
     local display = nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.display(buffer, packet, parent)
@@ -12633,9 +12634,9 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
 
     return index
@@ -12686,7 +12687,7 @@ nse_nsecm_orderentry_nnfdirect_v6_8.server_packet.dissect = function(buffer, pac
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_direct_packet < 6 then
-      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small, "Server Direct Packet of "..size_of_server_direct_packet.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small, "Server Direct Packet of "..size_of_server_direct_packet.." bytes ends inside its Packet Header")
       return end_of_payload
     end
 
@@ -14320,9 +14321,9 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.dissect = function(buff
     parent = parent:add(omi_nse_nsecm_orderentry_nnfdirect_v6_8.fields.client_direct_packet, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
     parent:set_len(size_of_client_direct_packet)
     local display = nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.display(buffer, packet, parent)
@@ -14333,9 +14334,9 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(nse_nsecm_orderentry_nnfdirect_v6_8.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
 
     return index
@@ -14386,7 +14387,7 @@ nse_nsecm_orderentry_nnfdirect_v6_8.client_packet.dissect = function(buffer, pac
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_direct_packet < 6 then
-      parent:add_proto_expert_info(nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small, "Client Direct Packet of "..size_of_client_direct_packet.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_nse_nsecm_orderentry_nnfdirect_v6_8.experts.packet_length_too_small, "Client Direct Packet of "..size_of_client_direct_packet.." bytes ends inside its Packet Header")
       return end_of_payload
     end
 

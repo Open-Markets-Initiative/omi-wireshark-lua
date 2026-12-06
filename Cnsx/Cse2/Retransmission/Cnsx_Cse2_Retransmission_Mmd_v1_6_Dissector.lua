@@ -115,12 +115,13 @@ omi_cnsx_cse2_retransmission_mmd_v1_6.fields.trading_action_message = ProtoField
 omi_cnsx_cse2_retransmission_mmd_v1_6.fields.message_index = ProtoField.new("Message Index", "cnsx.cse2.retransmission.mmd.v1.6.messageindex", ftypes.UINT16)
 omi_cnsx_cse2_retransmission_mmd_v1_6.fields.timestamp = ProtoField.new("Timestamp", "cnsx.cse2.retransmission.mmd.v1.6.timestamp", ftypes.UINT64)
 
--- Cnsx Cse2 Retransmission Mmd 1.6 Expert Info
-cnsx_cse2_retransmission_mmd_v1_6.experts = {}
-cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded = ProtoExpert.new("cnsx.cse2.retransmission.mmd.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes = ProtoExpert.new("cnsx.cse2.retransmission.mmd.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-cnsx_cse2_retransmission_mmd_v1_6.experts.block_length_too_small = ProtoExpert.new("cnsx.cse2.retransmission.mmd.v1.6.blocklengthtoosmall", "Block Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cnsx_cse2_retransmission_mmd_v1_6.experts = { cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, cnsx_cse2_retransmission_mmd_v1_6.experts.block_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded = ProtoExpert.new("omi.cnsx.cse2.retransmission.mmd.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.cnsx.cse2.retransmission.mmd.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cnsx_cse2_retransmission_mmd_v1_6.experts.block_length_too_small = ProtoExpert.new("omi.cnsx.cse2.retransmission.mmd.v1.6.blocklengthtoosmall", "Block Length too small to reach the end of its Block Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cnsx Cse2 Retransmission Mmd 1.6 Formatting
@@ -3309,9 +3310,9 @@ cnsx_cse2_retransmission_mmd_v1_6.message.dissect = function(buffer, offset, pac
     parent = parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(cnsx_cse2_retransmission_mmd_v1_6.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = cnsx_cse2_retransmission_mmd_v1_6.message.display(buffer, packet, parent)
@@ -3322,9 +3323,9 @@ cnsx_cse2_retransmission_mmd_v1_6.message.dissect = function(buffer, offset, pac
     -- Skip element, add fields directly
     local decoded, failure = pcall(cnsx_cse2_retransmission_mmd_v1_6.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3422,9 +3423,9 @@ cnsx_cse2_retransmission_mmd_v1_6.block.dissect = function(buffer, offset, packe
     parent = parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.block, buffer(offset, 0))
     local decoded, failure = pcall(cnsx_cse2_retransmission_mmd_v1_6.block.fields, bounded, offset, packet, parent, size_of_block)
     if not decoded then
-      undecoded(failure, parent, cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
+      undecoded(failure, parent, omi_cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
+      parent:add_tvb_expert_info(omi_cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
     end
     parent:set_len(size_of_block)
     local display = cnsx_cse2_retransmission_mmd_v1_6.block.display(buffer, packet, parent)
@@ -3435,9 +3436,9 @@ cnsx_cse2_retransmission_mmd_v1_6.block.dissect = function(buffer, offset, packe
     -- Skip element, add fields directly
     local decoded, failure = pcall(cnsx_cse2_retransmission_mmd_v1_6.block.fields, bounded, offset, packet, parent, size_of_block)
     if not decoded then
-      undecoded(failure, parent, cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
+      undecoded(failure, parent, omi_cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded, "Block does not decode within its "..size_of_block.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
+      parent:add_tvb_expert_info(omi_cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Block reads "..(failure - offset).." of its "..size_of_block.." bytes")
     end
 
     return index
@@ -3496,7 +3497,7 @@ cnsx_cse2_retransmission_mmd_v1_6.packet.dissect = function(buffer, packet, pare
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_block < 7 then
-      parent:add_proto_expert_info(cnsx_cse2_retransmission_mmd_v1_6.experts.block_length_too_small, "Block of "..size_of_block.." bytes ends inside its Block Header")
+      parent:add_proto_expert_info(omi_cnsx_cse2_retransmission_mmd_v1_6.experts.block_length_too_small, "Block of "..size_of_block.." bytes ends inside its Block Header")
       return end_of_payload
     end
 

@@ -85,10 +85,11 @@ omi_cboe_c2options_complex_spin_v2_1_61.fields.complex_leg_index = ProtoField.ne
 omi_cboe_c2options_complex_spin_v2_1_61.fields.message_index = ProtoField.new("Message Index", "cboe.c2options.complex.spin.v2.1.61.messageindex", ftypes.UINT16)
 omi_cboe_c2options_complex_spin_v2_1_61.fields.timestamp = ProtoField.new("Timestamp", "cboe.c2options.complex.spin.v2.1.61.timestamp", ftypes.UINT64)
 
--- Cboe C2Options Complex Spin 2.1.61 Expert Info
-cboe_c2options_complex_spin_v2_1_61.experts = {}
-cboe_c2options_complex_spin_v2_1_61.experts.length_too_small = ProtoExpert.new("cboe.c2options.complex.spin.v2.1.61.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_c2options_complex_spin_v2_1_61.experts = { cboe_c2options_complex_spin_v2_1_61.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_c2options_complex_spin_v2_1_61.experts.length_too_small = ProtoExpert.new("omi.cboe.c2options.complex.spin.v2.1.61.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe C2Options Complex Spin 2.1.61 Formatting
@@ -2465,7 +2466,7 @@ function omi_cboe_c2options_complex_spin_v2_1_61.dissector(buffer, packet, paren
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_c2options_complex_spin_v2_1_61.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_c2options_complex_spin_v2_1_61.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

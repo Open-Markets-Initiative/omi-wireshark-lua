@@ -132,10 +132,11 @@ omi_athex_athexsecurities_realtime_ids_v5_2.fields.trade_message = ProtoField.ne
 -- Athex AthexSecurities RealTime Ids 5.2 Generated Fields
 omi_athex_athexsecurities_realtime_ids_v5_2.fields.quote_level_index = ProtoField.new("Quote Level Index", "athex.athexsecurities.realtime.ids.v5.2.quotelevelindex", ftypes.UINT16)
 
--- Athex AthexSecurities RealTime Ids 5.2 Expert Info
-athex_athexsecurities_realtime_ids_v5_2.experts = {}
-athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number = ProtoExpert.new("athex.athexsecurities.realtime.ids.v5.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_athex_athexsecurities_realtime_ids_v5_2.experts = { athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number = ProtoExpert.new("omi.athex.athexsecurities.realtime.ids.v5.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Athex AthexSecurities RealTime Ids 5.2 Formatting
@@ -314,7 +315,7 @@ athex_athexsecurities_realtime_ids_v5_2.accrued_interest.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.accrued_interest, range, value, "Accrued Interest: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Accrued Interest is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Accrued Interest is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -353,7 +354,7 @@ athex_athexsecurities_realtime_ids_v5_2.ask_orders.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ask_orders, range, value, "Ask Orders: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Ask Orders is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Ask Orders is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -397,7 +398,7 @@ athex_athexsecurities_realtime_ids_v5_2.ask_price.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ask_price, range, value, "Ask Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -442,7 +443,7 @@ athex_athexsecurities_realtime_ids_v5_2.ask_size.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ask_size, range, value, "Ask Size: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -481,7 +482,7 @@ athex_athexsecurities_realtime_ids_v5_2.bid_orders.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.bid_orders, range, value, "Bid Orders: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Bid Orders is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Bid Orders is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -525,7 +526,7 @@ athex_athexsecurities_realtime_ids_v5_2.bid_price.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.bid_price, range, value, "Bid Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -570,7 +571,7 @@ athex_athexsecurities_realtime_ids_v5_2.bid_size.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.bid_size, range, value, "Bid Size: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -694,7 +695,7 @@ athex_athexsecurities_realtime_ids_v5_2.buy_order_number.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.buy_order_number, range, value, "Buy Order Number: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Buy Order Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Buy Order Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -767,7 +768,7 @@ athex_athexsecurities_realtime_ids_v5_2.cancelled_trade_price.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.cancelled_trade_price, range, value, "Cancelled Trade Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Cancelled Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Cancelled Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -812,7 +813,7 @@ athex_athexsecurities_realtime_ids_v5_2.cancelled_volume.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.cancelled_volume, range, value, "Cancelled Volume: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Cancelled Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Cancelled Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -857,7 +858,7 @@ athex_athexsecurities_realtime_ids_v5_2.ceiling_price.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.ceiling_price, range, value, "Ceiling Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Ceiling Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Ceiling Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -902,7 +903,7 @@ athex_athexsecurities_realtime_ids_v5_2.closing.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.closing, range, value, "Closing: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Closing is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Closing is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -947,7 +948,7 @@ athex_athexsecurities_realtime_ids_v5_2.closing_price.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.closing_price, range, value, "Closing Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -992,7 +993,7 @@ athex_athexsecurities_realtime_ids_v5_2.condition_volume.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.condition_volume, range, value, "Condition Volume: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Condition Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Condition Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -1110,7 +1111,7 @@ athex_athexsecurities_realtime_ids_v5_2.floor_price.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.floor_price, range, value, "Floor Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Floor Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Floor Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1207,7 +1208,7 @@ athex_athexsecurities_realtime_ids_v5_2.high.dissect = function(buffer, offset, 
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.high, range, value, "High: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "High is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "High is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1252,7 +1253,7 @@ athex_athexsecurities_realtime_ids_v5_2.index_price.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.index_price, range, value, "Index Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Index Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Index Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1327,7 +1328,7 @@ athex_athexsecurities_realtime_ids_v5_2.last.dissect = function(buffer, offset, 
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.last, range, value, "Last: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Last is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Last is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1418,7 +1419,7 @@ athex_athexsecurities_realtime_ids_v5_2.low.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.low, range, value, "Low: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Low is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Low is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1542,7 +1543,7 @@ athex_athexsecurities_realtime_ids_v5_2.matched_volume.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.matched_volume, range, value, "Matched Volume: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Matched Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Matched Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -1621,7 +1622,7 @@ athex_athexsecurities_realtime_ids_v5_2.message_sequence_number.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1798,7 +1799,7 @@ athex_athexsecurities_realtime_ids_v5_2.notional_amount.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -1837,7 +1838,7 @@ athex_athexsecurities_realtime_ids_v5_2.open_interest.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.open_interest, range, value, "Open Interest: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Open Interest is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Open Interest is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1881,7 +1882,7 @@ athex_athexsecurities_realtime_ids_v5_2.opening_price.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.opening_price, range, value, "Opening Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Opening Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Opening Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1976,7 +1977,7 @@ athex_athexsecurities_realtime_ids_v5_2.order_number.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.order_number, range, value, "Order Number: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Order Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Order Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2205,7 +2206,7 @@ athex_athexsecurities_realtime_ids_v5_2.price.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -2322,7 +2323,7 @@ athex_athexsecurities_realtime_ids_v5_2.quote_levels.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.quote_levels, range, value, "Quote Levels: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Quote Levels is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Quote Levels is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2441,7 +2442,7 @@ athex_athexsecurities_realtime_ids_v5_2.sell_order_number.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.sell_order_number, range, value, "Sell Order Number: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Sell Order Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Sell Order Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2603,7 +2604,7 @@ athex_athexsecurities_realtime_ids_v5_2.start_of_day_price.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.start_of_day_price, range, value, "Start Of Day Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Start Of Day Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Start Of Day Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -2665,7 +2666,7 @@ athex_athexsecurities_realtime_ids_v5_2.text_size_in_english.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.text_size_in_english, range, value, "Text Size In English: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Text Size In English is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Text Size In English is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2703,7 +2704,7 @@ athex_athexsecurities_realtime_ids_v5_2.text_size_in_local.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.text_size_in_local, range, value, "Text Size In Local: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Text Size In Local is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Text Size In Local is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2796,7 +2797,7 @@ athex_athexsecurities_realtime_ids_v5_2.total_value.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.total_value, range, value, "Total Value: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Total Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Total Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2841,7 +2842,7 @@ athex_athexsecurities_realtime_ids_v5_2.total_volume.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.total_volume, range, value, "Total Volume: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Total Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Total Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2880,7 +2881,7 @@ athex_athexsecurities_realtime_ids_v5_2.trade_number.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.trade_number, range, value, "Trade Number: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Trade Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Trade Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3027,7 +3028,7 @@ athex_athexsecurities_realtime_ids_v5_2.volume.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.volume, range, value, "Volume: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -3645,7 +3646,7 @@ athex_athexsecurities_realtime_ids_v5_2.sell_waiver_indicator.dissect = function
   if value == nil then
     -- Digits that are no number: label it so, flag the protocol expert, add no bits
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.sell_waiver_indicator, range, "Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Sell Waiver Indicator is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Sell Waiver Indicator is not a number: '"..range:string().."'")
     return offset + size, 0
   end
   local display = athex_athexsecurities_realtime_ids_v5_2.sell_waiver_indicator.display(range, value, packet, parent)
@@ -3727,7 +3728,7 @@ athex_athexsecurities_realtime_ids_v5_2.buy_waiver_indicator.dissect = function(
   if value == nil then
     -- Digits that are no number: label it so, flag the protocol expert, add no bits
     local item = parent:add(omi_athex_athexsecurities_realtime_ids_v5_2.fields.buy_waiver_indicator, range, "Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Buy Waiver Indicator is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_realtime_ids_v5_2.experts.not_a_number, "Buy Waiver Indicator is not a number: '"..range:string().."'")
     return offset + size, 0
   end
   local display = athex_athexsecurities_realtime_ids_v5_2.buy_waiver_indicator.display(range, value, packet, parent)

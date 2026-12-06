@@ -98,10 +98,11 @@ omi_nasdaq_phlxoptions_orders_itch_v1_9.fields.complex_order_strategy_leg_index 
 omi_nasdaq_phlxoptions_orders_itch_v1_9.fields.message_index = ProtoField.new("Message Index", "nasdaq.phlxoptions.orders.itch.v1.9.messageindex", ftypes.UINT16)
 omi_nasdaq_phlxoptions_orders_itch_v1_9.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.phlxoptions.orders.itch.v1.9.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq PhlxOptions Orders Itch 1.9 Expert Info
-nasdaq_phlxoptions_orders_itch_v1_9.experts = {}
-nasdaq_phlxoptions_orders_itch_v1_9.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.phlxoptions.orders.itch.v1.9.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_phlxoptions_orders_itch_v1_9.experts = { nasdaq_phlxoptions_orders_itch_v1_9.experts.message_after_end_of_session }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_phlxoptions_orders_itch_v1_9.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.phlxoptions.orders.itch.v1.9.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq PhlxOptions Orders Itch 1.9 Formatting
@@ -2763,9 +2764,9 @@ nasdaq_phlxoptions_orders_itch_v1_9.messages.dissect = function(buffer, offset, 
     -- End Of Session: the session ends here, nothing in the packet may follow it
     if message_length == 0 then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(nasdaq_phlxoptions_orders_itch_v1_9.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_nasdaq_phlxoptions_orders_itch_v1_9.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(nasdaq_phlxoptions_orders_itch_v1_9.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_nasdaq_phlxoptions_orders_itch_v1_9.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

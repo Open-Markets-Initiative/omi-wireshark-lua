@@ -175,11 +175,6 @@ omi_ltse_ltseequities_memo_sbe_v2_0.fields.pending_mass_cancel_message = ProtoFi
 -- Ltse LtseEquities Memo Sbe 2.0 Generated Fields
 omi_ltse_ltseequities_memo_sbe_v2_0.fields.parties_group_index = ProtoField.new("Parties Group Index", "ltse.ltseequities.memo.sbe.v2.0.partiesgroupindex", ftypes.UINT16)
 
--- Ltse LtseEquities Memo Sbe 2.0 Expert Info
-ltse_ltseequities_memo_sbe_v2_0.experts = {}
-ltse_ltseequities_memo_sbe_v2_0.experts.message_length_too_small = ProtoExpert.new("ltse.ltseequities.memo.sbe.v2.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ltse_ltseequities_memo_sbe_v2_0.experts = { ltse_ltseequities_memo_sbe_v2_0.experts.message_length_too_small }
-
 -----------------------------------------------------------------------
 -- Ltse LtseEquities Memo Sbe 2.0 Formatting
 -----------------------------------------------------------------------
@@ -6662,11 +6657,6 @@ function omi_ltse_ltseequities_memo_sbe_v2_0.dissector(buffer, packet, parent)
       end
 
       local size = buffer(index + 1, 2):uint() + 3
-      -- Stop where the size cannot hold what it is read from: no message after it can be found
-      if size < 3 then
-        parent:add_proto_expert_info(ltse_ltseequities_memo_sbe_v2_0.experts.message_length_too_small, "Client Packet of "..size.." bytes ends inside its Common Header")
-        return length
-      end
 
       -- A message split across segments: ask TCP for exactly the bytes still missing
       if remaining < size then
@@ -6699,11 +6689,6 @@ function omi_ltse_ltseequities_memo_sbe_v2_0.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 1, 2):uint() + 3
-    -- Stop where the size cannot hold what it is read from: no message after it can be found
-    if size < 3 then
-      parent:add_proto_expert_info(ltse_ltseequities_memo_sbe_v2_0.experts.message_length_too_small, "Server Packet of "..size.." bytes ends inside its Common Header")
-      return length
-    end
 
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then

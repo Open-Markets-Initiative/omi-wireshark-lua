@@ -110,13 +110,14 @@ omi_nyse_globalotc_bbo_xdp_v2_5.fields.prev_close_price_calculate = ProtoField.n
 omi_nyse_globalotc_bbo_xdp_v2_5.fields.price_1_calculate = ProtoField.new("Price 1 Calculate", "nyse.globalotc.bbo.xdp.v2.5.price1calculate", ftypes.DOUBLE)
 omi_nyse_globalotc_bbo_xdp_v2_5.fields.price_2_calculate = ProtoField.new("Price 2 Calculate", "nyse.globalotc.bbo.xdp.v2.5.price2calculate", ftypes.DOUBLE)
 
--- Nyse GlobalOtc Bbo Xdp 2.5 Expert Info
-nyse_globalotc_bbo_xdp_v2_5.experts = {}
-nyse_globalotc_bbo_xdp_v2_5.experts.undecoded = ProtoExpert.new("nyse.globalotc.bbo.xdp.v2.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nyse_globalotc_bbo_xdp_v2_5.experts.trailing_bytes = ProtoExpert.new("nyse.globalotc.bbo.xdp.v2.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nyse_globalotc_bbo_xdp_v2_5.experts.message_size_too_small = ProtoExpert.new("nyse.globalotc.bbo.xdp.v2.5.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nyse_globalotc_bbo_xdp_v2_5.experts.uncounted = ProtoExpert.new("nyse.globalotc.bbo.xdp.v2.5.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nyse_globalotc_bbo_xdp_v2_5.experts = { nyse_globalotc_bbo_xdp_v2_5.experts.undecoded, nyse_globalotc_bbo_xdp_v2_5.experts.trailing_bytes, nyse_globalotc_bbo_xdp_v2_5.experts.message_size_too_small, nyse_globalotc_bbo_xdp_v2_5.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nyse_globalotc_bbo_xdp_v2_5.experts.undecoded = ProtoExpert.new("omi.nyse.globalotc.bbo.xdp.v2.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_globalotc_bbo_xdp_v2_5.experts.trailing_bytes = ProtoExpert.new("omi.nyse.globalotc.bbo.xdp.v2.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_globalotc_bbo_xdp_v2_5.experts.message_size_too_small = ProtoExpert.new("omi.nyse.globalotc.bbo.xdp.v2.5.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_globalotc_bbo_xdp_v2_5.experts.uncounted = ProtoExpert.new("omi.nyse.globalotc.bbo.xdp.v2.5.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse GlobalOtc Bbo Xdp 2.5 Formatting
@@ -3442,9 +3443,9 @@ nyse_globalotc_bbo_xdp_v2_5.message.dissect = function(buffer, offset, packet, p
     parent = parent:add(omi_nyse_globalotc_bbo_xdp_v2_5.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_globalotc_bbo_xdp_v2_5.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_globalotc_bbo_xdp_v2_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nyse_globalotc_bbo_xdp_v2_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_globalotc_bbo_xdp_v2_5.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_globalotc_bbo_xdp_v2_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nyse_globalotc_bbo_xdp_v2_5.message.display(buffer, packet, parent)
@@ -3455,9 +3456,9 @@ nyse_globalotc_bbo_xdp_v2_5.message.dissect = function(buffer, offset, packet, p
     -- Skip element, add fields directly
     local decoded, failure = pcall(nyse_globalotc_bbo_xdp_v2_5.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_globalotc_bbo_xdp_v2_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nyse_globalotc_bbo_xdp_v2_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_globalotc_bbo_xdp_v2_5.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_globalotc_bbo_xdp_v2_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3625,7 +3626,7 @@ nyse_globalotc_bbo_xdp_v2_5.packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(nyse_globalotc_bbo_xdp_v2_5.experts.undecoded, "Message Size runs past the end of the payload")
+      parent:add_proto_expert_info(omi_nyse_globalotc_bbo_xdp_v2_5.experts.undecoded, "Message Size runs past the end of the payload")
       break
     end
 
@@ -3634,7 +3635,7 @@ nyse_globalotc_bbo_xdp_v2_5.packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from
     if message_size < 4 then
-      parent:add_proto_expert_info(nyse_globalotc_bbo_xdp_v2_5.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_nyse_globalotc_bbo_xdp_v2_5.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
       break
     end
 
@@ -3649,7 +3650,7 @@ nyse_globalotc_bbo_xdp_v2_5.packet.dissect = function(buffer, packet, parent)
 
   -- Bytes the count leaves are no entry it states
   if message_index >= message_count and index < end_of_payload then
-    parent:add_proto_expert_info(nyse_globalotc_bbo_xdp_v2_5.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
+    parent:add_proto_expert_info(omi_nyse_globalotc_bbo_xdp_v2_5.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

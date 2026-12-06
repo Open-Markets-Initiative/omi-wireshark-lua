@@ -119,12 +119,13 @@ omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.message_index = ProtoFi
 omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.nsmequities.totalview.asciiitch.v3.1.f.messagesequencenumber", ftypes.UINT64)
 omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.timestamp = ProtoField.new("Timestamp", "nasdaq.nsmequities.totalview.asciiitch.v3.1.f.timestamp", ftypes.UINT64)
 
--- Nasdaq NsmEquities TotalView AsciiItch 3.1.f Expert Info
-nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts = {}
-nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.totalview.asciiitch.v3.1.f.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded = ProtoExpert.new("nasdaq.nsmequities.totalview.asciiitch.v3.1.f.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes = ProtoExpert.new("nasdaq.nsmequities.totalview.asciiitch.v3.1.f.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts = { nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.asciiitch.v3.1.f.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.asciiitch.v3.1.f.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.asciiitch.v3.1.f.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities TotalView AsciiItch 3.1.f Formatting
@@ -372,7 +373,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.accepted_sequence_number.dissect =
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -456,7 +457,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.canceled_shares.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.canceled_shares, range, value, "Canceled Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Canceled Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Canceled Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -531,7 +532,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.cross_price.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.cross_price, range, value, "Cross Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Cross Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Cross Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -570,7 +571,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.cross_shares.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.cross_shares, range, value, "Cross Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Cross Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Cross Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -644,7 +645,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.current_reference_price.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.current_reference_price, range, value, "Current Reference Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Current Reference Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Current Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -746,7 +747,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.executed_shares.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -790,7 +791,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.execution_price.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.execution_price, range, value, "Execution Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Execution Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Execution Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -835,7 +836,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.far_price.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.far_price, range, value, "Far Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Far Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Far Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -955,7 +956,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.imbalance_shares.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.imbalance_shares, range, value, "Imbalance Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Imbalance Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Imbalance Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1085,7 +1086,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.match_number.dissect = function(bu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.match_number, range, value, "Match Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Match Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Match Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1213,7 +1214,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.millisecond.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.millisecond, range, value, "Millisecond: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Millisecond is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Millisecond is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1280,7 +1281,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.near_price.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.near_price, range, value, "Near Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Near Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Near Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1319,7 +1320,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.new_order_reference_number.dissect
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.new_order_reference_number, range, value, "New Order Reference Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "New Order Reference Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "New Order Reference Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1357,7 +1358,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.order_reference_number.dissect = f
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.order_reference_number, range, value, "Order Reference Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Order Reference Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Order Reference Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1395,7 +1396,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.original_order_reference_number.di
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.original_order_reference_number, range, value, "Original Order Reference Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Original Order Reference Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Original Order Reference Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1433,7 +1434,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.paired_shares.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.paired_shares, range, value, "Paired Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Paired Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Paired Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1500,7 +1501,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.price.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1783,7 +1784,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.requested_sequence_number.dissect 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1867,7 +1868,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.round_lot_size.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1969,7 +1970,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.second.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.second, range, value, "Second: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Second is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Second is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2100,7 +2101,7 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.shares.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.shares, range, value, "Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3932,9 +3933,9 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.dissect = function(bu
     parent = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.server_frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.display(buffer, packet, parent)
@@ -3945,9 +3946,9 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -4223,9 +4224,9 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.dissect = function(bu
     parent = parent:add(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.fields.client_frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.display(buffer, packet, parent)
@@ -4236,9 +4237,9 @@ nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nsmequities_totalview_asciiitch_v3_1_f.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index

@@ -511,12 +511,13 @@ omi_euronext_optiq_marketdatagateway_sbe_v5_20.fields.price_updates_group_index 
 omi_euronext_optiq_marketdatagateway_sbe_v5_20.fields.strategy_standing_data_group_index = ProtoField.new("Strategy Standing Data Group Index", "euronext.optiq.marketdatagateway.sbe.v5.20.strategystandingdatagroupindex", ftypes.UINT16)
 omi_euronext_optiq_marketdatagateway_sbe_v5_20.fields.timetables_group_index = ProtoField.new("Timetables Group Index", "euronext.optiq.marketdatagateway.sbe.v5.20.timetablesgroupindex", ftypes.UINT16)
 
--- Euronext Optiq MarketDataGateway Sbe 5.20 Expert Info
-euronext_optiq_marketdatagateway_sbe_v5_20.experts = {}
-euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.20.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-euronext_optiq_marketdatagateway_sbe_v5_20.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.20.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-euronext_optiq_marketdatagateway_sbe_v5_20.experts.frame_too_small = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.20.frametoosmall", "Frame smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts = { euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded, euronext_optiq_marketdatagateway_sbe_v5_20.experts.trailing_bytes, euronext_optiq_marketdatagateway_sbe_v5_20.experts.frame_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded = ProtoExpert.new("omi.euronext.optiq.marketdatagateway.sbe.v5.20.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.trailing_bytes = ProtoExpert.new("omi.euronext.optiq.marketdatagateway.sbe.v5.20.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.frame_too_small = ProtoExpert.new("omi.euronext.optiq.marketdatagateway.sbe.v5.20.frametoosmall", "Frame too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Euronext Optiq MarketDataGateway Sbe 5.20 Formatting
@@ -18128,9 +18129,9 @@ euronext_optiq_marketdatagateway_sbe_v5_20.optiq_message.dissect = function(buff
     parent = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_20.fields.optiq_message, buffer(offset, 0))
     local decoded, failure = pcall(euronext_optiq_marketdatagateway_sbe_v5_20.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
-      undecoded(failure, parent, euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
+      undecoded(failure, parent, omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(euronext_optiq_marketdatagateway_sbe_v5_20.experts.trailing_bytes, "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
+      parent:add_tvb_expert_info(omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
     parent:set_len(size_of_optiq_message)
     local display = euronext_optiq_marketdatagateway_sbe_v5_20.optiq_message.display(buffer, packet, parent)
@@ -18141,9 +18142,9 @@ euronext_optiq_marketdatagateway_sbe_v5_20.optiq_message.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(euronext_optiq_marketdatagateway_sbe_v5_20.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
-      undecoded(failure, parent, euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
+      undecoded(failure, parent, omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(euronext_optiq_marketdatagateway_sbe_v5_20.experts.trailing_bytes, "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
+      parent:add_tvb_expert_info(omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
 
     return index
@@ -18311,7 +18312,7 @@ euronext_optiq_marketdatagateway_sbe_v5_20.packet.dissect = function(buffer, pac
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded, "Frame runs past the end of the payload")
+      parent:add_proto_expert_info(omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.undecoded, "Frame runs past the end of the payload")
       break
     end
 
@@ -18320,7 +18321,7 @@ euronext_optiq_marketdatagateway_sbe_v5_20.packet.dissect = function(buffer, pac
 
     -- Stop where the size cannot hold what it is read from
     if frame < 2 then
-      parent:add_proto_expert_info(euronext_optiq_marketdatagateway_sbe_v5_20.experts.frame_too_small, "Optiq Message of "..frame.." bytes ends inside its Frame")
+      parent:add_proto_expert_info(omi_euronext_optiq_marketdatagateway_sbe_v5_20.experts.frame_too_small, "Optiq Message of "..frame.." bytes ends inside its Frame")
       break
     end
 

@@ -186,12 +186,13 @@ omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.fields.book_entry_index = Proto
 omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.fields.content_index = ProtoField.new("Content Index", "hkex.hkexderivatives.premiumretrans.omd.v2.3.contentindex", ftypes.UINT16)
 omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.fields.message_index = ProtoField.new("Message Index", "hkex.hkexderivatives.premiumretrans.omd.v2.3.messageindex", ftypes.UINT16)
 
--- Hkex HkexDerivatives PremiumRetrans Omd 2.3 Expert Info
-hkex_hkexderivatives_premiumretrans_omd_v2_3.experts = {}
-hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.undecoded = ProtoExpert.new("hkex.hkexderivatives.premiumretrans.omd.v2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.trailing_bytes = ProtoExpert.new("hkex.hkexderivatives.premiumretrans.omd.v2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.pkt_size_too_small = ProtoExpert.new("hkex.hkexderivatives.premiumretrans.omd.v2.3.pktsizetoosmall", "Pkt Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts = { hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.undecoded, hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.trailing_bytes, hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.pkt_size_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.undecoded = ProtoExpert.new("omi.hkex.hkexderivatives.premiumretrans.omd.v2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.trailing_bytes = ProtoExpert.new("omi.hkex.hkexderivatives.premiumretrans.omd.v2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.pkt_size_too_small = ProtoExpert.new("omi.hkex.hkexderivatives.premiumretrans.omd.v2.3.pktsizetoosmall", "Pkt Size too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Hkex HkexDerivatives PremiumRetrans Omd 2.3 Formatting
@@ -5444,9 +5445,9 @@ hkex_hkexderivatives_premiumretrans_omd_v2_3.message.dissect = function(buffer, 
     parent = parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_hkexderivatives_premiumretrans_omd_v2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_hkexderivatives_premiumretrans_omd_v2_3.message.display(buffer, packet, parent)
@@ -5457,9 +5458,9 @@ hkex_hkexderivatives_premiumretrans_omd_v2_3.message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(hkex_hkexderivatives_premiumretrans_omd_v2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -5640,7 +5641,7 @@ function omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.dissector(buffer, pack
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 16 then
-      parent:add_proto_expert_info(hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.pkt_size_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_hkex_hkexderivatives_premiumretrans_omd_v2_3.experts.pkt_size_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

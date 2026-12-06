@@ -454,17 +454,17 @@ omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.pair_member_codes_with_un
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.display_data_part = ProtoField.new("Display data Part", "nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatapart", ftypes.BYTES)
 omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.download_data_part = ProtoField.new("Download Data Part", "nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatapart", ftypes.BYTES)
 
--- NseKenya NairobiBonds MarketData Mits 2.14 Expert Info
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts = {}
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_divided = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatadivided", "Display data divided across messages: read once its last part arrives", expert.group.REASSEMBLE, expert.severity.NOTE)
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_divided = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatadivided", "Download Data divided across messages: read once its last part arrives", expert.group.REASSEMBLE, expert.severity.NOTE)
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_too_large = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatatoolarge", "Display data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_too_large = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatatoolarge", "Download Data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts.message_length_too_small = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.datatypeunknown", "Data Type names nothing Record dissects", expert.group.UNDECODED, expert.severity.WARN)
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts = { nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_divided, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_divided, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_too_large, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_too_large, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.message_length_too_small, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_divided = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatadivided", "Display data divided across messages: read once its last part arrives", expert.group.REASSEMBLE, expert.severity.NOTE)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_divided = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatadivided", "Download Data divided across messages: read once its last part arrives", expert.group.REASSEMBLE, expert.severity.NOTE)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_too_large = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatatoolarge", "Display data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_too_large = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatatoolarge", "Download Data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.datatypeunknown", "Data Type names nothing Record dissects", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- NseKenya NairobiBonds MarketData Mits 2.14 Formatting
@@ -13219,7 +13219,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.data_update_message.fields = functio
 
     -- Stop where the entry's dispatch names nothing it dissects
     if index <= start_of_entry then
-      parent:add_proto_expert_info(nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown, "Data Type "..tostring(data_type).." names nothing Record dissects")
+      parent:add_proto_expert_info(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown, "Data Type "..tostring(data_type).." names nothing Record dissects")
       break
     end
   end
@@ -13980,7 +13980,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.price_update_message.fields = functi
   local display_data_chunk_buffer = buffer
   local display_data_chunk_index = index
   local display_data_chunk_length = buffer:len() - index
-  local display_data_joined = nsekenya_nairobibonds_marketdata_mits_v2_14.chunks.join(packet, parent, "displaydata", tostring(server_message_type), buffer(index, display_data_chunk_length), last_chunk ~= 0, 1048576, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.display_data_part, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_divided, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_too_large)
+  local display_data_joined = nsekenya_nairobibonds_marketdata_mits_v2_14.chunks.join(packet, parent, "displaydata", tostring(server_message_type), buffer(index, display_data_chunk_length), last_chunk ~= 0, 1048576, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.display_data_part, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_divided, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_too_large)
 
   if display_data_joined ~= nil then
     buffer = display_data_joined
@@ -14603,7 +14603,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.records.fields = function(buffer, of
 
     -- Stop where the entry's dispatch names nothing it dissects
     if index <= start_of_entry then
-      parent:add_proto_expert_info(nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown, "Data Type "..tostring(data_type).." names nothing Record dissects")
+      parent:add_proto_expert_info(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown, "Data Type "..tostring(data_type).." names nothing Record dissects")
       break
     end
   end
@@ -14752,7 +14752,7 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.download_data_response_message.field
   local download_data_chunk_buffer = buffer
   local download_data_chunk_index = index
   local download_data_chunk_length = buffer:len() - index
-  local download_data_joined = nsekenya_nairobibonds_marketdata_mits_v2_14.chunks.join(packet, parent, "downloaddata", tostring(data_type), buffer(index, download_data_chunk_length), last_piece_of_chunk ~= 0, 1048576, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.download_data_part, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_divided, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_too_large)
+  local download_data_joined = nsekenya_nairobibonds_marketdata_mits_v2_14.chunks.join(packet, parent, "downloaddata", tostring(data_type), buffer(index, download_data_chunk_length), last_piece_of_chunk ~= 0, 1048576, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.download_data_part, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_divided, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_too_large)
 
   if download_data_joined ~= nil then
     buffer = download_data_joined
@@ -15393,9 +15393,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.server_message.dissect = function(bu
     parent = parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(nsekenya_nairobibonds_marketdata_mits_v2_14.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
-      undecoded(failure, parent, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+      undecoded(failure, parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
+      parent:add_tvb_expert_info(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = nsekenya_nairobibonds_marketdata_mits_v2_14.server_message.display(buffer, packet, parent)
@@ -15406,9 +15406,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.server_message.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(nsekenya_nairobibonds_marketdata_mits_v2_14.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
-      undecoded(failure, parent, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+      undecoded(failure, parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
+      parent:add_tvb_expert_info(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -15456,12 +15456,6 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.server_packet.dissect = function(buf
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_message = server_message_bytes_remaining(buffer, index, end_of_payload)
-
-    -- Stop where the size cannot hold what it is read from: no frame after it can be found
-    if available > 0 and size_of_server_message < 4 then
-      parent:add_proto_expert_info(nsekenya_nairobibonds_marketdata_mits_v2_14.experts.message_length_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Transport Header")
-      return end_of_payload
-    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -16210,9 +16204,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.client_message.dissect = function(bu
     parent = parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(nsekenya_nairobibonds_marketdata_mits_v2_14.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
-      undecoded(failure, parent, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+      undecoded(failure, parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
+      parent:add_tvb_expert_info(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = nsekenya_nairobibonds_marketdata_mits_v2_14.client_message.display(buffer, packet, parent)
@@ -16223,9 +16217,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.client_message.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(nsekenya_nairobibonds_marketdata_mits_v2_14.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
-      undecoded(failure, parent, nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+      undecoded(failure, parent, omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
+      parent:add_tvb_expert_info(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -16273,12 +16267,6 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.client_packet.dissect = function(buf
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_message = client_message_bytes_remaining(buffer, index, end_of_payload)
-
-    -- Stop where the size cannot hold what it is read from: no frame after it can be found
-    if available > 0 and size_of_client_message < 4 then
-      parent:add_proto_expert_info(nsekenya_nairobibonds_marketdata_mits_v2_14.experts.message_length_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Transport Header")
-      return end_of_payload
-    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

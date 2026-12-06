@@ -87,12 +87,13 @@ omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_long_messa
 omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trade_short_message = ProtoField.new("Trade Short Message", "cboe.edgaequities.tcpdepthofbook.asciipitch.v1.15.13.tradeshortmessage", ftypes.STRING, nil, nil, nil, "The Trade message provides information about executions of non-displayed orders or shares on the Cboe book and routed orders.")
 omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.trading_status_message = ProtoField.new("Trading Status Message", "cboe.edgaequities.tcpdepthofbook.asciipitch.v1.15.13.tradingstatusmessage", ftypes.STRING, nil, nil, nil, "The Trading Status message is used to indicate the current trading status of a security.")
 
--- Cboe EdgaEquities TcpDepthOfBook AsciiPitch 1.15.13 Expert Info
-cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts = {}
-cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number = ProtoExpert.new("cboe.edgaequities.tcpdepthofbook.asciipitch.v1.15.13.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded = ProtoExpert.new("cboe.edgaequities.tcpdepthofbook.asciipitch.v1.15.13.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes = ProtoExpert.new("cboe.edgaequities.tcpdepthofbook.asciipitch.v1.15.13.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts = { cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number = ProtoExpert.new("omi.cboe.edgaequities.tcpdepthofbook.asciipitch.v1.15.13.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded = ProtoExpert.new("omi.cboe.edgaequities.tcpdepthofbook.asciipitch.v1.15.13.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes = ProtoExpert.new("omi.cboe.edgaequities.tcpdepthofbook.asciipitch.v1.15.13.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe EdgaEquities TcpDepthOfBook AsciiPitch 1.15.13 Formatting
@@ -286,7 +287,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_long.dis
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_long, range, value, "Auction Only Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Auction Only Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Auction Only Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -331,7 +332,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.auction_only_price_short.di
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.auction_only_price_short, range, value, "Auction Only Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Auction Only Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Auction Only Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -402,7 +403,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.buy_shares.dissect = functi
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.buy_shares, range, value, "Buy Shares: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Buy Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Buy Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -440,7 +441,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.canceled_shares.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.canceled_shares, range, value, "Canceled Shares: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Canceled Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Canceled Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -541,7 +542,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.executed_shares.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -639,7 +640,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_long.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_long, range, value, "Indicative Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Indicative Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Indicative Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -684,7 +685,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.indicative_price_short.diss
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.indicative_price_short, range, value, "Indicative Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Indicative Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Indicative Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -843,7 +844,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.price_long.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_long, range, value, "Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -888,7 +889,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.price_short.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.price_short, range, value, "Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -933,7 +934,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_long.dissec
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_long, range, value, "Reference Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reference Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reference Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -978,7 +979,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.reference_price_short.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reference_price_short, range, value, "Reference Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reference Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reference Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1022,7 +1023,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.reg_sho_action.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.reg_sho_action, range, value, "Reg Sho Action: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reg Sho Action is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Reg Sho Action is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1228,7 +1229,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.sell_shares.dissect = funct
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.sell_shares, range, value, "Sell Shares: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Sell Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Sell Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1354,7 +1355,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.shares_long.dissect = funct
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_long, range, value, "Shares Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Shares Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Shares Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1392,7 +1393,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.shares_short.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.shares_short, range, value, "Shares Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Shares Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Shares Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1592,7 +1593,7 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.timestamp.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2947,9 +2948,9 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.frame.dissect = function(bu
     parent = parent:add(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.frame.display(buffer, packet, parent)
@@ -2960,9 +2961,9 @@ cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.frame.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_edgaequities_tcpdepthofbook_asciipitch_v1_15_13.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

@@ -95,12 +95,13 @@ omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.security_definition
 omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.system_status_message = ProtoField.new("System Status Message", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.systemstatusmessage", ftypes.STRING, nil, nil, nil, "Disseminated in the recovery channel to indicate the status of a partition.")
 omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.transmission_complete_message = ProtoField.new("Transmission Complete Message", "jse.itac.enhancednativetradingrecovery.ntgi.v4.04.transmissioncompletemessage", ftypes.STRING, nil, nil, nil, "Used by the server to indicate that the transmission of missed messages is complete.")
 
--- Jse Itac EnhancedNativeTradingRecovery Ntgi 4.04 Expert Info
-jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts = {}
-jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.undecoded = ProtoExpert.new("jse.itac.enhancednativetradingrecovery.ntgi.v4.04.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.trailing_bytes = ProtoExpert.new("jse.itac.enhancednativetradingrecovery.ntgi.v4.04.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.message_length_too_small = ProtoExpert.new("jse.itac.enhancednativetradingrecovery.ntgi.v4.04.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts = { jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.undecoded, jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.trailing_bytes, jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.undecoded = ProtoExpert.new("omi.jse.itac.enhancednativetradingrecovery.ntgi.v4.04.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.trailing_bytes = ProtoExpert.new("omi.jse.itac.enhancednativetradingrecovery.ntgi.v4.04.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.message_length_too_small = ProtoExpert.new("omi.jse.itac.enhancednativetradingrecovery.ntgi.v4.04.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Jse Itac EnhancedNativeTradingRecovery Ntgi 4.04 Formatting
@@ -2996,9 +2997,9 @@ jse_itac_enhancednativetradingrecovery_ntgi_v4_04.message.dissect = function(buf
     parent = parent:add(omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(jse_itac_enhancednativetradingrecovery_ntgi_v4_04.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = jse_itac_enhancednativetradingrecovery_ntgi_v4_04.message.display(buffer, packet, parent)
@@ -3009,9 +3010,9 @@ jse_itac_enhancednativetradingrecovery_ntgi_v4_04.message.dissect = function(buf
     -- Skip element, add fields directly
     local decoded, failure = pcall(jse_itac_enhancednativetradingrecovery_ntgi_v4_04.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3062,7 +3063,7 @@ jse_itac_enhancednativetradingrecovery_ntgi_v4_04.packet.dissect = function(buff
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 4 then
-      parent:add_proto_expert_info(jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_jse_itac_enhancednativetradingrecovery_ntgi_v4_04.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

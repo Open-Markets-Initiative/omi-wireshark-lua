@@ -24,10 +24,11 @@ omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.sequence = ProtoField.new("Seque
 omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.packet = ProtoField.new("Packet", "cixats.cixaspen.rerequest.aspen.v1.1.packet", ftypes.STRING, nil, nil, nil, "Aspen Udp Rerequest Packet")
 omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.rerequest_header = ProtoField.new("Rerequest Header", "cixats.cixaspen.rerequest.aspen.v1.1.rerequestheader", ftypes.STRING, nil, nil, nil, "Aspen Udp rerequest header")
 
--- CixAts CixAspen Rerequest Aspen 1.1 Expert Info
-cixats_cixaspen_rerequest_aspen_v1_1.experts = {}
-cixats_cixaspen_rerequest_aspen_v1_1.experts.not_a_number = ProtoExpert.new("cixats.cixaspen.rerequest.aspen.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_cixats_cixaspen_rerequest_aspen_v1_1.experts = { cixats_cixaspen_rerequest_aspen_v1_1.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cixats_cixaspen_rerequest_aspen_v1_1.experts.not_a_number = ProtoExpert.new("omi.cixats.cixaspen.rerequest.aspen.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -142,7 +143,7 @@ cixats_cixaspen_rerequest_aspen_v1_1.market_day_identifier.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
-    item:add_proto_expert_info(cixats_cixaspen_rerequest_aspen_v1_1.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cixats_cixaspen_rerequest_aspen_v1_1.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

@@ -103,11 +103,12 @@ omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.heartbeat = ProtoFiel
 omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.message_index = ProtoField.new("Message Index", "nasdaq.nsmequities.lastsale.asciiitch.v2.0.2013.messageindex", ftypes.UINT16)
 omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.nsmequities.lastsale.asciiitch.v2.0.2013.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq NsmEquities LastSale AsciiItch 2.0.2013 Expert Info
-nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts = {}
-nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.nsmequities.lastsale.asciiitch.v2.0.2013.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.lastsale.asciiitch.v2.0.2013.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts = { nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.message_after_end_of_session, nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.nsmequities.lastsale.asciiitch.v2.0.2013.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.lastsale.asciiitch.v2.0.2013.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities LastSale AsciiItch 2.0.2013 Formatting
@@ -308,7 +309,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.adjusted_closing_price.dissect =
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.adjusted_closing_price, range, value, "Adjusted Closing Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Adjusted Closing Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Adjusted Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -565,7 +566,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.corrected_trade_price.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.corrected_trade_price, range, value, "Corrected Trade Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Corrected Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Corrected Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -604,7 +605,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.corrected_trade_size.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.corrected_trade_size, range, value, "Corrected Trade Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Corrected Trade Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Corrected Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -747,7 +748,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.etp_leverage_factor.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.etp_leverage_factor, range, value, "Etp Leverage Factor: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Etp Leverage Factor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Etp Leverage Factor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -980,7 +981,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.ipo_price.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.ipo_price, range, value, "Ipo Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Ipo Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Ipo Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1214,7 +1215,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.level_1.dissect = function(buffe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.level_1, range, value, "Level 1: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Level 1 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Level 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1252,7 +1253,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.level_2.dissect = function(buffe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.level_2, range, value, "Level 2: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Level 2 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Level 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1290,7 +1291,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.level_3.dissect = function(buffe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.level_3, range, value, "Level 3: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Level 3 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Level 3 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1338,7 +1339,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.luld_reference_price_tier.dissec
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.luld_reference_price_tier, range, value, "Luld Reference Price Tier: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Luld Reference Price Tier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Luld Reference Price Tier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1696,7 +1697,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.original_trade_price.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.original_trade_price, range, value, "Original Trade Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Original Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Original Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1735,7 +1736,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.original_trade_size.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.original_trade_size, range, value, "Original Trade Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Original Trade Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Original Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1970,7 +1971,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.round_lot_size.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2300,7 +2301,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.timestamp.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2367,7 +2368,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.trade_price.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.trade_price, range, value, "Trade Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -2406,7 +2407,7 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.trade_size.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.fields.trade_size, range, value, "Trade Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Trade Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.not_a_number, "Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3519,9 +3520,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.messages.dissect = function(buff
     -- End Of Session: the session ends here, nothing in the packet may follow it
     if message_length == 0 then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_nasdaq_nsmequities_lastsale_asciiitch_v2_0_2013.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

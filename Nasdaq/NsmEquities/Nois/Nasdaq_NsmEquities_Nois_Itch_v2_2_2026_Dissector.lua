@@ -58,11 +58,12 @@ omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.system_event_message = ProtoFi
 omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.message_index = ProtoField.new("Message Index", "nasdaq.nsmequities.nois.itch.v2.2.2026.messageindex", ftypes.UINT16)
 omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.nsmequities.nois.itch.v2.2.2026.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq NsmEquities Nois Itch 2.2.2026 Expert Info
-nasdaq_nsmequities_nois_itch_v2_2_2026.experts = {}
-nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.nsmequities.nois.itch.v2.2.2026.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.nois.itch.v2.2.2026.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts = { nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session, nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.nsmequities.nois.itch.v2.2.2026.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.nois.itch.v2.2.2026.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities Nois Itch 2.2.2026 Formatting
@@ -273,7 +274,7 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.current_reference_price.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.current_reference_price, range, value, "Current Reference Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number, "Current Reference Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number, "Current Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -374,7 +375,7 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_shares.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.imbalance_shares, range, value, "Imbalance Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number, "Imbalance Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number, "Imbalance Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -656,7 +657,7 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.near_price.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.near_price, range, value, "Near Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number, "Near Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number, "Near Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -741,7 +742,7 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.round_lot_size.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1434,9 +1435,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.messages.dissect = function(buffer, offse
     -- End Of Session: the session ends here, nothing in the packet may follow it
     if message_length == 0 then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

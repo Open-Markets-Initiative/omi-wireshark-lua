@@ -144,13 +144,14 @@ omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.fields.rejected_business_header_i
 omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.fields.replay_range_index = ProtoField.new("Replay Range Index", "tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.replayrangeindex", ftypes.UINT16)
 omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.fields.sequence_jump_record_index = ProtoField.new("Sequence Jump Record Index", "tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.sequencejumprecordindex", ftypes.UINT16)
 
--- Tmx Tsx QuantumFeedLevel1Recovery Xmt 2.6 Expert Info
-tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts = {}
-tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.not_a_number = ProtoExpert.new("tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded = ProtoExpert.new("tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes = ProtoExpert.new("tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.message_length_too_small = ProtoExpert.new("tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts = { tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.not_a_number, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.not_a_number = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.message_length_too_small = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1recovery.xmt.v2.6.messagelengthtoosmall", "Message Length too small to reach the end of its Frame Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Tmx Tsx QuantumFeedLevel1Recovery Xmt 2.6 Formatting
@@ -1601,7 +1602,7 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.protocol_version.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.fields.protocol_version, range, value, "Protocol Version: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.not_a_number, "Protocol Version is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.not_a_number, "Protocol Version is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3498,9 +3499,9 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body_message.dissect = function(buffe
     parent = parent:add(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.fields.body_message, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
     parent:set_len(size_of_body_message)
     local display = tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body_message.display(buffer, packet, parent)
@@ -3511,9 +3512,9 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body_message.dissect = function(buffe
     -- Skip element, add fields directly
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
 
     return index
@@ -3565,9 +3566,9 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body.dissect = function(buffer, offse
     parent = parent:add(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.fields.body, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
     parent:set_len(size_of_body)
     local display = tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body.display(buffer, packet, parent)
@@ -3578,9 +3579,9 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body.dissect = function(buffer, offse
     -- Skip element, add fields directly
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
 
     return index
@@ -3981,9 +3982,9 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.server_frame.dissect = function(buffe
     parent = parent:add(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.fields.server_frame, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.server_frame.display(buffer, packet, parent)
@@ -3994,9 +3995,9 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.server_frame.dissect = function(buffe
     -- Skip element, add fields directly
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -4047,7 +4048,7 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.server_packet.dissect = function(buff
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_frame < 11 then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.message_length_too_small, "Server Frame of "..size_of_server_frame.." bytes ends inside its Frame Header")
+      parent:add_proto_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.message_length_too_small, "Server Frame of "..size_of_server_frame.." bytes ends inside its Frame Header")
       return end_of_payload
     end
 
@@ -4382,9 +4383,9 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.client_frame.dissect = function(buffe
     parent = parent:add(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.fields.client_frame, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.client_frame.display(buffer, packet, parent)
@@ -4395,9 +4396,9 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.client_frame.dissect = function(buffe
     -- Skip element, add fields directly
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index
@@ -4448,7 +4449,7 @@ tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.client_packet.dissect = function(buff
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_frame < 11 then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.message_length_too_small, "Client Frame of "..size_of_client_frame.." bytes ends inside its Frame Header")
+      parent:add_proto_expert_info(omi_tmx_tsx_quantumfeedlevel1recovery_xmt_v2_6.experts.message_length_too_small, "Client Frame of "..size_of_client_frame.." bytes ends inside its Frame Header")
       return end_of_payload
     end
 

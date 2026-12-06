@@ -153,10 +153,11 @@ omi_taifex_taifexderivatives_dropcopy_tmp_v2_18_8.fields.both_leg_sides_index = 
 omi_taifex_taifexderivatives_dropcopy_tmp_v2_18_8.fields.leg_report_num_index = ProtoField.new("Leg Report Num Index", "taifex.taifexderivatives.dropcopy.tmp.v2.18.8.legreportnumindex", ftypes.UINT16)
 omi_taifex_taifexderivatives_dropcopy_tmp_v2_18_8.fields.leg_report_txt_index = ProtoField.new("Leg Report Txt Index", "taifex.taifexderivatives.dropcopy.tmp.v2.18.8.legreporttxtindex", ftypes.UINT16)
 
--- Taifex TaifexDerivatives DropCopy Tmp 2.18.8 Expert Info
-taifex_taifexderivatives_dropcopy_tmp_v2_18_8.experts = {}
-taifex_taifexderivatives_dropcopy_tmp_v2_18_8.experts.msg_length_too_small = ProtoExpert.new("taifex.taifexderivatives.dropcopy.tmp.v2.18.8.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_taifex_taifexderivatives_dropcopy_tmp_v2_18_8.experts = { taifex_taifexderivatives_dropcopy_tmp_v2_18_8.experts.msg_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_taifex_taifexderivatives_dropcopy_tmp_v2_18_8.experts.msg_length_too_small = ProtoExpert.new("omi.taifex.taifexderivatives.dropcopy.tmp.v2.18.8.msglengthtoosmall", "Msg Length too small to reach the end of its Hdr", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Taifex TaifexDerivatives DropCopy Tmp 2.18.8 Formatting
@@ -5121,7 +5122,7 @@ function omi_taifex_taifexderivatives_dropcopy_tmp_v2_18_8.dissector(buffer, pac
     local size = buffer(index, 2):uint() + 3
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 17 then
-      parent:add_proto_expert_info(taifex_taifexderivatives_dropcopy_tmp_v2_18_8.experts.msg_length_too_small, "Tmp Message of "..size.." bytes ends inside its Hdr")
+      parent:add_proto_expert_info(omi_taifex_taifexderivatives_dropcopy_tmp_v2_18_8.experts.msg_length_too_small, "Tmp Message of "..size.." bytes ends inside its Hdr")
       return length
     end
 

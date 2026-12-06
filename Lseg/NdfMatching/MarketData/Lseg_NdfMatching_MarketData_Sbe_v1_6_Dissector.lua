@@ -196,12 +196,13 @@ omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_legs
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_rate_precision_grp_group_index = ProtoField.new("Security Definition Message Rate Precision Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagerateprecisiongrpgroupindex", ftypes.UINT16)
 omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_alt_i_d_grp_group_index = ProtoField.new("Security Definition Message Sec Alt I D Grp Group Index", "lseg.ndfmatching.marketdata.sbe.v1.6.securitydefinitionmessagesecaltidgrpgroupindex", ftypes.UINT16)
 
--- Lseg NdfMatching MarketData Sbe 1.6 Expert Info
-lseg_ndfmatching_marketdata_sbe_v1_6.experts = {}
-lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts = { lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded = ProtoExpert.new("omi.lseg.ndfmatching.marketdata.sbe.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.lseg.ndfmatching.marketdata.sbe.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small = ProtoExpert.new("omi.lseg.ndfmatching.marketdata.sbe.v1.6.messagelengthtoosmall", "Message Length too small to reach the end of its Sof Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Lseg NdfMatching MarketData Sbe 1.6 Formatting
@@ -7228,9 +7229,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message.dissect = function(buffer, offset, 
     parent = parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_ndfmatching_marketdata_sbe_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_ndfmatching_marketdata_sbe_v1_6.message.display(buffer, packet, parent)
@@ -7241,9 +7242,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message.dissect = function(buffer, offset, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(lseg_ndfmatching_marketdata_sbe_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -7273,7 +7274,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.packet.dissect = function(buffer, packet, p
 
     -- Stop where the payload ends inside the next size
     if index + 4 > end_of_payload then
-      parent:add_proto_expert_info(lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded, "Message Length runs past the end of the payload")
       break
     end
 
@@ -7282,7 +7283,7 @@ lseg_ndfmatching_marketdata_sbe_v1_6.packet.dissect = function(buffer, packet, p
 
     -- Stop where the size cannot hold what it is read from
     if message_length < 6 then
-      parent:add_proto_expert_info(lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Sof Header")
+      parent:add_proto_expert_info(omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Sof Header")
       break
     end
 

@@ -162,11 +162,12 @@ omi_siac_cqs_input_cta_v2_9_b.fields.partial_reject_odd_lot_offer_extended_quote
 omi_siac_cqs_input_cta_v2_9_b.fields.partial_reject_odd_lot_offer_long_quote_appendage_index = ProtoField.new("Partial Reject Odd Lot Offer Long Quote Appendage Index", "siac.cqs.input.cta.v2.9.b.partialrejectoddlotofferlongquoteappendageindex", ftypes.UINT16)
 omi_siac_cqs_input_cta_v2_9_b.fields.partial_reject_odd_lot_offer_short_quote_appendage_index = ProtoField.new("Partial Reject Odd Lot Offer Short Quote Appendage Index", "siac.cqs.input.cta.v2.9.b.partialrejectoddlotoffershortquoteappendageindex", ftypes.UINT16)
 
--- Siac Cqs Input Cta 2.9.b Expert Info
-siac_cqs_input_cta_v2_9_b.experts = {}
-siac_cqs_input_cta_v2_9_b.experts.block_size_too_small = ProtoExpert.new("siac.cqs.input.cta.v2.9.b.blocksizetoosmall", "Block Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-siac_cqs_input_cta_v2_9_b.experts.block_checksum_incorrect = ProtoExpert.new("siac.cqs.input.cta.v2.9.b.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_siac_cqs_input_cta_v2_9_b.experts = { siac_cqs_input_cta_v2_9_b.experts.block_size_too_small, siac_cqs_input_cta_v2_9_b.experts.block_checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_siac_cqs_input_cta_v2_9_b.experts.block_size_too_small = ProtoExpert.new("omi.siac.cqs.input.cta.v2.9.b.blocksizetoosmall", "Block Size too small to reach the end of its Block Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_siac_cqs_input_cta_v2_9_b.experts.block_checksum_incorrect = ProtoExpert.new("omi.siac.cqs.input.cta.v2.9.b.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Siac Cqs Input Cta 2.9.b Formatting
@@ -497,7 +498,7 @@ siac_cqs_input_cta_v2_9_b.block_checksum.dissect = function(buffer, offset, pack
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(siac_cqs_input_cta_v2_9_b.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_siac_cqs_input_cta_v2_9_b.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")
@@ -5224,7 +5225,7 @@ function omi_siac_cqs_input_cta_v2_9_b.dissector(buffer, packet, parent)
     local size = buffer(index + 3, 2):uint() + 2
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 12 then
-      parent:add_proto_expert_info(siac_cqs_input_cta_v2_9_b.experts.block_size_too_small, "Packet of "..size.." bytes ends inside its Block Header")
+      parent:add_proto_expert_info(omi_siac_cqs_input_cta_v2_9_b.experts.block_size_too_small, "Packet of "..size.." bytes ends inside its Block Header")
       return length
     end
 

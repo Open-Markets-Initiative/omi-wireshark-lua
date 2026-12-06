@@ -50,10 +50,11 @@ omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.packet = ProtoField.new("Packet", "tmx.
 omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.beginning_of_index_summary_message = ProtoField.new("Beginning Of Index Summary Message", "tmx.tsx.indexfeed.qrtmd.v1.19.beginningofindexsummarymessage", ftypes.BYTES, nil, nil, nil, "Indicates that the end of day Index is to follow.")
 omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.s_and_p_tsx_official_index_level_message = ProtoField.new("S And P Tsx Official Index Level Message", "tmx.tsx.indexfeed.qrtmd.v1.19.sandptsxofficialindexlevelmessage", ftypes.STRING, nil, nil, nil, "Level of an index as of the time of the calculation.")
 
--- Tmx Tsx IndexFeed Qrtmd 1.19 Expert Info
-tmx_tsx_indexfeed_qrtmd_v1_19.experts = {}
-tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number = ProtoExpert.new("tmx.tsx.indexfeed.qrtmd.v1.19.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts = { tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number = ProtoExpert.new("omi.tmx.tsx.indexfeed.qrtmd.v1.19.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -222,7 +223,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.ask_price.dissect = function(buffer, offset, packe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.ask_price, range, value, "Ask Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -267,7 +268,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.bid_price.dissect = function(buffer, offset, packe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.bid_price, range, value, "Bid Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -368,7 +369,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.high_level.dissect = function(buffer, offset, pack
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.high_level, range, value, "High Level: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "High Level is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "High Level is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -436,7 +437,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.last_level.dissect = function(buffer, offset, pack
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.last_level, range, value, "Last Level: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Last Level is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Last Level is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -481,7 +482,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.low_level.dissect = function(buffer, offset, packe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.low_level, range, value, "Low Level: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Low Level is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Low Level is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -547,7 +548,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.message_length.dissect = function(buffer, offset, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.message_length, range, value, "Message Length: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -619,7 +620,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.net_change.dissect = function(buffer, offset, pack
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.net_change, range, value, "Net Change: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -664,7 +665,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.open_level.dissect = function(buffer, offset, pack
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.open_level, range, value, "Open Level: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Open Level is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Open Level is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -709,7 +710,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.pe.dissect = function(buffer, offset, packet, pare
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.pe, range, value, "Pe: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Pe is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Pe is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -754,7 +755,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.percent_trading.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.percent_trading, range, value, "Percent Trading: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Percent Trading is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Percent Trading is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -870,7 +871,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.sequence_number.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -949,7 +950,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.settlement_value.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.settlement_value, range, value, "Settlement Value: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Settlement Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Settlement Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -994,7 +995,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.special_opening_quote.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.special_opening_quote, range, value, "Special Opening Quote: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Special Opening Quote is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Special Opening Quote is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -1060,7 +1061,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.value.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.value, range, value, "Value: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1098,7 +1099,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.volume.dissect = function(buffer, offset, packet, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.volume, range, value, "Volume: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1142,7 +1143,7 @@ tmx_tsx_indexfeed_qrtmd_v1_19.yield.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.yield, range, value, "Yield: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Yield is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number, "Yield is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100

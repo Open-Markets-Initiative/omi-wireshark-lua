@@ -110,10 +110,11 @@ omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_message = ProtoField.new("Trade Messa
 omi_tmx_tsx_level1_qrtmd_v2_8.fields.trading_tier_status_message = ProtoField.new("Trading Tier Status Message", "tmx.tsx.level1.qrtmd.v2.8.tradingtierstatusmessage", ftypes.STRING, nil, nil, nil, "Statistical information on the number of symbols and stock groups for the current trading day, sent at the beginning of each trading day.")
 omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price_message = ProtoField.new("Tsx Tsxv Closing Price Message", "tmx.tsx.level1.qrtmd.v2.8.tsxtsxvclosingpricemessage", ftypes.STRING, nil, nil, nil, "Closing price of the trading day with the last bid and ask behind it.")
 
--- Tmx Tsx Level1 Qrtmd 2.8 Expert Info
-tmx_tsx_level1_qrtmd_v2_8.experts = {}
-tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number = ProtoExpert.new("tmx.tsx.level1.qrtmd.v2.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tmx_tsx_level1_qrtmd_v2_8.experts = { tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number = ProtoExpert.new("omi.tmx.tsx.level1.qrtmd.v2.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -263,7 +264,7 @@ tmx_tsx_level1_qrtmd_v2_8.ask_price.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_price, range, value, "Ask Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -302,7 +303,7 @@ tmx_tsx_level1_qrtmd_v2_8.ask_size.dissect = function(buffer, offset, packet, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ask_size, range, value, "Ask Size: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -346,7 +347,7 @@ tmx_tsx_level1_qrtmd_v2_8.bid_price.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_price, range, value, "Bid Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -385,7 +386,7 @@ tmx_tsx_level1_qrtmd_v2_8.bid_size.dissect = function(buffer, offset, packet, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.bid_size, range, value, "Bid Size: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -423,7 +424,7 @@ tmx_tsx_level1_qrtmd_v2_8.board_lot.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.board_lot, range, value, "Board Lot: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Board Lot is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Board Lot is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -516,7 +517,7 @@ tmx_tsx_level1_qrtmd_v2_8.buy_maximum_quantity.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_maximum_quantity, range, value, "Buy Maximum Quantity: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buy Maximum Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buy Maximum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -554,7 +555,7 @@ tmx_tsx_level1_qrtmd_v2_8.buy_minimum_quantity.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buy_minimum_quantity, range, value, "Buy Minimum Quantity: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buy Minimum Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buy Minimum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -592,7 +593,7 @@ tmx_tsx_level1_qrtmd_v2_8.buyer_id.dissect = function(buffer, offset, packet, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.buyer_id, range, value, "Buyer Id: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buyer Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Buyer Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -664,7 +665,7 @@ tmx_tsx_level1_qrtmd_v2_8.ccp.dissect = function(buffer, offset, packet, parent)
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.ccp, range, value, "Ccp: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ccp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Ccp is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -759,7 +760,7 @@ tmx_tsx_level1_qrtmd_v2_8.cop.dissect = function(buffer, offset, packet, parent)
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.cop, range, value, "Cop: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Cop is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Cop is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -950,7 +951,7 @@ tmx_tsx_level1_qrtmd_v2_8.face_value.dissect = function(buffer, offset, packet, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.face_value, range, value, "Face Value: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Face Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Face Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -995,7 +996,7 @@ tmx_tsx_level1_qrtmd_v2_8.far_indicative_closing_price.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.far_indicative_closing_price, range, value, "Far Indicative Closing Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Far Indicative Closing Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Far Indicative Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -1040,7 +1041,7 @@ tmx_tsx_level1_qrtmd_v2_8.imbalance_reference_price.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_reference_price, range, value, "Imbalance Reference Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Imbalance Reference Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Imbalance Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -1112,7 +1113,7 @@ tmx_tsx_level1_qrtmd_v2_8.imbalance_volume.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.imbalance_volume, range, value, "Imbalance Volume: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Imbalance Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Imbalance Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1156,7 +1157,7 @@ tmx_tsx_level1_qrtmd_v2_8.indicative_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.indicative_price, range, value, "Indicative Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Indicative Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Indicative Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -1285,7 +1286,7 @@ tmx_tsx_level1_qrtmd_v2_8.last_sale.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.last_sale, range, value, "Last Sale: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Last Sale is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Last Sale is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -1390,7 +1391,7 @@ tmx_tsx_level1_qrtmd_v2_8.market_order_imbalance_volume.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.market_order_imbalance_volume, range, value, "Market Order Imbalance Volume: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Market Order Imbalance Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Market Order Imbalance Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1472,7 +1473,7 @@ tmx_tsx_level1_qrtmd_v2_8.message_length.dissect = function(buffer, offset, pack
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.message_length, range, value, "Message Length: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1635,7 +1636,7 @@ tmx_tsx_level1_qrtmd_v2_8.near_indicative_closing_price.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.near_indicative_closing_price, range, value, "Near Indicative Closing Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Near Indicative Closing Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Near Indicative Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -1729,7 +1730,7 @@ tmx_tsx_level1_qrtmd_v2_8.original_trade_id.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.original_trade_id, range, value, "Original Trade Id: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Original Trade Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Original Trade Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1767,7 +1768,7 @@ tmx_tsx_level1_qrtmd_v2_8.paired_volume.dissect = function(buffer, offset, packe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.paired_volume, range, value, "Paired Volume: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Paired Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Paired Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1839,7 +1840,7 @@ tmx_tsx_level1_qrtmd_v2_8.price_variation.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.price_variation, range, value, "Price Variation: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Price Variation is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Price Variation is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -1987,7 +1988,7 @@ tmx_tsx_level1_qrtmd_v2_8.sell_maximum_quantity.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_maximum_quantity, range, value, "Sell Maximum Quantity: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sell Maximum Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sell Maximum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2025,7 +2026,7 @@ tmx_tsx_level1_qrtmd_v2_8.sell_minimum_quantity.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sell_minimum_quantity, range, value, "Sell Minimum Quantity: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sell Minimum Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sell Minimum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2063,7 +2064,7 @@ tmx_tsx_level1_qrtmd_v2_8.seller_id.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.seller_id, range, value, "Seller Id: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Seller Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Seller Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2101,7 +2102,7 @@ tmx_tsx_level1_qrtmd_v2_8.sequence_number.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2216,7 +2217,7 @@ tmx_tsx_level1_qrtmd_v2_8.stock_group.dissect = function(buffer, offset, packet,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.stock_group, range, value, "Stock Group: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Stock Group is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Stock Group is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2362,7 +2363,7 @@ tmx_tsx_level1_qrtmd_v2_8.total_number_of_stock_groups.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_stock_groups, range, value, "Total Number Of Stock Groups: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Total Number Of Stock Groups is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Total Number Of Stock Groups is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2400,7 +2401,7 @@ tmx_tsx_level1_qrtmd_v2_8.total_number_of_symbols.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.total_number_of_symbols, range, value, "Total Number Of Symbols: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Total Number Of Symbols is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Total Number Of Symbols is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2465,7 +2466,7 @@ tmx_tsx_level1_qrtmd_v2_8.trade_id.dissect = function(buffer, offset, packet, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_id, range, value, "Trade Id: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Trade Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Trade Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2509,7 +2510,7 @@ tmx_tsx_level1_qrtmd_v2_8.trade_price.dissect = function(buffer, offset, packet,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.trade_price, range, value, "Trade Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -2631,7 +2632,7 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_closing_price.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_closing_price, range, value, "Tsx Tsxv Closing Price: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Closing Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Closing Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000
@@ -2676,7 +2677,7 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_ask.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_ask, range, value, "Tsx Tsxv Last Ask: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Last Ask is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Last Ask is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -2721,7 +2722,7 @@ tmx_tsx_level1_qrtmd_v2_8.tsx_tsxv_last_bid.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.tsx_tsxv_last_bid, range, value, "Tsx Tsxv Last Bid: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Last Bid is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Tsx Tsxv Last Bid is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -2760,7 +2761,7 @@ tmx_tsx_level1_qrtmd_v2_8.volume.dissect = function(buffer, offset, packet, pare
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.volume, range, value, "Volume: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2804,7 +2805,7 @@ tmx_tsx_level1_qrtmd_v2_8.vwap.dissect = function(buffer, offset, packet, parent
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_level1_qrtmd_v2_8.fields.vwap, range, value, "Vwap: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Vwap is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_level1_qrtmd_v2_8.experts.not_a_number, "Vwap is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100000

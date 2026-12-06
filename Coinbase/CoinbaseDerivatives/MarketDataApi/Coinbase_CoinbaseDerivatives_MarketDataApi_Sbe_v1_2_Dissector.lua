@@ -144,11 +144,12 @@ omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.trading_status_up
 -- Coinbase CoinbaseDerivatives MarketDataApi Sbe 1.2 Generated Fields
 omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.sbe_message_index = ProtoField.new("Sbe Message Index", "coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.sbemessageindex", ftypes.UINT16)
 
--- Coinbase CoinbaseDerivatives MarketDataApi Sbe 1.2 Expert Info
-coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts = {}
-coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.undecoded = ProtoExpert.new("coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.trailing_bytes = ProtoExpert.new("coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts = { coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.undecoded, coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.undecoded = ProtoExpert.new("omi.coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.trailing_bytes = ProtoExpert.new("omi.coinbase.coinbasederivatives.marketdataapi.sbe.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Coinbase CoinbaseDerivatives MarketDataApi Sbe 1.2 Formatting
@@ -4354,9 +4355,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.sbe_message.dissect = functi
     parent = parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message, sbe_message_index)
     if not decoded then
-      undecoded(failure, parent, coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.sbe_message.display(buffer, packet, parent)
@@ -4367,9 +4368,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.sbe_message.dissect = functi
     -- Skip element, add fields directly
     local decoded, failure = pcall(coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message, sbe_message_index)
     if not decoded then
-      undecoded(failure, parent, coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index

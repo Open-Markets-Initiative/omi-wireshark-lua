@@ -93,12 +93,13 @@ omi_jpx_tseequities_marketbyorder_flex_v1_3.fields.trading_status_message = Prot
 omi_jpx_tseequities_marketbyorder_flex_v1_3.fields.message_index = ProtoField.new("Message Index", "jpx.tseequities.marketbyorder.flex.v1.3.messageindex", ftypes.UINT16)
 omi_jpx_tseequities_marketbyorder_flex_v1_3.fields.timestamp = ProtoField.new("Timestamp", "jpx.tseequities.marketbyorder.flex.v1.3.timestamp", ftypes.UINT64)
 
--- Jpx TseEquities MarketByOrder Flex 1.3 Expert Info
-jpx_tseequities_marketbyorder_flex_v1_3.experts = {}
-jpx_tseequities_marketbyorder_flex_v1_3.experts.undecoded = ProtoExpert.new("jpx.tseequities.marketbyorder.flex.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-jpx_tseequities_marketbyorder_flex_v1_3.experts.trailing_bytes = ProtoExpert.new("jpx.tseequities.marketbyorder.flex.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-jpx_tseequities_marketbyorder_flex_v1_3.experts.packet_length_too_small = ProtoExpert.new("jpx.tseequities.marketbyorder.flex.v1.3.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_jpx_tseequities_marketbyorder_flex_v1_3.experts = { jpx_tseequities_marketbyorder_flex_v1_3.experts.undecoded, jpx_tseequities_marketbyorder_flex_v1_3.experts.trailing_bytes, jpx_tseequities_marketbyorder_flex_v1_3.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_jpx_tseequities_marketbyorder_flex_v1_3.experts.undecoded = ProtoExpert.new("omi.jpx.tseequities.marketbyorder.flex.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jpx_tseequities_marketbyorder_flex_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.jpx.tseequities.marketbyorder.flex.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_jpx_tseequities_marketbyorder_flex_v1_3.experts.packet_length_too_small = ProtoExpert.new("omi.jpx.tseequities.marketbyorder.flex.v1.3.packetlengthtoosmall", "Packet Length too small to reach the end of its Tcp Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Jpx TseEquities MarketByOrder Flex 1.3 Formatting
@@ -2593,9 +2594,9 @@ jpx_tseequities_marketbyorder_flex_v1_3.message.dissect = function(buffer, offse
     parent = parent:add(omi_jpx_tseequities_marketbyorder_flex_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(jpx_tseequities_marketbyorder_flex_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, jpx_tseequities_marketbyorder_flex_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_jpx_tseequities_marketbyorder_flex_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(jpx_tseequities_marketbyorder_flex_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_jpx_tseequities_marketbyorder_flex_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = jpx_tseequities_marketbyorder_flex_v1_3.message.display(buffer, packet, parent)
@@ -2606,9 +2607,9 @@ jpx_tseequities_marketbyorder_flex_v1_3.message.dissect = function(buffer, offse
     -- Skip element, add fields directly
     local decoded, failure = pcall(jpx_tseequities_marketbyorder_flex_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, jpx_tseequities_marketbyorder_flex_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_jpx_tseequities_marketbyorder_flex_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(jpx_tseequities_marketbyorder_flex_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_jpx_tseequities_marketbyorder_flex_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -2770,7 +2771,7 @@ function omi_jpx_tseequities_marketbyorder_flex_v1_3.dissector(buffer, packet, p
       local size = buffer(index, 2):uint() + 2
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 3 then
-        parent:add_proto_expert_info(jpx_tseequities_marketbyorder_flex_v1_3.experts.packet_length_too_small, "Tcp Packet of "..size.." bytes ends inside its Tcp Packet Header")
+        parent:add_proto_expert_info(omi_jpx_tseequities_marketbyorder_flex_v1_3.experts.packet_length_too_small, "Tcp Packet of "..size.." bytes ends inside its Tcp Packet Header")
         return length
       end
 

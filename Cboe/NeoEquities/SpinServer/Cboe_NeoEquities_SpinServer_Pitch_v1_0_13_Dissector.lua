@@ -53,10 +53,11 @@ omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.trade_replay_response_messa
 -- Cboe NeoEquities SpinServer Pitch 1.0.13 Generated Fields
 omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_index = ProtoField.new("Message Index", "cboe.neoequities.spinserver.pitch.v1.0.13.messageindex", ftypes.UINT16)
 
--- Cboe NeoEquities SpinServer Pitch 1.0.13 Expert Info
-cboe_neoequities_spinserver_pitch_v1_0_13.experts = {}
-cboe_neoequities_spinserver_pitch_v1_0_13.experts.length_too_small = ProtoExpert.new("cboe.neoequities.spinserver.pitch.v1.0.13.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_neoequities_spinserver_pitch_v1_0_13.experts = { cboe_neoequities_spinserver_pitch_v1_0_13.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_neoequities_spinserver_pitch_v1_0_13.experts.length_too_small = ProtoExpert.new("omi.cboe.neoequities.spinserver.pitch.v1.0.13.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -1270,7 +1271,7 @@ function omi_cboe_neoequities_spinserver_pitch_v1_0_13.dissector(buffer, packet,
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_neoequities_spinserver_pitch_v1_0_13.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_neoequities_spinserver_pitch_v1_0_13.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

@@ -117,10 +117,11 @@ omi_cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.fields.unit_clear_messa
 omi_cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.fields.message_index = ProtoField.new("Message Index", "cboe.edgxequities.multicastdepthofbook.spin.v2.41.87.messageindex", ftypes.UINT16)
 omi_cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.fields.timestamp = ProtoField.new("Timestamp", "cboe.edgxequities.multicastdepthofbook.spin.v2.41.87.timestamp", ftypes.UINT64)
 
--- Cboe EdgxEquities MulticastDepthOfBook Spin 2.41.87 Expert Info
-cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.experts = {}
-cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.experts.length_too_small = ProtoExpert.new("cboe.edgxequities.multicastdepthofbook.spin.v2.41.87.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.experts = { cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.experts.length_too_small = ProtoExpert.new("omi.cboe.edgxequities.multicastdepthofbook.spin.v2.41.87.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe EdgxEquities MulticastDepthOfBook Spin 2.41.87 Formatting
@@ -3750,7 +3751,7 @@ function omi_cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.dissector(buff
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_edgxequities_multicastdepthofbook_spin_v2_41_87.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

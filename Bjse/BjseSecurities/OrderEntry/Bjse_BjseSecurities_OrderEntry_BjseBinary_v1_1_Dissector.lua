@@ -165,10 +165,11 @@ omi_bjse_bjsesecurities_orderentry_bjsebinary_v1_1.fields.trading_session_status
 omi_bjse_bjsesecurities_orderentry_bjsebinary_v1_1.fields.partition_reports_index = ProtoField.new("Partition Reports Index", "bjse.bjsesecurities.orderentry.bjsebinary.v1.1.partitionreportsindex", ftypes.UINT16)
 omi_bjse_bjsesecurities_orderentry_bjsebinary_v1_1.fields.partitions_index = ProtoField.new("Partitions Index", "bjse.bjsesecurities.orderentry.bjsebinary.v1.1.partitionsindex", ftypes.UINT16)
 
--- Bjse BjseSecurities OrderEntry BjseBinary 1.1 Expert Info
-bjse_bjsesecurities_orderentry_bjsebinary_v1_1.experts = {}
-bjse_bjsesecurities_orderentry_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("bjse.bjsesecurities.orderentry.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_bjse_bjsesecurities_orderentry_bjsebinary_v1_1.experts = { bjse_bjsesecurities_orderentry_bjsebinary_v1_1.experts.checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_bjse_bjsesecurities_orderentry_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("omi.bjse.bjsesecurities.orderentry.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bjse BjseSecurities OrderEntry BjseBinary 1.1 Formatting
@@ -638,7 +639,7 @@ bjse_bjsesecurities_orderentry_bjsebinary_v1_1.checksum.dissect = function(buffe
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(bjse_bjsesecurities_orderentry_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_bjse_bjsesecurities_orderentry_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")

@@ -34,12 +34,13 @@ omi_asianext_asianextderivatives_replay_amd_v1_3.fields.login_message = ProtoFie
 omi_asianext_asianextderivatives_replay_amd_v1_3.fields.replay_request_message = ProtoField.new("Replay Request Message", "asianext.asianextderivatives.replay.amd.v1.3.replayrequestmessage", ftypes.STRING, nil, nil, nil, "The recipient sends a Replay Request message to request a particular message or range of messages from the replay server.")
 omi_asianext_asianextderivatives_replay_amd_v1_3.fields.replay_response_message = ProtoField.new("Replay Response Message", "asianext.asianextderivatives.replay.amd.v1.3.replayresponsemessage", ftypes.STRING, nil, nil, nil, "AsiaNext will send a Replay Response message to the recipient to acknowledge a successful Login or to report problems with a Resend Request.")
 
--- AsiaNext AsiaNextDerivatives Replay Amd 1.3 Expert Info
-asianext_asianextderivatives_replay_amd_v1_3.experts = {}
-asianext_asianextderivatives_replay_amd_v1_3.experts.undecoded = ProtoExpert.new("asianext.asianextderivatives.replay.amd.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-asianext_asianextderivatives_replay_amd_v1_3.experts.trailing_bytes = ProtoExpert.new("asianext.asianextderivatives.replay.amd.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-asianext_asianextderivatives_replay_amd_v1_3.experts.msg_length_too_small = ProtoExpert.new("asianext.asianextderivatives.replay.amd.v1.3.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_asianext_asianextderivatives_replay_amd_v1_3.experts = { asianext_asianextderivatives_replay_amd_v1_3.experts.undecoded, asianext_asianextderivatives_replay_amd_v1_3.experts.trailing_bytes, asianext_asianextderivatives_replay_amd_v1_3.experts.msg_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_asianext_asianextderivatives_replay_amd_v1_3.experts.undecoded = ProtoExpert.new("omi.asianext.asianextderivatives.replay.amd.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asianext_asianextderivatives_replay_amd_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.asianext.asianextderivatives.replay.amd.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_asianext_asianextderivatives_replay_amd_v1_3.experts.msg_length_too_small = ProtoExpert.new("omi.asianext.asianextderivatives.replay.amd.v1.3.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -556,9 +557,9 @@ asianext_asianextderivatives_replay_amd_v1_3.message.dissect = function(buffer, 
     parent = parent:add(omi_asianext_asianextderivatives_replay_amd_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(asianext_asianextderivatives_replay_amd_v1_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, asianext_asianextderivatives_replay_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_asianext_asianextderivatives_replay_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(asianext_asianextderivatives_replay_amd_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_asianext_asianextderivatives_replay_amd_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = asianext_asianextderivatives_replay_amd_v1_3.message.display(buffer, packet, parent)
@@ -569,9 +570,9 @@ asianext_asianextderivatives_replay_amd_v1_3.message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(asianext_asianextderivatives_replay_amd_v1_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, asianext_asianextderivatives_replay_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_asianext_asianextderivatives_replay_amd_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(asianext_asianextderivatives_replay_amd_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_asianext_asianextderivatives_replay_amd_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -622,7 +623,7 @@ asianext_asianextderivatives_replay_amd_v1_3.packet.dissect = function(buffer, p
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 6 then
-      parent:add_proto_expert_info(asianext_asianextderivatives_replay_amd_v1_3.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_asianext_asianextderivatives_replay_amd_v1_3.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

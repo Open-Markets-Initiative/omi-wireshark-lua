@@ -112,12 +112,13 @@ omi_iex_iexequities_tops_snap_v1_6.fields.trade_break_message = ProtoField.new("
 omi_iex_iexequities_tops_snap_v1_6.fields.trade_report_message = ProtoField.new("Trade Report Message", "iex.iexequities.tops.snap.v1.6.tradereportmessage", ftypes.STRING, nil, nil, nil, "Trade Report Messages are sent when an order on the IEX Order Book is executed in whole or in part")
 omi_iex_iexequities_tops_snap_v1_6.fields.trading_status_message = ProtoField.new("Trading Status Message", "iex.iexequities.tops.snap.v1.6.tradingstatusmessage", ftypes.STRING, nil, nil, nil, "The Trading Status Message is used to indicate the current trading status of a security.")
 
--- Iex IexEquities Tops Snap 1.6 Expert Info
-iex_iexequities_tops_snap_v1_6.experts = {}
-iex_iexequities_tops_snap_v1_6.experts.undecoded = ProtoExpert.new("iex.iexequities.tops.snap.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-iex_iexequities_tops_snap_v1_6.experts.trailing_bytes = ProtoExpert.new("iex.iexequities.tops.snap.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-iex_iexequities_tops_snap_v1_6.experts.message_length_too_small = ProtoExpert.new("iex.iexequities.tops.snap.v1.6.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_iex_iexequities_tops_snap_v1_6.experts = { iex_iexequities_tops_snap_v1_6.experts.undecoded, iex_iexequities_tops_snap_v1_6.experts.trailing_bytes, iex_iexequities_tops_snap_v1_6.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_iex_iexequities_tops_snap_v1_6.experts.undecoded = ProtoExpert.new("omi.iex.iexequities.tops.snap.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexequities_tops_snap_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.iex.iexequities.tops.snap.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_iex_iexequities_tops_snap_v1_6.experts.message_length_too_small = ProtoExpert.new("omi.iex.iexequities.tops.snap.v1.6.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Iex IexEquities Tops Snap 1.6 Formatting
@@ -2859,9 +2860,9 @@ iex_iexequities_tops_snap_v1_6.message.dissect = function(buffer, offset, packet
     parent = parent:add(omi_iex_iexequities_tops_snap_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(iex_iexequities_tops_snap_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, iex_iexequities_tops_snap_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_iex_iexequities_tops_snap_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(iex_iexequities_tops_snap_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_iex_iexequities_tops_snap_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = iex_iexequities_tops_snap_v1_6.message.display(buffer, packet, parent)
@@ -2872,9 +2873,9 @@ iex_iexequities_tops_snap_v1_6.message.dissect = function(buffer, offset, packet
     -- Skip element, add fields directly
     local decoded, failure = pcall(iex_iexequities_tops_snap_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, iex_iexequities_tops_snap_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_iex_iexequities_tops_snap_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(iex_iexequities_tops_snap_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_iex_iexequities_tops_snap_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -2925,7 +2926,7 @@ iex_iexequities_tops_snap_v1_6.packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 3 then
-      parent:add_proto_expert_info(iex_iexequities_tops_snap_v1_6.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_iex_iexequities_tops_snap_v1_6.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

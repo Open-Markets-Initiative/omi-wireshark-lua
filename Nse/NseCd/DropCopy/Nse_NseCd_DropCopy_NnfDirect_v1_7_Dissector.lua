@@ -148,14 +148,15 @@ omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.trade_modify_reject_message = Proto
 -- Nse NseCd DropCopy 1.7 Session Messages
 omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.heartbeat_message = ProtoField.new("Heartbeat Message", "nse.nsecd.dropcopy.nnfdirect.v1.7.heartbeatmessage", ftypes.BYTES, nil, nil, nil, "Keeps the connection alive during periods of inactivity")
 
--- Nse NseCd DropCopy NnfDirect 1.7 Expert Info
-nse_nsecd_dropcopy_nnfdirect_v1_7.experts = {}
-nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsecd_dropcopy_nnfdirect_v1_7.experts.checksum_incorrect = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-nse_nsecd_dropcopy_nnfdirect_v1_7.experts.registration_checksum_incorrect = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts = { nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small, nse_nsecd_dropcopy_nnfdirect_v1_7.experts.checksum_incorrect, nse_nsecd_dropcopy_nnfdirect_v1_7.experts.registration_checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.packetlengthtoosmall", "Packet Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.checksum_incorrect = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.registration_checksum_incorrect = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nse NseCd DropCopy NnfDirect 1.7 Formatting
@@ -633,7 +634,7 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.checksum.dissect = function(buffer, offset, pa
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(nse_nsecd_dropcopy_nnfdirect_v1_7.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")
@@ -1688,7 +1689,7 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.registration_checksum.dissect = function(buffe
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(nse_nsecd_dropcopy_nnfdirect_v1_7.experts.registration_checksum_incorrect, "Registration Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.registration_checksum_incorrect, "Registration Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")
@@ -4478,9 +4479,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.server_direct_packet.dissect = function(buffer
     parent = parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.server_direct_packet, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsecd_dropcopy_nnfdirect_v1_7.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
     parent:set_len(size_of_server_direct_packet)
     local display = nse_nsecd_dropcopy_nnfdirect_v1_7.server_direct_packet.display(buffer, packet, parent)
@@ -4491,9 +4492,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.server_direct_packet.dissect = function(buffer
     -- Skip element, add fields directly
     local decoded, failure = pcall(nse_nsecd_dropcopy_nnfdirect_v1_7.server_direct_packet.fields, bounded, offset, packet, parent, size_of_server_direct_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, "Server Direct Packet does not decode within its "..size_of_server_direct_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Direct Packet reads "..(failure - offset).." of its "..size_of_server_direct_packet.." bytes")
     end
 
     return index
@@ -4544,7 +4545,7 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.server_packet.dissect = function(buffer, packe
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_direct_packet < 6 then
-      parent:add_proto_expert_info(nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small, "Server Direct Packet of "..size_of_server_direct_packet.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small, "Server Direct Packet of "..size_of_server_direct_packet.." bytes ends inside its Packet Header")
       return end_of_payload
     end
 
@@ -4966,9 +4967,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.client_direct_packet.dissect = function(buffer
     parent = parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.client_direct_packet, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsecd_dropcopy_nnfdirect_v1_7.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
     parent:set_len(size_of_client_direct_packet)
     local display = nse_nsecd_dropcopy_nnfdirect_v1_7.client_direct_packet.display(buffer, packet, parent)
@@ -4979,9 +4980,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.client_direct_packet.dissect = function(buffer
     -- Skip element, add fields directly
     local decoded, failure = pcall(nse_nsecd_dropcopy_nnfdirect_v1_7.client_direct_packet.fields, bounded, offset, packet, parent, size_of_client_direct_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded, "Client Direct Packet does not decode within its "..size_of_client_direct_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Direct Packet reads "..(failure - offset).." of its "..size_of_client_direct_packet.." bytes")
     end
 
     return index
@@ -5032,7 +5033,7 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.client_packet.dissect = function(buffer, packe
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_direct_packet < 6 then
-      parent:add_proto_expert_info(nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small, "Client Direct Packet of "..size_of_client_direct_packet.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small, "Client Direct Packet of "..size_of_client_direct_packet.." bytes ends inside its Packet Header")
       return end_of_payload
     end
 

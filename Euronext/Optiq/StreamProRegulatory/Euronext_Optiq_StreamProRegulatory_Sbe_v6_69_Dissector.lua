@@ -84,12 +84,13 @@ omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_1_post_trade_transpa
 omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_1_pre_trade_transparency_message = ProtoField.new("Rts 1 Pre Trade Transparency Message", "euronext.optiq.streamproregulatory.sbe.v6.69.rts1pretradetransparencymessage", ftypes.STRING, nil, nil, nil, "RTS1PreTradeTransparencyMessage")
 omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_2_post_trade_transparency_message = ProtoField.new("Rts 2 Post Trade Transparency Message", "euronext.optiq.streamproregulatory.sbe.v6.69.rts2posttradetransparencymessage", ftypes.STRING, nil, nil, nil, "RTS2PostTradeTransparencyMessage")
 
--- Euronext Optiq StreamProRegulatory Sbe 6.69 Expert Info
-euronext_optiq_streamproregulatory_sbe_v6_69.experts = {}
-euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded = ProtoExpert.new("euronext.optiq.streamproregulatory.sbe.v6.69.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.streamproregulatory.sbe.v6.69.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-euronext_optiq_streamproregulatory_sbe_v6_69.experts.frame_too_small = ProtoExpert.new("euronext.optiq.streamproregulatory.sbe.v6.69.frametoosmall", "Frame smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts = { euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded, euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes, euronext_optiq_streamproregulatory_sbe_v6_69.experts.frame_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded = ProtoExpert.new("omi.euronext.optiq.streamproregulatory.sbe.v6.69.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes = ProtoExpert.new("omi.euronext.optiq.streamproregulatory.sbe.v6.69.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.frame_too_small = ProtoExpert.new("omi.euronext.optiq.streamproregulatory.sbe.v6.69.frametoosmall", "Frame too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Euronext Optiq StreamProRegulatory Sbe 6.69 Formatting
@@ -2741,9 +2742,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.dissect = function(bu
     parent = parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.optiq_message, buffer(offset, 0))
     local decoded, failure = pcall(euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
-      undecoded(failure, parent, euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
+      undecoded(failure, parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes, "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
+      parent:add_tvb_expert_info(omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
     parent:set_len(size_of_optiq_message)
     local display = euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.display(buffer, packet, parent)
@@ -2754,9 +2755,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(euronext_optiq_streamproregulatory_sbe_v6_69.optiq_message.fields, bounded, offset, packet, parent, size_of_optiq_message)
     if not decoded then
-      undecoded(failure, parent, euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
+      undecoded(failure, parent, omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded, "Optiq Message does not decode within its "..size_of_optiq_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes, "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
+      parent:add_tvb_expert_info(omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Optiq Message reads "..(failure - offset).." of its "..size_of_optiq_message.." bytes")
     end
 
     return index
@@ -2924,7 +2925,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet.dissect = function(buffer, p
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded, "Frame runs past the end of the payload")
+      parent:add_proto_expert_info(omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded, "Frame runs past the end of the payload")
       break
     end
 
@@ -2933,7 +2934,7 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet.dissect = function(buffer, p
 
     -- Stop where the size cannot hold what it is read from
     if frame < 2 then
-      parent:add_proto_expert_info(euronext_optiq_streamproregulatory_sbe_v6_69.experts.frame_too_small, "Optiq Message of "..frame.." bytes ends inside its Frame")
+      parent:add_proto_expert_info(omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.frame_too_small, "Optiq Message of "..frame.." bytes ends inside its Frame")
       break
     end
 

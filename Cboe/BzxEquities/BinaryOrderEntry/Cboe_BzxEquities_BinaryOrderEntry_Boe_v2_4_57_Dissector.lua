@@ -2264,10 +2264,11 @@ omi_cboe_bzxequities_binaryorderentry_boe_v2_4_57.fields.param_group_index = Pro
 omi_cboe_bzxequities_binaryorderentry_boe_v2_4_57.fields.risk_group_i_ds_index = ProtoField.new("Risk Group I Ds Index", "cboe.bzxequities.binaryorderentry.boe.v2.4.57.riskgroupidsindex", ftypes.UINT16)
 omi_cboe_bzxequities_binaryorderentry_boe_v2_4_57.fields.units_index = ProtoField.new("Units Index", "cboe.bzxequities.binaryorderentry.boe.v2.4.57.unitsindex", ftypes.UINT16)
 
--- Cboe BzxEquities BinaryOrderEntry Boe 2.4.57 Expert Info
-cboe_bzxequities_binaryorderentry_boe_v2_4_57.experts = {}
-cboe_bzxequities_binaryorderentry_boe_v2_4_57.experts.message_length_too_small = ProtoExpert.new("cboe.bzxequities.binaryorderentry.boe.v2.4.57.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_bzxequities_binaryorderentry_boe_v2_4_57.experts = { cboe_bzxequities_binaryorderentry_boe_v2_4_57.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_bzxequities_binaryorderentry_boe_v2_4_57.experts.message_length_too_small = ProtoExpert.new("omi.cboe.bzxequities.binaryorderentry.boe.v2.4.57.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe BzxEquities BinaryOrderEntry Boe 2.4.57 Formatting
@@ -34528,7 +34529,7 @@ function omi_cboe_bzxequities_binaryorderentry_boe_v2_4_57.dissector(buffer, pac
     local size = buffer(index + 2, 2):le_uint() + 2
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 10 then
-      parent:add_proto_expert_info(cboe_bzxequities_binaryorderentry_boe_v2_4_57.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_cboe_bzxequities_binaryorderentry_boe_v2_4_57.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
       return length
     end
 

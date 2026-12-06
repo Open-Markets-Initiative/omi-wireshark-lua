@@ -94,10 +94,11 @@ omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.fields.message_index = 
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.66.messagesequencenumber", ftypes.UINT64)
 omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.fields.timestamp = ProtoField.new("Timestamp", "cboe.bzxequities.multicastdepthofbook.pitch.v2.41.66.timestamp", ftypes.UINT64)
 
--- Cboe BzxEquities MulticastDepthOfBook Pitch 2.41.66 Expert Info
-cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts = {}
-cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts.message_after_end_of_session = ProtoExpert.new("cboe.bzxequities.multicastdepthofbook.pitch.v2.41.66.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts = { cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts.message_after_end_of_session }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts.message_after_end_of_session = ProtoExpert.new("omi.cboe.bzxequities.multicastdepthofbook.pitch.v2.41.66.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe BzxEquities MulticastDepthOfBook Pitch 2.41.66 Formatting
@@ -2801,9 +2802,9 @@ cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.messages.dissect = function
     -- End Of Session Message: the session ends here, nothing in the packet may follow it
     if message_type == 0x2D then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_cboe_bzxequities_multicastdepthofbook_pitch_v2_41_66.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

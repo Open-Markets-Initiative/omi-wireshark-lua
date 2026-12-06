@@ -384,12 +384,13 @@ omi_txse_txseequities_seed_rake_v1_0.fields.self_match_prevented_message = Proto
 omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_message = ProtoField.new("Symbol Status Message", "txse.txseequities.seed.rake.v1.0.symbolstatusmessage", ftypes.STRING, nil, nil, nil, "Symbol-specific trading status representing the current state and restrictions for an individual security. A SymbolStatus is sent for every symbol, including those that open in the TRADING state. Clients must treat a symbol as operationally HALTED while awaiting the first SymbolStatus. Subsequent SymbolStatus messages are sent whenever the trading state or short-sale restriction changes.")
 omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_message = ProtoField.new("Trading Session Status Message", "txse.txseequities.seed.rake.v1.0.tradingsessionstatusmessage", ftypes.STRING, nil, nil, nil, "Market-wide status representing the overall state of the trading session.")
 
--- Txse TxseEquities Seed Rake 1.0 Expert Info
-txse_txseequities_seed_rake_v1_0.experts = {}
-txse_txseequities_seed_rake_v1_0.experts.undecoded = ProtoExpert.new("txse.txseequities.seed.rake.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-txse_txseequities_seed_rake_v1_0.experts.trailing_bytes = ProtoExpert.new("txse.txseequities.seed.rake.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-txse_txseequities_seed_rake_v1_0.experts.message_length_too_small = ProtoExpert.new("txse.txseequities.seed.rake.v1.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_txse_txseequities_seed_rake_v1_0.experts = { txse_txseequities_seed_rake_v1_0.experts.undecoded, txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, txse_txseequities_seed_rake_v1_0.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_txse_txseequities_seed_rake_v1_0.experts.undecoded = ProtoExpert.new("omi.txse.txseequities.seed.rake.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.txse.txseequities.seed.rake.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_txse_txseequities_seed_rake_v1_0.experts.message_length_too_small = ProtoExpert.new("omi.txse.txseequities.seed.rake.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Rake Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Txse TxseEquities Seed Rake 1.0 Formatting
@@ -9331,9 +9332,9 @@ txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.dissect = function(buff
     parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.server_rake_tcp_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.fields, bounded, offset, packet, parent, size_of_server_rake_tcp_message)
     if not decoded then
-      undecoded(failure, parent, txse_txseequities_seed_rake_v1_0.experts.undecoded, "Server Rake Tcp Message does not decode within its "..size_of_server_rake_tcp_message.." bytes")
+      undecoded(failure, parent, omi_txse_txseequities_seed_rake_v1_0.experts.undecoded, "Server Rake Tcp Message does not decode within its "..size_of_server_rake_tcp_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, "Server Rake Tcp Message reads "..(failure - offset).." of its "..size_of_server_rake_tcp_message.." bytes")
+      parent:add_tvb_expert_info(omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Rake Tcp Message reads "..(failure - offset).." of its "..size_of_server_rake_tcp_message.." bytes")
     end
     parent:set_len(size_of_server_rake_tcp_message)
     local display = txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.display(buffer, packet, parent)
@@ -9344,9 +9345,9 @@ txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(txse_txseequities_seed_rake_v1_0.server_rake_tcp_message.fields, bounded, offset, packet, parent, size_of_server_rake_tcp_message)
     if not decoded then
-      undecoded(failure, parent, txse_txseequities_seed_rake_v1_0.experts.undecoded, "Server Rake Tcp Message does not decode within its "..size_of_server_rake_tcp_message.." bytes")
+      undecoded(failure, parent, omi_txse_txseequities_seed_rake_v1_0.experts.undecoded, "Server Rake Tcp Message does not decode within its "..size_of_server_rake_tcp_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, "Server Rake Tcp Message reads "..(failure - offset).." of its "..size_of_server_rake_tcp_message.." bytes")
+      parent:add_tvb_expert_info(omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Rake Tcp Message reads "..(failure - offset).." of its "..size_of_server_rake_tcp_message.." bytes")
     end
 
     return index
@@ -9397,7 +9398,7 @@ txse_txseequities_seed_rake_v1_0.server_packet.dissect = function(buffer, packet
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_rake_tcp_message < 3 then
-      parent:add_proto_expert_info(txse_txseequities_seed_rake_v1_0.experts.message_length_too_small, "Server Rake Tcp Message of "..size_of_server_rake_tcp_message.." bytes ends inside its Rake Message Header")
+      parent:add_proto_expert_info(omi_txse_txseequities_seed_rake_v1_0.experts.message_length_too_small, "Server Rake Tcp Message of "..size_of_server_rake_tcp_message.." bytes ends inside its Rake Message Header")
       return end_of_payload
     end
 
@@ -11203,9 +11204,9 @@ txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.dissect = function(buff
     parent = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.client_rake_tcp_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.fields, bounded, offset, packet, parent, size_of_client_rake_tcp_message)
     if not decoded then
-      undecoded(failure, parent, txse_txseequities_seed_rake_v1_0.experts.undecoded, "Client Rake Tcp Message does not decode within its "..size_of_client_rake_tcp_message.." bytes")
+      undecoded(failure, parent, omi_txse_txseequities_seed_rake_v1_0.experts.undecoded, "Client Rake Tcp Message does not decode within its "..size_of_client_rake_tcp_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, "Client Rake Tcp Message reads "..(failure - offset).." of its "..size_of_client_rake_tcp_message.." bytes")
+      parent:add_tvb_expert_info(omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Rake Tcp Message reads "..(failure - offset).." of its "..size_of_client_rake_tcp_message.." bytes")
     end
     parent:set_len(size_of_client_rake_tcp_message)
     local display = txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.display(buffer, packet, parent)
@@ -11216,9 +11217,9 @@ txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(txse_txseequities_seed_rake_v1_0.client_rake_tcp_message.fields, bounded, offset, packet, parent, size_of_client_rake_tcp_message)
     if not decoded then
-      undecoded(failure, parent, txse_txseequities_seed_rake_v1_0.experts.undecoded, "Client Rake Tcp Message does not decode within its "..size_of_client_rake_tcp_message.." bytes")
+      undecoded(failure, parent, omi_txse_txseequities_seed_rake_v1_0.experts.undecoded, "Client Rake Tcp Message does not decode within its "..size_of_client_rake_tcp_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, "Client Rake Tcp Message reads "..(failure - offset).." of its "..size_of_client_rake_tcp_message.." bytes")
+      parent:add_tvb_expert_info(omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Rake Tcp Message reads "..(failure - offset).." of its "..size_of_client_rake_tcp_message.." bytes")
     end
 
     return index
@@ -11269,7 +11270,7 @@ txse_txseequities_seed_rake_v1_0.client_packet.dissect = function(buffer, packet
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_rake_tcp_message < 3 then
-      parent:add_proto_expert_info(txse_txseequities_seed_rake_v1_0.experts.message_length_too_small, "Client Rake Tcp Message of "..size_of_client_rake_tcp_message.." bytes ends inside its Rake Message Header")
+      parent:add_proto_expert_info(omi_txse_txseequities_seed_rake_v1_0.experts.message_length_too_small, "Client Rake Tcp Message of "..size_of_client_rake_tcp_message.." bytes ends inside its Rake Message Header")
       return end_of_payload
     end
 

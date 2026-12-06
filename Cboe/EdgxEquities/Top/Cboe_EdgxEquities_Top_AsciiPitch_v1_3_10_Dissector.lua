@@ -92,12 +92,13 @@ omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.spin_done_message = ProtoFie
 omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.time_reference_message = ProtoField.new("Time Reference Message", "cboe.edgxequities.top.asciipitch.v1.3.10.timereferencemessage", ftypes.STRING, nil, nil, nil, "The Time Reference message is used to provide a midnight reference point for recipients of the feed. It is sent whenever the system starts up and when the system crosses a midnight boundary. All subsequent Timestamp values will use the last Midnight Reference until another Time Reference message is received. The Timestamp field will contain the offset from the Trade Date of the Time Reference message.")
 omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.trading_status_message = ProtoField.new("Trading Status Message", "cboe.edgxequities.top.asciipitch.v1.3.10.tradingstatusmessage", ftypes.STRING, nil, nil, nil, "The Trading Status Message is used to indicate the current trading status of a security.")
 
--- Cboe EdgxEquities Top AsciiPitch 1.3.10 Expert Info
-cboe_edgxequities_top_asciipitch_v1_3_10.experts = {}
-cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number = ProtoExpert.new("cboe.edgxequities.top.asciipitch.v1.3.10.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-cboe_edgxequities_top_asciipitch_v1_3_10.experts.undecoded = ProtoExpert.new("cboe.edgxequities.top.asciipitch.v1.3.10.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cboe_edgxequities_top_asciipitch_v1_3_10.experts.trailing_bytes = ProtoExpert.new("cboe.edgxequities.top.asciipitch.v1.3.10.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts = { cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, cboe_edgxequities_top_asciipitch_v1_3_10.experts.undecoded, cboe_edgxequities_top_asciipitch_v1_3_10.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number = ProtoExpert.new("omi.cboe.edgxequities.top.asciipitch.v1.3.10.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.undecoded = ProtoExpert.new("omi.cboe.edgxequities.top.asciipitch.v1.3.10.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.trailing_bytes = ProtoExpert.new("omi.cboe.edgxequities.top.asciipitch.v1.3.10.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe EdgxEquities Top AsciiPitch 1.3.10 Formatting
@@ -291,7 +292,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.ask_price_extended.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.ask_price_extended, range, value, "Ask Price Extended: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Price Extended is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Price Extended is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -336,7 +337,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.ask_price_long.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.ask_price_long, range, value, "Ask Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -381,7 +382,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.ask_price_short.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.ask_price_short, range, value, "Ask Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -420,7 +421,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.ask_quantity_long.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.ask_quantity_long, range, value, "Ask Quantity Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Quantity Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -458,7 +459,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.ask_quantity_short.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.ask_quantity_short, range, value, "Ask Quantity Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Quantity Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Ask Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -502,7 +503,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.bid_price_extended.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.bid_price_extended, range, value, "Bid Price Extended: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Price Extended is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Price Extended is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -547,7 +548,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.bid_price_long.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.bid_price_long, range, value, "Bid Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -592,7 +593,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.bid_price_short.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.bid_price_short, range, value, "Bid Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -631,7 +632,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.bid_quantity_long.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.bid_quantity_long, range, value, "Bid Quantity Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Quantity Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -669,7 +670,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.bid_quantity_short.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.bid_quantity_short, range, value, "Bid Quantity Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Quantity Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Bid Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -707,7 +708,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.cumulative_volume_long.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.cumulative_volume_long, range, value, "Cumulative Volume Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Cumulative Volume Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Cumulative Volume Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -745,7 +746,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.cumulative_volume_short.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.cumulative_volume_short, range, value, "Cumulative Volume Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Cumulative Volume Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Cumulative Volume Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -820,7 +821,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_price_extended.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_price_extended, range, value, "Last Price Extended: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Price Extended is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Price Extended is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -865,7 +866,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_price_long.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_price_long, range, value, "Last Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -910,7 +911,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_price_short.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_price_short, range, value, "Last Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -949,7 +950,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_quantity_long.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_quantity_long, range, value, "Last Quantity Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Quantity Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -987,7 +988,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_quantity_short.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_quantity_short, range, value, "Last Quantity Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Quantity Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1059,7 +1060,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_trade_price_long.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_trade_price_long, range, value, "Last Trade Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Trade Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Trade Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -1104,7 +1105,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_trade_price_short.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_trade_price_short, range, value, "Last Trade Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Trade Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Trade Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1143,7 +1144,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_trade_size.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_trade_size, range, value, "Last Trade Size: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Trade Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1219,7 +1220,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.last_trade_time.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.last_trade_time, range, value, "Last Trade Time: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Trade Time is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Last Trade Time is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1311,7 +1312,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.midnight_reference.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.midnight_reference, range, value, "Midnight Reference: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Midnight Reference is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Midnight Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1349,7 +1350,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.milliseconds.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.milliseconds, range, value, "Milliseconds: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Milliseconds is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Milliseconds is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1543,7 +1544,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.seconds.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.seconds, range, value, "Seconds: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Seconds is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Seconds is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1709,7 +1710,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.time.dissect = function(buffer, offset,
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.time, range, value, "Time: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Time is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Time is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1785,7 +1786,7 @@ cboe_edgxequities_top_asciipitch_v1_3_10.timestamp.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3308,9 +3309,9 @@ cboe_edgxequities_top_asciipitch_v1_3_10.frame.dissect = function(buffer, offset
     parent = parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_10.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_edgxequities_top_asciipitch_v1_3_10.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_edgxequities_top_asciipitch_v1_3_10.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_edgxequities_top_asciipitch_v1_3_10.frame.display(buffer, packet, parent)
@@ -3321,9 +3322,9 @@ cboe_edgxequities_top_asciipitch_v1_3_10.frame.dissect = function(buffer, offset
     -- Skip element, add fields directly
     local decoded, failure = pcall(cboe_edgxequities_top_asciipitch_v1_3_10.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_edgxequities_top_asciipitch_v1_3_10.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_edgxequities_top_asciipitch_v1_3_10.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_edgxequities_top_asciipitch_v1_3_10.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

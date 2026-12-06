@@ -337,11 +337,12 @@ omi_ice_icefutures_mdf_impact_v1_1_51.fields.message_index = ProtoField.new("Mes
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.special_field_index = ProtoField.new("Special Field Index", "ice.icefutures.mdf.impact.v1.1.51.specialfieldindex", ftypes.UINT16)
 omi_ice_icefutures_mdf_impact_v1_1_51.fields.strategy_leg_definition_index = ProtoField.new("Strategy Leg Definition Index", "ice.icefutures.mdf.impact.v1.1.51.strategylegdefinitionindex", ftypes.UINT16)
 
--- Ice IceFutures Mdf iMpact 1.1.51 Expert Info
-ice_icefutures_mdf_impact_v1_1_51.experts = {}
-ice_icefutures_mdf_impact_v1_1_51.experts.undecoded = ProtoExpert.new("ice.icefutures.mdf.impact.v1.1.51.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes = ProtoExpert.new("ice.icefutures.mdf.impact.v1.1.51.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_ice_icefutures_mdf_impact_v1_1_51.experts = { ice_icefutures_mdf_impact_v1_1_51.experts.undecoded, ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_ice_icefutures_mdf_impact_v1_1_51.experts.undecoded = ProtoExpert.new("omi.ice.icefutures.mdf.impact.v1.1.51.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes = ProtoExpert.new("omi.ice.icefutures.mdf.impact.v1.1.51.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Ice IceFutures Mdf iMpact 1.1.51 Formatting
@@ -11536,9 +11537,9 @@ ice_icefutures_mdf_impact_v1_1_51.message.dissect = function(buffer, offset, pac
     parent = parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(ice_icefutures_mdf_impact_v1_1_51.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, ice_icefutures_mdf_impact_v1_1_51.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_ice_icefutures_mdf_impact_v1_1_51.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = ice_icefutures_mdf_impact_v1_1_51.message.display(buffer, packet, parent)
@@ -11549,9 +11550,9 @@ ice_icefutures_mdf_impact_v1_1_51.message.dissect = function(buffer, offset, pac
     -- Skip element, add fields directly
     local decoded, failure = pcall(ice_icefutures_mdf_impact_v1_1_51.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, ice_icefutures_mdf_impact_v1_1_51.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_ice_icefutures_mdf_impact_v1_1_51.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

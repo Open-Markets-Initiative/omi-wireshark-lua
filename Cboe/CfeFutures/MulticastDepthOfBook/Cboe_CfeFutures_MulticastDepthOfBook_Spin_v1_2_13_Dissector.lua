@@ -116,10 +116,11 @@ omi_cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.fields.future_leg_index = 
 omi_cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.fields.message_index = ProtoField.new("Message Index", "cboe.cfefutures.multicastdepthofbook.spin.v1.2.13.messageindex", ftypes.UINT16)
 omi_cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.fields.timestamp = ProtoField.new("Timestamp", "cboe.cfefutures.multicastdepthofbook.spin.v1.2.13.timestamp", ftypes.UINT64)
 
--- Cboe CfeFutures MulticastDepthOfBook Spin 1.2.13 Expert Info
-cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.experts = {}
-cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.experts.length_too_small = ProtoExpert.new("cboe.cfefutures.multicastdepthofbook.spin.v1.2.13.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.experts = { cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.experts.length_too_small = ProtoExpert.new("omi.cboe.cfefutures.multicastdepthofbook.spin.v1.2.13.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe CfeFutures MulticastDepthOfBook Spin 1.2.13 Formatting
@@ -3218,7 +3219,7 @@ function omi_cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.dissector(buffer,
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_cfefutures_multicastdepthofbook_spin_v1_2_13.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

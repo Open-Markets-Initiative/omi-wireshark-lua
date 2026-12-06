@@ -282,10 +282,11 @@ omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.leg_group_index = P
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_group_index = ProtoField.new("Quote Ack Group Index", "nyse.amexoptions.binarygateway.pillarstream.v3.28.quoteackgroupindex", ftypes.UINT16)
 omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.fields.quote_ack_with_id_group_index = ProtoField.new("Quote Ack With Id Group Index", "nyse.amexoptions.binarygateway.pillarstream.v3.28.quoteackwithidgroupindex", ftypes.UINT16)
 
--- Nyse AmexOptions BinaryGateway PillarStream 3.28 Expert Info
-nyse_amexoptions_binarygateway_pillarstream_v3_28.experts = {}
-nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small = ProtoExpert.new("nyse.amexoptions.binarygateway.pillarstream.v3.28.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.experts = { nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small = ProtoExpert.new("omi.nyse.amexoptions.binarygateway.pillarstream.v3.28.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse AmexOptions BinaryGateway PillarStream 3.28 Formatting
@@ -10286,7 +10287,7 @@ function omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.dissector(buffer,
       local size = buffer(index + 2, 2):le_uint()
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 4 then
-        parent:add_proto_expert_info(nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small, "Client Pillar Message of "..size.." bytes ends inside its Msg Header")
+        parent:add_proto_expert_info(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small, "Client Pillar Message of "..size.." bytes ends inside its Msg Header")
         return length
       end
 
@@ -10323,7 +10324,7 @@ function omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.dissector(buffer,
     local size = buffer(index + 2, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 4 then
-      parent:add_proto_expert_info(nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small, "Server Pillar Message of "..size.." bytes ends inside its Msg Header")
+      parent:add_proto_expert_info(omi_nyse_amexoptions_binarygateway_pillarstream_v3_28.experts.msg_length_too_small, "Server Pillar Message of "..size.." bytes ends inside its Msg Header")
       return length
     end
 

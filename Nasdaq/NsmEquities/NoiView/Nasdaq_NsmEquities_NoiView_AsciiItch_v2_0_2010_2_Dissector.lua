@@ -59,11 +59,12 @@ omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.system_event_message
 omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.message_index = ProtoField.new("Message Index", "nasdaq.nsmequities.noiview.asciiitch.v2.0.2010.2.messageindex", ftypes.UINT16)
 omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.nsmequities.noiview.asciiitch.v2.0.2010.2.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq NsmEquities NoiView AsciiItch 2.0.2010.2 Expert Info
-nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts = {}
-nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.nsmequities.noiview.asciiitch.v2.0.2010.2.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.noiview.asciiitch.v2.0.2010.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts = { nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.message_after_end_of_session, nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.nsmequities.noiview.asciiitch.v2.0.2010.2.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.noiview.asciiitch.v2.0.2010.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities NoiView AsciiItch 2.0.2010.2 Formatting
@@ -274,7 +275,7 @@ nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.current_reference_price.dissect
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.current_reference_price, range, value, "Current Reference Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Current Reference Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Current Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -383,7 +384,7 @@ nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.far_price.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.far_price, range, value, "Far Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Far Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Far Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -503,7 +504,7 @@ nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.imbalance_shares.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.imbalance_shares, range, value, "Imbalance Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Imbalance Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Imbalance Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -653,7 +654,7 @@ nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.near_price.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.near_price, range, value, "Near Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Near Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Near Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -692,7 +693,7 @@ nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.paired_shares.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.paired_shares, range, value, "Paired Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Paired Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Paired Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -901,7 +902,7 @@ nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.round_lot_size.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1074,7 +1075,7 @@ nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.timestamp.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1574,9 +1575,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.messages.dissect = function(buf
     -- End Of Session: the session ends here, nothing in the packet may follow it
     if message_length == 0 then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_nasdaq_nsmequities_noiview_asciiitch_v2_0_2010_2.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

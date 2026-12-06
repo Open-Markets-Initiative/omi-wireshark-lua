@@ -62,14 +62,15 @@ omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.trade_message = P
 -- Imperative IntelligentCross DepthOfBook Aspen 1.11 Generated Fields
 omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.message_index = ProtoField.new("Message Index", "imperative.intelligentcross.depthofbook.aspen.v1.11.messageindex", ftypes.UINT16)
 
--- Imperative IntelligentCross DepthOfBook Aspen 1.11 Expert Info
-imperative_intelligentcross_depthofbook_aspen_v1_11.experts = {}
-imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts = { imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Imperative IntelligentCross DepthOfBook Aspen 1.11 Formatting
@@ -360,7 +361,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.market_day_identifier.dissec
   if value == nil then
     value = 0
     local item = parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
-    item:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1460,9 +1461,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.message.dissect = function(b
     parent = parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(imperative_intelligentcross_depthofbook_aspen_v1_11.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = imperative_intelligentcross_depthofbook_aspen_v1_11.message.display(buffer, packet, parent)
@@ -1473,9 +1474,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.message.dissect = function(b
     -- Skip element, add fields directly
     local decoded, failure = pcall(imperative_intelligentcross_depthofbook_aspen_v1_11.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -1560,7 +1561,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.packet.dissect = function(bu
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, "Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded, "Length runs past the end of the payload")
       break
     end
 
@@ -1572,7 +1573,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.packet.dissect = function(bu
 
     -- Stop where the size cannot hold what it is read from
     if size_of_message < 3 then
-      parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       break
     end
 
@@ -1587,7 +1588,7 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.packet.dissect = function(bu
 
   -- Bytes the count leaves are no entry it states
   if message_index >= count and index < end_of_payload then
-    parent:add_proto_expert_info(imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted, "Bytes remain past the "..count.." Message the count states")
+    parent:add_proto_expert_info(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted, "Bytes remain past the "..count.." Message the count states")
   end
 
   return index

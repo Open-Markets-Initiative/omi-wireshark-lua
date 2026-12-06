@@ -153,12 +153,13 @@ omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.unlock_trading_reject
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.order_message = ProtoField.new("Order Message", "coinbase.coinbasederivatives.ordersapi.sbe.v1.7.ordermessage", ftypes.STRING, nil, nil, nil, "Message of sbe schema fairx.gateway.sbe.codec.order (schema id 1101)")
 omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.session_message = ProtoField.new("Session Message", "coinbase.coinbasederivatives.ordersapi.sbe.v1.7.sessionmessage", ftypes.STRING, nil, nil, nil, "Message of sbe schema fairx.gateway.sbe.codec.session (schema id 1100)")
 
--- Coinbase CoinbaseDerivatives OrdersApi Sbe 1.7 Expert Info
-coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts = {}
-coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.undecoded = ProtoExpert.new("coinbase.coinbasederivatives.ordersapi.sbe.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.trailing_bytes = ProtoExpert.new("coinbase.coinbasederivatives.ordersapi.sbe.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.message_length_too_small = ProtoExpert.new("coinbase.coinbasederivatives.ordersapi.sbe.v1.7.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts = { coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.undecoded, coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.trailing_bytes, coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.undecoded = ProtoExpert.new("omi.coinbase.coinbasederivatives.ordersapi.sbe.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.trailing_bytes = ProtoExpert.new("omi.coinbase.coinbasederivatives.ordersapi.sbe.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.message_length_too_small = ProtoExpert.new("omi.coinbase.coinbasederivatives.ordersapi.sbe.v1.7.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Coinbase CoinbaseDerivatives OrdersApi Sbe 1.7 Formatting
@@ -4892,9 +4893,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.sbe_message.dissect = function(b
     parent = parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(coinbase_coinbasederivatives_ordersapi_sbe_v1_7.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_7.sbe_message.display(buffer, packet, parent)
@@ -4905,9 +4906,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.sbe_message.dissect = function(b
     -- Skip element, add fields directly
     local decoded, failure = pcall(coinbase_coinbasederivatives_ordersapi_sbe_v1_7.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -4958,7 +4959,7 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_7.packet.dissect = function(buffer
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_sbe_message < 31 then
-      parent:add_proto_expert_info(coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.message_length_too_small, "Sbe Message of "..size_of_sbe_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_7.experts.message_length_too_small, "Sbe Message of "..size_of_sbe_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

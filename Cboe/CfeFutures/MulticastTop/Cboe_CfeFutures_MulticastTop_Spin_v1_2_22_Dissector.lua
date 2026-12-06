@@ -121,10 +121,11 @@ omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.future_leg_index = ProtoFie
 omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.message_index = ProtoField.new("Message Index", "cboe.cfefutures.multicasttop.spin.v1.2.22.messageindex", ftypes.UINT16)
 omi_cboe_cfefutures_multicasttop_spin_v1_2_22.fields.timestamp = ProtoField.new("Timestamp", "cboe.cfefutures.multicasttop.spin.v1.2.22.timestamp", ftypes.UINT64)
 
--- Cboe CfeFutures MulticastTop Spin 1.2.22 Expert Info
-cboe_cfefutures_multicasttop_spin_v1_2_22.experts = {}
-cboe_cfefutures_multicasttop_spin_v1_2_22.experts.length_too_small = ProtoExpert.new("cboe.cfefutures.multicasttop.spin.v1.2.22.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_cfefutures_multicasttop_spin_v1_2_22.experts = { cboe_cfefutures_multicasttop_spin_v1_2_22.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_cfefutures_multicasttop_spin_v1_2_22.experts.length_too_small = ProtoExpert.new("omi.cboe.cfefutures.multicasttop.spin.v1.2.22.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe CfeFutures MulticastTop Spin 1.2.22 Formatting
@@ -3403,7 +3404,7 @@ function omi_cboe_cfefutures_multicasttop_spin_v1_2_22.dissector(buffer, packet,
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_cfefutures_multicasttop_spin_v1_2_22.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_cfefutures_multicasttop_spin_v1_2_22.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

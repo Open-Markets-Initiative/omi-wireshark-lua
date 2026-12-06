@@ -65,13 +65,14 @@ omi_bmv_bmvmarketdata_product10_intra_v1_1.fields.weighted_average_price_settlem
 -- Bmv BmvMarketData Product10 Intra 1.1 Generated Fields
 omi_bmv_bmvmarketdata_product10_intra_v1_1.fields.message_block_index = ProtoField.new("Message Block Index", "bmv.bmvmarketdata.product10.intra.v1.1.messageblockindex", ftypes.UINT16)
 
--- Bmv BmvMarketData Product10 Intra 1.1 Expert Info
-bmv_bmvmarketdata_product10_intra_v1_1.experts = {}
-bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded = ProtoExpert.new("bmv.bmvmarketdata.product10.intra.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-bmv_bmvmarketdata_product10_intra_v1_1.experts.trailing_bytes = ProtoExpert.new("bmv.bmvmarketdata.product10.intra.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-bmv_bmvmarketdata_product10_intra_v1_1.experts.message_length_too_small = ProtoExpert.new("bmv.bmvmarketdata.product10.intra.v1.1.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-bmv_bmvmarketdata_product10_intra_v1_1.experts.uncounted = ProtoExpert.new("bmv.bmvmarketdata.product10.intra.v1.1.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_bmv_bmvmarketdata_product10_intra_v1_1.experts = { bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded, bmv_bmvmarketdata_product10_intra_v1_1.experts.trailing_bytes, bmv_bmvmarketdata_product10_intra_v1_1.experts.message_length_too_small, bmv_bmvmarketdata_product10_intra_v1_1.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded = ProtoExpert.new("omi.bmv.bmvmarketdata.product10.intra.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.bmv.bmvmarketdata.product10.intra.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.message_length_too_small = ProtoExpert.new("omi.bmv.bmvmarketdata.product10.intra.v1.1.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.uncounted = ProtoExpert.new("omi.bmv.bmvmarketdata.product10.intra.v1.1.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Bmv BmvMarketData Product10 Intra 1.1 Formatting
@@ -1543,9 +1544,9 @@ bmv_bmvmarketdata_product10_intra_v1_1.message_block.dissect = function(buffer, 
     parent = parent:add(omi_bmv_bmvmarketdata_product10_intra_v1_1.fields.message_block, buffer(offset, 0))
     local decoded, failure = pcall(bmv_bmvmarketdata_product10_intra_v1_1.message_block.fields, bounded, offset, packet, parent, size_of_message_block, message_block_index)
     if not decoded then
-      undecoded(failure, parent, bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded, "Message Block does not decode within its "..size_of_message_block.." bytes")
+      undecoded(failure, parent, omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded, "Message Block does not decode within its "..size_of_message_block.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bmv_bmvmarketdata_product10_intra_v1_1.experts.trailing_bytes, "Message Block reads "..(failure - offset).." of its "..size_of_message_block.." bytes")
+      parent:add_tvb_expert_info(omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message Block reads "..(failure - offset).." of its "..size_of_message_block.." bytes")
     end
     parent:set_len(size_of_message_block)
     local display = bmv_bmvmarketdata_product10_intra_v1_1.message_block.display(buffer, packet, parent)
@@ -1556,9 +1557,9 @@ bmv_bmvmarketdata_product10_intra_v1_1.message_block.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(bmv_bmvmarketdata_product10_intra_v1_1.message_block.fields, bounded, offset, packet, parent, size_of_message_block, message_block_index)
     if not decoded then
-      undecoded(failure, parent, bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded, "Message Block does not decode within its "..size_of_message_block.." bytes")
+      undecoded(failure, parent, omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded, "Message Block does not decode within its "..size_of_message_block.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bmv_bmvmarketdata_product10_intra_v1_1.experts.trailing_bytes, "Message Block reads "..(failure - offset).." of its "..size_of_message_block.." bytes")
+      parent:add_tvb_expert_info(omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message Block reads "..(failure - offset).." of its "..size_of_message_block.." bytes")
     end
 
     return index
@@ -1651,7 +1652,7 @@ bmv_bmvmarketdata_product10_intra_v1_1.packet.dissect = function(buffer, packet,
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded, "Message Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.undecoded, "Message Length runs past the end of the payload")
       break
     end
 
@@ -1663,7 +1664,7 @@ bmv_bmvmarketdata_product10_intra_v1_1.packet.dissect = function(buffer, packet,
 
     -- Stop where the size cannot hold what it is read from
     if size_of_message_block < 3 then
-      parent:add_proto_expert_info(bmv_bmvmarketdata_product10_intra_v1_1.experts.message_length_too_small, "Message Block of "..size_of_message_block.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.message_length_too_small, "Message Block of "..size_of_message_block.." bytes ends inside its Message Header")
       break
     end
 
@@ -1678,7 +1679,7 @@ bmv_bmvmarketdata_product10_intra_v1_1.packet.dissect = function(buffer, packet,
 
   -- Bytes the count leaves are no entry it states
   if message_index >= total_messages and index < end_of_payload then
-    parent:add_proto_expert_info(bmv_bmvmarketdata_product10_intra_v1_1.experts.uncounted, "Bytes remain past the "..total_messages.." Message Block the count states")
+    parent:add_proto_expert_info(omi_bmv_bmvmarketdata_product10_intra_v1_1.experts.uncounted, "Bytes remain past the "..total_messages.." Message Block the count states")
   end
 
   return index

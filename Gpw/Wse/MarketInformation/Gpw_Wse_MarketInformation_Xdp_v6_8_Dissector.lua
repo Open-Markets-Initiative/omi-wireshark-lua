@@ -307,13 +307,14 @@ omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_phase_index = ProtoField.new
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.depositary_list_index = ProtoField.new("Depositary List Index", "gpw.wse.marketinformation.xdp.v6.8.depositarylistindex", ftypes.UINT16)
 omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_index = ProtoField.new("Message Index", "gpw.wse.marketinformation.xdp.v6.8.messageindex", ftypes.UINT16)
 
--- Gpw Wse MarketInformation Xdp 6.8 Expert Info
-gpw_wse_marketinformation_xdp_v6_8.experts = {}
-gpw_wse_marketinformation_xdp_v6_8.experts.undecoded = ProtoExpert.new("gpw.wse.marketinformation.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("gpw.wse.marketinformation.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-gpw_wse_marketinformation_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("gpw.wse.marketinformation.xdp.v6.8.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-gpw_wse_marketinformation_xdp_v6_8.experts.uncounted = ProtoExpert.new("gpw.wse.marketinformation.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_gpw_wse_marketinformation_xdp_v6_8.experts = { gpw_wse_marketinformation_xdp_v6_8.experts.undecoded, gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes, gpw_wse_marketinformation_xdp_v6_8.experts.message_size_too_small, gpw_wse_marketinformation_xdp_v6_8.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_gpw_wse_marketinformation_xdp_v6_8.experts.undecoded = ProtoExpert.new("omi.gpw.wse.marketinformation.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("omi.gpw.wse.marketinformation.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_gpw_wse_marketinformation_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("omi.gpw.wse.marketinformation.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_wse_marketinformation_xdp_v6_8.experts.uncounted = ProtoExpert.new("omi.gpw.wse.marketinformation.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Gpw Wse MarketInformation Xdp 6.8 Formatting
@@ -9583,9 +9584,9 @@ gpw_wse_marketinformation_xdp_v6_8.message.dissect = function(buffer, offset, pa
     parent = parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(gpw_wse_marketinformation_xdp_v6_8.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, gpw_wse_marketinformation_xdp_v6_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_gpw_wse_marketinformation_xdp_v6_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = gpw_wse_marketinformation_xdp_v6_8.message.display(buffer, packet, parent)
@@ -9596,9 +9597,9 @@ gpw_wse_marketinformation_xdp_v6_8.message.dissect = function(buffer, offset, pa
     -- Skip element, add fields directly
     local decoded, failure = pcall(gpw_wse_marketinformation_xdp_v6_8.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, gpw_wse_marketinformation_xdp_v6_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_gpw_wse_marketinformation_xdp_v6_8.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -9633,7 +9634,7 @@ gpw_wse_marketinformation_xdp_v6_8.message_buffer.fields = function(buffer, offs
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(gpw_wse_marketinformation_xdp_v6_8.experts.undecoded, "Message Size runs past the end of the payload")
+      parent:add_proto_expert_info(omi_gpw_wse_marketinformation_xdp_v6_8.experts.undecoded, "Message Size runs past the end of the payload")
       break
     end
 
@@ -9645,7 +9646,7 @@ gpw_wse_marketinformation_xdp_v6_8.message_buffer.fields = function(buffer, offs
 
     -- Stop where the size cannot hold what it is read from
     if size_of_message < 4 then
-      parent:add_proto_expert_info(gpw_wse_marketinformation_xdp_v6_8.experts.message_size_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_gpw_wse_marketinformation_xdp_v6_8.experts.message_size_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       break
     end
 
@@ -9660,7 +9661,7 @@ gpw_wse_marketinformation_xdp_v6_8.message_buffer.fields = function(buffer, offs
 
   -- Bytes the count leaves are no entry it states
   if message_index >= number_msg_entries and index < end_of_payload then
-    parent:add_proto_expert_info(gpw_wse_marketinformation_xdp_v6_8.experts.uncounted, "Bytes remain past the "..number_msg_entries.." Message the count states")
+    parent:add_proto_expert_info(omi_gpw_wse_marketinformation_xdp_v6_8.experts.uncounted, "Bytes remain past the "..number_msg_entries.." Message the count states")
   end
 
   return index

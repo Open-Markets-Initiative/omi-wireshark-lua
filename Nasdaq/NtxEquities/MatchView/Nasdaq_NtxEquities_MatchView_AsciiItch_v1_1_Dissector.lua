@@ -43,11 +43,12 @@ omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.fields.quote_update_message = Pr
 omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.fields.message_index = ProtoField.new("Message Index", "nasdaq.ntxequities.matchview.asciiitch.v1.1.messageindex", ftypes.UINT16)
 omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.ntxequities.matchview.asciiitch.v1.1.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq NtxEquities MatchView AsciiItch 1.1 Expert Info
-nasdaq_ntxequities_matchview_asciiitch_v1_1.experts = {}
-nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.ntxequities.matchview.asciiitch.v1.1.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number = ProtoExpert.new("nasdaq.ntxequities.matchview.asciiitch.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.experts = { nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session, nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.ntxequities.matchview.asciiitch.v1.1.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number = ProtoExpert.new("omi.nasdaq.ntxequities.matchview.asciiitch.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NtxEquities MatchView AsciiItch 1.1 Formatting
@@ -228,7 +229,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.ask_price.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.fields.ask_price, range, value, "Ask Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -273,7 +274,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.bid_price.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.fields.bid_price, range, value, "Bid Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -485,7 +486,7 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.timestamp.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -814,9 +815,9 @@ nasdaq_ntxequities_matchview_asciiitch_v1_1.messages.dissect = function(buffer, 
     -- End Of Session: the session ends here, nothing in the packet may follow it
     if message_length == 0 then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_nasdaq_ntxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

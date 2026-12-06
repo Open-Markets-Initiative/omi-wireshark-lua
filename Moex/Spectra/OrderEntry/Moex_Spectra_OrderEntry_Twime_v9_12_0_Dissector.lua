@@ -153,12 +153,12 @@ omi_moex_spectra_orderentry_twime_v9_12_0.fields.session_reject_message = ProtoF
 omi_moex_spectra_orderentry_twime_v9_12_0.fields.system_event_message = ProtoField.new("System Event Message", "moex.spectra.orderentry.twime.v9.12.0.systemeventmessage", ftypes.STRING, nil, nil, nil, "SystemEventMessage")
 omi_moex_spectra_orderentry_twime_v9_12_0.fields.terminate_message = ProtoField.new("Terminate Message", "moex.spectra.orderentry.twime.v9.12.0.terminatemessage", ftypes.STRING, nil, nil, nil, "TerminateMessage")
 
--- Moex Spectra OrderEntry Twime 9.12.0 Expert Info
-moex_spectra_orderentry_twime_v9_12_0.experts = {}
-moex_spectra_orderentry_twime_v9_12_0.experts.undecoded = ProtoExpert.new("moex.spectra.orderentry.twime.v9.12.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes = ProtoExpert.new("moex.spectra.orderentry.twime.v9.12.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-moex_spectra_orderentry_twime_v9_12_0.experts.block_length_too_small = ProtoExpert.new("moex.spectra.orderentry.twime.v9.12.0.blocklengthtoosmall", "Block Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_moex_spectra_orderentry_twime_v9_12_0.experts = { moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, moex_spectra_orderentry_twime_v9_12_0.experts.block_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded = ProtoExpert.new("omi.moex.spectra.orderentry.twime.v9.12.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes = ProtoExpert.new("omi.moex.spectra.orderentry.twime.v9.12.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Moex Spectra OrderEntry Twime 9.12.0 Formatting
@@ -3015,9 +3015,9 @@ moex_spectra_orderentry_twime_v9_12_0.server_message.dissect = function(buffer, 
     parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.server_message, buffer(offset, 0))
     local decoded, failure = pcall(moex_spectra_orderentry_twime_v9_12_0.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
-      undecoded(failure, parent, moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+      undecoded(failure, parent, omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
+      parent:add_tvb_expert_info(omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
     parent:set_len(size_of_server_message)
     local display = moex_spectra_orderentry_twime_v9_12_0.server_message.display(buffer, packet, parent)
@@ -3028,9 +3028,9 @@ moex_spectra_orderentry_twime_v9_12_0.server_message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(moex_spectra_orderentry_twime_v9_12_0.server_message.fields, bounded, offset, packet, parent, size_of_server_message)
     if not decoded then
-      undecoded(failure, parent, moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
+      undecoded(failure, parent, omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Server Message does not decode within its "..size_of_server_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
+      parent:add_tvb_expert_info(omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Message reads "..(failure - offset).." of its "..size_of_server_message.." bytes")
     end
 
     return index
@@ -3078,12 +3078,6 @@ moex_spectra_orderentry_twime_v9_12_0.server_packet.dissect = function(buffer, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_server_message = server_message_bytes_remaining(buffer, index, end_of_payload)
-
-    -- Stop where the size cannot hold what it is read from: no frame after it can be found
-    if available > 0 and size_of_server_message < 8 then
-      parent:add_proto_expert_info(moex_spectra_orderentry_twime_v9_12_0.experts.block_length_too_small, "Server Message of "..size_of_server_message.." bytes ends inside its Sbe Header")
-      return end_of_payload
-    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame
@@ -3987,9 +3981,9 @@ moex_spectra_orderentry_twime_v9_12_0.client_message.dissect = function(buffer, 
     parent = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.client_message, buffer(offset, 0))
     local decoded, failure = pcall(moex_spectra_orderentry_twime_v9_12_0.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
-      undecoded(failure, parent, moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+      undecoded(failure, parent, omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
+      parent:add_tvb_expert_info(omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
     parent:set_len(size_of_client_message)
     local display = moex_spectra_orderentry_twime_v9_12_0.client_message.display(buffer, packet, parent)
@@ -4000,9 +3994,9 @@ moex_spectra_orderentry_twime_v9_12_0.client_message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(moex_spectra_orderentry_twime_v9_12_0.client_message.fields, bounded, offset, packet, parent, size_of_client_message)
     if not decoded then
-      undecoded(failure, parent, moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
+      undecoded(failure, parent, omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded, "Client Message does not decode within its "..size_of_client_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
+      parent:add_tvb_expert_info(omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Message reads "..(failure - offset).." of its "..size_of_client_message.." bytes")
     end
 
     return index
@@ -4050,12 +4044,6 @@ moex_spectra_orderentry_twime_v9_12_0.client_packet.dissect = function(buffer, p
 
     -- Are minimum number of bytes are available?
     local available, size_of_client_message = client_message_bytes_remaining(buffer, index, end_of_payload)
-
-    -- Stop where the size cannot hold what it is read from: no frame after it can be found
-    if available > 0 and size_of_client_message < 8 then
-      parent:add_proto_expert_info(moex_spectra_orderentry_twime_v9_12_0.experts.block_length_too_small, "Client Message of "..size_of_client_message.." bytes ends inside its Sbe Header")
-      return end_of_payload
-    end
 
     if available > 0 then
       -- Dissect this message within a buffer bounded to its own frame

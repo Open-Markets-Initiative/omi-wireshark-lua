@@ -137,10 +137,11 @@ omi_siac_opra_output_obi_v6_1.fields.scaled_premium_price = ProtoField.new("Scal
 omi_siac_opra_output_obi_v6_1.fields.scaled_strike_price = ProtoField.new("Scaled Strike Price", "siac.opra.output.obi.v6.1.scaledstrikeprice", ftypes.DOUBLE)
 omi_siac_opra_output_obi_v6_1.fields.scaled_underlying_price = ProtoField.new("Scaled Underlying Price", "siac.opra.output.obi.v6.1.scaledunderlyingprice", ftypes.DOUBLE)
 
--- Siac Opra Output Obi 6.1 Expert Info
-siac_opra_output_obi_v6_1.experts = {}
-siac_opra_output_obi_v6_1.experts.block_checksum_incorrect = ProtoExpert.new("siac.opra.output.obi.v6.1.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_siac_opra_output_obi_v6_1.experts = { siac_opra_output_obi_v6_1.experts.block_checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_siac_opra_output_obi_v6_1.experts.block_checksum_incorrect = ProtoExpert.new("omi.siac.opra.output.obi.v6.1.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Siac Opra Output Obi 6.1 Formatting
@@ -753,7 +754,7 @@ siac_opra_output_obi_v6_1.block_checksum.dissect = function(buffer, offset, pack
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(siac_opra_output_obi_v6_1.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_siac_opra_output_obi_v6_1.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")

@@ -77,12 +77,13 @@ omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.short_two_sided_update_message
 omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.spin_done_message = ProtoField.new("Spin Done Message", "cboe.byxequities.top.asciipitch.v1.3.2.spindonemessage", ftypes.BYTES)
 omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.trading_status_message = ProtoField.new("Trading Status Message", "cboe.byxequities.top.asciipitch.v1.3.2.tradingstatusmessage", ftypes.STRING, nil, nil, nil, "The Trading Status Message is used to indicate the current trading status of a security.")
 
--- Cboe ByxEquities Top AsciiPitch 1.3.2 Expert Info
-cboe_byxequities_top_asciipitch_v1_3_2.experts = {}
-cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number = ProtoExpert.new("cboe.byxequities.top.asciipitch.v1.3.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-cboe_byxequities_top_asciipitch_v1_3_2.experts.undecoded = ProtoExpert.new("cboe.byxequities.top.asciipitch.v1.3.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cboe_byxequities_top_asciipitch_v1_3_2.experts.trailing_bytes = ProtoExpert.new("cboe.byxequities.top.asciipitch.v1.3.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cboe_byxequities_top_asciipitch_v1_3_2.experts = { cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, cboe_byxequities_top_asciipitch_v1_3_2.experts.undecoded, cboe_byxequities_top_asciipitch_v1_3_2.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number = ProtoExpert.new("omi.cboe.byxequities.top.asciipitch.v1.3.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.undecoded = ProtoExpert.new("omi.cboe.byxequities.top.asciipitch.v1.3.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.trailing_bytes = ProtoExpert.new("omi.cboe.byxequities.top.asciipitch.v1.3.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe ByxEquities Top AsciiPitch 1.3.2 Formatting
@@ -257,7 +258,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_price_long.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_long, range, value, "Ask Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -302,7 +303,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_price_short.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_price_short, range, value, "Ask Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -341,7 +342,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_long.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_long, range, value, "Ask Quantity Long: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Quantity Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -379,7 +380,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.ask_quantity_short.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.ask_quantity_short, range, value, "Ask Quantity Short: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Quantity Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Ask Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -423,7 +424,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_price_long.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_long, range, value, "Bid Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -468,7 +469,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_price_short.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_price_short, range, value, "Bid Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -507,7 +508,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_long.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_long, range, value, "Bid Quantity Long: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Quantity Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -545,7 +546,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.bid_quantity_short.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.bid_quantity_short, range, value, "Bid Quantity Short: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Quantity Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Bid Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -583,7 +584,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_long.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_long, range, value, "Cumulative Volume Long: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Cumulative Volume Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Cumulative Volume Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -621,7 +622,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.cumulative_volume_short.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.cumulative_volume_short, range, value, "Cumulative Volume Short: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Cumulative Volume Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Cumulative Volume Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -696,7 +697,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_price_long.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_long, range, value, "Last Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -741,7 +742,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_price_short.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_price_short, range, value, "Last Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -780,7 +781,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_long.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_long, range, value, "Last Quantity Long: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Quantity Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Quantity Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -818,7 +819,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_quantity_short.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_quantity_short, range, value, "Last Quantity Short: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Quantity Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Quantity Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -862,7 +863,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_price.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_price, range, value, "Last Trade Price: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -901,7 +902,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_size.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_size, range, value, "Last Trade Size: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -977,7 +978,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.last_trade_time.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.last_trade_time, range, value, "Last Trade Time: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Time is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Last Trade Time is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1063,7 +1064,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.milliseconds.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.milliseconds, range, value, "Milliseconds: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Milliseconds is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Milliseconds is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1257,7 +1258,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.seconds.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.seconds, range, value, "Seconds: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Seconds is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Seconds is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1425,7 +1426,7 @@ cboe_byxequities_top_asciipitch_v1_3_2.timestamp.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2562,9 +2563,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.frame.dissect = function(buffer, offset, 
     parent = parent:add(omi_cboe_byxequities_top_asciipitch_v1_3_2.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_byxequities_top_asciipitch_v1_3_2.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_byxequities_top_asciipitch_v1_3_2.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_byxequities_top_asciipitch_v1_3_2.frame.display(buffer, packet, parent)
@@ -2575,9 +2576,9 @@ cboe_byxequities_top_asciipitch_v1_3_2.frame.dissect = function(buffer, offset, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(cboe_byxequities_top_asciipitch_v1_3_2.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_byxequities_top_asciipitch_v1_3_2.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_byxequities_top_asciipitch_v1_3_2.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_byxequities_top_asciipitch_v1_3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

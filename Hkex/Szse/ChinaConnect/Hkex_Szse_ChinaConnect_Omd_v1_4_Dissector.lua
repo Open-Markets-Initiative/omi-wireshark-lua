@@ -79,11 +79,12 @@ omi_hkex_szse_chinaconnect_omd_v1_4.fields.top_of_book_message = ProtoField.new(
 -- Hkex Szse ChinaConnect Omd 1.4 Generated Fields
 omi_hkex_szse_chinaconnect_omd_v1_4.fields.message_index = ProtoField.new("Message Index", "hkex.szse.chinaconnect.omd.v1.4.messageindex", ftypes.UINT16)
 
--- Hkex Szse ChinaConnect Omd 1.4 Expert Info
-hkex_szse_chinaconnect_omd_v1_4.experts = {}
-hkex_szse_chinaconnect_omd_v1_4.experts.undecoded = ProtoExpert.new("hkex.szse.chinaconnect.omd.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes = ProtoExpert.new("hkex.szse.chinaconnect.omd.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_hkex_szse_chinaconnect_omd_v1_4.experts = { hkex_szse_chinaconnect_omd_v1_4.experts.undecoded, hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_hkex_szse_chinaconnect_omd_v1_4.experts.undecoded = ProtoExpert.new("omi.hkex.szse.chinaconnect.omd.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.hkex.szse.chinaconnect.omd.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Hkex Szse ChinaConnect Omd 1.4 Formatting
@@ -1847,9 +1848,9 @@ hkex_szse_chinaconnect_omd_v1_4.message.dissect = function(buffer, offset, packe
     parent = parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_szse_chinaconnect_omd_v1_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, hkex_szse_chinaconnect_omd_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_szse_chinaconnect_omd_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_szse_chinaconnect_omd_v1_4.message.display(buffer, packet, parent)
@@ -1860,9 +1861,9 @@ hkex_szse_chinaconnect_omd_v1_4.message.dissect = function(buffer, offset, packe
     -- Skip element, add fields directly
     local decoded, failure = pcall(hkex_szse_chinaconnect_omd_v1_4.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, hkex_szse_chinaconnect_omd_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_szse_chinaconnect_omd_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

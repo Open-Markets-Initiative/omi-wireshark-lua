@@ -132,10 +132,11 @@ omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.orders_index = Prot
 omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.sub_trading_phase_codes_index = ProtoField.new("Sub Trading Phase Codes Index", "neeq.neeqsecurities.tcpmarketdata.bjsebinary.v1.1.subtradingphasecodesindex", ftypes.UINT16)
 omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.fields.switch_index = ProtoField.new("Switch Index", "neeq.neeqsecurities.tcpmarketdata.bjsebinary.v1.1.switchindex", ftypes.UINT16)
 
--- Neeq NeeqSecurities TcpMarketData BjseBinary 1.1 Expert Info
-neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.experts = {}
-neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("neeq.neeqsecurities.tcpmarketdata.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.experts = { neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.experts.checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("omi.neeq.neeqsecurities.tcpmarketdata.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Neeq NeeqSecurities TcpMarketData BjseBinary 1.1 Formatting
@@ -595,7 +596,7 @@ neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.checksum.dissect = function(bu
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_neeq_neeqsecurities_tcpmarketdata_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")

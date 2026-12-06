@@ -53,11 +53,12 @@ omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.snapshot_start_message =
 -- Aquis AquisStockExchange Snapshot Amd 1.2.3 Generated Fields
 omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message_index = ProtoField.new("Message Index", "aquis.aquisstockexchange.snapshot.amd.v1.2.3.messageindex", ftypes.UINT16)
 
--- Aquis AquisStockExchange Snapshot Amd 1.2.3 Expert Info
-aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts = {}
-aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded = ProtoExpert.new("aquis.aquisstockexchange.snapshot.amd.v1.2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes = ProtoExpert.new("aquis.aquisstockexchange.snapshot.amd.v1.2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts = { aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded = ProtoExpert.new("omi.aquis.aquisstockexchange.snapshot.amd.v1.2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes = ProtoExpert.new("omi.aquis.aquisstockexchange.snapshot.amd.v1.2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Aquis AquisStockExchange Snapshot Amd 1.2.3 Formatting
@@ -898,9 +899,9 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.dissect = function(buffer, 
     parent = parent:add(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.display(buffer, packet, parent)
@@ -911,9 +912,9 @@ aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(aquis_aquisstockexchange_snapshot_amd_v1_2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_aquis_aquisstockexchange_snapshot_amd_v1_2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

@@ -32,11 +32,12 @@ omi_txse_txseequities_framing_udp_v1_0.fields.udp_sequenced_message = ProtoField
 -- Txse TxseEquities Framing Udp 1.0 Generated Fields
 omi_txse_txseequities_framing_udp_v1_0.fields.udp_sequenced_message_index = ProtoField.new("Udp Sequenced Message Index", "txse.txseequities.framing.udp.v1.0.udpsequencedmessageindex", ftypes.UINT16)
 
--- Txse TxseEquities Framing Udp 1.0 Expert Info
-txse_txseequities_framing_udp_v1_0.experts = {}
-txse_txseequities_framing_udp_v1_0.experts.undecoded = ProtoExpert.new("txse.txseequities.framing.udp.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-txse_txseequities_framing_udp_v1_0.experts.trailing_bytes = ProtoExpert.new("txse.txseequities.framing.udp.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_txse_txseequities_framing_udp_v1_0.experts = { txse_txseequities_framing_udp_v1_0.experts.undecoded, txse_txseequities_framing_udp_v1_0.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_txse_txseequities_framing_udp_v1_0.experts.undecoded = ProtoExpert.new("omi.txse.txseequities.framing.udp.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_framing_udp_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.txse.txseequities.framing.udp.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -329,9 +330,9 @@ txse_txseequities_framing_udp_v1_0.udp_sequenced_message.dissect = function(buff
     parent = parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.udp_sequenced_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_framing_udp_v1_0.udp_sequenced_message.fields, bounded, offset, packet, parent, size_of_udp_sequenced_message, udp_sequenced_message_index)
     if not decoded then
-      undecoded(failure, parent, txse_txseequities_framing_udp_v1_0.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
+      undecoded(failure, parent, omi_txse_txseequities_framing_udp_v1_0.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(txse_txseequities_framing_udp_v1_0.experts.trailing_bytes, "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
+      parent:add_tvb_expert_info(omi_txse_txseequities_framing_udp_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
     end
     parent:set_len(size_of_udp_sequenced_message)
     local display = txse_txseequities_framing_udp_v1_0.udp_sequenced_message.display(buffer, packet, parent)
@@ -342,9 +343,9 @@ txse_txseequities_framing_udp_v1_0.udp_sequenced_message.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(txse_txseequities_framing_udp_v1_0.udp_sequenced_message.fields, bounded, offset, packet, parent, size_of_udp_sequenced_message, udp_sequenced_message_index)
     if not decoded then
-      undecoded(failure, parent, txse_txseequities_framing_udp_v1_0.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
+      undecoded(failure, parent, omi_txse_txseequities_framing_udp_v1_0.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(txse_txseequities_framing_udp_v1_0.experts.trailing_bytes, "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
+      parent:add_tvb_expert_info(omi_txse_txseequities_framing_udp_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
     end
 
     return index

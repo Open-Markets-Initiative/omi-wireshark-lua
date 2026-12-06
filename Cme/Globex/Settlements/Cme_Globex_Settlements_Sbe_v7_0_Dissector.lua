@@ -103,12 +103,13 @@ omi_cme_globex_settlements_sbe_v7_0.fields.incremental_refresh_high_low_group_in
 omi_cme_globex_settlements_sbe_v7_0.fields.incremental_refresh_settle_group_index = ProtoField.new("Incremental Refresh Settle Group Index", "cme.globex.settlements.sbe.v7.0.incrementalrefreshsettlegroupindex", ftypes.UINT16)
 omi_cme_globex_settlements_sbe_v7_0.fields.incremental_refresh_voi_group_index = ProtoField.new("Incremental Refresh Voi Group Index", "cme.globex.settlements.sbe.v7.0.incrementalrefreshvoigroupindex", ftypes.UINT16)
 
--- Cme Globex Settlements Sbe 7.0 Expert Info
-cme_globex_settlements_sbe_v7_0.experts = {}
-cme_globex_settlements_sbe_v7_0.experts.undecoded = ProtoExpert.new("cme.globex.settlements.sbe.v7.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cme_globex_settlements_sbe_v7_0.experts.trailing_bytes = ProtoExpert.new("cme.globex.settlements.sbe.v7.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-cme_globex_settlements_sbe_v7_0.experts.message_size_too_small = ProtoExpert.new("cme.globex.settlements.sbe.v7.0.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cme_globex_settlements_sbe_v7_0.experts = { cme_globex_settlements_sbe_v7_0.experts.undecoded, cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, cme_globex_settlements_sbe_v7_0.experts.message_size_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cme_globex_settlements_sbe_v7_0.experts.undecoded = ProtoExpert.new("omi.cme.globex.settlements.sbe.v7.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_settlements_sbe_v7_0.experts.trailing_bytes = ProtoExpert.new("omi.cme.globex.settlements.sbe.v7.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cme_globex_settlements_sbe_v7_0.experts.message_size_too_small = ProtoExpert.new("omi.cme.globex.settlements.sbe.v7.0.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cme Globex Settlements Sbe 7.0 Formatting
@@ -2843,9 +2844,9 @@ cme_globex_settlements_sbe_v7_0.tcp_frame.dissect = function(buffer, offset, pac
     parent = parent:add(omi_cme_globex_settlements_sbe_v7_0.fields.tcp_frame, buffer(offset, 0))
     local decoded, failure = pcall(cme_globex_settlements_sbe_v7_0.tcp_frame.fields, bounded, offset, packet, parent, size_of_tcp_frame)
     if not decoded then
-      undecoded(failure, parent, cme_globex_settlements_sbe_v7_0.experts.undecoded, "Tcp Frame does not decode within its "..size_of_tcp_frame.." bytes")
+      undecoded(failure, parent, omi_cme_globex_settlements_sbe_v7_0.experts.undecoded, "Tcp Frame does not decode within its "..size_of_tcp_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, "Tcp Frame reads "..(failure - offset).." of its "..size_of_tcp_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Frame reads "..(failure - offset).." of its "..size_of_tcp_frame.." bytes")
     end
     parent:set_len(size_of_tcp_frame)
     local display = cme_globex_settlements_sbe_v7_0.tcp_frame.display(buffer, packet, parent)
@@ -2856,9 +2857,9 @@ cme_globex_settlements_sbe_v7_0.tcp_frame.dissect = function(buffer, offset, pac
     -- Skip element, add fields directly
     local decoded, failure = pcall(cme_globex_settlements_sbe_v7_0.tcp_frame.fields, bounded, offset, packet, parent, size_of_tcp_frame)
     if not decoded then
-      undecoded(failure, parent, cme_globex_settlements_sbe_v7_0.experts.undecoded, "Tcp Frame does not decode within its "..size_of_tcp_frame.." bytes")
+      undecoded(failure, parent, omi_cme_globex_settlements_sbe_v7_0.experts.undecoded, "Tcp Frame does not decode within its "..size_of_tcp_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, "Tcp Frame reads "..(failure - offset).." of its "..size_of_tcp_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Frame reads "..(failure - offset).." of its "..size_of_tcp_frame.." bytes")
     end
 
     return index
@@ -2909,7 +2910,7 @@ cme_globex_settlements_sbe_v7_0.tcp_packet.dissect = function(buffer, packet, pa
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_tcp_frame < 24 then
-      parent:add_proto_expert_info(cme_globex_settlements_sbe_v7_0.experts.message_size_too_small, "Tcp Frame of "..size_of_tcp_frame.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_cme_globex_settlements_sbe_v7_0.experts.message_size_too_small, "Tcp Frame of "..size_of_tcp_frame.." bytes ends inside its Message Header")
       return end_of_payload
     end
 
@@ -2966,9 +2967,9 @@ cme_globex_settlements_sbe_v7_0.mdp3_message.dissect = function(buffer, offset, 
     parent = parent:add(omi_cme_globex_settlements_sbe_v7_0.fields.mdp3_message, buffer(offset, 0))
     local decoded, failure = pcall(cme_globex_settlements_sbe_v7_0.mdp3_message.fields, bounded, offset, packet, parent, size_of_mdp3_message)
     if not decoded then
-      undecoded(failure, parent, cme_globex_settlements_sbe_v7_0.experts.undecoded, "Mdp3 Message does not decode within its "..size_of_mdp3_message.." bytes")
+      undecoded(failure, parent, omi_cme_globex_settlements_sbe_v7_0.experts.undecoded, "Mdp3 Message does not decode within its "..size_of_mdp3_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, "Mdp3 Message reads "..(failure - offset).." of its "..size_of_mdp3_message.." bytes")
+      parent:add_tvb_expert_info(omi_cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mdp3 Message reads "..(failure - offset).." of its "..size_of_mdp3_message.." bytes")
     end
     parent:set_len(size_of_mdp3_message)
     local display = cme_globex_settlements_sbe_v7_0.mdp3_message.display(buffer, packet, parent)
@@ -2979,9 +2980,9 @@ cme_globex_settlements_sbe_v7_0.mdp3_message.dissect = function(buffer, offset, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(cme_globex_settlements_sbe_v7_0.mdp3_message.fields, bounded, offset, packet, parent, size_of_mdp3_message)
     if not decoded then
-      undecoded(failure, parent, cme_globex_settlements_sbe_v7_0.experts.undecoded, "Mdp3 Message does not decode within its "..size_of_mdp3_message.." bytes")
+      undecoded(failure, parent, omi_cme_globex_settlements_sbe_v7_0.experts.undecoded, "Mdp3 Message does not decode within its "..size_of_mdp3_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, "Mdp3 Message reads "..(failure - offset).." of its "..size_of_mdp3_message.." bytes")
+      parent:add_tvb_expert_info(omi_cme_globex_settlements_sbe_v7_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mdp3 Message reads "..(failure - offset).." of its "..size_of_mdp3_message.." bytes")
     end
 
     return index
@@ -3058,7 +3059,7 @@ cme_globex_settlements_sbe_v7_0.udp_packet.dissect = function(buffer, packet, pa
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(cme_globex_settlements_sbe_v7_0.experts.undecoded, "Message Size runs past the end of the payload")
+      parent:add_proto_expert_info(omi_cme_globex_settlements_sbe_v7_0.experts.undecoded, "Message Size runs past the end of the payload")
       break
     end
 
@@ -3067,7 +3068,7 @@ cme_globex_settlements_sbe_v7_0.udp_packet.dissect = function(buffer, packet, pa
 
     -- Stop where the size cannot hold what it is read from
     if message_size < 10 then
-      parent:add_proto_expert_info(cme_globex_settlements_sbe_v7_0.experts.message_size_too_small, "Mdp3 Message of "..message_size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_cme_globex_settlements_sbe_v7_0.experts.message_size_too_small, "Mdp3 Message of "..message_size.." bytes ends inside its Message Header")
       break
     end
 

@@ -143,11 +143,6 @@ omi_memx_memxequities_memo_sbe_v1_2.fields.stream_rejected_message = ProtoField.
 omi_memx_memxequities_memo_sbe_v1_2.fields.stream_request_message = ProtoField.new("Stream Request Message", "memx.memxequities.memo.sbe.v1.2.streamrequestmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp Stream Request message")
 omi_memx_memxequities_memo_sbe_v1_2.fields.unsequenced_message = ProtoField.new("Unsequenced Message", "memx.memxequities.memo.sbe.v1.2.unsequencedmessage", ftypes.STRING, nil, nil, nil, "Memx Tcp unsequenced message")
 
--- Memx MemxEquities Memo Sbe 1.2 Expert Info
-memx_memxequities_memo_sbe_v1_2.experts = {}
-memx_memxequities_memo_sbe_v1_2.experts.message_length_too_small = ProtoExpert.new("memx.memxequities.memo.sbe.v1.2.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_memx_memxequities_memo_sbe_v1_2.experts = { memx_memxequities_memo_sbe_v1_2.experts.message_length_too_small }
-
 -----------------------------------------------------------------------
 -- Memx MemxEquities Memo Sbe 1.2 Formatting
 -----------------------------------------------------------------------
@@ -5475,11 +5470,6 @@ function omi_memx_memxequities_memo_sbe_v1_2.dissector(buffer, packet, parent)
       end
 
       local size = buffer(index + 1, 2):uint() + 3
-      -- Stop where the size cannot hold what it is read from: no message after it can be found
-      if size < 3 then
-        parent:add_proto_expert_info(memx_memxequities_memo_sbe_v1_2.experts.message_length_too_small, "Client Packet of "..size.." bytes ends inside its Common Header")
-        return length
-      end
 
       -- A message split across segments: ask TCP for exactly the bytes still missing
       if remaining < size then
@@ -5512,11 +5502,6 @@ function omi_memx_memxequities_memo_sbe_v1_2.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 1, 2):uint() + 3
-    -- Stop where the size cannot hold what it is read from: no message after it can be found
-    if size < 3 then
-      parent:add_proto_expert_info(memx_memxequities_memo_sbe_v1_2.experts.message_length_too_small, "Server Packet of "..size.." bytes ends inside its Common Header")
-      return length
-    end
 
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then

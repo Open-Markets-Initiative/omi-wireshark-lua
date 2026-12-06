@@ -71,11 +71,12 @@ omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.tr
 omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.message_index = ProtoField.new("Message Index", "nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1.0.2010.messageindex", ftypes.UINT16)
 omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1.0.2010.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq NsmEquities LastSaleTrfTradesFilterView AsciiItch 1.0.2010 Expert Info
-nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts = {}
-nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1.0.2010.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1.0.2010.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts = { nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.message_after_end_of_session, nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1.0.2010.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.lastsaletrftradesfilterview.asciiitch.v1.0.2010.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities LastSaleTrfTradesFilterView AsciiItch 1.0.2010 Formatting
@@ -409,7 +410,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.corrected_tra
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.corrected_trade_price, range, value, "Corrected Trade Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Corrected Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Corrected Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -448,7 +449,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.corrected_tra
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.corrected_trade_size, range, value, "Corrected Trade Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Corrected Trade Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Corrected Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -880,7 +881,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.original_trad
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.original_trade_price, range, value, "Original Trade Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Original Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Original Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -919,7 +920,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.original_trad
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.original_trade_size, range, value, "Original Trade Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Original Trade Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Original Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1203,7 +1204,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.timestamp.dis
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1270,7 +1271,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.trade_price.d
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.trade_price, range, value, "Trade Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1309,7 +1310,7 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.trade_size.di
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.fields.trade_size, range, value, "Trade Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Trade Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.not_a_number, "Trade Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2039,9 +2040,9 @@ nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.messages.diss
     -- End Of Session: the session ends here, nothing in the packet may follow it
     if message_length == 0 then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_nasdaq_nsmequities_lastsaletrftradesfilterview_asciiitch_v1_0_2010.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

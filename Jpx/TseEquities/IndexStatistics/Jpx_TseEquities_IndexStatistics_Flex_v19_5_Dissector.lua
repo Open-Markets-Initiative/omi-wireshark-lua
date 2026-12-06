@@ -178,10 +178,11 @@ omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_net_change_rat
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_trading_volume_index = ProtoField.new("Top Rank By Trading Volume Index", "jpx.tseequities.indexstatistics.flex.v19.5.toprankbytradingvolumeindex", ftypes.UINT16)
 omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.top_rank_by_turnover_index = ProtoField.new("Top Rank By Turnover Index", "jpx.tseequities.indexstatistics.flex.v19.5.toprankbyturnoverindex", ftypes.UINT16)
 
--- Jpx TseEquities IndexStatistics Flex 19.5 Expert Info
-jpx_tseequities_indexstatistics_flex_v19_5.experts = {}
-jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number = ProtoExpert.new("jpx.tseequities.indexstatistics.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_jpx_tseequities_indexstatistics_flex_v19_5.experts = { jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number = ProtoExpert.new("omi.jpx.tseequities.indexstatistics.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -621,7 +622,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.current_price_value.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.current_price_value, range, value, "Current Price Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Current Price Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Current Price Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -666,7 +667,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison, range, value, "Day On Day Comparison: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Day On Day Comparison is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Day On Day Comparison is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -711,7 +712,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.day_on_day_comparison_rate.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.day_on_day_comparison_rate, range, value, "Day On Day Comparison Rate: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Day On Day Comparison Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Day On Day Comparison Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -756,7 +757,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.direct_yield_average_value.dissect = 
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.direct_yield_average_value, range, value, "Direct Yield Average Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Direct Yield Average Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Direct Yield Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -801,7 +802,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.divergence_average_value.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.divergence_average_value, range, value, "Divergence Average Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Divergence Average Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Divergence Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -1173,7 +1174,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.index_value.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.index_value, range, value, "Index Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Index Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Index Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1435,7 +1436,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.message_length.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.message_length, range, value, "Message Length: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1504,7 +1505,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.multicast_group_number.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Multicast Group Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Multicast Group Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1548,7 +1549,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change, range, value, "Net Change: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1621,7 +1622,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.net_change_rate.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.net_change_rate, range, value, "Net Change Rate: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Net Change Rate is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Net Change Rate is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -1864,7 +1865,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.parity_average_value.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.parity_average_value, range, value, "Parity Average Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Parity Average Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Parity Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1955,7 +1956,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.ratio.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.ratio, range, value, "Ratio: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Ratio is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2223,7 +2224,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.sequence_number.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2336,7 +2337,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_average_value.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_average_value, range, value, "Simple Average Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Average Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -2381,7 +2382,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_stock_price_average_value.diss
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_stock_price_average_value, range, value, "Simple Stock Price Average Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Stock Price Average Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Stock Price Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -2426,7 +2427,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.simple_yield_value.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.simple_yield_value, range, value, "Simple Yield Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Yield Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Simple Yield Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -2960,7 +2961,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.total_market_value_amount.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.total_market_value_amount, range, value, "Total Market Value Amount: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Total Market Value Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Total Market Value Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -3150,7 +3151,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.vwap_by_market_value.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.vwap_by_market_value, range, value, "Vwap By Market Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Vwap By Market Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Vwap By Market Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -3195,7 +3196,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_stock_price_average_value.di
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_stock_price_average_value, range, value, "Weighted Stock Price Average Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Weighted Stock Price Average Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Weighted Stock Price Average Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -3240,7 +3241,7 @@ jpx_tseequities_indexstatistics_flex_v19_5.weighted_yield_value.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_indexstatistics_flex_v19_5.fields.weighted_yield_value, range, value, "Weighted Yield Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Weighted Yield Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_indexstatistics_flex_v19_5.experts.not_a_number, "Weighted Yield Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100

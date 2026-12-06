@@ -87,10 +87,11 @@ omi_athex_athexsecurities_relaxed_ids_v5_2.fields.packet = ProtoField.new("Packe
 omi_athex_athexsecurities_relaxed_ids_v5_2.fields.apa_post_trade_message = ProtoField.new("Apa Post Trade Message", "athex.athexsecurities.relaxed.ids.v5.2.apaposttrademessage", ftypes.STRING, nil, nil, nil, "Transmitted whenever a trade is reported to the Ids subsystem, for the Athex Apa post trade transparency service required by Mifid II")
 omi_athex_athexsecurities_relaxed_ids_v5_2.fields.apa_pre_trade_message = ProtoField.new("Apa Pre Trade Message", "athex.athexsecurities.relaxed.ids.v5.2.apapretrademessage", ftypes.STRING, nil, nil, nil, "Transmitted whenever a quote is reported to the Ids subsystem by the Athex Apa service, for the Athex Apa pre trade transparency service")
 
--- Athex AthexSecurities Relaxed Ids 5.2 Expert Info
-athex_athexsecurities_relaxed_ids_v5_2.experts = {}
-athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number = ProtoExpert.new("athex.athexsecurities.relaxed.ids.v5.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_athex_athexsecurities_relaxed_ids_v5_2.experts = { athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number = ProtoExpert.new("omi.athex.athexsecurities.relaxed.ids.v5.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Athex AthexSecurities Relaxed Ids 5.2 Formatting
@@ -824,7 +825,7 @@ athex_athexsecurities_relaxed_ids_v5_2.message_sequence_number.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -942,7 +943,7 @@ athex_athexsecurities_relaxed_ids_v5_2.notional_amount.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.notional_amount, range, value, "Notional Amount: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Notional Amount is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1063,7 +1064,7 @@ athex_athexsecurities_relaxed_ids_v5_2.otc_post_trade_indicator.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.otc_post_trade_indicator, range, value, "Otc Post Trade Indicator: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Otc Post Trade Indicator is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Otc Post Trade Indicator is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1101,7 +1102,7 @@ athex_athexsecurities_relaxed_ids_v5_2.price.dissect = function(buffer, offset, 
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1162,7 +1163,7 @@ athex_athexsecurities_relaxed_ids_v5_2.price_multiplier.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.price_multiplier, range, value, "Price Multiplier: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Price Multiplier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Price Multiplier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1281,7 +1282,7 @@ athex_athexsecurities_relaxed_ids_v5_2.quantity.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity, range, value, "Quantity: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1342,7 +1343,7 @@ athex_athexsecurities_relaxed_ids_v5_2.quantity_in_measurement_unit.dissect = fu
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quantity_in_measurement_unit, range, value, "Quantity In Measurement Unit: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Quantity In Measurement Unit is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Quantity In Measurement Unit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1515,7 +1516,7 @@ athex_athexsecurities_relaxed_ids_v5_2.strike_price.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.strike_price, range, value, "Strike Price: Not Applicable")
-    item:add_proto_expert_info(athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

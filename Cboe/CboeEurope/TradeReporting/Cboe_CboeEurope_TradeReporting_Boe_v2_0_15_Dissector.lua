@@ -964,10 +964,11 @@ omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_ack_side_grp_index
 omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.trd_cap_rpt_side_grp_index = ProtoField.new("Trd Cap Rpt Side Grp Index", "cboe.cboeeurope.tradereporting.boe.v2.0.15.trdcaprptsidegrpindex", ftypes.UINT16)
 omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.fields.units_index = ProtoField.new("Units Index", "cboe.cboeeurope.tradereporting.boe.v2.0.15.unitsindex", ftypes.UINT16)
 
--- Cboe CboeEurope TradeReporting Boe 2.0.15 Expert Info
-cboe_cboeeurope_tradereporting_boe_v2_0_15.experts = {}
-cboe_cboeeurope_tradereporting_boe_v2_0_15.experts.message_length_too_small = ProtoExpert.new("cboe.cboeeurope.tradereporting.boe.v2.0.15.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.experts = { cboe_cboeeurope_tradereporting_boe_v2_0_15.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.experts.message_length_too_small = ProtoExpert.new("omi.cboe.cboeeurope.tradereporting.boe.v2.0.15.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe CboeEurope TradeReporting Boe 2.0.15 Formatting
@@ -16082,7 +16083,7 @@ function omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.dissector(buffer, packet
     local size = buffer(index + 2, 2):le_uint() + 2
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 10 then
-      parent:add_proto_expert_info(cboe_cboeeurope_tradereporting_boe_v2_0_15.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_cboe_cboeeurope_tradereporting_boe_v2_0_15.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
       return length
     end
 

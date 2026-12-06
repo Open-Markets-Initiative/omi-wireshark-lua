@@ -231,12 +231,13 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_ack_message_custom_gr
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.purge_request_message_custom_group_ids_group_index = ProtoField.new("Purge Request Message Custom Group Ids Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.purgerequestmessagecustomgroupidsgroupindex", ftypes.UINT16)
 omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.sub_sessions_group_index = ProtoField.new("Sub Sessions Group Index", "iex.iexoptions.binaryorderentry.sbe.v1.02.subsessionsgroupindex", ftypes.UINT16)
 
--- Iex IexOptions BinaryOrderEntry Sbe 1.02 Expert Info
-iex_iexoptions_binaryorderentry_sbe_v1_02.experts = {}
-iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded = ProtoExpert.new("iex.iexoptions.binaryorderentry.sbe.v1.02.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes = ProtoExpert.new("iex.iexoptions.binaryorderentry.sbe.v1.02.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small = ProtoExpert.new("iex.iexoptions.binaryorderentry.sbe.v1.02.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts = { iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded = ProtoExpert.new("omi.iex.iexoptions.binaryorderentry.sbe.v1.02.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes = ProtoExpert.new("omi.iex.iexoptions.binaryorderentry.sbe.v1.02.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small = ProtoExpert.new("omi.iex.iexoptions.binaryorderentry.sbe.v1.02.packetlengthtoosmall", "Packet Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Iex IexOptions BinaryOrderEntry Sbe 1.02 Formatting
@@ -7315,9 +7316,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.server_sbe_message.dissect = function(
     parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.server_sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(iex_iexoptions_binaryorderentry_sbe_v1_02.server_sbe_message.fields, bounded, offset, packet, parent, size_of_server_sbe_message)
     if not decoded then
-      undecoded(failure, parent, iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, "Server Sbe Message does not decode within its "..size_of_server_sbe_message.." bytes")
+      undecoded(failure, parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, "Server Sbe Message does not decode within its "..size_of_server_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, "Server Sbe Message reads "..(failure - offset).." of its "..size_of_server_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Sbe Message reads "..(failure - offset).." of its "..size_of_server_sbe_message.." bytes")
     end
     parent:set_len(size_of_server_sbe_message)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_02.server_sbe_message.display(buffer, packet, parent)
@@ -7328,9 +7329,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.server_sbe_message.dissect = function(
     -- Skip element, add fields directly
     local decoded, failure = pcall(iex_iexoptions_binaryorderentry_sbe_v1_02.server_sbe_message.fields, bounded, offset, packet, parent, size_of_server_sbe_message)
     if not decoded then
-      undecoded(failure, parent, iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, "Server Sbe Message does not decode within its "..size_of_server_sbe_message.." bytes")
+      undecoded(failure, parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, "Server Sbe Message does not decode within its "..size_of_server_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, "Server Sbe Message reads "..(failure - offset).." of its "..size_of_server_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Sbe Message reads "..(failure - offset).." of its "..size_of_server_sbe_message.." bytes")
     end
 
     return index
@@ -7381,7 +7382,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.server_packet.dissect = function(buffe
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_sbe_message < 2 then
-      parent:add_proto_expert_info(iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small, "Server Sbe Message of "..size_of_server_sbe_message.." bytes ends inside its Packet Length")
+      parent:add_proto_expert_info(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small, "Server Sbe Message of "..size_of_server_sbe_message.." bytes ends inside its Packet Length")
       return end_of_payload
     end
 
@@ -8716,9 +8717,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.client_sbe_message.dissect = function(
     parent = parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.client_sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(iex_iexoptions_binaryorderentry_sbe_v1_02.client_sbe_message.fields, bounded, offset, packet, parent, size_of_client_sbe_message)
     if not decoded then
-      undecoded(failure, parent, iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, "Client Sbe Message does not decode within its "..size_of_client_sbe_message.." bytes")
+      undecoded(failure, parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, "Client Sbe Message does not decode within its "..size_of_client_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, "Client Sbe Message reads "..(failure - offset).." of its "..size_of_client_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Sbe Message reads "..(failure - offset).." of its "..size_of_client_sbe_message.." bytes")
     end
     parent:set_len(size_of_client_sbe_message)
     local display = iex_iexoptions_binaryorderentry_sbe_v1_02.client_sbe_message.display(buffer, packet, parent)
@@ -8729,9 +8730,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.client_sbe_message.dissect = function(
     -- Skip element, add fields directly
     local decoded, failure = pcall(iex_iexoptions_binaryorderentry_sbe_v1_02.client_sbe_message.fields, bounded, offset, packet, parent, size_of_client_sbe_message)
     if not decoded then
-      undecoded(failure, parent, iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, "Client Sbe Message does not decode within its "..size_of_client_sbe_message.." bytes")
+      undecoded(failure, parent, omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded, "Client Sbe Message does not decode within its "..size_of_client_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, "Client Sbe Message reads "..(failure - offset).." of its "..size_of_client_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Sbe Message reads "..(failure - offset).." of its "..size_of_client_sbe_message.." bytes")
     end
 
     return index
@@ -8782,7 +8783,7 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.client_packet.dissect = function(buffe
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_sbe_message < 2 then
-      parent:add_proto_expert_info(iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small, "Client Sbe Message of "..size_of_client_sbe_message.." bytes ends inside its Packet Length")
+      parent:add_proto_expert_info(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small, "Client Sbe Message of "..size_of_client_sbe_message.." bytes ends inside its Packet Length")
       return end_of_payload
     end
 

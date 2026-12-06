@@ -155,13 +155,14 @@ omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.message_sequence_number = 
 omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "nasdaq.phlxoptions.depthofmarket.itch.v1.7.sequenceddatapacketsequencenumber", ftypes.UINT64)
 omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.timestamp = ProtoField.new("Timestamp", "nasdaq.phlxoptions.depthofmarket.itch.v1.7.timestamp", ftypes.UINT64)
 
--- Nasdaq PhlxOptions DepthOfMarket Itch 1.7 Expert Info
-nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts = {}
-nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number = ProtoExpert.new("nasdaq.phlxoptions.depthofmarket.itch.v1.7.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded = ProtoExpert.new("nasdaq.phlxoptions.depthofmarket.itch.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes = ProtoExpert.new("nasdaq.phlxoptions.depthofmarket.itch.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.packet_length_too_small = ProtoExpert.new("nasdaq.phlxoptions.depthofmarket.itch.v1.7.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts = { nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number, nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number = ProtoExpert.new("omi.nasdaq.phlxoptions.depthofmarket.itch.v1.7.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded = ProtoExpert.new("omi.nasdaq.phlxoptions.depthofmarket.itch.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.phlxoptions.depthofmarket.itch.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.phlxoptions.depthofmarket.itch.v1.7.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq PhlxOptions DepthOfMarket Itch 1.7 Formatting
@@ -361,7 +362,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.accepted_sequence_number.dissect = fu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1771,7 +1772,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.requested_sequence_number.dissect = f
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4784,9 +4785,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet.dissect = 
     parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -4797,9 +4798,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet.dissect = 
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -4860,7 +4861,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.server_packet.dissect = function(buff
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
+      parent:add_proto_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
       return end_of_payload
     end
 
@@ -5128,9 +5129,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet.dissect = 
     parent = parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -5141,9 +5142,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet.dissect = 
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -5194,7 +5195,7 @@ nasdaq_phlxoptions_depthofmarket_itch_v1_7.client_packet.dissect = function(buff
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
+      parent:add_proto_expert_info(omi_nasdaq_phlxoptions_depthofmarket_itch_v1_7.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
       return end_of_payload
     end
 

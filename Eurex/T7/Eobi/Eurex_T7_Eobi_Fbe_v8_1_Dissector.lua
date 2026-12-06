@@ -152,12 +152,13 @@ omi_eurex_t7_eobi_fbe_v8_1.fields.md_instrument_entry_grp_comp_index = ProtoFiel
 omi_eurex_t7_eobi_fbe_v8_1.fields.md_trade_entry_grp_comp_index = ProtoField.new("Md Trade Entry Grp Comp Index", "eurex.t7.eobi.fbe.v8.1.mdtradeentrygrpcompindex", ftypes.UINT16)
 omi_eurex_t7_eobi_fbe_v8_1.fields.sec_mass_stat_grp_comp_index = ProtoField.new("Sec Mass Stat Grp Comp Index", "eurex.t7.eobi.fbe.v8.1.secmassstatgrpcompindex", ftypes.UINT16)
 
--- Eurex T7 Eobi Fbe 8.1 Expert Info
-eurex_t7_eobi_fbe_v8_1.experts = {}
-eurex_t7_eobi_fbe_v8_1.experts.undecoded = ProtoExpert.new("eurex.t7.eobi.fbe.v8.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-eurex_t7_eobi_fbe_v8_1.experts.trailing_bytes = ProtoExpert.new("eurex.t7.eobi.fbe.v8.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-eurex_t7_eobi_fbe_v8_1.experts.body_len_too_small = ProtoExpert.new("eurex.t7.eobi.fbe.v8.1.bodylentoosmall", "Body Len smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_eurex_t7_eobi_fbe_v8_1.experts = { eurex_t7_eobi_fbe_v8_1.experts.undecoded, eurex_t7_eobi_fbe_v8_1.experts.trailing_bytes, eurex_t7_eobi_fbe_v8_1.experts.body_len_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_eurex_t7_eobi_fbe_v8_1.experts.undecoded = ProtoExpert.new("omi.eurex.t7.eobi.fbe.v8.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eurex_t7_eobi_fbe_v8_1.experts.trailing_bytes = ProtoExpert.new("omi.eurex.t7.eobi.fbe.v8.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_eurex_t7_eobi_fbe_v8_1.experts.body_len_too_small = ProtoExpert.new("omi.eurex.t7.eobi.fbe.v8.1.bodylentoosmall", "Body Len too small to reach the end of its Message Header Comp", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Eurex T7 Eobi Fbe 8.1 Formatting
@@ -5358,9 +5359,9 @@ eurex_t7_eobi_fbe_v8_1.message.dissect = function(buffer, offset, packet, parent
     parent = parent:add(omi_eurex_t7_eobi_fbe_v8_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(eurex_t7_eobi_fbe_v8_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, eurex_t7_eobi_fbe_v8_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_eurex_t7_eobi_fbe_v8_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(eurex_t7_eobi_fbe_v8_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_eurex_t7_eobi_fbe_v8_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = eurex_t7_eobi_fbe_v8_1.message.display(buffer, packet, parent)
@@ -5371,9 +5372,9 @@ eurex_t7_eobi_fbe_v8_1.message.dissect = function(buffer, offset, packet, parent
     -- Skip element, add fields directly
     local decoded, failure = pcall(eurex_t7_eobi_fbe_v8_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, eurex_t7_eobi_fbe_v8_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_eurex_t7_eobi_fbe_v8_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(eurex_t7_eobi_fbe_v8_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_eurex_t7_eobi_fbe_v8_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -5526,7 +5527,7 @@ eurex_t7_eobi_fbe_v8_1.packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(eurex_t7_eobi_fbe_v8_1.experts.undecoded, "Body Len runs past the end of the payload")
+      parent:add_proto_expert_info(omi_eurex_t7_eobi_fbe_v8_1.experts.undecoded, "Body Len runs past the end of the payload")
       break
     end
 
@@ -5535,7 +5536,7 @@ eurex_t7_eobi_fbe_v8_1.packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from
     if body_len < 8 then
-      parent:add_proto_expert_info(eurex_t7_eobi_fbe_v8_1.experts.body_len_too_small, "Message of "..body_len.." bytes ends inside its Message Header Comp")
+      parent:add_proto_expert_info(omi_eurex_t7_eobi_fbe_v8_1.experts.body_len_too_small, "Message of "..body_len.." bytes ends inside its Message Header Comp")
       break
     end
 

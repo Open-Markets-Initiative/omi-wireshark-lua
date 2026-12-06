@@ -126,12 +126,13 @@ omi_bse_bseindia_eobi_fbe_v1_4.fields.instrmt_leg_grp_index = ProtoField.new("In
 omi_bse_bseindia_eobi_fbe_v1_4.fields.md_instrument_entry_grp_index = ProtoField.new("Md Instrument Entry Grp Index", "bse.bseindia.eobi.fbe.v1.4.mdinstrumententrygrpindex", ftypes.UINT16)
 omi_bse_bseindia_eobi_fbe_v1_4.fields.md_trade_entry_grp_index = ProtoField.new("Md Trade Entry Grp Index", "bse.bseindia.eobi.fbe.v1.4.mdtradeentrygrpindex", ftypes.UINT16)
 
--- Bse BseIndia Eobi Fbe 1.4 Expert Info
-bse_bseindia_eobi_fbe_v1_4.experts = {}
-bse_bseindia_eobi_fbe_v1_4.experts.undecoded = ProtoExpert.new("bse.bseindia.eobi.fbe.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes = ProtoExpert.new("bse.bseindia.eobi.fbe.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-bse_bseindia_eobi_fbe_v1_4.experts.body_len_too_small = ProtoExpert.new("bse.bseindia.eobi.fbe.v1.4.bodylentoosmall", "Body Len smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bse_bseindia_eobi_fbe_v1_4.experts = { bse_bseindia_eobi_fbe_v1_4.experts.undecoded, bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes, bse_bseindia_eobi_fbe_v1_4.experts.body_len_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_bse_bseindia_eobi_fbe_v1_4.experts.undecoded = ProtoExpert.new("omi.bse.bseindia.eobi.fbe.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.bse.bseindia.eobi.fbe.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bse_bseindia_eobi_fbe_v1_4.experts.body_len_too_small = ProtoExpert.new("omi.bse.bseindia.eobi.fbe.v1.4.bodylentoosmall", "Body Len too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bse BseIndia Eobi Fbe 1.4 Formatting
@@ -3640,9 +3641,9 @@ bse_bseindia_eobi_fbe_v1_4.message.dissect = function(buffer, offset, packet, pa
     parent = parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(bse_bseindia_eobi_fbe_v1_4.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, bse_bseindia_eobi_fbe_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_bse_bseindia_eobi_fbe_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = bse_bseindia_eobi_fbe_v1_4.message.display(buffer, packet, parent)
@@ -3653,9 +3654,9 @@ bse_bseindia_eobi_fbe_v1_4.message.dissect = function(buffer, offset, packet, pa
     -- Skip element, add fields directly
     local decoded, failure = pcall(bse_bseindia_eobi_fbe_v1_4.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, bse_bseindia_eobi_fbe_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_bse_bseindia_eobi_fbe_v1_4.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3808,7 +3809,7 @@ bse_bseindia_eobi_fbe_v1_4.packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(bse_bseindia_eobi_fbe_v1_4.experts.undecoded, "Body Len runs past the end of the payload")
+      parent:add_proto_expert_info(omi_bse_bseindia_eobi_fbe_v1_4.experts.undecoded, "Body Len runs past the end of the payload")
       break
     end
 
@@ -3817,7 +3818,7 @@ bse_bseindia_eobi_fbe_v1_4.packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from
     if body_len < 8 then
-      parent:add_proto_expert_info(bse_bseindia_eobi_fbe_v1_4.experts.body_len_too_small, "Message of "..body_len.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_bse_bseindia_eobi_fbe_v1_4.experts.body_len_too_small, "Message of "..body_len.." bytes ends inside its Message Header")
       break
     end
 

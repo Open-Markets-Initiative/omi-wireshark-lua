@@ -146,11 +146,6 @@ omi_ltse_ltseequities_memo_sbe_v1_12.fields.order_cancel_replace_request_message
 omi_ltse_ltseequities_memo_sbe_v1_12.fields.order_cancel_request_message = ProtoField.new("Order Cancel Request Message", "ltse.ltseequities.memo.sbe.v1.12.ordercancelrequestmessage", ftypes.STRING, nil, nil, nil, "OrderCancelRequestMessage")
 omi_ltse_ltseequities_memo_sbe_v1_12.fields.pending_mass_cancel_message = ProtoField.new("Pending Mass Cancel Message", "ltse.ltseequities.memo.sbe.v1.12.pendingmasscancelmessage", ftypes.STRING, nil, nil, nil, "PendingMassCancelMessage")
 
--- Ltse LtseEquities Memo Sbe 1.12 Expert Info
-ltse_ltseequities_memo_sbe_v1_12.experts = {}
-ltse_ltseequities_memo_sbe_v1_12.experts.message_length_too_small = ProtoExpert.new("ltse.ltseequities.memo.sbe.v1.12.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ltse_ltseequities_memo_sbe_v1_12.experts = { ltse_ltseequities_memo_sbe_v1_12.experts.message_length_too_small }
-
 -----------------------------------------------------------------------
 -- Ltse LtseEquities Memo Sbe 1.12 Formatting
 -----------------------------------------------------------------------
@@ -5994,11 +5989,6 @@ function omi_ltse_ltseequities_memo_sbe_v1_12.dissector(buffer, packet, parent)
       end
 
       local size = buffer(index + 1, 2):uint() + 3
-      -- Stop where the size cannot hold what it is read from: no message after it can be found
-      if size < 3 then
-        parent:add_proto_expert_info(ltse_ltseequities_memo_sbe_v1_12.experts.message_length_too_small, "Client Packet of "..size.." bytes ends inside its Common Header")
-        return length
-      end
 
       -- A message split across segments: ask TCP for exactly the bytes still missing
       if remaining < size then
@@ -6031,11 +6021,6 @@ function omi_ltse_ltseequities_memo_sbe_v1_12.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 1, 2):uint() + 3
-    -- Stop where the size cannot hold what it is read from: no message after it can be found
-    if size < 3 then
-      parent:add_proto_expert_info(ltse_ltseequities_memo_sbe_v1_12.experts.message_length_too_small, "Server Packet of "..size.." bytes ends inside its Common Header")
-      return length
-    end
 
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then

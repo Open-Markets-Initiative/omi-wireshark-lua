@@ -438,12 +438,13 @@ omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.long_order_strategy_fields_g
 omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.trade_bust_notification_short_codes_details_modifiable_group_index = ProtoField.new("Trade Bust Notification Short Codes Details Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.36.tradebustnotificationshortcodesdetailsmodifiablegroupindex", ftypes.UINT16)
 omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.trade_bust_notification_short_codes_details_non_modifiable_group_index = ProtoField.new("Trade Bust Notification Short Codes Details Non Modifiable Group Index", "euronext.optiq.dropcopygateway.sbe.v5.36.tradebustnotificationshortcodesdetailsnonmodifiablegroupindex", ftypes.UINT16)
 
--- Euronext Optiq DropCopyGateway Sbe 5.36 Expert Info
-euronext_optiq_dropcopygateway_sbe_v5_36.experts = {}
-euronext_optiq_dropcopygateway_sbe_v5_36.experts.undecoded = ProtoExpert.new("euronext.optiq.dropcopygateway.sbe.v5.36.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-euronext_optiq_dropcopygateway_sbe_v5_36.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.dropcopygateway.sbe.v5.36.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-euronext_optiq_dropcopygateway_sbe_v5_36.experts.frame_too_small = ProtoExpert.new("euronext.optiq.dropcopygateway.sbe.v5.36.frametoosmall", "Frame smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts = { euronext_optiq_dropcopygateway_sbe_v5_36.experts.undecoded, euronext_optiq_dropcopygateway_sbe_v5_36.experts.trailing_bytes, euronext_optiq_dropcopygateway_sbe_v5_36.experts.frame_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts.undecoded = ProtoExpert.new("omi.euronext.optiq.dropcopygateway.sbe.v5.36.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts.trailing_bytes = ProtoExpert.new("omi.euronext.optiq.dropcopygateway.sbe.v5.36.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts.frame_too_small = ProtoExpert.new("omi.euronext.optiq.dropcopygateway.sbe.v5.36.frametoosmall", "Frame too small to reach the end of its Frame Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Euronext Optiq DropCopyGateway Sbe 5.36 Formatting
@@ -15353,9 +15354,9 @@ euronext_optiq_dropcopygateway_sbe_v5_36.message.dissect = function(buffer, offs
     parent = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v5_36.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(euronext_optiq_dropcopygateway_sbe_v5_36.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, euronext_optiq_dropcopygateway_sbe_v5_36.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(euronext_optiq_dropcopygateway_sbe_v5_36.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = euronext_optiq_dropcopygateway_sbe_v5_36.message.display(buffer, packet, parent)
@@ -15366,9 +15367,9 @@ euronext_optiq_dropcopygateway_sbe_v5_36.message.dissect = function(buffer, offs
     -- Skip element, add fields directly
     local decoded, failure = pcall(euronext_optiq_dropcopygateway_sbe_v5_36.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, euronext_optiq_dropcopygateway_sbe_v5_36.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(euronext_optiq_dropcopygateway_sbe_v5_36.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -15419,7 +15420,7 @@ euronext_optiq_dropcopygateway_sbe_v5_36.packet.dissect = function(buffer, packe
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 2 then
-      parent:add_proto_expert_info(euronext_optiq_dropcopygateway_sbe_v5_36.experts.frame_too_small, "Message of "..size_of_message.." bytes ends inside its Frame Header")
+      parent:add_proto_expert_info(omi_euronext_optiq_dropcopygateway_sbe_v5_36.experts.frame_too_small, "Message of "..size_of_message.." bytes ends inside its Frame Header")
       return end_of_payload
     end
 

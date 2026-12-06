@@ -104,12 +104,13 @@ omi_miax_miaxoptions_topofmarket_mach_v2_2.fields.underlying_trading_status_noti
 -- Miax MiaxOptions TopOfMarket Mach 2.2 Generated Fields
 omi_miax_miaxoptions_topofmarket_mach_v2_2.fields.timestamp = ProtoField.new("Timestamp", "miax.miaxoptions.topofmarket.mach.v2.2.timestamp", ftypes.UINT64)
 
--- Miax MiaxOptions TopOfMarket Mach 2.2 Expert Info
-miax_miaxoptions_topofmarket_mach_v2_2.experts = {}
-miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded = ProtoExpert.new("miax.miaxoptions.topofmarket.mach.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-miax_miaxoptions_topofmarket_mach_v2_2.experts.trailing_bytes = ProtoExpert.new("miax.miaxoptions.topofmarket.mach.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-miax_miaxoptions_topofmarket_mach_v2_2.experts.packet_length_too_small = ProtoExpert.new("miax.miaxoptions.topofmarket.mach.v2.2.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_miaxoptions_topofmarket_mach_v2_2.experts = { miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded, miax_miaxoptions_topofmarket_mach_v2_2.experts.trailing_bytes, miax_miaxoptions_topofmarket_mach_v2_2.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded = ProtoExpert.new("omi.miax.miaxoptions.topofmarket.mach.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.trailing_bytes = ProtoExpert.new("omi.miax.miaxoptions.topofmarket.mach.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.packet_length_too_small = ProtoExpert.new("omi.miax.miaxoptions.topofmarket.mach.v2.2.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax MiaxOptions TopOfMarket Mach 2.2 Formatting
@@ -2910,9 +2911,9 @@ miax_miaxoptions_topofmarket_mach_v2_2.mach_message.dissect = function(buffer, o
     parent = parent:add(omi_miax_miaxoptions_topofmarket_mach_v2_2.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_miaxoptions_topofmarket_mach_v2_2.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
-      undecoded(failure, parent, miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+      undecoded(failure, parent, omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_miaxoptions_topofmarket_mach_v2_2.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
+      parent:add_tvb_expert_info(omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
     parent:set_len(size_of_mach_message)
     local display = miax_miaxoptions_topofmarket_mach_v2_2.mach_message.display(buffer, packet, parent)
@@ -2923,9 +2924,9 @@ miax_miaxoptions_topofmarket_mach_v2_2.mach_message.dissect = function(buffer, o
     -- Skip element, add fields directly
     local decoded, failure = pcall(miax_miaxoptions_topofmarket_mach_v2_2.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
-      undecoded(failure, parent, miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+      undecoded(failure, parent, omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_miaxoptions_topofmarket_mach_v2_2.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
+      parent:add_tvb_expert_info(omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
 
     return index
@@ -2963,7 +2964,7 @@ miax_miaxoptions_topofmarket_mach_v2_2.packet.dissect = function(buffer, packet,
 
     -- Stop where the payload ends inside the next size
     if index + 8 + 2 > end_of_payload then
-      parent:add_proto_expert_info(miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded, "Packet Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.undecoded, "Packet Length runs past the end of the payload")
       break
     end
 
@@ -2972,7 +2973,7 @@ miax_miaxoptions_topofmarket_mach_v2_2.packet.dissect = function(buffer, packet,
 
     -- Stop where the size cannot hold what it is read from
     if packet_length < 12 then
-      parent:add_proto_expert_info(miax_miaxoptions_topofmarket_mach_v2_2.experts.packet_length_too_small, "Mach Message of "..packet_length.." bytes ends inside its Mach Packet Header")
+      parent:add_proto_expert_info(omi_miax_miaxoptions_topofmarket_mach_v2_2.experts.packet_length_too_small, "Mach Message of "..packet_length.." bytes ends inside its Mach Packet Header")
       break
     end
 

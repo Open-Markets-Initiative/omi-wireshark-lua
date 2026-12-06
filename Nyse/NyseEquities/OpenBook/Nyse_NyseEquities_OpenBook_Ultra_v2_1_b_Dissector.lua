@@ -88,11 +88,12 @@ omi_nyse_nyseequities_openbook_ultra_v2_1_b.fields.delta_update_message_index = 
 omi_nyse_nyseequities_openbook_ultra_v2_1_b.fields.full_update_message_index = ProtoField.new("Full Update Message Index", "nyse.nyseequities.openbook.ultra.v2.1.b.fullupdatemessageindex", ftypes.UINT16)
 omi_nyse_nyseequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_response_message_index = ProtoField.new("Symbol Index Mapping Response Message Index", "nyse.nyseequities.openbook.ultra.v2.1.b.symbolindexmappingresponsemessageindex", ftypes.UINT16)
 
--- Nyse NyseEquities OpenBook Ultra 2.1.b Expert Info
-nyse_nyseequities_openbook_ultra_v2_1_b.experts = {}
-nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded = ProtoExpert.new("nyse.nyseequities.openbook.ultra.v2.1.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes = ProtoExpert.new("nyse.nyseequities.openbook.ultra.v2.1.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts = { nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded = ProtoExpert.new("omi.nyse.nyseequities.openbook.ultra.v2.1.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes = ProtoExpert.new("omi.nyse.nyseequities.openbook.ultra.v2.1.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse NyseEquities OpenBook Ultra 2.1.b Formatting
@@ -1505,9 +1506,9 @@ nyse_nyseequities_openbook_ultra_v2_1_b.delta_update_message_body.dissect = func
     parent = parent:add(omi_nyse_nyseequities_openbook_ultra_v2_1_b.fields.delta_update_message_body, buffer(offset, 0))
     local decoded, failure = pcall(nyse_nyseequities_openbook_ultra_v2_1_b.delta_update_message_body.fields, bounded, offset, packet, parent, size_of_delta_update_message_body)
     if not decoded then
-      undecoded(failure, parent, nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, "Delta Update Message Body does not decode within its "..size_of_delta_update_message_body.." bytes")
+      undecoded(failure, parent, omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, "Delta Update Message Body does not decode within its "..size_of_delta_update_message_body.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes, "Delta Update Message Body reads "..(failure - offset).." of its "..size_of_delta_update_message_body.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Delta Update Message Body reads "..(failure - offset).." of its "..size_of_delta_update_message_body.." bytes")
     end
     parent:set_len(size_of_delta_update_message_body)
     local display = nyse_nyseequities_openbook_ultra_v2_1_b.delta_update_message_body.display(buffer, packet, parent)
@@ -1518,9 +1519,9 @@ nyse_nyseequities_openbook_ultra_v2_1_b.delta_update_message_body.dissect = func
     -- Skip element, add fields directly
     local decoded, failure = pcall(nyse_nyseequities_openbook_ultra_v2_1_b.delta_update_message_body.fields, bounded, offset, packet, parent, size_of_delta_update_message_body)
     if not decoded then
-      undecoded(failure, parent, nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, "Delta Update Message Body does not decode within its "..size_of_delta_update_message_body.." bytes")
+      undecoded(failure, parent, omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, "Delta Update Message Body does not decode within its "..size_of_delta_update_message_body.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes, "Delta Update Message Body reads "..(failure - offset).." of its "..size_of_delta_update_message_body.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Delta Update Message Body reads "..(failure - offset).." of its "..size_of_delta_update_message_body.." bytes")
     end
 
     return index
@@ -1781,9 +1782,9 @@ nyse_nyseequities_openbook_ultra_v2_1_b.full_update_message_body.dissect = funct
     parent = parent:add(omi_nyse_nyseequities_openbook_ultra_v2_1_b.fields.full_update_message_body, buffer(offset, 0))
     local decoded, failure = pcall(nyse_nyseequities_openbook_ultra_v2_1_b.full_update_message_body.fields, bounded, offset, packet, parent, size_of_full_update_message_body)
     if not decoded then
-      undecoded(failure, parent, nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, "Full Update Message Body does not decode within its "..size_of_full_update_message_body.." bytes")
+      undecoded(failure, parent, omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, "Full Update Message Body does not decode within its "..size_of_full_update_message_body.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes, "Full Update Message Body reads "..(failure - offset).." of its "..size_of_full_update_message_body.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Full Update Message Body reads "..(failure - offset).." of its "..size_of_full_update_message_body.." bytes")
     end
     parent:set_len(size_of_full_update_message_body)
     local display = nyse_nyseequities_openbook_ultra_v2_1_b.full_update_message_body.display(buffer, packet, parent)
@@ -1794,9 +1795,9 @@ nyse_nyseequities_openbook_ultra_v2_1_b.full_update_message_body.dissect = funct
     -- Skip element, add fields directly
     local decoded, failure = pcall(nyse_nyseequities_openbook_ultra_v2_1_b.full_update_message_body.fields, bounded, offset, packet, parent, size_of_full_update_message_body)
     if not decoded then
-      undecoded(failure, parent, nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, "Full Update Message Body does not decode within its "..size_of_full_update_message_body.." bytes")
+      undecoded(failure, parent, omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.undecoded, "Full Update Message Body does not decode within its "..size_of_full_update_message_body.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes, "Full Update Message Body reads "..(failure - offset).." of its "..size_of_full_update_message_body.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_nyseequities_openbook_ultra_v2_1_b.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Full Update Message Body reads "..(failure - offset).." of its "..size_of_full_update_message_body.." bytes")
     end
 
     return index

@@ -54,11 +54,12 @@ omi_a2x_a2xequities_snapshot_amd_v1_3_2.fields.snapshot_start_message = ProtoFie
 -- A2X A2XEquities Snapshot Amd 1.3.2 Generated Fields
 omi_a2x_a2xequities_snapshot_amd_v1_3_2.fields.message_index = ProtoField.new("Message Index", "a2x.a2xequities.snapshot.amd.v1.3.2.messageindex", ftypes.UINT16)
 
--- A2X A2XEquities Snapshot Amd 1.3.2 Expert Info
-a2x_a2xequities_snapshot_amd_v1_3_2.experts = {}
-a2x_a2xequities_snapshot_amd_v1_3_2.experts.undecoded = ProtoExpert.new("a2x.a2xequities.snapshot.amd.v1.3.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-a2x_a2xequities_snapshot_amd_v1_3_2.experts.trailing_bytes = ProtoExpert.new("a2x.a2xequities.snapshot.amd.v1.3.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_a2x_a2xequities_snapshot_amd_v1_3_2.experts = { a2x_a2xequities_snapshot_amd_v1_3_2.experts.undecoded, a2x_a2xequities_snapshot_amd_v1_3_2.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_a2x_a2xequities_snapshot_amd_v1_3_2.experts.undecoded = ProtoExpert.new("omi.a2x.a2xequities.snapshot.amd.v1.3.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_snapshot_amd_v1_3_2.experts.trailing_bytes = ProtoExpert.new("omi.a2x.a2xequities.snapshot.amd.v1.3.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- A2X A2XEquities Snapshot Amd 1.3.2 Formatting
@@ -982,9 +983,9 @@ a2x_a2xequities_snapshot_amd_v1_3_2.message.dissect = function(buffer, offset, p
     parent = parent:add(omi_a2x_a2xequities_snapshot_amd_v1_3_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(a2x_a2xequities_snapshot_amd_v1_3_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, a2x_a2xequities_snapshot_amd_v1_3_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_a2x_a2xequities_snapshot_amd_v1_3_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(a2x_a2xequities_snapshot_amd_v1_3_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_a2x_a2xequities_snapshot_amd_v1_3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = a2x_a2xequities_snapshot_amd_v1_3_2.message.display(buffer, packet, parent)
@@ -995,9 +996,9 @@ a2x_a2xequities_snapshot_amd_v1_3_2.message.dissect = function(buffer, offset, p
     -- Skip element, add fields directly
     local decoded, failure = pcall(a2x_a2xequities_snapshot_amd_v1_3_2.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, a2x_a2xequities_snapshot_amd_v1_3_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_a2x_a2xequities_snapshot_amd_v1_3_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(a2x_a2xequities_snapshot_amd_v1_3_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_a2x_a2xequities_snapshot_amd_v1_3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

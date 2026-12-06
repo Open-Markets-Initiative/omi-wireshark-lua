@@ -116,10 +116,11 @@ omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.fields.trading_stat
 omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.fields.adap_block_index = ProtoField.new("Adap Block Index", "cboe.titaniumconsolidated.tcponeequities.cboeone.v1.4.13.adapblockindex", ftypes.UINT16)
 omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.fields.message_index = ProtoField.new("Message Index", "cboe.titaniumconsolidated.tcponeequities.cboeone.v1.4.13.messageindex", ftypes.UINT16)
 
--- Cboe TitaniumConsolidated TcpOneEquities CboeOne 1.4.13 Expert Info
-cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.experts = {}
-cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.experts.length_too_small = ProtoExpert.new("cboe.titaniumconsolidated.tcponeequities.cboeone.v1.4.13.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.experts = { cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.experts.length_too_small = ProtoExpert.new("omi.cboe.titaniumconsolidated.tcponeequities.cboeone.v1.4.13.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe TitaniumConsolidated TcpOneEquities CboeOne 1.4.13 Formatting
@@ -3737,7 +3738,7 @@ function omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.dissector(
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_titaniumconsolidated_tcponeequities_cboeone_v1_4_13.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

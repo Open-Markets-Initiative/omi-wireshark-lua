@@ -191,13 +191,14 @@ omi_jse_itac_marketdata_mitch_v4_07.fields.trade_message = ProtoField.new("Trade
 omi_jse_itac_marketdata_mitch_v4_07.fields.message_index = ProtoField.new("Message Index", "jse.itac.marketdata.mitch.v4.07.messageindex", ftypes.UINT16)
 omi_jse_itac_marketdata_mitch_v4_07.fields.timestamp = ProtoField.new("Timestamp", "jse.itac.marketdata.mitch.v4.07.timestamp", ftypes.UINT64)
 
--- Jse Itac MarketData Mitch 4.07 Expert Info
-jse_itac_marketdata_mitch_v4_07.experts = {}
-jse_itac_marketdata_mitch_v4_07.experts.undecoded = ProtoExpert.new("jse.itac.marketdata.mitch.v4.07.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes = ProtoExpert.new("jse.itac.marketdata.mitch.v4.07.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-jse_itac_marketdata_mitch_v4_07.experts.message_length_too_small = ProtoExpert.new("jse.itac.marketdata.mitch.v4.07.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-jse_itac_marketdata_mitch_v4_07.experts.uncounted = ProtoExpert.new("jse.itac.marketdata.mitch.v4.07.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_jse_itac_marketdata_mitch_v4_07.experts = { jse_itac_marketdata_mitch_v4_07.experts.undecoded, jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes, jse_itac_marketdata_mitch_v4_07.experts.message_length_too_small, jse_itac_marketdata_mitch_v4_07.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_jse_itac_marketdata_mitch_v4_07.experts.undecoded = ProtoExpert.new("omi.jse.itac.marketdata.mitch.v4.07.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes = ProtoExpert.new("omi.jse.itac.marketdata.mitch.v4.07.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_jse_itac_marketdata_mitch_v4_07.experts.message_length_too_small = ProtoExpert.new("omi.jse.itac.marketdata.mitch.v4.07.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jse_itac_marketdata_mitch_v4_07.experts.uncounted = ProtoExpert.new("omi.jse.itac.marketdata.mitch.v4.07.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Jse Itac MarketData Mitch 4.07 Formatting
@@ -6231,9 +6232,9 @@ jse_itac_marketdata_mitch_v4_07.message.dissect = function(buffer, offset, packe
     parent = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(jse_itac_marketdata_mitch_v4_07.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, jse_itac_marketdata_mitch_v4_07.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_jse_itac_marketdata_mitch_v4_07.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = jse_itac_marketdata_mitch_v4_07.message.display(buffer, packet, parent)
@@ -6244,9 +6245,9 @@ jse_itac_marketdata_mitch_v4_07.message.dissect = function(buffer, offset, packe
     -- Skip element, add fields directly
     local decoded, failure = pcall(jse_itac_marketdata_mitch_v4_07.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, jse_itac_marketdata_mitch_v4_07.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_jse_itac_marketdata_mitch_v4_07.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -6339,7 +6340,7 @@ jse_itac_marketdata_mitch_v4_07.packet.dissect = function(buffer, packet, parent
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(jse_itac_marketdata_mitch_v4_07.experts.undecoded, "Message Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_jse_itac_marketdata_mitch_v4_07.experts.undecoded, "Message Length runs past the end of the payload")
       break
     end
 
@@ -6348,7 +6349,7 @@ jse_itac_marketdata_mitch_v4_07.packet.dissect = function(buffer, packet, parent
 
     -- Stop where the size cannot hold what it is read from
     if message_length < 3 then
-      parent:add_proto_expert_info(jse_itac_marketdata_mitch_v4_07.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_jse_itac_marketdata_mitch_v4_07.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
       break
     end
 
@@ -6363,7 +6364,7 @@ jse_itac_marketdata_mitch_v4_07.packet.dissect = function(buffer, packet, parent
 
   -- Bytes the count leaves are no entry it states
   if message_index >= message_count and index < end_of_payload then
-    parent:add_proto_expert_info(jse_itac_marketdata_mitch_v4_07.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
+    parent:add_proto_expert_info(omi_jse_itac_marketdata_mitch_v4_07.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

@@ -129,11 +129,12 @@ omi_siac_opra_input_obi_v5_1_b.fields.scaled_premium_price = ProtoField.new("Sca
 omi_siac_opra_input_obi_v5_1_b.fields.scaled_strike_price = ProtoField.new("Scaled Strike Price", "siac.opra.input.obi.v5.1.b.scaledstrikeprice", ftypes.DOUBLE)
 omi_siac_opra_input_obi_v5_1_b.fields.scaled_underlying_price = ProtoField.new("Scaled Underlying Price", "siac.opra.input.obi.v5.1.b.scaledunderlyingprice", ftypes.DOUBLE)
 
--- Siac Opra Input Obi 5.1.b Expert Info
-siac_opra_input_obi_v5_1_b.experts = {}
-siac_opra_input_obi_v5_1_b.experts.block_size_too_small = ProtoExpert.new("siac.opra.input.obi.v5.1.b.blocksizetoosmall", "Block Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-siac_opra_input_obi_v5_1_b.experts.block_checksum_incorrect = ProtoExpert.new("siac.opra.input.obi.v5.1.b.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_siac_opra_input_obi_v5_1_b.experts = { siac_opra_input_obi_v5_1_b.experts.block_size_too_small, siac_opra_input_obi_v5_1_b.experts.block_checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_siac_opra_input_obi_v5_1_b.experts.block_size_too_small = ProtoExpert.new("omi.siac.opra.input.obi.v5.1.b.blocksizetoosmall", "Block Size too small to reach the end of its Block Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_siac_opra_input_obi_v5_1_b.experts.block_checksum_incorrect = ProtoExpert.new("omi.siac.opra.input.obi.v5.1.b.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Siac Opra Input Obi 5.1.b Formatting
@@ -423,7 +424,7 @@ siac_opra_input_obi_v5_1_b.block_checksum.dissect = function(buffer, offset, pac
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(siac_opra_input_obi_v5_1_b.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_siac_opra_input_obi_v5_1_b.experts.block_checksum_incorrect, "Block Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")
@@ -4580,7 +4581,7 @@ function omi_siac_opra_input_obi_v5_1_b.dissector(buffer, packet, parent)
     local size = buffer(index + 3, 2):uint() + 2
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 23 then
-      parent:add_proto_expert_info(siac_opra_input_obi_v5_1_b.experts.block_size_too_small, "Packet of "..size.." bytes ends inside its Block Header")
+      parent:add_proto_expert_info(omi_siac_opra_input_obi_v5_1_b.experts.block_size_too_small, "Packet of "..size.." bytes ends inside its Block Header")
       return length
     end
 

@@ -78,10 +78,11 @@ omi_jpx_tseequities_tostnet_flex_v19_5.fields.control_message = ProtoField.new("
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.tostnet_byissue_information_message = ProtoField.new("ToSTNeT By-Issue Information Message", "jpx.tseequities.tostnet.flex.v19.5.tostnetbyissueinformationmessage", ftypes.STRING, nil, nil, nil, "In this tag, information concerning trade and trading halt for an issue (single-issue transaction, basket transaction, or closing price transaction) on the ToSTNeT is set. This data appears as part of realtime data.")
 omi_jpx_tseequities_tostnet_flex_v19_5.fields.tostnet_market_information_message = ProtoField.new("ToSTNeT Market Information Message", "jpx.tseequities.tostnet.flex.v19.5.tostnetmarketinformationmessage", ftypes.STRING, nil, nil, nil, "In this tag, state information on the ToSTNeT will be set. This data appears as part of realtime data.")
 
--- Jpx TseEquities ToSTNeT Flex 19.5 Expert Info
-jpx_tseequities_tostnet_flex_v19_5.experts = {}
-jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number = ProtoExpert.new("jpx.tseequities.tostnet.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_jpx_tseequities_tostnet_flex_v19_5.experts = { jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number = ProtoExpert.new("omi.jpx.tseequities.tostnet.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -663,7 +664,7 @@ jpx_tseequities_tostnet_flex_v19_5.message_length.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.message_length, range, value, "Message Length: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -732,7 +733,7 @@ jpx_tseequities_tostnet_flex_v19_5.multicast_group_number.dissect = function(buf
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number, "Multicast Group Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number, "Multicast Group Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -879,7 +880,7 @@ jpx_tseequities_tostnet_flex_v19_5.price_value.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.price_value, range, value, "Price Value: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number, "Price Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number, "Price Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -992,7 +993,7 @@ jpx_tseequities_tostnet_flex_v19_5.sequence_number.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

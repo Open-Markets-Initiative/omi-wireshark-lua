@@ -349,12 +349,13 @@ omi_binance_binancespot_fixapi_sbe_v1_2.fields.quote_notional_limit_calculate = 
 omi_binance_binancespot_fixapi_sbe_v1_2.fields.start_price_range_calculate = ProtoField.new("Start Price Range Calculate", "binance.binancespot.fixapi.sbe.v1.2.startpricerangecalculate", ftypes.DOUBLE)
 omi_binance_binancespot_fixapi_sbe_v1_2.fields.trigger_price_calculate = ProtoField.new("Trigger Price Calculate", "binance.binancespot.fixapi.sbe.v1.2.triggerpricecalculate", ftypes.DOUBLE)
 
--- Binance BinanceSpot FixApi Sbe 1.2 Expert Info
-binance_binancespot_fixapi_sbe_v1_2.experts = {}
-binance_binancespot_fixapi_sbe_v1_2.experts.undecoded = ProtoExpert.new("binance.binancespot.fixapi.sbe.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-binance_binancespot_fixapi_sbe_v1_2.experts.trailing_bytes = ProtoExpert.new("binance.binancespot.fixapi.sbe.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-binance_binancespot_fixapi_sbe_v1_2.experts.message_length_too_small = ProtoExpert.new("binance.binancespot.fixapi.sbe.v1.2.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_binance_binancespot_fixapi_sbe_v1_2.experts = { binance_binancespot_fixapi_sbe_v1_2.experts.undecoded, binance_binancespot_fixapi_sbe_v1_2.experts.trailing_bytes, binance_binancespot_fixapi_sbe_v1_2.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_binance_binancespot_fixapi_sbe_v1_2.experts.undecoded = ProtoExpert.new("omi.binance.binancespot.fixapi.sbe.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_binance_binancespot_fixapi_sbe_v1_2.experts.trailing_bytes = ProtoExpert.new("omi.binance.binancespot.fixapi.sbe.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_binance_binancespot_fixapi_sbe_v1_2.experts.message_length_too_small = ProtoExpert.new("omi.binance.binancespot.fixapi.sbe.v1.2.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Binance BinanceSpot FixApi Sbe 1.2 Formatting
@@ -13953,9 +13954,9 @@ binance_binancespot_fixapi_sbe_v1_2.message.dissect = function(buffer, offset, p
     parent = parent:add(omi_binance_binancespot_fixapi_sbe_v1_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(binance_binancespot_fixapi_sbe_v1_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, binance_binancespot_fixapi_sbe_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_binance_binancespot_fixapi_sbe_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(binance_binancespot_fixapi_sbe_v1_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_binance_binancespot_fixapi_sbe_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = binance_binancespot_fixapi_sbe_v1_2.message.display(buffer, packet, parent)
@@ -13966,9 +13967,9 @@ binance_binancespot_fixapi_sbe_v1_2.message.dissect = function(buffer, offset, p
     -- Skip element, add fields directly
     local decoded, failure = pcall(binance_binancespot_fixapi_sbe_v1_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, binance_binancespot_fixapi_sbe_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_binance_binancespot_fixapi_sbe_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(binance_binancespot_fixapi_sbe_v1_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_binance_binancespot_fixapi_sbe_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -14067,7 +14068,7 @@ binance_binancespot_fixapi_sbe_v1_2.packet.dissect = function(buffer, packet, pa
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 6 then
-      parent:add_proto_expert_info(binance_binancespot_fixapi_sbe_v1_2.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Simple Open Framing Header")
+      parent:add_proto_expert_info(omi_binance_binancespot_fixapi_sbe_v1_2.experts.message_length_too_small, "Message of "..size_of_message.." bytes ends inside its Simple Open Framing Header")
       return end_of_payload
     end
 

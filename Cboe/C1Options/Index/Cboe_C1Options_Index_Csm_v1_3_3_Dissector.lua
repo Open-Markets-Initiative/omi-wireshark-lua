@@ -49,11 +49,12 @@ omi_cboe_c1options_index_csm_v1_3_3.fields.index_value_message = ProtoField.new(
 omi_cboe_c1options_index_csm_v1_3_3.fields.md_entries_index = ProtoField.new("Md Entries Index", "cboe.c1options.index.csm.v1.3.3.mdentriesindex", ftypes.UINT16)
 omi_cboe_c1options_index_csm_v1_3_3.fields.message_index = ProtoField.new("Message Index", "cboe.c1options.index.csm.v1.3.3.messageindex", ftypes.UINT16)
 
--- Cboe C1Options Index Csm 1.3.3 Expert Info
-cboe_c1options_index_csm_v1_3_3.experts = {}
-cboe_c1options_index_csm_v1_3_3.experts.undecoded = ProtoExpert.new("cboe.c1options.index.csm.v1.3.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes = ProtoExpert.new("cboe.c1options.index.csm.v1.3.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cboe_c1options_index_csm_v1_3_3.experts = { cboe_c1options_index_csm_v1_3_3.experts.undecoded, cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_c1options_index_csm_v1_3_3.experts.undecoded = ProtoExpert.new("omi.cboe.c1options.index.csm.v1.3.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes = ProtoExpert.new("omi.cboe.c1options.index.csm.v1.3.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe C1Options Index Csm 1.3.3 Formatting
@@ -824,9 +825,9 @@ cboe_c1options_index_csm_v1_3_3.message.dissect = function(buffer, offset, packe
     parent = parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(cboe_c1options_index_csm_v1_3_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, cboe_c1options_index_csm_v1_3_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_cboe_c1options_index_csm_v1_3_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = cboe_c1options_index_csm_v1_3_3.message.display(buffer, packet, parent)
@@ -837,9 +838,9 @@ cboe_c1options_index_csm_v1_3_3.message.dissect = function(buffer, offset, packe
     -- Skip element, add fields directly
     local decoded, failure = pcall(cboe_c1options_index_csm_v1_3_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, cboe_c1options_index_csm_v1_3_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_cboe_c1options_index_csm_v1_3_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

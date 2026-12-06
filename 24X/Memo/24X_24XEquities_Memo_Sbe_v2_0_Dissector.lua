@@ -176,11 +176,6 @@ omi_n24x_24xequities_memo_sbe_v2_0.fields.pending_mass_cancel_message = ProtoFie
 -- 24X 24XEquities Memo Sbe 2.0 Generated Fields
 omi_n24x_24xequities_memo_sbe_v2_0.fields.parties_group_index = ProtoField.new("Parties Group Index", "24x.24xequities.memo.sbe.v2.0.partiesgroupindex", ftypes.UINT16)
 
--- 24X 24XEquities Memo Sbe 2.0 Expert Info
-n24x_24xequities_memo_sbe_v2_0.experts = {}
-n24x_24xequities_memo_sbe_v2_0.experts.message_length_too_small = ProtoExpert.new("24x.24xequities.memo.sbe.v2.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_n24x_24xequities_memo_sbe_v2_0.experts = { n24x_24xequities_memo_sbe_v2_0.experts.message_length_too_small }
-
 -----------------------------------------------------------------------
 -- 24X 24XEquities Memo Sbe 2.0 Formatting
 -----------------------------------------------------------------------
@@ -6686,11 +6681,6 @@ function omi_n24x_24xequities_memo_sbe_v2_0.dissector(buffer, packet, parent)
       end
 
       local size = buffer(index + 1, 2):uint() + 3
-      -- Stop where the size cannot hold what it is read from: no message after it can be found
-      if size < 3 then
-        parent:add_proto_expert_info(n24x_24xequities_memo_sbe_v2_0.experts.message_length_too_small, "Client Packet of "..size.." bytes ends inside its Common Header")
-        return length
-      end
 
       -- A message split across segments: ask TCP for exactly the bytes still missing
       if remaining < size then
@@ -6723,11 +6713,6 @@ function omi_n24x_24xequities_memo_sbe_v2_0.dissector(buffer, packet, parent)
     end
 
     local size = buffer(index + 1, 2):uint() + 3
-    -- Stop where the size cannot hold what it is read from: no message after it can be found
-    if size < 3 then
-      parent:add_proto_expert_info(n24x_24xequities_memo_sbe_v2_0.experts.message_length_too_small, "Server Packet of "..size.." bytes ends inside its Common Header")
-      return length
-    end
 
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then

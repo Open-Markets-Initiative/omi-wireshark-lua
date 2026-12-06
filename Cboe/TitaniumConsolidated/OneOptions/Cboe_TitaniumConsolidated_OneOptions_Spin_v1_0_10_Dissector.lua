@@ -61,10 +61,11 @@ omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_respon
 -- Cboe TitaniumConsolidated OneOptions Spin 1.0.10 Generated Fields
 omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_index = ProtoField.new("Message Index", "cboe.titaniumconsolidated.oneoptions.spin.v1.0.10.messageindex", ftypes.UINT16)
 
--- Cboe TitaniumConsolidated OneOptions Spin 1.0.10 Expert Info
-cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts = {}
-cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts.length_too_small = ProtoExpert.new("cboe.titaniumconsolidated.oneoptions.spin.v1.0.10.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts = { cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts.length_too_small = ProtoExpert.new("omi.cboe.titaniumconsolidated.oneoptions.spin.v1.0.10.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -1521,7 +1522,7 @@ function omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.dissector(buffer,
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

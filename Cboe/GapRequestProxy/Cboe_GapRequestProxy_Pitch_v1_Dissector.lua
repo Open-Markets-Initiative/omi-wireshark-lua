@@ -46,10 +46,11 @@ omi_cboe_gaprequestproxy_pitch_v1.fields.login_response_message = ProtoField.new
 -- Cboe GapRequestProxy Pitch 1 Generated Fields
 omi_cboe_gaprequestproxy_pitch_v1.fields.message_index = ProtoField.new("Message Index", "cboe.gaprequestproxy.pitch.v1.messageindex", ftypes.UINT16)
 
--- Cboe GapRequestProxy Pitch 1 Expert Info
-cboe_gaprequestproxy_pitch_v1.experts = {}
-cboe_gaprequestproxy_pitch_v1.experts.length_too_small = ProtoExpert.new("cboe.gaprequestproxy.pitch.v1.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_gaprequestproxy_pitch_v1.experts = { cboe_gaprequestproxy_pitch_v1.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_gaprequestproxy_pitch_v1.experts.length_too_small = ProtoExpert.new("omi.cboe.gaprequestproxy.pitch.v1.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -962,7 +963,7 @@ function omi_cboe_gaprequestproxy_pitch_v1.dissector(buffer, packet, parent)
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_gaprequestproxy_pitch_v1.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_gaprequestproxy_pitch_v1.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

@@ -107,12 +107,13 @@ omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.fields.trade_report_message = ProtoField.
 omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.fields.admin_body_index = ProtoField.new("Admin Body Index", "tmx.tsx.quantumfeedlevel1.xmt.v2.8.adminbodyindex", ftypes.UINT16)
 omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.fields.body_index = ProtoField.new("Body Index", "tmx.tsx.quantumfeedlevel1.xmt.v2.8.bodyindex", ftypes.UINT16)
 
--- Tmx Tsx QuantumFeedLevel1 Xmt 2.8 Expert Info
-tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts = {}
-tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.not_a_number = ProtoExpert.new("tmx.tsx.quantumfeedlevel1.xmt.v2.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded = ProtoExpert.new("tmx.tsx.quantumfeedlevel1.xmt.v2.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes = ProtoExpert.new("tmx.tsx.quantumfeedlevel1.xmt.v2.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts = { tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.not_a_number, tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.not_a_number = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1.xmt.v2.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1.xmt.v2.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1.xmt.v2.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Tmx Tsx QuantumFeedLevel1 Xmt 2.8 Formatting
@@ -1519,7 +1520,7 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_8.protocol_version.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.fields.protocol_version, range, value, "Protocol Version: Not Applicable")
-    item:add_proto_expert_info(tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.not_a_number, "Protocol Version is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.not_a_number, "Protocol Version is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2771,9 +2772,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_8.body_message.dissect = function(buffer, offse
     parent = parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.fields.body_message, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1_xmt_v2_8.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
     parent:set_len(size_of_body_message)
     local display = tmx_tsx_quantumfeedlevel1_xmt_v2_8.body_message.display(buffer, packet, parent)
@@ -2784,9 +2785,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_8.body_message.dissect = function(buffer, offse
     -- Skip element, add fields directly
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1_xmt_v2_8.body_message.fields, bounded, offset, packet, parent, size_of_body_message)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, "Body Message does not decode within its "..size_of_body_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes, "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body Message reads "..(failure - offset).." of its "..size_of_body_message.." bytes")
     end
 
     return index
@@ -2882,9 +2883,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_8.body.dissect = function(buffer, offset, packe
     parent = parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.fields.body, buffer(offset, 0))
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1_xmt_v2_8.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
     parent:set_len(size_of_body)
     local display = tmx_tsx_quantumfeedlevel1_xmt_v2_8.body.display(buffer, packet, parent)
@@ -2895,9 +2896,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_8.body.dissect = function(buffer, offset, packe
     -- Skip element, add fields directly
     local decoded, failure = pcall(tmx_tsx_quantumfeedlevel1_xmt_v2_8.body.fields, bounded, offset, packet, parent, size_of_body, body_index)
     if not decoded then
-      undecoded(failure, parent, tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
+      undecoded(failure, parent, omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.undecoded, "Body does not decode within its "..size_of_body.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes, "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
+      parent:add_tvb_expert_info(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Body reads "..(failure - offset).." of its "..size_of_body.." bytes")
     end
 
     return index

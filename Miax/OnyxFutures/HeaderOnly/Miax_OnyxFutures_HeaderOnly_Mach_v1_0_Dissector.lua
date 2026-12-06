@@ -33,12 +33,13 @@ omi_miax_onyxfutures_headeronly_mach_v1_0.fields.end_of_session = ProtoField.new
 omi_miax_onyxfutures_headeronly_mach_v1_0.fields.heartbeat = ProtoField.new("Heartbeat", "miax.onyxfutures.headeronly.mach.v1.0.heartbeat", ftypes.BYTES, nil, nil, nil, "Mach heartbeat packet, sent when no message has been for a second")
 omi_miax_onyxfutures_headeronly_mach_v1_0.fields.start_of_session = ProtoField.new("Start Of Session", "miax.onyxfutures.headeronly.mach.v1.0.startofsession", ftypes.BYTES, nil, nil, nil, "Mach start of session packet, opening the session it names")
 
--- Miax OnyxFutures HeaderOnly Mach 1.0 Expert Info
-miax_onyxfutures_headeronly_mach_v1_0.experts = {}
-miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded = ProtoExpert.new("miax.onyxfutures.headeronly.mach.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes = ProtoExpert.new("miax.onyxfutures.headeronly.mach.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-miax_onyxfutures_headeronly_mach_v1_0.experts.packet_length_too_small = ProtoExpert.new("miax.onyxfutures.headeronly.mach.v1.0.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_onyxfutures_headeronly_mach_v1_0.experts = { miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded, miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes, miax_onyxfutures_headeronly_mach_v1_0.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded = ProtoExpert.new("omi.miax.onyxfutures.headeronly.mach.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.miax.onyxfutures.headeronly.mach.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_onyxfutures_headeronly_mach_v1_0.experts.packet_length_too_small = ProtoExpert.new("omi.miax.onyxfutures.headeronly.mach.v1.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -449,9 +450,9 @@ miax_onyxfutures_headeronly_mach_v1_0.mach_message.dissect = function(buffer, of
     parent = parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_onyxfutures_headeronly_mach_v1_0.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
-      undecoded(failure, parent, miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+      undecoded(failure, parent, omi_miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
+      parent:add_tvb_expert_info(omi_miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
     parent:set_len(size_of_mach_message)
     local display = miax_onyxfutures_headeronly_mach_v1_0.mach_message.display(buffer, packet, parent)
@@ -462,9 +463,9 @@ miax_onyxfutures_headeronly_mach_v1_0.mach_message.dissect = function(buffer, of
     -- Skip element, add fields directly
     local decoded, failure = pcall(miax_onyxfutures_headeronly_mach_v1_0.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
-      undecoded(failure, parent, miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+      undecoded(failure, parent, omi_miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
+      parent:add_tvb_expert_info(omi_miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
 
     return index
@@ -494,7 +495,7 @@ miax_onyxfutures_headeronly_mach_v1_0.packet.dissect = function(buffer, packet, 
 
     -- Stop where the payload ends inside the next size
     if index + 8 + 2 > end_of_payload then
-      parent:add_proto_expert_info(miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded, "Packet Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded, "Packet Length runs past the end of the payload")
       break
     end
 
@@ -503,7 +504,7 @@ miax_onyxfutures_headeronly_mach_v1_0.packet.dissect = function(buffer, packet, 
 
     -- Stop where the size cannot hold what it is read from
     if packet_length < 12 then
-      parent:add_proto_expert_info(miax_onyxfutures_headeronly_mach_v1_0.experts.packet_length_too_small, "Mach Message of "..packet_length.." bytes ends inside its Mach Packet Header")
+      parent:add_proto_expert_info(omi_miax_onyxfutures_headeronly_mach_v1_0.experts.packet_length_too_small, "Mach Message of "..packet_length.." bytes ends inside its Mach Packet Header")
       break
     end
 

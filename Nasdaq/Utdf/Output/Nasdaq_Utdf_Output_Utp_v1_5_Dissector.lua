@@ -161,11 +161,12 @@ omi_nasdaq_utdf_output_utp_v1_5.fields.market_center_volume_attachment_index = P
 omi_nasdaq_utdf_output_utp_v1_5.fields.message_index = ProtoField.new("Message Index", "nasdaq.utdf.output.utp.v1.5.messageindex", ftypes.UINT16)
 omi_nasdaq_utdf_output_utp_v1_5.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.utdf.output.utp.v1.5.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq Utdf Output Utp 1.5 Expert Info
-nasdaq_utdf_output_utp_v1_5.experts = {}
-nasdaq_utdf_output_utp_v1_5.experts.undecoded = ProtoExpert.new("nasdaq.utdf.output.utp.v1.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_utdf_output_utp_v1_5.experts.trailing_bytes = ProtoExpert.new("nasdaq.utdf.output.utp.v1.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_utdf_output_utp_v1_5.experts = { nasdaq_utdf_output_utp_v1_5.experts.undecoded, nasdaq_utdf_output_utp_v1_5.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_utdf_output_utp_v1_5.experts.undecoded = ProtoExpert.new("omi.nasdaq.utdf.output.utp.v1.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_utdf_output_utp_v1_5.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.utdf.output.utp.v1.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq Utdf Output Utp 1.5 Formatting
@@ -4999,9 +5000,9 @@ nasdaq_utdf_output_utp_v1_5.message.dissect = function(buffer, offset, packet, p
     parent = parent:add(omi_nasdaq_utdf_output_utp_v1_5.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_utdf_output_utp_v1_5.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nasdaq_utdf_output_utp_v1_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nasdaq_utdf_output_utp_v1_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_utdf_output_utp_v1_5.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_utdf_output_utp_v1_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nasdaq_utdf_output_utp_v1_5.message.display(buffer, packet, parent)
@@ -5012,9 +5013,9 @@ nasdaq_utdf_output_utp_v1_5.message.dissect = function(buffer, offset, packet, p
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_utdf_output_utp_v1_5.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nasdaq_utdf_output_utp_v1_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nasdaq_utdf_output_utp_v1_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_utdf_output_utp_v1_5.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_utdf_output_utp_v1_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

@@ -100,12 +100,13 @@ omi_finra_trace_spds144a_dfi_v2_1.fields.trading_halt_message = ProtoField.new("
 -- Finra Trace Spds144A Dfi 2.1 Generated Fields
 omi_finra_trace_spds144a_dfi_v2_1.fields.message_index = ProtoField.new("Message Index", "finra.trace.spds144a.dfi.v2.1.messageindex", ftypes.UINT16)
 
--- Finra Trace Spds144A Dfi 2.1 Expert Info
-finra_trace_spds144a_dfi_v2_1.experts = {}
-finra_trace_spds144a_dfi_v2_1.experts.not_a_number = ProtoExpert.new("finra.trace.spds144a.dfi.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-finra_trace_spds144a_dfi_v2_1.experts.undecoded = ProtoExpert.new("finra.trace.spds144a.dfi.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes = ProtoExpert.new("finra.trace.spds144a.dfi.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_finra_trace_spds144a_dfi_v2_1.experts = { finra_trace_spds144a_dfi_v2_1.experts.not_a_number, finra_trace_spds144a_dfi_v2_1.experts.undecoded, finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number = ProtoExpert.new("omi.finra.trace.spds144a.dfi.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_finra_trace_spds144a_dfi_v2_1.experts.undecoded = ProtoExpert.new("omi.finra.trace.spds144a.dfi.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes = ProtoExpert.new("omi.finra.trace.spds144a.dfi.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -400,7 +401,7 @@ finra_trace_spds144a_dfi_v2_1.change_indicator.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.change_indicator, range, value, "Change Indicator: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Change Indicator is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Change Indicator is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -566,7 +567,7 @@ finra_trace_spds144a_dfi_v2_1.daily_close_price.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.daily_close_price, range, value, "Daily Close Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Daily Close Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Daily Close Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -611,7 +612,7 @@ finra_trace_spds144a_dfi_v2_1.daily_high_price.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.daily_high_price, range, value, "Daily High Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Daily High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Daily High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -656,7 +657,7 @@ finra_trace_spds144a_dfi_v2_1.daily_low_price.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.daily_low_price, range, value, "Daily Low Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Daily Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Daily Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -694,7 +695,7 @@ finra_trace_spds144a_dfi_v2_1.day.dissect = function(buffer, offset, packet, par
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.day, range, value, "Day: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -739,7 +740,7 @@ finra_trace_spds144a_dfi_v2_1.factor.dissect = function(buffer, offset, packet, 
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.factor, range, value, "Factor: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Factor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Factor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -839,7 +840,7 @@ finra_trace_spds144a_dfi_v2_1.high_price.dissect = function(buffer, offset, pack
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.high_price, range, value, "High Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -877,7 +878,7 @@ finra_trace_spds144a_dfi_v2_1.hour.dissect = function(buffer, offset, packet, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.hour, range, value, "Hour: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Hour is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Hour is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -945,7 +946,7 @@ finra_trace_spds144a_dfi_v2_1.last_sale_price.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.last_sale_price, range, value, "Last Sale Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Last Sale Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Last Sale Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1013,7 +1014,7 @@ finra_trace_spds144a_dfi_v2_1.low_price.dissect = function(buffer, offset, packe
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.low_price, range, value, "Low Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1107,7 +1108,7 @@ finra_trace_spds144a_dfi_v2_1.minute.dissect = function(buffer, offset, packet, 
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.minute, range, value, "Minute: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Minute is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Minute is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1145,7 +1146,7 @@ finra_trace_spds144a_dfi_v2_1.month.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.month, range, value, "Month: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Month is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Month is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1183,7 +1184,7 @@ finra_trace_spds144a_dfi_v2_1.original_trade_identifier.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.original_trade_identifier, range, value, "Original Trade Identifier: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Original Trade Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Original Trade Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1228,7 +1229,7 @@ finra_trace_spds144a_dfi_v2_1.price.dissect = function(buffer, offset, packet, p
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1501,7 +1502,7 @@ finra_trace_spds144a_dfi_v2_1.second.dissect = function(buffer, offset, packet, 
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.second, range, value, "Second: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Second is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Second is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1726,7 +1727,7 @@ finra_trace_spds144a_dfi_v2_1.trade_identifier.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.trade_identifier, range, value, "Trade Identifier: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Trade Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Trade Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1793,7 +1794,7 @@ finra_trace_spds144a_dfi_v2_1.year.dissect = function(buffer, offset, packet, pa
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.year, range, value, "Year: Not Applicable")
-    item:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Year is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number, "Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3467,9 +3468,9 @@ finra_trace_spds144a_dfi_v2_1.message.dissect = function(buffer, offset, packet,
     parent = parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(finra_trace_spds144a_dfi_v2_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, finra_trace_spds144a_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_finra_trace_spds144a_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = finra_trace_spds144a_dfi_v2_1.message.display(buffer, packet, parent)
@@ -3480,9 +3481,9 @@ finra_trace_spds144a_dfi_v2_1.message.dissect = function(buffer, offset, packet,
     -- Skip element, add fields directly
     local decoded, failure = pcall(finra_trace_spds144a_dfi_v2_1.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, finra_trace_spds144a_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_finra_trace_spds144a_dfi_v2_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

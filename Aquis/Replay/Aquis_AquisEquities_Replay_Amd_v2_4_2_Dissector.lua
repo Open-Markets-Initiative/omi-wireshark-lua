@@ -34,12 +34,13 @@ omi_aquis_aquisequities_replay_amd_v2_4_2.fields.login_message = ProtoField.new(
 omi_aquis_aquisequities_replay_amd_v2_4_2.fields.replay_request_message = ProtoField.new("Replay Request Message", "aquis.aquisequities.replay.amd.v2.4.2.replayrequestmessage", ftypes.STRING, nil, nil, nil, "The recipient sends a Replay Request message to request a particular message or range of messages from the replay server.")
 omi_aquis_aquisequities_replay_amd_v2_4_2.fields.replay_response_message = ProtoField.new("Replay Response Message", "aquis.aquisequities.replay.amd.v2.4.2.replayresponsemessage", ftypes.STRING, nil, nil, nil, "Aquis will send a Replay Response message to the recipient to acknowledge a successful Login or to report problems with a Resend Request.")
 
--- Aquis AquisEquities Replay Amd 2.4.2 Expert Info
-aquis_aquisequities_replay_amd_v2_4_2.experts = {}
-aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded = ProtoExpert.new("aquis.aquisequities.replay.amd.v2.4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes = ProtoExpert.new("aquis.aquisequities.replay.amd.v2.4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-aquis_aquisequities_replay_amd_v2_4_2.experts.msg_length_too_small = ProtoExpert.new("aquis.aquisequities.replay.amd.v2.4.2.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisequities_replay_amd_v2_4_2.experts = { aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded, aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes, aquis_aquisequities_replay_amd_v2_4_2.experts.msg_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded = ProtoExpert.new("omi.aquis.aquisequities.replay.amd.v2.4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes = ProtoExpert.new("omi.aquis.aquisequities.replay.amd.v2.4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aquis_aquisequities_replay_amd_v2_4_2.experts.msg_length_too_small = ProtoExpert.new("omi.aquis.aquisequities.replay.amd.v2.4.2.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -555,9 +556,9 @@ aquis_aquisequities_replay_amd_v2_4_2.message.dissect = function(buffer, offset,
     parent = parent:add(omi_aquis_aquisequities_replay_amd_v2_4_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(aquis_aquisequities_replay_amd_v2_4_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = aquis_aquisequities_replay_amd_v2_4_2.message.display(buffer, packet, parent)
@@ -568,9 +569,9 @@ aquis_aquisequities_replay_amd_v2_4_2.message.dissect = function(buffer, offset,
     -- Skip element, add fields directly
     local decoded, failure = pcall(aquis_aquisequities_replay_amd_v2_4_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -621,7 +622,7 @@ aquis_aquisequities_replay_amd_v2_4_2.packet.dissect = function(buffer, packet, 
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 6 then
-      parent:add_proto_expert_info(aquis_aquisequities_replay_amd_v2_4_2.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_aquis_aquisequities_replay_amd_v2_4_2.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

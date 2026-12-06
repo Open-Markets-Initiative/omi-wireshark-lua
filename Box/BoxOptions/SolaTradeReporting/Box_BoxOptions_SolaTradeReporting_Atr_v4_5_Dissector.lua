@@ -101,12 +101,13 @@ omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade_cancel = ProtoField.
 -- Box BoxOptions SolaTradeReporting Atr 4.5 Generated Fields
 omi_box_boxoptions_solatradereporting_atr_v4_5.fields.scaled_strike_price = ProtoField.new("Scaled Strike Price", "box.boxoptions.solatradereporting.atr.v4.5.scaledstrikeprice", ftypes.DOUBLE)
 
--- Box BoxOptions SolaTradeReporting Atr 4.5 Expert Info
-box_boxoptions_solatradereporting_atr_v4_5.experts = {}
-box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number = ProtoExpert.new("box.boxoptions.solatradereporting.atr.v4.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded = ProtoExpert.new("box.boxoptions.solatradereporting.atr.v4.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes = ProtoExpert.new("box.boxoptions.solatradereporting.atr.v4.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_box_boxoptions_solatradereporting_atr_v4_5.experts = { box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number = ProtoExpert.new("omi.box.boxoptions.solatradereporting.atr.v4.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded = ProtoExpert.new("omi.box.boxoptions.solatradereporting.atr.v4.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes = ProtoExpert.new("omi.box.boxoptions.solatradereporting.atr.v4.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Box BoxOptions SolaTradeReporting Atr 4.5 Formatting
@@ -385,7 +386,7 @@ box_boxoptions_solatradereporting_atr_v4_5.additional_firm.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.additional_firm, range, value, "Additional Firm: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Additional Firm is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Additional Firm is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -492,7 +493,7 @@ box_boxoptions_solatradereporting_atr_v4_5.cmta_broker.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.cmta_broker, range, value, "Cmta Broker: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Cmta Broker is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Cmta Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -576,7 +577,7 @@ box_boxoptions_solatradereporting_atr_v4_5.error_code.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.error_code, range, value, "Error Code: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Error Code is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Error Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -637,7 +638,7 @@ box_boxoptions_solatradereporting_atr_v4_5.executing_broker.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.executing_broker, range, value, "Executing Broker: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Executing Broker is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Executing Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -777,7 +778,7 @@ box_boxoptions_solatradereporting_atr_v4_5.initial_sequence_number.dissect = fun
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.initial_sequence_number, range, value, "Initial Sequence Number: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Initial Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Initial Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -815,7 +816,7 @@ box_boxoptions_solatradereporting_atr_v4_5.last_user_sequence_number.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.last_user_sequence_number, range, value, "Last User Sequence Number: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Last User Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Last User Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -881,7 +882,7 @@ box_boxoptions_solatradereporting_atr_v4_5.member_number.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.member_number, range, value, "Member Number: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Member Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Member Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1059,7 +1060,7 @@ box_boxoptions_solatradereporting_atr_v4_5.opposite_executing_broker.dissect = f
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_executing_broker, range, value, "Opposite Executing Broker: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Opposite Executing Broker is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Opposite Executing Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1125,7 +1126,7 @@ box_boxoptions_solatradereporting_atr_v4_5.parent_transaction_id.dissect = funct
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.parent_transaction_id, range, value, "Parent Transaction Id: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Parent Transaction Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Parent Transaction Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1215,7 +1216,7 @@ box_boxoptions_solatradereporting_atr_v4_5.price.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1277,7 +1278,7 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_message_type.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_message_type, range, value, "Reference Message Type: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Reference Message Type is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Reference Message Type is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1338,7 +1339,7 @@ box_boxoptions_solatradereporting_atr_v4_5.reference_transaction_id.dissect = fu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.reference_transaction_id, range, value, "Reference Transaction Id: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Reference Transaction Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Reference Transaction Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1376,7 +1377,7 @@ box_boxoptions_solatradereporting_atr_v4_5.sequence_number.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1464,7 +1465,7 @@ box_boxoptions_solatradereporting_atr_v4_5.strike_price.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price, range, value, "Strike Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1738,7 +1739,7 @@ box_boxoptions_solatradereporting_atr_v4_5.unique_transaction_id.dissect = funct
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.unique_transaction_id, range, value, "Unique Transaction Id: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Unique Transaction Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Unique Transaction Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1799,7 +1800,7 @@ box_boxoptions_solatradereporting_atr_v4_5.volume.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.volume, range, value, "Volume: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number, "Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3064,9 +3065,9 @@ box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame.dissect = function(
     parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.server_sola_frame, buffer(offset, 0))
     local decoded, failure = pcall(box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame.fields, bounded, offset, packet, parent, size_of_server_sola_frame)
     if not decoded then
-      undecoded(failure, parent, box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Server Sola Frame does not decode within its "..size_of_server_sola_frame.." bytes")
+      undecoded(failure, parent, omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Server Sola Frame does not decode within its "..size_of_server_sola_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, "Server Sola Frame reads "..(failure - offset).." of its "..size_of_server_sola_frame.." bytes")
+      parent:add_tvb_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Sola Frame reads "..(failure - offset).." of its "..size_of_server_sola_frame.." bytes")
     end
     parent:set_len(size_of_server_sola_frame)
     local display = box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame.display(buffer, packet, parent)
@@ -3077,9 +3078,9 @@ box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame.dissect = function(
     -- Skip element, add fields directly
     local decoded, failure = pcall(box_boxoptions_solatradereporting_atr_v4_5.server_sola_frame.fields, bounded, offset, packet, parent, size_of_server_sola_frame)
     if not decoded then
-      undecoded(failure, parent, box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Server Sola Frame does not decode within its "..size_of_server_sola_frame.." bytes")
+      undecoded(failure, parent, omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Server Sola Frame does not decode within its "..size_of_server_sola_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, "Server Sola Frame reads "..(failure - offset).." of its "..size_of_server_sola_frame.." bytes")
+      parent:add_tvb_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Sola Frame reads "..(failure - offset).." of its "..size_of_server_sola_frame.." bytes")
     end
 
     return index
@@ -3775,9 +3776,9 @@ box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame.dissect = function(
     parent = parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.client_sola_frame, buffer(offset, 0))
     local decoded, failure = pcall(box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame.fields, bounded, offset, packet, parent, size_of_client_sola_frame)
     if not decoded then
-      undecoded(failure, parent, box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Client Sola Frame does not decode within its "..size_of_client_sola_frame.." bytes")
+      undecoded(failure, parent, omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Client Sola Frame does not decode within its "..size_of_client_sola_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, "Client Sola Frame reads "..(failure - offset).." of its "..size_of_client_sola_frame.." bytes")
+      parent:add_tvb_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Sola Frame reads "..(failure - offset).." of its "..size_of_client_sola_frame.." bytes")
     end
     parent:set_len(size_of_client_sola_frame)
     local display = box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame.display(buffer, packet, parent)
@@ -3788,9 +3789,9 @@ box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame.dissect = function(
     -- Skip element, add fields directly
     local decoded, failure = pcall(box_boxoptions_solatradereporting_atr_v4_5.client_sola_frame.fields, bounded, offset, packet, parent, size_of_client_sola_frame)
     if not decoded then
-      undecoded(failure, parent, box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Client Sola Frame does not decode within its "..size_of_client_sola_frame.." bytes")
+      undecoded(failure, parent, omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded, "Client Sola Frame does not decode within its "..size_of_client_sola_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, "Client Sola Frame reads "..(failure - offset).." of its "..size_of_client_sola_frame.." bytes")
+      parent:add_tvb_expert_info(omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Sola Frame reads "..(failure - offset).." of its "..size_of_client_sola_frame.." bytes")
     end
 
     return index

@@ -25,11 +25,6 @@ omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.fields.protocol
 omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.fields.ctf_frame = ProtoField.new("Packet", "ice.icedataservices.zhengzhoucommoditylevel1.ctf.v2019.08.21.ctfframe", ftypes.STRING, nil, nil, nil, "A CTF frame: the framing characters around the frame header and one token=value payload")
 omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.fields.frame_header = ProtoField.new("Packet Header", "ice.icedataservices.zhengzhoucommoditylevel1.ctf.v2019.08.21.frameheader", ftypes.STRING, nil, nil, nil, "The Protocol Signature and Length fields, which together form the header of the frame (section 2)")
 
--- Ice IceDataServices ZhengzhouCommodityLevel1 Ctf 2019.08.21 Expert Info
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.experts = {}
-ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.experts.length_too_small = ProtoExpert.new("ice.icedataservices.zhengzhoucommoditylevel1.ctf.v2019.08.21.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.experts = { ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.experts.length_too_small }
-
 -----------------------------------------------------------------------
 -- Declare Ctf Fields
 -----------------------------------------------------------------------
@@ -2548,11 +2543,6 @@ function omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.dissec
     end
 
     local size = buffer(index + 2, 4):uint() + 7
-    -- Stop where the size cannot hold what it is read from: no message after it can be found
-    if size < 6 then
-      parent:add_proto_expert_info(ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.experts.length_too_small, "Ctf Frame of "..size.." bytes ends inside its Frame Header")
-      return length
-    end
 
     -- A message split across segments: ask TCP for exactly the bytes still missing
     if remaining < size then

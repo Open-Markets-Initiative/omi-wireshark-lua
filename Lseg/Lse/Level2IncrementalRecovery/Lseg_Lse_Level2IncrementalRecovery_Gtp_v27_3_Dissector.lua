@@ -165,14 +165,15 @@ omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.fields.trade_message = ProtoFie
 -- Lseg Lse Level2IncrementalRecovery Gtp 27.3 Generated Fields
 omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.fields.message_index = ProtoField.new("Message Index", "lseg.lse.level2incrementalrecovery.gtp.v27.3.messageindex", ftypes.UINT16)
 
--- Lseg Lse Level2IncrementalRecovery Gtp 27.3 Expert Info
-lseg_lse_level2incrementalrecovery_gtp_v27_3.experts = {}
-lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded = ProtoExpert.new("lseg.lse.level2incrementalrecovery.gtp.v27.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes = ProtoExpert.new("lseg.lse.level2incrementalrecovery.gtp.v27.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.length_too_small = ProtoExpert.new("lseg.lse.level2incrementalrecovery.gtp.v27.3.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.message_length_too_small = ProtoExpert.new("lseg.lse.level2incrementalrecovery.gtp.v27.3.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.uncounted = ProtoExpert.new("lseg.lse.level2incrementalrecovery.gtp.v27.3.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts = { lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.length_too_small, lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.message_length_too_small, lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded = ProtoExpert.new("omi.lseg.lse.level2incrementalrecovery.gtp.v27.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes = ProtoExpert.new("omi.lseg.lse.level2incrementalrecovery.gtp.v27.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.length_too_small = ProtoExpert.new("omi.lseg.lse.level2incrementalrecovery.gtp.v27.3.lengthtoosmall", "Length too small to reach the end of its Unit Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.message_length_too_small = ProtoExpert.new("omi.lseg.lse.level2incrementalrecovery.gtp.v27.3.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.uncounted = ProtoExpert.new("omi.lseg.lse.level2incrementalrecovery.gtp.v27.3.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Lseg Lse Level2IncrementalRecovery Gtp 27.3 Formatting
@@ -5154,9 +5155,9 @@ lseg_lse_level2incrementalrecovery_gtp_v27_3.message.dissect = function(buffer, 
     parent = parent:add(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(lseg_lse_level2incrementalrecovery_gtp_v27_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = lseg_lse_level2incrementalrecovery_gtp_v27_3.message.display(buffer, packet, parent)
@@ -5167,9 +5168,9 @@ lseg_lse_level2incrementalrecovery_gtp_v27_3.message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(lseg_lse_level2incrementalrecovery_gtp_v27_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -5254,7 +5255,7 @@ lseg_lse_level2incrementalrecovery_gtp_v27_3.tcp_unit.fields = function(buffer, 
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Message Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Message Length runs past the end of the payload")
       break
     end
 
@@ -5263,7 +5264,7 @@ lseg_lse_level2incrementalrecovery_gtp_v27_3.tcp_unit.fields = function(buffer, 
 
     -- Stop where the size cannot hold what it is read from
     if message_length < 3 then
-      parent:add_proto_expert_info(lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
       break
     end
 
@@ -5278,7 +5279,7 @@ lseg_lse_level2incrementalrecovery_gtp_v27_3.tcp_unit.fields = function(buffer, 
 
   -- Bytes the count leaves are no entry it states
   if message_index >= message_count and index < end_of_payload then
-    parent:add_proto_expert_info(lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
+    parent:add_proto_expert_info(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index
@@ -5296,9 +5297,9 @@ lseg_lse_level2incrementalrecovery_gtp_v27_3.tcp_unit.dissect = function(buffer,
     parent = parent:add(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.fields.tcp_unit, buffer(offset, 0))
     local decoded, failure = pcall(lseg_lse_level2incrementalrecovery_gtp_v27_3.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
-      undecoded(failure, parent, lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
+      undecoded(failure, parent, omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
     parent:set_len(size_of_tcp_unit)
     local display = lseg_lse_level2incrementalrecovery_gtp_v27_3.tcp_unit.display(buffer, packet, parent)
@@ -5309,9 +5310,9 @@ lseg_lse_level2incrementalrecovery_gtp_v27_3.tcp_unit.dissect = function(buffer,
     -- Skip element, add fields directly
     local decoded, failure = pcall(lseg_lse_level2incrementalrecovery_gtp_v27_3.tcp_unit.fields, bounded, offset, packet, parent, size_of_tcp_unit)
     if not decoded then
-      undecoded(failure, parent, lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
+      undecoded(failure, parent, omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.undecoded, "Tcp Unit does not decode within its "..size_of_tcp_unit.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
+      parent:add_tvb_expert_info(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Tcp Unit reads "..(failure - offset).." of its "..size_of_tcp_unit.." bytes")
     end
 
     return index
@@ -5362,7 +5363,7 @@ lseg_lse_level2incrementalrecovery_gtp_v27_3.packet.dissect = function(buffer, p
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_tcp_unit < 8 then
-      parent:add_proto_expert_info(lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.length_too_small, "Tcp Unit of "..size_of_tcp_unit.." bytes ends inside its Unit Header")
+      parent:add_proto_expert_info(omi_lseg_lse_level2incrementalrecovery_gtp_v27_3.experts.length_too_small, "Tcp Unit of "..size_of_tcp_unit.." bytes ends inside its Unit Header")
       return end_of_payload
     end
 

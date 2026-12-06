@@ -168,13 +168,14 @@ omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.resend_request_message = P
 omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.sequence_reset_message = ProtoField.new("Sequence Reset Message", "hkex.chinaconnect.dropcopy.cccgbinary.v1.1.sequenceresetmessage", ftypes.STRING, nil, nil, nil, "Sequence Reset (4)")
 omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.test_request_message = ProtoField.new("Test Request Message", "hkex.chinaconnect.dropcopy.cccgbinary.v1.1.testrequestmessage", ftypes.STRING, nil, nil, nil, "Test Request (1)")
 
--- Hkex ChinaConnect DropCopy CccgBinary 1.1 Expert Info
-hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts = {}
-hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.undecoded = ProtoExpert.new("hkex.chinaconnect.dropcopy.cccgbinary.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.trailing_bytes = ProtoExpert.new("hkex.chinaconnect.dropcopy.cccgbinary.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.length_too_small = ProtoExpert.new("hkex.chinaconnect.dropcopy.cccgbinary.v1.1.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("hkex.chinaconnect.dropcopy.cccgbinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts = { hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.undecoded, hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.trailing_bytes, hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.length_too_small, hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.undecoded = ProtoExpert.new("omi.hkex.chinaconnect.dropcopy.cccgbinary.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.hkex.chinaconnect.dropcopy.cccgbinary.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.length_too_small = ProtoExpert.new("omi.hkex.chinaconnect.dropcopy.cccgbinary.v1.1.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("omi.hkex.chinaconnect.dropcopy.cccgbinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Hkex ChinaConnect DropCopy CccgBinary 1.1 Formatting
@@ -448,7 +449,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.checksum.dissect = function(buffer, o
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")
@@ -5302,9 +5303,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message.dissect = function(buffer, of
     parent = parent:add(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message.display(buffer, packet, parent)
@@ -5315,9 +5316,9 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message.dissect = function(buffer, of
     -- Skip element, add fields directly
     local decoded, failure = pcall(hkex_chinaconnect_dropcopy_cccgbinary_v1_1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -5368,7 +5369,7 @@ hkex_chinaconnect_dropcopy_cccgbinary_v1_1.packet.dissect = function(buffer, pac
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 48 then
-      parent:add_proto_expert_info(hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_hkex_chinaconnect_dropcopy_cccgbinary_v1_1.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

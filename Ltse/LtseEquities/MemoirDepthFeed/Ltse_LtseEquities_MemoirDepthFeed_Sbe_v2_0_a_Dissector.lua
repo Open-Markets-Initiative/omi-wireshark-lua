@@ -115,11 +115,12 @@ omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.fields.session_shutdown = Proto
 omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.fields.message_index = ProtoField.new("Message Index", "ltse.ltseequities.memoirdepthfeed.sbe.v2.0.a.messageindex", ftypes.UINT16)
 omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "ltse.ltseequities.memoirdepthfeed.sbe.v2.0.a.messagesequencenumber", ftypes.UINT64)
 
--- Ltse LtseEquities MemoirDepthFeed Sbe 2.0.a Expert Info
-ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts = {}
-ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded = ProtoExpert.new("ltse.ltseequities.memoirdepthfeed.sbe.v2.0.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes = ProtoExpert.new("ltse.ltseequities.memoirdepthfeed.sbe.v2.0.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts = { ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded = ProtoExpert.new("omi.ltse.ltseequities.memoirdepthfeed.sbe.v2.0.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes = ProtoExpert.new("omi.ltse.ltseequities.memoirdepthfeed.sbe.v2.0.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Ltse LtseEquities MemoirDepthFeed Sbe 2.0.a Formatting
@@ -3339,9 +3340,9 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.sbe_message.dissect = function(buff
     parent = parent:add(omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.sbe_message.display(buffer, packet, parent)
@@ -3352,9 +3353,9 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.sbe_message.dissect = function(buff
     -- Skip element, add fields directly
     local decoded, failure = pcall(ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -3412,9 +3413,9 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.message.dissect = function(buffer, 
     parent = parent:add(omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.message.display(buffer, packet, parent)
@@ -3425,9 +3426,9 @@ ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_ltse_ltseequities_memoirdepthfeed_sbe_v2_0_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

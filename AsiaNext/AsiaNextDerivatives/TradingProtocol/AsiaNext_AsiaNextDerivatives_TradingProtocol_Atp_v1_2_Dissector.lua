@@ -114,12 +114,13 @@ omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_request_n
 omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_bust_message = ProtoField.new("Trade Bust Message", "asianext.asianextderivatives.tradingprotocol.atp.v1.2.tradebustmessage", ftypes.STRING, nil, nil, nil, "If a trade is invalidated, a Trade Bust message is sent to notify the trading Member.")
 omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_message = ProtoField.new("Trade Message", "asianext.asianextderivatives.tradingprotocol.atp.v1.2.trademessage", ftypes.STRING, nil, nil, nil, "The Trade message is published by AsiaNext when an order executes.")
 
--- AsiaNext AsiaNextDerivatives TradingProtocol Atp 1.2 Expert Info
-asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts = {}
-asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded = ProtoExpert.new("asianext.asianextderivatives.tradingprotocol.atp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes = ProtoExpert.new("asianext.asianextderivatives.tradingprotocol.atp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.msg_length_too_small = ProtoExpert.new("asianext.asianextderivatives.tradingprotocol.atp.v1.2.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts = { asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded, asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes, asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.msg_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded = ProtoExpert.new("omi.asianext.asianextderivatives.tradingprotocol.atp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes = ProtoExpert.new("omi.asianext.asianextderivatives.tradingprotocol.atp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.msg_length_too_small = ProtoExpert.new("omi.asianext.asianextderivatives.tradingprotocol.atp.v1.2.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- AsiaNext AsiaNextDerivatives TradingProtocol Atp 1.2 Formatting
@@ -3464,9 +3465,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.message.dissect = function
     parent = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(asianext_asianextderivatives_tradingprotocol_atp_v1_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.message.display(buffer, packet, parent)
@@ -3477,9 +3478,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.message.dissect = function
     -- Skip element, add fields directly
     local decoded, failure = pcall(asianext_asianextderivatives_tradingprotocol_atp_v1_2.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -3530,7 +3531,7 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.packet.dissect = function(
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 11 then
-      parent:add_proto_expert_info(asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

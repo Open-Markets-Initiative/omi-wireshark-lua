@@ -102,12 +102,13 @@ omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.fields.trade_capture_message = Pr
 omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.fields.trade_capture_response_message = ProtoField.new("Trade Capture Response Message", "a2x.a2xequities.tradingprotocol.atp.v2.9.3.tradecaptureresponsemessage", ftypes.STRING, nil, nil, nil, "A2X sends a Trade Capture Response Message to accept or reject a Trade Capture Message.")
 omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.fields.trade_message = ProtoField.new("Trade Message", "a2x.a2xequities.tradingprotocol.atp.v2.9.3.trademessage", ftypes.STRING, nil, nil, nil, "The Trade message is published when an order executes. The Trade message is also used to communicate indicative trade reports at lock time for Market at Close orders. Note that the price and tradeRef values will be zero for indicative trade reports published when MaC orders are matched at lock time.")
 
--- A2X A2XEquities TradingProtocol Atp 2.9.3 Expert Info
-a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts = {}
-a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.undecoded = ProtoExpert.new("a2x.a2xequities.tradingprotocol.atp.v2.9.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.trailing_bytes = ProtoExpert.new("a2x.a2xequities.tradingprotocol.atp.v2.9.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.length_too_small = ProtoExpert.new("a2x.a2xequities.tradingprotocol.atp.v2.9.3.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts = { a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.undecoded, a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.trailing_bytes, a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.undecoded = ProtoExpert.new("omi.a2x.a2xequities.tradingprotocol.atp.v2.9.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.trailing_bytes = ProtoExpert.new("omi.a2x.a2xequities.tradingprotocol.atp.v2.9.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.length_too_small = ProtoExpert.new("omi.a2x.a2xequities.tradingprotocol.atp.v2.9.3.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- A2X A2XEquities TradingProtocol Atp 2.9.3 Formatting
@@ -2846,9 +2847,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_3.message.dissect = function(buffer, of
     parent = parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(a2x_a2xequities_tradingprotocol_atp_v2_9_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = a2x_a2xequities_tradingprotocol_atp_v2_9_3.message.display(buffer, packet, parent)
@@ -2859,9 +2860,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_3.message.dissect = function(buffer, of
     -- Skip element, add fields directly
     local decoded, failure = pcall(a2x_a2xequities_tradingprotocol_atp_v2_9_3.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -2912,7 +2913,7 @@ a2x_a2xequities_tradingprotocol_atp_v2_9_3.packet.dissect = function(buffer, pac
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 7 then
-      parent:add_proto_expert_info(a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_a2x_a2xequities_tradingprotocol_atp_v2_9_3.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

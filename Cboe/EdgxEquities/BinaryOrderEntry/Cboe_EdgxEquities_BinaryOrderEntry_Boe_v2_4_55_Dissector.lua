@@ -464,10 +464,11 @@ omi_cboe_edgxequities_binaryorderentry_boe_v2_4_55.fields.param_group_index = Pr
 omi_cboe_edgxequities_binaryorderentry_boe_v2_4_55.fields.risk_group_i_ds_index = ProtoField.new("Risk Group I Ds Index", "cboe.edgxequities.binaryorderentry.boe.v2.4.55.riskgroupidsindex", ftypes.UINT16)
 omi_cboe_edgxequities_binaryorderentry_boe_v2_4_55.fields.unit_sequences_index = ProtoField.new("Unit Sequences Index", "cboe.edgxequities.binaryorderentry.boe.v2.4.55.unitsequencesindex", ftypes.UINT16)
 
--- Cboe EdgxEquities BinaryOrderEntry Boe 2.4.55 Expert Info
-cboe_edgxequities_binaryorderentry_boe_v2_4_55.experts = {}
-cboe_edgxequities_binaryorderentry_boe_v2_4_55.experts.message_length_too_small = ProtoExpert.new("cboe.edgxequities.binaryorderentry.boe.v2.4.55.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_edgxequities_binaryorderentry_boe_v2_4_55.experts = { cboe_edgxequities_binaryorderentry_boe_v2_4_55.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_edgxequities_binaryorderentry_boe_v2_4_55.experts.message_length_too_small = ProtoExpert.new("omi.cboe.edgxequities.binaryorderentry.boe.v2.4.55.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe EdgxEquities BinaryOrderEntry Boe 2.4.55 Formatting
@@ -13972,7 +13973,7 @@ function omi_cboe_edgxequities_binaryorderentry_boe_v2_4_55.dissector(buffer, pa
     local size = buffer(index + 2, 2):le_uint() + 2
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 10 then
-      parent:add_proto_expert_info(cboe_edgxequities_binaryorderentry_boe_v2_4_55.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_cboe_edgxequities_binaryorderentry_boe_v2_4_55.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
       return length
     end
 

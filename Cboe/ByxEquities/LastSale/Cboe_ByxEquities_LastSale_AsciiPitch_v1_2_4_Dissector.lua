@@ -50,12 +50,13 @@ omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.last_sale_extended_messag
 omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.last_sale_message = ProtoField.new("Last Sale Message", "cboe.byxequities.lastsale.asciipitch.v1.2.4.lastsalemessage", ftypes.STRING, nil, nil, nil, "Last Sale messages are sent when an order on the Cboe book is executed in whole or in part.")
 omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.trade_break_message = ProtoField.new("Trade Break Message", "cboe.byxequities.lastsale.asciipitch.v1.2.4.tradebreakmessage", ftypes.STRING, nil, nil, nil, "The Trade Break message is sent whenever an execution on Cboe is broken. Trade breaks are rare and only affect applications that rely upon Cboe execution-based data.")
 
--- Cboe ByxEquities LastSale AsciiPitch 1.2.4 Expert Info
-cboe_byxequities_lastsale_asciipitch_v1_2_4.experts = {}
-cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number = ProtoExpert.new("cboe.byxequities.lastsale.asciipitch.v1.2.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded = ProtoExpert.new("cboe.byxequities.lastsale.asciipitch.v1.2.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes = ProtoExpert.new("cboe.byxequities.lastsale.asciipitch.v1.2.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts = { cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number = ProtoExpert.new("omi.cboe.byxequities.lastsale.asciipitch.v1.2.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded = ProtoExpert.new("omi.cboe.byxequities.lastsale.asciipitch.v1.2.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes = ProtoExpert.new("omi.cboe.byxequities.lastsale.asciipitch.v1.2.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe ByxEquities LastSale AsciiPitch 1.2.4 Formatting
@@ -243,7 +244,7 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.executed_shares.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.executed_shares, range, value, "Executed Shares: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Executed Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -368,7 +369,7 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.price_long.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.price_long, range, value, "Price Long: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Price Long is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Price Long is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000000
@@ -407,7 +408,7 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.price_short.dissect = function(buffe
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.price_short, range, value, "Price Short: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Price Short is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Price Short is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -700,7 +701,7 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.timestamp.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1306,9 +1307,9 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.dissect = function(buffer, off
     parent = parent:add(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.display(buffer, packet, parent)
@@ -1319,9 +1320,9 @@ cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.dissect = function(buffer, off
     -- Skip element, add fields directly
     local decoded, failure = pcall(cboe_byxequities_lastsale_asciipitch_v1_2_4.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_cboe_byxequities_lastsale_asciipitch_v1_2_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

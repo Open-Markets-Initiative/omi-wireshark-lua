@@ -334,12 +334,13 @@ omi_bme_bmeequities_orderentry_bmegate_v1_6.fields.trading_session_status_messag
 -- Bme BmeEquities OrderEntry BmeGate 1.6 Generated Fields
 omi_bme_bmeequities_orderentry_bmegate_v1_6.fields.statistics_repeating_group_index = ProtoField.new("Statistics Repeating Group Index", "bme.bmeequities.orderentry.bmegate.v1.6.statisticsrepeatinggroupindex", ftypes.UINT16)
 
--- Bme BmeEquities OrderEntry BmeGate 1.6 Expert Info
-bme_bmeequities_orderentry_bmegate_v1_6.experts = {}
-bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded = ProtoExpert.new("bme.bmeequities.orderentry.bmegate.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-bme_bmeequities_orderentry_bmegate_v1_6.experts.trailing_bytes = ProtoExpert.new("bme.bmeequities.orderentry.bmegate.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-bme_bmeequities_orderentry_bmegate_v1_6.experts.message_size_too_small = ProtoExpert.new("bme.bmeequities.orderentry.bmegate.v1.6.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bme_bmeequities_orderentry_bmegate_v1_6.experts = { bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded, bme_bmeequities_orderentry_bmegate_v1_6.experts.trailing_bytes, bme_bmeequities_orderentry_bmegate_v1_6.experts.message_size_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded = ProtoExpert.new("omi.bme.bmeequities.orderentry.bmegate.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.bme.bmeequities.orderentry.bmegate.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.message_size_too_small = ProtoExpert.new("omi.bme.bmeequities.orderentry.bmegate.v1.6.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bme BmeEquities OrderEntry BmeGate 1.6 Formatting
@@ -13905,9 +13906,9 @@ bme_bmeequities_orderentry_bmegate_v1_6.message.dissect = function(buffer, offse
     parent = parent:add(omi_bme_bmeequities_orderentry_bmegate_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(bme_bmeequities_orderentry_bmegate_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bme_bmeequities_orderentry_bmegate_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = bme_bmeequities_orderentry_bmegate_v1_6.message.display(buffer, packet, parent)
@@ -13918,9 +13919,9 @@ bme_bmeequities_orderentry_bmegate_v1_6.message.dissect = function(buffer, offse
     -- Skip element, add fields directly
     local decoded, failure = pcall(bme_bmeequities_orderentry_bmegate_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bme_bmeequities_orderentry_bmegate_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -13950,7 +13951,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.packet.dissect = function(buffer, packet
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded, "Message Size runs past the end of the payload")
+      parent:add_proto_expert_info(omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.undecoded, "Message Size runs past the end of the payload")
       break
     end
 
@@ -13959,7 +13960,7 @@ bme_bmeequities_orderentry_bmegate_v1_6.packet.dissect = function(buffer, packet
 
     -- Stop where the size cannot hold what it is read from
     if message_size < 3 then
-      parent:add_proto_expert_info(bme_bmeequities_orderentry_bmegate_v1_6.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_bme_bmeequities_orderentry_bmegate_v1_6.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
       break
     end
 

@@ -173,13 +173,14 @@ omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.update_price_point_mess
 omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.message_index = ProtoField.new("Message Index", "nsekenya.nairobiequities.realtime.mitch.v1.22.messageindex", ftypes.UINT16)
 omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.timestamp = ProtoField.new("Timestamp", "nsekenya.nairobiequities.realtime.mitch.v1.22.timestamp", ftypes.UINT64)
 
--- NseKenya NairobiEquities RealTime Mitch 1.22 Expert Info
-nsekenya_nairobiequities_realtime_mitch_v1_22.experts = {}
-nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded = ProtoExpert.new("nsekenya.nairobiequities.realtime.mitch.v1.22.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes = ProtoExpert.new("nsekenya.nairobiequities.realtime.mitch.v1.22.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nsekenya_nairobiequities_realtime_mitch_v1_22.experts.message_length_too_small = ProtoExpert.new("nsekenya.nairobiequities.realtime.mitch.v1.22.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nsekenya_nairobiequities_realtime_mitch_v1_22.experts.uncounted = ProtoExpert.new("nsekenya.nairobiequities.realtime.mitch.v1.22.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts = { nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded, nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes, nsekenya_nairobiequities_realtime_mitch_v1_22.experts.message_length_too_small, nsekenya_nairobiequities_realtime_mitch_v1_22.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded = ProtoExpert.new("omi.nsekenya.nairobiequities.realtime.mitch.v1.22.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes = ProtoExpert.new("omi.nsekenya.nairobiequities.realtime.mitch.v1.22.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.message_length_too_small = ProtoExpert.new("omi.nsekenya.nairobiequities.realtime.mitch.v1.22.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.uncounted = ProtoExpert.new("omi.nsekenya.nairobiequities.realtime.mitch.v1.22.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- NseKenya NairobiEquities RealTime Mitch 1.22 Formatting
@@ -5509,9 +5510,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.message.dissect = function(buffer,
     parent = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nsekenya_nairobiequities_realtime_mitch_v1_22.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nsekenya_nairobiequities_realtime_mitch_v1_22.message.display(buffer, packet, parent)
@@ -5522,9 +5523,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.message.dissect = function(buffer,
     -- Skip element, add fields directly
     local decoded, failure = pcall(nsekenya_nairobiequities_realtime_mitch_v1_22.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -5617,7 +5618,7 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.packet.dissect = function(buffer, 
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded, "Message Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded, "Message Length runs past the end of the payload")
       break
     end
 
@@ -5626,7 +5627,7 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.packet.dissect = function(buffer, 
 
     -- Stop where the size cannot hold what it is read from
     if message_length < 3 then
-      parent:add_proto_expert_info(nsekenya_nairobiequities_realtime_mitch_v1_22.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Message Header")
       break
     end
 
@@ -5641,7 +5642,7 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.packet.dissect = function(buffer, 
 
   -- Bytes the count leaves are no entry it states
   if message_index >= message_count and index < end_of_payload then
-    parent:add_proto_expert_info(nsekenya_nairobiequities_realtime_mitch_v1_22.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
+    parent:add_proto_expert_info(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

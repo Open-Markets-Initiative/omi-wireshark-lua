@@ -25,12 +25,13 @@ omi_a2x_a2xequities_tcpheader_atp_v1.fields.message = ProtoField.new("Message", 
 omi_a2x_a2xequities_tcpheader_atp_v1.fields.message_header = ProtoField.new("Message Header", "a2x.a2xequities.tcpheader.atp.v1.messageheader", ftypes.STRING, nil, nil, nil, "A2X Atp message header")
 omi_a2x_a2xequities_tcpheader_atp_v1.fields.packet = ProtoField.new("Packet", "a2x.a2xequities.tcpheader.atp.v1.packet", ftypes.STRING, nil, nil, nil, "A2X Atp Tcp Message Block")
 
--- A2X A2XEquities TcpHeader Atp 1 Expert Info
-a2x_a2xequities_tcpheader_atp_v1.experts = {}
-a2x_a2xequities_tcpheader_atp_v1.experts.undecoded = ProtoExpert.new("a2x.a2xequities.tcpheader.atp.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes = ProtoExpert.new("a2x.a2xequities.tcpheader.atp.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-a2x_a2xequities_tcpheader_atp_v1.experts.length_too_small = ProtoExpert.new("a2x.a2xequities.tcpheader.atp.v1.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_a2x_a2xequities_tcpheader_atp_v1.experts = { a2x_a2xequities_tcpheader_atp_v1.experts.undecoded, a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes, a2x_a2xequities_tcpheader_atp_v1.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_a2x_a2xequities_tcpheader_atp_v1.experts.undecoded = ProtoExpert.new("omi.a2x.a2xequities.tcpheader.atp.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes = ProtoExpert.new("omi.a2x.a2xequities.tcpheader.atp.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_a2x_a2xequities_tcpheader_atp_v1.experts.length_too_small = ProtoExpert.new("omi.a2x.a2xequities.tcpheader.atp.v1.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -256,9 +257,9 @@ a2x_a2xequities_tcpheader_atp_v1.message.dissect = function(buffer, offset, pack
     parent = parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(a2x_a2xequities_tcpheader_atp_v1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, a2x_a2xequities_tcpheader_atp_v1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_a2x_a2xequities_tcpheader_atp_v1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = a2x_a2xequities_tcpheader_atp_v1.message.display(buffer, packet, parent)
@@ -269,9 +270,9 @@ a2x_a2xequities_tcpheader_atp_v1.message.dissect = function(buffer, offset, pack
     -- Skip element, add fields directly
     local decoded, failure = pcall(a2x_a2xequities_tcpheader_atp_v1.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, a2x_a2xequities_tcpheader_atp_v1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_a2x_a2xequities_tcpheader_atp_v1.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -322,7 +323,7 @@ a2x_a2xequities_tcpheader_atp_v1.packet.dissect = function(buffer, packet, paren
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 7 then
-      parent:add_proto_expert_info(a2x_a2xequities_tcpheader_atp_v1.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_a2x_a2xequities_tcpheader_atp_v1.experts.length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

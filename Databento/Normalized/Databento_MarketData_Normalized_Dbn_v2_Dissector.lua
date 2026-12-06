@@ -241,12 +241,13 @@ omi_databento_marketdata_normalized_dbn_v2.fields.partial_symbol_index = ProtoFi
 omi_databento_marketdata_normalized_dbn_v2.fields.symbol_index = ProtoField.new("Symbol Index", "databento.marketdata.normalized.dbn.v2.symbolindex", ftypes.UINT16)
 omi_databento_marketdata_normalized_dbn_v2.fields.symbol_mapping_index = ProtoField.new("Symbol Mapping Index", "databento.marketdata.normalized.dbn.v2.symbolmappingindex", ftypes.UINT16)
 
--- Databento MarketData Normalized Dbn 2 Expert Info
-databento_marketdata_normalized_dbn_v2.experts = {}
-databento_marketdata_normalized_dbn_v2.experts.undecoded = ProtoExpert.new("databento.marketdata.normalized.dbn.v2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-databento_marketdata_normalized_dbn_v2.experts.trailing_bytes = ProtoExpert.new("databento.marketdata.normalized.dbn.v2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-databento_marketdata_normalized_dbn_v2.experts.record_length_too_small = ProtoExpert.new("databento.marketdata.normalized.dbn.v2.recordlengthtoosmall", "Record Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_databento_marketdata_normalized_dbn_v2.experts = { databento_marketdata_normalized_dbn_v2.experts.undecoded, databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, databento_marketdata_normalized_dbn_v2.experts.record_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_databento_marketdata_normalized_dbn_v2.experts.undecoded = ProtoExpert.new("omi.databento.marketdata.normalized.dbn.v2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes = ProtoExpert.new("omi.databento.marketdata.normalized.dbn.v2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_databento_marketdata_normalized_dbn_v2.experts.record_length_too_small = ProtoExpert.new("omi.databento.marketdata.normalized.dbn.v2.recordlengthtoosmall", "Record Length too small to reach the end of its Record Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Databento MarketData Normalized Dbn 2 Formatting
@@ -5454,9 +5455,9 @@ databento_marketdata_normalized_dbn_v2.control_message.dissect = function(buffer
     parent = parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.control_message, buffer(offset, 0))
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v2.control_message.fields, bounded, offset, packet, parent, size_of_control_message)
     if not decoded then
-      undecoded(failure, parent, databento_marketdata_normalized_dbn_v2.experts.undecoded, "Control Message does not decode within its "..size_of_control_message.." bytes")
+      undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v2.experts.undecoded, "Control Message does not decode within its "..size_of_control_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, "Control Message reads "..(failure - offset).." of its "..size_of_control_message.." bytes")
+      parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Control Message reads "..(failure - offset).." of its "..size_of_control_message.." bytes")
     end
     parent:set_len(size_of_control_message)
     local display = databento_marketdata_normalized_dbn_v2.control_message.display(buffer, packet, parent)
@@ -5467,9 +5468,9 @@ databento_marketdata_normalized_dbn_v2.control_message.dissect = function(buffer
     -- Skip element, add fields directly
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v2.control_message.fields, bounded, offset, packet, parent, size_of_control_message)
     if not decoded then
-      undecoded(failure, parent, databento_marketdata_normalized_dbn_v2.experts.undecoded, "Control Message does not decode within its "..size_of_control_message.." bytes")
+      undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v2.experts.undecoded, "Control Message does not decode within its "..size_of_control_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, "Control Message reads "..(failure - offset).." of its "..size_of_control_message.." bytes")
+      parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Control Message reads "..(failure - offset).." of its "..size_of_control_message.." bytes")
     end
 
     return index
@@ -7233,9 +7234,9 @@ databento_marketdata_normalized_dbn_v2.record.dissect = function(buffer, offset,
     parent = parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.record, buffer(offset, 0))
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v2.record.fields, bounded, offset, packet, parent, size_of_record)
     if not decoded then
-      undecoded(failure, parent, databento_marketdata_normalized_dbn_v2.experts.undecoded, "Record does not decode within its "..size_of_record.." bytes")
+      undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v2.experts.undecoded, "Record does not decode within its "..size_of_record.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, "Record reads "..(failure - offset).." of its "..size_of_record.." bytes")
+      parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Record reads "..(failure - offset).." of its "..size_of_record.." bytes")
     end
     parent:set_len(size_of_record)
     local display = databento_marketdata_normalized_dbn_v2.record.display(buffer, packet, parent)
@@ -7246,9 +7247,9 @@ databento_marketdata_normalized_dbn_v2.record.dissect = function(buffer, offset,
     -- Skip element, add fields directly
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v2.record.fields, bounded, offset, packet, parent, size_of_record)
     if not decoded then
-      undecoded(failure, parent, databento_marketdata_normalized_dbn_v2.experts.undecoded, "Record does not decode within its "..size_of_record.." bytes")
+      undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v2.experts.undecoded, "Record does not decode within its "..size_of_record.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, "Record reads "..(failure - offset).." of its "..size_of_record.." bytes")
+      parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Record reads "..(failure - offset).." of its "..size_of_record.." bytes")
     end
 
     return index
@@ -7516,9 +7517,9 @@ databento_marketdata_normalized_dbn_v2.metadata.dissect = function(buffer, offse
     parent = parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.metadata, buffer(offset, 0))
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v2.metadata.fields, bounded, offset, packet, parent, size_of_metadata)
     if not decoded then
-      undecoded(failure, parent, databento_marketdata_normalized_dbn_v2.experts.undecoded, "Metadata does not decode within its "..size_of_metadata.." bytes")
+      undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v2.experts.undecoded, "Metadata does not decode within its "..size_of_metadata.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, "Metadata reads "..(failure - offset).." of its "..size_of_metadata.." bytes")
+      parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Metadata reads "..(failure - offset).." of its "..size_of_metadata.." bytes")
     end
     parent:set_len(size_of_metadata)
     local display = databento_marketdata_normalized_dbn_v2.metadata.display(buffer, packet, parent)
@@ -7529,9 +7530,9 @@ databento_marketdata_normalized_dbn_v2.metadata.dissect = function(buffer, offse
     -- Skip element, add fields directly
     local decoded, failure = pcall(databento_marketdata_normalized_dbn_v2.metadata.fields, bounded, offset, packet, parent, size_of_metadata)
     if not decoded then
-      undecoded(failure, parent, databento_marketdata_normalized_dbn_v2.experts.undecoded, "Metadata does not decode within its "..size_of_metadata.." bytes")
+      undecoded(failure, parent, omi_databento_marketdata_normalized_dbn_v2.experts.undecoded, "Metadata does not decode within its "..size_of_metadata.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, "Metadata reads "..(failure - offset).." of its "..size_of_metadata.." bytes")
+      parent:add_tvb_expert_info(omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Metadata reads "..(failure - offset).." of its "..size_of_metadata.." bytes")
     end
 
     return index
@@ -7890,7 +7891,7 @@ databento_marketdata_normalized_dbn_v2.gateway_stream.dissect = function(buffer,
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_record < 16 then
-      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v2.experts.record_length_too_small, "Record of "..size_of_record.." bytes ends inside its Record Header")
+      parent:add_proto_expert_info(omi_databento_marketdata_normalized_dbn_v2.experts.record_length_too_small, "Record of "..size_of_record.." bytes ends inside its Record Header")
       return end_of_payload
     end
 
@@ -7987,7 +7988,7 @@ databento_marketdata_normalized_dbn_v2.file.dissect = function(buffer, packet, p
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_record < 16 then
-      parent:add_proto_expert_info(databento_marketdata_normalized_dbn_v2.experts.record_length_too_small, "Record of "..size_of_record.." bytes ends inside its Record Header")
+      parent:add_proto_expert_info(omi_databento_marketdata_normalized_dbn_v2.experts.record_length_too_small, "Record of "..size_of_record.." bytes ends inside its Record Header")
       return end_of_payload
     end
 

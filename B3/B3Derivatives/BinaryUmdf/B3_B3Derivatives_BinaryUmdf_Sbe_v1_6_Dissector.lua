@@ -264,12 +264,13 @@ omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_legs_group_index = Pr
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.deprecated_underlyings_group_index = ProtoField.new("Deprecated Underlyings Group Index", "b3.b3derivatives.binaryumdf.sbe.v1.6.deprecatedunderlyingsgroupindex", ftypes.UINT16)
 omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_index = ProtoField.new("Snapshot Full Refresh Orders Mb O 71 Message No M D Entries Group Index", "b3.b3derivatives.binaryumdf.sbe.v1.6.snapshotfullrefreshordersmbo71messagenomdentriesgroupindex", ftypes.UINT16)
 
--- B3 B3Derivatives BinaryUmdf Sbe 1.6 Expert Info
-b3_b3derivatives_binaryumdf_sbe_v1_6.experts = {}
-b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded = ProtoExpert.new("b3.b3derivatives.binaryumdf.sbe.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-b3_b3derivatives_binaryumdf_sbe_v1_6.experts.trailing_bytes = ProtoExpert.new("b3.b3derivatives.binaryumdf.sbe.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-b3_b3derivatives_binaryumdf_sbe_v1_6.experts.message_length_too_small = ProtoExpert.new("b3.b3derivatives.binaryumdf.sbe.v1.6.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts = { b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded, b3_b3derivatives_binaryumdf_sbe_v1_6.experts.trailing_bytes, b3_b3derivatives_binaryumdf_sbe_v1_6.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded = ProtoExpert.new("omi.b3.b3derivatives.binaryumdf.sbe.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.b3.b3derivatives.binaryumdf.sbe.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.message_length_too_small = ProtoExpert.new("omi.b3.b3derivatives.binaryumdf.sbe.v1.6.messagelengthtoosmall", "Message Length too small to reach the end of its Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- B3 B3Derivatives BinaryUmdf Sbe 1.6 Formatting
@@ -8788,9 +8789,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.message.dissect = function(buffer, offset, 
     parent = parent:add(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(b3_b3derivatives_binaryumdf_sbe_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(b3_b3derivatives_binaryumdf_sbe_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = b3_b3derivatives_binaryumdf_sbe_v1_6.message.display(buffer, packet, parent)
@@ -8801,9 +8802,9 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.message.dissect = function(buffer, offset, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(b3_b3derivatives_binaryumdf_sbe_v1_6.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(b3_b3derivatives_binaryumdf_sbe_v1_6.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -8896,7 +8897,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.packet.dissect = function(buffer, packet, p
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded, "Message Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.undecoded, "Message Length runs past the end of the payload")
       break
     end
 
@@ -8905,7 +8906,7 @@ b3_b3derivatives_binaryumdf_sbe_v1_6.packet.dissect = function(buffer, packet, p
 
     -- Stop where the size cannot hold what it is read from
     if message_length < 4 then
-      parent:add_proto_expert_info(b3_b3derivatives_binaryumdf_sbe_v1_6.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Framing Header")
+      parent:add_proto_expert_info(omi_b3_b3derivatives_binaryumdf_sbe_v1_6.experts.message_length_too_small, "Message of "..message_length.." bytes ends inside its Framing Header")
       break
     end
 

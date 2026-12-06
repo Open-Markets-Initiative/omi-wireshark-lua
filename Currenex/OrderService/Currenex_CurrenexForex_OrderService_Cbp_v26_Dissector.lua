@@ -84,11 +84,12 @@ omi_currenex_currenexforex_orderservice_cbp_v26.fields.resend_request = ProtoFie
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade = ProtoField.new("Trade", "currenex.currenexforex.orderservice.cbp.v26.trade", ftypes.STRING, nil, nil, nil, "Trade execution notification")
 omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_pending = ProtoField.new("Trade Pending", "currenex.currenexforex.orderservice.cbp.v26.tradepending", ftypes.STRING, nil, nil, nil, "Trade notification linked to pending fill")
 
--- Currenex CurrenexForex OrderService Cbp 26 Expert Info
-currenex_currenexforex_orderservice_cbp_v26.experts = {}
-currenex_currenexforex_orderservice_cbp_v26.experts.undecoded = ProtoExpert.new("currenex.currenexforex.orderservice.cbp.v26.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes = ProtoExpert.new("currenex.currenexforex.orderservice.cbp.v26.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_currenex_currenexforex_orderservice_cbp_v26.experts = { currenex_currenexforex_orderservice_cbp_v26.experts.undecoded, currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_currenex_currenexforex_orderservice_cbp_v26.experts.undecoded = ProtoExpert.new("omi.currenex.currenexforex.orderservice.cbp.v26.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes = ProtoExpert.new("omi.currenex.currenexforex.orderservice.cbp.v26.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -2485,9 +2486,9 @@ currenex_currenexforex_orderservice_cbp_v26.frame.dissect = function(buffer, off
     parent = parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.frame, buffer(offset, 0))
     local decoded, failure = pcall(currenex_currenexforex_orderservice_cbp_v26.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, currenex_currenexforex_orderservice_cbp_v26.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_currenex_currenexforex_orderservice_cbp_v26.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
     parent:set_len(size_of_frame)
     local display = currenex_currenexforex_orderservice_cbp_v26.frame.display(buffer, packet, parent)
@@ -2498,9 +2499,9 @@ currenex_currenexforex_orderservice_cbp_v26.frame.dissect = function(buffer, off
     -- Skip element, add fields directly
     local decoded, failure = pcall(currenex_currenexforex_orderservice_cbp_v26.frame.fields, bounded, offset, packet, parent, size_of_frame)
     if not decoded then
-      undecoded(failure, parent, currenex_currenexforex_orderservice_cbp_v26.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
+      undecoded(failure, parent, omi_currenex_currenexforex_orderservice_cbp_v26.experts.undecoded, "Frame does not decode within its "..size_of_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes, "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
+      parent:add_tvb_expert_info(omi_currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Frame reads "..(failure - offset).." of its "..size_of_frame.." bytes")
     end
 
     return index

@@ -41,10 +41,11 @@ omi_nse_nsecm_snapshot_tbt_v6_8.fields.new_spread_order_message = ProtoField.new
 -- Nse NseCm Snapshot Tbt 6.8 Generated Fields
 omi_nse_nsecm_snapshot_tbt_v6_8.fields.message_index = ProtoField.new("Message Index", "nse.nsecm.snapshot.tbt.v6.8.messageindex", ftypes.UINT16)
 
--- Nse NseCm Snapshot Tbt 6.8 Expert Info
-nse_nsecm_snapshot_tbt_v6_8.experts = {}
-nse_nsecm_snapshot_tbt_v6_8.experts.size_too_small = ProtoExpert.new("nse.nsecm.snapshot.tbt.v6.8.sizetoosmall", "Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecm_snapshot_tbt_v6_8.experts = { nse_nsecm_snapshot_tbt_v6_8.experts.size_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nse_nsecm_snapshot_tbt_v6_8.experts.size_too_small = ProtoExpert.new("omi.nse.nsecm.snapshot.tbt.v6.8.sizetoosmall", "Size too small to reach the end of its Snapshot Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nse NseCm Snapshot Tbt 6.8 Formatting
@@ -744,7 +745,7 @@ function omi_nse_nsecm_snapshot_tbt_v6_8.dissector(buffer, packet, parent)
     local size = buffer(index + 2, 4):le_int()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 16 then
-      parent:add_proto_expert_info(nse_nsecm_snapshot_tbt_v6_8.experts.size_too_small, "Packet of "..size.." bytes ends inside its Snapshot Header")
+      parent:add_proto_expert_info(omi_nse_nsecm_snapshot_tbt_v6_8.experts.size_too_small, "Packet of "..size.." bytes ends inside its Snapshot Header")
       return length
     end
 

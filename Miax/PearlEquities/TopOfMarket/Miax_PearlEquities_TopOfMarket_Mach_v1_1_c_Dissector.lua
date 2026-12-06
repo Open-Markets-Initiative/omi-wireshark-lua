@@ -122,13 +122,14 @@ omi_miax_pearlequities_topofmarket_mach_v1_1_c.fields.login_matching_engine_inde
 omi_miax_pearlequities_topofmarket_mach_v1_1_c.fields.requested_matching_engine_index = ProtoField.new("Requested Matching Engine Index", "miax.pearlequities.topofmarket.mach.v1.1.c.requestedmatchingengineindex", ftypes.UINT16)
 omi_miax_pearlequities_topofmarket_mach_v1_1_c.fields.timestamp = ProtoField.new("Timestamp", "miax.pearlequities.topofmarket.mach.v1.1.c.timestamp", ftypes.UINT64)
 
--- Miax PearlEquities TopOfMarket Mach 1.1.c Expert Info
-miax_pearlequities_topofmarket_mach_v1_1_c.experts = {}
-miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded = ProtoExpert.new("miax.pearlequities.topofmarket.mach.v1.1.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes = ProtoExpert.new("miax.pearlequities.topofmarket.mach.v1.1.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-miax_pearlequities_topofmarket_mach_v1_1_c.experts.mach_packet_length_too_small = ProtoExpert.new("miax.pearlequities.topofmarket.mach.v1.1.c.machpacketlengthtoosmall", "Mach Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-miax_pearlequities_topofmarket_mach_v1_1_c.experts.esesm_packet_length_too_small = ProtoExpert.new("miax.pearlequities.topofmarket.mach.v1.1.c.esesmpacketlengthtoosmall", "Esesm Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts = { miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, miax_pearlequities_topofmarket_mach_v1_1_c.experts.mach_packet_length_too_small, miax_pearlequities_topofmarket_mach_v1_1_c.experts.esesm_packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded = ProtoExpert.new("omi.miax.pearlequities.topofmarket.mach.v1.1.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes = ProtoExpert.new("omi.miax.pearlequities.topofmarket.mach.v1.1.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.mach_packet_length_too_small = ProtoExpert.new("omi.miax.pearlequities.topofmarket.mach.v1.1.c.machpacketlengthtoosmall", "Mach Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.esesm_packet_length_too_small = ProtoExpert.new("omi.miax.pearlequities.topofmarket.mach.v1.1.c.esesmpacketlengthtoosmall", "Esesm Packet Length too small to reach the end of its Esesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax PearlEquities TopOfMarket Mach 1.1.c Formatting
@@ -2702,9 +2703,9 @@ miax_pearlequities_topofmarket_mach_v1_1_c.esesm_tcp_packet.dissect = function(b
     parent = parent:add(omi_miax_pearlequities_topofmarket_mach_v1_1_c.fields.esesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_pearlequities_topofmarket_mach_v1_1_c.esesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_esesm_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
     end
     parent:set_len(size_of_esesm_tcp_packet)
     local display = miax_pearlequities_topofmarket_mach_v1_1_c.esesm_tcp_packet.display(buffer, packet, parent)
@@ -2715,9 +2716,9 @@ miax_pearlequities_topofmarket_mach_v1_1_c.esesm_tcp_packet.dissect = function(b
     -- Skip element, add fields directly
     local decoded, failure = pcall(miax_pearlequities_topofmarket_mach_v1_1_c.esesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_esesm_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
     end
 
     return index
@@ -2768,7 +2769,7 @@ miax_pearlequities_topofmarket_mach_v1_1_c.tcp_packet.dissect = function(buffer,
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_esesm_tcp_packet < 3 then
-      parent:add_proto_expert_info(miax_pearlequities_topofmarket_mach_v1_1_c.experts.esesm_packet_length_too_small, "Esesm Tcp Packet of "..size_of_esesm_tcp_packet.." bytes ends inside its Esesm Packet Header")
+      parent:add_proto_expert_info(omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.esesm_packet_length_too_small, "Esesm Tcp Packet of "..size_of_esesm_tcp_packet.." bytes ends inside its Esesm Packet Header")
       return end_of_payload
     end
 
@@ -3553,9 +3554,9 @@ miax_pearlequities_topofmarket_mach_v1_1_c.mach_message.dissect = function(buffe
     parent = parent:add(omi_miax_pearlequities_topofmarket_mach_v1_1_c.fields.mach_message, buffer(offset, 0))
     local decoded, failure = pcall(miax_pearlequities_topofmarket_mach_v1_1_c.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
-      undecoded(failure, parent, miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+      undecoded(failure, parent, omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
+      parent:add_tvb_expert_info(omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
     parent:set_len(size_of_mach_message)
     local display = miax_pearlequities_topofmarket_mach_v1_1_c.mach_message.display(buffer, packet, parent)
@@ -3566,9 +3567,9 @@ miax_pearlequities_topofmarket_mach_v1_1_c.mach_message.dissect = function(buffe
     -- Skip element, add fields directly
     local decoded, failure = pcall(miax_pearlequities_topofmarket_mach_v1_1_c.mach_message.fields, bounded, offset, packet, parent, size_of_mach_message)
     if not decoded then
-      undecoded(failure, parent, miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
+      undecoded(failure, parent, omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Mach Message does not decode within its "..size_of_mach_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
+      parent:add_tvb_expert_info(omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Mach Message reads "..(failure - offset).." of its "..size_of_mach_message.." bytes")
     end
 
     return index
@@ -3606,7 +3607,7 @@ miax_pearlequities_topofmarket_mach_v1_1_c.udp_packet.dissect = function(buffer,
 
     -- Stop where the payload ends inside the next size
     if index + 8 + 2 > end_of_payload then
-      parent:add_proto_expert_info(miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Mach Packet Length runs past the end of the payload")
+      parent:add_proto_expert_info(omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.undecoded, "Mach Packet Length runs past the end of the payload")
       break
     end
 
@@ -3615,7 +3616,7 @@ miax_pearlequities_topofmarket_mach_v1_1_c.udp_packet.dissect = function(buffer,
 
     -- Stop where the size cannot hold what it is read from
     if mach_packet_length < 12 then
-      parent:add_proto_expert_info(miax_pearlequities_topofmarket_mach_v1_1_c.experts.mach_packet_length_too_small, "Mach Message of "..mach_packet_length.." bytes ends inside its Mach Packet Header")
+      parent:add_proto_expert_info(omi_miax_pearlequities_topofmarket_mach_v1_1_c.experts.mach_packet_length_too_small, "Mach Message of "..mach_packet_length.." bytes ends inside its Mach Packet Header")
       break
     end
 

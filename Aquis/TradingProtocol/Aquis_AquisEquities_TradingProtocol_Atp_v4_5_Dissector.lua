@@ -138,12 +138,13 @@ omi_aquis_aquisequities_tradingprotocol_atp_v4_5.fields.trade_capture_message = 
 omi_aquis_aquisequities_tradingprotocol_atp_v4_5.fields.trade_capture_response_message = ProtoField.new("Trade Capture Response Message", "aquis.aquisequities.tradingprotocol.atp.v4.5.tradecaptureresponsemessage", ftypes.STRING, nil, nil, nil, "Aquis sends a Trade Capture Response Message to accept or reject a Trade Capture Message.")
 omi_aquis_aquisequities_tradingprotocol_atp_v4_5.fields.trade_message = ProtoField.new("Trade Message", "aquis.aquisequities.tradingprotocol.atp.v4.5.trademessage", ftypes.STRING, nil, nil, nil, "The Trade message is published by Aquis when an order executes. The Trade message is also used to communicate indicative trade reports at lock time for Market at Close orders, and matched firm VWAP orders beginning their crossing duration.")
 
--- Aquis AquisEquities TradingProtocol Atp 4.5 Expert Info
-aquis_aquisequities_tradingprotocol_atp_v4_5.experts = {}
-aquis_aquisequities_tradingprotocol_atp_v4_5.experts.undecoded = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v4.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-aquis_aquisequities_tradingprotocol_atp_v4_5.experts.trailing_bytes = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v4.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-aquis_aquisequities_tradingprotocol_atp_v4_5.experts.msg_length_too_small = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v4.5.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts = { aquis_aquisequities_tradingprotocol_atp_v4_5.experts.undecoded, aquis_aquisequities_tradingprotocol_atp_v4_5.experts.trailing_bytes, aquis_aquisequities_tradingprotocol_atp_v4_5.experts.msg_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts.undecoded = ProtoExpert.new("omi.aquis.aquisequities.tradingprotocol.atp.v4.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts.trailing_bytes = ProtoExpert.new("omi.aquis.aquisequities.tradingprotocol.atp.v4.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts.msg_length_too_small = ProtoExpert.new("omi.aquis.aquisequities.tradingprotocol.atp.v4.5.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Aquis AquisEquities TradingProtocol Atp 4.5 Formatting
@@ -3989,9 +3990,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_5.message.dissect = function(buffer, 
     parent = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v4_5.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(aquis_aquisequities_tradingprotocol_atp_v4_5.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, aquis_aquisequities_tradingprotocol_atp_v4_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(aquis_aquisequities_tradingprotocol_atp_v4_5.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = aquis_aquisequities_tradingprotocol_atp_v4_5.message.display(buffer, packet, parent)
@@ -4002,9 +4003,9 @@ aquis_aquisequities_tradingprotocol_atp_v4_5.message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(aquis_aquisequities_tradingprotocol_atp_v4_5.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, aquis_aquisequities_tradingprotocol_atp_v4_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(aquis_aquisequities_tradingprotocol_atp_v4_5.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -4055,7 +4056,7 @@ aquis_aquisequities_tradingprotocol_atp_v4_5.packet.dissect = function(buffer, p
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_message < 7 then
-      parent:add_proto_expert_info(aquis_aquisequities_tradingprotocol_atp_v4_5.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_aquis_aquisequities_tradingprotocol_atp_v4_5.experts.msg_length_too_small, "Message of "..size_of_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

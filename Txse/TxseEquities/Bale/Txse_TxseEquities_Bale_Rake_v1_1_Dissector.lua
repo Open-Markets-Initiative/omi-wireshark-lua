@@ -89,11 +89,12 @@ omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_message = Pro
 -- Txse TxseEquities Bale Rake 1.1 Generated Fields
 omi_txse_txseequities_bale_rake_v1_1.fields.udp_sequenced_message_index = ProtoField.new("Udp Sequenced Message Index", "txse.txseequities.bale.rake.v1.1.udpsequencedmessageindex", ftypes.UINT16)
 
--- Txse TxseEquities Bale Rake 1.1 Expert Info
-txse_txseequities_bale_rake_v1_1.experts = {}
-txse_txseequities_bale_rake_v1_1.experts.undecoded = ProtoExpert.new("txse.txseequities.bale.rake.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-txse_txseequities_bale_rake_v1_1.experts.trailing_bytes = ProtoExpert.new("txse.txseequities.bale.rake.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_txse_txseequities_bale_rake_v1_1.experts = { txse_txseequities_bale_rake_v1_1.experts.undecoded, txse_txseequities_bale_rake_v1_1.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_txse_txseequities_bale_rake_v1_1.experts.undecoded = ProtoExpert.new("omi.txse.txseequities.bale.rake.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_bale_rake_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.txse.txseequities.bale.rake.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Txse TxseEquities Bale Rake 1.1 Formatting
@@ -2163,9 +2164,9 @@ txse_txseequities_bale_rake_v1_1.udp_sequenced_message.dissect = function(buffer
     parent = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.udp_sequenced_message, buffer(offset, 0))
     local decoded, failure = pcall(txse_txseequities_bale_rake_v1_1.udp_sequenced_message.fields, bounded, offset, packet, parent, size_of_udp_sequenced_message, udp_sequenced_message_index)
     if not decoded then
-      undecoded(failure, parent, txse_txseequities_bale_rake_v1_1.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
+      undecoded(failure, parent, omi_txse_txseequities_bale_rake_v1_1.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(txse_txseequities_bale_rake_v1_1.experts.trailing_bytes, "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
+      parent:add_tvb_expert_info(omi_txse_txseequities_bale_rake_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
     end
     parent:set_len(size_of_udp_sequenced_message)
     local display = txse_txseequities_bale_rake_v1_1.udp_sequenced_message.display(buffer, packet, parent)
@@ -2176,9 +2177,9 @@ txse_txseequities_bale_rake_v1_1.udp_sequenced_message.dissect = function(buffer
     -- Skip element, add fields directly
     local decoded, failure = pcall(txse_txseequities_bale_rake_v1_1.udp_sequenced_message.fields, bounded, offset, packet, parent, size_of_udp_sequenced_message, udp_sequenced_message_index)
     if not decoded then
-      undecoded(failure, parent, txse_txseequities_bale_rake_v1_1.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
+      undecoded(failure, parent, omi_txse_txseequities_bale_rake_v1_1.experts.undecoded, "Udp Sequenced Message does not decode within its "..size_of_udp_sequenced_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(txse_txseequities_bale_rake_v1_1.experts.trailing_bytes, "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
+      parent:add_tvb_expert_info(omi_txse_txseequities_bale_rake_v1_1.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Udp Sequenced Message reads "..(failure - offset).." of its "..size_of_udp_sequenced_message.." bytes")
     end
 
     return index

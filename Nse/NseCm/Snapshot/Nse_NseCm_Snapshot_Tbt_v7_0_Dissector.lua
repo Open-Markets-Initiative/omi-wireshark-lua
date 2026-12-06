@@ -55,13 +55,14 @@ omi_nse_nsecm_snapshot_tbt_v7_0.fields.order_book_snapshot_recovery_response_mes
 -- Nse NseCm Snapshot Tbt 7.0 Generated Fields
 omi_nse_nsecm_snapshot_tbt_v7_0.fields.message_index = ProtoField.new("Message Index", "nse.nsecm.snapshot.tbt.v7.0.messageindex", ftypes.UINT16)
 
--- Nse NseCm Snapshot Tbt 7.0 Expert Info
-nse_nsecm_snapshot_tbt_v7_0.experts = {}
-nse_nsecm_snapshot_tbt_v7_0.experts.size_too_small = ProtoExpert.new("nse.nsecm.snapshot.tbt.v7.0.sizetoosmall", "Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsecm_snapshot_tbt_v7_0.experts.message_length_too_small = ProtoExpert.new("nse.nsecm.snapshot.tbt.v7.0.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsecm_snapshot_tbt_v7_0.experts.client_message_type_unknown = ProtoExpert.new("nse.nsecm.snapshot.tbt.v7.0.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
-nse_nsecm_snapshot_tbt_v7_0.experts.response_message_type_unknown = ProtoExpert.new("nse.nsecm.snapshot.tbt.v7.0.responsemessagetypeunknown", "Response Message Type names nothing Response Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nsecm_snapshot_tbt_v7_0.experts = { nse_nsecm_snapshot_tbt_v7_0.experts.size_too_small, nse_nsecm_snapshot_tbt_v7_0.experts.message_length_too_small, nse_nsecm_snapshot_tbt_v7_0.experts.client_message_type_unknown, nse_nsecm_snapshot_tbt_v7_0.experts.response_message_type_unknown }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nse_nsecm_snapshot_tbt_v7_0.experts.size_too_small = ProtoExpert.new("omi.nse.nsecm.snapshot.tbt.v7.0.sizetoosmall", "Size too small to reach the end of its Snapshot Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecm_snapshot_tbt_v7_0.experts.message_length_too_small = ProtoExpert.new("omi.nse.nsecm.snapshot.tbt.v7.0.messagelengthtoosmall", "Message Length too small to reach the end of its Stream Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecm_snapshot_tbt_v7_0.experts.client_message_type_unknown = ProtoExpert.new("omi.nse.nsecm.snapshot.tbt.v7.0.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecm_snapshot_tbt_v7_0.experts.response_message_type_unknown = ProtoExpert.new("omi.nse.nsecm.snapshot.tbt.v7.0.responsemessagetypeunknown", "Response Message Type names nothing Response Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nse NseCm Snapshot Tbt 7.0 Formatting
@@ -728,7 +729,7 @@ nse_nsecm_snapshot_tbt_v7_0.response_message.fields = function(buffer, offset, p
 
     -- Stop where the entry's dispatch names nothing it dissects
     if index <= start_of_entry then
-      parent:add_proto_expert_info(nse_nsecm_snapshot_tbt_v7_0.experts.response_message_type_unknown, "Response Message Type "..tostring(response_message_type).." names nothing Response Payload dissects")
+      parent:add_proto_expert_info(omi_nse_nsecm_snapshot_tbt_v7_0.experts.response_message_type_unknown, "Response Message Type "..tostring(response_message_type).." names nothing Response Payload dissects")
       break
     end
   end
@@ -925,7 +926,7 @@ nse_nsecm_snapshot_tbt_v7_0.client_message.fields = function(buffer, offset, pac
 
     -- Stop where the entry's dispatch names nothing it dissects
     if index <= start_of_entry then
-      parent:add_proto_expert_info(nse_nsecm_snapshot_tbt_v7_0.experts.client_message_type_unknown, "Client Message Type "..tostring(client_message_type).." names nothing Client Payload dissects")
+      parent:add_proto_expert_info(omi_nse_nsecm_snapshot_tbt_v7_0.experts.client_message_type_unknown, "Client Message Type "..tostring(client_message_type).." names nothing Client Payload dissects")
       break
     end
   end
@@ -1389,7 +1390,7 @@ function omi_nse_nsecm_snapshot_tbt_v7_0.dissector(buffer, packet, parent)
       local size = buffer(index + 2, 4):le_int()
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 16 then
-        parent:add_proto_expert_info(nse_nsecm_snapshot_tbt_v7_0.experts.size_too_small, "Packet of "..size.." bytes ends inside its Snapshot Header")
+        parent:add_proto_expert_info(omi_nse_nsecm_snapshot_tbt_v7_0.experts.size_too_small, "Packet of "..size.." bytes ends inside its Snapshot Header")
         return length
       end
 
@@ -1418,7 +1419,7 @@ function omi_nse_nsecm_snapshot_tbt_v7_0.dissector(buffer, packet, parent)
       local size = buffer(index, 2):le_int()
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 8 then
-        parent:add_proto_expert_info(nse_nsecm_snapshot_tbt_v7_0.experts.message_length_too_small, "Response Packet of "..size.." bytes ends inside its Stream Header")
+        parent:add_proto_expert_info(omi_nse_nsecm_snapshot_tbt_v7_0.experts.message_length_too_small, "Response Packet of "..size.." bytes ends inside its Stream Header")
         return length
       end
 

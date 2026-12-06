@@ -82,11 +82,12 @@ omi_n24x_24xequities_memoirlastsale_sbe_v1_3.fields.trading_session_status_messa
 -- 24X 24XEquities MemoirLastSale Sbe 1.3 Generated Fields
 omi_n24x_24xequities_memoirlastsale_sbe_v1_3.fields.message_index = ProtoField.new("Message Index", "24x.24xequities.memoirlastsale.sbe.v1.3.messageindex", ftypes.UINT16)
 
--- 24X 24XEquities MemoirLastSale Sbe 1.3 Expert Info
-n24x_24xequities_memoirlastsale_sbe_v1_3.experts = {}
-n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded = ProtoExpert.new("24x.24xequities.memoirlastsale.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("24x.24xequities.memoirlastsale.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts = { n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded = ProtoExpert.new("omi.24x.24xequities.memoirlastsale.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.24x.24xequities.memoirlastsale.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- 24X 24XEquities MemoirLastSale Sbe 1.3 Formatting
@@ -2089,9 +2090,9 @@ n24x_24xequities_memoirlastsale_sbe_v1_3.sbe_message.dissect = function(buffer, 
     parent = parent:add(omi_n24x_24xequities_memoirlastsale_sbe_v1_3.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(n24x_24xequities_memoirlastsale_sbe_v1_3.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = n24x_24xequities_memoirlastsale_sbe_v1_3.sbe_message.display(buffer, packet, parent)
@@ -2102,9 +2103,9 @@ n24x_24xequities_memoirlastsale_sbe_v1_3.sbe_message.dissect = function(buffer, 
     -- Skip element, add fields directly
     local decoded, failure = pcall(n24x_24xequities_memoirlastsale_sbe_v1_3.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -2156,9 +2157,9 @@ n24x_24xequities_memoirlastsale_sbe_v1_3.message.dissect = function(buffer, offs
     parent = parent:add(omi_n24x_24xequities_memoirlastsale_sbe_v1_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(n24x_24xequities_memoirlastsale_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = n24x_24xequities_memoirlastsale_sbe_v1_3.message.display(buffer, packet, parent)
@@ -2169,9 +2170,9 @@ n24x_24xequities_memoirlastsale_sbe_v1_3.message.dissect = function(buffer, offs
     -- Skip element, add fields directly
     local decoded, failure = pcall(n24x_24xequities_memoirlastsale_sbe_v1_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_n24x_24xequities_memoirlastsale_sbe_v1_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

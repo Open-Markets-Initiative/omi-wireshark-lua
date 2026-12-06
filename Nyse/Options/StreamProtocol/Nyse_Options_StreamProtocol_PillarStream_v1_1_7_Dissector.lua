@@ -58,10 +58,11 @@ omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.open_response = Proto
 omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.server_seq_msg = ProtoField.new("Server Seq Msg", "nyse.options.streamprotocol.pillarstream.v1.1.7.serverseqmsg", ftypes.STRING, nil, nil, nil, "Used to transmit a stream message")
 omi_nyse_options_streamprotocol_pillarstream_v1_1_7.fields.stream_avail = ProtoField.new("Stream Avail", "nyse.options.streamprotocol.pillarstream.v1.1.7.streamavail", ftypes.STRING, nil, nil, nil, "The message contains stream ID and sequence of next message on stream")
 
--- Nyse Options StreamProtocol PillarStream 1.1.7 Expert Info
-nyse_options_streamprotocol_pillarstream_v1_1_7.experts = {}
-nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small = ProtoExpert.new("nyse.options.streamprotocol.pillarstream.v1.1.7.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_options_streamprotocol_pillarstream_v1_1_7.experts = { nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small = ProtoExpert.new("omi.nyse.options.streamprotocol.pillarstream.v1.1.7.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse Options StreamProtocol PillarStream 1.1.7 Formatting
@@ -1711,7 +1712,7 @@ function omi_nyse_options_streamprotocol_pillarstream_v1_1_7.dissector(buffer, p
       local size = buffer(index + 2, 2):le_uint()
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 4 then
-        parent:add_proto_expert_info(nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small, "Client Pillar Message of "..size.." bytes ends inside its Msg Header")
+        parent:add_proto_expert_info(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small, "Client Pillar Message of "..size.." bytes ends inside its Msg Header")
         return length
       end
 
@@ -1748,7 +1749,7 @@ function omi_nyse_options_streamprotocol_pillarstream_v1_1_7.dissector(buffer, p
     local size = buffer(index + 2, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 4 then
-      parent:add_proto_expert_info(nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small, "Server Pillar Message of "..size.." bytes ends inside its Msg Header")
+      parent:add_proto_expert_info(omi_nyse_options_streamprotocol_pillarstream_v1_1_7.experts.msg_length_too_small, "Server Pillar Message of "..size.." bytes ends inside its Msg Header")
       return length
     end
 

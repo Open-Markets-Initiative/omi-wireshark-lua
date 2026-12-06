@@ -68,12 +68,13 @@ omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.login_rejected_packet = Prot
 omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.login_request_packet = ProtoField.new("Login Request Packet", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.loginrequestpacket", ftypes.STRING, nil, nil, nil, "The SoupTcp client must send a Login Request Packet immediately upon establishing a new TCP/IP socket connection to the server.")
 omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Unsequenced Data Packets act as an envelope to carry the actual data messages that are transferred from the client to the server. These messages are not sequenced and may be lost in the event of a socket failure.")
 
--- Nasdaq NasdaqCanada Chixmmd Glimpse 1.0 Expert Info
-nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts = {}
-nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number = ProtoExpert.new("nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded = ProtoExpert.new("nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes = ProtoExpert.new("nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts = { nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded = ProtoExpert.new("omi.nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nasdaqcanada.chixmmd.glimpse.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NasdaqCanada Chixmmd Glimpse 1.0 Formatting
@@ -281,7 +282,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.accepted_sequence_number.dissect = func
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -342,7 +343,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.board_lot_size.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.board_lot_size, range, value, "Board Lot Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Board Lot Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Board Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -380,7 +381,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.broker.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.broker, range, value, "Broker: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Broker is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Broker is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -603,7 +604,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.long_price.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.long_price, range, value, "Long Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Long Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Long Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000000
@@ -642,7 +643,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.long_shares.dissect = function(buffer, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.long_shares, range, value, "Long Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Long Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Long Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -710,7 +711,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.order_reference.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.order_reference, range, value, "Order Reference: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Order Reference is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Order Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -777,7 +778,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.price.dissect = function(buffer, offset
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -839,7 +840,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.requested_sequence_number.dissect = fun
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -954,7 +955,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.shares.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.shares, range, value, "Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1099,7 +1100,7 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.timestamp.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1763,9 +1764,9 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_frame.dissect = function(buffer,
     parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.server_frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_frame.display(buffer, packet, parent)
@@ -1776,9 +1777,9 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_frame.dissect = function(buffer,
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -2046,9 +2047,9 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_frame.dissect = function(buffer,
     parent = parent:add(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.fields.client_frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_frame.display(buffer, packet, parent)
@@ -2059,9 +2060,9 @@ nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_frame.dissect = function(buffer,
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_nasdaqcanada_chixmmd_glimpse_v1_0.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index

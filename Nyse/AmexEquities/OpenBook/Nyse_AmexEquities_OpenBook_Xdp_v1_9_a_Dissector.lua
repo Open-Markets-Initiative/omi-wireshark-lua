@@ -71,13 +71,14 @@ omi_nyse_amexequities_openbook_xdp_v1_9_a.fields.modify_order_message = ProtoFie
 omi_nyse_amexequities_openbook_xdp_v1_9_a.fields.message_index = ProtoField.new("Message Index", "nyse.amexequities.openbook.xdp.v1.9.a.messageindex", ftypes.UINT16)
 omi_nyse_amexequities_openbook_xdp_v1_9_a.fields.timestamp = ProtoField.new("Timestamp", "nyse.amexequities.openbook.xdp.v1.9.a.timestamp", ftypes.UINT64)
 
--- Nyse AmexEquities OpenBook Xdp 1.9.a Expert Info
-nyse_amexequities_openbook_xdp_v1_9_a.experts = {}
-nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded = ProtoExpert.new("nyse.amexequities.openbook.xdp.v1.9.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nyse_amexequities_openbook_xdp_v1_9_a.experts.trailing_bytes = ProtoExpert.new("nyse.amexequities.openbook.xdp.v1.9.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nyse_amexequities_openbook_xdp_v1_9_a.experts.message_size_too_small = ProtoExpert.new("nyse.amexequities.openbook.xdp.v1.9.a.messagesizetoosmall", "Message Size smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nyse_amexequities_openbook_xdp_v1_9_a.experts.uncounted = ProtoExpert.new("nyse.amexequities.openbook.xdp.v1.9.a.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nyse_amexequities_openbook_xdp_v1_9_a.experts = { nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded, nyse_amexequities_openbook_xdp_v1_9_a.experts.trailing_bytes, nyse_amexequities_openbook_xdp_v1_9_a.experts.message_size_too_small, nyse_amexequities_openbook_xdp_v1_9_a.experts.uncounted }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded = ProtoExpert.new("omi.nyse.amexequities.openbook.xdp.v1.9.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.trailing_bytes = ProtoExpert.new("omi.nyse.amexequities.openbook.xdp.v1.9.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.message_size_too_small = ProtoExpert.new("omi.nyse.amexequities.openbook.xdp.v1.9.a.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.uncounted = ProtoExpert.new("omi.nyse.amexequities.openbook.xdp.v1.9.a.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse AmexEquities OpenBook Xdp 1.9.a Formatting
@@ -1822,9 +1823,9 @@ nyse_amexequities_openbook_xdp_v1_9_a.message.dissect = function(buffer, offset,
     parent = parent:add(omi_nyse_amexequities_openbook_xdp_v1_9_a.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nyse_amexequities_openbook_xdp_v1_9_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_amexequities_openbook_xdp_v1_9_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nyse_amexequities_openbook_xdp_v1_9_a.message.display(buffer, packet, parent)
@@ -1835,9 +1836,9 @@ nyse_amexequities_openbook_xdp_v1_9_a.message.dissect = function(buffer, offset,
     -- Skip element, add fields directly
     local decoded, failure = pcall(nyse_amexequities_openbook_xdp_v1_9_a.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nyse_amexequities_openbook_xdp_v1_9_a.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index
@@ -1999,7 +2000,7 @@ nyse_amexequities_openbook_xdp_v1_9_a.packet.dissect = function(buffer, packet, 
 
     -- Stop where the payload ends inside the next size
     if index + 2 > end_of_payload then
-      parent:add_proto_expert_info(nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded, "Message Size runs past the end of the payload")
+      parent:add_proto_expert_info(omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.undecoded, "Message Size runs past the end of the payload")
       break
     end
 
@@ -2008,7 +2009,7 @@ nyse_amexequities_openbook_xdp_v1_9_a.packet.dissect = function(buffer, packet, 
 
     -- Stop where the size cannot hold what it is read from
     if message_size < 4 then
-      parent:add_proto_expert_info(nyse_amexequities_openbook_xdp_v1_9_a.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.message_size_too_small, "Message of "..message_size.." bytes ends inside its Message Header")
       break
     end
 
@@ -2023,7 +2024,7 @@ nyse_amexequities_openbook_xdp_v1_9_a.packet.dissect = function(buffer, packet, 
 
   -- Bytes the count leaves are no entry it states
   if message_index >= message_count and index < end_of_payload then
-    parent:add_proto_expert_info(nyse_amexequities_openbook_xdp_v1_9_a.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
+    parent:add_proto_expert_info(omi_nyse_amexequities_openbook_xdp_v1_9_a.experts.uncounted, "Bytes remain past the "..message_count.." Message the count states")
   end
 
   return index

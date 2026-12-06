@@ -262,10 +262,11 @@ omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.open_response =
 omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.server_seq_msg = ProtoField.new("Server Seq Msg", "nyse.nationalequities.binarygateway.pillarstream.v6.0.serverseqmsg", ftypes.STRING, nil, nil, nil, "Used to transmit a stream message")
 omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.fields.stream_avail = ProtoField.new("Stream Avail", "nyse.nationalequities.binarygateway.pillarstream.v6.0.streamavail", ftypes.STRING, nil, nil, nil, "The message contains stream ID and sequence of next message on stream")
 
--- Nyse NationalEquities BinaryGateway PillarStream 6.0 Expert Info
-nyse_nationalequities_binarygateway_pillarstream_v6_0.experts = {}
-nyse_nationalequities_binarygateway_pillarstream_v6_0.experts.msg_length_too_small = ProtoExpert.new("nyse.nationalequities.binarygateway.pillarstream.v6.0.msglengthtoosmall", "Msg Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.experts = { nyse_nationalequities_binarygateway_pillarstream_v6_0.experts.msg_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.experts.msg_length_too_small = ProtoExpert.new("omi.nyse.nationalequities.binarygateway.pillarstream.v6.0.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse NationalEquities BinaryGateway PillarStream 6.0 Formatting
@@ -9326,7 +9327,7 @@ function omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.dissector(buf
       local size = buffer(index + 2, 2):le_uint()
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 4 then
-        parent:add_proto_expert_info(nyse_nationalequities_binarygateway_pillarstream_v6_0.experts.msg_length_too_small, "Client Pillar Message of "..size.." bytes ends inside its Msg Header")
+        parent:add_proto_expert_info(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.experts.msg_length_too_small, "Client Pillar Message of "..size.." bytes ends inside its Msg Header")
         return length
       end
 
@@ -9363,7 +9364,7 @@ function omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.dissector(buf
     local size = buffer(index + 2, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 4 then
-      parent:add_proto_expert_info(nyse_nationalequities_binarygateway_pillarstream_v6_0.experts.msg_length_too_small, "Server Pillar Message of "..size.." bytes ends inside its Msg Header")
+      parent:add_proto_expert_info(omi_nyse_nationalequities_binarygateway_pillarstream_v6_0.experts.msg_length_too_small, "Server Pillar Message of "..size.." bytes ends inside its Msg Header")
       return length
     end
 

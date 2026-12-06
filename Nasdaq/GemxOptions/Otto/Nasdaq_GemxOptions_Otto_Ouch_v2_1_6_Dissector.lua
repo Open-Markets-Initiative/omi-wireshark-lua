@@ -209,13 +209,14 @@ omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.fields.complex_instrument_legs_index = P
 omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.fields.trade_splits_index = ProtoField.new("Trade Splits Index", "nasdaq.gemxoptions.otto.ouch.v2.1.6.tradesplitsindex", ftypes.UINT16)
 omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "nasdaq.gemxoptions.otto.ouch.v2.1.6.sequenceddatapacketsequencenumber", ftypes.UINT64)
 
--- Nasdaq GemxOptions Otto Ouch 2.1.6 Expert Info
-nasdaq_gemxoptions_otto_ouch_v2_1_6.experts = {}
-nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.not_a_number = ProtoExpert.new("nasdaq.gemxoptions.otto.ouch.v2.1.6.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded = ProtoExpert.new("nasdaq.gemxoptions.otto.ouch.v2.1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes = ProtoExpert.new("nasdaq.gemxoptions.otto.ouch.v2.1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.packet_length_too_small = ProtoExpert.new("nasdaq.gemxoptions.otto.ouch.v2.1.6.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts = { nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.not_a_number, nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.not_a_number = ProtoExpert.new("omi.nasdaq.gemxoptions.otto.ouch.v2.1.6.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded = ProtoExpert.new("omi.nasdaq.gemxoptions.otto.ouch.v2.1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.gemxoptions.otto.ouch.v2.1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.gemxoptions.otto.ouch.v2.1.6.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq GemxOptions Otto Ouch 2.1.6 Formatting
@@ -426,7 +427,7 @@ nasdaq_gemxoptions_otto_ouch_v2_1_6.accepted_sequence_number.dissect = function(
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3402,7 +3403,7 @@ nasdaq_gemxoptions_otto_ouch_v2_1_6.requested_sequence_number.dissect = function
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -6220,9 +6221,9 @@ nasdaq_gemxoptions_otto_ouch_v2_1_6.server_soup_bin_tcp_packet.dissect = functio
     parent = parent:add(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_gemxoptions_otto_ouch_v2_1_6.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_bin_tcp_packet)
     local display = nasdaq_gemxoptions_otto_ouch_v2_1_6.server_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -6233,9 +6234,9 @@ nasdaq_gemxoptions_otto_ouch_v2_1_6.server_soup_bin_tcp_packet.dissect = functio
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_gemxoptions_otto_ouch_v2_1_6.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -6294,7 +6295,7 @@ nasdaq_gemxoptions_otto_ouch_v2_1_6.server_packet.dissect = function(buffer, pac
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
+      parent:add_proto_expert_info(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
       return end_of_payload
     end
 
@@ -7607,9 +7608,9 @@ nasdaq_gemxoptions_otto_ouch_v2_1_6.client_soup_bin_tcp_packet.dissect = functio
     parent = parent:add(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_gemxoptions_otto_ouch_v2_1_6.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_bin_tcp_packet)
     local display = nasdaq_gemxoptions_otto_ouch_v2_1_6.client_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -7620,9 +7621,9 @@ nasdaq_gemxoptions_otto_ouch_v2_1_6.client_soup_bin_tcp_packet.dissect = functio
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_gemxoptions_otto_ouch_v2_1_6.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -7673,7 +7674,7 @@ nasdaq_gemxoptions_otto_ouch_v2_1_6.client_packet.dissect = function(buffer, pac
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
+      parent:add_proto_expert_info(omi_nasdaq_gemxoptions_otto_ouch_v2_1_6.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
       return end_of_payload
     end
 

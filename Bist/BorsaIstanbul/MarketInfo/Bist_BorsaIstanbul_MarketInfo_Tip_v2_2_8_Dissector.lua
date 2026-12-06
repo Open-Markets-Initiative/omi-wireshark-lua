@@ -54,14 +54,6 @@ omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_data_packet = Pr
 -- Bist BorsaIstanbul MarketInfo Tip 2.2.8 Generated Fields
 omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_data_packet_sequence_number = ProtoField.new("Sequenced Data Packet Sequence Number", "bist.borsaistanbul.marketinfo.tip.v2.2.8.sequenceddatapacketsequencenumber", ftypes.UINT64)
 
--- Bist BorsaIstanbul MarketInfo Tip 2.2.8 Expert Info
-bist_borsaistanbul_marketinfo_tip_v2_2_8.experts = {}
-bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number = ProtoExpert.new("bist.borsaistanbul.marketinfo.tip.v2.2.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded = ProtoExpert.new("bist.borsaistanbul.marketinfo.tip.v2.2.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes = ProtoExpert.new("bist.borsaistanbul.marketinfo.tip.v2.2.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.packet_length_too_small = ProtoExpert.new("bist.borsaistanbul.marketinfo.tip.v2.2.8.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts = { bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number, bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.packet_length_too_small }
-
 -----------------------------------------------------------------------
 -- Declare Tip Fields
 -----------------------------------------------------------------------
@@ -10791,7 +10783,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.accepted_sequence_number.dissect = func
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -10976,7 +10968,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.requested_sequence_number.dissect = fun
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -11469,9 +11461,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet.dissect = fu
     parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.server_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_server_soup_bin_tcp_packet)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -11482,9 +11474,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet.dissect = fu
     -- Skip element, add fields directly
     local decoded, failure = pcall(bist_borsaistanbul_marketinfo_tip_v2_2_8.server_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_server_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Server Soup Bin Tcp Packet does not decode within its "..size_of_server_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_server_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -11543,7 +11535,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet.dissect = function(buffer
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_server_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
+      parent:add_proto_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.packet_length_too_small, "Server Soup Bin Tcp Packet of "..size_of_server_soup_bin_tcp_packet.." bytes ends inside its Server Packet Header")
       return end_of_payload
     end
 
@@ -11811,9 +11803,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet.dissect = fu
     parent = parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.client_soup_bin_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
     parent:set_len(size_of_client_soup_bin_tcp_packet)
     local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet.display(buffer, packet, parent)
@@ -11824,9 +11816,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet.dissect = fu
     -- Skip element, add fields directly
     local decoded, failure = pcall(bist_borsaistanbul_marketinfo_tip_v2_2_8.client_soup_bin_tcp_packet.fields, bounded, offset, packet, parent, size_of_client_soup_bin_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.undecoded, "Client Soup Bin Tcp Packet does not decode within its "..size_of_client_soup_bin_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Soup Bin Tcp Packet reads "..(failure - offset).." of its "..size_of_client_soup_bin_tcp_packet.." bytes")
     end
 
     return index
@@ -11877,7 +11869,7 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet.dissect = function(buffer
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_client_soup_bin_tcp_packet < 3 then
-      parent:add_proto_expert_info(bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
+      parent:add_proto_expert_info(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.experts.packet_length_too_small, "Client Soup Bin Tcp Packet of "..size_of_client_soup_bin_tcp_packet.." bytes ends inside its Client Packet Header")
       return end_of_payload
     end
 

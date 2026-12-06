@@ -58,14 +58,15 @@ omi_nse_nsefo_recovery_tbt_v6_9.fields.tick_data_recovery_response_message = Pro
 omi_nse_nsefo_recovery_tbt_v6_9.fields.trade_cancel_message = ProtoField.new("Trade Cancel Message", "nse.nsefo.recovery.tbt.v6.9.tradecancelmessage", ftypes.STRING, nil, nil, nil, "For CM and FO segments only. This message is sent whenever a Trade gets cancelled.")
 omi_nse_nsefo_recovery_tbt_v6_9.fields.trade_message = ProtoField.new("Trade Message", "nse.nsefo.recovery.tbt.v6.9.trademessage", ftypes.STRING, nil, nil, nil, "This message is sent whenever an order in the order book gets executed fully or partially.")
 
--- Nse NseFo Recovery Tbt 6.9 Expert Info
-nse_nsefo_recovery_tbt_v6_9.experts = {}
-nse_nsefo_recovery_tbt_v6_9.experts.undecoded = ProtoExpert.new("nse.nsefo.recovery.tbt.v6.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsefo_recovery_tbt_v6_9.experts.trailing_bytes = ProtoExpert.new("nse.nsefo.recovery.tbt.v6.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nse_nsefo_recovery_tbt_v6_9.experts.message_length_too_small = ProtoExpert.new("nse.nsefo.recovery.tbt.v6.9.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsefo_recovery_tbt_v6_9.experts.message_type_unknown = ProtoExpert.new("nse.nsefo.recovery.tbt.v6.9.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
-nse_nsefo_recovery_tbt_v6_9.experts.client_message_type_unknown = ProtoExpert.new("nse.nsefo.recovery.tbt.v6.9.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nsefo_recovery_tbt_v6_9.experts = { nse_nsefo_recovery_tbt_v6_9.experts.undecoded, nse_nsefo_recovery_tbt_v6_9.experts.trailing_bytes, nse_nsefo_recovery_tbt_v6_9.experts.message_length_too_small, nse_nsefo_recovery_tbt_v6_9.experts.message_type_unknown, nse_nsefo_recovery_tbt_v6_9.experts.client_message_type_unknown }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nse_nsefo_recovery_tbt_v6_9.experts.undecoded = ProtoExpert.new("omi.nse.nsefo.recovery.tbt.v6.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsefo_recovery_tbt_v6_9.experts.trailing_bytes = ProtoExpert.new("omi.nse.nsefo.recovery.tbt.v6.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsefo_recovery_tbt_v6_9.experts.message_length_too_small = ProtoExpert.new("omi.nse.nsefo.recovery.tbt.v6.9.messagelengthtoosmall", "Message Length too small to reach the end of its Stream Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsefo_recovery_tbt_v6_9.experts.message_type_unknown = ProtoExpert.new("omi.nse.nsefo.recovery.tbt.v6.9.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsefo_recovery_tbt_v6_9.experts.client_message_type_unknown = ProtoExpert.new("omi.nse.nsefo.recovery.tbt.v6.9.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nse NseFo Recovery Tbt 6.9 Formatting
@@ -755,7 +756,7 @@ nse_nsefo_recovery_tbt_v6_9.client_message.fields = function(buffer, offset, pac
 
     -- Stop where the entry's dispatch names nothing it dissects
     if index <= start_of_entry then
-      parent:add_proto_expert_info(nse_nsefo_recovery_tbt_v6_9.experts.client_message_type_unknown, "Client Message Type "..tostring(client_message_type).." names nothing Client Payload dissects")
+      parent:add_proto_expert_info(omi_nse_nsefo_recovery_tbt_v6_9.experts.client_message_type_unknown, "Client Message Type "..tostring(client_message_type).." names nothing Client Payload dissects")
       break
     end
   end
@@ -1483,7 +1484,7 @@ nse_nsefo_recovery_tbt_v6_9.message.fields = function(buffer, offset, packet, pa
 
     -- Stop where the entry's dispatch names nothing it dissects
     if index <= start_of_entry then
-      parent:add_proto_expert_info(nse_nsefo_recovery_tbt_v6_9.experts.message_type_unknown, "Message Type "..tostring(message_type).." names nothing Payload dissects")
+      parent:add_proto_expert_info(omi_nse_nsefo_recovery_tbt_v6_9.experts.message_type_unknown, "Message Type "..tostring(message_type).." names nothing Payload dissects")
       break
     end
   end
@@ -1590,9 +1591,9 @@ nse_nsefo_recovery_tbt_v6_9.stream_packet.dissect = function(buffer, offset, pac
     parent = parent:add(omi_nse_nsefo_recovery_tbt_v6_9.fields.stream_packet, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsefo_recovery_tbt_v6_9.stream_packet.fields, bounded, offset, packet, parent, size_of_stream_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsefo_recovery_tbt_v6_9.experts.undecoded, "Stream Packet does not decode within its "..size_of_stream_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsefo_recovery_tbt_v6_9.experts.undecoded, "Stream Packet does not decode within its "..size_of_stream_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsefo_recovery_tbt_v6_9.experts.trailing_bytes, "Stream Packet reads "..(failure - offset).." of its "..size_of_stream_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsefo_recovery_tbt_v6_9.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Stream Packet reads "..(failure - offset).." of its "..size_of_stream_packet.." bytes")
     end
     parent:set_len(size_of_stream_packet)
     local display = nse_nsefo_recovery_tbt_v6_9.stream_packet.display(buffer, packet, parent)
@@ -1603,9 +1604,9 @@ nse_nsefo_recovery_tbt_v6_9.stream_packet.dissect = function(buffer, offset, pac
     -- Skip element, add fields directly
     local decoded, failure = pcall(nse_nsefo_recovery_tbt_v6_9.stream_packet.fields, bounded, offset, packet, parent, size_of_stream_packet)
     if not decoded then
-      undecoded(failure, parent, nse_nsefo_recovery_tbt_v6_9.experts.undecoded, "Stream Packet does not decode within its "..size_of_stream_packet.." bytes")
+      undecoded(failure, parent, omi_nse_nsefo_recovery_tbt_v6_9.experts.undecoded, "Stream Packet does not decode within its "..size_of_stream_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsefo_recovery_tbt_v6_9.experts.trailing_bytes, "Stream Packet reads "..(failure - offset).." of its "..size_of_stream_packet.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsefo_recovery_tbt_v6_9.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Stream Packet reads "..(failure - offset).." of its "..size_of_stream_packet.." bytes")
     end
 
     return index
@@ -1656,7 +1657,7 @@ nse_nsefo_recovery_tbt_v6_9.packet.dissect = function(buffer, packet, parent)
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_stream_packet < 8 then
-      parent:add_proto_expert_info(nse_nsefo_recovery_tbt_v6_9.experts.message_length_too_small, "Stream Packet of "..size_of_stream_packet.." bytes ends inside its Stream Header")
+      parent:add_proto_expert_info(omi_nse_nsefo_recovery_tbt_v6_9.experts.message_length_too_small, "Stream Packet of "..size_of_stream_packet.." bytes ends inside its Stream Header")
       return end_of_payload
     end
 

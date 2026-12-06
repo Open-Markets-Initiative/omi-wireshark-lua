@@ -75,12 +75,13 @@ omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.login_rejected_packet = Pro
 omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.login_request_packet = ProtoField.new("Login Request Packet", "nasdaq.psxequities.totalview.glimpse.v3.2.loginrequestpacket", ftypes.STRING, nil, nil, nil, "The SoupTcp client must send a Login Request Packet immediately upon establishing a new TCP/IP socket connection to the server.")
 omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.unsequenced_data_packet = ProtoField.new("Unsequenced Data Packet", "nasdaq.psxequities.totalview.glimpse.v3.2.unsequenceddatapacket", ftypes.STRING, nil, nil, nil, "The Unsequenced Data Packets act as an envelope to carry the actual data messages that are transferred from the client to the server. These messages are not sequenced and may be lost in the event of a socket failure.")
 
--- Nasdaq PsxEquities TotalView Glimpse 3.2 Expert Info
-nasdaq_psxequities_totalview_glimpse_v3_2.experts = {}
-nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number = ProtoExpert.new("nasdaq.psxequities.totalview.glimpse.v3.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded = ProtoExpert.new("nasdaq.psxequities.totalview.glimpse.v3.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes = ProtoExpert.new("nasdaq.psxequities.totalview.glimpse.v3.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts = { nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number = ProtoExpert.new("omi.nasdaq.psxequities.totalview.glimpse.v3.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded = ProtoExpert.new("omi.nasdaq.psxequities.totalview.glimpse.v3.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.psxequities.totalview.glimpse.v3.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq PsxEquities TotalView Glimpse 3.2 Formatting
@@ -287,7 +288,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.accepted_sequence_number.dissect = fun
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -516,7 +517,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.itch_sequence_number.dissect = functio
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.itch_sequence_number, range, value, "Itch Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Itch Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Itch Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -637,7 +638,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.millisecond.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.millisecond, range, value, "Millisecond: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Millisecond is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Millisecond is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -675,7 +676,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.order_reference_number.dissect = funct
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.order_reference_number, range, value, "Order Reference Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Order Reference Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Order Reference Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -742,7 +743,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.price.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -856,7 +857,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.requested_sequence_number.dissect = fu
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -940,7 +941,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.round_lot_size.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1035,7 +1036,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.second.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.second, range, value, "Second: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Second is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Second is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1104,7 +1105,7 @@ nasdaq_psxequities_totalview_glimpse_v3_2.shares.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.shares, range, value, "Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2043,9 +2044,9 @@ nasdaq_psxequities_totalview_glimpse_v3_2.server_frame.dissect = function(buffer
     parent = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.server_frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_psxequities_totalview_glimpse_v3_2.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = nasdaq_psxequities_totalview_glimpse_v3_2.server_frame.display(buffer, packet, parent)
@@ -2056,9 +2057,9 @@ nasdaq_psxequities_totalview_glimpse_v3_2.server_frame.dissect = function(buffer
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_psxequities_totalview_glimpse_v3_2.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -2326,9 +2327,9 @@ nasdaq_psxequities_totalview_glimpse_v3_2.client_frame.dissect = function(buffer
     parent = parent:add(omi_nasdaq_psxequities_totalview_glimpse_v3_2.fields.client_frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_psxequities_totalview_glimpse_v3_2.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = nasdaq_psxequities_totalview_glimpse_v3_2.client_frame.display(buffer, packet, parent)
@@ -2339,9 +2340,9 @@ nasdaq_psxequities_totalview_glimpse_v3_2.client_frame.dissect = function(buffer
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_psxequities_totalview_glimpse_v3_2.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_psxequities_totalview_glimpse_v3_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index

@@ -69,10 +69,11 @@ omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.trading_status_mes
 -- Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12 Generated Fields
 omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.fields.message_index = ProtoField.new("Message Index", "cboe.cxaequities.multicastdepthofbook.spin.v1.0.12.messageindex", ftypes.UINT16)
 
--- Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12 Expert Info
-cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.experts = {}
-cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.experts.length_too_small = ProtoExpert.new("cboe.cxaequities.multicastdepthofbook.spin.v1.0.12.lengthtoosmall", "Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.experts = { cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.experts.length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.experts.length_too_small = ProtoExpert.new("omi.cboe.cxaequities.multicastdepthofbook.spin.v1.0.12.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe CxaEquities MulticastDepthOfBook Spin 1.0.12 Formatting
@@ -1764,7 +1765,7 @@ function omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.dissector(buffer
     local size = buffer(index, 2):le_uint()
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 8 then
-      parent:add_proto_expert_info(cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
+      parent:add_proto_expert_info(omi_cboe_cxaequities_multicastdepthofbook_spin_v1_0_12.experts.length_too_small, "Packet of "..size.." bytes ends inside its Packet Header")
       return length
     end
 

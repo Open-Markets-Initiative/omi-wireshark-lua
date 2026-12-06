@@ -74,11 +74,12 @@ omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.system_event_message = P
 omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.message_index = ProtoField.new("Message Index", "nasdaq.psxequities.bbo.asciiitch.v2.0.2013.1.messageindex", ftypes.UINT16)
 omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.message_sequence_number = ProtoField.new("Message Sequence Number", "nasdaq.psxequities.bbo.asciiitch.v2.0.2013.1.messagesequencenumber", ftypes.UINT64)
 
--- Nasdaq PsxEquities Bbo AsciiItch 2.0.2013.1 Expert Info
-nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts = {}
-nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.psxequities.bbo.asciiitch.v2.0.2013.1.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number = ProtoExpert.new("nasdaq.psxequities.bbo.asciiitch.v2.0.2013.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts = { nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.message_after_end_of_session, nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.psxequities.bbo.asciiitch.v2.0.2013.1.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number = ProtoExpert.new("omi.nasdaq.psxequities.bbo.asciiitch.v2.0.2013.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq PsxEquities Bbo AsciiItch 2.0.2013.1 Formatting
@@ -393,7 +394,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.etp_leverage_factor.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.etp_leverage_factor, range, value, "Etp Leverage Factor: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Etp Leverage Factor is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Etp Leverage Factor is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -693,7 +694,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.level_1.dissect = function(buffer, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.level_1, range, value, "Level 1: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Level 1 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Level 1 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -731,7 +732,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.level_2.dissect = function(buffer, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.level_2, range, value, "Level 2: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Level 2 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Level 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -769,7 +770,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.level_3.dissect = function(buffer, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.level_3, range, value, "Level 3: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Level 3 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Level 3 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -817,7 +818,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.luld_reference_price_tier.dissect =
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.luld_reference_price_tier, range, value, "Luld Reference Price Tier: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Luld Reference Price Tier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Luld Reference Price Tier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -988,7 +989,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_bid_price.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_bid_price, range, value, "Psx Best Bid Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Psx Best Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Psx Best Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1027,7 +1028,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_bid_size.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_bid_size, range, value, "Psx Best Bid Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Psx Best Bid Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Psx Best Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1071,7 +1072,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_offer_price.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_offer_price, range, value, "Psx Best Offer Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Psx Best Offer Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Psx Best Offer Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1110,7 +1111,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.psx_best_offer_size.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.psx_best_offer_size, range, value, "Psx Best Offer Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Psx Best Offer Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Psx Best Offer Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1303,7 +1304,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.round_lot_size.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.round_lot_size, range, value, "Round Lot Size: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Round Lot Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1540,7 +1541,7 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.timestamp.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.fields.timestamp, range, value, "Timestamp: Not Applicable")
-    item:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.not_a_number, "Timestamp is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2234,9 +2235,9 @@ nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.messages.dissect = function(buffer,
     -- End Of Session: the session ends here, nothing in the packet may follow it
     if message_length == 0 then
       if offset < buffer:len() then
-        parent:add_tvb_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
+        parent:add_tvb_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.message_after_end_of_session, buffer(offset), "Message after the end of session: "..(buffer:len() - offset).." bytes follow it")
       elseif message_index < message_count then
-        parent:add_proto_expert_info(nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
+        parent:add_proto_expert_info(omi_nasdaq_psxequities_bbo_asciiitch_v2_0_2013_1.experts.message_after_end_of_session, "Message after the end of session: count states "..(message_count - message_index).." more")
       end
       break
     end

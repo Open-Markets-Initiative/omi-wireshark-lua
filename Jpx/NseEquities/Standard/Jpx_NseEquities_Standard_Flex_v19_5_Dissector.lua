@@ -127,10 +127,11 @@ omi_jpx_nseequities_standard_flex_v19_5.fields.update_no_message = ProtoField.ne
 omi_jpx_nseequities_standard_flex_v19_5.fields.vwap_message = ProtoField.new("Vwap Message", "jpx.nseequities.standard.flex.v19.5.vwapmessage", ftypes.STRING, nil, nil, nil, "In this tag, by-issue Volume Weighted Stock Price average (VWAP) Information is set. This tag appears as part of realtime data.")
 omi_jpx_nseequities_standard_flex_v19_5.fields.yield_message = ProtoField.new("Yield Message", "jpx.nseequities.standard.flex.v19.5.yieldmessage", ftypes.STRING, nil, nil, nil, "In this tag, Direct and Final Yield Information for CB is set. This tag appears as part of realtime data.")
 
--- Jpx NseEquities Standard Flex 19.5 Expert Info
-jpx_nseequities_standard_flex_v19_5.experts = {}
-jpx_nseequities_standard_flex_v19_5.experts.not_a_number = ProtoExpert.new("jpx.nseequities.standard.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_jpx_nseequities_standard_flex_v19_5.experts = { jpx_nseequities_standard_flex_v19_5.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number = ProtoExpert.new("omi.jpx.nseequities.standard.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -280,7 +281,7 @@ jpx_nseequities_standard_flex_v19_5.all_day_vwap_value.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.all_day_vwap_value, range, value, "All Day Vwap Value: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "All Day Vwap Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "All Day Vwap Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -567,7 +568,7 @@ jpx_nseequities_standard_flex_v19_5.current_session_vwap_value.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.current_session_vwap_value, range, value, "Current Session Vwap Value: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Current Session Vwap Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Current Session Vwap Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -612,7 +613,7 @@ jpx_nseequities_standard_flex_v19_5.direct_yield_value.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.direct_yield_value, range, value, "Direct Yield Value: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Direct Yield Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Direct Yield Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/100
@@ -699,7 +700,7 @@ jpx_nseequities_standard_flex_v19_5.final_yield_value.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.final_yield_value, range, value, "Final Yield Value: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Final Yield Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Final Yield Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/1000
@@ -1029,7 +1030,7 @@ jpx_nseequities_standard_flex_v19_5.message_length.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.message_length, range, value, "Message Length: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Message Length is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1098,7 +1099,7 @@ jpx_nseequities_standard_flex_v19_5.multicast_group_number.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.multicast_group_number, range, value, "Multicast Group Number: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Multicast Group Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Multicast Group Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1165,7 +1166,7 @@ jpx_nseequities_standard_flex_v19_5.parity_estimated_price_value.dissect = funct
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.parity_estimated_price_value, range, value, "Parity Estimated Price Value: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Parity Estimated Price Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Parity Estimated Price Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1242,7 +1243,7 @@ jpx_nseequities_standard_flex_v19_5.price_value.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.price_value, range, value, "Price Value: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Price Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Price Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
   value = value/10000
@@ -1501,7 +1502,7 @@ jpx_nseequities_standard_flex_v19_5.sequence_number.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_jpx_nseequities_standard_flex_v19_5.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_jpx_nseequities_standard_flex_v19_5.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

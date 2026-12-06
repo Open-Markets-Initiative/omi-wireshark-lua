@@ -85,10 +85,11 @@ omi_finra_finraotc_bbds_dfi_v2018_1a.fields.sequence_number_reset_message = Prot
 omi_finra_finraotc_bbds_dfi_v2018_1a.fields.start_of_day_message = ProtoField.new("Start Of Day Message", "finra.finraotc.bbds.dfi.v2018.1a.startofdaymessage", ftypes.STRING, nil, nil, nil, "The Start of Day control message signifies the beginning of each operational cycle for TDDS processing")
 omi_finra_finraotc_bbds_dfi_v2018_1a.fields.trading_action_message = ProtoField.new("Trading Action Message", "finra.finraotc.bbds.dfi.v2018.1a.tradingactionmessage", ftypes.STRING, nil, nil, nil, "FINRA will disseminate this message to inform customers of trading actions, such as halts or trading resumptions which affect individual OTCBB or Other OTC securities")
 
--- Finra FinraOtc Bbds Dfi 2018.1A Expert Info
-finra_finraotc_bbds_dfi_v2018_1a.experts = {}
-finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number = ProtoExpert.new("finra.finraotc.bbds.dfi.v2018.1a.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_finra_finraotc_bbds_dfi_v2018_1a.experts = { finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number = ProtoExpert.new("omi.finra.finraotc.bbds.dfi.v2018.1a.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -245,7 +246,7 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price, range, value, "Ask Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -306,7 +307,7 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_size.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_size, range, value, "Ask Size: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Ask Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -344,7 +345,7 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_price.dissect = function(buffer, offset, pa
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price, range, value, "Bid Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -405,7 +406,7 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_size.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_size, range, value, "Bid Size: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -641,7 +642,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_appendage_indicator.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_appendage_indicator, range, value, "Inside Appendage Indicator: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Appendage Indicator is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Appendage Indicator is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -679,7 +680,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price.dissect = function(buffer, off
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price, range, value, "Inside Ask Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Ask Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -740,7 +741,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_size.dissect = function(buffer, offs
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_size, range, value, "Inside Ask Size: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Ask Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Ask Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -778,7 +779,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price.dissect = function(buffer, off
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price, range, value, "Inside Bid Price: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -839,7 +840,7 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_size.dissect = function(buffer, offs
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_size, range, value, "Inside Bid Size: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Bid Size is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Inside Bid Size is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1099,7 +1100,7 @@ finra_finraotc_bbds_dfi_v2018_1a.message_sequence_number.dissect = function(buff
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_sequence_number, range, value, "Message Sequence Number: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Message Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1692,7 +1693,7 @@ finra_finraotc_bbds_dfi_v2018_1a.year.dissect = function(buffer, offset, packet,
   if value == nil then
     value = 0
     local item = parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.year, range, value, "Year: Not Applicable")
-    item:add_proto_expert_info(finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Year is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number, "Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

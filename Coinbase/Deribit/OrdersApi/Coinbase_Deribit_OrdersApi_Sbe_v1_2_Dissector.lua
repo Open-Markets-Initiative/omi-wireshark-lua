@@ -223,12 +223,13 @@ omi_coinbase_deribit_ordersapi_sbe_v1_2.fields.order_placed_message_fills_group_
 omi_coinbase_deribit_ordersapi_sbe_v1_2.fields.order_placed_message_legs_group_index = ProtoField.new("Order Placed Message Legs Group Index", "coinbase.deribit.ordersapi.sbe.v1.2.orderplacedmessagelegsgroupindex", ftypes.UINT16)
 omi_coinbase_deribit_ordersapi_sbe_v1_2.fields.orders_canceled_message_orders_group_index = ProtoField.new("Orders Canceled Message Orders Group Index", "coinbase.deribit.ordersapi.sbe.v1.2.orderscanceledmessageordersgroupindex", ftypes.UINT16)
 
--- Coinbase Deribit OrdersApi Sbe 1.2 Expert Info
-coinbase_deribit_ordersapi_sbe_v1_2.experts = {}
-coinbase_deribit_ordersapi_sbe_v1_2.experts.undecoded = ProtoExpert.new("coinbase.deribit.ordersapi.sbe.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-coinbase_deribit_ordersapi_sbe_v1_2.experts.trailing_bytes = ProtoExpert.new("coinbase.deribit.ordersapi.sbe.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-coinbase_deribit_ordersapi_sbe_v1_2.experts.message_length_too_small = ProtoExpert.new("coinbase.deribit.ordersapi.sbe.v1.2.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_coinbase_deribit_ordersapi_sbe_v1_2.experts = { coinbase_deribit_ordersapi_sbe_v1_2.experts.undecoded, coinbase_deribit_ordersapi_sbe_v1_2.experts.trailing_bytes, coinbase_deribit_ordersapi_sbe_v1_2.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_coinbase_deribit_ordersapi_sbe_v1_2.experts.undecoded = ProtoExpert.new("omi.coinbase.deribit.ordersapi.sbe.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_coinbase_deribit_ordersapi_sbe_v1_2.experts.trailing_bytes = ProtoExpert.new("omi.coinbase.deribit.ordersapi.sbe.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_coinbase_deribit_ordersapi_sbe_v1_2.experts.message_length_too_small = ProtoExpert.new("omi.coinbase.deribit.ordersapi.sbe.v1.2.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Coinbase Deribit OrdersApi Sbe 1.2 Formatting
@@ -7965,9 +7966,9 @@ coinbase_deribit_ordersapi_sbe_v1_2.sbe_message.dissect = function(buffer, offse
     parent = parent:add(omi_coinbase_deribit_ordersapi_sbe_v1_2.fields.sbe_message, buffer(offset, 0))
     local decoded, failure = pcall(coinbase_deribit_ordersapi_sbe_v1_2.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, coinbase_deribit_ordersapi_sbe_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_coinbase_deribit_ordersapi_sbe_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(coinbase_deribit_ordersapi_sbe_v1_2.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_coinbase_deribit_ordersapi_sbe_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
     parent:set_len(size_of_sbe_message)
     local display = coinbase_deribit_ordersapi_sbe_v1_2.sbe_message.display(buffer, packet, parent)
@@ -7978,9 +7979,9 @@ coinbase_deribit_ordersapi_sbe_v1_2.sbe_message.dissect = function(buffer, offse
     -- Skip element, add fields directly
     local decoded, failure = pcall(coinbase_deribit_ordersapi_sbe_v1_2.sbe_message.fields, bounded, offset, packet, parent, size_of_sbe_message)
     if not decoded then
-      undecoded(failure, parent, coinbase_deribit_ordersapi_sbe_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
+      undecoded(failure, parent, omi_coinbase_deribit_ordersapi_sbe_v1_2.experts.undecoded, "Sbe Message does not decode within its "..size_of_sbe_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(coinbase_deribit_ordersapi_sbe_v1_2.experts.trailing_bytes, "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
+      parent:add_tvb_expert_info(omi_coinbase_deribit_ordersapi_sbe_v1_2.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Sbe Message reads "..(failure - offset).." of its "..size_of_sbe_message.." bytes")
     end
 
     return index
@@ -8031,7 +8032,7 @@ coinbase_deribit_ordersapi_sbe_v1_2.packet.dissect = function(buffer, packet, pa
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_sbe_message < 31 then
-      parent:add_proto_expert_info(coinbase_deribit_ordersapi_sbe_v1_2.experts.message_length_too_small, "Sbe Message of "..size_of_sbe_message.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_coinbase_deribit_ordersapi_sbe_v1_2.experts.message_length_too_small, "Sbe Message of "..size_of_sbe_message.." bytes ends inside its Message Header")
       return end_of_payload
     end
 

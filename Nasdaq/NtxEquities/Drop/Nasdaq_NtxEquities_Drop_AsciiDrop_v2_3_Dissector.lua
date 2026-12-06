@@ -75,12 +75,13 @@ omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.existing_order_replaced_messag
 omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.new_order_accepted_message = ProtoField.new("New Order Accepted Message", "nasdaq.ntxequities.drop.asciidrop.v2.3.neworderacceptedmessage", ftypes.STRING, nil, nil, nil, "New order accepted.")
 omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.previous_execution_broken_message = ProtoField.new("Previous Execution Broken Message", "nasdaq.ntxequities.drop.asciidrop.v2.3.previousexecutionbrokenmessage", ftypes.STRING, nil, nil, nil, "Previous execution broken.")
 
--- Nasdaq NtxEquities Drop AsciiDrop 2.3 Expert Info
-nasdaq_ntxequities_drop_asciidrop_v2_3.experts = {}
-nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts = { nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NtxEquities Drop AsciiDrop 2.3 Formatting
@@ -260,7 +261,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.accepted_sequence_number.dissect = functi
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -616,7 +617,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.match_number.dissect = function(buffer, o
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.match_number, range, value, "Match Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Match Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Match Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -686,7 +687,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.minimum_quantity.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.minimum_quantity, range, value, "Minimum Quantity: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Minimum Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Minimum Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -747,7 +748,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.price.dissect = function(buffer, offset, 
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.price, range, value, "Price: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -785,7 +786,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.reference.dissect = function(buffer, offs
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.reference, range, value, "Reference: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Reference is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Reference is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -869,7 +870,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.requested_sequence_number.dissect = funct
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -961,7 +962,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.shares.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.shares, range, value, "Shares: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Shares is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1091,7 +1092,7 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.time_in_force.dissect = function(buffer, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.time_in_force, range, value, "Time In Force: Not Applicable")
-    item:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Time In Force is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number, "Time In Force is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2658,9 +2659,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.server_frame.dissect = function(buffer, o
     parent = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.server_frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_ntxequities_drop_asciidrop_v2_3.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
     parent:set_len(size_of_server_frame)
     local display = nasdaq_ntxequities_drop_asciidrop_v2_3.server_frame.display(buffer, packet, parent)
@@ -2671,9 +2672,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.server_frame.dissect = function(buffer, o
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_ntxequities_drop_asciidrop_v2_3.server_frame.fields, bounded, offset, packet, parent, size_of_server_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, "Server Frame does not decode within its "..size_of_server_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes, "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Server Frame reads "..(failure - offset).." of its "..size_of_server_frame.." bytes")
     end
 
     return index
@@ -2941,9 +2942,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.client_frame.dissect = function(buffer, o
     parent = parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.client_frame, buffer(offset, 0))
     local decoded, failure = pcall(nasdaq_ntxequities_drop_asciidrop_v2_3.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
     parent:set_len(size_of_client_frame)
     local display = nasdaq_ntxequities_drop_asciidrop_v2_3.client_frame.display(buffer, packet, parent)
@@ -2954,9 +2955,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.client_frame.dissect = function(buffer, o
     -- Skip element, add fields directly
     local decoded, failure = pcall(nasdaq_ntxequities_drop_asciidrop_v2_3.client_frame.fields, bounded, offset, packet, parent, size_of_client_frame)
     if not decoded then
-      undecoded(failure, parent, nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
+      undecoded(failure, parent, omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded, "Client Frame does not decode within its "..size_of_client_frame.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes, "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
+      parent:add_tvb_expert_info(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Client Frame reads "..(failure - offset).." of its "..size_of_client_frame.." bytes")
     end
 
     return index

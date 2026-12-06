@@ -155,10 +155,11 @@ omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.sub_trading_p
 omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.switch_index = ProtoField.new("Switch Index", "bjse.bjsesecurities.multicastmarketdata.bjsebinary.v1.1.switchindex", ftypes.UINT16)
 omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.fields.messages_sequence_number = ProtoField.new("Messages Sequence Number", "bjse.bjsesecurities.multicastmarketdata.bjsebinary.v1.1.messagessequencenumber", ftypes.UINT64)
 
--- Bjse BjseSecurities MulticastMarketData BjseBinary 1.1 Expert Info
-bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.experts = {}
-bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("bjse.bjsesecurities.multicastmarketdata.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.experts = { bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.experts.checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("omi.bjse.bjsesecurities.multicastmarketdata.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bjse BjseSecurities MulticastMarketData BjseBinary 1.1 Formatting
@@ -665,7 +666,7 @@ bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.checksum.dissect = funct
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_bjse_bjsesecurities_multicastmarketdata_bjsebinary_v1_1.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")

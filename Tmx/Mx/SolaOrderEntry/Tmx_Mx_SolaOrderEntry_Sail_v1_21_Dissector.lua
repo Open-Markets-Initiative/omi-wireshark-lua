@@ -324,11 +324,12 @@ omi_tmx_mx_solaorderentry_sail_v1_21.fields.risk_limits_usage_occurrence_index =
 omi_tmx_mx_solaorderentry_sail_v1_21.fields.set_group_risk_limits_occurrence_index = ProtoField.new("Set Group Risk Limits Occurrence Index", "tmx.mx.solaorderentry.sail.v1.21.setgrouprisklimitsoccurrenceindex", ftypes.UINT16)
 omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_connection_occurrence_index = ProtoField.new("User Connection Occurrence Index", "tmx.mx.solaorderentry.sail.v1.21.userconnectionoccurrenceindex", ftypes.UINT16)
 
--- Tmx Mx SolaOrderEntry Sail 1.21 Expert Info
-tmx_mx_solaorderentry_sail_v1_21.experts = {}
-tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number = ProtoExpert.new("tmx.mx.solaorderentry.sail.v1.21.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small = ProtoExpert.new("tmx.mx.solaorderentry.sail.v1.21.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_mx_solaorderentry_sail_v1_21.experts = { tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number = ProtoExpert.new("omi.tmx.mx.solaorderentry.sail.v1.21.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small = ProtoExpert.new("omi.tmx.mx.solaorderentry.sail.v1.21.messagelengthtoosmall", "Message Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Tmx Mx SolaOrderEntry Sail 1.21 Formatting
@@ -562,7 +563,7 @@ tmx_mx_solaorderentry_sail_v1_21.additional_quantity.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.additional_quantity, range, value, "Additional Quantity: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Additional Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Additional Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -716,7 +717,7 @@ tmx_mx_solaorderentry_sail_v1_21.calculation_time_interval.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.calculation_time_interval, range, value, "Calculation Time Interval: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Calculation Time Interval is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Calculation Time Interval is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -838,7 +839,7 @@ tmx_mx_solaorderentry_sail_v1_21.command_number.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.command_number, range, value, "Command Number: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Command Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Command Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1094,7 +1095,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_position_limit.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_long_position_limit, range, value, "Default Long Position Limit: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Default Long Position Limit is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Default Long Position Limit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1132,7 +1133,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_maximum_order_quantity.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_maximum_order_quantity, range, value, "Default Maximum Order Quantity: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Default Maximum Order Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Default Maximum Order Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1268,7 +1269,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_position_limit.dissect = function(b
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_net_position_limit, range, value, "Default Net Position Limit: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Default Net Position Limit is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Default Net Position Limit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1404,7 +1405,7 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_position_limit.dissect = function
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_short_position_limit, range, value, "Default Short Position Limit: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Default Short Position Limit is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Default Short Position Limit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1447,7 +1448,7 @@ tmx_mx_solaorderentry_sail_v1_21.delta_maximum_value.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.delta_maximum_value, range, value, "Delta Maximum Value: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Delta Maximum Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Delta Maximum Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1490,7 +1491,7 @@ tmx_mx_solaorderentry_sail_v1_21.delta_maximum_volume.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.delta_maximum_volume, range, value, "Delta Maximum Volume: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Delta Maximum Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Delta Maximum Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1736,7 +1737,7 @@ tmx_mx_solaorderentry_sail_v1_21.error_code.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.error_code, range, value, "Error Code: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Error Code is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Error Code is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1820,7 +1821,7 @@ tmx_mx_solaorderentry_sail_v1_21.error_position.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.error_position, range, value, "Error Position: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Error Position is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Error Position is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1914,7 +1915,7 @@ tmx_mx_solaorderentry_sail_v1_21.expected_last_user_sequence_id.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.expected_last_user_sequence_id, range, value, "Expected Last User Sequence Id: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Expected Last User Sequence Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Expected Last User Sequence Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2126,7 +2127,7 @@ tmx_mx_solaorderentry_sail_v1_21.gap_sequence_id.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.gap_sequence_id, range, value, "Gap Sequence Id: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Gap Sequence Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Gap Sequence Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2403,7 +2404,7 @@ tmx_mx_solaorderentry_sail_v1_21.inactivity_interval.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.inactivity_interval, range, value, "Inactivity Interval: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Inactivity Interval is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Inactivity Interval is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2549,7 +2550,7 @@ tmx_mx_solaorderentry_sail_v1_21.last_user_sequence_id_received.dissect = functi
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.last_user_sequence_id_received, range, value, "Last User Sequence Id Received: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Last User Sequence Id Received is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Last User Sequence Id Received is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2592,7 +2593,7 @@ tmx_mx_solaorderentry_sail_v1_21.last_user_sequence_id_received_if_no_business_m
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.last_user_sequence_id_received_if_no_business_message_has_been_received_on_this_connection_this_field_is_equal_to_zeroes, range, value, "Last User Sequence Id Received If No Business Message Has Been Received On This Connection This Field Is Equal To Zeroes: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Last User Sequence Id Received If No Business Message Has Been Received On This Connection This Field Is Equal To Zeroes is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Last User Sequence Id Received If No Business Message Has Been Received On This Connection This Field Is Equal To Zeroes is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2676,7 +2677,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_number.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.leg_number, range, value, "Leg Number: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Leg Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Leg Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2714,7 +2715,7 @@ tmx_mx_solaorderentry_sail_v1_21.leg_quantity_ratio.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.leg_quantity_ratio, range, value, "Leg Quantity Ratio: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Leg Quantity Ratio is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Leg Quantity Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2933,7 +2934,7 @@ tmx_mx_solaorderentry_sail_v1_21.long_position_limit.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.long_position_limit, range, value, "Long Position Limit: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Long Position Limit is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Long Position Limit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2977,7 +2978,7 @@ tmx_mx_solaorderentry_sail_v1_21.market_side.dissect = function(buffer, offset, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.market_side, range, value, "Market Side: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Market Side is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Market Side is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3015,7 +3016,7 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_number_trades.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_number_trades, range, value, "Maximum Number Trades: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Maximum Number Trades is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Maximum Number Trades is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3053,7 +3054,7 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_order_quantity.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_order_quantity, range, value, "Maximum Order Quantity: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Maximum Order Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Maximum Order Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3096,7 +3097,7 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_total_value.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_total_value, range, value, "Maximum Total Value: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Maximum Total Value is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Maximum Total Value is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3139,7 +3140,7 @@ tmx_mx_solaorderentry_sail_v1_21.maximum_total_volume.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.maximum_total_volume, range, value, "Maximum Total Volume: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Maximum Total Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Maximum Total Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3352,7 +3353,7 @@ tmx_mx_solaorderentry_sail_v1_21.minimum_volume.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.minimum_volume, range, value, "Minimum Volume: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Minimum Volume is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Minimum Volume is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3413,7 +3414,7 @@ tmx_mx_solaorderentry_sail_v1_21.nb_of_instruments.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.nb_of_instruments, range, value, "Nb Of Instruments: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Nb Of Instruments is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Nb Of Instruments is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3549,7 +3550,7 @@ tmx_mx_solaorderentry_sail_v1_21.net_position_limit.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.net_position_limit, range, value, "Net Position Limit: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Net Position Limit is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Net Position Limit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3587,7 +3588,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_commands.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_commands, range, value, "Number Of Commands: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Commands is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Commands is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3625,7 +3626,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_group_limits.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_group_limits, range, value, "Number Of Group Limits: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Group Limits is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Group Limits is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3663,7 +3664,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_instructions_present_in_the_message.d
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_instructions_present_in_the_message, range, value, "Number Of Instructions Present In The Message: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Instructions Present In The Message is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Instructions Present In The Message is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3701,7 +3702,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_legs.dissect = function(buffer, offse
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3739,7 +3740,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_message_types_to_be_received.dissect 
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_message_types_to_be_received, range, value, "Number Of Message Types To Be Received: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Message Types To Be Received is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Message Types To Be Received is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3777,7 +3778,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_quotes.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_quotes, range, value, "Number Of Quotes: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Quotes is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Quotes is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3815,7 +3816,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_quotes_in_error.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_quotes_in_error, range, value, "Number Of Quotes In Error: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Quotes In Error is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Quotes In Error is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3853,7 +3854,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_trader_teams.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_trader_teams, range, value, "Number Of Trader Teams: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Trader Teams is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Trader Teams is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3891,7 +3892,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_traders_in_team.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_traders_in_team, range, value, "Number Of Traders In Team: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Traders In Team is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Traders In Team is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3929,7 +3930,7 @@ tmx_mx_solaorderentry_sail_v1_21.number_of_usage_blocks.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.number_of_usage_blocks, range, value, "Number Of Usage Blocks: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Usage Blocks is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Number Of Usage Blocks is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4160,7 +4161,7 @@ tmx_mx_solaorderentry_sail_v1_21.preceding_user_sequence_id_received_zeroes_if_n
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.preceding_user_sequence_id_received_zeroes_if_none, range, value, "Preceding User Sequence Id Received Zeroes If None: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Preceding User Sequence Id Received Zeroes If None is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Preceding User Sequence Id Received Zeroes If None is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4416,7 +4417,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity.dissect = function(buffer, offset, pac
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity, range, value, "Quantity: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4459,7 +4460,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_2.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_2, range, value, "Quantity 2: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity 2 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity 2 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4502,7 +4503,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_4.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_4, range, value, "Quantity 4: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity 4 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity 4 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4545,7 +4546,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_6.dissect = function(buffer, offset, p
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_6, range, value, "Quantity 6: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity 6 is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity 6 is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4583,7 +4584,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_remaining.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_remaining, range, value, "Quantity Remaining: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity Remaining is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity Remaining is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4712,7 +4713,7 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_traded.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_traded, range, value, "Quantity Traded: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity Traded is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quantity Traded is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4796,7 +4797,7 @@ tmx_mx_solaorderentry_sail_v1_21.quote_number.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quote_number, range, value, "Quote Number: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quote Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Quote Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4857,7 +4858,7 @@ tmx_mx_solaorderentry_sail_v1_21.received_user_sequence_id.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.received_user_sequence_id, range, value, "Received User Sequence Id: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Received User Sequence Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Received User Sequence Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5072,7 +5073,7 @@ tmx_mx_solaorderentry_sail_v1_21.short_position_limit.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.short_position_limit, range, value, "Short Position Limit: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Short Position Limit is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Short Position Limit is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5385,7 +5386,7 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_trade_number.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.strategy_trade_number, range, value, "Strategy Trade Number: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Strategy Trade Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Strategy Trade Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5505,7 +5506,7 @@ tmx_mx_solaorderentry_sail_v1_21.trade_number.dissect = function(buffer, offset,
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trade_number, range, value, "Trade Number: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Trade Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "Trade Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5954,7 +5955,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_sequence_id.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_sequence_id, range, value, "User Sequence Id: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "User Sequence Id is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "User Sequence Id is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -5992,7 +5993,7 @@ tmx_mx_solaorderentry_sail_v1_21.user_sequence_id_first_user_sequence_id_for_nex
   if value == nil then
     value = 0
     local item = parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_sequence_id_first_user_sequence_id_for_nextcurrent_heartbeat_period, range, value, "User Sequence Id First User Sequence Id For Nextcurrent Heartbeat Period: Not Applicable")
-    item:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "User Sequence Id First User Sequence Id For Nextcurrent Heartbeat Period is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number, "User Sequence Id First User Sequence Id For Nextcurrent Heartbeat Period is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -13106,7 +13107,7 @@ function omi_tmx_mx_solaorderentry_sail_v1_21.dissector(buffer, packet, parent)
       local size = buffer(index, 4):le_uint() + 5
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 4 then
-        parent:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small, "Firm Packet of "..size.." bytes ends inside its Message Length")
+        parent:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small, "Firm Packet of "..size.." bytes ends inside its Message Length")
         return length
       end
 
@@ -13145,7 +13146,7 @@ function omi_tmx_mx_solaorderentry_sail_v1_21.dissector(buffer, packet, parent)
     local size = buffer(index, 4):le_uint() + 5
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 4 then
-      parent:add_proto_expert_info(tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small, "Exchange Packet of "..size.." bytes ends inside its Message Length")
+      parent:add_proto_expert_info(omi_tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small, "Exchange Packet of "..size.." bytes ends inside its Message Length")
       return length
     end
 

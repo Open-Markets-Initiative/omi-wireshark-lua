@@ -206,10 +206,11 @@ omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.scaled_strike_price = ProtoFie
 omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.scaled_tick_increment = ProtoField.new("Scaled Tick Increment", "box.boxoptions.solamulticast.hsvf.v2.2.scaledtickincrement", ftypes.DOUBLE)
 omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.scaled_trade_price = ProtoField.new("Scaled Trade Price", "box.boxoptions.solamulticast.hsvf.v2.2.scaledtradeprice", ftypes.DOUBLE)
 
--- Box BoxOptions SolaMulticast Hsvf 2.2 Expert Info
-box_boxoptions_solamulticast_hsvf_v2_2.experts = {}
-box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number = ProtoExpert.new("box.boxoptions.solamulticast.hsvf.v2.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_box_boxoptions_solamulticast_hsvf_v2_2.experts = { box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number = ProtoExpert.new("omi.box.boxoptions.solamulticast.hsvf.v2.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Box BoxOptions SolaMulticast Hsvf 2.2 Formatting
@@ -322,7 +323,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.ask_price.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.ask_price, range, value, "Ask Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Ask Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -403,7 +404,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.ask_price_quote_numeric.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.ask_price_quote_numeric, range, value, "Ask Price Quote Numeric: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Ask Price Quote Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Ask Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -542,7 +543,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.bid_price.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.bid_price, range, value, "Bid Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Bid Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -623,7 +624,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.bid_price_quote_numeric.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.bid_price_quote_numeric, range, value, "Bid Price Quote Numeric: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Bid Price Quote Numeric is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Bid Price Quote Numeric is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -807,7 +808,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.deletion_type.dissect = function(buffer, 
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.deletion_type, range, value, "Deletion Type: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Deletion Type is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Deletion Type is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -937,7 +938,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.expiry_day.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.expiry_day, range, value, "Expiry Day: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Expiry Day is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Expiry Day is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1012,7 +1013,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.expiry_year.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.expiry_year, range, value, "Expiry Year: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Expiry Year is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Expiry Year is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1336,7 +1337,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.high_price.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.high_price, range, value, "High Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "High Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1505,7 +1506,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_sequential_number.disse
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.improvement_phase_sequential_number, range, value, "Improvement Phase Sequential Number: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Improvement Phase Sequential Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Improvement Phase Sequential Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1543,7 +1544,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.initial_order_price, range, value, "Initial Order Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Initial Order Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Initial Order Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1784,7 +1785,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.last_price.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.last_price, range, value, "Last Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Last Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Last Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -1888,7 +1889,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.leg_ratio, range, value, "Leg Ratio: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Leg Ratio is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Leg Ratio is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2011,7 +2012,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order.dissect = func
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.limit_entered_for_an_order, range, value, "Limit Entered For An Order: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Limit Entered For An Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Limit Entered For An Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2120,7 +2121,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.low_price.dissect = function(buffer, offs
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.low_price, range, value, "Low Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Low Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2229,7 +2230,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.max_number_of_contracts_per_order.dissect
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.max_number_of_contracts_per_order, range, value, "Max Number Of Contracts Per Order: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Max Number Of Contracts Per Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Max Number Of Contracts Per Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2267,7 +2268,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.max_threshold_price, range, value, "Max Threshold Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Max Threshold Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Max Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2376,7 +2377,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.maximum_number_of_contracts_per_order.dis
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.maximum_number_of_contracts_per_order, range, value, "Maximum Number Of Contracts Per Order: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Maximum Number Of Contracts Per Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Maximum Number Of Contracts Per Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2414,7 +2415,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.maximum_threshold_price, range, value, "Maximum Threshold Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Maximum Threshold Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Maximum Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2549,7 +2550,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.min_number_of_contracts_per_order.dissect
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.min_number_of_contracts_per_order, range, value, "Min Number Of Contracts Per Order: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Min Number Of Contracts Per Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Min Number Of Contracts Per Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2587,7 +2588,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price.dissect = function(bu
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.min_threshold_price, range, value, "Min Threshold Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Min Threshold Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Min Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2696,7 +2697,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.minimum_number_of_contracts_per_order.dis
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_number_of_contracts_per_order, range, value, "Minimum Number Of Contracts Per Order: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Minimum Number Of Contracts Per Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Minimum Number Of Contracts Per Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2734,7 +2735,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.minimum_quantity_for_improvement_order.di
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_quantity_for_improvement_order, range, value, "Minimum Quantity For Improvement Order: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Minimum Quantity For Improvement Order is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Minimum Quantity For Improvement Order is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2772,7 +2773,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price.dissect = functio
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_threshold_price, range, value, "Minimum Threshold Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Minimum Threshold Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Minimum Threshold Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2853,7 +2854,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.net_change.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.net_change, range, value, "Net Change: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Net Change is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3048,7 +3049,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.number_of_legs.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.number_of_legs, range, value, "Number Of Legs: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Number Of Legs is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3086,7 +3087,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.number_of_levels.dissect = function(buffe
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.number_of_levels, range, value, "Number Of Levels: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Number Of Levels is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Number Of Levels is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3124,7 +3125,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.open_price.dissect = function(buffer, off
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.open_price, range, value, "Open Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Open Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Open Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3284,7 +3285,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.order_quantity.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.order_quantity, range, value, "Order Quantity: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Order Quantity is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Order Quantity is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3322,7 +3323,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.order_sequence_number.dissect = function(
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.order_sequence_number, range, value, "Order Sequence Number: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Order Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Order Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3551,7 +3552,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.reference_price.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.reference_price, range, value, "Reference Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Reference Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Reference Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3753,7 +3754,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.sequence_number.dissect = function(buffer
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sequence_number, range, value, "Sequence Number: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3845,7 +3846,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.strike_price.dissect = function(buffer, o
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.strike_price, range, value, "Strike Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Strike Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -3981,7 +3982,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.tick_increment.dissect = function(buffer,
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.tick_increment, range, value, "Tick Increment: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Tick Increment is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Tick Increment is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -4126,7 +4127,7 @@ box_boxoptions_solamulticast_hsvf_v2_2.trade_price.dissect = function(buffer, of
   if value == nil then
     value = 0
     local item = parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.trade_price, range, value, "Trade Price: Not Applicable")
-    item:add_proto_expert_info(box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number, "Trade Price is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

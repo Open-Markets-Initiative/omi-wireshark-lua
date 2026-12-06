@@ -3841,10 +3841,11 @@ omi_cboe_cedxderivatives_binaryorderentry_boe_v2_30.fields.trade_capture_report_
 omi_cboe_cedxderivatives_binaryorderentry_boe_v2_30.fields.trd_cap_ack_side_grp_index = ProtoField.new("Trd Cap Ack Side Grp Index", "cboe.cedxderivatives.binaryorderentry.boe.v2.30.trdcapacksidegrpindex", ftypes.UINT16)
 omi_cboe_cedxderivatives_binaryorderentry_boe_v2_30.fields.units_index = ProtoField.new("Units Index", "cboe.cedxderivatives.binaryorderentry.boe.v2.30.unitsindex", ftypes.UINT16)
 
--- Cboe CedxDerivatives BinaryOrderEntry Boe 2.30 Expert Info
-cboe_cedxderivatives_binaryorderentry_boe_v2_30.experts = {}
-cboe_cedxderivatives_binaryorderentry_boe_v2_30.experts.message_length_too_small = ProtoExpert.new("cboe.cedxderivatives.binaryorderentry.boe.v2.30.messagelengthtoosmall", "Message Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_cedxderivatives_binaryorderentry_boe_v2_30.experts = { cboe_cedxderivatives_binaryorderentry_boe_v2_30.experts.message_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_cboe_cedxderivatives_binaryorderentry_boe_v2_30.experts.message_length_too_small = ProtoExpert.new("omi.cboe.cedxderivatives.binaryorderentry.boe.v2.30.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe CedxDerivatives BinaryOrderEntry Boe 2.30 Formatting
@@ -59062,7 +59063,7 @@ function omi_cboe_cedxderivatives_binaryorderentry_boe_v2_30.dissector(buffer, p
     local size = buffer(index + 2, 2):le_uint() + 2
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 10 then
-      parent:add_proto_expert_info(cboe_cedxderivatives_binaryorderentry_boe_v2_30.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
+      parent:add_proto_expert_info(omi_cboe_cedxderivatives_binaryorderentry_boe_v2_30.experts.message_length_too_small, "Packet of "..size.." bytes ends inside its Message Header")
       return length
     end
 

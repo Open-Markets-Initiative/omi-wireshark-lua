@@ -210,11 +210,12 @@ omi_nasdaq_utp_input_utp_v4_0_a.fields.odd_lot_bid_long_form_attachment_index = 
 omi_nasdaq_utp_input_utp_v4_0_a.fields.odd_lot_bid_short_form_attachment_index = ProtoField.new("Odd Lot Bid Short Form Attachment Index", "nasdaq.utp.input.utp.v4.0.a.oddlotbidshortformattachmentindex", ftypes.UINT16)
 omi_nasdaq_utp_input_utp_v4_0_a.fields.short_form_return_price_level_attachment_index = ProtoField.new("Short Form Return Price Level Attachment Index", "nasdaq.utp.input.utp.v4.0.a.shortformreturnpricelevelattachmentindex", ftypes.UINT16)
 
--- Nasdaq Utp Input Utp 4.0.a Expert Info
-nasdaq_utp_input_utp_v4_0_a.experts = {}
-nasdaq_utp_input_utp_v4_0_a.experts.not_a_number = ProtoExpert.new("nasdaq.utp.input.utp.v4.0.a.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-nasdaq_utp_input_utp_v4_0_a.experts.packet_length_too_small = ProtoExpert.new("nasdaq.utp.input.utp.v4.0.a.packetlengthtoosmall", "Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_utp_input_utp_v4_0_a.experts = { nasdaq_utp_input_utp_v4_0_a.experts.not_a_number, nasdaq_utp_input_utp_v4_0_a.experts.packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nasdaq_utp_input_utp_v4_0_a.experts.not_a_number = ProtoExpert.new("omi.nasdaq.utp.input.utp.v4.0.a.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_utp_input_utp_v4_0_a.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.utp.input.utp.v4.0.a.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Tcp Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq Utp Input Utp 4.0.a Formatting
@@ -369,7 +370,7 @@ nasdaq_utp_input_utp_v4_0_a.accepted_sequence_number.dissect = function(buffer, 
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.accepted_sequence_number, range, value, "Accepted Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_utp_input_utp_v4_0_a.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_utp_input_utp_v4_0_a.experts.not_a_number, "Accepted Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -2316,7 +2317,7 @@ nasdaq_utp_input_utp_v4_0_a.requested_sequence_number.dissect = function(buffer,
   if value == nil then
     value = UInt64.new("0")
     local item = parent:add(omi_nasdaq_utp_input_utp_v4_0_a.fields.requested_sequence_number, range, value, "Requested Sequence Number: Not Applicable")
-    item:add_proto_expert_info(nasdaq_utp_input_utp_v4_0_a.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_nasdaq_utp_input_utp_v4_0_a.experts.not_a_number, "Requested Sequence Number is not a number: '"..range:string().."'")
     return offset + length, value
   end
 
@@ -7966,7 +7967,7 @@ function omi_nasdaq_utp_input_utp_v4_0_a.dissector(buffer, packet, parent)
       local size = buffer(index, 2):uint() + 2
       -- Stop where the size cannot hold what it is read from: no message after it can be found
       if size < 3 then
-        parent:add_proto_expert_info(nasdaq_utp_input_utp_v4_0_a.experts.packet_length_too_small, "Client Packet of "..size.." bytes ends inside its Client Tcp Packet Header")
+        parent:add_proto_expert_info(omi_nasdaq_utp_input_utp_v4_0_a.experts.packet_length_too_small, "Client Packet of "..size.." bytes ends inside its Client Tcp Packet Header")
         return length
       end
 
@@ -8003,7 +8004,7 @@ function omi_nasdaq_utp_input_utp_v4_0_a.dissector(buffer, packet, parent)
     local size = buffer(index, 2):uint() + 2
     -- Stop where the size cannot hold what it is read from: no message after it can be found
     if size < 3 then
-      parent:add_proto_expert_info(nasdaq_utp_input_utp_v4_0_a.experts.packet_length_too_small, "Server Packet of "..size.." bytes ends inside its Server Tcp Packet Header")
+      parent:add_proto_expert_info(omi_nasdaq_utp_input_utp_v4_0_a.experts.packet_length_too_small, "Server Packet of "..size.." bytes ends inside its Server Tcp Packet Header")
       return length
     end
 

@@ -164,11 +164,12 @@ omi_hkex_hkexderivatives_fulltick_omd_v2_3.fields.vcm_trigger = ProtoField.new("
 omi_hkex_hkexderivatives_fulltick_omd_v2_3.fields.content_index = ProtoField.new("Content Index", "hkex.hkexderivatives.fulltick.omd.v2.3.contentindex", ftypes.UINT16)
 omi_hkex_hkexderivatives_fulltick_omd_v2_3.fields.message_index = ProtoField.new("Message Index", "hkex.hkexderivatives.fulltick.omd.v2.3.messageindex", ftypes.UINT16)
 
--- Hkex HkexDerivatives FullTick Omd 2.3 Expert Info
-hkex_hkexderivatives_fulltick_omd_v2_3.experts = {}
-hkex_hkexderivatives_fulltick_omd_v2_3.experts.undecoded = ProtoExpert.new("hkex.hkexderivatives.fulltick.omd.v2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-hkex_hkexderivatives_fulltick_omd_v2_3.experts.trailing_bytes = ProtoExpert.new("hkex.hkexderivatives.fulltick.omd.v2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_hkex_hkexderivatives_fulltick_omd_v2_3.experts = { hkex_hkexderivatives_fulltick_omd_v2_3.experts.undecoded, hkex_hkexderivatives_fulltick_omd_v2_3.experts.trailing_bytes }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_hkex_hkexderivatives_fulltick_omd_v2_3.experts.undecoded = ProtoExpert.new("omi.hkex.hkexderivatives.fulltick.omd.v2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_hkexderivatives_fulltick_omd_v2_3.experts.trailing_bytes = ProtoExpert.new("omi.hkex.hkexderivatives.fulltick.omd.v2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Hkex HkexDerivatives FullTick Omd 2.3 Formatting
@@ -4705,9 +4706,9 @@ hkex_hkexderivatives_fulltick_omd_v2_3.message.dissect = function(buffer, offset
     parent = parent:add(omi_hkex_hkexderivatives_fulltick_omd_v2_3.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(hkex_hkexderivatives_fulltick_omd_v2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, hkex_hkexderivatives_fulltick_omd_v2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_hkexderivatives_fulltick_omd_v2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_hkexderivatives_fulltick_omd_v2_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_hkexderivatives_fulltick_omd_v2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = hkex_hkexderivatives_fulltick_omd_v2_3.message.display(buffer, packet, parent)
@@ -4718,9 +4719,9 @@ hkex_hkexderivatives_fulltick_omd_v2_3.message.dissect = function(buffer, offset
     -- Skip element, add fields directly
     local decoded, failure = pcall(hkex_hkexderivatives_fulltick_omd_v2_3.message.fields, bounded, offset, packet, parent, size_of_message, message_index)
     if not decoded then
-      undecoded(failure, parent, hkex_hkexderivatives_fulltick_omd_v2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_hkex_hkexderivatives_fulltick_omd_v2_3.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(hkex_hkexderivatives_fulltick_omd_v2_3.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_hkex_hkexderivatives_fulltick_omd_v2_3.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

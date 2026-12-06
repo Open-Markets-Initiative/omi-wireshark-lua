@@ -26,10 +26,11 @@ omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.rerequest_packet = 
 -- Imperative IntelligentCross Rerequest 1.08 Session Messages
 omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.rerequest_packet = ProtoField.new("Rerequest Packet", "imperative.intelligentcross.rerequest.aspen.v1.08.rerequestpacket", ftypes.STRING, nil, nil, nil, "Udp rerequest for missed IQX messages")
 
--- Imperative IntelligentCross Rerequest Aspen 1.08 Expert Info
-imperative_intelligentcross_rerequest_aspen_v1_08.experts = {}
-imperative_intelligentcross_rerequest_aspen_v1_08.experts.not_a_number = ProtoExpert.new("imperative.intelligentcross.rerequest.aspen.v1.08.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_imperative_intelligentcross_rerequest_aspen_v1_08.experts = { imperative_intelligentcross_rerequest_aspen_v1_08.experts.not_a_number }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_imperative_intelligentcross_rerequest_aspen_v1_08.experts.not_a_number = ProtoExpert.new("omi.imperative.intelligentcross.rerequest.aspen.v1.08.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -130,7 +131,7 @@ imperative_intelligentcross_rerequest_aspen_v1_08.market_day_identifier.dissect 
   if value == nil then
     value = 0
     local item = parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.market_day_identifier, range, value, "Market Day Identifier: Not Applicable")
-    item:add_proto_expert_info(imperative_intelligentcross_rerequest_aspen_v1_08.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
+    item:add_proto_expert_info(omi_imperative_intelligentcross_rerequest_aspen_v1_08.experts.not_a_number, "Market Day Identifier is not a number: '"..range:string().."'")
     return offset + length, value
   end
 

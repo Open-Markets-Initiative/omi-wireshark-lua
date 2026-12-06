@@ -49,12 +49,13 @@ omi_nse_nsefo_mtbt_tbt_v6_9.fields.spread_trade_message = ProtoField.new("Spread
 omi_nse_nsefo_mtbt_tbt_v6_9.fields.trade_cancel_message = ProtoField.new("Trade Cancel Message", "nse.nsefo.mtbt.tbt.v6.9.tradecancelmessage", ftypes.STRING, nil, nil, nil, "For CM and FO segments only. This message is sent whenever a Trade gets cancelled.")
 omi_nse_nsefo_mtbt_tbt_v6_9.fields.trade_message = ProtoField.new("Trade Message", "nse.nsefo.mtbt.tbt.v6.9.trademessage", ftypes.STRING, nil, nil, nil, "This message is sent whenever an order in the order book gets executed fully or partially.")
 
--- Nse NseFo Mtbt Tbt 6.9 Expert Info
-nse_nsefo_mtbt_tbt_v6_9.experts = {}
-nse_nsefo_mtbt_tbt_v6_9.experts.undecoded = ProtoExpert.new("nse.nsefo.mtbt.tbt.v6.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-nse_nsefo_mtbt_tbt_v6_9.experts.trailing_bytes = ProtoExpert.new("nse.nsefo.mtbt.tbt.v6.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-nse_nsefo_mtbt_tbt_v6_9.experts.message_type_unknown = ProtoExpert.new("nse.nsefo.mtbt.tbt.v6.9.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nsefo_mtbt_tbt_v6_9.experts = { nse_nsefo_mtbt_tbt_v6_9.experts.undecoded, nse_nsefo_mtbt_tbt_v6_9.experts.trailing_bytes, nse_nsefo_mtbt_tbt_v6_9.experts.message_type_unknown }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_nse_nsefo_mtbt_tbt_v6_9.experts.undecoded = ProtoExpert.new("omi.nse.nsefo.mtbt.tbt.v6.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsefo_mtbt_tbt_v6_9.experts.trailing_bytes = ProtoExpert.new("omi.nse.nsefo.mtbt.tbt.v6.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsefo_mtbt_tbt_v6_9.experts.message_type_unknown = ProtoExpert.new("omi.nse.nsefo.mtbt.tbt.v6.9.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nse NseFo Mtbt Tbt 6.9 Formatting
@@ -1206,7 +1207,7 @@ nse_nsefo_mtbt_tbt_v6_9.message.fields = function(buffer, offset, packet, parent
 
     -- Stop where the entry's dispatch names nothing it dissects
     if index <= start_of_entry then
-      parent:add_proto_expert_info(nse_nsefo_mtbt_tbt_v6_9.experts.message_type_unknown, "Message Type "..tostring(message_type).." names nothing Payload dissects")
+      parent:add_proto_expert_info(omi_nse_nsefo_mtbt_tbt_v6_9.experts.message_type_unknown, "Message Type "..tostring(message_type).." names nothing Payload dissects")
       break
     end
   end
@@ -1226,9 +1227,9 @@ nse_nsefo_mtbt_tbt_v6_9.message.dissect = function(buffer, offset, packet, paren
     parent = parent:add(omi_nse_nsefo_mtbt_tbt_v6_9.fields.message, buffer(offset, 0))
     local decoded, failure = pcall(nse_nsefo_mtbt_tbt_v6_9.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, nse_nsefo_mtbt_tbt_v6_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nse_nsefo_mtbt_tbt_v6_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsefo_mtbt_tbt_v6_9.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsefo_mtbt_tbt_v6_9.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
     parent:set_len(size_of_message)
     local display = nse_nsefo_mtbt_tbt_v6_9.message.display(buffer, packet, parent)
@@ -1239,9 +1240,9 @@ nse_nsefo_mtbt_tbt_v6_9.message.dissect = function(buffer, offset, packet, paren
     -- Skip element, add fields directly
     local decoded, failure = pcall(nse_nsefo_mtbt_tbt_v6_9.message.fields, bounded, offset, packet, parent, size_of_message)
     if not decoded then
-      undecoded(failure, parent, nse_nsefo_mtbt_tbt_v6_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
+      undecoded(failure, parent, omi_nse_nsefo_mtbt_tbt_v6_9.experts.undecoded, "Message does not decode within its "..size_of_message.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(nse_nsefo_mtbt_tbt_v6_9.experts.trailing_bytes, "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
+      parent:add_tvb_expert_info(omi_nse_nsefo_mtbt_tbt_v6_9.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Message reads "..(failure - offset).." of its "..size_of_message.." bytes")
     end
 
     return index

@@ -206,10 +206,11 @@ omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.switch_index
 omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.trade_md_entries_index = ProtoField.new("Trade Md Entries Index", "szse.szsesecurities.multicastmarketdata.szsebinary.v1.17.trademdentriesindex", ftypes.UINT16)
 omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.fields.messages_sequence_number = ProtoField.new("Messages Sequence Number", "szse.szsesecurities.multicastmarketdata.szsebinary.v1.17.messagessequencenumber", ftypes.UINT64)
 
--- Szse SzseSecurities MulticastMarketData SzseBinary 1.17 Expert Info
-szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.experts = {}
-szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.experts.checksum_incorrect = ProtoExpert.new("szse.szsesecurities.multicastmarketdata.szsebinary.v1.17.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.experts = { szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.experts.checksum_incorrect }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.experts.checksum_incorrect = ProtoExpert.new("omi.szse.szsesecurities.multicastmarketdata.szsebinary.v1.17.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Szse SzseSecurities MulticastMarketData SzseBinary 1.17 Formatting
@@ -766,7 +767,7 @@ szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.checksum.dissect = func
       item:append_text(" [correct]")
     else
       item:append_text(" [incorrect, should be "..computed.."]")
-      item:add_proto_expert_info(szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
+      item:add_proto_expert_info(omi_szse_szsesecurities_multicastmarketdata_szsebinary_v1_17.experts.checksum_incorrect, "Checksum incorrect: "..value..", should be "..computed)
     end
   else
     item:append_text(" [unverified]")

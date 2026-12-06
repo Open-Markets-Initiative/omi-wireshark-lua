@@ -154,12 +154,13 @@ omi_miax_pearlequities_expressorders_meo_v1_4.fields.login_matching_engine_index
 omi_miax_pearlequities_expressorders_meo_v1_4.fields.matching_engine_index = ProtoField.new("Matching Engine Index", "miax.pearlequities.expressorders.meo.v1.4.matchingengineindex", ftypes.UINT16)
 omi_miax_pearlequities_expressorders_meo_v1_4.fields.requested_matching_engine_index = ProtoField.new("Requested Matching Engine Index", "miax.pearlequities.expressorders.meo.v1.4.requestedmatchingengineindex", ftypes.UINT16)
 
--- Miax PearlEquities ExpressOrders Meo 1.4 Expert Info
-miax_pearlequities_expressorders_meo_v1_4.experts = {}
-miax_pearlequities_expressorders_meo_v1_4.experts.undecoded = ProtoExpert.new("miax.pearlequities.expressorders.meo.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-miax_pearlequities_expressorders_meo_v1_4.experts.trailing_bytes = ProtoExpert.new("miax.pearlequities.expressorders.meo.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-miax_pearlequities_expressorders_meo_v1_4.experts.esesm_packet_length_too_small = ProtoExpert.new("miax.pearlequities.expressorders.meo.v1.4.esesmpacketlengthtoosmall", "Esesm Packet Length smaller than the bytes it is read from", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearlequities_expressorders_meo_v1_4.experts = { miax_pearlequities_expressorders_meo_v1_4.experts.undecoded, miax_pearlequities_expressorders_meo_v1_4.experts.trailing_bytes, miax_pearlequities_expressorders_meo_v1_4.experts.esesm_packet_length_too_small }
+-----------------------------------------------------------------------
+-- Declare Protocol Expert Info
+-----------------------------------------------------------------------
+
+omi_miax_pearlequities_expressorders_meo_v1_4.experts.undecoded = ProtoExpert.new("omi.miax.pearlequities.expressorders.meo.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_expressorders_meo_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.miax.pearlequities.expressorders.meo.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_pearlequities_expressorders_meo_v1_4.experts.esesm_packet_length_too_small = ProtoExpert.new("omi.miax.pearlequities.expressorders.meo.v1.4.esesmpacketlengthtoosmall", "Esesm Packet Length too small to reach the end of its Esesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax PearlEquities ExpressOrders Meo 1.4 Formatting
@@ -4880,9 +4881,9 @@ miax_pearlequities_expressorders_meo_v1_4.esesm_tcp_packet.dissect = function(bu
     parent = parent:add(omi_miax_pearlequities_expressorders_meo_v1_4.fields.esesm_tcp_packet, buffer(offset, 0))
     local decoded, failure = pcall(miax_pearlequities_expressorders_meo_v1_4.esesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_esesm_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, miax_pearlequities_expressorders_meo_v1_4.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_miax_pearlequities_expressorders_meo_v1_4.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_pearlequities_expressorders_meo_v1_4.experts.trailing_bytes, "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_miax_pearlequities_expressorders_meo_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
     end
     parent:set_len(size_of_esesm_tcp_packet)
     local display = miax_pearlequities_expressorders_meo_v1_4.esesm_tcp_packet.display(buffer, packet, parent)
@@ -4893,9 +4894,9 @@ miax_pearlequities_expressorders_meo_v1_4.esesm_tcp_packet.dissect = function(bu
     -- Skip element, add fields directly
     local decoded, failure = pcall(miax_pearlequities_expressorders_meo_v1_4.esesm_tcp_packet.fields, bounded, offset, packet, parent, size_of_esesm_tcp_packet)
     if not decoded then
-      undecoded(failure, parent, miax_pearlequities_expressorders_meo_v1_4.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
+      undecoded(failure, parent, omi_miax_pearlequities_expressorders_meo_v1_4.experts.undecoded, "Esesm Tcp Packet does not decode within its "..size_of_esesm_tcp_packet.." bytes")
     elseif failure < bounded:len() then
-      parent:add_proto_expert_info(miax_pearlequities_expressorders_meo_v1_4.experts.trailing_bytes, "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
+      parent:add_tvb_expert_info(omi_miax_pearlequities_expressorders_meo_v1_4.experts.trailing_bytes, buffer(failure, bounded:len() - failure), "Esesm Tcp Packet reads "..(failure - offset).." of its "..size_of_esesm_tcp_packet.." bytes")
     end
 
     return index
@@ -4946,7 +4947,7 @@ miax_pearlequities_expressorders_meo_v1_4.packet.dissect = function(buffer, pack
 
     -- Stop where the size cannot hold what it is read from: no frame after it can be found
     if available > 0 and size_of_esesm_tcp_packet < 3 then
-      parent:add_proto_expert_info(miax_pearlequities_expressorders_meo_v1_4.experts.esesm_packet_length_too_small, "Esesm Tcp Packet of "..size_of_esesm_tcp_packet.." bytes ends inside its Esesm Packet Header")
+      parent:add_proto_expert_info(omi_miax_pearlequities_expressorders_meo_v1_4.experts.esesm_packet_length_too_small, "Esesm Tcp Packet of "..size_of_esesm_tcp_packet.." bytes ends inside its Esesm Packet Header")
       return end_of_payload
     end
 
